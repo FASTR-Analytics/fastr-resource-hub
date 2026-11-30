@@ -166,7 +166,7 @@ A visualization is built from a metric (a module's output) with a preset or a cu
 
 Every account must be **approved** by an administrator before it can see anything. **Global administrators** manage the instance: users, data imports, results packages, and every product. Other users hold permissions set on the Users page: viewing or configuring users, viewing or configuring data.
 
-Two further settings decide what a user sees. **Data access** is either unrestricted (all scopes) or restricted to a list of scopes granted by an administrator; a restricted user sees only the data those scopes cover, everywhere on the platform. **Product access** works like a shared document: each product has an owner, per-user grants as editor or viewer, and a general access for everyone else in the instance (restricted, anyone can view, or anyone can edit). Folders carry no access of their own, but access can be set for everything in a folder at once.
+Two further settings decide what a user sees. **Data access** is either unrestricted (all scopes) or restricted to a list of scopes granted by an administrator; a restricted user sees only the data those scopes cover, everywhere on the platform. **Product access** works like a shared document: each product has an owner, per-user or per-team grants as editor or viewer, and a general access for everyone else in the instance (restricted, anyone can view, or anyone can edit). Folders carry no access of their own, but access can be set for everything in a folder at once.
 
 ### Data quality scores
 
