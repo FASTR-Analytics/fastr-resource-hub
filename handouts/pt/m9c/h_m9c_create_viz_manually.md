@@ -58,7 +58,7 @@ A métrica Indicator value oferece uma predefinição, **Tabela de scorecard**, 
 
 ![h:220](../../../resources/screenshots/platform_v2_en/10_new_viz_configure.png)
 
-O gráfico abre no editor, com todos os indicadores desenhados ao longo do período completo.
+Surge uma caixa de diálogo a pedir um **Nome** (começa com o rótulo da métrica — edite-o agora) e uma **Pasta** (escolha a sua). Clique em **Criar**. O gráfico abre no editor, com todos os indicadores desenhados ao longo do período completo.
 
 ---
 
@@ -77,9 +77,9 @@ O gráfico é redesenhado depois de cada alteração.
 
 > **Valores dos dados.** A métrica oferece também quatro etiquetas de valores de dados: não ajustado, ajustado para valores atípicos, ajustado para a completude, ambos. A predefinição é a contagem totalmente ajustada, a versão mais limpa dos dados do seu país. Deixe-a como está, a não ser que queira especificamente outro ajustamento.
 
-<h2 class="step-h"><span class="step-n">5</span><span>Dar-lhe um nome e verificar a pasta</span></h2>
+<h2 class="step-h"><span class="step-n">5</span><span>Dar-lhe um nome mais específico</span></h2>
 
-Não existe botão Guardar: as alterações são guardadas automaticamente e partilhadas em direto (a etiqueta **Em direto** ao lado do nome do pacote). Clique no título no topo do editor para mudar o nome, por exemplo *ANC1, mensal, últimos 12 meses*. Clique na seta de retorno para voltar à página Produtos e verifique que o gráfico está na sua pasta; se não estiver, use **⋮ → Mover para a pasta…** na linha dele.
+Não existe botão Guardar: as alterações são guardadas automaticamente e partilhadas em direto (a etiqueta **Em direto** ao lado do nome do pacote). Clique no título no topo do editor para atualizar o nome que deu, por exemplo *ANC1, mensal, últimos 12 meses*. Clique na seta de retorno para voltar à página Produtos e confirme que o gráfico está na sua pasta.
 
 ## Agora faça-o mais duas vezes
 

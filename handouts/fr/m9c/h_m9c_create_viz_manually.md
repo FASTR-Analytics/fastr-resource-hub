@@ -58,7 +58,7 @@ La métrique Valeur de l'indicateur propose des préréglages (dont le tableau d
 
 ![h:220](../../../resources/screenshots/platform_v2_fr/10_new_viz_configure.png)
 
-Le graphique s'ouvre dans l'éditeur, avec tous les indicateurs tracés sur toute la période.
+Une boîte de dialogue demande un **Nom** (il reprend par défaut le libellé de la métrique — modifiez-le maintenant) et un **Dossier** (choisissez le vôtre). Cliquez sur **Créer**. Le graphique s'ouvre dans l'éditeur, avec tous les indicateurs tracés sur toute la période.
 
 ---
 
@@ -77,9 +77,9 @@ Le graphique se redessine après chaque changement.
 
 > **Valeurs des données.** La métrique propose aussi quatre pastilles de valeurs des données : non ajustée, ajustée pour les valeurs aberrantes, ajustée pour la complétude, les deux. La valeur par défaut est le décompte entièrement ajusté, la version la plus propre des données de votre pays. Laissez-la telle quelle sauf si vous voulez explicitement un autre ajustement.
 
-<h2 class="step-h"><span class="step-n">5</span><span>La nommer et vérifier le dossier</span></h2>
+<h2 class="step-h"><span class="step-n">5</span><span>La renommer selon le filtre</span></h2>
 
-Il n'y a pas de bouton d'enregistrement : les changements sont sauvegardés automatiquement et partagés en direct (le libellé **En direct** à côté du nom du paquet). Cliquez sur le titre en haut de l'éditeur pour le renommer, par exemple *CPN1, mensuel, 12 derniers mois*. Cliquez sur la flèche de retour pour revenir à la page Produits et vérifiez que le graphique se trouve dans votre dossier ; sinon, utilisez **⋮ → Déplacer vers un dossier…** sur sa ligne.
+Il n'y a pas de bouton d'enregistrement : les changements sont sauvegardés automatiquement et partagés en direct (le libellé **En direct** à côté du nom du paquet). Cliquez sur le titre en haut de l'éditeur pour mettre à jour le nom donné, par exemple *CPN1, mensuel, 12 derniers mois*. Cliquez sur la flèche de retour pour revenir à la page Produits et vérifiez que le graphique se trouve dans votre dossier.
 
 ## Refaites-le deux fois de plus
 

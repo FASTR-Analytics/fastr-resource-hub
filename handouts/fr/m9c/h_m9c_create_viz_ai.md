@@ -36,9 +36,9 @@ Demander à l'assistant IA de construire le même type de graphique que vous ven
 
 <h2 class="step-h"><span class="step-n">1</span><span>Partir d'une visualisation vierge</span></h2>
 
-Sur la page **Produits**, cliquez sur **Nouveau → Nouvelle visualisation**, gardez le paquet épinglé et **Toutes les données**, puis cliquez sur **Suivant**. Choisissez n'importe quelle métrique et n'importe quel préréglage pour ouvrir un éditeur (par exemple **Utilisation des services → Valeur de l'indicateur → Tableau de bord → Insérer**). Ce que vous choisissez n'a pas d'importance : l'IA le changera.
+Sur la page **Produits**, cliquez sur **Nouveau → Nouvelle visualisation**, gardez le paquet épinglé et **Toutes les données**, puis cliquez sur **Suivant**. Choisissez n'importe quelle métrique et n'importe quel préréglage (par exemple **Utilisation des services → Valeur de l'indicateur → Tableau de bord → Insérer**). Ce que vous choisissez n'a pas d'importance : l'IA le changera.
 
-Renommez-la tout de suite (cliquez sur le titre) pour la reconnaître dans la liste : *Test IA, CPN1*.
+Une boîte de dialogue demande ensuite un **Nom** et un **Dossier**. Tapez *Test IA, CPN1* comme nom, choisissez votre dossier, puis cliquez sur **Créer** pour ouvrir l'éditeur.
 
 </div>
 </div>
