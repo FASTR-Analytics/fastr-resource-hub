@@ -36,9 +36,9 @@ Get the AI assistant to build the same kind of chart you just built by hand, by 
 
 <h2 class="step-h"><span class="step-n">1</span><span>Start from a blank visualization</span></h2>
 
-On the **Products** page click **New → New visualization**, keep the pinned package and **All data**, click **Next**. Pick any metric and preset to get an editor open (for example **Indicator values → Indicator value → Scorecard table → Insert**). What you pick does not matter: the AI will change it.
+On the **Products** page click **New → New visualization**, keep the pinned package and **All data**, click **Next**. Pick any metric and preset (for example **Indicator values → Indicator value → Scorecard table → Insert**). What you pick does not matter: the AI will change it.
 
-Rename it right away (click the title) so you recognize it in the list: *AI test, ANC1*.
+A dialog then asks for a **Name** and a **Folder**. Type *AI test, ANC1* as the name, pick your folder, and click **Create** to open the editor.
 
 </div>
 </div>

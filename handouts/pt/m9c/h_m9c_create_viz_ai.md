@@ -36,9 +36,9 @@ Pedir ao assistente de IA que construa o mesmo tipo de gráfico que acabou de co
 
 <h2 class="step-h"><span class="step-n">1</span><span>Começar de uma visualização em branco</span></h2>
 
-Na página **Produtos**, clique em **Novo → Nova visualização**, mantenha o pacote fixado e **Todos os dados**, e clique em **Seguinte**. Escolha qualquer métrica e predefinição para ter um editor aberto (por exemplo **Indicator values** (valores dos indicadores) **→ Indicator value → Tabela de scorecard → Inserir**). O que escolher não importa: a IA vai alterá-lo.
+Na página **Produtos**, clique em **Novo → Nova visualização**, mantenha o pacote fixado e **Todos os dados**, e clique em **Seguinte**. Escolha qualquer métrica e predefinição (por exemplo **Indicator values** (valores dos indicadores) **→ Indicator value → Tabela de scorecard → Inserir**). O que escolher não importa: a IA vai alterá-lo.
 
-Mude-lhe o nome logo (clique no título) para a reconhecer na lista: *Teste de IA, ANC1*.
+Surge então uma caixa de diálogo a pedir um **Nome** e uma **Pasta**. Escreva *Teste de IA, ANC1* como nome, escolha a sua pasta, e clique em **Criar** para abrir o editor.
 
 </div>
 </div>

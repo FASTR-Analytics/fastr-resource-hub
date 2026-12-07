@@ -58,7 +58,7 @@ The Indicator value metric offers one preset, **Scorecard table**, which is not 
 
 ![h:220](../../../resources/screenshots/platform_v2_en/10_new_viz_configure.png)
 
-The chart opens in the editor, with every indicator drawn over the full period.
+A dialog asks for a **Name** (it defaults to the metric's label — edit it now) and a **Folder** (pick yours). Click **Create**. The chart opens in the editor, with every indicator drawn over the full period.
 
 ---
 
@@ -77,9 +77,9 @@ The chart redraws after each change.
 
 > **Data values.** The metric also offers four data value chips: unadjusted, adjusted for outliers, adjusted for completeness, both. The default is the fully adjusted count, the cleaner version of your country's data. Leave it unless you specifically want another adjustment.
 
-<h2 class="step-h"><span class="step-n">5</span><span>Name it and check the folder</span></h2>
+<h2 class="step-h"><span class="step-n">5</span><span>Rename it to match the filter</span></h2>
 
-There is no Save button: changes are saved automatically and shared live (the **Live** label next to the package name). Click the title at the top of the editor to rename it, for example *ANC1, monthly, last 12 months*. Click the back arrow to return to the Products page and check the chart sits in your folder; if not, use **⋮ → Move to folder…** on its row.
+There is no Save button: changes are saved automatically and shared live (the **Live** label next to the package name). Click the title at the top of the editor to update the name you gave it, for example *ANC1, monthly, last 12 months*. Click the back arrow to return to the Products page and confirm the chart sits in your folder.
 
 ## Now do it twice more
 
