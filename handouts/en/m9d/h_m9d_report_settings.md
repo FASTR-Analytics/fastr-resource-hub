@@ -76,7 +76,7 @@ Rename the deck and move it to another folder. Clicking the deck title at the to
 
 <h2 class="step-h"><span class="step-n">5</span><span>File → Manage access…</span></h2>
 
-Who can open and edit this deck: **Owner**, **Editor** or **Viewer** per person. A deck is visible to the team by default; the row on the Products page shows **Restricted** when access has been limited. To set access for a whole folder at once, use the folder's **⋮ → Set access for everything in this folder…** on the Products page.
+Who can open and edit this deck: **Owner**, **Editor** or **Viewer** per person or team. A deck is visible to the team by default; the row on the Products page shows **Restricted** when access has been limited. To set access for a whole folder at once, use the folder's **⋮ → Set access for everything in this folder…** on the Products page.
 
 <h2 class="step-h"><span class="step-n">6</span><span>File → Download… and Share…</span></h2>
 

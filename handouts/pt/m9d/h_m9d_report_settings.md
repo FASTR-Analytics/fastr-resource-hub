@@ -76,7 +76,7 @@ Muda o nome da apresentação e move-a para outra pasta. Clicar no título da ap
 
 <h2 class="step-h"><span class="step-n">5</span><span>Ficheiro → Gerir acesso…</span></h2>
 
-Quem pode abrir e editar esta apresentação: **Proprietário**, **Editor** ou **Leitor** por pessoa. Uma apresentação é visível para a equipa por predefinição; a linha na página Produtos mostra **Restrito** quando o acesso foi limitado. Para definir o acesso de uma pasta inteira de uma só vez, use **⋮ → Definir o acesso a tudo o que está nesta pasta…** na linha da pasta, na página Produtos.
+Quem pode abrir e editar esta apresentação: **Proprietário**, **Editor** ou **Leitor** por pessoa ou por equipa. Uma apresentação é visível para a equipa por predefinição; a linha na página Produtos mostra **Restrito** quando o acesso foi limitado. Para definir o acesso de uma pasta inteira de uma só vez, use **⋮ → Definir o acesso a tudo o que está nesta pasta…** na linha da pasta, na página Produtos.
 
 <h2 class="step-h"><span class="step-n">6</span><span>Ficheiro → Transferir… e Partilhar…</span></h2>
 

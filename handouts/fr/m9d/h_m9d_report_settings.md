@@ -76,7 +76,7 @@ Renommez la présentation et déplacez-la dans un autre dossier. Cliquer sur le 
 
 <h2 class="step-h"><span class="step-n">5</span><span>Fichier → Gérer l'accès…</span></h2>
 
-Qui peut ouvrir et modifier cette présentation : **Propriétaire**, **Éditeur** ou **Lecteur** par personne. Une présentation est visible par l'équipe par défaut ; la ligne sur la page Produits affiche **Restreint** quand l'accès a été limité. Pour définir l'accès à tout un dossier d'un coup, utilisez le **⋮ → Définir l'accès pour tout le contenu de ce dossier…** du dossier sur la page Produits.
+Qui peut ouvrir et modifier cette présentation : **Propriétaire**, **Éditeur** ou **Lecteur** par personne ou par équipe. Une présentation est visible par l'équipe par défaut ; la ligne sur la page Produits affiche **Restreint** quand l'accès a été limité. Pour définir l'accès à tout un dossier d'un coup, utilisez le **⋮ → Définir l'accès pour tout le contenu de ce dossier…** du dossier sur la page Produits.
 
 <h2 class="step-h"><span class="step-n">6</span><span>Fichier → Télécharger… et Partager…</span></h2>
 
