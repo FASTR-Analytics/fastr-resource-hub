@@ -3,12 +3,12 @@ marp: true
 theme: fastr-handout
 paginate: true
 class: redesign
-footer: "FASTR · DHIS2 import"
+footer: "FASTR · Updating your data"
 ---
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-# Updating data from DHIS2
+# Updating your data with the latest months
 
 <p class="meta-line"><strong>Step-by-step guide</strong> · <strong>~15 min + processing time</strong></p>
 
@@ -17,160 +17,157 @@ footer: "FASTR · DHIS2 import"
 
 <p class="sb-label">Before you start</p>
 
-- ☐ You are logged into your FASTR instance with an admin account
-- ☐ You know which month your current data stops at
-- ☐ You know which month DHIS2 is filled up to
+- ☐ You can sign in to your FASTR instance
+- ☐ You have the **Configure data** permission
+- ☐ You know up to which month DHIS2 is filled in
 
 </aside>
 <div class="p1-main">
 
 ## What this guide is for
 
-Every month, facilities enter their reports into DHIS2 — and FASTR knows nothing about them until someone runs the update.
-
-Since the latest platform version, that update takes **three moves**:
+Every month, facilities enter new reports in DHIS2. They reach your FASTR charts only after someone does the update. It has three steps:
 
 1. **Import** the new months from DHIS2
-2. **Generate a results package** — this is what recomputes the analyses
-3. **Attach** the package to the projects
+2. **Generate a results package**, which recalculates the analyses
+3. **Update your products**: the decks, reports and visualizations you already have
 
-**The example this guide follows:** the last import stops at **November 2025**. DHIS2 now holds reports through **July 2026**. We will download **December 2025 → July 2026**, then follow through.
+**The example in this guide:** the data in FASTR stops at **April 2025**. DHIS2 now has reports up to **June 2025**. We want to add May and June.
 
 </div>
 </div>
 
-> **The "Update data" button no longer exists.** If you knew the old method — import, then click "Update data" in each project — forget it. The **results package** replaced it: all of a project's numbers come from a package, and you switch projects onto the most recent one.
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
-
-## The three moves
-
-| # | What you do | Where |
+| Step | Where | What it does |
 |---|---|---|
-| 1 | Import the new months from DHIS2 | **Data** → HMIS → **Data** → **Imports** |
-| 2 | Generate a results package | **Results** → **Generate new results package** |
-| 3 | Attach the package to the projects | Ticked directly in step 2, or project by project |
-
-The idea in one sentence: the import fills the data store, the package does the computing, and each project reads its numbers from the package attached to it.
-
-> **A tip that avoids surprises.** Reports for recent months often change after the fact — facilities enter data late. When you choose the period to import, push the start back a few months. For our example: rather than December 2025 → July 2026, take **September 2025 → July 2026**. Re-downloaded months are simply refreshed with the up-to-date numbers.
+| 1. Import | **Data** → HMIS → **Data** → **Imports** | Brings the new months into FASTR |
+| 2. Generate a package | **Results** → **Generate new results package** | Recalculates the analyses with the new months |
+| 3. Update your products | Package label at the top of each deck or report | Shows the new numbers in your charts |
 
 ---
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-<h2 class="step-h"><span class="step-n">1</span><span>Launch the import</span></h2>
+<h2 class="step-h"><span class="step-n">1</span><span>Import the new months</span></h2>
 
-1. Click **Data** in the top bar, then, in the **HMIS** section, the **Data** card.
+1. Click **Data** in the left menu. Under **HMIS**, click the **Data** row.
 
-   ![h:160](../../../resources/screenshots/m9a_setup/20_data_page.png)
+   ![h:215](../../../resources/screenshots/update_data_v2_en/01_data.png)
 
-2. Click **Imports**, then **New DHIS2 import**.
+2. Find the last month you have. Each column is one month, and a green square means there is data. Here, the last column is April 2025. Then click **Imports**.
 
-   ![h:160](../../../resources/screenshots/m9a_setup/22_imports_page.png)
+   ![h:180](../../../resources/screenshots/update_data_v2_en/02_hmis.png)
 
-The wizard opens. It has four steps: **Indicators**, **Time**, **Config**, **Review & launch**. It uses the instance's stored DHIS2 connection (Data page, **DHIS2 connection** card); there is nothing to type.
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
-
-3. **Indicators** — tick the indicators to download. For a routine update, the safe choice: **tick them all**, with the checkbox at the top of the list. Then **Next**.
-
-   ![h:210](../../../resources/screenshots/m9a_setup/26_wizard_indicators.png)
-
-4. **Time** — choose **Now**, then **Next**.
-
-   ![h:130](../../../resources/screenshots/m9a_setup/27_wizard_time.png)
-
-> **Worth noting for later:** the **Recurring** option schedules this import to repeat by itself, every month. Once the routine is well in hand, move 1 disappears from your list.
+3. Click **New DHIS2 import**. A window opens with four screens: **Indicators**, **Time**, **Config**, **Review & launch**.
 
 ---
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-5. **Config** — set the **period range** with the two sliders: the window of months to download. For our example: **September 2025 → July 2026** — the new months, plus the margin for late entries.
+4. **Indicators.** Tick the box at the top of the list to select every indicator. Click **Next**.
 
-   ![h:140](../../../resources/screenshots/m9a_setup/28_wizard_config.png)
+   ![h:270](../../../resources/screenshots/update_data_v2_en/05_ind_all.png)
 
-6. **Review & launch** — reread the summary: the connection, the indicator count, the window. Then click **Start import**.
+5. **Time.** Keep **Now**. Click **Next**.
 
-   ![h:170](../../../resources/screenshots/m9a_setup/29_wizard_review_launch.png)
+   ![h:130](../../../resources/screenshots/update_data_v2_en/06_time.png)
 
-The import runs in the background — from a few minutes to much longer, depending on the window and the number of indicators. The **History** tab of the Imports page tells you when it is finished. **Wait for it to finish before move 2**: a package generated too early would compute on the old data.
+6. **Config.** Move the two handles to choose the first and last month. Here: **February 2025 to June 2025**. Click **Next**.
 
----
+   ![h:130](../../../resources/screenshots/update_data_v2_en/08_config_set.png)
 
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
-
-<h2 class="step-h"><span class="step-n">2</span><span>Generate the results package</span></h2>
-
-The new months are downloaded, but no analysis has recomputed. That is the package's job.
-
-1. Click **Results** in the top bar. The **Results packages** page lists the existing packages, with each one's date and the projects using it.
-
-   ![h:160](../../../resources/screenshots/m9a_setup/31_results_packages_page.png)
-
-2. Click **Generate new results package**. The wizard has three steps.
-3. **Data** — tick **HMIS data**. Then **Next**.
-
-   ![h:150](../../../resources/screenshots/m9a_setup/32_generate_data_step.png)
-
-3. **Modules** — tick the analysis modules to run, the usual ones for your instance. If a module needs another one, FASTR adds it by itself. Then **Next**.
-
-   ![h:170](../../../resources/screenshots/m9a_setup/33_generate_modules_step.png)
+> **Why start in February when only May and June are missing?** Some facilities enter their reports late, so recent months in DHIS2 keep changing. Importing the last few months again replaces the old numbers with the current ones.
 
 ---
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-<h2 class="step-h"><span class="step-n">3</span><span>Attach the package to the projects</span></h2>
+7. **Review & launch.** Check the number of indicators and the months (here `202502–202506`, February to June 2025). Click **Start import**.
 
-The attachment happens on the wizard's last step — move 3, built into move 2.
+   ![h:290](../../../resources/screenshots/update_data_v2_en/09_review.png)
 
-1. **Confirm and launch** — a label is suggested, with today's date. Keep it, or name the package more clearly: "Data through July 2026".
-2. Under **Attach to projects**, **tick every project that should switch to the new numbers.** As soon as generation succeeds, those projects switch to the new package — with no further action from you.
+> **Red text at the top** means some indicators were not found in DHIS2. Those indicators will not be updated. The demo site used for these pictures shows this message. If you see it on your instance, contact the FASTR team.
 
-   ![h:200](../../../resources/screenshots/m9a_setup/34_generate_confirm_launch.png)
+8. Follow the import under **Current**. It can take a few minutes, or much longer with many months and indicators. When it ends, open **History** and check that its status is **Complete**.
 
-3. Click **Launch generation**. It runs in the background; progress shows on the Results packages page.
+   ![h:80](../../../resources/screenshots/update_data_v2_en/10_imports_tabs.png)
 
-> **Forgot a project?** No problem. Open that project, go to its **Results package** tab, pick the new package from the list and click **Use this package**. FASTR first shows you what the change would affect, then switches. A project you don't switch keeps showing the old numbers — without warning anyone.
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
-
-## Check that the new months are in
-
-Open one of the attached projects and display a chart you know well — a monthly series. The time axis should now run through **July 2026**.
-
-In the project's **Results package** tab, you can also check at a glance which package is in use and how old it is — the line under its name gives the generation date.
-
-![h:170](../../../resources/screenshots/m9a_setup/36_project_results_package_tab.png)
-
-> **The setting that simplifies everything: the pinned package.** On the **Results** page, the **Pin** button designates the instance's reference package. In each project, the **"Always use the instance's pinned package"** checkbox makes that choice follow automatically — but it is **not on by default**: tick it once in each project concerned. From then on, the monthly routine comes down to: import, generate, **pin**. The projects follow by themselves.
-
-## If a number doesn't add up
-
-- **A recent month is missing everywhere** — the import didn't cover that month, or it wasn't finished when the package was generated. Check the Imports **History** tab, then generate a new package.
-- **The month is imported but missing from one project** — that project stayed on an old package. Open its **Results package** tab and switch it.
-- **A recent number differs from DHIS2** — facilities entered data after your import. Run another import including that month, then a new package.
+You cannot generate a package with HMIS data while an import is running.
 
 ---
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-## Recap
+<h2 class="step-h"><span class="step-n">2</span><span>Generate a results package</span></h2>
 
-| Move | Where | Effect |
+The new months are in FASTR, but the analyses have not been recalculated yet.
+
+1. Click **Results** in the left menu, then **Generate new results package**.
+
+   ![h:210](../../../resources/screenshots/update_data_v2_en/11_results.png)
+
+2. **Data.** Keep **HMIS data** ticked. Click **Next**.
+
+3. **Modules.** Every module is ticked. Keep the ones your team uses. If one module needs another, FASTR adds it. Click **Next**.
+
+   ![h:270](../../../resources/screenshots/update_data_v2_en/13_gen_modules.png)
+
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
+4. **Confirm and launch.** Give the package a clear name, such as "Data to June 2025" (20 characters at most). Click **Launch generation**. You can leave the page while it runs.
+
+   ![h:270](../../../resources/screenshots/update_data_v2_en/14_gen_confirm.png)
+
+5. When the status is **Ready**, open the package and look at the results. If they look right, click **Pin**, at the top right.
+
+   ![h:195](../../../resources/screenshots/update_data_v2_en/15_package.png)
+
+> **What Pin does.** New decks and reports will start on the pinned package. Decks and reports that already exist keep their old package until you do step 3.
+
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
+<h2 class="step-h"><span class="step-n">3</span><span>Update your products</span></h2>
+
+Do this for each deck, report or visualization that should show the new months.
+
+1. Open it. The label at the top shows the package it uses. Click the label.
+
+2. Choose the new package in the **Results package** list. FASTR tells you how many visualizations need updating. Click **Save**.
+
+   ![h:255](../../../resources/screenshots/update_data_v2_en/19_pkg_chosen.png)
+
+3. In a deck or report, click **Update all visualizations**.
+
+   ![h:255](../../../resources/screenshots/update_data_v2_en/20_deck_stale.png)
+
+4. **Reread the text.** FASTR updates the charts, but not the sentences you typed. If a sentence gives a number, compare it with the new chart.
+
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
+## Check the result
+
+Open a chart that shows months. It should now go up to **June 2025**.
+
+## If something is not right
+
+| What you see | Why | What to do |
 |---|---|---|
-| Import from DHIS2 | Data → HMIS → Data → Imports | Downloads the new months into the instance |
-| Generate a results package | Results → Generate new results package | Recomputes all analyses on the up-to-date data |
-| Attach to projects | Ticked at generation, or the project's Results package tab | The projects show the new numbers |
+| The new month is missing everywhere | The import did not cover it, or the package is older than the import | Check **History** in Imports, then generate a new package |
+| The new month is missing in one deck | The deck still uses the old package | Do step 3 for that deck |
+| One indicator has no new months | It was not found in DHIS2, or its import failed | Open the import in **History** to see the error, then contact the FASTR team |
+| A recent number is different from DHIS2 | Reports were entered after your import | Import that month again, then generate a new package |
 
-**Our example, in short:** data stopped at November 2025, DHIS2 filled through July 2026. Import **September 2025 → July 2026** (margin included), wait for it to finish, generate a package **"Data through July 2026"** ticking the projects concerned. The charts now run through July 2026.
+## Every month
 
-**The good habit:** make these moves on a fixed date, every month, once DHIS2 entry has stabilized. And two settings make them nearly automatic: the **Recurring** import (move 1) and the **pinned** package with projects set to "always follow" (move 3).
+- Import the new months, plus the few months before them
+- Check in **History** that the import is **Complete**
+- Generate a results package, look at it, pin it
+- Move your products to the new package
+- Reread the text in your decks and reports
+
+**To save time:** on the **Time** screen, **Recurring** repeats the import on a schedule, for example every month. Steps 2 and 3 are still done by hand.

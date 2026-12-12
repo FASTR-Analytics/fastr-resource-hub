@@ -153,6 +153,25 @@ The web-app loads these via `moduleRegistry.ts` (60s TTL cache). Falls back to r
 2. Run `python3 tools/00_extract_slides.py` (auto-regenerates `_meta.yaml`)
 3. Or run `python3 tools/migrate_to_meta.py` to regenerate metadata only
 
+## Handout PDFs — one location
+
+- **Source:** `handouts/<lang>/<module>/h_*.md`. Edit only this.
+- **PDF:** `handouts/_out/<lang>/<Module name>/NN_<name>.pdf`, or
+  `handouts/_out/<lang>/Facilitator/<Module name>/` for facilitator material.
+  The web app, the printed booklets and CI all use this copy.
+- **Never save a PDF next to the `.md`.** CI does not rebuild those, so they go
+  out of date without anyone noticing.
+- `tools/render_handout.sh file.md` saves next to the `.md` unless given a
+  second argument. Always pass one: a scratch path for a preview.
+- To refresh the real PDFs after an edit:
+  `python3 tools/build_handout_pdfs.py --lang fr --module custom` (one build at
+  a time). On push to `main`, CI rebuilds the modules changed in the **last
+  commit only**; if a push has several commits, build the others by hand.
+- `custom/` holds one-off handouts that belong to no workshop module (DHIS2
+  update, scorecard, Chad guides). It is not in `modules.yaml`, so its `_out`
+  folder is also called `custom`.
+- When telling someone where a handout PDF is, give the full `_out` path.
+
 ## File Naming Conventions
 
 | Location | Pattern | Example |

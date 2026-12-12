@@ -68,12 +68,16 @@ order. The build clears stale output before writing.
 
 ### Single file
 
-To render one handout while authoring, use the helper script at repo root:
+To preview one handout while authoring, use the helper script with an output
+path outside the repo:
 
 ```bash
-tools/render_handout.sh handouts/en/m9a/h_m9a_admin_areas.md            # next to the .md
-tools/render_handout.sh handouts/en/m9a/h_m9a_admin_areas.md out.pdf    # custom path
+tools/render_handout.sh handouts/en/m9a/h_m9a_admin_areas.md /tmp/preview.pdf
 ```
+
+Without the second argument the PDF lands next to the `.md`. Don't keep PDFs
+there: CI only rebuilds `handouts/_out/`, so a PDF beside its source goes out of
+date. The copy to share or print is always the one in `_out/`.
 
 The script invokes `@marp-team/marp-cli` with the `fastr-handout.css` theme (at repo root). Marp's PDF mode requires Chromium; if you don't have it locally, the first run will download it via Puppeteer.
 
