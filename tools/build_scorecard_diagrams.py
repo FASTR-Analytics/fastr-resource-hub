@@ -2,7 +2,7 @@
 """Two small diagrams for handouts/en/custom/h_custom_scorecard_indicators.md.
 
   resources/diagrams/scorecard_indicator_chain.svg   data element -> calculated indicator -> package -> cell
-  resources/diagrams/scorecard_warehouse_shelf.svg   instance (indicators, data) -> results package -> project
+  resources/diagrams/scorecard_warehouse_shelf.svg   instance (indicators, data) -> results package -> product
 
 Wording follows the platform v2 model (one indicator list, formula indicators,
 Indicator values module, results packages). Edit here, not the SVGs.
@@ -56,7 +56,7 @@ b += t(690, 112, 'step 5 · one colored cell per state', 9.5, MUTED)
 b += t(380, 142, 'The rule (format, direction, cutoffs) lives on the calculated indicator. Every scorecard that shows it colors it the same way.', 10, MUTED)
 (OUT / 'scorecard_indicator_chain.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 150" {FONT}>{b}</svg>')
 
-# ── 2. instance -> package -> project ─────────────────────────────────────
+# ── 2. instance -> package -> product ─────────────────────────────────────
 b = f'<rect x="10" y="12" width="300" height="150" rx="10" fill="{TINT}" stroke="{DG}" stroke-width="1.5"/>'
 b += t(160, 32, 'THE INSTANCE', 12, DG, weight=700) + t(160, 46, 'shared by everyone', 9.5, MUTED)
 b += f'<rect x="25" y="58" width="130" height="88" rx="6" fill="#FFFFFF" stroke="{PLUM}" stroke-width="1.5"/>'
@@ -68,11 +68,11 @@ b += t(335, 76, 'generate', 9, MUTED)
 b += f'<rect x="360" y="40" width="150" height="94" rx="10" fill="#FFFFFF" stroke="{DG}" stroke-width="2"/>'
 b += t(435, 60, 'RESULTS PACKAGE', 11, DG, weight=700) + t(435, 78, 'a frozen copy of the data', 9.5, INK) + t(435, 90, 'and the rules at that moment,', 9.5, INK) + t(435, 102, 'with every formula evaluated', 9.5, INK) + t(435, 122, 'step 4', 9.5, MUTED)
 b += arrow(515, 87, 555, 87)
-b += t(535, 76, 'attach or pin', 9, MUTED)
+b += t(535, 76, 'choose', 9, MUTED)
 b += f'<rect x="560" y="12" width="190" height="150" rx="10" fill="#FFFFFF" stroke="{G}" stroke-width="1.5"/>'
-b += t(655, 32, 'YOUR PROJECT', 12, G, weight=700) + t(655, 46, 'reads one package', 9.5, MUTED)
+b += t(655, 32, 'YOUR PRODUCT', 12, G, weight=700) + t(655, 46, 'reads one package', 9.5, MUTED)
 b += f'<rect x="575" y="58" width="160" height="88" rx="6" fill="{TINT}" stroke="{G}" stroke-width="1.5"/>'
 b += t(655, 76, 'The scorecard table', 11, G, weight=700) + t(655, 92, 'shows the package it is on;', 9.5, INK) + t(655, 104, 'new columns and new colors', 9.5, INK) + t(655, 116, 'arrive with the next package', 9.5, INK) + t(655, 136, 'step 5', 9.5, MUTED)
-b += t(380, 180, 'A project left on an old package keeps showing old numbers. Pin the package and let projects follow it.', 10, MUTED)
+b += t(380, 180, 'A scorecard left on an old package keeps showing old numbers. Move it to the new package.', 10, MUTED)
 (OUT / 'scorecard_warehouse_shelf.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" {FONT}>{b}</svg>')
 print('wrote 2 svgs')

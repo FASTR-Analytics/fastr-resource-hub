@@ -110,4 +110,4 @@ La page Données SNIS affiche maintenant vos indicateurs sous forme de graphique
 
 ## La suite
 
-Dernière étape : **Vérifier et explorer** — confirmer que tout est en ordre et apprendre à naviguer dans vos données. Ensuite, un administrateur **génère un paquet de résultats** pour que les projets utilisent les nouvelles données.
+Dernière étape : **Vérifier et explorer** — confirmer que tout est en ordre et apprendre à naviguer dans vos données. Ensuite, un administrateur **génère un paquet de résultats** pour que les présentations, rapports et visualisations utilisent les nouvelles données.

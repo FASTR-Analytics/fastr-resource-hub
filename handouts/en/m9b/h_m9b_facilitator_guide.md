@@ -123,7 +123,7 @@ A short orientation of the FASTR Analytics Platform, enough that participants re
 - **Do:** Show the **Products** page as it opens after sign-in. Expand a folder, point at the Type, Package and Scope columns.
 - **Say:** *"This is your country's instance of FASTR. Everything is on this one page: every deck, report and chart the team has made, in folders. Nothing to install."*
 
-![Products page with folders expanded h:280](../../../resources/screenshots/platform_v2_en/01_home_products.png)
+![Products page with folders expanded h:235](../../../resources/screenshots/platform_v2_en/01_home_products.png)
 
 - **Watch for:** "Is this the same as DHIS2?" Answer: *"No. FASTR reads from DHIS2 and adds the analysis, the charts and the reporting on top."*
 
@@ -148,18 +148,18 @@ A short orientation of the FASTR Analytics Platform, enough that participants re
 - **Do:** Go back and open the saved visualization. Show the **Data** tab on the left: metric, presentation type, Filter, Display.
 - **Say:** *"A chart is a product too. You build it once, save it in your folder, and put copies in decks and reports."*
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 ### Step 5: The AI button
 
 - **Do:** Inside the visualization, point at the AI panel on the right and type nothing.
 - **Say:** *"There is an AI assistant on every product. It reads the data of the product you have open, so it can build and change charts and draft text. There is a whole session on it later."*
 
-![Visualization editor with the AI panel h:280](../../../resources/screenshots/platform_v2_en/11_visualization_editor.png)
+![Visualization editor with the AI panel h:230](../../../resources/screenshots/platform_v2_en/11_visualization_editor.png)
 
 - **Watch for:** Do not run a prompt here. Keep curiosity for the AI session.
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 ### Common questions
 

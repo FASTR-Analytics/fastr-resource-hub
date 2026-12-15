@@ -35,7 +35,7 @@ Ce module développe une compétence pratique unique : donner à l'Assistant IA 
 
 ## Animer la session
 
-**Préparation.** Confirmez avant la session que chaque table peut se connecter à la plateforme et ouvrir l'Assistant IA dans le projet de son pays. La génération prend jusqu'à une minute par requête, donc une connexion fiable compte plus ici que dans la plupart des modules. Préparez un prompt à vous à l'avance, pour démontrer à partir d'un exemple éprouvé plutôt qu'en improvisant.
+**Préparation.** Confirmez avant la session que chaque table peut se connecter à la plateforme et ouvrir l'Assistant IA. La génération prend jusqu'à une minute par requête, donc une connexion fiable compte plus ici que dans la plupart des modules. Préparez un prompt à vous à l'avance, pour démontrer à partir d'un exemple éprouvé plutôt qu'en improvisant.
 
 **Comment démontrer.** La plupart des activités sont pratiques. Pour chacune, montrez la première étape à l'écran partagé — juste assez pour que les participants reconnaissent l'interface — puis laissez-les travailler à partir du document à leur rythme. Évitez de dérouler une activité entière à l'écran : on apprend à prompter en écrivant des prompts, pas en vous regardant faire. Les moments à l'écran qui comptent le plus sont signalés sous **Démontrer** dans chaque activité.
 

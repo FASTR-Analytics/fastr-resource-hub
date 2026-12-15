@@ -139,16 +139,16 @@ A five-minute live tour of the deck editor. Participants have just created an em
 
 ![Deck editor with a content slide h:260](../../../resources/screenshots/platform_v2_en/20b_deck_editor.png)
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 ### Step 2: the block
 
 - **Do:** Click inside the empty block. Show the toolbar that appears: the **Text** dropdown, **Layout**, **Edit text**. Open the dropdown and choose **Visualization**.
 - **Say:** *"A slide is made of blocks. Click one and its toolbar appears. This dropdown says what the block holds: text, a visualization, or an image."*
 
 ![Block type dropdown h:220](../../../resources/screenshots/platform_v2_en/23_block_type_menu.png)
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 ### Step 3: insert a saved chart
 
@@ -157,21 +157,21 @@ A five-minute live tour of the deck editor. Participants have just created an em
 
 ![Existing visualization picker h:220](../../../resources/screenshots/platform_v2_en/26_insert_existing_picker.png)
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 ### Step 4: chart and text side by side
 
 - **Do:** With the chart block selected, **Layout → Add → right**. Click the new text block, type a one-line takeaway. Drag the divider.
 - **Say:** *"Two blocks, chart and takeaway, is the FASTR pattern. More than that goes on the next slide."*
 
-![Layout menu h:220](../../../resources/screenshots/platform_v2_en/28_block_layout_menu.png)
+![Layout menu h:180](../../../resources/screenshots/platform_v2_en/28_block_layout_menu.png)
 
 ### Step 5: title and done
 
 - **Do:** Click the slide header and type a title that states the finding. Open **Insert** to show the optional sub header, date and footer.
 - **Say:** *"The title is the message. And you are done: nothing to save."*
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 ### Common questions
 

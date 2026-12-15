@@ -110,4 +110,4 @@ The HMIS Data page now shows your indicators as a chart, with values flowing thr
 
 ## What's next
 
-Final step: **Verify and explore** — confirm everything looks right and learn how to navigate your data. Then an administrator **generates a results package** so projects can use the new data.
+Final step: **Verify and explore** — confirm everything looks right and learn how to navigate your data. Then an administrator **generates a results package** so decks, reports and visualizations can use the new data.

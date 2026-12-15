@@ -123,7 +123,7 @@ Un tour d'orientation rapide de la Plateforme analytique FASTR, juste assez pour
 - **Faites :** Montrez la page **Produits** telle qu'elle s'ouvre après connexion. Dépliez un dossier, pointez les colonnes Type, Paquet et Portée.
 - **Dites :** *« Ceci est l'instance FASTR de votre pays. Tout se trouve sur cette seule page : chaque présentation, rapport et graphique que l'équipe a créé, rangés en dossiers. Rien à installer. »*
 
-![Page Produits avec les dossiers dépliés h:280](../../../resources/screenshots/platform_v2_fr/01_home_products.png)
+![Page Produits avec les dossiers dépliés h:235](../../../resources/screenshots/platform_v2_fr/01_home_products.png)
 
 - **Surveillez :** « C'est la même chose que DHIS2 ? » Réponse : *« Non. FASTR lit depuis DHIS2 et ajoute l'analyse, les graphiques et le reporting par-dessus. »*
 
@@ -148,18 +148,18 @@ Un tour d'orientation rapide de la Plateforme analytique FASTR, juste assez pour
 - **Faites :** Revenez en arrière et ouvrez la visualisation enregistrée. Montrez l'onglet **Données** à gauche : indicateur, type de présentation, Filtre, Affichage.
 - **Dites :** *« Un graphique est un produit aussi. Vous le construisez une fois, vous l'enregistrez dans votre dossier, et vous en placez des copies dans des présentations et des rapports. »*
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 ### Étape 5 : Le bouton IA
 
 - **Faites :** Dans la visualisation, pointez le panneau IA à droite sans rien saisir.
 - **Dites :** *« Il y a un assistant IA sur chaque produit. Il lit les données du produit que vous avez ouvert, donc il peut construire et modifier des graphiques et rédiger du texte. Une session entière lui est consacrée plus tard. »*
 
-![Éditeur de visualisation avec le panneau IA h:280](../../../resources/screenshots/platform_v2_fr/11_visualization_editor.png)
+![Éditeur de visualisation avec le panneau IA h:230](../../../resources/screenshots/platform_v2_fr/11_visualization_editor.png)
 
 - **Surveillez :** N'exécutez pas de prompt ici. Gardez la curiosité pour la session IA.
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 ### Questions fréquentes
 

@@ -94,7 +94,7 @@ Les **flèches turquoise** vont vers l'*avant* — chacune applique un taux dém
 
 Maintenant le plus simple : **couverture = comptage SIGS ÷ cette population**, pour chaque indicateur, année et zone. Les enquêtes n'ont lieu que tous les quelques ans, donc entre elles FASTR conserve la dernière valeur d'enquête et la décale d'autant que la couverture SIGS a bougé — l'enquête fixe le **niveau**, le SIGS la **direction**.
 
-![Estimations de couverture dans le temps pour un indicateur : une ligne SIGS, des points d'enquête et une ligne projetée w:100%](../../../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
+![Estimations de couverture dans le temps pour un indicateur : une ligne SIGS, des points d'enquête et une ligne projetée w:570](../../../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
 
 - **Les lignes** — **gris** = couverture SIGS (comptage ÷ population estimée), chaque année, libellée *Données administratives* dans la plateforme ; **noir** = résultats d'enquête réels (MICS/DHS), libellés *Estimation basée sur des enquêtes* ; **rouge** = le niveau d'enquête projeté selon la tendance SIGS là où aucune enquête n'existe, libellé *Estimation projetée*
 - **Comment le lire** — là où la ligne grise SIGS et les points d'enquête noirs sont proches, le dénominateur est solide et la tendance fiable ; lisez ensuite la direction — en hausse, stable ou en baisse

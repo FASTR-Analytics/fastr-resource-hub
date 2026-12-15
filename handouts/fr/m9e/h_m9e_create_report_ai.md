@@ -19,7 +19,7 @@ footer: "FASTR · Rapport de perturbations"
 
 <p class="sb-label">Avant de commencer</p>
 
-- ☐ Vous êtes connecté·e, sur le projet de votre pays
+- ☐ Vous êtes connecté·e, sur la page **Produits**
 - ☐ Vous avez déjà construit un rapport à la main (activité précédente)
 - ☐ Un membre de l'équipe est le **pilote** (tape dans le chat)
 
@@ -36,7 +36,7 @@ Vous l'avez fait à la main la dernière fois. Maintenant, l'**Assistant IA** co
 
 <h2 class="step-h"><span class="step-n">1</span><span>Créer le deck de diapositives</span></h2>
 
-Ouvrez l'onglet **Présentations** → **Créer une présentation** → donnez-lui un nom (p. ex. *Rapport de perturbation — {pays}*). Cette présentation vide est l'endroit où l'IA va écrire.
+Sur la page **Produits**, cliquez sur **Nouveau**, puis sur **Nouvelle présentation**. Donnez-lui un nom (p. ex. *Rapport de perturbation — {pays}*), choisissez votre dossier, gardez le paquet épinglé et **Toutes les données**, puis cliquez sur **Créer**. Gardez le thème par défaut et appliquez-le. Cette présentation vide est l'endroit où l'IA va écrire.
 
 </div>
 </div>
@@ -47,9 +47,9 @@ Ouvrez l'onglet **Présentations** → **Créer une présentation** → donnez-l
 
 <h2 class="step-h"><span class="step-n">2</span><span>Ouvrir l'Assistant IA et choisir le prompt</span></h2>
 
-Ouvrez l'**Assistant IA**. Si vous êtes déjà dans une conversation, démarrez-en une **nouvelle**.
+Dans la présentation, ouvrez le panneau IA avec le bouton **IA** à droite. Si vous êtes déjà dans une conversation, ouvrez le menu **⋮** et choisissez **Nouvelle conversation**.
 
-Ouvrez la **Bibliothèque de prompts**, descendez tout en bas, et choisissez le prompt adapté :
+Ouvrez de nouveau le menu **⋮**, choisissez **Bibliothèque de prompts**, descendez tout en bas, et choisissez le prompt adapté :
 
 - **Prompt 1 — FASTR Disruptions Report** — niveau national
 - **Prompt 4 — Subnational Disruptions Report** — par région / district
@@ -60,7 +60,7 @@ Le texte du prompt apparaît dans le champ de saisie. Lisez-le.
 
 <h2 class="step-h"><span class="step-n">3</span><span>Lancer et répondre aux questions de l'IA</span></h2>
 
-Cliquez sur **Run in current chat**. Avant de construire quoi que ce soit, l'IA pose quelques questions au pilote — tapez les réponses dans le chat :
+Cliquez sur **Exécuter dans le chat actuel**. Avant de construire quoi que ce soit, l'IA pose quelques questions au pilote — tapez les réponses dans le chat :
 
 - **Période d'analyse** — date de début et de fin (p. ex. *janvier 2023 à septembre 2025*)
 - **Sous-titre de couverture** — choisissez une option proposée (p. ex. *T3 2025*) ou tapez la vôtre

@@ -35,7 +35,7 @@ No final, um participante deve conseguir: escrever um prompt que indique o seu o
 
 ## Conduzir a sessão
 
-**Preparação.** Confirme antes da sessão que cada mesa consegue iniciar sessão na plataforma e abrir o AI Assistant dentro do projeto do seu país. A geração demora até um minuto por pedido, por isso uma ligação fiável conta mais aqui do que na maioria dos módulos. Prepare um prompt seu com antecedência, para demonstrar a partir de um exemplo testado em vez de improvisar.
+**Preparação.** Confirme antes da sessão que cada mesa consegue iniciar sessão na plataforma e abrir o Assistente de IA. A geração demora até um minuto por pedido, por isso uma ligação fiável conta mais aqui do que na maioria dos módulos. Prepare um prompt seu com antecedência, para demonstrar a partir de um exemplo testado em vez de improvisar.
 
 **Como demonstrar.** A maioria das atividades é prática. Para cada uma, mostre o primeiro passo no ecrã partilhado — o suficiente para os participantes reconhecerem a interface — depois deixe-os trabalhar a partir da ficha ao seu ritmo. Evite percorrer uma atividade inteira no ecrã: aprende-se a fazer prompts escrevendo prompts, não vendo-o fazer. Os momentos no ecrã que mais importam estão assinalados em **Demonstrar** em cada atividade.
 

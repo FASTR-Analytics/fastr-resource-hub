@@ -65,7 +65,7 @@ No final, um participante deve conseguir: ler qualquer gráfico FASTR com um qua
 
 ### 2. Criar a sua primeira visualização · ~15 min · prática
 
-**O que acontece.** Os participantes constroem um gráfico com o construtor integrado: **Novo → Nova visualização** na página Produtos, mantendo o pacote e o âmbito, e depois a caixa de diálogo **Métrica → Predefinições → Configurar** (*Indicator values → Indicator value → Personalizado → Série temporal → Inserir*). A ficha explica depois **filtrar vs desagregar** e os modos de apresentação (Linhas / Grelha / Linhas de tabela / Colunas / Gráficos diferentes), e ensina a **duplicar antes de alterar**, porque não existe «guardar como»: as edições guardam-se em direto.
+**O que acontece.** Os participantes constroem um gráfico com o construtor integrado: **Novo → Nova visualização** na página Produtos, mantendo o pacote e o âmbito, e depois a caixa de diálogo **Métrica → Predefinições → Configurar** (*Utilização dos serviços → Indicator value → Personalizado → Série temporal → Inserir*). A ficha explica depois **filtrar vs desagregar** e os modos de apresentação (Linhas / Grelha / Linhas de tabela / Colunas / Gráficos diferentes), e ensina a **duplicar antes de alterar**, porque não existe «guardar como»: as edições guardam-se em direto.
 
 **Demonstrar (~3 min, ao vivo).** Abra um duplicado de uma visualização guardada e use o separador **Dados** à esquerda:
 1. Comece com um indicador, total nacional; diga por palavras o que mostra.
@@ -80,7 +80,7 @@ No final, um participante deve conseguir: ler qualquer gráfico FASTR com um qua
 **Atenção a.**
 - Confundir **filtrar** (escolher o que mostrar) com **desagregar** (dividir um total nas partes) — a distinção está na base de cada gráfico.
 - Esperar um botão Guardar. Não existe: o título no topo muda o nome, o **Histórico** restaura, e **Duplicar** na página Produtos é a forma de manter um original.
-- Escolher a predefinição da métrica Indicator value (uma tabela de scorecard) e perguntar onde está a linha: para uma tendência precisam de **Personalizado → Série temporal**.
+- Escolher a tabela de scorecard: para uma tendência, é preciso **Personalizado → Série temporal**.
 
 ---
 

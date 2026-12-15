@@ -139,16 +139,16 @@ Um passeio ao vivo de cinco minutos pelo editor de apresentações. Os participa
 
 ![Editor de apresentações com um diapositivo de conteúdo h:260](../../../resources/screenshots/platform_v2_en/20b_deck_editor.png)
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 ### Passo 2: o bloco
 
 - **Fazer:** Clique dentro do bloco vazio. Mostre a barra de ferramentas que aparece: a lista pendente **Texto**, **Disposição**, **Editar texto**. Abra a lista pendente e escolha **Visualização**.
 - **Dizer:** *«Um diapositivo é feito de blocos. Clicam num e a barra de ferramentas aparece. Esta lista pendente diz o que o bloco contém: texto, uma visualização ou uma imagem.»*
 
 ![Lista pendente do tipo de bloco h:220](../../../resources/screenshots/platform_v2_en/23_block_type_menu.png)
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 ### Passo 3: inserir um gráfico guardado
 
@@ -157,21 +157,21 @@ Um passeio ao vivo de cinco minutos pelo editor de apresentações. Os participa
 
 ![Seletor de visualização existente h:220](../../../resources/screenshots/platform_v2_en/26_insert_existing_picker.png)
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 ### Passo 4: gráfico e texto lado a lado
 
 - **Fazer:** Com o bloco do gráfico selecionado, **Disposição → Adicionar → à direita**. Clique no novo bloco de texto e escreva uma conclusão de uma linha. Arraste o separador.
 - **Dizer:** *«Dois blocos, gráfico e conclusão, é o padrão FASTR. Mais do que isso vai para o diapositivo seguinte.»*
 
-![Menu Disposição h:220](../../../resources/screenshots/platform_v2_en/28_block_layout_menu.png)
+![Menu Disposição h:180](../../../resources/screenshots/platform_v2_en/28_block_layout_menu.png)
 
 ### Passo 5: título e pronto
 
 - **Fazer:** Clique no cabeçalho do diapositivo e escreva um título que enuncie a conclusão. Abra **Inserir** para mostrar o subcabeçalho, a data e o rodapé opcionais.
 - **Dizer:** *«O título é a mensagem. E está pronto: não há nada para guardar.»*
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 ### Perguntas frequentes
 

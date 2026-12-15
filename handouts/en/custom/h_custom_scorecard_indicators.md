@@ -51,17 +51,17 @@ All indicators live in **one list**: **Data → HMIS → Indicators**. Each row 
 
 | # | What you do | Where |
 |---|---|---|
-| 1 | Make sure the counts exist in FASTR | Instance → **Data** → **HMIS** → **Indicators** |
-| 2 | Copy their numbers over from DHIS2 | Instance → **Data** → **HMIS** → **Data** → **Imports** |
+| 1 | Make sure the counts exist in FASTR | **Data** → **HMIS** → **Indicators** |
+| 2 | Copy their numbers over from DHIS2 | **Data** → **HMIS** → **Data** → **Imports** |
 | 3 | Create the calculated indicator, with its colors | Same indicator list, **Create new** → **Calculated** |
-| 4 | Generate a results package and attach it | Instance → **Results** → **Generate new results package** |
-| 5 | Put the scorecard table in the project | Project → **Products** → **New** → **New visualization** |
+| 4 | Generate a results package and move the scorecard to it | **Results** → **Generate new results package** |
+| 5 | Create the scorecard table | **Products** → **New** → **New visualization** |
 
-Some steps are already done. If the counts are in FASTR with data, start at step 3. If the project already has a scorecard table, stop after step 4: the new column appears in it on its own.
+Some steps are already done. If the counts are in FASTR with data, start at step 3. If you already have a scorecard table, stop after step 4: the new column appears once the table uses the new package.
 
 **The example used in this guide.** We follow one request from start to finish: the Safe Motherhood Coordinator wants **ANC1 coverage** on the scorecard. Out of all pregnant women, how many came for their first antenatal visit? Look for **Our example** on each page.
 
-> **Steps 1 to 3 happen in the shared part of FASTR.** Your project only sees them after a **new results package** is generated and the project switches to it (step 4). Created something and it is not showing? Changed a color cutoff and nothing moved? Do step 4.
+> **Steps 1 to 3 do not change the scorecard yet.** It only shows them after a **new results package** is generated and the scorecard moves to it (step 4). Created something and it is not showing? Changed a color cutoff and nothing moved? Do step 4.
 
 ---
 
@@ -181,7 +181,7 @@ Screenshot: Create new → Calculated form, with Formula and the Analysis and di
 These four settings belong to the indicator, under **Analysis and display**. Every scorecard, chart or table that shows the indicator uses the same ones.
 
 - **Format**: **Percent**, **Number**, or **Rate per 10,000**. A division of two counts is a percent. A count divided by a population is a rate.
-- **Direction**: **Higher is better** for things you want more of (visits, vaccinations). **Lower is better** for things you want fewer of (deaths, stillbirths). Get this wrong and the colors read backwards.
+- **Direction**: **Higher is better** for things you want more of (visits, vaccinations). **Lower is better** for things you want fewer of (deaths, stillbirths). It starts as **Not set**; the rule below cannot be saved until you choose one. Get this wrong and the colors read backwards.
 - **Target**: optional. The number the program aims for, in the same unit as the format.
 - **Conditional formatting rule**: the cutoffs that color the cells. Type them as **ascending numbers**, in the unit shown. For a percent, `70` and `80` mean 70 % and 80 %.
 
@@ -207,48 +207,60 @@ The scorecard shows columns in the order of the indicator list. Click **Sort** o
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-<h2 class="step-h"><span class="step-n">4</span><span>Generate a results package and attach it</span></h2>
+<h2 class="step-h"><span class="step-n">4</span><span>Generate a results package and use it</span></h2>
 
-The indicator and its rule are saved, but no number has been computed. Projects do not read the indicator list directly. They read a **results package**: a prepared set of results, generated from the data and the rules as they stand at that moment.
+The indicator and its rule are saved, but no number has been computed. Scorecards do not read the indicator list directly. They read a **results package**: a prepared set of results, generated from the data and the rules as they stand at that moment.
 
 ![h:150](../../../resources/diagrams/scorecard_warehouse_shelf.svg)
 
-1. Click **Results** in the side navigation. The **Results packages** page lists the existing packages, each with its date and the projects using it.
+1. Click **Results** in the side navigation. The **Results packages** page lists the existing packages, each with its date and the number of products using it.
 2. Click **Generate new results package**. Three steps.
-3. **Data**: tick **HMIS**. **Modules**: tick **Indicator values**. This is the module that evaluates every formula; without it the calculated indicators stay empty. FASTR adds the modules it depends on by itself.
-4. **Confirm and launch**: keep the suggested label or name the package clearly. Under **Attach to projects**, tick the project with the scorecard. Click **Launch generation**.
+3. **Data**: keep **HMIS data** ticked. **Modules**: keep **Service utilization** ticked. This is the module that evaluates every formula; without it the calculated indicators stay empty. FASTR adds the modules it depends on by itself.
+4. **Confirm and launch**: give the package a clear name (20 characters at most). Click **Launch generation**.
 
-   ![h:150](../../../resources/screenshots/m9a_setup/33_generate_modules_step.png)
+   ![h:250](../../../resources/screenshots/update_data_v2_en/13_gen_modules.png)
 
-Generation runs in the background; progress shows on the Results packages page. When it is **Ready**, the ticked projects switch to it, and every scorecard in them shows the new column with its colors.
-
-> **Forgot a project?** Open that project, go to its **Results package** tab, pick the new package and click **Use this package**. A project left on an old package keeps showing old numbers without warning anyone. The setting that simplifies this: on the Results page, **Pin** the reference package, and in each project tick **Always use the instance's pinned package**. From then on the routine is import, generate, pin, and the projects follow.
-
-**Our example:** we tick **Indicator values** and the training project, launch, and wait for **Ready**.
+Generation runs in the background; progress shows on the Results packages page. When it is **Ready**:
 
 ---
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-<h2 class="step-h"><span class="step-n">5</span><span>Put the scorecard table in the project</span></h2>
+5. Open the package, look at the results, then click **Pin**. New scorecards will start on it.
 
-Skip this step if the project already has a scorecard table: the new column is in it after step 4. Otherwise, build one. A scorecard is an ordinary table visualization with one setting switched on.
+   ![h:215](../../../resources/screenshots/update_data_v2_en/15_package.png)
 
-1. Open the project. On the **Products** tab, click **New**, then **New visualization**. Give it a name, choose a folder, and select the results package. Click **Next**.
-2. **Metric**: choose **Indicator values** → **Indicator value**.
-3. **Presets**: choose **Scorecard table**. It lists indicators by area for the chosen period. Click **Configure** if you want to change the period or the geographic level now, then create it.
-4. In the visualization's style panel, set **Conditional formatting** to **Indicator**. Each value is now colored by its own indicator's rule, and the legend shows the bands.
-5. Save.
+6. Already have a scorecard? Open it, click the package label at the top, choose the new package and click **Save**. The new column appears with its colors.
+
+   ![h:240](../../../resources/screenshots/update_data_v2_en/19_pkg_chosen.png)
+
+> **Pinning does not move existing products.** A scorecard, deck or report keeps its old package, and its old numbers, until you change it. If a copy of the scorecard sits in a deck, open the deck, choose the new package, then click **Update all visualizations**.
+
+**Our example:** we launch the package, wait for **Ready**, pin it, and move the training scorecard to it.
+
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
+<h2 class="step-h"><span class="step-n">5</span><span>Create the scorecard table</span></h2>
+
+Skip this step if you already have a scorecard table: the new column is in it after step 4. Otherwise, create one. A scorecard is an ordinary table visualization that colors each value by its indicator's rule.
+
+1. On the **Products** page, click **New**, then **New visualization**. Give it a name and choose a folder. Click **Next**. Keep the pinned package and **All data**, then click **Next**.
+2. **Metric**: choose **Service utilization** → **Indicator value**.
+3. **Presets**: choose **Scorecard table**. It lists indicators by area for the chosen period. Click **Insert**.
+4. The colors are already there. The preset sets **Conditional formatting** to **Indicator** (in the **Presentation** tab): each value takes its own indicator's rule, and the legend shows the bands.
+5. There is no Save button. Changes are saved as you work.
 
 <div class="screenshot-placeholder">
-Screenshot: New visualization → Indicator values → Scorecard table preset, then the style panel with Conditional formatting set to Indicator (EN) → resources/screenshots/scorecard_en/07_scorecard_table.png
+Screenshot: New visualization → Service utilization → Scorecard table preset, then the Presentation tab with Conditional formatting on Indicator (EN) → resources/screenshots/scorecard_en/07_scorecard_table.png
 </div>
 
 Things you can change on the table: the **rows** (zones, states or LGAs, and a filter to one state), the **period** (months or quarters, how many), and which **columns** to show for this audience. Two things are **not** set here: the **colors** come from each indicator's rule (step 3), and the **column order** from **Sort** on the indicator list.
 
-The finished scorecard behaves like any other visualization. You can put it in dashboards, reports and slide decks.
+The finished scorecard behaves like any other visualization. You can put it in reports and slide decks.
 
-**Our example:** the training project's scorecard now has an "ANC1 coverage (%)" column, green, yellow and red by state.
+**Our example:** the training scorecard now has an "ANC1 coverage (%)" column, green, yellow and red by state.
 
 ---
 
@@ -256,9 +268,9 @@ The finished scorecard behaves like any other visualization. You can put it in d
 
 ## If something is not working
 
-- **My new column is not on the scorecard.** No results package has been generated since you created the indicator, or the project is still on an old one. Generate a new package (step 4), or open the project's **Results package** tab and switch it.
+- **My new column is not on the scorecard.** No results package has been generated since you created the indicator, or the scorecard still uses an old one. Generate a new package, then move the scorecard to it (step 4).
 - **I changed a cutoff and the colors did not move.** Same cause. The change reaches the scorecard through a new results package.
-- **The table has numbers but no colors.** Conditional formatting is not set to **Indicator** on the table (step 5), or the indicator has no rule (step 3).
+- **The table has numbers but no colors.** **Conditional formatting** is not on **Indicator** in the table's **Presentation** tab (step 5), or the indicator has no rule (step 3).
 - **The formula is refused.** An ID in it does not exist, is misspelled, or breaks the ID rules. Use **Insert indicator** rather than typing IDs by hand. The list shows **Cannot be computed** next to an indicator whose formula does not resolve.
 - **A population column is empty.** The Population page has no figure for that area and year, or the formula names a population type that is not loaded. In Nigeria use `population_total` with a share.
 - **Package generation fails and names the indicator.** One of the counts in the formula has no data. Copy its data over (step 2), wait for the import to finish, then generate again.
@@ -288,7 +300,7 @@ This form matches the FASTR screen, field by field. A filled form can be entered
 | Bottom of the division | Another count, or a population share | `population_total * 0.05` |
 | Formula, written out | As it will be typed | `anc1 / (population_total * 0.05)` |
 | Format | Percent, Number, or Rate per 10,000 | Percent |
-| Direction | Higher is better, or lower is better? | Higher is better |
+| Direction | Higher is better, or lower is better? (starts as Not set) | Higher is better |
 | Target | The number the program aims for | 80 |
 | Cutoffs | Yellow from, green from | 70, 80 |
 | Where do the cutoffs come from? | National target, WHO benchmark, last year's median | National RMNCAH plan |
@@ -324,11 +336,11 @@ One line per request. Fill the full form later for the ones that go ahead.
 1. **The counts** — *Indicators → Add from DHIS2*. Each count your formula needs is a data element in the list, with a proper ID and label. FASTR knows what to copy and under which name.
 2. **The numbers** — *Data → Imports → New DHIS2 import*, ticking the new elements and matching the old data's period. Now the names hold monthly counts, in the instance.
 3. **The formula and its rule** — *Indicators → Create new → Calculated*. The division, written out; a format; a direction; a target; two cutoffs. That is the scorecard column. Write or change it any time; it reaches the scorecard with the next package.
-4. **The package** — *Results → Generate new results package*, ticking **Indicator values** and the project. FASTR evaluates every formula for every area and month and the project switches to the result. Before this, the project sees nothing of the above.
-5. **The table** — *Products → New → New visualization → Indicator values → Scorecard table*, with **Conditional formatting: Indicator**. Once per project; after that, new columns appear on their own.
+4. **The package** — *Results → Generate new results package*, with **Service utilization** ticked. FASTR evaluates every formula for every area and month. Pin the package, then move the scorecard to it. Before this, the scorecard shows nothing of the above.
+5. **The table** — *Products → New → New visualization → Service utilization → Scorecard table*. You create it once; after that, new columns appear each time you move it to a new package.
 
 **And the population:** dividing by people uses the instance's **Population** page. In Nigeria it holds the total population of every zone, state and LGA; multiply by the group's share in the formula (`* 0.22` for women of reproductive age, `* 0.04` for infants, `* 0.05` for pregnancies).
 
-Something missing at the end? Walk backwards: did you generate and attach a package (4)? Does the formula resolve (3)? Do the counts have data (2)? Are they in the list at all (1)?
+Something missing at the end? Walk backwards: did you generate a package and move the scorecard to it (4)? Does the formula resolve (3)? Do the counts have data (2)? Are they in the list at all (1)?
 
-**Between day 1 and day 2 of the training:** collect the forms, add any missing data elements and start the copy from DHIS2 before you leave (steps 1 and 2), so it has time to finish. In the morning, create the calculated indicators (step 3), generate a results package and attach it to the training project (step 4).
+**Between day 1 and day 2 of the training:** collect the forms, add any missing data elements and start the copy from DHIS2 before you leave (steps 1 and 2), so it has time to finish. In the morning, create the calculated indicators (step 3), generate a results package and move the training scorecard to it (step 4).

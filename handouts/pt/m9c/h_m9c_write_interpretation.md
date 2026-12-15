@@ -72,6 +72,10 @@ Descreva o gráfico em 1–3 frases. Números, tendências, comparações. **Ain
 
 O «e então». **Que ação suscitaria isto?** Seja específico. *«Visitas de supervisão formativa em 3 distritos»* — não *«melhorar o desempenho»*.
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 <h2 class="step-h"><span class="step-n">6</span><span>Adicione ao seu diapositivo</span></h2>
 
 Abra a sua apresentação a partir da página Produtos e insira o gráfico num diapositivo de conteúdo (selecione o bloco, defina o seu tipo como **Visualização**, e depois **Inserir visualização → Visualização existente…**). Coloque o seu texto em três partes num segundo bloco ao lado. A apresentação guarda-se sozinha.

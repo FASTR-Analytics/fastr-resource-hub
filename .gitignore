@@ -96,3 +96,9 @@ methodology/_out/
 /import_dialog.yml
 /search_results.yml
 decks/_tmp_tchad/
+decks/_tmp_benin_plaidoyer/
+
+# Tutorial videos are shared outside git (e.g. Drive)
+*.mp4
+*.mov
+*.webm

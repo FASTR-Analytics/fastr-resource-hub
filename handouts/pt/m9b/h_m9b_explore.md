@@ -40,7 +40,7 @@ Clique em **Explorar** na navegação lateral. Há quatro controlos no topo:
 - **HMIS / HFA**: a família de dados. Fique em HMIS.
 - O **pacote de resultados**, no canto superior direito. O pacote fixado está selecionado; deixe-o.
 - O **âmbito**, ao lado. **Todos os dados** significa o país inteiro.
-- O **módulo** e a sua **métrica**, à esquerda. Abre em **Indicator values** (valores dos indicadores) **→ Service counts** (volumes de serviços): o volume mensal de todos os indicadores.
+- O **módulo** e a sua **métrica**, à esquerda. Abre em **Utilização dos serviços** **→ Service counts** (volumes de serviços): o volume mensal de todos os indicadores.
 
 ![h:260](../../../resources/screenshots/platform_v2_en/13_explore.png)
 
@@ -81,7 +81,7 @@ Clique em **Mapa**. Um indicador, um nível, um período, com as áreas colorida
 
 <h2 class="step-h"><span class="step-n">5</span><span>Mudar de módulo</span></h2>
 
-Abra a lista pendente do **módulo** à esquerda. **Resultados principais** contém os Indicator values. **Análises complementares** lista os outros módulos: Data quality assessment, Data quality adjustments, Disruption detection, Coverage denominators, Coverage estimates. Cada módulo traz as suas próprias métricas e a sua própria vista.
+Abra a lista pendente do **módulo** à esquerda. **Resultados principais** contém o módulo Utilização dos serviços. **Análises complementares** lista os outros módulos: Data quality assessment, Data quality adjustments, Disruption detection, Coverage denominators, Coverage estimates. Cada módulo traz as suas próprias métricas e a sua própria vista.
 
 ![h:230](../../../resources/screenshots/platform_v2_en/13d_explore_module_menu.png)
 

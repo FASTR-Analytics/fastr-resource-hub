@@ -72,6 +72,10 @@ Décrivez le graphique en 1 à 3 phrases. Chiffres, tendances, comparaisons. **P
 
 Le « et alors ». **Quelle action cela appellerait-il ?** Soyez précis. *« Visites de supervision dans 3 districts »* — pas *« améliorer la performance »*.
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 <h2 class="step-h"><span class="step-n">6</span><span>Ajouter à votre diapositive</span></h2>
 
 Ouvrez votre présentation depuis la page Produits et insérez le graphique sur une diapositive de contenu (sélectionnez le bloc, réglez son type sur **Visualisation**, puis **Insérer une visualisation → Visualisation existante…**). Placez votre texte en trois parties dans un deuxième bloc à côté. La présentation s'enregistre toute seule.

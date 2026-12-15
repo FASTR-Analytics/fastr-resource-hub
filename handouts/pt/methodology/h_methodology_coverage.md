@@ -94,7 +94,7 @@ As **setas verdes** avançam — cada uma aplica uma taxa demográfica padrão (
 
 Agora a parte fácil: **cobertura = contagem HMIS ÷ essa população**, para cada indicador, ano e área. Os inquéritos só acontecem de poucos em poucos anos, por isso entre eles o FASTR mantém o último valor do inquérito e desloca-o por quanto a cobertura HMIS se moveu — o inquérito define o **nível**, o HMIS a **direção**.
 
-![Estimativas de cobertura ao longo do tempo para um indicador: uma linha HMIS, pontos de inquérito e uma linha projetada w:100%](../../../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
+![Estimativas de cobertura ao longo do tempo para um indicador: uma linha HMIS, pontos de inquérito e uma linha projetada w:570](../../../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
 
 - **As linhas** — **cinzento** = cobertura HMIS (contagem ÷ população estimada), todos os anos, rotulada *Dados administrativos* na plataforma; **preto** = resultados reais de inquérito (MICS/DHS), rotulados *Estimativa baseada em inquéritos*; **vermelho** = o nível de inquérito projetado para a frente sobre a tendência HMIS onde não existe inquérito, rotulado *Estimativa projetada*
 - **Como ler** — onde a linha cinzenta do HMIS e os pontos pretos do inquérito ficam próximos, o denominador é sólido e a tendência é fiável; depois leia a direção — a subir, plana ou a escorregar

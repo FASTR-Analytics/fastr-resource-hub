@@ -21,7 +21,7 @@ footer: "FASTR · Relatório de perturbações"
 
 - ☐ O relatório base está construído e verificado
 - ☐ Sabe a quem se destina o relatório
-- ☐ A Prompt Library está aberta
+- ☐ A Biblioteca de prompts está aberta
 
 </aside>
 <div class="p1-main">
@@ -45,7 +45,7 @@ Tem o relatório base. Agora adeque-o ao seu público e acrescente as secções 
 
 <h2 class="step-h"><span class="step-n">2</span><span>Acrescentar secções extra com a IA</span></h2>
 
-Na Prompt Library, escolha uma ou ambas. A IA **acrescenta** a secção ao seu relatório.
+Na Biblioteca de prompts, escolha uma ou ambas. A IA **acrescenta** a secção ao seu relatório.
 
 - **Prompt 2 — Regional Disruptions Analysis** — um diapositivo por região, volume de serviços real vs esperado. *(Ver o recapitulativo de metodologia: Utilização de serviços.)*
 - **Prompt 3 — Data Quality Assessment** — um anexo de visualizações de AQD e interpretação. *(Ver o recapitulativo de metodologia: Avaliação da qualidade dos dados.)*

@@ -46,9 +46,9 @@ Na página **Produtos**, clique em **Novo** e depois em **Nova visualização**.
 
 <h2 class="step-h"><span class="step-n">2</span><span>Escolher a métrica</span></h2>
 
-A caixa de diálogo **Inserir visualização** tem três passos: **Métrica**, **Predefinições**, **Configurar**. A coluna da esquerda lista os módulos de análise pelo nome. Clique em **Indicator values** (valores dos indicadores), depois no cartão da métrica **Indicator value**, e escolha o nível geográfico **Nacional** no cartão. Clique em **Seguinte**.
+A caixa de diálogo **Inserir visualização** tem três passos: **Métrica**, **Predefinições**, **Configurar**. A coluna da esquerda lista os módulos de análise pelo nome. Clique em **Utilização dos serviços**, depois no cartão da métrica **Indicator value**, e escolha o nível geográfico **Nacional** no cartão. Clique em **Seguinte**.
 
-![h:300](../../../resources/screenshots/platform_v2_en/08b_new_viz_indicator_value.png)
+![h:240](../../../resources/screenshots/platform_v2_en/08b_new_viz_indicator_value.png)
 
 > Uma **métrica** é *o que se mede*. A métrica Indicator value contém a contagem mensal de todos os indicadores da instância. Uma **predefinição** é uma forma já pronta de desenhar uma métrica. Cada módulo agrupa as métricas que produz; **Resultados principais** mostra as mais usadas de todos os módulos.
 
@@ -56,7 +56,7 @@ A caixa de diálogo **Inserir visualização** tem três passos: **Métrica**, *
 
 A métrica Indicator value oferece uma predefinição, **Tabela de scorecard**, que não é o que pretende aqui. Clique em **Personalizado** e depois em **Seguinte**. No passo **Configurar**, escolha **Série temporal** e clique em **Inserir**.
 
-![h:220](../../../resources/screenshots/platform_v2_en/10_new_viz_configure.png)
+![h:170](../../../resources/screenshots/platform_v2_en/10_new_viz_configure.png)
 
 O gráfico abre no editor, com todos os indicadores desenhados ao longo do período completo.
 
@@ -68,14 +68,14 @@ O gráfico abre no editor, com todos os indicadores desenhados ao longo do perí
 
 O editor tem um separador **Dados** à esquerda e o gráfico à direita. Em **Filtro (subconjunto)**:
 
-- Marque **Indicador**. Aparece uma fila de etiquetas (ANC1, ANC4, BCG, …). Clique em **ANC1**. Só são desenhadas as etiquetas que selecionar.
+- Marque **Indicador**. Abre-se uma lista com pesquisa (ANC1, ANC4, BCG, …). Escolha **ANC1**. Só são desenhados os indicadores que selecionar.
 - Marque **Período**. A predefinição é *últimos 12 meses*; ajuste o cursor se quiser outra janela.
 
 O gráfico é redesenhado depois de cada alteração.
 
-![h:300](../../../resources/screenshots/platform_v2_en/11c_visualization_timeseries_anc1.png)
+![h:240](../../../resources/screenshots/platform_v2_en/11c_visualization_timeseries_anc1.png)
 
-> **Valores dos dados.** A métrica oferece também quatro etiquetas de valores de dados: não ajustado, ajustado para valores atípicos, ajustado para a completude, ambos. A predefinição é a contagem totalmente ajustada, a versão mais limpa dos dados do seu país. Deixe-a como está, a não ser que queira especificamente outro ajustamento.
+> **Valores dos dados.** A métrica oferece também quatro opções de valores de dados: não ajustado, ajustado para valores atípicos, ajustado para a completude, ambos. A predefinição é a contagem totalmente ajustada, a versão mais limpa dos dados do seu país. Deixe-a como está, a não ser que queira especificamente outro ajustamento.
 
 <h2 class="step-h"><span class="step-n">5</span><span>Dar-lhe um nome e verificar a pasta</span></h2>
 

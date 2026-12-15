@@ -33,9 +33,9 @@ No final, cada equipa deve ter um relatório de perturbações verificado e refi
 
 ## Conduzir a sessão
 
-**Preparação.** Confirme que cada equipa tem uma instância carregada e concluiu as atividades de prompting e de relatório manual. Tenha a Prompt Library aberta na conta de demonstração para mostrar a primeira execução ao vivo. Esta é a atividade mais longa da formação — planeie 3 a 4 horas e proteja-a de qualquer compressão.
+**Preparação.** Confirme que cada equipa tem uma instância carregada e concluiu as atividades de prompting e de relatório manual. Tenha a Biblioteca de prompts aberta na conta de demonstração para mostrar a primeira execução ao vivo. Esta é a atividade mais longa da formação — planeie 3 a 4 horas e proteja-a de qualquer compressão.
 
-**Como demonstrar.** Demonstre a primeira execução do prompt antes de as equipas começarem: abra a Prompt Library, corra o Prompt 1, e responda às perguntas da IA no ecrã. Depois deixe as equipas trabalhar. A geração demora 5–10 minutos por construção, por isso integre a discussão da lista de verificação nesse tempo de espera em vez de deixar a sala parada.
+**Como demonstrar.** Demonstre a primeira execução do prompt antes de as equipas começarem: abra a Biblioteca de prompts, corra o Prompt 1, e responda às perguntas da IA no ecrã. Depois deixe as equipas trabalhar. A geração demora 5–10 minutos por construção, por isso integre a discussão da lista de verificação nesse tempo de espera em vez de deixar a sala parada.
 
 **Agrupamento.** As equipas trabalham em pequenos grupos com um **condutor** no teclado e os restantes em revisão. Rode o condutor entre secções, se o tempo permitir, para mais de uma pessoa praticar os prompts.
 
@@ -65,6 +65,10 @@ No final, cada equipa deve ter um relatório de perturbações verificado e refi
 - Todo o grupo a falar por cima do condutor — uma pessoa escreve as respostas acordadas.
 - Equipas a abrir a biblioteca de prompts sem preparação. Peça a cada equipa que acorde em voz alta país, período, agrupamentos de indicadores e público *antes* de abrir o prompt. Cinco minutos de acordo aqui poupam trinta minutos de regeneração mais tarde.
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 ### 2. Verificar o resultado · ~20 min · equipa
 
 **O que acontece.** Uma verificação em duas passagens antes de o relatório ser usado. **Passagem 1**: corra o **Prompt 5: Review slide deck** — a IA verifica a sua própria apresentação contra os dados (números, nomes de indicadores, hedging, consistência). **Passagem 2**: a equipa percorre a lista manual para o que só ela pode saber — se os agrupamentos fazem sentido, se uma perturbação é real ou explicada por um acontecimento local, se falta contexto local.
@@ -79,10 +83,6 @@ No final, cada equipa deve ter um relatório de perturbações verificado e refi
 - Equipas a parar depois do Prompt 5 — a passagem da IA só verifica a apresentação contra si própria. A passagem manual é que apanha o contexto local.
 - Equipas a confiar na IA por soar confiante — façam-nas ler as interpretações em voz alta e confrontar com o gráfico.
 
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
-
 ### 3. Refinar · ~40 min · equipa
 
 **O que acontece.** Formatação mais secções opcionais via Prompt 2 (regional) e Prompt 3 (qualidade dos dados): polir para o público, acrescentar as secções regional e/ou AQD, e verificar cada nova secção à medida que é acrescentada.
@@ -95,6 +95,10 @@ No final, cada equipa deve ter um relatório de perturbações verificado e refi
 
 **Atenção a.**
 - Equipas a acrescentar todas as secções «por segurança» — oriente-as para o que o público realmente precisa.
+
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 ### 4. Revisão por pares e apresentação · ~40 min · equipa ↔ equipa
 

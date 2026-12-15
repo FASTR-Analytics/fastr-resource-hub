@@ -46,9 +46,9 @@ On the **Products** page click **New**, then **New visualization**. The first di
 
 <h2 class="step-h"><span class="step-n">2</span><span>Pick the metric</span></h2>
 
-The **Insert visualization** dialog has three steps: **Metric**, **Presets**, **Configure**. The left column lists the analysis modules by name. Click **Indicator values**, then the metric card **Indicator value**, and choose the geographic level **National** on the card. Click **Next**.
+The **Insert visualization** dialog has three steps: **Metric**, **Presets**, **Configure**. The left column lists the analysis modules by name. Click **Service utilization**, then the metric card **Indicator value**, and choose the geographic level **National** on the card. Click **Next**.
 
-![h:300](../../../resources/screenshots/platform_v2_en/08b_new_viz_indicator_value.png)
+![h:240](../../../resources/screenshots/platform_v2_en/08b_new_viz_indicator_value.png)
 
 > A **metric** is *what is measured*. The Indicator value metric holds the monthly count of every indicator in the instance. A **preset** is one ready-made way to draw a metric. Each module groups the metrics it produces; **Primary results** shows the most used ones across modules.
 
@@ -56,7 +56,7 @@ The **Insert visualization** dialog has three steps: **Metric**, **Presets**, **
 
 The Indicator value metric offers one preset, **Scorecard table**, which is not what you want here. Click **Custom**, then **Next**. On the **Configure** step choose **Time series** and click **Insert**.
 
-![h:220](../../../resources/screenshots/platform_v2_en/10_new_viz_configure.png)
+![h:170](../../../resources/screenshots/platform_v2_en/10_new_viz_configure.png)
 
 The chart opens in the editor, with every indicator drawn over the full period.
 
@@ -68,14 +68,14 @@ The chart opens in the editor, with every indicator drawn over the full period.
 
 The editor has a **Data** tab on the left and the chart on the right. In **Filter (subset)**:
 
-- Tick **Indicator**. A row of chips appears (ANC1, ANC4, BCG, …). Click **ANC1**. Only the chips you select are drawn.
+- Tick **Indicator**. A searchable list opens (ANC1, ANC4, BCG, …). Pick **ANC1**. Only the indicators you select are drawn.
 - Tick **Time period**. The default is *last 12 months*; adjust the slider if you want a different window.
 
 The chart redraws after each change.
 
-![h:300](../../../resources/screenshots/platform_v2_en/11c_visualization_timeseries_anc1.png)
+![h:240](../../../resources/screenshots/platform_v2_en/11c_visualization_timeseries_anc1.png)
 
-> **Data values.** The metric also offers four data value chips: unadjusted, adjusted for outliers, adjusted for completeness, both. The default is the fully adjusted count, the cleaner version of your country's data. Leave it unless you specifically want another adjustment.
+> **Data values.** The metric also offers four data value options: unadjusted, adjusted for outliers, adjusted for completeness, both. The default is the fully adjusted count, the cleaner version of your country's data. Leave it unless you specifically want another adjustment.
 
 <h2 class="step-h"><span class="step-n">5</span><span>Name it and check the folder</span></h2>
 

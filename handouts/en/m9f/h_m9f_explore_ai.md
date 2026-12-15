@@ -20,7 +20,7 @@ footer: "FASTR · Prompting techniques"
 <p class="sb-label">Before you start</p>
 
 - ☐ You've worked through **Build a clear prompt**
-- ☐ The AI Assistant panel is open in your country's project
+- ☐ The AI Assistant panel is open
 
 <p class="sb-label">Why it matters</p>
 

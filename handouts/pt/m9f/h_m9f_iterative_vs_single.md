@@ -20,7 +20,7 @@ footer: "FASTR · Técnicas de prompting"
 <p class="sb-label">Antes de começar</p>
 
 - ☐ Trabalhou **Escrever um prompt claro** e **Explorar com o Assistente de IA**
-- ☐ O Assistente de IA está aberto no projeto do seu país
+- ☐ Uma apresentação de treino está aberta, com o painel do Assistente de IA ao lado
 
 <p class="sb-label">Porque é importante</p>
 

@@ -110,4 +110,4 @@ A página de Dados HMIS mostra agora os seus indicadores num gráfico, com valor
 
 ## O que se segue
 
-Último passo: **Verificar e explorar** — confirmar que está tudo em ordem e aprender a navegar nos seus dados. Depois, um administrador **gera um pacote de resultados** para que os projetos usem os novos dados.
+Último passo: **Verificar e explorar** — confirmar que está tudo em ordem e aprender a navegar nos seus dados. Depois, um administrador **gera um pacote de resultados** para que as apresentações, os relatórios e as visualizações usem os novos dados.

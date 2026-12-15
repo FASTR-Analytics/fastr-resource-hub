@@ -36,7 +36,7 @@ Pedir ao assistente de IA que construa o mesmo tipo de gráfico que acabou de co
 
 <h2 class="step-h"><span class="step-n">1</span><span>Começar de uma visualização em branco</span></h2>
 
-Na página **Produtos**, clique em **Novo → Nova visualização**, mantenha o pacote fixado e **Todos os dados**, e clique em **Seguinte**. Escolha qualquer métrica e predefinição para ter um editor aberto (por exemplo **Indicator values** (valores dos indicadores) **→ Indicator value → Tabela de scorecard → Inserir**). O que escolher não importa: a IA vai alterá-lo.
+Na página **Produtos**, clique em **Novo → Nova visualização**, mantenha o pacote fixado e **Todos os dados**, e clique em **Seguinte**. Escolha qualquer métrica e predefinição para ter um editor aberto (por exemplo **Utilização dos serviços** **→ Indicator value → Tabela de scorecard → Inserir**). O que escolher não importa: a IA vai alterá-lo.
 
 Mude-lhe o nome logo (clique no título) para a reconhecer na lista: *Teste de IA, ANC1*.
 
@@ -59,6 +59,10 @@ A IA lê o editor da figura, consulta as métricas, recolhe os dados, atualiza a
 
 > **A IA edita a visualização que tem aberta, e as edições guardam-se em direto.** É por isso que começa de uma em branco. Se lhe pedir para alterar o gráfico de um colega, altera o gráfico do colega. Use primeiro **⋮ → Duplicar** na página Produtos quando quiser manter o original.
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 <h2 class="step-h"><span class="step-n">3</span><span>Verificar o que ela fez</span></h2>
 
 Leia a resposta face ao que pediu:
@@ -68,10 +72,6 @@ Leia a resposta face ao que pediu:
 - Que **valores dos dados** usou? A métrica expõe o não ajustado, o ajustado para valores atípicos, o ajustado para a completude e ambos. Se a resposta não o disser, pergunte.
 
 Abra o separador **Dados** à esquerda: os filtros e as opções de apresentação que ela definiu estão lá, exatamente como se os tivesse clicado.
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 <h2 class="step-h"><span class="step-n">4</span><span>Iterar</span></h2>
 

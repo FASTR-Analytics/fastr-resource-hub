@@ -59,6 +59,10 @@ L'IA lit l'éditeur de la figure, recherche les métriques, récupère les donn�
 
 > **L'IA modifie la visualisation que vous avez ouverte, et les modifications s'enregistrent en direct.** C'est pour cela que vous partez d'une visualisation vierge. Si vous lui demandez de modifier le graphique d'un collègue, vous modifiez le graphique du collègue. Utilisez d'abord **⋮ → Dupliquer** sur la page Produits quand vous voulez garder l'original.
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 <h2 class="step-h"><span class="step-n">3</span><span>Vérifier ce qu'elle a fait</span></h2>
 
 Relisez sa réponse à la lumière de ce que vous avez demandé :
@@ -68,10 +72,6 @@ Relisez sa réponse à la lumière de ce que vous avez demandé :
 - Quelles **valeurs des données** a-t-elle utilisées ? La métrique propose non ajustée, ajustée pour les valeurs aberrantes, ajustée pour la complétude, et les deux. Si la réponse ne le dit pas, demandez-le.
 
 Ouvrez l'onglet **Données** à gauche : les filtres et les réglages d'affichage qu'elle a définis s'y trouvent, exactement comme si vous les aviez cliqués.
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 <h2 class="step-h"><span class="step-n">4</span><span>Itérer</span></h2>
 

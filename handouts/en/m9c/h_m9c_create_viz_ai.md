@@ -36,7 +36,7 @@ Get the AI assistant to build the same kind of chart you just built by hand, by 
 
 <h2 class="step-h"><span class="step-n">1</span><span>Start from a blank visualization</span></h2>
 
-On the **Products** page click **New → New visualization**, keep the pinned package and **All data**, click **Next**. Pick any metric and preset to get an editor open (for example **Indicator values → Indicator value → Scorecard table → Insert**). What you pick does not matter: the AI will change it.
+On the **Products** page click **New → New visualization**, keep the pinned package and **All data**, click **Next**. Pick any metric and preset to get an editor open (for example **Service utilization → Indicator value → Scorecard table → Insert**). What you pick does not matter: the AI will change it.
 
 Rename it right away (click the title) so you recognize it in the list: *AI test, ANC1*.
 
@@ -59,6 +59,10 @@ The AI reads the figure editor, looks up the metrics, fetches the data, updates 
 
 > **The AI edits the visualization you have open, and edits save live.** That is why you start from a blank one. If you ask it to change a colleague's chart, you change the colleague's chart. Use **⋮ → Duplicate** on the Products page first when you want to keep the original.
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 <h2 class="step-h"><span class="step-n">3</span><span>Check what it did</span></h2>
 
 Read its answer against what you asked:
@@ -68,10 +72,6 @@ Read its answer against what you asked:
 - Which **data values** did it use? The metric exposes unadjusted, outlier-adjusted, completeness-adjusted and both. If the answer does not say, ask.
 
 Open the **Data** tab on the left: the filters and display settings it set are there, exactly as if you had clicked them.
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 <h2 class="step-h"><span class="step-n">4</span><span>Iterate</span></h2>
 

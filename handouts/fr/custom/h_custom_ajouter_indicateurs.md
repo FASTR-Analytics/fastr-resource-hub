@@ -45,7 +45,7 @@ Ensuite, deux gestes de plus pour que les chiffres arrivent dans les analyses : 
 
 <h2 class="step-h"><span class="step-n">1</span><span>Ouvrir la liste des indicateurs</span></h2>
 
-1. Cliquez sur **Données** dans la barre du haut.
+1. Cliquez sur **Données** dans le menu de gauche.
 2. Dans la section **SNIS**, cliquez sur la carte **Indicateurs**.
 
 ![w:470](../../../resources/screenshots/indicateurs_v2/01_donnees_indicateurs.png)
@@ -141,7 +141,7 @@ Dans DHIS2, un même élément est souvent découpé en sous-groupes. Ces décou
 4. Écrivez la **formule** avec les ID des autres indicateurs et `+ - * /`, par exemple `anc4 / anc1`. Les boutons **Insérer un indicateur** et **Insérer une population** écrivent les ID à votre place.
 5. Choisissez le **format** : **Pourcentage** pour un taux de 0 à 100 %.
 6. Cliquez sur **Sauvegarder**.
-7. À l'étape 5, cochez le module **Valeurs des indicateurs** : c'est lui qui calcule les taux.
+7. À l'étape 5, cochez le module **Utilisation des services** : c'est lui qui calcule les taux.
 
 ![w:400](../../../resources/screenshots/indicateurs_v2/07_creer_calcule.png)
 
@@ -165,11 +165,11 @@ Créer l'indicateur ne télécharge **aucun chiffre**. FASTR sait maintenant qu'
    ![w:330](../../../resources/screenshots/indicateurs_v2/06_actions_groupees.png)
 3. **Heure** : choisissez **Maintenant**, puis **Suivant**.
 
-   ![h:130](../../../resources/screenshots/dhis2_import_v2/06_wizard_heure.png)
+   ![h:130](../../../resources/screenshots/update_data_v2_fr/06_time.png)
 
 4. **Configuration** : réglez la **plage de périodes** avec les deux curseurs. Prenez la **même période que vos autres indicateurs**, sinon les graphiques comparatifs auront des trous. Puis **Suivant**.
 
-   ![h:140](../../../resources/screenshots/dhis2_import_v2/07_wizard_periode.png)
+   ![h:140](../../../resources/screenshots/update_data_v2_fr/08_config_set.png)
 
 5. **Vérifier et lancer** : cliquez sur **Démarrer l'importation**.
 
@@ -181,9 +181,9 @@ L'importation tourne sur le serveur. Suivez-la sous **Données** → **SNIS** �
 
 <h2 class="step-h"><span class="step-n">5</span><span>Générer un paquet de résultats</span></h2>
 
-Les projets ne lisent jamais la base directement. Ils lisent un **paquet de résultats**, c'est-à-dire les analyses déjà calculées. Tant qu'aucun nouveau paquet n'est généré, les nouveaux indicateurs restent invisibles dans les projets.
+Les présentations, les rapports et les visualisations ne lisent jamais la base directement. Ils lisent un **paquet de résultats**, c'est-à-dire les analyses déjà calculées. Tant qu'ils n'utilisent pas un nouveau paquet, les nouveaux indicateurs y restent invisibles.
 
-1. Cliquez sur **Résultats** dans la barre du haut, puis sur **Générer un nouveau paquet de résultats**.
+1. Cliquez sur **Résultats** dans le menu de gauche, puis sur **Générer un nouveau paquet de résultats**.
 2. **Données** : cochez **Données HMIS**. Puis **Suivant**.
 3. **Modules** : cochez les modules à exécuter (voir ci-dessous). Puis **Suivant**.
 
@@ -192,7 +192,7 @@ Les projets ne lisent jamais la base directement. Ils lisent un **paquet de rés
 | Module | Quand le cocher |
 |---|---|
 | **Évaluation de la qualité des données** et **Ajustements** | Toujours. FASTR les coche tout seul dès qu’un module qui en dépend est coché. |
-| **Valeurs des indicateurs** | **Dès que vous avez un indicateur Calculé** (un taux). C'est le module qui applique les formules. Sans lui, vos taux restent vides dans les projets. |
+| **Utilisation des services** | **Dès que vous avez un indicateur Calculé** (un taux). C'est le module qui applique les formules. Sans lui, vos taux restent vides. |
 | **Dénominateurs de couverture** et **Estimations de couverture** | Si votre instance les utilisait déjà dans le paquet précédent. |
 | **Détection des perturbations** | Optionnel, si votre instance l'utilisait déjà. |
 
@@ -202,17 +202,18 @@ Les modules grisés demandent des données que vous n'avez pas cochées à l'ét
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-![w:420](../../../resources/screenshots/indicateurs_v2/08_paquet_modules.png)
+![w:420](../../../resources/screenshots/update_data_v2_fr/13_gen_modules.png)
 
 > **Les réglages des modules ne se font pas ici.** Les paramètres de chaque module (paires de cohérence, niveau administratif, variable de comptage…) sont enregistrés dans **Paramètres par défaut des modules**, sur la page **Résultats**. Le paquet les utilise tels quels. Ne les modifiez pas sans l'équipe FASTR.
 
-4. **Confirmer et lancer** : sous **Rattacher aux projets**, cochez les projets qui doivent voir les nouveaux indicateurs. Cliquez sur **Lancer la génération**.
+4. **Confirmer et lancer** : donnez un nom clair au paquet (20 caractères au maximum). Cliquez sur **Lancer la génération**.
 
-   ![h:170](../../../resources/screenshots/dhis2_import_v2/12_generer_confirmer.png)
+   ![h:170](../../../resources/screenshots/update_data_v2_fr/14_gen_confirm.png)
 
-Dès que la génération réussit, les projets cochés basculent sur le nouveau paquet. Vos indicateurs apparaissent dans leurs listes.
+5. Quand le statut est **Prêt**, ouvrez le paquet, regardez les résultats, puis cliquez sur **Épingler**.
+6. Pour chaque produit qui doit montrer les nouveaux indicateurs : ouvrez-le, cliquez sur l'étiquette du paquet en haut, choisissez le nouveau paquet, puis **Sauvegarder**. Dans une présentation ou un rapport, cliquez ensuite sur **Mettre à jour toutes les visualisations**.
 
-> **Le réglage qui simplifie tout.** Sur la page **Résultats**, **épinglez** le paquet de référence, et dans chaque projet cochez **« Toujours utiliser le paquet épinglé de l'instance »**. La routine devient : importer, générer, épingler.
+> **Épingler ne déplace pas les produits existants.** Les nouveaux produits utiliseront le paquet épinglé. Une présentation, un rapport ou une visualisation qui existe déjà garde son ancien paquet, et ses anciens chiffres, jusqu'à ce que vous le changiez.
 
 ---
 
@@ -224,7 +225,7 @@ Dès que la génération réussit, les projets cochés basculent sur le nouveau 
 |---|---|---|
 | 1 à 3. Ajouter l'indicateur | Données → Indicateurs → Ajouter depuis DHIS2 | Crée la ligne, aucune donnée |
 | 4. Télécharger les données | Cocher les indicateurs → Importer les données HMIS depuis DHIS2 | Remplit la base de l'instance |
-| 5. Générer un paquet | Résultats → Générer un nouveau paquet | Recalcule les analyses ; les projets basculent |
+| 5. Générer un paquet | Résultats → Générer un nouveau paquet, puis l'épingler et y passer vos produits | Recalcule les analyses et les montre dans vos produits |
 
 ## Si ça ne marche pas
 
@@ -232,7 +233,7 @@ Dès que la génération réussit, les projets cochés basculent sur le nouveau 
 - **L'élément est grisé « Ne peut pas être ajouté ».** FASTR n'accepte que les éléments mensuels de type dénombrement. Choisissez un autre élément ou demandez à l'administrateur DHIS2.
 - **« Déjà ajouté sous … »** L'élément existe déjà dans FASTR sous cet ID. Rien à faire : utilisez l'indicateur existant.
 - **L'ID est refusé.** Il contient un accent, un espace, une virgule ou un crochet, ou c'est un mot réservé. Gardez minuscules, chiffres et tirets bas.
-- **L'indicateur n'apparaît pas dans le projet.** Reprenez le tableau de bas en haut : le projet est-il sur le nouveau paquet ? L'importation est-elle terminée ? L'indicateur est-il **Inclus** dans l'analyse ?
+- **L'indicateur n'apparaît pas dans votre produit.** Reprenez le tableau de bas en haut : le produit est-il sur le nouveau paquet ? L'importation est-elle terminée ? L'indicateur est-il **Inclus** dans l'analyse ?
 
 ---
 

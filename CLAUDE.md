@@ -21,7 +21,7 @@ etc.), always do this **before** you write anything:
      - `m003/` — Module 3: Service Utilization & Disruption Detection
      - `m005/` — Module 5: Denominator calculation (Part 1 of coverage)
      - `m006/` — Module 6: Coverage Estimation (Part 2 of coverage)
-     - The platform shows modules by **label only** (Indicator values, Data
+     - The platform shows modules by **label only** (Service utilization, Data
        quality assessment, Data quality adjustments, Disruption detection,
        Coverage denominators, Coverage estimates); users never see a number.
        Use the label in user-facing text, and the `m0NN` id only in

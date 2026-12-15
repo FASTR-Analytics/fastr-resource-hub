@@ -123,7 +123,7 @@ Uma orientação curta à Plataforma de Análise FASTR, o suficiente para que os
 - **Fazer:** Mostre a página **Produtos** tal como abre depois do início de sessão. Expanda uma pasta e aponte para as colunas Tipo, Pacote e Âmbito.
 - **Dizer:** *«Esta é a instância FASTR do seu país. Está tudo nesta única página: todas as apresentações, relatórios e gráficos que a equipa criou, em pastas. Não há nada para instalar.»*
 
-![Página Produtos com as pastas expandidas h:280](../../../resources/screenshots/platform_v2_en/01_home_products.png)
+![Página Produtos com as pastas expandidas h:235](../../../resources/screenshots/platform_v2_en/01_home_products.png)
 
 - **Atenção a:** «Isto é o mesmo que o DHIS2?» Resposta: *«Não. O FASTR lê a partir do DHIS2 e acrescenta a análise, os gráficos e os relatórios por cima.»*
 
@@ -148,18 +148,18 @@ Uma orientação curta à Plataforma de Análise FASTR, o suficiente para que os
 - **Fazer:** Volte atrás e abra a visualização guardada. Mostre o separador **Dados** à esquerda: métrica, tipo de apresentação, Filtro, Apresentação.
 - **Dizer:** *«Um gráfico também é um produto. Constrói-o uma vez, guarda-o na sua pasta, e coloca cópias dele em apresentações e relatórios.»*
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 ### Passo 5: O botão IA
 
 - **Fazer:** Dentro da visualização, aponte para o painel de IA à direita e não escreva nada.
 - **Dizer:** *«Existe um assistente de IA em todos os produtos. Ele lê os dados do produto que tem aberto, por isso pode construir e alterar gráficos e redigir texto. Há uma sessão inteira sobre isto mais tarde.»*
 
-![Editor de visualizações com o painel de IA h:280](../../../resources/screenshots/platform_v2_en/11_visualization_editor.png)
+![Editor de visualizações com o painel de IA h:230](../../../resources/screenshots/platform_v2_en/11_visualization_editor.png)
 
 - **Atenção a:** Não execute um prompt aqui. Guarde a curiosidade para a sessão de IA.
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 ### Perguntas comuns
 

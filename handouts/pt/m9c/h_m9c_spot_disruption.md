@@ -45,7 +45,7 @@ Criar o gráfico nacional de perturbações a partir do módulo Disruption detec
 
 Na página **Produtos**, clique em **Novo → Nova visualização**, mantenha o pacote fixado e **Todos os dados**, e clique em **Seguinte**. No passo Métrica, clique no módulo **Disruption detection** (deteção de perturbações), depois no cartão **Bayesian disruption detection — observed vs expected with 95% CI**, escolha o nível **Nacional**, e clique em **Seguinte**. Escolha a predefinição **Gráfico de perturbações com banda credível de 95%** e clique em **Inserir**.
 
-![Passo Métrica com Disruption detection selecionado h:230](../../../resources/screenshots/platform_v2_en/08_new_viz_module_metrics.png)
+![Passo Métrica com Disruption detection selecionado h:190](../../../resources/screenshots/platform_v2_en/08_new_viz_module_metrics.png)
 
 > Já foi construído por um colega? A página Produtos pode ter um. Abra-o e faça **⋮ → Duplicar**, para que os seus filtros não alterem os dele: as edições guardam-se em direto.
 
@@ -53,7 +53,7 @@ Na página **Produtos**, clique em **Novo → Nova visualização**, mantenha o 
 
 O gráfico abre com cada indicador-base num pequeno gráfico em grelha. Duas linhas pretas atravessam cada um: uma linha **contínua** para o **volume mensal observado**, e uma linha **tracejada** para o volume **esperado**, modelado a partir das unidades sanitárias que reportaram nesse mês. Uma **banda cinzenta** em torno da linha do esperado é o intervalo credível de 95%. Onde a linha observada desce **abaixo da banda**, a diferença é preenchida a **vermelho** (um défice); onde sobe **acima**, é preenchida a **verde** (um excedente). Dentro da banda é variação normal.
 
-![Gráfico de perturbações, todos os indicadores em grelha h:230](../../../resources/screenshots/platform_v2_en/11_visualization_editor.png)
+![Gráfico de perturbações, todos os indicadores em grelha h:190](../../../resources/screenshots/platform_v2_en/11_visualization_editor.png)
 
 ---
 
@@ -61,7 +61,7 @@ O gráfico abre com cada indicador-base num pequeno gráfico em grelha. Duas lin
 
 <h2 class="step-h"><span class="step-n">3</span><span>Filtrar a um indicador</span></h2>
 
-No separador **Dados** à esquerda, em **Filtro (subconjunto)**, marque **Indicador**. Surge uma lista de etiquetas de indicadores (ANC1, ANC4, BCG, parto, Penta1…). Clique numa etiqueta para manter apenas esse indicador; clique em mais para acrescentar outros.
+No separador **Dados** à esquerda, em **Filtro (subconjunto)**, marque **Indicador**. Abre-se uma lista com pesquisa (ANC1, ANC4, BCG, parto, Penta1…). Escolha um indicador para manter apenas esse; escolha mais para acrescentar outros.
 
 Quando só um indicador está selecionado, a grelha colapsa num gráfico único em tamanho real. Marque **Período** para restringir ainda mais a janela temporal.
 

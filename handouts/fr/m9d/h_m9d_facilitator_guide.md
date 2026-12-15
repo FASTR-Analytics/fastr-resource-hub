@@ -139,16 +139,16 @@ Une visite en direct de cinq minutes de l'éditeur de présentation. Les partici
 
 ![Éditeur de présentation avec une diapositive de contenu h:260](../../../resources/screenshots/platform_v2_fr/20b_deck_editor.png)
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 ### Étape 2 : le bloc
 
 - **Faites :** Cliquez à l'intérieur du bloc vide. Montrez la barre d'outils qui apparaît : le menu déroulant **Texte**, **Mise en page**, **Modifier le texte**. Ouvrez le menu déroulant et choisissez **Visualisation**.
 - **Dites :** *« Une diapositive est faite de blocs. Cliquez sur l'un d'eux et sa barre d'outils apparaît. Ce menu déroulant dit ce que le bloc contient : du texte, une visualisation, ou une image. »*
 
 ![Menu déroulant de type de bloc h:220](../../../resources/screenshots/platform_v2_fr/23_block_type_menu.png)
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 ### Étape 3 : insérer un graphique enregistré
 
@@ -157,21 +157,21 @@ Une visite en direct de cinq minutes de l'éditeur de présentation. Les partici
 
 ![Sélecteur de visualisation existante h:220](../../../resources/screenshots/platform_v2_fr/26_insert_existing_picker.png)
 
+---
+
+<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
+
 ### Étape 4 : graphique et texte côte à côte
 
 - **Faites :** Le bloc du graphique étant sélectionné, **Mise en page → Ajouter → à droite**. Cliquez sur le nouveau bloc de texte, tapez un message à retenir en une ligne. Faites glisser le séparateur.
 - **Dites :** *« Deux blocs, graphique et message à retenir, c'est le modèle FASTR. Au-delà, cela va sur la diapositive suivante. »*
 
-![Menu Mise en page h:220](../../../resources/screenshots/platform_v2_fr/28_block_layout_menu.png)
+![Menu Mise en page h:180](../../../resources/screenshots/platform_v2_fr/28_block_layout_menu.png)
 
 ### Étape 5 : titre et c'est fini
 
 - **Faites :** Cliquez sur l'en-tête de la diapositive et tapez un titre qui énonce le constat. Ouvrez **Insérer** pour montrer le sous-titre, la date et le pied de page facultatifs.
 - **Dites :** *« Le titre est le message. Et vous avez terminé : rien à enregistrer. »*
-
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
 ### Questions fréquentes
 

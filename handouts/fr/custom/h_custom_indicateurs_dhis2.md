@@ -41,7 +41,7 @@ Ajouter un indicateur, c'est donc : **le chercher** dans DHIS2, **lui donner un 
 
 <h2 class="step-h"><span class="step-n">1</span><span>Ouvrir la liste des indicateurs</span></h2>
 
-1. Cliquez sur **Données** dans la barre du haut.
+1. Cliquez sur **Données** dans le menu de gauche.
 2. Dans la section **SNIS**, cliquez sur la carte **Indicateurs**.
 
 ![w:470](../../../resources/screenshots/indicateurs_v2/01_donnees_indicateurs.png)
@@ -211,7 +211,7 @@ Utile pour vérifier que vous avez bien ajouté le bon élément : le nom qui s'
 4. Écrivez la **formule** avec les ID des autres indicateurs et `+ - * /`, par exemple `anc4 / anc1`. Les boutons **Insérer un indicateur** et **Insérer une population** écrivent les ID à votre place.
 5. Choisissez le **format** : **Pourcentage** pour un taux de 0 à 100 %.
 6. Cliquez sur **Sauvegarder**.
-7. À l'étape 5, cochez le module **Valeurs des indicateurs** : c'est lui qui calcule les taux.
+7. À l'étape 5, cochez le module **Utilisation des services** : c'est lui qui calcule les taux.
 
 ![w:400](../../../resources/screenshots/indicateurs_v2/07_creer_calcule.png)
 
@@ -233,17 +233,17 @@ Créer un indicateur ne récupère **aucune donnée**. Vous n'avez posé qu'une 
 
 Il reste deux gestes, et l'ordre compte.
 
-## Comprendre : l'instance, le paquet, les projets
+## Comprendre : l'instance, le paquet, les produits
 
 FASTR range les données à trois niveaux.
 
 - L'**instance** (Madagascar) contient **la base centrale**. C'est là qu'arrivent les données téléchargées depuis DHIS2. Il y en a une seule.
 - Le **paquet de résultats** est un ensemble d'analyses **déjà calculées** sur ces données, généré au niveau de l'instance.
-- Chaque **projet** lit ses chiffres dans **le paquet qu'on lui a rattaché**. Un projet ne lit jamais la base centrale en direct.
+- Chaque **produit** (présentation, rapport ou visualisation) lit ses chiffres dans **un paquet**. Un produit ne lit jamais la base centrale en direct.
 
-> **L'analogie :** l'instance est l'entrepôt, le projet est votre étagère. Une livraison arrive à l'entrepôt, mais votre étagère ne se remplit pas toute seule. L'entrepôt prépare un **carton complet** (le paquet), et votre étagère reçoit ce carton.
+> **L'analogie :** l'instance est l'entrepôt, le produit est votre étagère. Une livraison arrive à l'entrepôt, mais votre étagère ne se remplit pas toute seule. L'entrepôt prépare un **carton complet** (le paquet), et vous le placez sur votre étagère.
 
-La conséquence pratique : **tout ce que vous changez au niveau de l'instance reste invisible dans les projets** jusqu'à ce qu'un **nouveau paquet de résultats** soit généré et rattaché. Vos quatre nouveaux indicateurs ne font pas exception.
+La conséquence pratique : **tout ce que vous changez dans les données reste invisible dans vos produits** jusqu'à ce qu'un **nouveau paquet de résultats** soit généré et que vos produits l'utilisent. Vos quatre nouveaux indicateurs ne font pas exception.
 
 ---
 
@@ -257,11 +257,11 @@ La conséquence pratique : **tout ce que vous changez au niveau de l'instance re
    ![w:240](../../../resources/screenshots/indicateurs_v2/06_actions_groupees.png)
 3. **Heure** : choisissez **Maintenant** pour lancer l'importation tout de suite, puis **Suivant**.
 
-   ![h:95](../../../resources/screenshots/dhis2_import_v2/06_wizard_heure.png)
+   ![h:95](../../../resources/screenshots/update_data_v2_fr/06_time.png)
 
 4. **Configuration** : réglez la **plage de périodes** avec les deux curseurs, la fenêtre de mois à télécharger. Puis **Suivant**.
 
-   ![h:120](../../../resources/screenshots/dhis2_import_v2/07_wizard_periode.png)
+   ![h:120](../../../resources/screenshots/update_data_v2_fr/08_config_set.png)
 
 5. **Vérifier et lancer** : relisez le récapitulatif, puis cliquez sur **Démarrer l'importation**.
 
@@ -273,22 +273,22 @@ L'importation tourne sur le serveur. Selon la période et le nombre d'indicateur
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-<h2 class="step-h"><span class="step-n">5</span><span>Générer un paquet de résultats et le rattacher</span></h2>
+<h2 class="step-h"><span class="step-n">5</span><span>Générer un paquet de résultats et l'utiliser</span></h2>
 
 Les données sont maintenant dans la base centrale, mais aucune analyse ne s'est recalculée. C'est le rôle du paquet.
 
-1. Cliquez sur **Résultats** dans la barre du haut. La page **Paquets de résultats** liste les paquets existants, avec la date de chacun et les projets qui l'utilisent.
+1. Cliquez sur **Résultats** dans le menu de gauche. La page **Paquets de résultats** liste les paquets existants, avec la date de chacun et le nombre de produits qui l'utilisent.
 
-   ![h:160](../../../resources/screenshots/dhis2_import_v2/09_resultats.png)
+   ![h:160](../../../resources/screenshots/update_data_v2_fr/11_results.png)
 
 2. Cliquez sur **Générer un nouveau paquet de résultats**. L'assistant compte trois étapes.
 3. **Données** : cochez **Données HMIS**. Puis **Suivant**.
 
-   ![h:140](../../../resources/screenshots/dhis2_import_v2/10_generer_donnees.png)
+   ![h:140](../../../resources/screenshots/update_data_v2_fr/12_gen_data.png)
 
 4. **Modules** : cochez les modules à exécuter. Si un module en nécessite un autre, FASTR l'ajoute tout seul. Puis **Suivant**.
 
-   ![w:380](../../../resources/screenshots/indicateurs_v2/08_paquet_modules.png)
+   ![w:380](../../../resources/screenshots/update_data_v2_fr/13_gen_modules.png)
 
 ---
 
@@ -299,7 +299,7 @@ Les données sont maintenant dans la base centrale, mais aucune analyse ne s'est
 | Module | Quand le cocher |
 |---|---|
 | **Évaluation de la qualité des données** et **Ajustements** | Toujours. FASTR les coche tout seul dès qu’un module qui en dépend est coché. |
-| **Valeurs des indicateurs** | **Dès que vous avez un indicateur Calculé** (un taux). C'est le module qui applique les formules. Sans lui, vos taux restent vides dans les projets. |
+| **Utilisation des services** | **Dès que vous avez un indicateur Calculé** (un taux). C'est le module qui applique les formules. Sans lui, vos taux restent vides. |
 | **Dénominateurs de couverture** et **Estimations de couverture** | Si votre instance les utilisait déjà dans le paquet précédent. |
 | **Détection des perturbations** | Optionnel, si votre instance l'utilisait déjà. |
 
@@ -311,19 +311,21 @@ Les modules grisés demandent des données que vous n'avez pas cochées à l'ét
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-5. **Confirmer et lancer** : gardez le libellé proposé, ou nommez le paquet plus clairement. Sous **Rattacher aux projets**, **cochez les projets qui doivent voir les nouveaux indicateurs**, pour nous **Données SRMNIA-N**. Cliquez sur **Lancer la génération**.
+5. **Confirmer et lancer** : donnez un nom clair au paquet (20 caractères au maximum). Cliquez sur **Lancer la génération**.
 
-   ![h:190](../../../resources/screenshots/dhis2_import_v2/12_generer_confirmer.png)
+   ![h:190](../../../resources/screenshots/update_data_v2_fr/14_gen_confirm.png)
 
-La génération tourne en arrière-plan ; la progression s'affiche sur la page Paquets de résultats. Dès qu'elle réussit, les projets cochés basculent sur le nouveau paquet, vos quatre indicateurs compris.
+La génération tourne en arrière-plan ; la progression s'affiche sur la page Paquets de résultats.
 
-## Vérifier que le projet a bien basculé
+6. Quand le statut est **Prêt**, ouvrez le paquet, regardez les résultats, puis cliquez sur **Épingler**.
 
-Ouvrez le projet et allez dans son onglet **Paquet de résultats** : le nom du paquet utilisé et sa date de génération s'affichent. Vos nouveaux indicateurs apparaissent maintenant dans les listes du projet.
+## Passer vos produits au nouveau paquet
 
-![h:160](../../../resources/screenshots/dhis2_import_v2/13_projet_paquet.png)
+Ouvrez une présentation, un rapport ou une visualisation. Cliquez sur l'étiquette du paquet en haut, choisissez le nouveau paquet, puis **Sauvegarder**. Dans une présentation ou un rapport, cliquez ensuite sur **Mettre à jour toutes les visualisations**.
 
-> **Un projet oublié ?** Ouvrez-le, onglet **Paquet de résultats**, choisissez le nouveau paquet et cliquez sur **Utiliser ce paquet**. Et le réglage qui simplifie tout : sur la page **Résultats**, **épinglez** le paquet de référence, puis cochez dans chaque projet **« Toujours utiliser le paquet épinglé de l'instance »**. La routine devient : importer, générer, épingler.
+![h:160](../../../resources/screenshots/update_data_v2_fr/19_pkg_chosen.png)
+
+> **Épingler ne déplace pas les produits existants.** Les nouveaux produits utiliseront le paquet épinglé. Une présentation, un rapport ou une visualisation qui existe déjà garde son ancien paquet, et ses anciens chiffres, jusqu'à ce que vous le changiez.
 
 ---
 
@@ -335,6 +337,6 @@ Ouvrez le projet et allez dans son onglet **Paquet de résultats** : le nom du p
 |---|---|---|
 | 1 à 3. Ajouter l'indicateur | Données → SNIS → Indicateurs → Ajouter depuis DHIS2 | Crée la ligne, aucune donnée |
 | 4. Télécharger les données | Cocher les indicateurs → Importer les données HMIS depuis DHIS2 | Remplit la base centrale |
-| 5. Générer un paquet et le rattacher | Résultats → Générer un nouveau paquet | Recalcule les analyses ; les projets basculent |
+| 5. Générer un paquet et l'utiliser | Résultats → Générer un nouveau paquet, puis l'épingler et y passer vos produits | Recalcule les analyses et les montre dans vos produits |
 
-Si un chiffre manque à l'arrivée, reprenez ce tableau de bas en haut : le projet est-il sur le bon paquet, la donnée est-elle dans l'instance, l'indicateur porte-t-il bien son code DHIS2 dans la colonne **Défini par** ?
+Si un chiffre manque à l'arrivée, reprenez ce tableau de bas en haut : le produit est-il sur le bon paquet, la donnée est-elle dans l'instance, l'indicateur porte-t-il bien son code DHIS2 dans la colonne **Défini par** ?

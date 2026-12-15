@@ -80,7 +80,7 @@ Ce module apprend aux participants à lire un graphique et à dire ce qu'il sign
 **À surveiller.**
 - Confondre **filtrer** (choisir ce qu'on affiche) et **désagréger** (décomposer un total en ses parties) — la distinction sous-tend chaque graphique.
 - S'attendre à un bouton d'enregistrement. Il n'y en a pas : le titre en haut permet de renommer, **Historique** de restaurer, et **Dupliquer** sur la page Produits est la façon de garder un original.
-- Choisir le préréglage Tableau de bord de la métrique Valeur de l'indicateur et se demander où est la courbe : pour une tendance, il leur faut **Personnalisé → Série temporelle**.
+- Choisir le préréglage Tableau de bord : pour une tendance, il faut **Personnalisé → Série temporelle**.
 
 ---
 

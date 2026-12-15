@@ -19,7 +19,7 @@ footer: "FASTR · Relatório de perturbações"
 
 <p class="sb-label">Antes de começar</p>
 
-- ☐ Tem sessão iniciada e está no projeto do seu país
+- ☐ Tem sessão iniciada e está na página **Produtos**
 - ☐ Já construiu um relatório à mão uma vez (a atividade anterior)
 - ☐ Um membro da equipa é o **condutor** (escreve na conversa)
 
@@ -36,7 +36,7 @@ Da última vez fê-lo à mão. Agora vai ter o **Assistente de IA** a construir 
 
 <h2 class="step-h"><span class="step-n">1</span><span>Criar a apresentação</span></h2>
 
-Abra o separador **Slide decks** → **+ Create slide deck** → dê-lhe um nome (ex.: *Relatório de perturbações — {país}*). Esta apresentação vazia é onde a IA vai escrever.
+Na página **Produtos**, clique em **Novo** e depois em **Nova apresentação**. Dê-lhe um nome (ex.: *Relatório de perturbações — {país}*), escolha a sua pasta, mantenha o pacote fixado e **Todos os dados**, e clique em **Criar**. Mantenha o tema predefinido e aplique-o. Esta apresentação vazia é onde a IA vai escrever.
 
 </div>
 </div>
@@ -47,9 +47,9 @@ Abra o separador **Slide decks** → **+ Create slide deck** → dê-lhe um nome
 
 <h2 class="step-h"><span class="step-n">2</span><span>Abrir o Assistente de IA e escolher o prompt</span></h2>
 
-Abra o **AI Assistant**. Se já estiver numa conversa, inicie uma **nova**.
+Na apresentação, abra o painel de IA com o botão **IA** à direita. Se já estiver numa conversa, abra o menu **⋮** e escolha **Nova conversa**.
 
-Abra a **Prompt Library**, desça até ao fim, e escolha o prompt para o seu caso:
+Abra de novo o menu **⋮**, escolha **Biblioteca de prompts**, desça até ao fim, e escolha o prompt para o seu caso:
 
 - **Prompt 1 — FASTR Disruptions Report** — nível nacional
 - **Prompt 4 — Subnational Disruptions Report** — por região / distrito
@@ -60,7 +60,7 @@ O texto do prompt aparece no campo de entrada. Leia-o.
 
 <h2 class="step-h"><span class="step-n">3</span><span>Corrê-lo e responder às perguntas da IA</span></h2>
 
-Clique em **Run in current chat**. Antes de construir seja o que for, a IA faz algumas perguntas ao condutor — escreva as respostas na conversa:
+Clique em **Executar na conversa atual**. Antes de construir seja o que for, a IA faz algumas perguntas ao condutor — escreva as respostas na conversa:
 
 - **Período de análise** — data de início e fim (ex.: *janeiro de 2023 a setembro de 2025*)
 - **Subtítulo da capa** — escolha um que ela ofereça (ex.: *3.º tri 2025*) ou escreva o seu

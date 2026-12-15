@@ -46,9 +46,9 @@ Sur la page **Produits**, cliquez sur **Nouveau**, puis sur **Nouvelle visualisa
 
 <h2 class="step-h"><span class="step-n">2</span><span>Choisir l'indicateur</span></h2>
 
-La boîte de dialogue **Insérer une visualisation** comporte trois étapes : **Métrique**, **Préréglages**, **Configurer**. La colonne de gauche liste les modules d'analyse par leur nom. Cliquez sur **Utilisation des services** (Valeurs des indicateurs), puis sur la carte de métrique **Valeur de l'indicateur**, et choisissez le niveau géographique **National** sur la carte. Cliquez sur **Suivant**.
+La boîte de dialogue **Insérer une visualisation** comporte trois étapes : **Métrique**, **Préréglages**, **Configurer**. La colonne de gauche liste les modules d'analyse par leur nom. Cliquez sur **Utilisation des services**, puis sur la carte de métrique **Valeur de l'indicateur**, et choisissez le niveau géographique **National** sur la carte. Cliquez sur **Suivant**.
 
-![h:300](../../../resources/screenshots/platform_v2_fr/08b_new_viz_indicator_value.png)
+![h:240](../../../resources/screenshots/platform_v2_fr/08b_new_viz_indicator_value.png)
 
 > Une **métrique**, c'est *ce qui est mesuré*. La métrique Valeur de l'indicateur contient le décompte mensuel de chaque indicateur de l'instance. Un **préréglage**, c'est une façon prête à l'emploi de dessiner une métrique. Chaque module regroupe les métriques qu'il produit ; **Résultats principaux** montre les plus utilisées, tous modules confondus.
 
@@ -56,7 +56,7 @@ La boîte de dialogue **Insérer une visualisation** comporte trois étapes : **
 
 La métrique Valeur de l'indicateur propose des préréglages (dont le tableau de bord et les valeurs dans le temps) ; pour apprendre l'éditeur, passez par la voie manuelle. Cliquez sur **Personnalisé**, puis sur **Suivant**. À l'étape **Configurer**, choisissez **Série temporelle** et cliquez sur **Insérer**.
 
-![h:220](../../../resources/screenshots/platform_v2_fr/10_new_viz_configure.png)
+![h:170](../../../resources/screenshots/platform_v2_fr/10_new_viz_configure.png)
 
 Le graphique s'ouvre dans l'éditeur, avec tous les indicateurs tracés sur toute la période.
 
@@ -68,14 +68,14 @@ Le graphique s'ouvre dans l'éditeur, avec tous les indicateurs tracés sur tout
 
 L'éditeur a un onglet **Données** à gauche et le graphique à droite. Dans **Filtre (sous-ensemble)** :
 
-- Cochez **Indicateur**. Une rangée de pastilles apparaît (ANC1, ANC4, BCG, …). Cliquez sur **ANC1** (la CPN1). Seules les pastilles que vous sélectionnez sont tracées.
+- Cochez **Indicateur**. Une liste avec recherche s'ouvre (ANC1, ANC4, BCG, …). Choisissez **ANC1** (la CPN1). Seuls les indicateurs que vous sélectionnez sont tracés.
 - Cochez **Période**. La valeur par défaut est *12 derniers mois* ; ajustez le curseur si vous voulez une autre fenêtre.
 
 Le graphique se redessine après chaque changement.
 
-![h:300](../../../resources/screenshots/platform_v2_fr/11c_visualization_timeseries_anc1.png)
+![h:240](../../../resources/screenshots/platform_v2_fr/11c_visualization_timeseries_anc1.png)
 
-> **Valeurs des données.** La métrique propose aussi quatre pastilles de valeurs des données : non ajustée, ajustée pour les valeurs aberrantes, ajustée pour la complétude, les deux. La valeur par défaut est le décompte entièrement ajusté, la version la plus propre des données de votre pays. Laissez-la telle quelle sauf si vous voulez explicitement un autre ajustement.
+> **Valeurs des données.** La métrique propose aussi quatre options de valeurs des données : non ajustée, ajustée pour les valeurs aberrantes, ajustée pour la complétude, les deux. La valeur par défaut est le décompte entièrement ajusté, la version la plus propre des données de votre pays. Laissez-la telle quelle sauf si vous voulez explicitement un autre ajustement.
 
 <h2 class="step-h"><span class="step-n">5</span><span>La nommer et vérifier le dossier</span></h2>
 

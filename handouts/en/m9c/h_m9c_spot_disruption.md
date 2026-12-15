@@ -61,7 +61,7 @@ The chart opens with every core indicator as a small chart in a grid. Two black 
 
 <h2 class="step-h"><span class="step-n">3</span><span>Filter to one indicator</span></h2>
 
-In the **Data** tab on the left, under **Filter (subset)**, tick **Indicator**. A list of indicator chips appears (ANC1, ANC4, BCG, delivery, Penta1…). Click one chip to keep only that indicator; click more to add others.
+In the **Data** tab on the left, under **Filter (subset)**, tick **Indicator**. A searchable list opens (ANC1, ANC4, BCG, delivery, Penta1…). Pick one indicator to keep only that one; pick more to add others.
 
 When a single indicator is selected, the grid collapses to one full-size chart. Tick **Time period** to narrow the window further.
 

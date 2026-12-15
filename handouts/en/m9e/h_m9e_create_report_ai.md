@@ -19,7 +19,7 @@ footer: "FASTR · Disruption Report"
 
 <p class="sb-label">Before you start</p>
 
-- ☐ You're signed in and on your country's project
+- ☐ You're signed in, on the **Products** page
 - ☐ You've built a report by hand once (the previous activity)
 - ☐ One team member is the **driver** (types in the chat)
 
@@ -36,7 +36,7 @@ You did it by hand last time. Now you'll have the **AI Assistant** build the sam
 
 <h2 class="step-h"><span class="step-n">1</span><span>Create the slide deck</span></h2>
 
-Open the **Slide decks** tab → **Create slide deck** → give it a name (e.g. *Disruption Report — {country}*). This empty deck is where the AI will write.
+On the **Products** page click **New**, then **New deck**. Give it a name (e.g. *Disruption Report — {country}*), pick your folder, keep the pinned package and **All data**, and click **Create**. Keep the **Default** theme and click **Apply theme**. This empty deck is where the AI will write.
 
 </div>
 </div>
@@ -47,9 +47,9 @@ Open the **Slide decks** tab → **Create slide deck** → give it a name (e.g. 
 
 <h2 class="step-h"><span class="step-n">2</span><span>Open the AI Assistant and pick the prompt</span></h2>
 
-Open the **AI Assistant**. If you're already in a conversation, start a **new** one.
+In the deck, open the AI panel with the **AI** button on the right. If you're already in a conversation, open the **⋮** menu and choose **New conversation**.
 
-Open the **Prompt library**, scroll to the bottom, and choose the prompt for your case:
+Open the **⋮** menu again, choose **Prompt library**, scroll to the bottom, and choose the prompt for your case:
 
 - **Prompt 1 — FASTR Disruptions Report** — national level
 - **Prompt 4 — Subnational Disruptions Report** — by region / district

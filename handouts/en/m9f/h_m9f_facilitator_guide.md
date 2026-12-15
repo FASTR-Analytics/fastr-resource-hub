@@ -35,7 +35,7 @@ By the end, a participant should be able to: write a prompt that states its obje
 
 ## Running the session
 
-**Preparation.** Confirm before the session that each table can sign in to the platform and open the AI Assistant within its country project. Generation takes up to a minute per request, so a reliable connection matters more here than in most modules. Prepare one prompt of your own in advance so you can demonstrate from a known-good example rather than improvising.
+**Preparation.** Confirm before the session that each table can sign in to the platform and open the AI Assistant. Generation takes up to a minute per request, so a reliable connection matters more here than in most modules. Prepare one prompt of your own in advance so you can demonstrate from a known-good example rather than improvising.
 
 **How to demonstrate.** Most activities are hands-on. For each, show the first step on the shared screen — enough that participants recognize the interface — then let them work from the handout at their own pace. Resist working through a whole activity on screen: participants learn prompting by writing prompts, not by watching you write them. The on-screen moments that matter most are flagged under **Demonstrate** in each activity below.
 

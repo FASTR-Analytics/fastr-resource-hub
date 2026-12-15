@@ -40,7 +40,7 @@ Click **Explore** in the side navigation. Four controls sit at the top:
 - **HMIS / HFA**: which data family. Stay on HMIS.
 - The **results package**, top right. The pinned one is selected; leave it.
 - The **scope**, next to it. **All data** means the whole country.
-- The **module** and its **metric**, on the left. It opens on **Indicator values → Service counts**: the monthly volume of every indicator.
+- The **module** and its **metric**, on the left. It opens on **Service utilization → Service counts**: the monthly volume of every indicator.
 
 ![h:260](../../../resources/screenshots/platform_v2_en/13_explore.png)
 
@@ -81,7 +81,7 @@ Click **Map**. One indicator, one level, one period, coloured by area. If your i
 
 <h2 class="step-h"><span class="step-n">5</span><span>Switch module</span></h2>
 
-Open the **module** dropdown on the left. **Primary results** holds Indicator values. **Supporting analyses** lists the other modules: Data quality assessment, Data quality adjustments, Disruption detection, Coverage denominators, Coverage estimates. Each module brings its own metrics and its own view.
+Open the **module** dropdown on the left. **Primary results** holds Service utilization. **Supporting analyses** lists the other modules: Data quality assessment, Data quality adjustments, Disruption detection, Coverage denominators, Coverage estimates. Each module brings its own metrics and its own view.
 
 ![h:230](../../../resources/screenshots/platform_v2_en/13d_explore_module_menu.png)
 

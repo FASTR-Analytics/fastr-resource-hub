@@ -65,7 +65,7 @@ By the end, a participant should be able to: read any FASTR chart with a consist
 
 ### 2. Create your first visualization · ~15 min · hands-on
 
-**What happens.** Participants build a chart with the built-in builder: **New → New visualization** on the Products page, keep the package and scope, then the **Metric → Presets → Configure** dialog (*Indicator values → Indicator value → Custom → Time series → Insert*). The handout then explains **filter vs disaggregate** and the display modes (Lines / Grid / Rows / Columns / Different charts), and teaches **Duplicate before you change** because there is no Save as: edits save live.
+**What happens.** Participants build a chart with the built-in builder: **New → New visualization** on the Products page, keep the package and scope, then the **Metric → Presets → Configure** dialog (*Service utilization → Indicator value → Custom → Time series → Insert*). The handout then explains **filter vs disaggregate** and the display modes (Lines / Grid / Rows / Columns / Different charts), and teaches **Duplicate before you change** because there is no Save as: edits save live.
 
 **Demonstrate (~3 min, live).** Open a duplicate of a saved viz and use the **Data** tab on the left:
 1. Start with one indicator, national total; say in words what it shows.

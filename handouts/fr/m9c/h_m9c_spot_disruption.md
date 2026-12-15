@@ -45,7 +45,7 @@ Créer le graphique national des perturbations à partir du module Détection de
 
 Sur la page **Produits**, cliquez sur **Nouveau → Nouvelle visualisation**, gardez le paquet épinglé et **Toutes les données**, puis cliquez sur **Suivant**. À l'étape Métrique, cliquez sur le module **Détection des perturbations** (détection des perturbations), puis sur la carte **Bayesian disruption detection — observed vs expected with 95% CI**, choisissez le niveau **National**, et cliquez sur **Suivant**. Choisissez le préréglage **Graphique des perturbations avec bande de crédibilité à 95%** et cliquez sur **Insérer**.
 
-![Étape Métrique avec Détection des perturbations sélectionné h:230](../../../resources/screenshots/platform_v2_fr/08_new_viz_module_metrics.png)
+![Étape Métrique avec Détection des perturbations sélectionné h:190](../../../resources/screenshots/platform_v2_fr/08_new_viz_module_metrics.png)
 
 > Déjà construit par un collègue ? La page Produits en contient peut-être un. Ouvrez-le, puis **⋮ → Dupliquer** pour que vos filtres ne changent pas les siens : les modifications s'enregistrent en direct.
 
@@ -53,7 +53,7 @@ Sur la page **Produits**, cliquez sur **Nouveau → Nouvelle visualisation**, ga
 
 Le graphique s'ouvre avec chaque indicateur principal sous forme de petit graphique dans une grille. Deux courbes noires traversent chacun d'eux : une courbe **pleine** pour le volume mensuel **observé**, et une courbe **pointillée** pour le volume **attendu**, modélisé à partir des formations sanitaires qui ont déclaré ce mois-là. Une **bande grise** autour de la courbe attendue est l'intervalle de crédibilité à 95%. Là où la courbe observée descend **sous la bande**, l'écart est rempli en **rouge** (un déficit) ; là où elle monte **au-dessus**, il est rempli en **vert** (un surplus). À l'intérieur de la bande, c'est de la variation normale.
 
-![Graphique des perturbations, tous les indicateurs en grille h:230](../../../resources/screenshots/platform_v2_fr/11_visualization_editor.png)
+![Graphique des perturbations, tous les indicateurs en grille h:190](../../../resources/screenshots/platform_v2_fr/11_visualization_editor.png)
 
 ---
 
@@ -61,7 +61,7 @@ Le graphique s'ouvre avec chaque indicateur principal sous forme de petit graphi
 
 <h2 class="step-h"><span class="step-n">3</span><span>Filtrer à un indicateur</span></h2>
 
-Dans l'onglet **Données** à gauche, sous **Filtre (sous-ensemble)**, cochez **Indicateur**. Une liste de pastilles d'indicateurs apparaît (ANC1, ANC4, BCG, delivery, Penta1…). Cliquez sur une pastille pour ne garder que cet indicateur ; cliquez sur d'autres pour en ajouter.
+Dans l'onglet **Données** à gauche, sous **Filtre (sous-ensemble)**, cochez **Indicateur**. Une liste avec recherche s'ouvre (ANC1, ANC4, BCG, delivery, Penta1…). Choisissez un indicateur pour ne garder que celui-là ; choisissez-en d'autres pour en ajouter.
 
 Quand un seul indicateur est sélectionné, la grille se réduit à un graphique en taille réelle. Cochez **Période** pour réduire encore la fenêtre.
 
