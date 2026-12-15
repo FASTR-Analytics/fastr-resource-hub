@@ -20,7 +20,7 @@ L'assistant travaille dans le produit que vous avez ouvert. Dans une visualisati
 
 ### Connaissances et documentation
 
-L'IA a accès à la documentation de la méthodologie FASTR et peut expliquer les indicateurs et méthodes de calcul. Elle interprète les résultats avec le contexte sur la qualité des données, les tendances et les limites, et répond aux questions sur les données de santé.
+L'IA a accès à la documentation de la méthodologie FASTR et peut expliquer les indicateurs et méthodes de calcul. Elle interprète les résultats avec le contexte sur la qualité des données, les tendances et les limites, et répond aux questions sur les données de santé. Elle peut aussi expliquer comment utiliser n'importe quelle partie de l'application, étape par étape.
 
 ### Présentation et communication
 

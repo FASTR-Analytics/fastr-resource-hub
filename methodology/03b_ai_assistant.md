@@ -18,7 +18,7 @@ The assistant works inside the product you have open. In a visualization it chan
 
 ### Knowledge and documentation
 
-The AI has access to FASTR methodology documentation and can explain indicators and calculation methods. It interprets results with context on data quality, trends, and limitations, and answers questions about health data.
+The AI has access to FASTR methodology documentation and can explain indicators and calculation methods. It interprets results with context on data quality, trends, and limitations, and answers questions about health data. It can also explain how to use any part of the app, with step-by-step instructions.
 
 ### Presentation and communication
 
