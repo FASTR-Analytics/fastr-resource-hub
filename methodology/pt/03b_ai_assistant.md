@@ -21,7 +21,7 @@ O assistente trabalha dentro do produto que tem aberto. Numa visualização, mud
 
 ### Conhecimento e documentação
 
-A IA tem acesso à documentação da metodologia FASTR e pode explicar indicadores e métodos de cálculo. Interpreta os resultados com contexto sobre a qualidade dos dados, tendências e limitações, e responde a perguntas sobre dados de saúde.
+A IA tem acesso à documentação da metodologia FASTR e pode explicar indicadores e métodos de cálculo. Interpreta os resultados com contexto sobre a qualidade dos dados, tendências e limitações, e responde a perguntas sobre dados de saúde. Também pode explicar como usar qualquer parte da aplicação, passo a passo.
 
 ### Apresentação e comunicação
 
