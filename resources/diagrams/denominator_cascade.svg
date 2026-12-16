@@ -8,18 +8,18 @@
       .box-adjustment { fill: #0C716B; stroke: #0A544F; stroke-width: 2; }
       .box-formula { fill: #0C716B; stroke: #0A544F; stroke-width: 2; }
 
-      .text-white { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
-      .text-dark { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #0A544F; text-anchor: middle; }
-      .text-teal { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
-      .text-formula { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #ffffff; text-anchor: middle; }
+      .text-white { font-family: Poppins, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
+      .text-dark { font-family: Poppins, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #0A544F; text-anchor: middle; }
+      .text-teal { font-family: Poppins, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
+      .text-formula { font-family: Poppins, Arial, sans-serif; font-size: 11px; fill: #ffffff; text-anchor: middle; }
 
       .arrow-forward { stroke: #0C716B; stroke-width: 3; fill: none; marker-end: url(#arrowhead-teal); }
       .arrow-back { stroke: #FF6462; stroke-width: 2; fill: none; marker-end: url(#arrowhead-coral); stroke-dasharray: 6,3; }
       .arrow-down { stroke: #0C716B; stroke-width: 2; fill: none; marker-end: url(#arrowhead-teal-small); }
 
-      .default-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 700; fill: #0A544F; }
-      .default-value { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #0A544F; }
-      .footnote { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #666; }
+      .default-label { font-family: Poppins, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0A544F; }
+      .default-value { font-family: Poppins, Arial, sans-serif; font-size: 13px; fill: #0A544F; }
+      .footnote { font-family: Poppins, Arial, sans-serif; font-size: 11px; fill: #666; }
     </style>
     <marker id="arrowhead-teal" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
       <polygon points="0 0, 10 3.5, 0 7" fill="#0C716B"/>

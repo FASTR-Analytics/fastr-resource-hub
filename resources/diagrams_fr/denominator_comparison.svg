@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500">
   <style>
-    .title { font-family: Arial, sans-serif; font-size: 16px; fill: #333; }
-    .axis-label { font-family: Arial, sans-serif; font-size: 12px; fill: #333; }
-    .axis-title { font-family: Arial, sans-serif; font-size: 13px; fill: #333; }
-    .data-label { font-family: Arial, sans-serif; font-size: 11px; fill: #333; }
-    .legend-text { font-family: Arial, sans-serif; font-size: 11px; fill: #333; }
-    .caption-teal { font-family: Arial, sans-serif; font-size: 18px; fill: #0d9488; }
-    .caption-purple { font-family: Arial, sans-serif; font-size: 18px; fill: #7c3aed; }
+    .title { font-family: Poppins, Arial, sans-serif; font-size: 16px; fill: #333; }
+    .axis-label { font-family: Poppins, Arial, sans-serif; font-size: 12px; fill: #333; }
+    .axis-title { font-family: Poppins, Arial, sans-serif; font-size: 13px; fill: #333; }
+    .data-label { font-family: Poppins, Arial, sans-serif; font-size: 11px; fill: #333; }
+    .legend-text { font-family: Poppins, Arial, sans-serif; font-size: 11px; fill: #333; }
+    .caption-teal { font-family: Poppins, Arial, sans-serif; font-size: 18px; fill: #0d9488; }
+    .caption-purple { font-family: Poppins, Arial, sans-serif; font-size: 18px; fill: #7c3aed; }
   </style>
 
   <!-- ==================== LEFT CHART ==================== -->

@@ -1,11 +1,11 @@
 <svg viewBox="0 0 900 365" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .chart-title { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #1a5276; }
-    .axis-label { font-family: Arial, sans-serif; font-size: 9px; fill: #666; }
-    .axis-title { font-family: Arial, sans-serif; font-size: 9px; fill: #666; }
-    .legend-text { font-family: Arial, sans-serif; font-size: 9px; fill: #333; }
-    .caption { font-family: Arial, sans-serif; font-size: 10px; fill: #e67e22; font-style: italic; }
-    .outlier-label { font-family: Arial, sans-serif; font-size: 9px; fill: #c0392b; font-weight: bold; }
+    .chart-title { font-family: Poppins, Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #1a5276; }
+    .axis-label { font-family: Poppins, Arial, sans-serif; font-size: 9px; fill: #666; }
+    .axis-title { font-family: Poppins, Arial, sans-serif; font-size: 9px; fill: #666; }
+    .legend-text { font-family: Poppins, Arial, sans-serif; font-size: 9px; fill: #333; }
+    .caption { font-family: Poppins, Arial, sans-serif; font-size: 10px; fill: #e67e22; font-style: italic; }
+    .outlier-label { font-family: Poppins, Arial, sans-serif; font-size: 9px; fill: #c0392b; font-weight: bold; }
   </style>
 
   <!-- Left Chart: With outlier -->

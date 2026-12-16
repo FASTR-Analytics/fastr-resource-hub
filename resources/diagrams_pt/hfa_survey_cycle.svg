@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" font-family="Inter, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" font-family="Poppins, Arial, sans-serif">
   <path d="M 109.08 109.08 A 270 270 0 0 1 490.92 109.08 L 391.92 208.08 A 130 130 0 0 0 208.08 208.08 Z" fill="#0C716B"/>
   <path d="M 490.92 109.08 A 270 270 0 0 1 490.92 490.92 L 391.92 391.92 A 130 130 0 0 0 391.92 208.08 Z" fill="#1FA29C"/>
   <path d="M 490.92 490.92 A 270 270 0 0 1 109.08 490.92 L 208.08 391.92 A 130 130 0 0 0 391.92 391.92 Z" fill="#91C2E8"/>

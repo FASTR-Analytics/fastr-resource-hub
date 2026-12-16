@@ -3,9 +3,9 @@
   <!-- Step 1: Analyser -->
   <g transform="translate(50, 90)">
     <rect width="140" height="80" rx="12" fill="#E8F4F3" stroke="#0C716B" stroke-width="1.5"/>
-    <text x="70" y="35" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0A544F">Analyser</text>
-    <text x="70" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">AQD, utilisation,</text>
-    <text x="70" y="67" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">estimations de couverture</text>
+    <text x="70" y="35" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="700" fill="#0A544F">Analyser</text>
+    <text x="70" y="55" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">AQD, utilisation,</text>
+    <text x="70" y="67" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">estimations de couverture</text>
   </g>
 
   <!-- Arrow 1→2 -->
@@ -17,9 +17,9 @@
   <!-- Step 2: Identifier -->
   <g transform="translate(240, 90)">
     <rect width="140" height="80" rx="12" fill="#E8F4F3" stroke="#0C716B" stroke-width="1.5"/>
-    <text x="70" y="35" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0A544F">Identifier</text>
-    <text x="70" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">Tendances, lacunes,</text>
-    <text x="70" y="67" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">priorités</text>
+    <text x="70" y="35" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="700" fill="#0A544F">Identifier</text>
+    <text x="70" y="55" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">Tendances, lacunes,</text>
+    <text x="70" y="67" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">priorités</text>
   </g>
 
   <!-- Arrow 2→3 -->
@@ -31,9 +31,9 @@
   <!-- Step 3: Investiguer -->
   <g transform="translate(430, 90)">
     <rect width="140" height="80" rx="12" fill="#E8F4F3" stroke="#0C716B" stroke-width="1.5"/>
-    <text x="70" y="35" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0A544F">Investiguer</text>
-    <text x="70" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">Causes profondes,</text>
-    <text x="70" y="67" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">contexte, qualité des données</text>
+    <text x="70" y="35" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="700" fill="#0A544F">Investiguer</text>
+    <text x="70" y="55" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">Causes profondes,</text>
+    <text x="70" y="67" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">contexte, qualité des données</text>
   </g>
 
   <!-- Arrow 3→4 -->
@@ -45,16 +45,16 @@
   <!-- Step 4: Agir -->
   <g transform="translate(620, 90)">
     <rect width="80" height="80" rx="12" fill="#0A544F" stroke="#073B38" stroke-width="1.5"/>
-    <text x="40" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="white">Agir</text>
-    <text x="40" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#CAE6E9">Décider &amp;</text>
-    <text x="40" y="69" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#CAE6E9">répondre</text>
+    <text x="40" y="40" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="14" font-weight="700" fill="white">Agir</text>
+    <text x="40" y="58" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9" fill="#CAE6E9">Décider &amp;</text>
+    <text x="40" y="69" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9" fill="#CAE6E9">répondre</text>
   </g>
 
   <!-- Feedback arrow (bottom, Agir back to Analyser) -->
   <path d="M 660 175 L 660 220 L 120 220 L 120 175" fill="none" stroke="#CAE6E9" stroke-width="2" stroke-dasharray="6,4"/>
   <polygon points="115,175 120,165 125,175" fill="#CAE6E9"/>
-  <text x="390" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#999" font-style="italic">Cycle continu — chaque itération s'appuie sur les résultats précédents</text>
+  <text x="390" y="240" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9" fill="#999" font-style="italic">Cycle continu — chaque itération s'appuie sur les résultats précédents</text>
 
   <!-- Top label -->
-  <text x="350" y="60" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#777">Les résultats FASTR sont des points de départ, pas des conclusions</text>
+  <text x="350" y="60" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="10" fill="#777">Les résultats FASTR sont des points de départ, pas des conclusions</text>
 </svg>

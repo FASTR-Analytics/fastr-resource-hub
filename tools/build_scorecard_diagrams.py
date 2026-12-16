@@ -15,7 +15,7 @@ DG, G, LG, TINT = '#0A544F', '#0C716B', '#1FA29C', '#E8F4F3'
 NAVY, PLUM = '#21568C', '#501E50'
 INK, MUTED = '#1F2A2E', '#5B6B70'
 GREEN, YELLOW, RED = '#2E9E5B', '#E8B400', '#C53030'
-FONT = "font-family=\"Inter, -apple-system, 'Segoe UI', Roboto, sans-serif\""
+FONT = "font-family=\"Poppins, Arial, sans-serif\""
 
 
 def t(x, y, s, size=11, fill=INK, anchor='middle', weight=400):

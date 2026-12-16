@@ -4,12 +4,12 @@
       .box { rx: 10; stroke-width: 2; }
       .phase { fill: #E8F4F3; stroke: #0C716B; }
       .phase-future { fill: #CAE6E9; stroke: #1FA29C; }
-      .phase-lbl { font-family: Inter, sans-serif; font-size: 14px; font-weight: 700; fill: #0A544F; }
-      .item { font-family: Inter, sans-serif; font-size: 11px; fill: #0A544F; }
+      .phase-lbl { font-family: Poppins, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0A544F; }
+      .item { font-family: Poppins, Arial, sans-serif; font-size: 11px; fill: #0A544F; }
       .timeline { stroke: #0A544F; stroke-width: 3; }
       .dot { fill: #0A544F; }
       .dot-future { fill: #1FA29C; }
-      .year { font-family: Inter, sans-serif; font-size: 13px; font-weight: 700; fill: #0A544F; text-anchor: middle; }
+      .year { font-family: Poppins, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0A544F; text-anchor: middle; }
       .arrow-line { stroke: #0A544F; stroke-width: 3; fill: none; marker-end: url(#arr2); }
     </style>
     <marker id="arr2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -61,5 +61,5 @@
 
   <!-- Bottom bar: guiding principle -->
   <rect class="box" x="40" y="230" width="720" height="40" fill="#0A544F" stroke="#073B38" rx="10"/>
-  <text font-family="Inter, sans-serif" font-size="14px" font-weight="600" fill="#fff" text-anchor="middle" x="400" y="255">Country teams shape the roadmap — built from real user feedback</text>
+  <text font-family="Poppins, Arial, sans-serif" font-size="14px" font-weight="600" fill="#fff" text-anchor="middle" x="400" y="255">Country teams shape the roadmap — built from real user feedback</text>
 </svg>

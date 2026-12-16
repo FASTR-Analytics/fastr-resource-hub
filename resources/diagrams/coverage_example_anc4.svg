@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500">
   <style>
-    .box-text { font-family: Arial, sans-serif; font-size: 16px; fill: #333; }
-    .box-subtext-teal { font-family: Arial, sans-serif; font-size: 14px; fill: #0d9488; }
-    .box-subtext-orange { font-family: Arial, sans-serif; font-size: 14px; fill: #d97706; }
-    .formula-label { font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #1e3a5f; }
-    .formula-fraction { font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #1e3a5f; }
+    .box-text { font-family: Poppins, Arial, sans-serif; font-size: 16px; fill: #333; }
+    .box-subtext-teal { font-family: Poppins, Arial, sans-serif; font-size: 14px; fill: #0d9488; }
+    .box-subtext-orange { font-family: Poppins, Arial, sans-serif; font-size: 14px; fill: #d97706; }
+    .formula-label { font-family: Poppins, Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #1e3a5f; }
+    .formula-fraction { font-family: Poppins, Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #1e3a5f; }
   </style>
 
   <!-- Top box (teal) -->

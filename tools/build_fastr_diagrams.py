@@ -21,7 +21,7 @@ OUT_DIR = {
     "fr": REPO / "resources" / "diagrams_fr",
     "pt": REPO / "resources" / "diagrams_pt",
 }
-FONT = 'Inter, "Helvetica Neue", Arial, sans-serif'
+FONT = 'Poppins, Arial, sans-serif'
 INK = "#20415c"   # title colour
 GREY = "#4d4d4d"  # description colour
 

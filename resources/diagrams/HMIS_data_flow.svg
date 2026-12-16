@@ -3,8 +3,8 @@
   <defs>
     <style>
       .box { rx: 8; ry: 8; }
-      .text-main { font-family: 'Roboto', Arial, sans-serif; font-size: 13px; font-weight: 500; fill: white; text-anchor: middle; }
-      .text-small { font-family: 'Roboto', Arial, sans-serif; font-size: 11px; fill: white; text-anchor: middle; }
+      .text-main { font-family: Poppins, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: white; text-anchor: middle; }
+      .text-small { font-family: Poppins, Arial, sans-serif; font-size: 11px; fill: white; text-anchor: middle; }
       .arrow { fill: #0c716b; }
     </style>
   </defs>

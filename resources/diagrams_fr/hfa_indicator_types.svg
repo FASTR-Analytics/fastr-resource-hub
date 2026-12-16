@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 580" width="1400" height="580">
   <style>
-    .header { font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #1A8A8A; }
-    .subtext { font-family: Arial, sans-serif; font-size: 14px; fill: #666666; }
-    .frequency { font-family: Arial, sans-serif; font-size: 16px; fill: #333333; }
-    .question { font-family: Arial, sans-serif; font-size: 16px; fill: #333333; }
-    .select-type { font-family: Arial, sans-serif; font-size: 16px; font-style: italic; fill: #1A8A8A; }
-    .options { font-family: Arial, sans-serif; font-size: 16px; fill: #333333; }
+    .header { font-family: Poppins, Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #1A8A8A; }
+    .subtext { font-family: Poppins, Arial, sans-serif; font-size: 14px; fill: #666666; }
+    .frequency { font-family: Poppins, Arial, sans-serif; font-size: 16px; fill: #333333; }
+    .question { font-family: Poppins, Arial, sans-serif; font-size: 16px; fill: #333333; }
+    .select-type { font-family: Poppins, Arial, sans-serif; font-size: 16px; font-style: italic; fill: #1A8A8A; }
+    .options { font-family: Poppins, Arial, sans-serif; font-size: 16px; fill: #333333; }
     .line { stroke: #1A8A8A; stroke-width: 2; }
   </style>
 

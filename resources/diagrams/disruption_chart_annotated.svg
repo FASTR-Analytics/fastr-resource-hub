@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 380">
   <defs>
     <style>
-      text { font-family: Inter, sans-serif; }
+      text { font-family: Poppins, Arial, sans-serif; }
       .axis-label { font-size: 11px; fill: #666; }
       .title { font-size: 14px; font-weight: 700; fill: #0A544F; }
       .annotation { font-size: 11px; fill: #0A544F; font-weight: 600; }

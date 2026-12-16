@@ -21,7 +21,7 @@ NAVY, PLUM = '#21568C', '#501E50'
 RED, REDBG, GREEN, GREENBG = '#C53030', '#FDE8E8', '#1E7B34', '#E3F3E6'
 INK, MUTED, GREY = '#1F2A2E', '#5B6B70', '#C9D1D4'
 BAND, BLACK = '#e2e2e2', '#000000'
-FONT = "font-family=\"Inter, -apple-system, 'Segoe UI', Roboto, sans-serif\""
+FONT = "font-family=\"Poppins, Arial, sans-serif\""
 W = 1200
 
 T = {

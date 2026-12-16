@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230">
   <defs>
     <style>
-      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 700; fill: #0A544F; }
-      .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #21568C; text-anchor: middle; }
-      .value { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 600; fill: #0A544F; text-anchor: middle; }
-      .formula-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #7f8c8d; text-anchor: middle; }
+      .title { font-family: Poppins, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0A544F; }
+      .label { font-family: Poppins, Arial, sans-serif; font-size: 11px; fill: #21568C; text-anchor: middle; }
+      .value { font-family: Poppins, Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #0A544F; text-anchor: middle; }
+      .formula-text { font-family: Poppins, Arial, sans-serif; font-size: 10px; fill: #7f8c8d; text-anchor: middle; }
       .axis { stroke: #dee2e6; stroke-width: 1; }
-      .axis-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #7f8c8d; }
+      .axis-label { font-family: Poppins, Arial, sans-serif; font-size: 10px; fill: #7f8c8d; }
       .projected-line { stroke: #1FA29C; stroke-width: 2; stroke-dasharray: 5,3; }
       .hmis-line { stroke: #91C2E8; stroke-width: 2; }
-      .legend-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #21568C; }
+      .legend-text { font-family: Poppins, Arial, sans-serif; font-size: 10px; fill: #21568C; }
     </style>
   </defs>
 

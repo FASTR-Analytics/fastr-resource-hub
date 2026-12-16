@@ -25,7 +25,7 @@ T = {
                folder="Pasta"),
 }
 OUT = {"en": "resources/diagrams", "fr": "resources/diagrams_fr", "pt": "resources/diagrams_pt"}
-F = "font-family=\"Inter, -apple-system, sans-serif\""
+F = "font-family=\"Poppins, Arial, sans-serif\""
 
 def chip(x, y, label, fill, color):
     w = 7 * len(label) + 14

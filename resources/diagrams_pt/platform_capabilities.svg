@@ -20,11 +20,11 @@
       <path d="M -18 0 C -18 4 -9 7 0 7 C 9 7 18 4 18 0" opacity="0.6"/>
     </g>
   </g>
-  <text x="96" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Dados</text>
-  <text x="96" y="210" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Gestão</text>
-  <text x="96" y="230" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">Importar listas de instalações</text>
-  <text x="96" y="243" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">e dados de indicadores</text>
-  <text x="96" y="256" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">do DHIS2 ou ficheiros</text>
+  <text x="96" y="195" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Dados</text>
+  <text x="96" y="210" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Gestão</text>
+  <text x="96" y="230" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">Importar listas de instalações</text>
+  <text x="96" y="243" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">e dados de indicadores</text>
+  <text x="96" y="256" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">do DHIS2 ou ficheiros</text>
 
   <!-- 2. Data Analysis -->
   <g transform="translate(243, 65)">
@@ -35,11 +35,11 @@
       <line x1="6" y1="-16" x2="-6" y2="16"/>
     </g>
   </g>
-  <text x="288" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Dados</text>
-  <text x="288" y="210" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Análise</text>
-  <text x="288" y="230" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">Executar módulos estatísticos</text>
-  <text x="288" y="243" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">para avaliação da qualidade</text>
-  <text x="288" y="256" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">e ajustamento</text>
+  <text x="288" y="195" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Dados</text>
+  <text x="288" y="210" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Análise</text>
+  <text x="288" y="230" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">Executar módulos estatísticos</text>
+  <text x="288" y="243" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">para avaliação da qualidade</text>
+  <text x="288" y="256" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">e ajustamento</text>
 
   <!-- 3. Visualization -->
   <g transform="translate(435, 65)">
@@ -49,10 +49,10 @@
       <circle cx="20" cy="-14" r="3" fill="#0C716B"/>
     </g>
   </g>
-  <text x="480" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Visualização</text>
-  <text x="480" y="230" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">Explorar resultados com</text>
-  <text x="480" y="243" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">gráficos interactivos</text>
-  <text x="480" y="256" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">e tabelas</text>
+  <text x="480" y="202" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Visualização</text>
+  <text x="480" y="230" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">Explorar resultados com</text>
+  <text x="480" y="243" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">gráficos interactivos</text>
+  <text x="480" y="256" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">e tabelas</text>
 
   <!-- 4. Reporting -->
   <g transform="translate(627, 65)">
@@ -65,10 +65,10 @@
       <line x1="-8" y1="12" x2="3" y2="12"/>
     </g>
   </g>
-  <text x="672" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Relatórios</text>
-  <text x="672" y="230" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">Redigir um relatório e</text>
-  <text x="672" y="243" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">exportar os resultados para</text>
-  <text x="672" y="256" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">PowerPoint ou PDF</text>
+  <text x="672" y="202" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Relatórios</text>
+  <text x="672" y="230" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">Redigir um relatório e</text>
+  <text x="672" y="243" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">exportar os resultados para</text>
+  <text x="672" y="256" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">PowerPoint ou PDF</text>
 
   <!-- 5. Collaboration -->
   <g transform="translate(819, 65)">
@@ -82,10 +82,10 @@
       <path d="M 8 11 C 8 6 11 3 16 3 C 21 3 24 6 24 11" opacity="0.5"/>
     </g>
   </g>
-  <text x="864" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Colaboração</text>
-  <text x="864" y="230" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">Trabalhar em conjunto com</text>
-  <text x="864" y="243" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">a sua equipa em</text>
-  <text x="864" y="256" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">projectos partilhados</text>
+  <text x="864" y="202" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Colaboração</text>
+  <text x="864" y="230" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">Trabalhar em conjunto com</text>
+  <text x="864" y="243" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">a sua equipa em</text>
+  <text x="864" y="256" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">projectos partilhados</text>
 
   <!-- AI Assistant - bracket connecting Analysis, Visualization, Reporting -->
   <path d="M 288 270 L 288 300 L 480 320 L 672 300 L 672 270"
@@ -105,12 +105,12 @@
       <circle cx="0" cy="0" r="3" fill="#8B5E8B"/>
     </g>
   </g>
-  <text x="480" y="410" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Assistente de IA</text>
-  <text x="480" y="430" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">Obter ajuda para interpretar os resultados</text>
-  <text x="480" y="443" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#555">e compreender os seus dados</text>
+  <text x="480" y="410" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="12" font-weight="700" fill="#0A544F">Assistente de IA</text>
+  <text x="480" y="430" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">Obter ajuda para interpretar os resultados</text>
+  <text x="480" y="443" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="9.5" fill="#555">e compreender os seus dados</text>
 
   <!-- Thin line showing AI spans across Analysis, Visualization, Reporting -->
   <line x1="288" y1="465" x2="672" y2="465" stroke="#E0D0E0" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="480" y="478" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#999" font-style="italic">Disponível em análises, visualizações e relatórios</text>
+  <text x="480" y="478" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="8" fill="#999" font-style="italic">Disponível em análises, visualizações e relatórios</text>
 
 </svg>

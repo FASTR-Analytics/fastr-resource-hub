@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 25 680 145" style="background: transparent;">
   <defs>
     <style>
-      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 700; fill: #0A544F; }
-      .equals { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 36px; font-weight: 600; fill: #21568C; }
-      .fraction-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
-      .fraction-text-sm { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 500; fill: #ffffff; text-anchor: middle; }
-      .info-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #21568C; }
+      .title { font-family: Poppins, Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #0A544F; }
+      .equals { font-family: Poppins, Arial, sans-serif; font-size: 36px; font-weight: 600; fill: #21568C; }
+      .fraction-text { font-family: Poppins, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
+      .fraction-text-sm { font-family: Poppins, Arial, sans-serif; font-size: 11px; font-weight: 500; fill: #ffffff; text-anchor: middle; }
+      .info-text { font-family: Poppins, Arial, sans-serif; font-size: 11px; fill: #21568C; }
       .box-num { fill: #91C2E8; stroke: #21568C; stroke-width: 2; rx: 6; }
       .box-denom { fill: #B673A2; stroke: #501E50; stroke-width: 2; rx: 6; }
       .fraction-line { stroke: #0A544F; stroke-width: 3; }
-      .times { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 28px; font-weight: 600; fill: #21568C; }
+      .times { font-family: Poppins, Arial, sans-serif; font-size: 28px; font-weight: 600; fill: #21568C; }
     </style>
   </defs>
 

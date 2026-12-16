@@ -4,7 +4,7 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / 'resources' / 'diagrams_f
 DG, G, LG, TINT = '#0A544F', '#0C716B', '#1FA29C', '#E8F4F3'
 PLUM, NAVY, RED, REDBG = '#501E50', '#21568C', '#C53030', '#FDE8E8'
 INK, MUTED, GREY = '#1A1F1E', '#4A5654', '#C7D1CF'
-FONT = "font-family=\"Inter, -apple-system, 'Segoe UI', Roboto, sans-serif\""
+FONT = "font-family=\"Poppins, Arial, sans-serif\""
 W, H = 1200, 560
 
 def person(x, y, s=1.0, fill=DG, outline=False):

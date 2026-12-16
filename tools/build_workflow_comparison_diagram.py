@@ -8,7 +8,7 @@ Writes resources/diagrams/, resources/diagrams_fr/, resources/diagrams_pt/.
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-F = 'font-family="Inter, -apple-system, sans-serif"'
+F = 'font-family="Poppins, Arial, sans-serif"'
 
 T = {
     "en": dict(

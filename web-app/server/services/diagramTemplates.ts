@@ -141,7 +141,7 @@ function generateStepper(items: StepperItem[]): string {
   const H = items.length * 64 + 40
   const n = items.length
 
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${H}" font-family="Inter, Arial, sans-serif">\n`
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${H}" font-family="Poppins, Arial, sans-serif">\n`
 
   // Vertical connector line
   if (n > 1) {
@@ -180,7 +180,7 @@ function generateChevron(items: ChevronItem[]): string {
 
   const H = items.length * 86 - 4
 
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${H}" font-family="Arial, sans-serif">\n`
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${H}" font-family="Poppins, Arial, sans-serif">\n`
   svg += '  <defs>\n'
 
   // Define clipPaths for each row
@@ -233,7 +233,7 @@ function generateCards(cards: CardItem[]): string {
 
   const W = cards.length * 170 + 10
 
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 320" font-family="Inter, sans-serif">\n`
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 320" font-family="Poppins, Arial, sans-serif">\n`
   svg += `  ${SHADOW_FILTER}\n`
 
   for (let i = 0; i < cards.length; i++) {
@@ -300,7 +300,7 @@ function generateComparison(left: ComparisonSide, right: ComparisonSide): string
   const totalW = PAD + CARD_W + GAP + CARD_W + PAD
   const centerX = CARD_W / 2
 
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW} ${CARD_H + 40}" font-family="Inter, sans-serif">\n`
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW} ${CARD_H + 40}" font-family="Poppins, Arial, sans-serif">\n`
   svg += `  ${SHADOW_FILTER}\n`
 
   // ── Left card ──
@@ -386,7 +386,7 @@ function generateFlow(nodes: FlowNode[]): string {
   const W = nodes.length * spacing
   const cy = maxRadius + 10
 
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${cy * 2 + 160}" font-family="Inter, sans-serif">\n`
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${cy * 2 + 160}" font-family="Poppins, Arial, sans-serif">\n`
   svg += `  ${SHADOW_FILTER}\n`
 
   // Dashed connecting line
@@ -455,7 +455,7 @@ function generateLayers(layers: LayerItem[]): string {
 
   const H = layers.length * 98 + 24
 
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 ${H}" font-family="Inter, sans-serif">\n`
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 ${H}" font-family="Poppins, Arial, sans-serif">\n`
 
   for (let i = 0; i < layers.length; i++) {
     const layer = layers[i]
@@ -518,7 +518,7 @@ function generateHub(center: HubSpoke, spokes: HubSpoke[]): string {
   const _spokeY = _centerY + _centerR + 60 + _maxSpokeR
   const H = _spokeY + _maxSpokeR + 50
 
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Inter, sans-serif">\n`
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Poppins, Arial, sans-serif">\n`
   svg += `  ${SHADOW_FILTER}\n`
 
   // Dynamic radii
@@ -574,7 +574,7 @@ function generateTimeline(steps: TimelineStep[]): string {
 
   const W = steps.length * 230 + 30
 
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 320" font-family="Inter, Arial, sans-serif">\n`
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 320" font-family="Poppins, Arial, sans-serif">\n`
   svg += `  ${SHADOW_FILTER}\n`
 
   for (let i = 0; i < steps.length; i++) {
