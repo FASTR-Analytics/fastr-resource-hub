@@ -3,8 +3,6 @@
 
 # Introdução
 
-## Introdução ao FASTR
-
 O Fundo de Financiamento Global (GFF) apoia os esforços liderados pelos países para melhorar a produção e utilização atempada de dados para a tomada de decisões, conduzindo, em última análise, a sistemas de cuidados de saúde primários (CSP) mais fortes e a melhores resultados em termos de saúde e nutrição reprodutiva, materna, neonatal, infantil e dos adolescentes (SRMNIA-N). Este conjunto de iniciativas e de apoio técnico é designado por **Frequent Assessments and System Tools for Resilience (FASTR)**.
 
 O FASTR engloba quatro abordagens técnicas: (1) monitorização da utilização dos serviços da RMNCAH-N utilizando dados de rotina do sistema de informação de gestão da saúde (HMIS), (2) inquéritos telefónicos de ciclo rápido nas unidades de saúde, (3) inquéritos telefónicos de alta frequência aos agregados familiares e (4) análises de acompanhamento. **Esta documentação metodológica centra-se especificamente na primeira abordagem: Monitorização da utilização dos serviços da RMNCAH-N.**
