@@ -5,8 +5,9 @@
 
 Tutoriais passo a passo para utilizar a plataforma de análise FASTR.
 
-!!! info "À procura de conceitos da plataforma?"
-    Para uma visão geral das capacidades, arquitetura e conceitos-chave da plataforma, consulte [FASTR analytics platform](03_fastr_analytics_platform.md).
+> **À procura de conceitos da plataforma?**
+>
+> Para uma visão geral das capacidades, arquitetura e conceitos-chave da plataforma, consulte [FASTR analytics platform](03_fastr_analytics_platform.md).
 
 ## Visão geral da plataforma
 

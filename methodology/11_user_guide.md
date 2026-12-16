@@ -2,8 +2,9 @@
 
 Step-by-step tutorials for using the FASTR analytics platform.
 
-!!! info "Looking for platform concepts?"
-    For an overview of the platform's capabilities, architecture, and key concepts, see [FASTR analytics platform](03_fastr_analytics_platform.md).
+> **Looking for platform concepts?**
+>
+> For an overview of the platform's capabilities, architecture, and key concepts, see [FASTR analytics platform](03_fastr_analytics_platform.md).
 
 ## 0. Platform overview
 

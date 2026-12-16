@@ -6,7 +6,7 @@
 
 The Data Quality Assessment (DQA) module evaluates the reliability of routine Health Management Information System (HMIS) data reported by health facilities. It functions as an initial quality control step within the FASTR pipeline, reviewing monthly facility reports to identify data quality issues prior to their use in downstream analysis.
 
-The module assesses data quality across three complementary dimensions: outliers, which identify unusually high reported values that may reflect reporting or data entry errors; completeness, which measures the regularity and continuity of facility reporting over time; and consistency, which evaluates whether related indicators exhibit expected relationships. These dimensions are combined into an overall DQA score, providing a standardized summary measure of data reliability.
+The module assesses data quality across three complementary dimensions: outliers, which identify reported values far from a facility's usual volume (mostly unusually high values) that may reflect reporting or data entry errors; completeness, which measures the regularity and continuity of facility reporting over time; and consistency, which evaluates whether related indicators exhibit expected relationships. These dimensions are combined into an overall DQA score, providing a standardized summary measure of data reliability.
 
 Routine HMIS data are a primary source for monitoring health service delivery at both facility and population levels, capturing events such as immunizations delivered and births attended by skilled health personnel. As with all routinely collected data, HMIS data are subject to quality limitations. The FASTR DQA module applies a systematic review of monthly data at the facility and indicator levels to identify and characterize these limitations. Results are summarized as annual estimates, which may reflect partial-year data depending on data availability at the time of analysis (for example, analyses conducted mid-year may include data only for the months available).
 
@@ -26,9 +26,9 @@ FASTR takes a multi-pronged approach, based on the belief that data quality shou
 | **Outputs** | `M1_output_outliers.csv` — facility-month-indicator outlier flags<br>`M1_output_outlier_list.csv` — flagged outliers only (review list)<br>`M1_output_completeness.csv` — facility-month-indicator completeness flags<br>`M1_output_consistency_geo.csv` — sub-national consistency results by ratio pair<br>`M1_output_dqa.csv` — composite DQA scores (mean and pass/fail) |
 | **Purpose** | Evaluate HMIS data reliability through outlier detection, completeness assessment, and consistency checking to ensure trustworthy inputs for coverage estimation |
 
-!!! warning "Reminder: input must be counts, not percentages"
-
-    This module expects **raw service counts** (e.g. number of visits, doses, deliveries reported by each facility each month). Percentages, rates, or pre-calculated coverage figures cannot be analyzed here — outlier detection compares values against a facility's own volume distribution (a percentage capped at 100 has no signal), and completeness flags depend on whether a count was reported. See [Data extraction](02_data_extraction.md) for what to pull from your HMIS.
+> **Reminder: input must be counts, not percentages**
+>
+> This module expects **raw service counts** (e.g. number of visits, doses, deliveries reported by each facility each month). Percentages, rates, or pre-calculated coverage figures cannot be analyzed here — outlier detection compares values against a facility's own volume distribution (a percentage capped at 100 has no signal), and completeness flags depend on whether a count was reported. See [Data extraction](02_data_extraction.md) for what to pull from your HMIS.
 
 ---
 
@@ -42,7 +42,7 @@ The module applies a structured sequence of data quality checks, progressing fro
 Monthly facility reports are loaded and organized for analysis. Dates are standardized, and the geographic units and health indicators available in the dataset are identified.
 
 **Step 2: Outlier detection**  
-For each facility and indicator (for example, pentavalent vaccine doses or antenatal care visits), the module identifies unusually high values that may reflect reporting or data entry errors. Two complementary approaches are used: statistical outlier detection based on deviations from a facility’s historical reporting pattern, and proportional checks that flag months accounting for an implausibly large share of the facility’s trailing 12-month service volume for that indicator.
+For each facility and indicator (for example, pentavalent vaccine doses or antenatal care visits), the module identifies values far from the facility's usual level, mostly unusually high ones, that may reflect reporting or data entry errors. Two complementary approaches are used: statistical outlier detection based on deviations from a facility’s historical reporting pattern, and proportional checks that flag months accounting for an implausibly large share of the facility’s trailing 12-month service volume for that indicator.
 
 **Step 3: Completeness assessment**  
 The module evaluates the consistency of facility reporting over time by constructing a complete reporting timeline for each facility–indicator combination and identifying missing months. Facilities with extended periods of non-reporting (six months or more) are classified as inactive rather than incomplete.
@@ -54,7 +54,7 @@ Related indicators are expected to follow predictable relationships. For example
 Before consistency assessments are applied, the module verifies that the required indicator pairs are present in the data. Where indicators are missing, the analysis adapts to the available information without generating errors.
 
 **Step 6: DQA score calculation**  
-For a defined set of core indicators (typically first-dose pentavalent vaccination, first antenatal care visit, and outpatient department visits), results from the outlier, completeness, and consistency checks are combined into an overall DQA score. A facility–month receives the highest score only if all core indicators meet minimum standards across all three dimensions.
+For a defined set of core indicators (typically first-dose pentavalent vaccination, first antenatal care visit, and outpatient department visits), results from the outlier, completeness, and consistency checks are combined into an overall DQA score. A facility–month receives the highest score only if all core indicators meet minimum standards across all three dimensions. The BCG/delivery consistency pair is reported in the consistency results but is never counted in the DQA score.
 
 **Step 7: Outputs**  
 The module generates a set of structured outputs, including outlier flags, completeness indicators, consistency results, and final DQA scores. These outputs are used in subsequent FASTR modules and provide a transparent basis for data quality review and improvement.
@@ -69,10 +69,12 @@ The module generates a set of structured outputs, including outlier flags, compl
 
 Outliers are identified by assessing within-facility variation in monthly reporting for each indicator. A value is flagged as an outlier if it meets **either** of the following criteria:
 
-1. The value exceeds 10 times the Median Absolute Deviation (MAD) from the monthly median for the indicator; **or**  
-2. The value accounts for more than 80 percent of the total reported volume for a given facility, indicator, and year **and** the reported count exceeds 100.
+1. The value is more than 10 times the median absolute deviation (MAD) away from the facility's median value for the indicator, calculated over the whole series; **or**  
+2. The value accounts for more than 80 percent of the facility's total reported volume for that indicator over the trailing 12 months (the month itself and the 11 months before it).
 
-The MAD is calculated using only values at or above the median, in order to focus detection on unusually high values and avoid flagging low-volume observations.
+In both cases, the value is flagged only if the reported count is above 100.
+
+The MAD is calculated using only values at or above the median, so it reflects the spread of the facility's normal and high months. The distance from the median is measured in both directions, so a value far below the median can also be flagged when it is still above 100. In practice, most flagged values are unusually high.
 
 **Why is consistency assessed at the district level rather than the facility level?**
 
@@ -80,7 +82,7 @@ Patients frequently seek care from different facilities within the same district
 
 **What happens when required indicators are missing?**
 
-The module adapts to the data that are available. If required indicator pairs for consistency assessment are missing, consistency checks are not applied, and the DQA score is calculated using only outlier and completeness dimensions. Analysis proceeds using the quality dimensions that can be assessed.
+The module adapts to the data that are available. If required indicator pairs for consistency assessment are missing, consistency checks are not applied, and the DQA score is calculated using only outlier and completeness dimensions. The same happens for any facility-month where no chosen pair can be scored, for example when BCG/delivery is the only pair chosen, since that pair never counts in the score. Analysis proceeds using the quality dimensions that can be assessed.
 
 **How are inactive facilities handled?**
 
@@ -102,7 +104,6 @@ The module transforms raw facility reports into quality-flagged datasets through
 
 The module processes data in long format, with one record per facility–indicator–period combination, and outputs standardized data quality measures that are used by subsequent modules to inform data adjustment, weighting, or exclusion decisions.
 
----
 ### Analysis outputs and visualization
 
 The FASTR analysis generates six main visual outputs (each is also produced as a corresponding sub-national map, except for completeness over time):
@@ -188,6 +189,8 @@ For the DQA score heatmaps (outputs 5–6):
 
 This section provides technical details for implementers, developers, and analysts who need to understand the underlying methodology.
 
+In the platform, the settings below are set by an administrator in **Module defaults** (under **Results**) and apply to every results package generated afterward. A package that already exists keeps the settings it ran with.
+
 ### Configuration parameters
 
 The module uses several configurable parameters that control analysis behavior:
@@ -233,9 +236,21 @@ The module uses several configurable parameters that control analysis behavior:
     CONSISTENCY_PAIRS_USED <- c("penta", "anc", "delivery")
     ```
 
-    **`DQA_INDICATORS` accepted values** (from the platform parameter): any subset of `c("anc1", "penta1", "opd")`.
+    **`DQA_INDICATORS` accepted values** (platform setting **Indicators subjected to DQA**): any combination of `anc1`, `penta1` and `opd` (all three, any two, or one).
 
-    **`CONSISTENCY_PAIRS_USED` accepted values** (from the platform parameter): any subset of `c("penta", "anc", "delivery", "malaria")`.
+    **`CONSISTENCY_PAIRS_USED` accepted values** (platform setting **Consistency pairs used**): the platform offers nine combinations only:
+
+    - `penta, anc, delivery, malaria`
+    - `penta, anc, delivery` (default)
+    - `penta, anc`
+    - `penta, delivery`
+    - `anc, delivery`
+    - `anc`
+    - `delivery`
+    - `penta`
+    - `malaria`
+
+    The malaria pair can therefore be used only with all three other pairs or on its own.
 
 ??? "Consistency benchmark ranges"
 
@@ -244,11 +259,13 @@ The module uses several configurable parameters that control analysis behavior:
       pair_penta    = c(lower = 0.95, upper = Inf),  # Penta1 >= 0.95 * Penta3
       pair_anc      = c(lower = 0.95, upper = Inf),  # ANC1 >= 0.95 * ANC4
       pair_delivery = c(lower = 0.7, upper = 1.3),   # 0.7 <= BCG/Delivery <= 1.3
-      pair_malaria  = c(lower = 0.9, upper = 1.1)    # Malaria indicators within 10%
+      pair_malaria  = c(lower = 0.9, upper = 1.1)    # 0.9 <= confirmed cases / cases treated with ACT <= 1.1
     )
     ```
 
-    The ranges reflect programmatic expectations. For example, ANC1 should always be at least 95% of ANC4 (more women start care than complete four visits). The 5% tolerance accounts for data entry variations. BCG, as a birth dose vaccine, should approximately equal facility deliveries, with 30% tolerance for variation.
+    The ranges reflect programmatic expectations. For example, ANC1 should always be at least 95% of ANC4 (more women start care than complete four visits). The 5% tolerance accounts for data entry variations. BCG, as a birth dose vaccine, should approximately equal facility deliveries, with 30% tolerance for variation. The delivery side of this pair uses `delivery`, or `sba` when `delivery` is not in the data. Confirmed malaria cases (`rdt_positive` plus `micro_positive`) should approximately equal cases treated with ACT (`confirmed_malaria_treated_with_act`), within 10%.
+
+    The ranges are fixed in the module code; they are not settings in **Module defaults**. The BCG/delivery pair appears in the consistency outputs but is always left out of the DQA score.
 
 ### Input/output specifications
 
@@ -273,14 +290,14 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 ```
 
 **Data requirements:**
-- At least 12 months of data recommended for robust outlier detection
+- At least 12 months of data recommended for robust outlier detection (the proportional check uses a trailing 12-month window)
 - Missing values represented as NA or absent rows (both handled)
 - Zero counts should be explicit zeros, not missing
 - Geographic columns detected automatically (columns 2-8 are optional)
 
 #### Output files
 
-??? "M1_output_outlier_list.csv - Flagged outliers only"
+??? "M1_output_outlier_list.csv - flagged outliers only"
 
     **Purpose**: Quick reference list of only the observations flagged as outliers
 
@@ -294,7 +311,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Use case**: Data managers reviewing specific outliers for investigation or correction
 
-??? "M1_output_outliers.csv - All records with outlier flags"
+??? "M1_output_outliers.csv - all records with outlier flags"
 
     **Purpose**: Complete dataset with outlier flags for all facility-indicator-period combinations
 
@@ -312,7 +329,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     - Statistical analysis of outlier patterns
     - Generating visualizations of outlier prevalence
 
-??? "M1_output_completeness.csv - Completeness status"
+??? "M1_output_completeness.csv - completeness status"
 
     **Purpose**: Completeness flags for all facility-indicator-period combinations, including explicitly created records for missing months
 
@@ -329,6 +346,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     - Contains explicit rows for non-reporting months
     - Inactive periods (6+ months at start/end with completeness_flag=2) excluded from export
     - Full time series for each facility-indicator combination
+    - A facility appears for an indicator only if it reported that indicator at least once
 
     **Use case**:
 
@@ -336,7 +354,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     - Identifying reporting gaps
     - Trend analysis of reporting behavior
 
-??? "M1_output_consistency_geo.csv - Geographic-level consistency"
+??? "M1_output_consistency_geo.csv - geographic-level consistency"
 
     **Purpose**: Consistency flags calculated at the specified geographic level (e.g., district)
 
@@ -379,7 +397,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Signature**: `load_and_preprocess_data(file_path)`
 
-    **Purpose**: Loads HMIS data and prepares it for analysis by creating necessary date fields and composite indicators
+    **Purpose**: Loads HMIS data and prepares it for analysis, including the composite malaria indicator
 
     **Parameters:**
 
@@ -387,16 +405,16 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Returns**: List containing:
 
-    - `data`: Preprocessed dataframe with date field added
+    - `data`: Preprocessed data.table
     - `geo_cols`: Vector of detected geographic column names
 
     **Process:**
-    1. Reads CSV file with HMIS data
-    2. Converts `period_id` (YYYYMM format) to Date objects for temporal ordering
-    3. Detects all administrative area columns (admin_area_1 through admin_area_8)
-    4. Creates composite malaria indicator if component indicators exist:
+    1. Detects all administrative area columns (admin_area_1 through admin_area_8)
+    2. Reads only the columns used from the HMIS CSV file
+    3. Keeps `period_id` as an integer in YYYYMM format, which orders correctly in time
+    4. Creates a composite malaria indicator when `rdt_positive`, `micro_positive` and `confirmed_malaria_treated_with_act` are all present:
        - Combines `rdt_positive` + `micro_positive` into `rdt_positive_plus_micro`
-       - This composite is used for malaria consistency checks
+       - This composite is used for the malaria consistency check
 
     **Example:**
 
@@ -422,15 +440,13 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     **Process:**
     1. Checks which indicators are available in the dataset
     2. Removes consistency pairs where one or both indicators are missing
-    3. Issues warnings about removed pairs
+    3. Issues a warning listing the removed pairs
     4. Returns empty list if no valid pairs remain
 
     **Example output:**
 
     ```
-    Warning: Skipping pair_delivery - indicator 'delivery' not found in data
-    Warning: Skipping pair_malaria - indicator 'rdt_positive_plus_micro' not found in data
-    Remaining consistency pairs: pair_penta, pair_anc
+    Warning: The following consistency pairs were removed due to missing indicators: pair_delivery, pair_malaria
     ```
 
 ??? "outlier_analysis()"
@@ -465,8 +481,9 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Step 2**: Compute MAD using only values equal to or above the median
     - Avoids bias from facilities with many low-volume months
-    - Standardizes residuals by dividing (count - median) by MAD
+    - Standardizes residuals by dividing the absolute distance |count - median| by MAD
     - Flags outlier_mad = 1 if mad_residual > MADS parameter
+    - Because the distance is absolute, values far below the median can also be flagged
 
     **Step 3**: Calculate proportional contribution
     - For each facility-indicator-period, sum the count over the trailing 12 months ending at that period (rolling window)
@@ -546,16 +563,19 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     ```
     Facility A reporting pattern for indicator "penta1":
-    Period:  202001 202002 202003 202004 202005 202006 202007 202008 202009 202010
-    Count:   NA     NA     NA     NA     50     30     NA     NA     40     35
-    Flag:    2      2      2      2      1      1      0      0      1      1
-             [----Inactive----] [---Active period with gaps---]
+    Period:  202001 202002 202003 202004 202005 202006 202007 202008 202009 202010 202011 202012
+    Count:   NA     NA     NA     NA     NA     NA     50     30     NA     NA     40     35
+    Flag:    2      2      2      2      2      2      1      1      0      0      1      1
+             [-------------Inactive-------------] [-------Active period with gaps-------]
 
     Explanation:
-    - First 4 months: Inactive (6+ months missing before first report at 202005)
-    - 202005-202006: Complete (reported)
-    - 202007-202008: Incomplete (gaps in active period)
-    - 202009-202010: Complete (reported)
+    - First 6 months: Inactive (6 consecutive months missing before the first report at 202007)
+    - 202007-202008: Complete (reported)
+    - 202009-202010: Incomplete (gaps in active period)
+    - 202011-202012: Complete (reported)
+
+    If only 4 months were missing before the first report, those months would be
+    flagged 0 (incomplete), not inactive.
     ```
 
 ??? "geo_consistency_analysis()"
@@ -636,7 +656,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     - `geo_cols`: Vector of geographic column names
     - `dqa_rules`: List specifying required values for each dimension
 
-    **DQA Rules Configuration:**
+    **DQA rules configuration:**
 
     ```r
     dqa_rules <- list(
@@ -648,22 +668,24 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Scoring algorithm:**
 
-    **1. Completeness-Outlier Score** (per facility-period):
+    **1. Completeness-outlier score** (per facility-period):
     - Each DQA indicator scores 0-2 points (1 for completeness + 1 for no outlier)
     - Maximum possible = 2 × number of DQA indicators
     - Score = Total Points / Maximum Points
 
-    **2. Consistency Score** (per facility-period):
+    **2. Consistency score** (per facility-period):
+    - The BCG/delivery pair (`pair_delivery`) is removed first: it never counts in the DQA score
     - Only counts pairs where both indicators exist (NA pairs excluded from denominator)
     - Score = Number of passing pairs / Number of available pairs
-    - If no pairs available, score = 0
+    - If no pair is available, there is no consistency score: consistency is left out for that facility-period
 
-    **3. Mean DQA Score:**
+    **3. Mean DQA score:**
     - Average of completeness-outlier score and consistency score
     - Formula: `(completeness_outlier_score + consistency_score) / 2`
+    - When no pair is available, `dqa_mean` equals the completeness-outlier score
 
-    **4. Binary DQA Score:**
-    - 1 if all checks pass (complete, no outliers, consistent)
+    **4. Binary DQA score:**
+    - 1 if all checks pass (complete, no outliers, and consistent for every available pair)
     - 0 if any check fails
 
     **Handling missing indicators:**
@@ -684,7 +706,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     Consistency Pairs:
     - pair_penta (penta1/penta3): Pass (1)
     - pair_anc (anc1/anc4): Fail (0)
-    - pair_delivery: NA (bcg not a DQA indicator)
+    - pair_delivery: not counted (always left out of the DQA score)
 
     Consistency calculation:
     - Available pairs: 2 (penta, anc)
@@ -727,19 +749,20 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     )
     ```
 
-### Statistical methods & algorithms
+### Statistical methods and algorithms
 
 ??? "Median absolute deviation (MAD) calculation"
 
     The MAD is a robust measure of variability that is less sensitive to outliers than standard deviation.
 
-    **Standard MAD Algorithm:**
+    **Standard MAD algorithm:**
     1. Compute the median of the dataset
     2. Calculate absolute deviations: |value - median| for each data point
     3. Find the median of these absolute deviations
+    4. Multiply by 1.4826 (the default in R's `mad()` function), so that the MAD is comparable to a standard deviation for normally distributed data
 
-    **FASTR Modification:**
-    The module calculates MAD using only values at or above the median, making it more sensitive to high outliers while avoiding bias from facilities with many low-volume months.
+    **FASTR modification:**
+    The module applies `mad()` only to the values at or above the facility's median, so the MAD reflects the spread of the normal and high months and is not pulled down by many low-volume months. The MAD is centered on the median of these values; the residual is then measured from the facility's overall median.
 
     **Outlier degree calculation:**
 
@@ -749,6 +772,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Outlier classification:**
     - If MAD Residual > 10 (configurable via `MADS` parameter), the value is flagged as a MAD-based outlier (`outlier_mad = 1`)
+    - The residual uses the absolute distance, so values far below the median can be flagged as well as values far above it
     - The final `outlier_flag` also requires count > 100
 
     **Example:**
@@ -757,12 +781,13 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     Facility ABC, Indicator: penta1
     Monthly counts: 20, 25, 22, 28, 24, 26, 150, 23, 27, 25, 21, 24
 
-    Step 1: Calculate median = 24.5
-    Step 2: Values >= median: 25, 28, 24.5, 26, 150, 27, 25, 24.5
-    Step 3: Absolute deviations from median: 0.5, 3.5, 0, 1.5, 125.5, 2.5, 0.5, 0
-    Step 4: MAD = median(0, 0, 0.5, 0.5, 1.5, 2.5, 3.5, 125.5) = 1.0
-    Step 5: For count=150: MAD residual = |150 - 24.5| / 1.0 = 125.5
-    Step 6: 125.5 > 10 AND 150 > 100, therefore outlier_flag = 1
+    Step 1: Median of all 12 values = 24.5
+    Step 2: Values >= median: 25, 28, 26, 150, 27, 25
+    Step 3: Median of these values = 26.5
+            Absolute deviations from 26.5: 1.5, 1.5, 0.5, 123.5, 0.5, 1.5
+    Step 4: MAD = median(0.5, 0.5, 1.5, 1.5, 1.5, 123.5) x 1.4826 = 1.5 x 1.4826 = 2.22
+    Step 5: For count=150: MAD residual = |150 - 24.5| / 2.22 = 56.4
+    Step 6: 56.4 > 10 AND 150 > 100, therefore outlier_flag = 1
     ```
 
 ??? "Proportional outlier detection"
@@ -796,10 +821,10 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     The module applies programmatically defined benchmarks for indicator pairs:
 
-    **ANC Consistency:**
+    **ANC consistency:**
 
     $$
-    \text{ANC Consistency} =
+    \text{ANC consistency} =
     \begin{cases}
     1, & \frac{\text{ANC1 Volume}}{\text{ANC4 Volume}} \geq 0.95 \\
     0, & \text{otherwise}
@@ -811,7 +836,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     **Penta consistency:**
 
     $$
-    \text{Penta Consistency} =
+    \text{Penta consistency} =
     \begin{cases}
     1, & \frac{\text{Penta1 Volume}}{\text{Penta3 Volume}} \geq 0.95 \\
     0, & \text{otherwise}
@@ -820,17 +845,29 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Interpretation**: More children should receive Penta1 than complete the three-dose series (Penta3).
 
-    **BCG/Delivery Consistency:**
+    **BCG/delivery consistency:**
 
     $$
-    \text{BCG/Delivery Consistency} =
+    \text{BCG/delivery consistency} =
     \begin{cases}
-    1, & 0.7 \leq \frac{\text{BCG Volume}}{\text{Delivery Volume}} \leq 1.3 \\
+    1, & 0.7 \leq \frac{\text{BCG volume}}{\text{Delivery volume}} \leq 1.3 \\
     0, & \text{otherwise}
     \end{cases}
     $$
 
-    **Interpretation**: BCG is a birth dose vaccine, so BCG vaccinations should approximately equal facility deliveries. The wider range (±30%) accounts for infants born elsewhere receiving BCG at the facility or facility-born infants receiving BCG elsewhere.
+    **Interpretation**: BCG is a birth dose vaccine, so BCG vaccinations should approximately equal facility deliveries. The wider range (±30%) accounts for infants born elsewhere receiving BCG at the facility or facility-born infants receiving BCG elsewhere. When `delivery` is not in the data, `sba` (skilled birth attendance) is used instead. This pair is shown in the consistency outputs but is never counted in the DQA score.
+
+    **Malaria consistency** (optional pair):
+
+    $$
+    \text{Malaria consistency} =
+    \begin{cases}
+    1, & 0.9 \leq \frac{\text{RDT positive + microscopy positive}}{\text{Confirmed cases treated with ACT}} \leq 1.1 \\
+    0, & \text{otherwise}
+    \end{cases}
+    $$
+
+    **Interpretation**: Confirmed malaria cases should approximately equal confirmed cases treated with ACT, within 10%. The pair is built only when `rdt_positive`, `micro_positive` and `confirmed_malaria_treated_with_act` are all in the data, and it is used only when **Consistency pairs used** includes `malaria`.
 
     **Implementation detail:**
     Consistency is assessed at the district/ward level (specified by `GEOLEVEL`) to account for patients visiting multiple facilities within their local area for different services.
@@ -868,28 +905,30 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Component scores:**
 
-    **1. Completeness-Outlier Score:**
+    **1. Completeness-outlier score:**
 
     $$
-    \text{Completeness-Outlier Score} = \frac{\sum (\text{completeness pass} + \text{outlier pass})}{2 \times \text{number of DQA indicators}}
+    \text{Completeness-outlier score} = \frac{\sum (\text{completeness pass} + \text{outlier pass})}{2 \times \text{number of DQA indicators}}
     $$
 
-    **2. Consistency Score:**
+    **2. Consistency score:**
 
     $$
-    \text{Consistency Score} = \frac{\text{Number of pairs passing benchmarks}}{\text{Number of available pairs}}
+    \text{Consistency score} = \frac{\text{Number of pairs passing benchmarks}}{\text{Number of available pairs}}
     $$
 
-    **3. Mean DQA Score:**
+    The BCG/delivery pair is not counted. When no pair is available for a facility-month, there is no consistency score and the mean DQA score equals the completeness-outlier score.
+
+    **3. Mean DQA score:**
 
     $$
-    \text{DQA Mean} = \frac{\text{Completeness-Outlier Score} + \text{Consistency Score}}{2}
+    \text{DQA mean} = \frac{\text{Completeness-outlier score} + \text{Consistency score}}{2}
     $$
 
-    **4. Binary DQA Score:**
+    **4. Binary DQA score:**
 
     $$
-    \text{DQA Score} =
+    \text{DQA score} =
     \begin{cases}
     1, & \text{if all checks pass (complete, no outliers, consistent)} \\
     0, & \text{if any check fails}
@@ -899,7 +938,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     **Passing criteria for binary score:**
     - ALL DQA indicators must be complete (completeness_flag = 1)
     - ALL DQA indicators must be free of outliers (outlier_flag = 0)
-    - ALL available consistency pairs must pass benchmarks (sconsistency = 1)
+    - ALL available consistency pairs, other than BCG/delivery, must pass benchmarks (sconsistency = 1)
 
     **Example calculation:**
 
@@ -920,88 +959,11 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     DQA Score = 1 (all checks passed)
     ```
 
-### Code examples
+### Using the output files
 
-??? "Example 1: Running the module with default settings"
-
-    ```r
-    # Set working directory
-    setwd("/path/to/module/directory")
-
-    # Load required libraries
-    library(zoo)
-    library(stringr)
-    library(dplyr)
-    library(tidyr)
-    library(data.table)
-
-    # The module will automatically:
-    # 1. Load hmis_ISO3.csv
-    # 2. Run all analyses with default parameters
-    # 3. Generate output CSV files in the working directory
-
-    source("01_module_data_quality_assessment.R")
-    ```
-
-??? "Example 2: Adjusting outlier detection sensitivity"
+??? "Example: summarizing the DQA output file in R"
 
     ```r
-    # Make outlier detection more sensitive (lower thresholds)
-    OUTLIER_PROPORTION_THRESHOLD <- 0.6   # Flag if >60% of trailing 12-month volume (was 80%)
-    MINIMUM_COUNT_THRESHOLD <- 50         # Consider counts >=50 (was 100)
-    MADS <- 8                             # Flag at 8 MADs (was 10)
-
-    # Run the module
-    source("01_module_data_quality_assessment.R")
-    ```
-
-    **Use case**: Countries with generally low service volumes where the default thresholds are too conservative.
-
-??? "Example 3: Different geographic level for consistency"
-
-    ```r
-    # Use district level (admin_area_2) instead of sub-district (admin_area_3)
-    GEOLEVEL <- "admin_area_2"
-
-    # This affects consistency analysis aggregation level
-    source("01_module_data_quality_assessment.R")
-    ```
-
-    **Use case**: Sub-district level has sparse data or too few facilities per area, making district-level aggregation more stable.
-
-??? "Example 4: custom DQA indicators"
-
-    ```r
-    # Focus DQA on maternal health indicators only
-    DQA_INDICATORS <- c("anc1", "anc4", "delivery", "pnc1")
-
-    # Only evaluate anc consistency pair
-    CONSISTENCY_PAIRS_USED <- c("anc")
-
-    source("01_module_data_quality_assessment.R")
-    ```
-
-    **Use case**: Specialized analysis focusing on a specific service area.
-
-??? "Example 5: Running for different country"
-
-    ```r
-    # Configure for your country
-    COUNTRY_ISO3 <- "ISO3"  # Replace with your country code
-    PROJECT_DATA_HMIS <- "hmis_ISO3.csv"
-    GEOLEVEL <- "admin_area_3"
-
-    # Adjust for country-specific indicators if needed
-    DQA_INDICATORS <- c("penta1", "anc1", "opd", "fp_new")
-
-    source("01_module_data_quality_assessment.R")
-    ```
-
-??? "Example 6: Programmatic use of outputs"
-
-    ```r
-    # After running the module, work with outputs
-
     # Load DQA results
     dqa_results <- read.csv("M1_output_dqa.csv")
 
@@ -1031,201 +993,80 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
 ### Troubleshooting
 
-??? "Problem: Module skips consistency analysis"
+??? "Problem: module skips consistency analysis"
 
     **Symptoms:**
-    - Console message: "No valid consistency pairs found"
-    - M1_output_consistency_geo.csv has only headers
-    - DQA scores calculated without consistency component
 
-    **Diagnosis:**
-    Check that both indicators in each pair exist in your dataset:
+    - The module log shows "No valid consistency pairs found"
+    - `M1_output_consistency_geo.csv` has only headers
+    - DQA scores are calculated without the consistency component
 
-    ```r
-    # Load your data
-    data <- read.csv("hmis_[COUNTRY].csv")
+    **Cause:** for every chosen pair, at least one indicator is missing from the data. Each pair needs both of its indicators:
 
-    # Check available indicators
-    print(unique(data$indicator_common_id))
-
-    # Compare with required pairs
-    # For pair_penta: need "penta1" and "penta3"
-    # For pair_anc: need "anc1" and "anc4"
-    # For pair_delivery: need "bcg" and "delivery" (or "sba")
-    ```
-
-    **Solutions:**
-    1. Adjust `CONSISTENCY_PAIRS_USED` to only include pairs with available indicators
-    2. Modify indicator names in your data to match expected names
-    3. Accept that DQA will be calculated without consistency component
-
-??? "Problem: All facilities flagged as outliers"
-
-    **Symptoms:**
-    - Very high percentage of outlier_flag = 1 in M1_output_outliers.csv
-    - Most observations in outlier_list.csv
-
-    **Diagnosis:**
-    Your thresholds may be too sensitive for your data context.
+    - `pair_penta`: `penta1` and `penta3`
+    - `pair_anc`: `anc1` and `anc4`
+    - `pair_delivery`: `bcg` and `delivery` (or `sba` when `delivery` is not in the data)
+    - `pair_malaria`: `rdt_positive`, `micro_positive` and `confirmed_malaria_treated_with_act`
 
     **Solutions:**
 
-    1. Increase MAD threshold:
+    1. In **Module defaults**, choose a combination of consistency pairs whose indicators are in the data
+    2. Check that the indicators are mapped to the expected FASTR indicator names when the data are imported
+    3. Accept that DQA will be calculated without the consistency component
 
-    ```r
-    MADS <- 15  # Increase from default 10
-    ```
+??? "Problem: too many values flagged as outliers"
 
-    2. Increase proportion threshold:
+    **Symptoms:**
 
-    ```r
-    OUTLIER_PROPORTION_THRESHOLD <- 0.9  # Increase from 0.8
-    ```
+    - A very high share of `outlier_flag = 1` in `M1_output_outliers.csv`
+    - A long `M1_output_outlier_list.csv`
 
-    3. Increase minimum count threshold (focus on larger facilities):
+    **Diagnosis:** the thresholds may be too sensitive for your data context.
 
-    ```r
-    MINIMUM_COUNT_THRESHOLD <- 200  # Increase from 100
-    ```
+    **Solutions** (all in **Module defaults**):
 
-    4. Review the data: Check if there are genuine quality issues requiring data cleaning rather than parameter adjustment
+    1. Increase **Number of MADs** (default 10), for example to 15
+    2. Increase **Proportion threshold for outlier detection** (default 0.8), for example to 0.9
+    3. Increase **Minimum count threshold for consideration** (default 100), for example to 200, to focus on larger volumes
+    4. Review the data: check whether there are genuine quality issues requiring data cleaning rather than parameter adjustment
 
 ??? "Problem: no DQA results generated"
 
     **Symptoms:**
-    - M1_output_dqa.csv is empty or has only headers
-    - Console message: "Skipping DQA analysis - none of the required indicators found"
 
-    **Diagnosis:**
-    None of the indicators specified in `DQA_INDICATORS` exist in your dataset.
+    - `M1_output_dqa.csv` is empty or has only headers
+    - The module log shows "Skipping DQA analysis - none of the required indicators found"
 
-    **Solution:**
-    Check which DQA indicators are missing:
+    **Cause:** none of the indicators chosen in **Indicators subjected to DQA** exist in the data. The module uses whichever chosen indicators are present, so this happens only when none of them are.
 
-    ```r
-    # Load data
-    data <- read.csv("hmis_[COUNTRY].csv")
+    **Solution:** in **Module defaults**, choose a combination that includes indicators present in the data.
 
-    # Check which DQA indicators are missing
-    available_indicators <- unique(data$indicator_common_id)
-    missing_indicators <- setdiff(DQA_INDICATORS, available_indicators)
-    print(paste("Missing DQA indicators:", paste(missing_indicators, collapse=", ")))
-
-    # Available DQA indicators
-    available_dqa <- intersect(DQA_INDICATORS, available_indicators)
-    print(paste("Available DQA indicators:", paste(available_dqa, collapse=", ")))
-    ```
-
-    Then update `DQA_INDICATORS` to include only available indicators:
-
-    ```r
-    DQA_INDICATORS <- c("penta1", "anc1")  # Only use what's available
-    ```
-
-??? "Problem: Consistency ratios seem incorrect"
+??? "Problem: consistency ratios seem incorrect"
 
     **Symptoms:**
-    - All consistency flags are 0 (inconsistent)
-    - Consistency ratios are unexpectedly high or low
 
-    **Diagnosis:**
-    The geographic aggregation level may be inappropriate for your data.
+    - Most areas fail the consistency checks
 
-    **Investigation:**
-
-    ```r
-    # Load geographic consistency results
-    geo_cons <- read.csv("M1_output_consistency_geo.csv")
-
-    # Check distribution of consistency ratios
-    summary(geo_cons$consistency_ratio)
-
-    # Check sample sizes at geographic level
-    outliers <- read.csv("M1_output_outliers.csv")
-    geo_summary <- outliers %>%
-      group_by(admin_area_3, period_id) %>%
-      summarize(
-        n_facilities = n_distinct(facility_id),
-        total_volume = sum(count, na.rm = TRUE)
-      )
-    summary(geo_summary$n_facilities)
-    ```
+    **Diagnosis:** the geographic level used for consistency may not suit the data, for example when areas contain only one or two facilities.
 
     **Solutions:**
 
-    1. If geographic areas have very few facilities (1-2), use higher level:
+    1. If areas have very few facilities, choose a higher level (for example `admin_area_2`) in **Admin level used to join facilities to corresponding geo-consistency** in **Module defaults**
+    2. If ratios are generally below 0.95 for the ANC or Penta pairs, this may indicate genuine programmatic issues (high dropout) rather than data quality problems
+    3. The benchmark ranges are fixed in the module code and cannot be changed in **Module defaults**
 
-    ```r
-    GEOLEVEL <- "admin_area_2"  # Use district instead of sub-district
-    ```
-
-    2. If ratios are generally below 0.95 for ANC/Penta pairs, this may indicate genuine programmatic issues (high dropout) rather than data quality problems
-
-    3. Review the consistency benchmark ranges - they may need adjustment for your context:
-
-    ```r
-    # Example: Allow higher dropout (lower ratio) for Penta
-    all_consistency_ranges$pair_penta <- c(lower = 0.85, upper = Inf)
-    ```
-
-??? "Problem: Completeness percentages seem low"
+??? "Problem: completeness percentages seem low"
 
     **Symptoms:**
-    - High proportion of completeness_flag = 0 in M1_output_completeness.csv
 
-    **Diagnosis:**
-    This could be legitimate (poor reporting) or an artifact of how your DHIS2 stores zero values.
+    - A high proportion of `completeness_flag = 0` in `M1_output_completeness.csv`
 
-    **Investigation:**
-
-    ```r
-    # Load completeness data
-    completeness <- read.csv("M1_output_completeness.csv")
-
-    # Check pattern: Are there explicit zeros or just missing values?
-    outliers <- read.csv("M1_output_outliers.csv")
-    table(is.na(outliers$count), outliers$count == 0)
-
-    # Check completeness by indicator
-    comp_by_indicator <- completeness %>%
-      group_by(indicator_common_id) %>%
-      summarize(
-        pct_complete = 100 * mean(completeness_flag == 1),
-        pct_incomplete = 100 * mean(completeness_flag == 0)
-      )
-    print(comp_by_indicator)
-    ```
+    **Diagnosis:** this could be legitimate (poor reporting) or a consequence of how your DHIS2 stores zero values.
 
     **Considerations:**
+
     1. If your DHIS2 does not store zeros, low-volume facilities may appear incomplete when they legitimately had no services to report
     2. Completeness percentages should be interpreted in context - 70% completeness may be acceptable depending on the health system
-    3. Use the completeness_flag in subsequent modules to weight estimates appropriately
-
-??? "Problem: Error reading input file"
-
-    **Symptoms:**
-    - Error: "Cannot open file 'hmis_[COUNTRY].csv'"
-    - Module crashes during data loading
-
-    **Solutions:**
-
-    1. Check file path and working directory:
-
-    ```r
-    getwd()  # Verify working directory
-    list.files()  # Check if HMIS file is present
-    ```
-
-    2. Verify file name matches `PROJECT_DATA_HMIS` parameter
-
-    3. Check file format (CSV, proper encoding, comma-separated)
-
-    4. Ensure required columns exist:
-
-    ```r
-    # After loading
-    names(data)  # Should include: facility_id, period_id, indicator_common_id, count
-    ```
 
 ### Usage notes
 
@@ -1234,7 +1075,6 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     **Outlier flags:**
     - outlier_flag = 1 suggests potential data quality issues, but require investigation
     - Not all flagged outliers are errors (genuine service campaigns can trigger flags)
-    - Use mad_residual and pc values to prioritize review
 
     **Completeness:**
     - Completeness % varies by health system context
@@ -1247,7 +1087,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     - Requires programmatic knowledge to interpret
     - Geographic patterns can help distinguish systematic issues from random errors
 
-    **DQA Scores:**
+    **DQA scores:**
     - dqa_score = 1 indicates data passed all checks, suitable for unadjusted use
     - dqa_score = 0 requires further investigation
     - dqa_mean provides nuanced view (0.75 = mostly good, 0.25 = mostly poor)
@@ -1277,7 +1117,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     **Statistical limitations**:
 
     - MAD-based outlier detection assumes roughly symmetric distributions
-    - Consistency thresholds (98th percentile) may need context-specific tuning
+    - Consistency benchmark ranges are fixed in the module and may not suit every context
     - Completeness assessment requires accurate facility master list
 
     **Interpretation caveats**:
@@ -1288,7 +1128,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Data requirements**:
 
-    - At least 6 months of data recommended for stable outlier detection
+    - At least 12 months of data recommended for stable outlier detection
     - Facility identifiers must be consistent across periods
     - Missing geographic identifiers limit subnational analysis
 
@@ -1314,7 +1154,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
 ![Analytical pipeline w:1000](../resources/diagrams/analytical_pipeline.svg)
 
-FASTR runs through five sequential modules: **assess** data quality, **adjust** for the issues found, **analyze** adjusted service volumes, **build** target-population denominators, then **estimate** coverage.
+FASTR runs through six modules: **Data quality assessment**, **Data quality adjustments**, **Service utilization**, **Disruption detection**, **Coverage denominators** and **Coverage estimates**. They assess data quality, adjust for the issues found, analyze service volumes, detect disruptions, build target-population denominators, then estimate coverage.
 
 We'll look at how each step works in turn.
 <!-- /SLIDE -->
@@ -1378,7 +1218,7 @@ FASTR takes a multi-pronged approach, based on the belief that **data quality sh
 
 - The purpose of the data quality assessment guides the selection of indicators, measures, and thresholds
 - DHIS2 allows configuration of a DQA dashboard for any selection of indicators in DHIS2; FASTR selects indicators that will be used in a specific analysis
-- DHIS2 DQA includes timeliness as a measure of data quality. FASTR does not include timeliness. Timeliness is an important consideration for strengthening routine reporting but it less important to do an analysis with the data we have available today
+- DHIS2 DQA includes timeliness as a measure of data quality. FASTR does not include timeliness. Timeliness is an important consideration for strengthening routine reporting but it is less important to do an analysis with the data we have available today
 - DHIS2 DQA includes reporting completeness (e.g. was a report submitted) and indicator completeness (e.g. was a value recorded for an individual data element) while FASTR focuses only on indicator completeness
 
 </div>
@@ -1393,7 +1233,7 @@ FASTR takes a multi-pronged approach, based on the belief that **data quality sh
 
 The purpose of the data quality assessment guides the selection of indicators, measures, and thresholds.
 
-- DHIS2 DQA assesses four measures of internal consistency: presence of outliers, consistency over time, consistency between related indicators, and consistency between reported data and original records (this metric requires a site assessment / data collection). FASTR focuses on two of these measures: presence of outliers and consistency between related indicators because these are important for analysis and can be done routinely and remotely without visits to heath facilities.
+- DHIS2 DQA assesses four measures of internal consistency: presence of outliers, consistency over time, consistency between related indicators, and consistency between reported data and original records (this metric requires a site assessment / data collection). FASTR focuses on two of these measures: presence of outliers and consistency between related indicators because these are important for analysis and can be done routinely and remotely without visits to health facilities.
 
 - FASTR and DHIS2 DQA use different outlier detection methods (MADs vs standard deviations); FASTR focuses on identifying VERY large outliers that have undue influence in the analysis and for which adjustments will be made; DHIS2 DQA focuses on identifying outliers that should be followed up at the facility level, with no significant negative impact even if a few correct values are flagged as potential outliers, since these will be investigated further.
 
@@ -1417,7 +1257,7 @@ The purpose of the data quality assessment guides the selection of indicators, m
 
 **For the FASTR analysis, completeness is defined as:** The percentage of reporting facilities each month out of the total number of facilities expected to report.
 - A facility is deemed to be "reporting" if there is a non-missing value recorded for the indicator and month
-- A facility is expected to report if it has reported any volume for that indicator anytime within a year
+- A facility is expected to report if it has reported any volume for that indicator at least once in the period analyzed
 - Facilities that do not report for six or more consecutive months at the beginning or end of their reporting period are classified as **inactive** rather than incomplete. This prevents penalizing facilities that have not yet begun reporting or have permanently ceased operations
 
 </div>
@@ -1429,7 +1269,7 @@ PRESENTER NOTES:
 - This is different from overall reporting completeness in that it looks at completeness of specific data elements and not only at the receipt of the monthly reporting form
 - For the FASTR analysis, completeness is defined as: The percentage of reporting facilities each month out of the total number of facilities expected to report
 - A facility is deemed to be "reporting" if there is a non-missing value recorded for the indicator and month
-- A facility is expected to report if it has reported any volume for each indicator anytime within a year
+- A facility is expected to report if it has reported any volume for that indicator at least once in the period analyzed, and is not inactive
 -->
 <!-- /SLIDE -->
 
@@ -1478,16 +1318,16 @@ The presence of outliers examines whether a data point in a series of values is 
 
 Outliers can be the result of changes in programmatic activities (such as an intensified campaign) or can be data quality problems.
 
-For the FASTR analysis, we identify outliers which are suspiciously high values compared to the usual volume of services reported by the facility (e.g., low values are not identified as outliers in the FASTR analysis).
+For the FASTR analysis, we identify values that are far from the usual volume of services reported by the facility. Most flagged values are suspiciously high; an unusually low value can also be flagged, but only if the count is still above 100.
 
 <!--
 PRESENTER NOTES:
 - The presence of outliers examines whether a data point in a series of values is extreme (either abnormally high or low) in relation to others in the series
 - Outliers can be the result of changes in programmatic activities (such as an intensified campaign) or can be data quality problems
-- For the FASTR analysis, we identify outliers which are suspiciously high values compared to the usual volume of services reported by the facility (e.g., low values are not identified as outliers in the FASTR analysis)
+- For the FASTR analysis, outliers are values far from the usual volume of services reported by the facility. Most flagged values are unusually high; an unusually low value can also be flagged, but only if the count is still above 100
 - Outliers are identified by assessing the within-facility variation in monthly reporting for each indicator
-- An outlier is defined as: A value greater than 10 times the median absolute deviation (MAD) from the monthly median value for the indicator in each time period, OR a value for which the proportional contribution in volume for a facility, indicator, and time period is greater than 80%
-- AND for which: The volume is greater than or equal to the median, the volume is not missing, and the volume is greater than 100
+- An outlier is defined as: a value more than 10 times the median absolute deviation (MAD) away from the facility's median value for the indicator, OR a value that makes up more than 80% of the facility's volume for that indicator over the trailing 12 months
+- AND for which: the volume is not missing and the volume is greater than 100
 -->
 <!-- /SLIDE -->
 
@@ -1498,19 +1338,18 @@ Outliers are identified by assessing the within-facility variation in monthly re
 
 An outlier is defined as:
 
-A value greater than **10 times the median absolute deviation (MAD)** from the monthly median value for the indicator in each time period, **OR** a value for which the proportional contribution in volume for a facility, indicator, and time period is **greater than 80%**
+A value more than **10 times the median absolute deviation (MAD)** away from the facility's median value for the indicator (above or below), **OR** a value that makes up **more than 80%** of the facility's volume for that indicator over the trailing 12 months
 
 **AND** for which:
 
-- The volume is **greater than or equal to the median**
 - The volume is **not missing**
 - The volume is **greater than 100**
 
 <!--
 PRESENTER NOTES:
 - For the FASTR analysis, the time period considered for identifying outliers using the MAD approach spans the entire dataset. This means that if the dataset includes five years of data, the median value for each indicator will be calculated across the entire five-year period
-- For the FASTR analysis, the proportional allocation approach to identifying outliers is applied on a calendar-year basis. This means that all data from the year 2024 will be used to assess the proportional contribution of service volumes reported in 2024. If the analysis is conducted mid-year, only the available data up to that point will be considered, potentially leading to a partial year's data being used in the assessment
-- This restricts the FASTR analysis to outliers which are suspiciously high values compared to the usual volume of services reported by a facility
+- For the FASTR analysis, the proportional approach uses a trailing 12-month window: each month's count is compared with the total of that month and the 11 months before it. At the start of the data, where fewer months exist, the total covers only the months available
+- The MAD rule measures the distance from the median in both directions, so a month far below the facility's usual level can be flagged too. The count floor of 100 keeps most low months out: a low month is flagged only at facilities whose usual volume is high
 - Missing data from a DHIS2 system can be due to non-reporting or reporting of zero services delivered (zeros are often not stored in DHIS2). We cannot distinguish between missing due to non-reporting and missing due to reporting zero services. As such, missing values are excluded from the analysis
 - We restrict outlier detection to service volumes greater than 100 as this helps in focusing on meaningful, stable, and operationally significant data. It reduces noise due to small volume volatility and focuses on more impactful outliers (e.g. large volumes are likely to have more significant implications of the analysis)
 -->
@@ -1553,7 +1392,7 @@ When FASTR flags a value as an outlier, ask these five questions before deciding
 
 <!--
 PRESENTER NOTES:
-- Outliers are values that are extreme relative to a facility's usual reporting volume; only suspiciously high values are flagged.
+- Outliers are values that are extreme relative to a facility's usual reporting volume; most are suspiciously high, but a low value above 100 can also be flagged.
 - High outlier rates can reflect data entry errors OR real programmatic events (campaigns, surges). Investigation distinguishes the two — see m4_3a "Investigating a flagged outlier".
 - The formula and method follow m4_3c "Outlier detection methodology".
 -->
@@ -1577,6 +1416,7 @@ Program indicators with a predictable relationship are examined to determine whe
 | ANC1 / ANC4 | Ratio should be ≥ 0.95 |
 | Penta1 / Penta3 | Ratio should be ≥ 0.95 |
 | BCG / Facility delivery | Within 30% (≥0.7 and ≤1.3) |
+| Confirmed malaria / Treated with ACT (optional) | Within 10% (≥0.9 and ≤1.1) |
 
 We expect the number of pregnant women receiving a first ANC visit will always be higher than the number of pregnant women receiving a fourth ANC visit.
 
@@ -1596,6 +1436,8 @@ PRESENTER NOTES:
 - We assess at DISTRICT level because patients move between facilities within a district
 - Example: woman has ANC1 at health post, ANC4 at district hospital - still consistent at district level
 - BCG vs deliveries allows 30% tolerance because not all births happen in facilities
+- The BCG/delivery pair is shown in the consistency outputs but is not counted in the DQA score
+- The malaria pair is used only when it is chosen in the settings and the malaria indicators are in the data
 - Ask: In your context, do patients commonly seek different services at different facilities?
 -->
 <!-- /SLIDE -->
@@ -1657,7 +1499,7 @@ By integrating multiple dimensions of data quality into a single score, it simpl
 
 - No missing indicator data for OPD, Penta1, and ANC1, where available
 - No outliers for OPD, Penta1, and ANC1, where available
-- Consistent reporting between Penta1/Penta3 and ANC1/ANC4
+- Consistent reporting between Penta1/Penta3 and ANC1/ANC4 (the BCG/delivery pair is not counted)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_5e -->
@@ -1682,7 +1524,7 @@ By integrating multiple dimensions of data quality into a single score, it simpl
 </div>
 <div class="output-text">
 
-**What you see:** Heatmap showing the percentage of facility-months that pass **all** quality checks, by indicator and region.
+**What you see:** Heatmap showing the percentage of facility-months that pass **all** quality checks, by region and period.
 
 **Score:** Binary — each facility-month is either adequate (passes every check) or not. The percentage reflects the share that pass.
 
@@ -1704,7 +1546,7 @@ By integrating multiple dimensions of data quality into a single score, it simpl
 </div>
 <div class="output-text">
 
-**What you see:** Heatmap showing the average DQA score across facility-months, by indicator and region.
+**What you see:** Heatmap showing the average DQA score across facility-months, by region and period.
 
 **Score:** Average of the completeness-outlier score and the consistency score. Ranges from 0% to 100%.
 
@@ -1721,19 +1563,20 @@ PRESENTER NOTES:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_6 -->
-## DQA module: Configuration parameters
+## DQA module: configuration parameters
 
 | Parameter | Description |
 |-----------|-------------|
 | **Proportion threshold for outlier detection** | Adjusts the threshold for proportional contribution to flag a facility-month as an outlier |
 | **Minimum count threshold for consideration** | Defines the minimum count required for a facility-month to be considered an outlier |
-| **Number of MADs** | Outliers are defined as observations which are greater than X times the median absolute deviation (MAD) from the monthly median value for the indicator in each time period |
+| **Number of MADs** | Outliers are defined as observations more than X times the median absolute deviation (MAD) away from the facility's median value for the indicator |
 | **Indicators subjected to DQA** | Defines which indicators are included for assessment of outliers and completeness for inclusion in the DQA score |
-| **Consistency pairs used** | Defines which indicator pairs are used for consistency analysis and the expected ratio ranges |
+| **Consistency pairs used** | Defines which indicator pairs are used for consistency analysis (the expected ratio ranges are fixed in the module) |
+| **Admin level used to join facilities to corresponding geo-consistency** | Defines the administrative level at which consistency is assessed (default admin_area_3) |
 
 <!--
 PRESENTER NOTES:
-- These parameters can be adjusted in the platform settings
+- An administrator sets these parameters in **Module defaults** (under **Results**); they apply to every results package generated afterward
 - Default values work well for most contexts but can be customized
 - MAD multiplier of 10 is conservative - only flags extreme outliers
 - Minimum count of 100 prevents low-volume facilities from being over-flagged
@@ -1751,7 +1594,7 @@ PRESENTER NOTES:
 
 ![Analytical pipeline w:1000](../resources/diagrams/analytical_pipeline.svg)
 
-FASTR runs through five sequential modules: **assess** data quality, **adjust** for the issues found, **analyze** adjusted service volumes, **build** target-population denominators, then **estimate** coverage.
+FASTR runs through six modules: **Data quality assessment**, **Data quality adjustments**, **Service utilization**, **Disruption detection**, **Coverage denominators** and **Coverage estimates**. They assess data quality, adjust for the issues found, analyze service volumes, detect disruptions, build target-population denominators, then estimate coverage.
 
 We'll look at how each step works in turn.
 <!-- /SLIDE -->
@@ -1804,7 +1647,7 @@ Indicator completeness measures whether facilities that should be reporting data
 
 **Definition:** Percentage of facilities reporting each month out of facilities expected to report.
 - A facility is "reporting" if there is a non-missing value for the indicator that month
-- A facility is "expected to report" if it has reported any volume for that indicator within the past year
+- A facility is "expected to report" if it has reported any volume for that indicator at least once in the period analyzed
 
 Higher and stable completeness improves data reliability.
 
@@ -1812,7 +1655,7 @@ Higher and stable completeness improves data reliability.
 
 **Notes on completeness:**
 
-- A high level of completeness does not necessarily indicate that the HMIS is representative of all service delivery in the country as some services many not be delivered in facilities, or some facilities may not report.
+- A high level of completeness does not necessarily indicate that the HMIS is representative of all service delivery in the country as some services may not be delivered in facilities, or some facilities may not report.
 - For countries where the DHIS2 system does not store 0's, indicator completeness may be underestimated if there are many low-volume facilities for a given indicator.
 
 </div>
@@ -1851,9 +1694,9 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_s3b -->
 ## Outlier detection
 
-Outliers are values that are suspiciously **high** compared to a facility's usual reporting volume. They may result from data entry errors or genuine programmatic changes (e.g., campaigns).
+Outliers are values far from a facility's usual reporting volume, most often suspiciously **high** values. They may result from data entry errors or genuine programmatic changes (e.g., campaigns).
 
-**Note:** FASTR only flags high values as outliers - unusually low values are not flagged, as these more likely reflect service disruptions than data errors.
+**Note:** the check measures the distance from the median in both directions, so an unusually low value can also be flagged, but only if the count is still above 100. Most low months fall under that floor and are not flagged.
 
 **How outliers are identified:** For each facility and indicator, we assess within-facility variation in monthly reporting. A value is flagged if it deviates significantly from the facility's typical pattern (using statistical thresholds based on median absolute deviation).
 
@@ -1861,13 +1704,13 @@ Outliers are values that are suspiciously **high** compared to a facility's usua
 PRESENTER NOTES:
 - The presence of outliers examines whether a data point in a series of values is extreme (either abnormally high or low) in relation to others in the series
 - Outliers can be the result of changes in programmatic activities (such as an intensified campaign) or can be data quality problems
-- For the FASTR analysis, we identify outliers which are suspiciously high values compared to the usual volume of services reported by the facility (e.g., low values are not identified as outliers in the FASTR analysis)
+- For the FASTR analysis, outliers are values far from the usual volume of services reported by the facility. Most flagged values are unusually high; an unusually low value can also be flagged, but only if the count is still above 100
 - Outliers are identified by assessing the within-facility variation in monthly reporting for each indicator
-- An outlier is defined as: A value greater than 10 times the median absolute deviation (MAD) from the monthly median value for the indicator in each time period, OR a value for which the proportional contribution in volume for a facility, indicator, and time period is greater than 80%
-- AND for which: The volume is greater than or equal to the median, the volume is not missing, and the volume is greater than 100
+- An outlier is defined as: a value more than 10 times the median absolute deviation (MAD) away from the facility's median value for the indicator, OR a value that makes up more than 80% of the facility's volume for that indicator over the trailing 12 months
+- AND for which: the volume is not missing and the volume is greater than 100
 - For the FASTR analysis, the time period considered for identifying outliers using the MAD approach spans the entire dataset. This means that if the dataset includes five years of data, the median value for each indicator will be calculated across the entire five-year period
-- For the FASTR analysis, the proportional allocation approach to identifying outliers is applied on a calendar-year basis. This means that all data from the year 2024 will be used to assess the proportional contribution of service volumes reported in 2024. If the analysis is conducted mid-year, only the available data up to that point will be considered, potentially leading to a partial year's data being used in the assessment
-- This restricts the FASTR analysis to outliers which are suspiciously high values compared to the usual volume of services reported by a facility
+- For the FASTR analysis, the proportional approach uses a trailing 12-month window: each month's count is compared with the total of that month and the 11 months before it. At the start of the data, where fewer months exist, the total covers only the months available
+- The MAD rule measures the distance from the median in both directions, so a month far below the facility's usual level can be flagged too. The count floor of 100 keeps most low months out: a low month is flagged only at facilities whose usual volume is high
 - Missing data from a DHIS2 system can be due to non-reporting or reporting of zero services delivered (zeros are often not stored in DHIS2). We cannot distinguish between missing due to non-reporting and missing due to reporting zero services. As such, missing values are excluded from the analysis
 - We restrict outlier detection to service volumes greater than 100 as this helps in focusing on meaningful, stable, and operationally significant data. It reduces noise due to small volume volatility and focuses on more impactful outliers (e.g. large volumes are likely to have more significant implications of the analysis)
 -->
@@ -1898,13 +1741,13 @@ PRESENTER NOTES:
 PRESENTER NOTES:
 - The presence of outliers examines whether a data point in a series of values is extreme (either abnormally high or low) in relation to others in the series
 - Outliers can be the result of changes in programmatic activities (such as an intensified campaign) or can be data quality problems
-- For the FASTR analysis, we identify outliers which are suspiciously high values compared to the usual volume of services reported by the facility (e.g., low values are not identified as outliers in the FASTR analysis)
+- For the FASTR analysis, outliers are values far from the usual volume of services reported by the facility. Most flagged values are unusually high; an unusually low value can also be flagged, but only if the count is still above 100
 - Outliers are identified by assessing the within-facility variation in monthly reporting for each indicator
-- An outlier is defined as: A value greater than 10 times the median absolute deviation (MAD) from the monthly median value for the indicator in each time period, OR a value for which the proportional contribution in volume for a facility, indicator, and time period is greater than 80%
-- AND for which: The volume is greater than or equal to the median, the volume is not missing, and the volume is greater than 100
+- An outlier is defined as: a value more than 10 times the median absolute deviation (MAD) away from the facility's median value for the indicator, OR a value that makes up more than 80% of the facility's volume for that indicator over the trailing 12 months
+- AND for which: the volume is not missing and the volume is greater than 100
 - For the FASTR analysis, the time period considered for identifying outliers using the MAD approach spans the entire dataset. This means that if the dataset includes five years of data, the median value for each indicator will be calculated across the entire five-year period
-- For the FASTR analysis, the proportional allocation approach to identifying outliers is applied on a calendar-year basis. This means that all data from the year 2024 will be used to assess the proportional contribution of service volumes reported in 2024. If the analysis is conducted mid-year, only the available data up to that point will be considered, potentially leading to a partial year's data being used in the assessment
-- This restricts the FASTR analysis to outliers which are suspiciously high values compared to the usual volume of services reported by a facility
+- For the FASTR analysis, the proportional approach uses a trailing 12-month window: each month's count is compared with the total of that month and the 11 months before it. At the start of the data, where fewer months exist, the total covers only the months available
+- The MAD rule measures the distance from the median in both directions, so a month far below the facility's usual level can be flagged too. The count floor of 100 keeps most low months out: a low month is flagged only at facilities whose usual volume is high
 - Missing data from a DHIS2 system can be due to non-reporting or reporting of zero services delivered (zeros are often not stored in DHIS2). We cannot distinguish between missing due to non-reporting and missing due to reporting zero services. As such, missing values are excluded from the analysis
 - We restrict outlier detection to service volumes greater than 100 as this helps in focusing on meaningful, stable, and operationally significant data. It reduces noise due to small volume volatility and focuses on more impactful outliers (e.g. large volumes are likely to have more significant implications of the analysis)
 -->
@@ -1919,8 +1762,8 @@ Internal consistency checks whether related indicators maintain expected logical
 
 | Indicator pair | Expected relationship |
 |----------------|----------------------|
-| ANC1/ANC4 | Ratio should be greater than 1 |
-| Penta1/Penta3 | Ratio should be greater than 1 |
+| ANC1/ANC4 | Ratio should be at least 0.95 |
+| Penta1/Penta3 | Ratio should be at least 0.95 |
 | BCG/Facility delivery | Ratio should be within 30% (i.e. >=0.7 and <=1.3) |
 
 We expect the number of pregnant women receiving a first ANC visit will always be higher than the number of pregnant women receiving a fourth ANC visit.
@@ -1965,7 +1808,7 @@ By integrating multiple dimensions of data quality into a single score, it simpl
 
 - No missing indicator data for OPD, Penta1, and ANC1, where available
 - No outliers for OPD, Penta1, and ANC1, where available
-- Consistent reporting between Penta1/Penta3 and ANC1/ANC4
+- Consistent reporting between Penta1/Penta3 and ANC1/ANC4 (the BCG/delivery pair is not counted)
 
 <!--
 PRESENTER NOTES:
@@ -1988,7 +1831,7 @@ PRESENTER NOTES:
 </div>
 <div class="output-text">
 
-**What you see:** Heatmap showing the percentage of facility-months that pass **all** quality checks, by indicator and region.
+**What you see:** Heatmap showing the percentage of facility-months that pass **all** quality checks, by region and period.
 
 **Score:** Binary — each facility-month is either adequate (passes all checks) or not. The percentage reflects the share that pass.
 
@@ -2010,7 +1853,7 @@ PRESENTER NOTES:
 </div>
 <div class="output-text">
 
-**What you see:** Heatmap showing the average DQA score across facility-months, by indicator and region.
+**What you see:** Heatmap showing the average DQA score across facility-months, by region and period.
 
 **Score:** Average of the completeness-outlier score and the consistency score. Ranges from 0% to 100%.
 

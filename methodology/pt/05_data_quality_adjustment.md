@@ -7,25 +7,25 @@
 
 ### Objetivo do módulo
 
-O módulo de Ajustamento da Qualidade dos Dados aborda duas limitações comuns dos dados de rotina dos estabelecimentos de saúde: valores extremos resultantes de erros de comunicação ou de introdução de dados (**outliers**) e lacunas resultantes de comunicação incompleta (**dados em falta**). Em vez de excluir as observações afectadas, o módulo substitui estes valores por estimativas derivadas estatisticamente e informadas pelos padrões históricos de informação de cada estabelecimento.
+O módulo Ajustes da qualidade dos dados aborda duas limitações comuns dos dados de rotina das unidades sanitárias: valores extremos resultantes de erros de comunicação ou de introdução de dados (**valores atípicos**) e lacunas resultantes de comunicação incompleta (**dados em falta**). Em vez de excluir as observações afetadas, o módulo substitui estes valores por estimativas derivadas estatisticamente e informadas pelos padrões históricos de comunicação de cada unidade sanitária.
 
-O processo de ajustamento aplica métodos de suavização de séries temporais que se baseiam nas tendências observadas e na sazonalidade dos dados ao nível dos estabelecimentos. As médias móveis e os perfis históricos específicos de cada estabelecimento são utilizados para corrigir valores anómalos, preservando os padrões subjacentes de prestação de serviços.
+O processo de ajuste aplica métodos de suavização de séries temporais que se baseiam nas tendências observadas e na sazonalidade dos dados ao nível das unidades sanitárias. As médias móveis e os perfis históricos específicos de cada unidade sanitária são utilizados para corrigir valores anómalos, preservando os padrões subjacentes de prestação de serviços.
 
-Para apoiar a transparência e a flexibilidade analítica, o módulo gera quatro conjuntos de dados paralelos: dados não ajustados, dados apenas com correcções de anomalias, dados apenas com valores em falta imputados e dados com ambos os ajustamentos aplicados. Isto permite aos utilizadores avaliar a sensibilidade dos resultados a diferentes pressupostos de qualidade dos dados e selecionar o conjunto de dados mais adequado ao seu objetivo analítico.
+Para apoiar a transparência e a flexibilidade analítica, o módulo gera quatro conjuntos de dados paralelos: dados não ajustados, dados apenas com correções de valores atípicos, dados apenas com valores em falta imputados e dados com ambos os ajustes aplicados. Isto permite aos utilizadores avaliar a sensibilidade dos resultados a diferentes pressupostos de qualidade dos dados e selecionar o conjunto de dados mais adequado ao seu objetivo analítico.
 
 ### Fundamentação analítica
 
-Os dados do sistema de informação de gestão da saúde (HMIS) de rotina contêm frequentemente erros de comunicação e lacunas que podem distorcer as tendências observadas e obscurecer os padrões subjacentes na prestação de serviços. Os valores extremos podem criar picos artificiais nos volumes de serviços, enquanto a comunicação incompleta pode resultar em declínios aparentes que reflectem problemas de qualidade dos dados e não verdadeiras mudanças na prestação de serviços. Estas limitações são particularmente importantes quando os dados do HMIS são utilizados para o controlo do desempenho, comparação entre unidades geográficas ou análise de tendências.
+Os dados de rotina do sistema de informação de gestão da saúde (HMIS) contêm frequentemente erros de comunicação e lacunas que podem distorcer as tendências observadas e obscurecer os padrões subjacentes na prestação de serviços. Os valores extremos podem criar picos artificiais nos volumes de serviços, enquanto a comunicação incompleta pode resultar em declínios aparentes que refletem problemas de qualidade dos dados e não verdadeiras mudanças na prestação de serviços. Estas limitações são particularmente importantes quando os dados do HMIS são utilizados para o acompanhamento do desempenho, a comparação entre unidades geográficas ou a análise de tendências.
 
-Ao tratar sistematicamente os valores atípicos e os dados em falta antes da análise, este módulo melhora a consistência e a interpretabilidade dos dados do HMIS. Isto ajuda a garantir que os resultados analíticos subsequentes se baseiam em padrões de prestação de serviços observados e não em artefactos introduzidos pela variabilidade dos relatórios ou por restrições de qualidade dos dados.
+Ao tratar sistematicamente os valores atípicos e os dados em falta antes da análise, este módulo melhora a consistência e a interpretabilidade dos dados do HMIS. Isto ajuda a garantir que os resultados analíticos subsequentes se baseiam em padrões de prestação de serviços observados e não em artefactos introduzidos pela variabilidade da comunicação ou por limitações de qualidade dos dados.
 
 ### Pontos-chave
 
 | Componente | Detalhes |
 |-----------|---------|
-| **Inputs** | Dados brutos do HMIS (`hmis_ISO3.csv`)<br>Sinalizadores de outlier do módulo Avaliação da qualidade dos dados (`M1_output_outliers.csv`)<br>Sinalizadores de completude do módulo Avaliação da qualidade dos dados (`M1_output_completeness.csv`) |
-| Dados ajustados ao nível da instalação (`M2_adjusted_data.csv`)<br>Dados agregados subnacionais (`M2_adjusted_data_admin_area.csv`)<br>Dados agregados nacionais (`M2_adjusted_data_national.csv`)<br>Metadados de exclusão (`M2_low_volume_exclusions.csv`) |
-| Substituir valores anómalos e preencher dados em falta utilizando padrões históricos específicos do estabelecimento; produz quatro cenários de ajustamento (nenhum, apenas anómalos, apenas integralidade, ambos)
+| **Entradas** | Dados brutos do HMIS (`hmis_ISO3.csv`)<br>Sinalizadores de valores atípicos do módulo Avaliação da qualidade dos dados (`M1_output_outliers.csv`)<br>Sinalizadores de completude do módulo Avaliação da qualidade dos dados (`M1_output_completeness.csv`) |
+| **Saídas** | Dados ajustados ao nível da unidade sanitária (`M2_adjusted_data.csv`)<br>Dados agregados subnacionais (`M2_adjusted_data_admin_area.csv`)<br>Dados agregados nacionais (`M2_adjusted_data_national.csv`)<br>Metadados de exclusão (`M2_low_volume_exclusions.csv`) |
+| **Finalidade** | Substituir valores atípicos e preencher dados em falta utilizando padrões históricos específicos de cada unidade sanitária; produz quatro cenários de ajuste (nenhum, apenas valores atípicos, apenas completude, ambos) |
 
 ---
 
@@ -33,46 +33,50 @@ Ao tratar sistematicamente os valores atípicos e os dados em falta antes da an�
 
 ### Visão geral das etapas analíticas
 
-O módulo aplica um processo padronizado de várias etapas para ajustar os dados de rotina das unidades de saúde, preservando os padrões subjacentes de prestação de serviços:
+O módulo aplica um processo padronizado em várias etapas para ajustar os dados de rotina das unidades sanitárias, preservando os padrões subjacentes de prestação de serviços:
 
-**Passo 1: Carregar e preparar dados**
-O módulo integra três entradas: volumes de serviços comunicados ao nível da unidade de saúde (`hmis_ISO3.csv`), sinalizadores de anomalias que identificam valores anómalos (`M1_output_outliers.csv` do módulo Avaliação da qualidade dos dados) e sinalizadores de integralidade que indicam meses com relatórios incompletos (`M1_output_completeness.csv` do módulo Avaliação da qualidade dos dados). Os indicadores para os quais o ajustamento não é adequado (qualquer indicador cujo nome contenha `death` ou `still_birth`, sem distinção entre maiúsculas e minúsculas) são identificados e excluídos dos passos de ajustamento subsequentes.
+**Etapa 1: Carregar e preparar os dados**
+O módulo integra três entradas: volumes de serviços comunicados ao nível da unidade sanitária (`hmis_ISO3.csv`), sinalizadores de valores atípicos que identificam valores anómalos (`M1_output_outliers.csv` do módulo Avaliação da qualidade dos dados) e sinalizadores de completude que indicam meses com comunicação incompleta (`M1_output_completeness.csv` do módulo Avaliação da qualidade dos dados). Os indicadores para os quais o ajuste não é adequado (qualquer indicador cujo nome contenha `death`, `still_birth` ou `stillbirth`, sem distinção entre maiúsculas e minúsculas) são identificados e excluídos das etapas de ajuste subsequentes.
 
-**Etapa 2: Identificar indicadores de baixo volume
-Antes de aplicar quaisquer ajustamentos, cada indicador é avaliado quanto ao volume suficiente. Os indicadores que nunca atingem 100 eventos comunicados em qualquer mês ao longo da série cronológica completa (`count >= 100`) são assinalados e excluídos do ajustamento, uma vez que os métodos de suavização estatística não são significativos para indicadores de contagem consistentemente baixa. A lista de indicadores de baixo volume excluídos é guardada em `M2_low_volume_exclusions.csv`.
+**Etapa 2: Identificar indicadores de baixo volume**
+Antes de aplicar quaisquer ajustes, cada indicador é avaliado quanto à suficiência do volume. Os indicadores que nunca atingem 100 eventos comunicados em qualquer mês ao longo da série temporal completa (`count >= 100`) são assinalados e excluídos do ajuste, uma vez que os métodos de suavização estatística não são significativos para indicadores com contagens consistentemente baixas. A lista de indicadores de baixo volume excluídos é guardada em `M2_low_volume_exclusions.csv`.
 
-**Etapa 3: Ajustar valores discrepantes
-Para as observações assinaladas como anómalas, o módulo calcula os valores de substituição com base nos padrões históricos de comunicação do estabelecimento. Um conjunto hierárquico de métodos é aplicado sequencialmente:
+**Etapa 3: Ajustar os valores atípicos**
+Para as observações assinaladas como valores atípicos, o módulo calcula valores de substituição com base nos padrões históricos de comunicação da própria unidade sanitária. Um conjunto hierárquico de métodos é aplicado sequencialmente:
 
-- Média móvel centrada de seis meses (três meses antes e três meses depois)
+- Média móvel centrada de sete meses (o próprio mês, com os três meses anteriores e os três meses seguintes)
 
-- Média móvel a prazo de seis meses
+- Média móvel prospetiva de sete meses (o mês e os seis meses seguintes)
 
-- Média móvel de seis meses para trás
+- Média móvel retrospetiva de sete meses (o mês e os seis meses anteriores)
 
-- Mesmo mês do ano anterior
+Uma média móvel só é utilizada se pelo menos três dos seus sete meses tiverem valores válidos.
 
-- Média histórica específica da instalação
+- Mesmo mês do calendário do ano anterior
 
-**Passo 4: Preencher dados em falta e incompletos**
-Para os meses identificados como em falta ou incompletos, os valores são imputados utilizando a mesma estrutura de média móvel aplicada ao ajustamento de valores atípicos. Esta abordagem evita quedas artificiais para zero causadas por lacunas temporárias na comunicação de dados, mantendo a coerência com as tendências específicas de cada estabelecimento.
+- Média histórica específica da unidade sanitária
 
-**Passo 5: Criar vários cenários
+**Etapa 4: Preencher os dados em falta e incompletos**
+Para os meses identificados como em falta ou incompletos, os valores são imputados utilizando a mesma sequência aplicada ao ajuste de valores atípicos: médias móveis centrada, prospetiva e retrospetiva, depois o mesmo mês do ano anterior e, por fim, a média da unidade sanitária. Esta abordagem evita quedas artificiais para zero causadas por lacunas temporárias na comunicação, mantendo a coerência com as tendências específicas de cada unidade sanitária.
+
+Só são preenchidos os meses dentro do período de comunicação ativo da unidade sanitária. Os meses em que a unidade sanitária estava inativa (seis ou mais meses consecutivos em falta antes da sua primeira comunicação ou depois da última) e os indicadores que a unidade sanitária nunca comunicou não são preenchidos, porque não constam da saída de completude do módulo Avaliação da qualidade dos dados.
+
+**Etapa 5: Criar vários cenários**
 Para apoiar a transparência e a análise de sensibilidade, o módulo produz quatro conjuntos de dados paralelos:
 
 - Dados não ajustados (valores originais comunicados)
 
-- Dados apenas com ajustes de outlier
+- Dados apenas com ajustes de valores atípicos
 
-- Dados com ajustamentos apenas para relatórios em falta ou incompletos
+- Dados apenas com ajustes para comunicação em falta ou incompleta
 
-- Dados com aplicação de ajustamentos por valores aberrantes e por integralidade
+- Dados com ajustes de valores atípicos e de completude aplicados
 
-**Passo 6: Agregar aos níveis geográficos**
-Após o ajustamento, os dados ao nível dos estabelecimentos são agregados aos níveis subnacional e nacional. Todos os cenários de ajustamento são preservados em cada nível geográfico, permitindo a análise a diferentes escalas administrativas.
+**Etapa 6: Agregar aos níveis geográficos**
+Após o ajuste, os dados ao nível das unidades sanitárias são agregados aos níveis subnacional e nacional. Todos os cenários de ajuste são preservados em cada nível geográfico, permitindo a análise a diferentes escalas administrativas.
 
-**Passo 7: Exportar resultados**
-O módulo gera ficheiros de saída estruturados para conjuntos de dados ao nível dos estabelecimentos, subnacionais e nacionais, juntamente com um ficheiro de metadados que documenta os indicadores excluídos do ajustamento e os motivos da sua exclusão.
+**Etapa 7: Exportar os resultados**
+O módulo gera ficheiros de saída estruturados para os conjuntos de dados ao nível das unidades sanitárias, subnacional e nacional, juntamente com um ficheiro de metadados que documenta os indicadores excluídos do ajuste e os motivos da sua exclusão.
 
 ### Diagrama de fluxo de trabalho
 
@@ -80,86 +84,95 @@ O módulo gera ficheiros de saída estruturados para conjuntos de dados ao níve
 
 ### Pontos de decisão chave
 
-**Identificação dos valores sujeitos a ajustamento
+**Identificação dos valores sujeitos a ajuste**
 
-O módulo aplica ajustamentos a duas categorias de observações:
+O módulo aplica ajustes a duas categorias de observações:
 
-- Valores assinalados como anómalos através dos procedimentos de deteção estatística implementados no módulo Avaliação da qualidade dos dados
-- Valores correspondentes a meses identificados como incompletos ou em falta devido a lacunas de reporte
+- Valores assinalados como atípicos pelos procedimentos de deteção estatística implementados no módulo Avaliação da qualidade dos dados
+- Valores correspondentes a meses identificados como incompletos ou em falta devido a lacunas na comunicação, dentro do período de comunicação ativo da unidade sanitária
 
-Certos indicadores são explicitamente excluídos do ajustamento:
+Os meses em que uma unidade sanitária estava inativa e os indicadores que uma unidade sanitária nunca comunicou não são preenchidos. Isto é importante na leitura dos volumes ajustados para a completude: uma unidade sanitária que deixou de comunicar durante seis meses ou mais no fim da série não acrescenta nada para esses meses.
 
-- Indicadores de mortalidade e de nados-mortos (qualquer `indicator_common_id` cujo nome contenha `death` ou `still_birth`, sem distinção de maiúsculas e minúsculas - abrangendo óbitos de menores de cinco anos, óbitos maternos, óbitos neonatais, nados-mortos, etc.), uma vez que representam eventos discretos para os quais o alisamento ou a imputação não são adequados
-- Indicadores de baixo volume que nunca atingem 100 eventos notificados em qualquer mês, para os quais o ajustamento estatístico não é significativo
+Certos indicadores são explicitamente excluídos do ajuste:
 
-**Seleção do cenário de ajustamento**
+- Indicadores de mortalidade e de nados-mortos (qualquer `indicator_common_id` cujo nome contenha `death`, `still_birth` ou `stillbirth`, sem distinção entre maiúsculas e minúsculas, abrangendo óbitos de menores de cinco anos, óbitos maternos, óbitos neonatais, nados-mortos, etc.), uma vez que representam eventos discretos para os quais a suavização ou a imputação não são adequadas
+- Indicadores de baixo volume que nunca atingem 100 eventos comunicados em qualquer mês, para os quais o ajuste estatístico não é significativo
 
-O módulo gera quatro cenários de ajustamento para acomodar diferentes contextos analíticos e condições de qualidade dos dados:
+**Seleção do cenário de ajuste**
 
-- **Sem ajustamento**: Mantém os valores reportados e é adequado para exercícios de validação ou contextos em que a qualidade dos dados é avaliada como elevada
-- **Ajuste apenas de outlier**: Aplica correcções quando estão presentes valores extremos, mas a exaustividade do relatório é estável
-- **Apenas ajustamento de exaustividade**: Aborda as lacunas no reporte, preservando os valores reportados em períodos com dados completos
-- **Ajustes de outlier e de completude**: Aplica ambas as correcções quando estão presentes limitações de qualidade dos dados em ambas as dimensões
+O módulo gera quatro cenários de ajuste para acomodar diferentes contextos analíticos e condições de qualidade dos dados:
+
+- **Sem ajuste**: mantém os valores comunicados e é adequado para exercícios de validação ou contextos em que a qualidade dos dados é avaliada como elevada
+- **Apenas ajuste de valores atípicos**: aplica correções quando estão presentes valores extremos, mas a completude da comunicação é estável
+- **Apenas ajuste de completude**: aborda as lacunas na comunicação, preservando os valores comunicados nos períodos com dados completos
+- **Ajustes de valores atípicos e de completude**: aplica ambas as correções quando existem limitações de qualidade dos dados nas duas dimensões
 
 ### Processamento de dados e resultados
 
-**Estrutura de entrada
-O módulo recebe os volumes de serviços mensais ao nível do estabelecimento, juntamente com os sinais de qualidade dos dados gerados no módulo Avaliação da qualidade dos dados, incluindo os indicadores de anomalias e o estado de integralidade. Cada combinação estabelecimento-indicador-mês é tratada como uma observação distinta para potencial ajustamento.
+**Estrutura de entrada**
+O módulo recebe os volumes mensais de serviços ao nível da unidade sanitária, juntamente com os sinalizadores de qualidade dos dados gerados no módulo Avaliação da qualidade dos dados, incluindo os indicadores de valores atípicos e o estado de completude. Cada combinação unidade sanitária–indicador–mês é tratada como uma observação distinta para potencial ajuste.
 
-**Aplicação dos ajustamentos
-Com base no cenário selecionado, são geradas contagens de serviços ajustadas. As observações assinaladas como anómalas são substituídas por valores derivados de médias históricas específicas do estabelecimento, excluindo os períodos anómalos. Para os meses com relatórios incompletos ou em falta, os valores são imputados utilizando padrões históricos a nível do estabelecimento para manter a continuidade da série cronológica.
+**Aplicação dos ajustes**
+Com base no cenário selecionado, são geradas contagens de serviços ajustadas. As observações assinaladas como atípicas são substituídas por valores derivados de médias históricas específicas da unidade sanitária, excluindo os períodos anómalos. Para os meses com comunicação incompleta ou em falta, os valores são imputados utilizando padrões históricos ao nível da unidade sanitária para manter a continuidade da série temporal.
 
-**Geração de conjuntos de dados paralelos
-São produzidas quatro versões paralelas das contagens ajustadas: valores não ajustados, valores ajustados por anomalias, valores ajustados por exaustividade e valores com ambos os ajustamentos aplicados. Esta estrutura permite que as análises a jusante avaliem explicitamente a sensibilidade a diferentes pressupostos de qualidade dos dados.
+**Geração de conjuntos de dados paralelos**
+São produzidas quatro versões paralelas das contagens ajustadas: valores não ajustados, valores ajustados para valores atípicos, valores ajustados para a completude e valores com ambos os ajustes aplicados. Esta estrutura permite que as análises a jusante avaliem explicitamente a sensibilidade a diferentes pressupostos de qualidade dos dados.
 
-**Estrutura de agregação e de resultados**
-Os dados ajustados ao nível dos estabelecimentos são agregados aos níveis distrital, subnacional e nacional, com os quatro cenários de ajustamento retidos. Cada registo de resultados inclui a unidade geográfica, o indicador, o período de tempo e as contagens de serviços correspondentes em cada cenário, apoiando uma análise flexível entre casos de utilização e objectivos analíticos.
+**Agregação e estrutura dos resultados**
+Os dados ajustados ao nível das unidades sanitárias são agregados aos níveis distrital, subnacional e nacional, mantendo os quatro cenários de ajuste. Cada registo de saída inclui a unidade geográfica, o indicador, o período de tempo e as contagens de serviços correspondentes em cada cenário, apoiando uma análise flexível para diferentes casos de utilização e objetivos analíticos.
 
----
 ### Resultados da análise e visualização
 
-A análise FASTR gera três resultados visuais principais, comparando os volumes de serviço antes e depois dos ajustes:
+A análise FASTR gera quatro resultados visuais principais que comparam os volumes de serviços antes e depois dos ajustes:
 
-**1. Impacto do ajuste de outlier**
+**1. Impacto do ajuste de valores atípicos**
 
-Mapa de calor que mostra a variação percentual do volume de serviços devido ao ajustamento de anomalias, por indicador e área geográfica.
+Tabela em mapa de calor (**Tabela de impacto do ajuste de valores atípicos**) que mostra a variação percentual do volume de serviços devida ao ajuste de valores atípicos, por indicador e área geográfica.
 
-percentagem de variação do volume devido ao ajustamento dos valores atípicos] (resources/default_outputs/Default_1._Percent_change_in_volume_due_to_outlier_adjustment.png)
+![Variação percentual do volume devida ao ajuste de valores atípicos.](resources/default_outputs/Default_1._Percent_change_in_volume_due_to_outlier_adjustment.png)
 
-**2. Impacto do ajustamento da integralidade**
+**2. Impacto do ajuste de completude**
 
-Mapa de calor que mostra a variação percentual do volume de serviços devido ao ajustamento da integralidade (dados em falta), por indicador e área geográfica.
+Tabela em mapa de calor (**Tabela de impacto do ajuste de completude**) que mostra a variação percentual do volume de serviços devida ao ajuste de completude (dados em falta), por indicador e área geográfica.
 
-percentagem de variação do volume devido ao ajustamento da integralidade] (resources/default_outputs/Default_2._Percent_change_in_volume_due_to_completeness_adjustment.png)
+![Variação percentual do volume devida ao ajuste de completude.](resources/default_outputs/Default_2._Percent_change_in_volume_due_to_completeness_adjustment.png)
 
-**3. Impacto do ajustamento combinado**
+**3. Impacto do ajuste combinado**
 
-Mapa de calor que mostra a variação percentual do volume de serviços quando são aplicados os ajustamentos de anomalias e de integralidade.
+Tabela em mapa de calor (**Tabela de impacto do ajuste combinado**) que mostra a variação percentual do volume de serviços quando são aplicados os ajustes de valores atípicos e de completude.
 
-percentagem de variação do volume devido ao ajustamento por diferença e por integralidade] (resources/default_outputs/Default_3._Percent_change_in_volume_due_to_both_outlier_and_completeness_adjustment.png)
+![Variação percentual do volume devida aos ajustes de valores atípicos e de completude.](resources/default_outputs/Default_3._Percent_change_in_volume_due_to_both_outlier_and_completeness_adjustment.png)
+
+**4. Comparação dos ajustes de qualidade dos dados**
+
+Gráfico de linhas que compara o volume anual de serviços em cada um dos quatro cenários (volume comunicado, ajustado para valores atípicos, ajustado para a completude, ajustado para valores atípicos e completude), com um painel por indicador.
 
 **Guia de interpretação**
 
-Para todos os mapas de calor:
+Para todos os mapas de calor (resultados 1-3):
 
-- **Linhas**: Áreas geográficas (zonas/regiões)
-- **Colunas**: Indicadores de saúde
-- **Valores**: Variação percentual do volume de serviços após o ajustamento
+- **Linhas**: áreas geográficas (zonas/regiões)
+- **Colunas**: indicadores de saúde
+- **Valores**: dimensão da variação do volume de serviços após o ajuste, como proporção do volume comunicado: |não ajustado − ajustado| / não ajustado. O valor nunca é negativo: mostra quanto o volume mudou, não em que sentido
 
-Para o mapa de calor do ajuste de outlier (output 1):
+Para o mapa de calor do ajuste de valores atípicos (resultado 1):
 
-- **Valores negativos**: Os valores extremamente altos foram substituídos por estimativas mais baixas
-- Valores próximos de zero indicam poucos valores atípicos detectados
+- A substituição dos valores atípicos normalmente reduz o volume, porque a maioria dos valores assinalados é invulgarmente elevada
+- Valores próximos de zero indicam que foram detetados poucos valores atípicos
 
-Para o mapa de calor do ajustamento da integralidade (resultado 2):
+Para o mapa de calor do ajuste de completude (resultado 2):
 
-- **Valores positivos**: Os dados em falta foram preenchidos, aumentando o volume total
-- Valores próximos de zero indicam que o relatório já estava completo
+- O preenchimento dos meses em falta aumenta o volume
+- Valores próximos de zero indicam que a comunicação já estava completa
 
-Para o mapa de calor do ajustamento combinado (output 3):
+Para o mapa de calor do ajuste combinado (resultado 3):
 
-- Mostra o efeito líquido de ambos os ajustamentos
-- Negativo = predomina o efeito de outlier; Positivo = predomina o efeito de integralidade
+- Mostra a dimensão da variação líquida após ambos os ajustes
+- A etapa dos valores atípicos normalmente reduz o volume e a etapa da completude aumenta-o, pelo que os dois efeitos se podem anular parcialmente. Um valor pequeno nem sempre significa poucos ajustes; compare com os resultados 1 e 2
+
+Para o gráfico de comparação (resultado 4):
+
+- Mostra o sentido de cada ajuste: se cada linha ajustada fica acima ou abaixo do volume comunicado
 
 ---
 
@@ -167,23 +180,23 @@ Para o mapa de calor do ajustamento combinado (output 3):
 
 ### Parâmetros de configuração
 
-**O módulo `m002` não expõe quaisquer parâmetros ajustáveis pelo utilizador na plataforma FASTR** - os ajustes são executados com a mesma lógica interna para cada projeto. As configurações documentadas abaixo são codificadas dentro do módulo e são descritas aqui para transparência, não para configuração.
+**O módulo Ajustes da qualidade dos dados não tem parâmetros em Predefinições dos módulos**: os ajustes são executados com a mesma lógica interna para cada pacote de resultados. As configurações documentadas abaixo estão fixas no código do módulo e são descritas aqui por transparência, não para configuração.
 
-??? "Indicadores excluídos (hard-coded)"
+??? "Indicadores excluídos (fixos no código)"
 
-    Alguns indicadores são excluídos de todos os ajustamentos devido à sua natureza sensível. A exclusão é feita através de uma correspondência de expressão regular não sensível a maiúsculas e minúsculas em `indicator_common_id`:
+    Alguns indicadores são excluídos de todos os ajustes devido à sua natureza sensível. A exclusão é feita através de uma correspondência de expressão regular, sem distinção entre maiúsculas e minúsculas, sobre `indicator_common_id`:
 
     ```r
-    EXCLUDED_PATTERN <- "death|still_birth"
+    EXCLUDED_PATTERN <- "death|still_?birth"
     ```
 
-    Isso corresponde a qualquer indicador cujo nome contenha `death` (por exemplo, `u5_deaths`, `maternal_deaths`, `neonatal_deaths`) ou `still_birth`. Para esses códigos, o `count` bruto original é preservado em cada coluna de cenário (`count_final_none`, `count_final_outliers`, `count_final_completeness`, `count_final_both`).
+    Isto corresponde a qualquer indicador cujo nome contenha `death` (por exemplo, `u5_deaths`, `maternal_deaths`, `neonatal_deaths`), `still_birth` ou `stillbirth`. Para estes indicadores, o `count` bruto original é preservado em cada coluna de cenário (`count_final_none`, `count_final_outliers`, `count_final_completeness`, `count_final_both`).
 
-    **Fundamentação**: As contagens de mortalidade e de nados-mortos não devem ser suavizadas ou imputadas, uma vez que representam eventos discretos que podem ter uma variação temporal genuína. O seu ajustamento pode ocultar padrões epidemiológicos importantes ou sinais de surtos.
+    **Fundamentação**: as contagens de mortalidade e de nados-mortos não devem ser suavizadas nem imputadas, uma vez que representam eventos discretos que podem ter uma variação temporal genuína. O seu ajuste pode ocultar padrões epidemiológicos importantes ou sinais de surtos.
 
-??? "Exclusões de baixo volume (codificadas)"
+??? "Exclusões de baixo volume (fixas no código)"
 
-    Os indicadores são também automaticamente excluídos do **ajustamento** se nenhuma observação de estabelecimento-mês atingir 100 (`count >= 100`) em qualquer parte do conjunto de dados. Isto evita um ajustamento estatístico sem sentido em indicadores com contagens consistentemente baixas. Os indicadores de baixo volume excluídos têm o seu `count` bruto preservado em todas as quatro colunas do cenário, tal como os indicadores de mortalidade/parto excluídos.
+    Os indicadores são também automaticamente excluídos do **ajuste** se nenhuma observação unidade sanitária-mês atingir 100 (`count >= 100`) em qualquer parte do conjunto de dados. Isto evita um ajuste estatístico sem sentido em indicadores com contagens consistentemente baixas. Os indicadores de baixo volume excluídos têm o seu `count` bruto preservado nas quatro colunas de cenário, tal como os indicadores de mortalidade e de nados-mortos excluídos.
 
     **Lógica de exclusão**:
 
@@ -194,24 +207,24 @@ Para o mapa de calor do ajustamento combinado (output 3):
     LOW_VOLUME_INDICATORS <- low_volume_check[has_volume == FALSE, indicator_common_id]
     ```
 
-    A lista completa (com um marcador `low_volume_exclude` TRUE/FALSE por indicador) é guardada em `M2_low_volume_exclusions.csv` para maior transparência.
+    A lista completa (com um sinalizador `low_volume_exclude` TRUE/FALSE por indicador) é guardada em `M2_low_volume_exclusions.csv` por transparência.
 
-??? "Configuração da janela de rolagem (hard-coded)"
+??? "Configuração da janela móvel (fixa no código)"
 
-    O módulo utiliza uma janela de **6 meses** para todas as médias móveis. Esta escolha equilibra:
+    O módulo utiliza uma **janela de 7 meses** para todas as médias móveis (`WINDOW_MONTHS <- 7`; uma largura ímpar, para que a janela centrada seja simétrica). Uma janela só é utilizada se pelo menos 3 dos seus 7 meses tiverem valores válidos (`MIN_VALID_MONTHS <- 3`). Esta escolha equilibra:
 
     **Vantagens**:
 
-    - Captura tendências de médio prazo
-    - Reduz o impacto das flutuações a curto prazo
+    - Capta tendências de médio prazo
+    - Reduz o impacto das flutuações de curto prazo
     - Pontos de dados suficientes para médias estáveis
     - Funciona bem tanto para indicadores estáveis como sazonais
 
-    **Desvios**:
+    **Desvantagens**:
 
     - Pode não captar mudanças rápidas na prestação de serviços
-    - Pode ser demasiado suave em casos de mudanças programáticas genuínas
-    - Requer pelo menos 6 observações válidas para uma média centrada óptima
+    - Pode suavizar em excesso em casos de mudanças programáticas genuínas
+    - Exige pelo menos 3 meses válidos na janela; caso contrário, é tentado o método seguinte
 
 ### Especificações de entrada/saída
 
@@ -221,11 +234,11 @@ Para o mapa de calor do ajustamento combinado (output 3):
 
     | Ficheiro | Fonte | Descrição | Variáveis-chave |
     |------|--------|-------------|---------------|
-    | Dados brutos do HMIS Volumes de serviços ao nível das instalações
-    | `M1_output_outliers.csv` | Módulo 1 | Sinalizadores de outlier para cada indicador de mês de instalação | `facility_id`, `indicator_common_id`, `period_id`, `outlier_flag` |
-    | `M1_output_completeness.csv` | Módulo 1 | Sinalizadores de exaustividade para cada indicador de mês da instalação | `facility_id`, `indicator_common_id`, `period_id`, `completeness_flag` |
+    | `hmis_ISO3.csv` | Dados brutos do HMIS | Volumes de serviços ao nível da unidade sanitária | `facility_id`, `indicator_common_id`, `period_id`, `count`, colunas de áreas administrativas |
+    | `M1_output_outliers.csv` | Módulo Avaliação da qualidade dos dados | Sinalizadores de valores atípicos para cada combinação unidade sanitária-mês-indicador | `facility_id`, `indicator_common_id`, `period_id`, `outlier_flag` |
+    | `M1_output_completeness.csv` | Módulo Avaliação da qualidade dos dados | Sinalizadores de completude para cada combinação unidade sanitária-mês-indicador | `facility_id`, `indicator_common_id`, `period_id`, `completeness_flag` |
 
-??? "Estrutura de dados de entrada"
+??? "Estrutura dos dados de entrada"
 
     **Dados brutos do HMIS (`hmis_ISO3.csv`)**:
 
@@ -237,7 +250,9 @@ Para o mapa de calor do ajustamento combinado (output 3):
     FAC001      | ISO3         | Province_A   | District_A   | 202303    | anc1                | 890  # Outlier
     ```
 
-    **Sinalizadores de anomalias (`M1_output_outliers.csv`)**:
+    Não existe nenhuma linha para 202304: a unidade sanitária não comunicou nesse mês.
+
+    **Sinalizadores de valores atípicos (`M1_output_outliers.csv`)**:
 
     ```text
     facility_id | indicator_common_id | period_id | outlier_flag
@@ -253,8 +268,9 @@ Para o mapa de calor do ajustamento combinado (output 3):
     facility_id | indicator_common_id | period_id | completeness_flag
     ------------|---------------------|-----------|------------------
     FAC001      | anc1                | 202301    | 1             # Complete
-    FAC001      | anc1                | 202302    | 0             # Incomplete
+    FAC001      | anc1                | 202302    | 1             # Complete
     FAC001      | anc1                | 202303    | 1             # Complete
+    FAC001      | anc1                | 202304    | 0             # Incomplete (not reported)
     ```
 
 ??? "Ficheiros de saída"
@@ -263,29 +279,32 @@ Para o mapa de calor do ajustamento combinado (output 3):
 
     | Ficheiro | Nível | Descrição | Colunas-chave |
     |------|-------|-------------|-------------|
-    | `M2_adjusted_data.csv` | Estabelecimento | Volumes ajustados para todos os cenários a nível do estabelecimento | `facility_id`, áreas administrativas (excl. admin_area_1), `period_id`, `indicator_common_id`, `count_final_*` |
-    | `M2_adjusted_data_admin_area.csv` | Subnacional | Volumes ajustados agregados em áreas administrativas subnacionais | Áreas administrativas (excl. admin_area_1), `period_id`, `indicator_common_id`, `count_final_*` |
-    | `M2_adjusted_data_national.csv` | Nacional | Volumes agregados ajustados a nível nacional | `admin_area_1`, `period_id`, `indicator_common_id`, `count_final_*` |
-    indicadores excluídos do ajustamento devido a volumes baixos | `indicator_common_id`, `low_volume_exclude` | Metadados | Indicadores excluídos do ajustamento devido a volumes baixos | `indicator_common_id`, `low_volume_exclude` | Metadados
+    | `M2_adjusted_data.csv` | Unidade sanitária | Volumes ajustados para todos os cenários ao nível da unidade sanitária | `facility_id`, áreas administrativas (excl. admin_area_1), `period_id`, `indicator_common_id`, `count_final_*` |
+    | `M2_adjusted_data_admin_area.csv` | Subnacional | Volumes ajustados agregados nas áreas administrativas subnacionais | Áreas administrativas (excl. admin_area_1), `period_id`, `indicator_common_id`, `count_final_*` |
+    | `M2_adjusted_data_national.csv` | Nacional | Volumes ajustados agregados ao nível nacional | `admin_area_1`, `period_id`, `indicator_common_id`, `count_final_*` |
+    | `M2_low_volume_exclusions.csv` | Metadados | Indicadores excluídos do ajuste devido a volumes baixos | `indicator_common_id`, `low_volume_exclude` |
 
-??? "Estrutura de dados de saída"
+??? "Estrutura dos dados de saída"
 
-    **Facility-Level Output** (`M2_adjusted_data.csv`):
+    **Saída ao nível da unidade sanitária** (`M2_adjusted_data.csv`):
 
     ```text
     facility_id | admin_area_2 | admin_area_3 | period_id | indicator_common_id | count_final_none | count_final_outliers | count_final_completeness | count_final_both
     ------------|--------------|--------------|-----------|---------------------|------------------|----------------------|--------------------------|------------------
     FAC001      | Province_A   | District_A   | 202301    | anc1                | 145              | 145                  | 145                      | 145
-    FAC001      | Province_A   | District_A   | 202302    | anc1                | 152              | 152                  | 148                      | 148
-    FAC001      | Province_A   | District_A   | 202303    | anc1                | 890              | 148                  | 890                      | 148
+    FAC001      | Province_A   | District_A   | 202302    | anc1                | 152              | 152                  | 152                      | 152
+    FAC001      | Province_A   | District_A   | 202303    | anc1                | 890              | 148.5                | 890                      | 148.5
+    FAC001      | Province_A   | District_A   | 202304    | anc1                | NA               | NA                   | 148.5                    | 148.5
     ```
+
+    Com apenas quatro meses de dados, nenhuma janela de 7 meses tem 3 valores válidos, pelo que tanto o valor atípico (202303) como o mês em falta (202304) são substituídos pela média da unidade sanitária calculada sobre os valores válidos, (145 + 152) / 2 = 148,5.
 
     Cada coluna `count_final_*` representa um cenário de ajuste diferente:
 
-    - `count_final_none`: Nenhum ajuste aplicado (valores originais)
-    - `count_final_outliers`: Apenas o ajuste de outlier aplicado
-    - `count_final_completeness`: Aplicado apenas o ajuste de completitude
-    - `count_final_both`: Aplicados os ajustamentos de outlier e de integralidade
+    - `count_final_none`: nenhum ajuste aplicado (valores originais)
+    - `count_final_outliers`: apenas o ajuste de valores atípicos aplicado
+    - `count_final_completeness`: apenas o ajuste de completude aplicado
+    - `count_final_both`: ajustes de valores atípicos e de completude aplicados
 
 ### Documentação das funções-chave
 
@@ -293,301 +312,269 @@ Para o mapa de calor do ajustamento combinado (output 3):
 
     O módulo depende dos seguintes pacotes do R:
 
-    -   `data.table` - Manipulação de dados de alto desempenho, agregação e cálculos de janela móvel (`frollmean` para médias móveis)
-    -   `zoo` - Carregado para utilitários de séries temporais
-    -   `lubridate` - Manuseamento de datas (`month()`, `year()`) utilizado para o fallback mesmo mês-último ano
+    -   `data.table` - Manipulação de dados de alto desempenho, agregação e cálculos de janela móvel (`frollmean` e `frollsum`)
+    -   `zoo` e `lubridate` - Carregados pelo script; o mês e o ano são lidos diretamente a partir de `period_id`
 
-??? "1. `apply_adjustments()`"
+??? "1. `roll_fill()`"
 
-    Função principal que implementa a lógica de ajustamento para um único cenário.
+    Calcula uma média móvel sobre a série de uma unidade sanitária para um indicador.
 
-    **Finalidade**:
+    **Parâmetros**: a tabela de dados, a coluna de valores válidos, a coluna de saída e o alinhamento (`"center"`, `"left"` para prospetivo, `"right"` para retrospetivo).
 
-    Substitui valores discrepantes e/ou incompletos usando médias móveis e padrões históricos.
+    **Lógica**: calcula a média dos valores válidos numa janela de `WINDOW_MONTHS` (7) linhas e só mantém o resultado quando pelo menos `MIN_VALID_MONTHS` (3) dos 7 valores são válidos. As linhas são meses consecutivos, porque a saída de completude tem uma linha por mês do período ativo da unidade sanitária.
 
-    **Parâmetros**:
+??? "2. `smly_lookup()`"
 
-    - `raw_data` (data.table): Dados originais do HMIS com contagens de serviços
-    - `completeness_data` (data.table): Sinalizadores de integralidade do módulo Avaliação da qualidade dos dados
-    - `outlier_data` (data.table): Sinalizadores de outlier do módulo Avaliação da qualidade dos dados
-    - `adjust_outliers` (lógico): Aplicar ou não o ajustamento de outlier
-    - `adjust_completeness` (lógico): Aplicar ou não o ajustamento da integralidade
+    Procura o valor do mesmo mês do ano anterior para as linhas ainda por preencher: a contagem bruta do mesmo mês do calendário um ano antes, utilizada apenas se essa contagem não estiver em falta, não estiver assinalada como valor atípico e existir exatamente um registo desse tipo.
 
-    **Retornos**:
+??? "3. `adjust_outliers_step()`"
 
-    data.table com valores ajustados na coluna `count_working` e metadados de ajustamento
+    Substitui os valores com `outlier_flag == 1`, utilizando, por ordem: média móvel centrada, média móvel prospetiva, média móvel retrospetiva, mesmo mês do ano anterior, média da unidade sanitária. Os valores válidos são contagens não em falta que não estão assinaladas como valores atípicos.
 
-    **Operações-chave**:
+??? "4. `adjust_completeness_step()`"
 
-    1. Mescla conjuntos de dados de entrada por `facility_id`, `indicator_common_id` e `period_id`
-    2. Converte `period_id` em datas para ordenação temporal
-    3. Calcula médias móveis (centradas, para a frente, para trás) para valores válidos
-    4. Aplica a hierarquia de ajuste com base na disponibilidade de dados
-    5. Rastreia o método de reajuste utilizado para cada valor substituído
+    Preenche as combinações unidade sanitária-mês em que a contagem de trabalho está em falta, utilizando a mesma ordem: médias móveis centrada, prospetiva e retrospetiva, mesmo mês do ano anterior, média da unidade sanitária.
 
-??? "2. `apply_adjustments_scenarios()`"
+??? "5. `apply_adjustments_scenarios()`"
 
-    Função de agrupamento que executa ajustamentos nos quatro cenários.
-
-    **Objetivo**:
-
-    Aplica a lógica de ajuste sob diferentes combinações de ajustes de outlier e completitude.
+    Executa os quatro cenários sobre uma única tabela e devolve-a com quatro colunas `count_final_*`.
 
     **Parâmetros**:
 
-    - `raw_data` (data.table): Dados originais do HMIS
-    - `completeness_data` (data.table): Sinalizadores de integralidade
-    - `outlier_data` (data.table): Sinalizadores de outlier
-
-    **Retornos**:
-
-    data.table com quatro colunas `count_final_*`, uma por cenário
-
-    **Cenários processados**:
-
-    1. `none`: Sem ajustes (baseline)
-    2. `outliers`: Apenas ajustamento de outlier
-    3. `completeness`: Apenas ajustamento de integralidade
-    4. `both`: Excedente seqüencial e, em seguida, ajuste de completitude
+    - `raw_data` (data.table): dados originais do HMIS
+    - `completeness_data` (data.table): saída de completude do módulo Avaliação da qualidade dos dados
+    - `outlier_data` (data.table): sinalizadores de valores atípicos
 
     **Lógica de processamento**:
 
-    - Chama o `apply_adjustments()` uma vez por cenário
-    - Preserva o `count` bruto para os indicadores que correspondem ao regex `death|still_birth` e para os indicadores de baixo volume (substituindo qualquer `count_working` específico do cenário)
-    - Mescla todos os resultados do cenário em uma única tabela de formato amplo com quatro colunas `count_final_*`
+    - As linhas provêm da saída de completude: uma linha por unidade sanitária, indicador e mês do período ativo da unidade sanitária. Os sinalizadores de valores atípicos e as contagens brutas são associados a estas linhas
+    - `none` mantém a contagem bruta; `outliers` executa `adjust_outliers_step()`; `both` executa depois `adjust_completeness_step()` sobre os valores ajustados para valores atípicos; `completeness` executa `adjust_completeness_step()` sobre as contagens brutas
+    - Mantém o `count` bruto em todos os cenários para os indicadores que correspondem ao padrão `death|still_?birth` e para os indicadores de baixo volume
 
 ### Métodos estatísticos e algoritmos
 
-??? "Metodologia de ajuste de outlier"
+??? "Metodologia de ajuste de valores atípicos"
 
-    O ajustamento de valores aberrantes é aplicado a qualquer valor de estabelecimento-mês assinalado no módulo Avaliação da qualidade dos dados (`outlier_flag == 1`). O objetivo é substituir estes valores anómalos por dados históricos válidos do mesmo estabelecimento e indicador.
+    O ajuste de valores atípicos é aplicado a qualquer valor unidade sanitária-mês assinalado no módulo Avaliação da qualidade dos dados (`outlier_flag == 1`). O objetivo é substituir estes valores atípicos utilizando dados históricos válidos da mesma unidade sanitária e do mesmo indicador.
 
     **Abordagem estatística**:
 
-    As médias móveis são utilizadas para estimar os valores esperados. Uma média móvel (também designada por média móvel) é a média de um conjunto de períodos de tempo em torno do período de referência. Esta técnica suaviza as flutuações a curto prazo e realça as tendências a longo prazo.
+    As médias móveis são utilizadas para estimar os valores esperados. Uma média móvel é a média de um conjunto de períodos de tempo em torno do período de referência. Esta técnica suaviza as flutuações de curto prazo e realça as tendências de longo prazo.
 
     **Definição de valores válidos**:
 
     Apenas os valores que satisfazem TODOS os critérios seguintes são utilizados nos cálculos:
 
-    - `!is.na(count)` (non-missing)
+    - `!is.na(count)` (não em falta)
     - `outlier_flag == 0` (não assinalado como valor atípico)
 
     **Implementação**:
 
-    O módulo utiliza o `frollmean()` do pacote `zoo` para efetuar cálculos de rolamento eficientes:
+    O módulo utiliza `frollmean()` e `frollsum()` do pacote `data.table`. Uma janela de 7 meses só é utilizada quando pelo menos 3 dos seus meses têm valores válidos:
 
     ```r
-    data_adj[, valid_count := fifelse(outlier_flag == 0L & !is.na(count), count, NA_real_)]
-    data_adj[, `:=`(
-      roll6   = frollmean(valid_count, 6, na.rm = TRUE, align = "center"),
-      fwd6    = frollmean(valid_count, 6, na.rm = TRUE, align = "left"),
-      bwd6    = frollmean(valid_count, 6, na.rm = TRUE, align = "right"),
-      fallback= mean(valid_count, na.rm = TRUE)
-    ), by = .(facility_id, indicator_common_id)]
+    WINDOW_MONTHS    <- 7
+    MIN_VALID_MONTHS <- 3
+
+    roll_fill <- function(dt, valid_col, out_col, align) {
+      dt[, (out_col) := frollmean(get(valid_col), WINDOW_MONTHS, na.rm = TRUE, align = align),
+         by = .(facility_id, indicator_common_id)]
+      dt[, n_valid := frollsum(as.integer(!is.na(get(valid_col))), WINDOW_MONTHS, align = align),
+         by = .(facility_id, indicator_common_id)]
+      dt[is.na(n_valid) | n_valid < MIN_VALID_MONTHS, (out_col) := NA_real_]
+      dt[, n_valid := NULL]
+    }
     ```
 
-??? "Hierarquia de ajustamento para valores atípicos"
+??? "Hierarquia de ajuste para valores atípicos"
 
-    O processo de ajustamento segue esta **ordem hierárquica** (parando no primeiro método disponível):
+    O processo de ajuste segue esta **ordem hierárquica** (parando no primeiro método disponível):
 
-    1.  **Média centrada de 6 meses (`roll6`)**
+    1.  **Média centrada de 7 meses**
 
-        -   Utiliza os três meses anteriores e os três meses posteriores ao mês anómalo
-        -   Fornece uma média equilibrada com base em tendências próximas
-        -   Aplicada quando existem valores válidos suficientes em ambos os lados do mês
-        -   Etiqueta do método: `roll6`
+        -   Utiliza o mês do valor atípico, com os três meses anteriores e os três meses seguintes; o próprio valor atípico não é um valor válido
+        -   Fornece uma média equilibrada com base nas tendências próximas
+        -   Aplicada quando pelo menos 3 dos 7 meses têm valores válidos
+        -   Etiqueta do método no registo: `roll6`
 
-    2.  **Média prospetiva de 6 meses (`fwd6`)**
+    2.  **Média prospetiva de 7 meses**
 
-        -   Utilizada se a média centrada não puder ser calculada (por exemplo, no início da série cronológica)
-        -   Obtém a média dos próximos seis meses válidos
+        -   Utilizada se a média centrada não puder ser calculada (por exemplo, no início da série temporal)
+        -   Utiliza o mês e os seis meses seguintes
         -   Etiqueta do método: `forward`
 
-    3.  **Média regressiva de 6 meses (`bwd6`)**
+    3.  **Média retrospetiva de 7 meses**
 
-        -   Utilizado se nem o `roll6` nem o `fwd6` estiverem disponíveis
-        -   Obtém a média dos seis meses válidos mais recentes antes do valor atípico
+        -   Utilizada se nem a média centrada nem a prospetiva estiverem disponíveis
+        -   Utiliza o mês e os seis meses anteriores
         -   Etiqueta do método: `backward`
 
-    4.  **Mesmo mês do ano anterior
+    4.  **Mesmo mês do ano anterior**
 
-        -   Se não existir uma média de 6 meses válida, é utilizado o valor do **mesmo mês do ano anterior** (por exemplo, Jan 2023 para Jan 2024)
-        -   Só é aplicado se esse valor anterior for válido (não assinalado como anómalo e não em falta) e apenas quando for encontrado exatamente um registo correspondente do ano anterior
-        -   Particularmente útil para indicadores sazonais (por exemplo, malária, infecções respiratórias)
-        -   Etiqueta do método: `same_month_last_year`
-        -   **Implementação**:
+        -   Se nenhuma média móvel estiver disponível, é utilizado o valor do **mesmo mês do calendário do ano anterior** (por exemplo, jan. 2023 para jan. 2024)
+        -   Só é aplicado se esse valor anterior for válido (não assinalado como valor atípico e não em falta) e apenas quando for encontrado exatamente um registo correspondente do ano anterior
+        -   Particularmente útil para indicadores sazonais (por exemplo, malária, infeções respiratórias)
+        -   Etiqueta do método: `same_month_last_year` (função `smly_lookup()`)
 
-        ```r
-        data_adj[, `:=`(mm = month(date), yy = year(date))]
-        data_adj <- data_adj[, {
-          for (i in which(outlier_flag == 1L & is.na(adj_method))) {
-            j <- which(mm == mm[i] & yy == yy[i] - 1 & outlier_flag == 0L & !is.na(count))
-            if (length(j) == 1L) {
-              count_working[i] <- count[j]
-              adj_method[i]    <- "same_month_last_year"
-              adjust_note[i]   <- format(date[j], "%b-%Y")
-            }
-          }
-          .SD
-        }, by = .(facility_id, indicator_common_id)]
-        ```
+    5.  **Média de todos os valores históricos (recurso final)**
 
-    5.  **Média de todos os valores históricos (Fallback)**
-
-        -   Se todos os métodos anteriores falharem, é utilizada a média de todos os valores históricos válidos para esse indicador de facilidade
-        -   Fornece uma linha de base específica da instalação quando não existe um padrão temporal disponível
+        -   Se todos os métodos anteriores falharem, é utilizada a média de todos os valores históricos válidos dessa combinação unidade sanitária-indicador
+        -   Fornece uma linha de base específica da unidade sanitária quando não existe um padrão temporal disponível
         -   Etiqueta do método: `fallback`
 
     **Caso extremo**:
 
-    Se nem mesmo a média de recurso ao nível do estabelecimento puder ser calculada (por exemplo, o estabelecimento não tem quaisquer observações válidas não outlier para esse indicador), o valor outlier permanece como `NA` nas colunas do cenário ajustado.
+    Se nem mesmo a média de recurso ao nível da unidade sanitária puder ser calculada (por exemplo, a unidade sanitária não tem nenhuma observação válida sem valor atípico para esse indicador), o valor atípico permanece como `NA` nas colunas dos cenários ajustados.
 
-??? "Metodologia de ajustamento da integralidade"
+??? "Metodologia de ajuste de completude"
 
-    O ajustamento de integralidade é aplicado a qualquer mês de instalação em que a contagem de trabalho esteja em falta (`is.na(count_working)`). No cenário `completeness` isto deve-se ao facto de o `count` original ser `NA` (ou seja, o estabelecimento não comunicou esse mês). No cenário `both`, a contagem de trabalho também pode ser `NA` porque a etapa anómala não produziu uma substituição. O `completeness_flag` do módulo Avaliação da qualidade dos dados é incorporado para referência, mas não é utilizado como acionador de substituição.
+    O ajuste de completude é aplicado a qualquer combinação unidade sanitária-mês em que a contagem de trabalho esteja em falta (`is.na(count_working)`). No cenário `completeness`, isto deve-se ao facto de o `count` original ser `NA` (ou seja, a unidade sanitária não comunicou nesse mês). No cenário `both`, a contagem de trabalho também pode ser `NA` porque a etapa dos valores atípicos não produziu uma substituição.
+
+    **Que meses podem ser preenchidos**: as linhas provêm da saída de completude do módulo Avaliação da qualidade dos dados. Essa saída tem uma linha por mês do período ativo de cada unidade sanitária para cada indicador que comunicou, incluindo os meses não comunicados (`completeness_flag = 0`). Dois tipos de meses não constam dessa saída e, por isso, **nunca são preenchidos**:
+
+    - os meses em que a unidade sanitária estava inativa (seis ou mais meses consecutivos em falta antes da sua primeira comunicação ou depois da última)
+    - os indicadores que a unidade sanitária nunca comunicou
 
     **Abordagem estatística**:
 
     É aplicada a mesma metodologia de média móvel, mas a definição de "valores válidos" difere ligeiramente:
 
-    **Valores válidos para o ajustamento da integralidade**:
+    **Valores válidos para o ajuste de completude**:
 
     - `!is.na(count_working)` (não em falta, possivelmente já ajustado para valores atípicos)
-    - `outlier_flag == 0` (não assinalado como valor aberrante nos dados originais)
+    - `outlier_flag == 0` (não assinalado como valor atípico nos dados originais)
 
-    **Diferença fundamental do ajustamento de outlier**:
+    **Diferenças principais em relação ao ajuste de valores atípicos**:
 
-    - O ajustamento de integralidade pode utilizar valores que já foram ajustados para outliers (quando os cenários incluem ambos os ajustamentos)
-    - Não é utilizado o método do mesmo mês e do último ano (apenas médias móveis e fallback)
+    - A contagem de trabalho pode já estar ajustada para valores atípicos (no cenário `both`)
+    - Os meses cujo valor original foi assinalado como atípico não são utilizados como valores válidos, mesmo depois do ajuste
 
     **Implementação**:
 
     ```r
-    data_adj[, valid_count := fifelse(!is.na(count_working) & outlier_flag == 0L, count_working, NA_real_)]
-    data_adj[, `:=`(
-      roll6   = frollmean(valid_count, 6, na.rm = TRUE, align = "center"),
-      fwd6    = frollmean(valid_count, 6, na.rm = TRUE, align = "left"),
-      bwd6    = frollmean(valid_count, 6, na.rm = TRUE, align = "right"),
-      fallback= mean(valid_count, na.rm = TRUE)
-    ), by = .(facility_id, indicator_common_id)]
+    dt[, valid_count := fifelse(!is.na(count_working) & outlier_flag == 0L, count_working, NA_real_)]
+    roll_fill(dt, "valid_count", "roll6", "center")
+    roll_fill(dt, "valid_count", "fwd6",  "left")
+    roll_fill(dt, "valid_count", "bwd6",  "right")
     ```
 
-??? "Hierarquia de ajustamento para ser completa"
+??? "Hierarquia de ajuste para a completude"
 
     A substituição segue esta **ordem hierárquica**:
 
-    1.  **Média centrada de 6 meses (`roll6`)**
+    1.  **Média centrada de 7 meses**
 
-        -   Utiliza três meses válidos antes e depois do mês em falta ou incompleto
-        -   Método preferido quando existem dados circundantes suficientes
+        -   Utiliza o mês em falta, com os três meses anteriores e os três meses seguintes
+        -   Aplicada quando pelo menos 3 dos 7 meses têm valores válidos
         -   Etiqueta do método: `roll6`
 
-    2.  **Média prospetiva de 6 meses (`fwd6`)**
+    2.  **Média prospetiva de 7 meses**
 
-        -   Utilizado se a média centrada não puder ser calculada (por exemplo, no início da série cronológica)
-        -   Etiqueta de método: `forward`
+        -   Utilizada se a média centrada não puder ser calculada (por exemplo, no início da série temporal)
+        -   Etiqueta do método: `forward`
 
-    3.  **Média regressiva de 6 meses (`bwd6`)**
+    3.  **Média retrospetiva de 7 meses**
 
-        -   Utilizado se não estiverem disponíveis valores centrados ou prospectivos (por exemplo, no final da série cronológica)
+        -   Utilizada se não estiverem disponíveis valores centrados ou prospetivos (por exemplo, no fim da série temporal)
         -   Etiqueta do método: `backward`
 
-    4.  **Média de todos os valores históricos (Fallback)**
+    4.  **Mesmo mês do ano anterior**
 
-        -   Se não for possível calcular médias móveis, utiliza a média de todos os valores válidos para esse indicador de facilidade
-        -   Fornece uma linha de base específica do estabelecimento
+        -   A contagem bruta do mesmo mês do calendário um ano antes, se não estiver em falta, não for um valor atípico e existir exatamente um registo desse tipo
+        -   Etiqueta do método: `same_month_last_year`
+
+    5.  **Média de todos os valores históricos (recurso final)**
+
+        -   Se nenhum outro método funcionar, utiliza a média de todos os valores válidos dessa combinação unidade sanitária-indicador
+        -   Fornece uma linha de base específica da unidade sanitária
         -   Etiqueta do método: `fallback`
 
     **Caso extremo**:
 
-    Se o estabelecimento não tiver valores válidos para esse indicador, a própria média de recurso é `NA` e o valor permanece em falta nas colunas do cenário ajustado.
+    Se a unidade sanitária não tiver nenhum valor válido para esse indicador, a própria média de recurso é `NA` e o valor permanece em falta nas colunas dos cenários ajustados.
 
-??? "Lógica de processamento do cenário"
+??? "Lógica de processamento dos cenários"
 
-    O módulo processa todos os quatro cenários de ajuste simultaneamente usando a função `apply_adjustments_scenarios()`:
+    O módulo calcula os quatro cenários de ajuste sobre uma única tabela em `apply_adjustments_scenarios()`:
 
     **Cenário 1: Nenhum** (`count_final_none`)
 
-    - `adjust_outliers = FALSE`, `adjust_completeness = FALSE`
-    - Dados originais em bruto sem modificações
-    - Serve como linha de base para comparação
+    - Dados brutos originais sem modificações
+    - Serve de linha de base para comparação
 
-    **Cenário 2: valores anómalos** (`count_final_outliers`)
+    **Cenário 2: Valores atípicos** (`count_final_outliers`)
 
-    - `adjust_outliers = TRUE`, `adjust_completeness = FALSE`
-    - Apenas os valores anómalos são substituídos
-    - Os valores em falta/incompletos permanecem como estão
-    - Caso de utilização: Quando a exaustividade é elevada mas os valores anómalos são uma preocupação
+    - Apenas os valores atípicos são substituídos (`adjust_outliers_step()`)
+    - Os valores em falta permanecem em falta
+    - Caso de utilização: quando a completude é elevada, mas os valores atípicos são uma preocupação
 
-    **Cenário 3: Integralidade** (`count_final_completeness`)
+    **Cenário 3: Completude** (`count_final_completeness`)
 
-    - `adjust_outliers = FALSE`, `adjust_completeness = TRUE`
-    - Apenas os valores em falta/incompletos são imputados
-    - Os outliers são mantidos nos dados
-    - Caso de utilização: Quando a qualidade dos dados é boa mas a comunicação é esporádica
+    - Apenas os valores em falta são preenchidos (`adjust_completeness_step()` sobre as contagens brutas)
+    - Os valores atípicos são mantidos nos dados
+    - Caso de utilização: quando a qualidade dos dados é boa, mas a comunicação é esporádica
 
-    **Cenário 4: ambos** (`count_final_both`)
+    **Cenário 4: Ambos** (`count_final_both`)
 
-    - `adjust_outliers = TRUE`, `adjust_completeness = TRUE`
-    - **Processamento sequencial**: Os outliers são ajustados primeiro, depois a integralidade
+    - **Processamento sequencial**: primeiro são ajustados os valores atípicos, depois a completude
     - Ajuste mais abrangente
-    - Caso de utilização: Quando ambos os problemas de qualidade dos dados são predominantes
+    - Caso de utilização: quando ambos os problemas de qualidade dos dados são frequentes
 
-    **Ordem de processamento para o cenário "Ambos "**:
+    **Ordem de processamento para o cenário "Ambos"**:
 
-    1. O ajuste de outlier cria `count_working` com outliers substituídos
-    2. O ajustamento de integralidade opera então no `count_working`, utilizando os valores já ajustados
-    3. Isto assegura que a imputação da integralidade utiliza valores limpos (sem outliers) quando disponíveis
+    1. O ajuste de valores atípicos cria `count_working` com os valores atípicos substituídos
+    2. O ajuste de completude opera depois sobre `count_working`, utilizando os valores já ajustados
+    3. Isto assegura que a imputação da completude utiliza valores limpos (sem valores atípicos) quando disponíveis
 
     **Importante**:
 
-    Após os ajustamentos específicos do cenário, os indicadores excluídos são repostos no seu `count` bruto original. Isto aplica-se tanto aos indicadores de mortalidade/nascimento (correspondidos através do regex `EXCLUDED_PATTERN`) como aos indicadores de baixo volume:
+    Os indicadores excluídos mantêm o seu `count` bruto original em todos os cenários. Isto aplica-se tanto aos indicadores de mortalidade e de nados-mortos (identificados através da expressão regular `EXCLUDED_PATTERN`) como aos indicadores de baixo volume:
 
     ```r
-    dat[grepl(EXCLUDED_PATTERN, indicator_common_id, ignore.case = TRUE) |
-        indicator_common_id %in% LOW_VOLUME_INDICATORS, count_working := count]
+    data_adj[, excluded := grepl(EXCLUDED_PATTERN, indicator_common_id, ignore.case = TRUE) |
+                           indicator_common_id %in% LOW_VOLUME_INDICATORS]
+    data_adj[, count_final_outliers := fifelse(excluded, as.numeric(count), count_working)]
     ```
 
-    Como resultado, as quatro colunas `count_final_*` para esses indicadores são todas iguais ao valor bruto.
+    Como resultado, as quatro colunas `count_final_*` destes indicadores são todas iguais ao valor bruto.
 
 ??? "Métodos de agregação"
 
-    Todas as agregações geográficas usam **somas simples**:
+    Todas as agregações geográficas utilizam **somas simples**:
 
     ```r
     sum(count_final_both, na.rm = TRUE)
     ```
 
-    **Rationale**:
+    **Fundamentação**:
 
-    - Os volumes de serviço são aditivos (por exemplo, entregas totais = soma das entregas dos estabelecimentos)
+    - Os volumes de serviços são aditivos (por exemplo, total de partos = soma dos partos das unidades sanitárias)
     - Os valores em falta (`NA`) são tratados como zero na agregação
-    - Consistente com as práticas de comunicação padrão do HMIS
+    - Coerente com as práticas habituais de comunicação do HMIS
 
-    **Cuidado**:
+    **Atenção**:
 
-    Se muitos estabelecimentos tiverem valores `NA` após o ajustamento, os totais subnacionais/nacionais podem ser subestimados. O cenário `count_final_none` fornece um ponto de referência para avaliar o impacto.
+    Se muitas unidades sanitárias tiverem valores `NA` após o ajuste, os totais subnacionais/nacionais podem ser subestimados. O cenário `count_final_none` fornece um ponto de referência para avaliar o impacto.
 
 ??? "Tratamento de dados em falta nos cálculos"
 
-    O módulo aplica `na.rm = TRUE` em todos os cálculos contínuos:
+    O módulo aplica `na.rm = TRUE` em todos os cálculos móveis:
 
     ```r
-    frollmean(valid_count, 6, na.rm = TRUE, align = "center")
+    frollmean(valid_count, 7, na.rm = TRUE, align = "center")
     ```
 
     **Implicação**:
 
-    As médias móveis são calculadas apenas a partir dos valores válidos disponíveis. Se existirem menos de 6 valores, a média é calculada a partir do que estiver disponível. Se não existirem valores válidos, o resultado é `NA`.
+    As médias móveis são calculadas apenas a partir dos valores válidos disponíveis. Uma janela só é utilizada se pelo menos 3 dos seus 7 meses tiverem valores válidos; caso contrário, é tentado o método seguinte da hierarquia. Uma janela que ultrapasse o início ou o fim da série da unidade sanitária não está disponível.
 
 ### Exemplos de código
 
-??? "Exemplo 1: Ajuste de outlier"
+??? "Exemplo 1: Ajuste de valores atípicos"
 
     **Cenário**:
 
-    Um estabelecimento comunica uma contagem invulgarmente elevada de primeiras consultas de cuidados pré-natais (ANC1) em março de 2023.
+    Uma unidade sanitária comunica uma contagem invulgarmente elevada de primeiras consultas pré-natais (ANC1) em abril de 2023.
 
     **Dados**:
 
@@ -596,27 +583,28 @@ Para o mapa de calor do ajustamento combinado (output 3):
     ----------|-------|--------------|-------------------------
     202301    | 145   | 0            | valid
     202302    | 152   | 0            | valid
-    202303    | 890   | 1            | OUTLIER
-    202304    | 148   | 0            | valid
+    202303    | 148   | 0            | valid
+    202304    | 890   | 1            | OUTLIER
     202305    | 155   | 0            | valid
     202306    | 147   | 0            | valid
+    202307    | 150   | 0            | valid
     ```
 
-    **Cálculo de ajuste** (média centrada de 6 meses):
+    **Cálculo do ajuste** (média centrada de 7 meses, de 202301 a 202307):
 
-    - Valores válidos: [145, 152, 148, 155, 147] (exclui o valor discrepante 890)
-    - Média: (145 + 152 + 148 + 155 + 147) / 5 = 149,4
-    - **Valor ajustado**: 149.4
+    - Valores válidos: [145, 152, 148, 155, 147, 150] (exclui o valor atípico 890)
+    - Média: (145 + 152 + 148 + 155 + 147 + 150) / 6 = 149,5
+    - **Valor ajustado**: 149,5
 
     **Método utilizado**:
 
     `roll6`
 
-??? "Exemplo 2: Correção da integralidade"
+??? "Exemplo 2: Ajuste de completude"
 
     **Cenário**:
 
-    Um estabelecimento não comunica os testes de malária em fevereiro de 2023.
+    Uma unidade sanitária não comunica os testes de malária em abril de 2023.
 
     **Dados**:
 
@@ -624,27 +612,29 @@ Para o mapa de calor do ajustamento combinado (output 3):
     period_id | count | completeness_flag | Surrounding valid values
     ----------|-------|-------------------|-------------------------
     202301    | 45    | 1                 | valid
-    202302    | NA    | 0                 | INCOMPLETE
+    202302    | 47    | 1                 | valid
     202303    | 48    | 1                 | valid
-    202304    | 52    | 1                 | valid
-    202305    | 50    | 1                 | valid
+    202304    | NA    | 0                 | INCOMPLETE
+    202305    | 52    | 1                 | valid
+    202306    | 50    | 1                 | valid
+    202307    | 49    | 1                 | valid
     ```
 
-    **Cálculo de reajuste** (média centrada de 6 meses):
+    **Cálculo do ajuste** (média centrada de 7 meses, de 202301 a 202307):
 
-    - Valores válidos: [45, 48, 52, 50, ...]
-    - Média: 48.75 (utilizando os meses circundantes disponíveis)
-    - **Valor calculado**: 48.75
+    - Valores válidos: [45, 47, 48, 52, 50, 49]
+    - Média: 291 / 6 = 48,5
+    - **Valor imputado**: 48,5
 
     **Método utilizado**:
 
     `roll6`
 
-??? "Exemplo 3: Indicador sazonal com mesmo mês-último ano"
+??? "Exemplo 3: Indicador sazonal com o mesmo mês do ano anterior"
 
     **Cenário**:
 
-    Os casos de malária mostram uma forte sazonalidade, e um outlier de junho de 2023 precisa de ser ajustado.
+    Os casos de malária mostram uma forte sazonalidade e um valor atípico de junho de 2023 precisa de ser ajustado.
 
     **Dados**:
 
@@ -652,13 +642,14 @@ Para o mapa de calor do ajustamento combinado (output 3):
     period_id | count | outlier_flag | Notes
     ----------|-------|--------------|-------
     202206    | 234   | 0            | June 2022 (valid)
+    202207-202305 | NA | 0           | not reported
     202306    | 1850  | 1            | June 2023 (OUTLIER)
     ```
 
-    **Lógica de ajuste**:
+    **Lógica do ajuste**:
 
-    1. Médias móveis centradas, progressivas e regressivas indisponíveis (dados insuficientes)
-    2. Método do mesmo mês e do último ano ativado
+    1. Médias móveis centrada, prospetiva e retrospetiva indisponíveis (menos de 3 meses válidos em todas as janelas)
+    2. Método do mesmo mês do ano anterior ativado
     3. Valor de junho de 2022 = 234 (válido)
     4. **Valor ajustado**: 234
 
@@ -668,17 +659,17 @@ Para o mapa de calor do ajustamento combinado (output 3):
 
 ??? "Exemplo 4: Comparação de cenários"
 
-    **Facilidade**:
+    **Unidade sanitária**:
 
     FAC001
 
     **Indicador**:
 
-    Entregas institucionais
+    Partos institucionais
 
-    **Período:
+    **Período**:
 
-    Q1 2023
+    T1 2023
 
     **Dados originais**:
 
@@ -690,24 +681,24 @@ Para o mapa de calor do ajustamento combinado (output 3):
     Mar 2023 | NA    | -        | No        # Incomplete
     ```
 
-    **Resultados do cenário**:
+    **Resultados dos cenários**:
 
-    | Mês | Nenhum | Outliers | Completude | Ambos |
+    | Mês      | Nenhum | Valores atípicos | Completude | Ambos |
     |----------|------|----------|--------------|------|
-    jan 2023 | 78 | 78 | 78 | 78 | 78 | 78 |
-    | Fev 2023 | 450 | 82* | 450 | 82* |
-    | Mar 2023 | NA | NA | 80** | 80** |
+    | jan. 2023 | 78   | 78       | 78           | 78   |
+    | fev. 2023 | 450  | 82 (a)   | 450          | 82 (a) |
+    | mar. 2023 | NA   | NA       | 80 (b)       | 80 (b) |
 
-    *Ajustado usando a média móvel
+    (a) Ajustado utilizando uma média móvel (os meses circundantes, não apresentados, fornecem os valores válidos)
 
-    **Calculado usando a média móvel
+    (b) Imputado utilizando uma média móvel
 
     **Interpretação**:
 
-    - **Nenhuma**: Dados brutos com problemas óbvios
-    - **Outliers**: Fevereiro corrigido, mas março continua em falta
-    - **Completude**: Março preenchido, mas o outlier de fevereiro mantém-se
-    - **Ambos**: Conjunto de dados mais completo e limpo
+    - **Nenhum**: dados brutos com problemas evidentes
+    - **Valores atípicos**: fevereiro corrigido, mas março continua em falta
+    - **Completude**: março preenchido, mas o valor atípico de fevereiro mantém-se
+    - **Ambos**: conjunto de dados mais completo e limpo
 
 ??? "Exemplo 5: Agregação geográfica"
 
@@ -745,73 +736,73 @@ Para o mapa de calor do ajustamento combinado (output 3):
 
 ??? "Problemas comuns"
 
-    **Problema 1: Todos os valores permanecem não ajustados
+    **Problema 1: Todos os valores permanecem sem ajuste**
 
     **Causas possíveis**:
 
-    - O nome do indicador corresponde ao padrão de exclusão `death|still_birth`
-    - Indicador marcado como de baixo volume (nenhuma observação atingiu `count >= 100`)
-    - Nenhuma marcação de outlier (`outlier_flag == 1`) e nenhum valor em falta nos dados de entrada
+    - O nome do indicador corresponde ao padrão de exclusão `death|still_?birth`
+    - Indicador assinalado como de baixo volume (nenhuma observação atingiu `count >= 100`)
+    - Nenhum sinalizador de valor atípico (`outlier_flag == 1`) e nenhum valor em falta nos dados de entrada
 
     **Solução**:
 
-    Verificar o `M2_low_volume_exclusions.csv` e verificar se as saídas do módulo Avaliação da qualidade dos dados contêm sinalizadores
+    Verificar `M2_low_volume_exclusions.csv` e confirmar que as saídas da Avaliação da qualidade dos dados contêm sinalizadores
 
-    **Problema 2: Os valores ajustados não parecem razoáveis
+    **Problema 2: Os valores ajustados não parecem razoáveis**
 
     **Causas possíveis**:
 
-    - Insuficiência de dados históricos válidos para médias móveis
-    - As alterações genuínas do programa estão a ser suavizadas
-    - Padrões sazonais não capturados pela janela de 6 meses
+    - Dados históricos válidos insuficientes para as médias móveis
+    - Mudanças genuínas do programa a ser suavizadas
+    - Padrões sazonais não captados pela janela de 7 meses
 
     **Solução**:
 
-    - Rever os gráficos das séries cronológicas específicas das instalações
-    - Considerar a possibilidade de utilizar o cenário "apenas valores anómalos" se a exaustividade for boa
+    - Rever os gráficos das séries temporais de cada unidade sanitária
+    - Considerar utilizar o cenário "apenas valores atípicos" se a completude for boa
     - Validar com base nos registos de implementação do programa
 
-    **Problema 3: Muitos valores NA após o ajustamento
+    **Problema 3: Muitos valores NA após o ajuste**
 
     **Causas possíveis**:
 
-    - O estabelecimento tem dados muito escassos
-    - Não há valores válidos disponíveis para qualquer método de ajustamento
-    - Os primeiros meses da série cronológica carecem de dados históricos
+    - A unidade sanitária tem dados muito escassos
+    - Não há valores válidos disponíveis para nenhum método de ajuste
+    - Os meses em que a unidade sanitária estava inativa não constam dos dados ajustados, pelo que nunca são preenchidos
 
     **Solução**:
 
-    - Esperado para estabelecimentos com um historial de comunicação limitado
-    - Considerar a filtragem da qualidade dos dados a nível do estabelecimento
+    - Esperado para unidades sanitárias com um historial de comunicação limitado
+    - Considerar uma filtragem de qualidade dos dados ao nível da unidade sanitária
     - Os agregados nacionais/subnacionais somarão os valores disponíveis
 
-    **Questão 4: Os totais subnacionais/nacionais não correspondem às expectativas
+    **Problema 4: Os totais subnacionais/nacionais não correspondem ao esperado**
 
     **Causas possíveis**:
 
     - Valores NA tratados como zero na agregação
     - Cenários diferentes produzem totais diferentes
-    - Baixa exaustividade dos relatórios em geral
+    - Baixa completude geral da comunicação
 
     **Solução**:
 
-    - Comparar `count_final_none` com `count_final_both` para avaliar o impacto do ajustamento
-    - Rever as estatísticas de exaustividade do módulo Avaliação da qualidade dos dados
-    - Considerar o limiar de qualidade dos dados para inclusão
+    - Comparar `count_final_none` com `count_final_both` para avaliar o impacto do ajuste
+    - Rever as estatísticas de completude do módulo Avaliação da qualidade dos dados
+    - Considerar limiares de qualidade dos dados para a inclusão
 
 ??? "Controlos de garantia de qualidade"
 
     O módulo inclui vários controlos de qualidade:
 
-    1. **Exclusões de baixo volume**: Identifica e exclui automaticamente os indicadores que nunca atingem `count >= 100`
-    2. **Rastreamento de ajustes**: Conta e relata o número de valores ajustados por cada método (`roll6`, `forward`, `backward`, `same_month_last_year`, `fallback`)
-    3. **Indicadores excluídos**: Garante que os indicadores de mortalidade e de nados-mortos (correspondidos através da regex `death|still_birth`) nunca são ajustados
-    4. **Registo de consola**: Fornece estatísticas detalhadas de progresso e resumo
+    1. **Exclusões de baixo volume**: identifica e exclui automaticamente os indicadores que nunca atingem `count >= 100`
+    2. **Rastreamento dos ajustes**: conta e indica o número de valores ajustados por cada método (`roll6`, `forward`, `backward`, `same_month_last_year`, `fallback`)
+    3. **Indicadores excluídos**: garante que os indicadores de mortalidade e de nados-mortos (identificados através da expressão regular `death|still_?birth`) nunca são ajustados
+    4. **Registo na consola**: fornece o progresso detalhado e estatísticas de resumo
 
     **Exemplo de saída da consola**:
 
     ```text
-    Running adjustments...
+    Applying adjustments across scenarios...
      -> Adjusting outliers...
          Roll6 adjusted: 1,245
          Forward-filled: 89
@@ -822,43 +813,43 @@ Para o mapa de calor do ajustamento combinado (output 3):
          Roll6 filled: 2,103
          Forward-filled: 234
          Backward-filled: 178
+         Same-month LY: 21
          Fallback mean: 45
     ```
 
+### Notas de utilização
 
-### Notas de uso
+??? "Escolher o cenário adequado"
 
-??? "Escolher o cenário correto"
-
-    | Situação | Cenário recomendado | Justificativa
+    | Situação | Cenário recomendado | Fundamentação |
     |-----------|---------------------|-----------|
-    | Alta qualidade dos dados, problemas mínimos | `none` | Nenhum ajuste necessário |
-    | Qualidade dos dados sem imputação | Boa qualidade, baixa frequência de notificação | `outliers` | Qualidade dos dados sem imputação
+    | Elevada qualidade dos dados, problemas mínimos | `none` | Nenhum ajuste necessário |
+    | Valores atípicos esporádicos, boa completude | `outliers` | Tratar a qualidade sem imputação |
     | Boa qualidade, baixa frequência de comunicação | `completeness` | Preencher lacunas preservando os valores reais |
-    | Qualidade e exaustividade fracas | `both` | Limpeza exaustiva |
-    | Incerteza sobre a qualidade dos dados | Comparar todos os cenários | Análise de sensibilidade | Análise de sensibilidade
+    | Qualidade e completude fracas | `both` | Limpeza abrangente |
+    | Incerteza sobre a qualidade dos dados | Comparar todos os cenários | Análise de sensibilidade |
 
 ??? "Etapas de validação"
 
     Depois de executar este módulo, considere:
 
-    1. **Comparar cenários**: Examinar as diferenças entre `count_final_none` e `count_final_both`
-    2. **Rever as exclusões**: Verificar se o `M2_low_volume_exclusions.csv` tem indicadores inesperados
-    3. **Análise agregada**: Assegurar que os totais subnacionais e nacionais são razoáveis
-    4. **Gráficos temporais**: Visualizar as tendências antes/depois do ajustamento para identificar a suavização excessiva
-    5. **Verificações pontuais a nível de estabelecimento**: Rever os ajustamentos para uma amostra de instalações
+    1. **Comparar cenários**: examinar as diferenças entre `count_final_none` e `count_final_both`
+    2. **Rever as exclusões**: verificar se `M2_low_volume_exclusions.csv` contém indicadores inesperados
+    3. **Análise agregada**: assegurar que os totais subnacionais e nacionais são razoáveis
+    4. **Gráficos temporais**: visualizar as tendências antes/depois do ajuste para identificar suavização excessiva
+    5. **Verificações pontuais ao nível da unidade sanitária**: rever os ajustes para uma amostra de unidades sanitárias
 
 ??? "Limitações"
 
-    1. **As janelas de enrolar pressupõem estabilidade**: Os ajustes funcionam melhor quando a prestação de serviços é relativamente estável. As alterações genuínas do programa (por exemplo, novas campanhas) podem ser incorretamente suavizadas.
+    1. **As janelas móveis pressupõem estabilidade**: os ajustes funcionam melhor quando a prestação de serviços é relativamente estável. Mudanças genuínas do programa (por exemplo, novas campanhas) podem ser suavizadas incorretamente.
 
-    2. **Não há incerteza de ajuste**: O módulo fornece estimativas pontuais sem intervalos de confiança. Os valores ajustados devem ser tratados como estimativas.
+    2. **Sem incerteza do ajuste**: o módulo fornece estimativas pontuais sem intervalos de confiança. Os valores ajustados devem ser tratados como estimativas.
 
-    3. **Ajustes específicos da instalação**: Não há empréstimo de informações entre instalações. As instalações com dados muito escassos podem ter ajustamentos instáveis.
+    3. **Ajustes específicos de cada unidade sanitária**: não há partilha de informação entre unidades sanitárias. As unidades sanitárias com dados muito escassos podem ter ajustes instáveis.
 
-    4. **Padrões sazonais**: Embora o mesmo mês do ano anterior ajude, a forte sazonalidade intra-anual pode não ser totalmente captada por janelas de 6 meses.
+    4. **Padrões sazonais**: embora o mesmo mês do ano anterior ajude, uma forte sazonalidade dentro do ano pode não ser totalmente captada por janelas de 7 meses.
 
-    5. **Tratamento de NA na agregação**: Os valores em falta são tratados como zero aquando da soma para níveis geográficos mais elevados, o que pode subestimar os totais se a falta for elevada.
+    5. **Tratamento de NA na agregação**: os valores em falta são tratados como zero ao somar para níveis geográficos mais elevados, o que pode subestimar os totais se a proporção de dados em falta for elevada.
 
 ---
 
@@ -886,7 +877,7 @@ Para o mapa de calor do ajustamento combinado (output 3):
 
 O módulo Avaliação da qualidade dos dados assinalou os problemas de qualidade dos dados - valores extremos, relatórios em falta, inconsistências internas. O módulo Ajustes da qualidade dos dados continua a partir daí.
 
-O FASTR substitui os valores assinalados por estimativas razoáveis a partir dos padrões históricos de cada estabelecimento, para que as análises de utilização de serviços e de cobertura a jusante funcionem com dados mais limpos.
+O FASTR substitui os valores assinalados por estimativas razoáveis a partir dos padrões históricos de cada unidade sanitária, para que as análises de utilização de serviços e de cobertura a jusante funcionem com dados mais limpos.
 
 Para apoiar a transparência, o FASTR produz **quatro conjuntos de dados paralelos**:
 
@@ -901,7 +892,7 @@ Os próximos slides apresentam cada ajuste e seu resultado.
 <!-- SLIDE:m5_3 -->
 ## Por que ajustar para outliers?
 
-Um único valor extremo - digamos, um pico de 10× no relatório causado por um erro de entrada de dados - pode distorcer a tendência de serviço subjacente para toda uma instalação. O gráfico mostra os mesmos dados antes e depois do ajuste de outliers: o pico é removido, o padrão subjacente é preservado.
+Um único valor extremo - digamos, um pico de 10× no relatório causado por um erro de entrada de dados - pode distorcer a tendência de serviço subjacente para toda uma unidade sanitária. O gráfico mostra os mesmos dados antes e depois do ajuste de outliers: o pico é removido, o padrão subjacente é preservado.
 
 ![Outlier impact h:340](../resources/diagrams_pt/outlier_impact.svg)
 
@@ -917,19 +908,19 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m5_3a -->
 ## Como funciona o ajuste de outlier
 
-Para cada valor assinalado, o FASTR calcula uma **média móvel** dos meses circundantes - uma janela de seis meses que capta o nível típico de comunicação da instalação sem ser distorcido pelo próprio valor atípico. O valor anómalo é então substituído por essa média.
+Para cada valor assinalado, o FASTR calcula uma **média móvel** dos meses circundantes - uma janela de sete meses que capta o nível típico de comunicação da unidade sanitária sem ser distorcido pelo próprio valor atípico. O valor anómalo é então substituído por essa média.
 
-Quando uma janela de seis meses centrada não é possível (por exemplo, o outlier situa-se perto do início ou do fim da série temporal), o FASTR recorre a uma hierarquia de alternativas:
+Quando uma janela centrada de sete meses não é possível (por exemplo, o outlier situa-se perto do início ou do fim da série temporal), o FASTR recorre a uma hierarquia de alternativas:
 
 | Prioridade | Método | Quando aplicado |
 |---|---|---|
-| 1 | Média de 6 meses centrada | 3 meses antes + 3 meses depois do outlier |
-| 2 | Média de 6 meses para frente | Dados anteriores insuficientes (outlier próximo ao início da série)
-| 3 | Média de 6 meses para trás | Dados seguintes insuficientes (outlier perto do fim da série) |
-| 4 | Mesmo mês, ano anterior | Quando as médias móveis não são possíveis; útil para indicadores fortemente sazonais
-| 5 | Média histórica da instalação | Recuo final quando não existem dados comparáveis recentes
+| 1 | Média centrada de 7 meses | 3 meses antes + o mês + 3 meses depois, com pelo menos 3 meses válidos |
+| 2 | Média de 7 meses para frente | Dados anteriores insuficientes (outlier próximo ao início da série) |
+| 3 | Média de 7 meses para trás | Dados seguintes insuficientes (outlier perto do fim da série) |
+| 4 | Mesmo mês, ano anterior | Quando as médias móveis não são possíveis; útil para indicadores fortemente sazonais |
+| 5 | Média histórica da unidade sanitária | Recurso final quando não existem dados comparáveis recentes |
 
-A substituição é sempre ancorada no histórico de relatórios do próprio estabelecimento - nunca importada de outro estabelecimento ou de uma média nacional.
+A substituição é sempre ancorada no histórico de relatórios da própria unidade sanitária - nunca importada de outra unidade sanitária ou de uma média nacional.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_3b -->
@@ -946,9 +937,9 @@ A substituição é sempre ancorada no histórico de relatórios do próprio est
 
 **O que você vê:** Mapa de calor mostrando o quanto o volume de serviço mudou após a substituição de valores atípicos por médias móveis.
 
-**Fórmula:** % de alteração = (ajustado - original) / original × 100
+**Fórmula:** % de alteração = |original − ajustado| / original × 100
 
-**Interpretação:** Os valores são tipicamente negativos - a remoção de outliers reduz o volume. Ajustes grandes justificam uma investigação sobre a sua origem.
+**Interpretação:** Os valores mostram a dimensão da alteração, nunca o seu sentido. A substituição de outliers normalmente reduz o volume, pois a maioria dos valores assinalados é elevada. Ajustes grandes justificam uma investigação sobre a sua origem.
 
 </div>
 </div>
@@ -957,21 +948,24 @@ A substituição é sempre ancorada no histórico de relatórios do próprio est
 <!-- SLIDE:m5_2 -->
 ## Como funciona o ajuste de completude
 
-Um estabelecimento que perde um mês de relatório parece, nos dados brutos, como uma queda súbita para zero - uma queda nos serviços que não aconteceu de facto. O FASTR preenche estas lacunas com estimativas extraídas de um quadro de média móvel de seis meses ancorado no historial de relatórios do próprio estabelecimento.
+Uma unidade sanitária que falha um mês de relatório parece, nos dados brutos, ter uma queda súbita para zero - uma queda nos serviços que não aconteceu de facto. O FASTR preenche estas lacunas com estimativas extraídas de um quadro de média móvel de sete meses ancorado no historial de relatórios da própria unidade sanitária.
 
 | Prioridade | Método | Quando aplicado |
 |---|---|---|
-| 1 | Média de 6 meses centrada | Existem dados suficientes antes e depois da lacuna |
-| 2 | Média de 6 meses para frente | O intervalo está no início da série temporal
-| 3 | Média de 6 meses para trás | O intervalo está no final da série temporal
-| 4 | Média histórica da facilidade | Recuo quando não é possível uma janela de rolagem
+| 1 | Média centrada de 7 meses | Existem dados suficientes antes e depois da lacuna |
+| 2 | Média de 7 meses para frente | O intervalo está no início da série temporal |
+| 3 | Média de 7 meses para trás | O intervalo está no final da série temporal |
+| 4 | Mesmo mês, ano anterior | Quando as médias móveis não são possíveis |
+| 5 | Média histórica da unidade sanitária | Recurso final |
+
+Só são preenchidos os meses dentro do período de comunicação ativo da unidade sanitária; os meses em que a unidade sanitária estava inativa não são preenchidos.
 
 O resultado: as lacunas temporárias na comunicação de dados já não se traduzem em declínios artificiais no volume de serviços medido.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_2a -->
 <!-- _class: output -->
-## Resultado do ajustamento de exaustividade
+## Resultado do ajustamento de completude
 
 <div class="output-layout">
 <div class="output-viz">
@@ -983,9 +977,9 @@ O resultado: as lacunas temporárias na comunicação de dados já não se tradu
 
 **O que vê:** Mapa de calor que mostra a alteração do volume de serviço após a imputação de dados em falta com médias móveis.
 
-**Fórmula:** % de alteração = (ajustado - original) / original × 100
+**Fórmula:** % de alteração = |original − ajustado| / original × 100
 
-**Interpretação:** Os valores são normalmente positivos - a imputação acrescenta volume. Ajustes grandes indicam áreas que precisam de ser melhoradas na fonte.
+**Interpretação:** Os valores mostram a dimensão da alteração, nunca o seu sentido; o preenchimento dos meses em falta acrescenta volume. Ajustes grandes indicam áreas que precisam de ser melhoradas na fonte.
 
 </div>
 </div>
@@ -999,16 +993,17 @@ O resultado: as lacunas temporárias na comunicação de dados já não se tradu
 <!-- SLIDE:m5_s1 -->
 ## Como funciona o ajuste
 
-Os valores anómalos e os valores em falta são substituídos utilizando **médias móveis de 6 meses** a partir dos dados históricos de cada estabelecimento. A mesma abordagem hierárquica aplica-se a ambos os ajustamentos:
+Os valores anómalos e os valores em falta são substituídos utilizando **médias móveis de 7 meses** a partir dos dados históricos de cada unidade sanitária. A mesma abordagem hierárquica aplica-se a ambos os ajustamentos:
 
 | Prioridade | Método | Quando aplicado |
 |---|---|---|
-| 1 | Média de 6 meses centrada | Dados suficientes antes e depois do valor |
-| 2 | Média de 6 meses para frente | O valor está no início da série |
-| 3 | Média de 6 meses para trás | O valor está no final da série |
-| 4 | Média histórica da instalação | Recurso quando as médias móveis não são possíveis
+| 1 | Média centrada de 7 meses | Dados suficientes antes e depois do valor |
+| 2 | Média de 7 meses para frente | O valor está no início da série |
+| 3 | Média de 7 meses para trás | O valor está no final da série |
+| 4 | Mesmo mês, ano anterior | Quando as médias móveis não são possíveis |
+| 5 | Média histórica da unidade sanitária | Recurso final |
 
-A substituição é baseada no próprio padrão do estabelecimento, de modo que cada ajuste permanece ancorado ao que o estabelecimento normalmente reporta.
+A substituição é baseada no próprio padrão da unidade sanitária, de modo que cada ajuste permanece ancorado ao que a unidade sanitária normalmente reporta.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_s1a -->
@@ -1039,9 +1034,9 @@ NOTAS DO APRESENTADOR:
 
 **O que você vê:** Mapa de calor mostrando o quanto o volume de serviço mudou após a substituição de outliers por médias móveis.
 
-**Fórmula:** % de alteração = (ajustado - original) / original × 100
+**Fórmula:** % de alteração = |original - ajustado| / original × 100
 
-**Interpretação:** Os valores são tipicamente negativos (os outliers removidos reduzem o volume). Ajustes grandes justificam uma investigação sobre a sua origem.
+**Interpretação:** Os valores mostram a dimensão da alteração, nunca o seu sentido. A substituição de outliers normalmente reduz o volume, pois a maioria dos valores assinalados é elevada. Ajustes grandes justificam uma investigação sobre a sua origem.
 
 </div>
 </div>
@@ -1052,13 +1047,13 @@ NOTAS DO APRESENTADOR:
 
 Alguns indicadores estão excluídos do processo de ajustamento:
 
-- **Indicadores de mortalidade** (mortes maternas, mortes neonatais, mortes de menores de 5 anos): Estes representam eventos discretos em que o alisamento ou a imputação não são adequados
+- **Indicadores de mortalidade e de nados-mortos** (mortes maternas, mortes neonatais, mortes de menores de 5 anos, nados-mortos): Estes representam eventos discretos em que o alisamento ou a imputação não são adequados
 - **Indicadores de baixo volume**: Os indicadores que nunca excedem 100 eventos notificados em qualquer mês são excluídos do ajustamento
 
 <!--
 NOTAS DO APRESENTADOR:
-- Este módulo aborda as questões identificadas no DQA
-- Conceito-chave: substituímos os valores problemáticos por estimativas baseadas no histórico da própria instituição
+- Este módulo aborda as questões identificadas na AQD
+- Conceito-chave: substituímos os valores problemáticos por estimativas baseadas no histórico da própria unidade sanitária
 - Quatro conjuntos de dados paralelos permitem a análise de sensibilidade - até que ponto os resultados mudam?
 - A mortalidade foi excluída porque a suavização de eventos raros discretos é inadequada
 - Baixo volume excluído porque o ajustamento acrescenta ruído a dados já escassos
@@ -1070,7 +1065,7 @@ NOTAS DO APRESENTADOR:
 
 O módulo Avaliação da qualidade dos dados assinalou os problemas de qualidade dos dados - valores extremos, relatórios em falta, inconsistências internas. O módulo Ajustes da qualidade dos dados continua a partir daí.
 
-O FASTR substitui os valores assinalados por estimativas razoáveis a partir dos padrões históricos de cada estabelecimento, para que as análises de utilização de serviços e de cobertura a jusante funcionem com dados mais limpos.
+O FASTR substitui os valores assinalados por estimativas razoáveis a partir dos padrões históricos de cada unidade sanitária, para que as análises de utilização de serviços e de cobertura a jusante funcionem com dados mais limpos.
 
 Para apoiar a transparência, o FASTR produz **quatro conjuntos de dados paralelos**:
 
@@ -1087,7 +1082,7 @@ Os próximos slides apresentam cada ajuste e seu resultado.
 
 Duas categorias de indicadores são excluídas do processo de ajustamento:
 
-- **Indicadores de mortalidade** (mortes maternas, mortes neonatais, mortes de menores de 5 anos) - eventos discretos em que o alisamento ou a imputação não são apropriados.
+- **Indicadores de mortalidade e de nados-mortos** (mortes maternas, mortes neonatais, mortes de menores de 5 anos, nados-mortos) - eventos discretos em que o alisamento ou a imputação não são apropriados.
 - **Indicadores de baixo volume** - indicadores que nunca excedem 100 eventos notificados em qualquer mês. O ajustamento acrescentaria ruído a dados já escassos.
 <!-- /SLIDE -->
 
@@ -1105,9 +1100,9 @@ Duas categorias de indicadores são excluídas do processo de ajustamento:
 
 **O que vê:** Mapa de calor que mostra a alteração do volume de serviço após a imputação de dados em falta com médias móveis.
 
-**Fórmula:** % de alteração = (ajustado - original) / original × 100
+**Fórmula:** % de alteração = |original - ajustado| / original × 100
 
-**Interpretação:** Os valores são normalmente positivos (a imputação acrescenta volume). Ajustes grandes indicam áreas que precisam ser melhoradas em termos de completude.
+**Interpretação:** Os valores mostram a dimensão da alteração, nunca o seu sentido; o preenchimento dos meses em falta acrescenta volume. Ajustes grandes indicam áreas que precisam ser melhoradas em termos de completude.
 
 </div>
 </div>
@@ -1115,10 +1110,10 @@ Duas categorias de indicadores são excluídas do processo de ajustamento:
 <!--
 NOTAS DO APRESENTADOR:
 - Dois resultados mostrados: ajuste de outlier e ajuste de completude
-- Mapa de calor de outliers: valores negativos significam que os outliers foram removidos (redução das contagens inflacionadas)
-- Mapa de calor da integralidade: valores positivos significam que as lacunas foram preenchidas (aumento do volume total)
+- Ambos os mapas de calor mostram a dimensão da alteração em percentagem do volume comunicado; os valores nunca são negativos
+- Mapa de calor de outliers: sobretudo contagens inflacionadas reduzidas; mapa de calor da completude: lacunas preenchidas, acrescentando volume
 - Os grandes ajustamentos (cores escuras) indicam áreas/indicadores com problemas de qualidade dos dados
 - Utilize-os para identificar onde concentrar os esforços de melhoria da qualidade dos dados
-- Comparar regiões: quais as que têm mais problemas de anomalias do que problemas de exaustividade?
+- Comparar regiões: quais as que têm mais problemas de anomalias do que problemas de completude?
 -->
 <!-- /SLIDE -->

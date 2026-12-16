@@ -63,37 +63,6 @@ Independentemente do ponto de entrada, o FASTR permite aos países monitorizar a
 
 Os resultados do FASTR - quer sejam pontuações DQA, tendências de utilização de serviços ou estimativas de cobertura - são pontos de partida, não pontos finais. Cada resultado desencadeia um ciclo de investigação e ação: os resultados levantam questões, as questões levam à investigação, a investigação produz contexto e o contexto informa as decisões. O FASTR fornece as provas; as partes interessadas fornecem o contexto, a avaliação e a ação.
 
-## Acrónimos e abreviaturas
-
-| Acrónimo | Definição |
-|---------|------------|
-| ***Programas e organizações*** |
-**DHS** | Programa de Inquéritos Demográficos e de Saúde (DHS)
-| **FASTR** | Avaliações Frequentes e Ferramentas de Sistema para Resiliência |
-| Fundo de Financiamento Global
-| Inquéritos de Indicadores Múltiplos (MICS)
-ministério da Saúde | **MoH** | Ministério da Saúde |
-| ONU** | Nações Unidas
-| ***Sistemas e fontes de dados*** | |
-| **DHIS2** | DHIS2 (também designado por DHIS 2, anteriormente District Health Information Software) | |
-**HMIS** | Sistema de informação de gestão da saúde
-| **WPP** | Perspectivas da população mundial |
-| ***Indicadores e serviços de saúde*** | |
-| Cuidados pré-natais
-| Bacillus Calmette-Guérin (vacina contra a tuberculose)
-| Vacina contra o sarampo
-| Departamento Ambulatório
-| Vacina pentavalente (difteria, tétano, tosse convulsa, hepatite B, Haemophilus influenzae tipo b)
-| Cuidados de saúde primários
-| Saúde Reprodutiva, Materna, Neonatal, Infantil e do Adolescente e Nutrição
-**SBA** | Parteira Qualificada |
-| ***Termos técnicos e estatísticos*** |
-**DQA** | Avaliação da qualidade dos dados
-| Median Absolute Deviation (Desvio Absoluto da Mediana)
-| | ***Geográfico*** | |
-país de rendimento baixo e médio | **LMIC** | País de rendimento baixo e médio |
-**SSA** | África Subsaariana |
-
 ## Utilização de dados do sistema de informação de gestão da saúde de rotina em LMIC
 
 Os dados dos estabelecimentos de saúde recolhidos através de HMIS de rotina constituem uma fonte de dados primária para avaliar o desempenho do sector da saúde. Os dados do HMIS são amplamente utilizados para uma variedade de propósitos, incluindo análises do sector da saúde, planeamento e atribuição de recursos, monitorização de programas, melhoria da qualidade dos cuidados de saúde e relatórios. Os Ministérios da Saúde dos países de baixo e médio rendimento (PRMI) estão a esforçar-se por garantir um acesso equitativo a serviços e cuidados de saúde de qualidade, com vista a alcançar a cobertura universal de saúde e outras estratégias nacionais. Os esforços podem ser mais bem sucedidos se a tomada de decisões a todos os níveis do sector for bem informada por dados atempados, fiáveis e abrangentes recolhidos através de um sistema de informação sanitária bem estabelecido. As boas decisões baseiam-se em dados fiáveis; por conseguinte, é essencial garantir que os dados sejam de boa qualidade.
@@ -154,17 +123,48 @@ Esta documentação metodológica descreve a abordagem completa do FASTR à aná
 
 - [**Identificar perguntas e indicadores**](01_identify_questions_indicators.md) - Definir as perguntas prioritárias e selecionar os indicadores principais para a implementação do FASTR
 - [**Extração de dados**](02_data_extraction.md) - Extrair e preparar os dados HMIS do DHIS2 para análise
-- [A plataforma de análise de dados FASTR**](03_fastr_analytics_platform.md) - Utilização da plataforma para análise e visualização automatizadas
+- [**A plataforma de análise de dados FASTR**](https://fastr-analytics.org/user-guide/) - Utilização da plataforma para análise e visualização automatizadas (guia do utilizador)
 
 ### Módulos de análise (plataforma FASTR)
 
-A plataforma de análise FASTR inclui seis módulos automatizados:
+A plataforma de análise FASTR inclui seis módulos automatizados, descritos em cinco capítulos:
 
 - [**Avaliação da qualidade dos dados**](04_data_quality_assessment.md) - Na plataforma: Avaliação da qualidade dos dados. Avaliação da qualidade dos dados do HMIS através de métricas de exaustividade, deteção de anomalias e consistência
 - [**Ajuste da qualidade dos dados**](05_data_quality_adjustment.md) - Na plataforma: Ajustes da qualidade dos dados. Técnicas para melhorar a exatidão dos dados, ajustando os valores anómalos e os relatórios incompletos
-- [**Análise da utilização de serviços**](06a_service_utilization.md) - Volumes de serviços ao longo do tempo: variação de ano para ano e de trimestre para trimestre, e efeito dos ajustamentos de qualidade dos dados
+- [**Análise da utilização de serviços**](06a_service_utilization.md) - Na plataforma: Utilização dos serviços. Volumes de serviços e indicadores calculados ao longo do tempo, com a variação de trimestre para trimestre e de ano para ano
 - [**Deteção de perturbações**](06b_disruption_detection.md) - Na plataforma: Deteção de perturbações. Modelo bayesiano em duas partes que sinaliza mudanças reais na prestação de serviços entre as unidades que reportam, separadamente das lacunas de reporte
-- [Estimativas de cobertura**](06c_coverage_estimates.md) - Na plataforma: Denominadores de cobertura (parte 1) e Estimativas de cobertura (parte 2). Métodos para estimar a cobertura dos serviços e comparar as tendências com os objectivos nacionais
+- [**Estimativas de cobertura**](06c_coverage_estimates.md) - Na plataforma: Denominadores de cobertura (parte 1) e Estimativas de cobertura (parte 2). Métodos para estimar a cobertura dos serviços e comparar as tendências com os objectivos nacionais
+
+## Acrónimos e abreviaturas
+
+| Acrónimo | Definição |
+|---------|------------|
+| | ***Programas e organizações*** |
+| **DHS** | Programa de Inquéritos Demográficos e de Saúde (DHS) |
+| **FASTR** | Frequent Assessments and System Tools for Resilience |
+| **GFF** | Mecanismo de Financiamento Global (Global Financing Facility) |
+| **MICS** | Inquéritos de Indicadores Múltiplos por Conglomerados |
+| **MoH** | Ministério da Saúde |
+| **ONU** | Organização das Nações Unidas |
+| | ***Sistemas e fontes de dados*** |
+| **DHIS2** | DHIS2 (também escrito DHIS 2, anteriormente District Health Information Software) |
+| **HMIS** | Sistema de informação de gestão da saúde |
+| **WPP** | Perspetivas da População Mundial (World Population Prospects) |
+| | ***Indicadores e serviços de saúde*** |
+| **CPN** | Consulta pré-natal |
+| **BCG** | Bacilo de Calmette-Guérin (vacina contra a tuberculose) |
+| **MCV** | Vacina contendo sarampo |
+| **OPD** | Consultas externas |
+| **Penta** | Vacina pentavalente (difteria, tétano, tosse convulsa, hepatite B, Haemophilus influenzae tipo b) |
+| **CSP** | Cuidados de saúde primários |
+| **RMNCAH-N** | Saúde reprodutiva, materna, neonatal, infantil e do adolescente e nutrição |
+| **SBA** | Parto assistido por pessoal qualificado |
+| | ***Termos técnicos e estatísticos*** |
+| **DQA** | Avaliação da qualidade dos dados |
+| **MAD** | Desvio absoluto mediano |
+| | ***Geografia*** |
+| **LMIC** | País de rendimento baixo e médio |
+| **SSA** | África Subsariana |
 
 ## Referências
 

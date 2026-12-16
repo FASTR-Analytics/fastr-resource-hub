@@ -1,24 +1,22 @@
 # Identify questions & indicators
 
-> **Note:** Content in this section draws on existing FASTR presentation materials and is subject to revision.
-
 ## Overview
 
 This section outlines the process for identifying priority policy and programmatic questions and selecting appropriate indicators for FASTR analysis. It provides a structured approach to ensuring that FASTR analyses are demand-driven, analytically feasible, and aligned with national priorities.
 
 Specifically, this section covers:
 
-1. **Introduction to FASTR: gaps and challenges**  
-   An overview of the analytical gaps FASTR is designed to address, its role in reducing fragmentation in routine data analysis, and how FASTR can be positioned as an entry point for engagement with government stakeholders.
+1. **Defining priority questions**  
+   A framework for formulating priority analytical questions that are relevant, answerable and aligned with national strategies and decision-making needs.
 
-2. **Development of a data use case**  
-   Guidance on co-developing data use cases through workshops with the Ministry of Health and other stakeholders, including practical examples from country implementations.
+2. **Selecting indicators**  
+   What makes a good FASTR indicator: high volume, high completeness, and counts rather than percentages.
 
-3. **Defining priority questions and selecting indicators**  
-   A framework for formulating priority analytical questions, selecting suitable indicators, and aligning FASTR analysis with national strategies and decision-making needs.
+3. **FASTR core indicators**  
+   The core set of RMNCAH-N indicators and how countries add their own.
 
 4. **Preparing for data extraction**  
-   A high-level overview of pre-extraction considerations, including understanding the DHIS2 configuration, mapping indicators to data elements, and planning the extraction timeline.
+   What to settle before the data are extracted, described in the next chapter.
 
 ---
 
@@ -68,8 +66,6 @@ A question is considered answerable if the following conditions are met:
 - The analysis can be completed within the required timeframe (e.g., quarterly reporting cycles).
 
 ### PICO framework for formulating answerable questions
-
-> **Note:** This framework was included in the original presentation material and is retained here as an optional tool.
 
 The PICO framework, commonly used in public health and evidence-based research, provides a structured way to formulate clear and answerable questions.
 
@@ -150,13 +146,24 @@ While statistical methods such as imputation can be used to address incomplete d
 
 The FASTR approach focuses on a core set of RMNCAH-N indicators that represent key points along the reproductive, maternal, newborn, child, and adolescent health and nutrition continuum in low- and middle-income countries. These indicators typically have higher reporting volumes and completeness and serve as proxies for broader service delivery patterns.
 
+The core indicators are:
+
+- Antenatal care, first visit (ANC1)
+- Antenatal care, fourth visit (ANC4)
+- Institutional delivery
+- Postnatal care, first visit (PNC1)
+- BCG doses
+- Pentavalent, first dose (Penta1)
+- Pentavalent, third dose (Penta3)
+- Outpatient visits (OPD)
+
 Outpatient consultations are also included as a proxy for overall health service utilization. Country- or program-specific indicators may be added as needed to reflect national priorities.
 
 ---
 
 ## Preparing for data extraction
 
-This step includes a pre-extraction checklist, review of the DHIS2 configuration, mapping of indicators to data elements, and planning of the extraction timeline. These steps ensure that downstream analyses are based on consistent, well-understood inputs.
+Before extraction, the team confirms how each selected indicator is recorded in DHIS2, maps each indicator to its DHIS2 data element, and agrees on the period to extract. The next chapter, [Data extraction](02_data_extraction.md), describes these steps and how the data are imported into the FASTR platform.
 
 ---
 

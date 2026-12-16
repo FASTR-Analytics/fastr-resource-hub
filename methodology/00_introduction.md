@@ -60,37 +60,6 @@ Regardless of the entry point, FASTR enables countries to monitor service contin
 
 FASTR outputs — whether DQA scores, service use trends, or coverage estimates — are starting points, not endpoints. Each output triggers a cycle of investigation and action: findings raise questions, questions prompt investigation, investigation yields context, and context informs decisions. FASTR provides the evidence; stakeholders provide the context, judgement, and action.
 
-## Acronyms and abbreviations
-
-| Acronym | Definition |
-|---------|------------|
-| | ***Programs & organizations*** |
-| **DHS** | The Demographic and Health Surveys (DHS) Program |
-| **FASTR** | Frequent Assessments and System Tools for Resilience |
-| **GFF** | Global Financing Facility |
-| **MICS** | Multiple Indicator Cluster Surveys |
-| **MoH** | Ministry of Health |
-| **UN** | United Nations |
-| | ***Data systems & sources*** |
-| **DHIS2** | DHIS2 (also spelled DHIS 2, formerly District Health Information Software) |
-| **HMIS** | Health Management Information System |
-| **WPP** | World Population Prospects |
-| | ***Health indicators & services*** |
-| **ANC** | Antenatal Care |
-| **BCG** | Bacillus Calmette-Guérin (tuberculosis vaccine) |
-| **MCV** | Measles-Containing Vaccine |
-| **OPD** | Outpatient Department |
-| **Penta** | Pentavalent vaccine (diphtheria, tetanus, pertussis, hepatitis B, Haemophilus influenzae type b) |
-| **PHC** | Primary Healthcare |
-| **RMNCAH-N** | Reproductive, Maternal, Newborn, Child, and Adolescent Health and Nutrition |
-| **SBA** | Skilled Birth Attendant |
-| | ***Technical & statistical terms*** |
-| **DQA** | Data Quality Assessment |
-| **MAD** | Median Absolute Deviation |
-| | ***Geographic*** |
-| **LMIC** | Low- and Middle-Income Country |
-| **SSA** | Sub-Saharan Africa |
-
 ## Use of routine health management information system data in LMICs
 
 Health-facility data collected through routine HMIS constitute a primary data source for assessing the performance of the health sector. HMIS data are widely used for a variety of purposes including health sector reviews, planning and resource allocation, program monitoring, health care quality improvement, and reporting purposes. Ministries of Health in low- and middle-income countries (LMICs) are striving to ensure equitable access to quality health services and care towards attaining universal health coverage and other national strategies. The efforts can be more successful if decision making at all levels of the sector are well informed by timely, reliable, and comprehensive data gathered through a well-established health information system. Sound decisions are based on sound data; therefore, it is essential to ensure that the data are of good quality.
@@ -151,17 +120,48 @@ This methodology documentation describes the complete FASTR approach to routine 
 
 - [**Identify questions & indicators**](01_identify_questions_indicators.md) - Defining priority questions and selecting core indicators for FASTR implementation
 - [**Data extraction**](02_data_extraction.md) - Extracting and preparing HMIS data from DHIS2 for analysis
-- [**The FASTR data analytics platform**](03_fastr_analytics_platform.md) - Using the platform for automated analysis and visualization
+- [**The FASTR data analytics platform**](https://fastr-analytics.org/user-guide/) - Using the platform for automated analysis and visualization (user guide)
 
 ### Analytics modules (FASTR platform)
 
-The FASTR analytics platform includes six automated modules:
+The FASTR analytics platform includes six automated modules, described in five chapters:
 
 - [**Data quality assessment**](04_data_quality_assessment.md) - In the platform: Data quality assessment. Assessment of HMIS data quality through completeness, outlier detection, and consistency metrics
 - [**Data quality adjustment**](05_data_quality_adjustment.md) - In the platform: Data quality adjustments. Techniques for improving data accuracy by adjusting for outliers and incomplete reporting
-- [**Service utilization analysis**](06a_service_utilization.md) - Service volumes over time: year-over-year and quarter-on-quarter change, and the effect of data quality adjustments
+- [**Service utilization analysis**](06a_service_utilization.md) - In the platform: Service utilization. Service volumes and calculated indicators over time, with quarter-on-quarter and year-over-year change
 - [**Disruption detection**](06b_disruption_detection.md) - In the platform: Disruption detection. Two-part Bayesian model that flags real changes in service delivery among reporting facilities, separately from reporting gaps
 - [**Coverage estimates**](06c_coverage_estimates.md) - In the platform: Coverage denominators (Part 1) and Coverage estimates (Part 2). Methods for estimating service coverage and comparing trends to country targets
+
+## Acronyms and abbreviations
+
+| Acronym | Definition |
+|---------|------------|
+| | ***Programs & organizations*** |
+| **DHS** | The Demographic and Health Surveys (DHS) Program |
+| **FASTR** | Frequent Assessments and System Tools for Resilience |
+| **GFF** | Global Financing Facility |
+| **MICS** | Multiple Indicator Cluster Surveys |
+| **MoH** | Ministry of Health |
+| **UN** | United Nations |
+| | ***Data systems & sources*** |
+| **DHIS2** | DHIS2 (also spelled DHIS 2, formerly District Health Information Software) |
+| **HMIS** | Health Management Information System |
+| **WPP** | World Population Prospects |
+| | ***Health indicators & services*** |
+| **ANC** | Antenatal Care |
+| **BCG** | Bacillus Calmette-Guérin (tuberculosis vaccine) |
+| **MCV** | Measles-Containing Vaccine |
+| **OPD** | Outpatient Department |
+| **Penta** | Pentavalent vaccine (diphtheria, tetanus, pertussis, hepatitis B, Haemophilus influenzae type b) |
+| **PHC** | Primary health care |
+| **RMNCAH-N** | Reproductive, Maternal, Newborn, Child, and Adolescent Health and Nutrition |
+| **SBA** | Skilled Birth Attendant |
+| | ***Technical & statistical terms*** |
+| **DQA** | Data Quality Assessment |
+| **MAD** | Median Absolute Deviation |
+| | ***Geographic*** |
+| **LMIC** | Low- and Middle-Income Country |
+| **SSA** | Sub-Saharan Africa |
 
 ## References
 

@@ -14,7 +14,7 @@ The platform provides comprehensive data management functionality. Users can imp
 
 ### Data analysis
 
-Analytical capabilities are delivered through modules: data quality assessment, data quality adjustments, disruption detection, coverage denominators, coverage estimates and indicator values. An administrator chooses the modules and generates a **results package**, a versioned set of already-computed results for the whole instance. One package is pinned as the reference; a new month of data means a new package. Users never run analyses themselves: they read packages.
+Analytical capabilities are delivered through modules: data quality assessment, data quality adjustments, disruption detection, service utilization, disruption detection, coverage denominators and coverage estimates. An administrator chooses the modules and generates a **results package**, a versioned set of already-computed results for the whole instance. One package is pinned as the reference; a new month of data means a new package. Users never run analyses themselves: they read packages.
 
 ### AI assistant
 
@@ -76,7 +76,7 @@ The platform follows a structured data flow: **Data import → Results package �
 
 ### Supported languages
 
-The application currently supports English and French. Language settings can be configured at the instance level to meet the needs of different user communities.
+The application is available in English, French and Portuguese. Each country instance has a default language, and each user can switch language with the button in the top bar; the choice is remembered in their browser.
 
 ### Browser requirements
 
@@ -122,13 +122,14 @@ Health Facility Assessment (HFA) data contains information about facility charac
 
 ### Indicators
 
-**Indicators** are measurable health metrics used within the platform. Three types exist:
+**Indicators** are measurable health metrics used within the platform. All indicators of the instance live in one table, and each has one of four types:
 
-- **Common indicators** are defined and shared across the instance for consistent measurement.
-- **DHIS2 indicators** are imported from external DHIS2 systems and may follow different naming conventions or calculation methods.
-- **Calculated indicators** are derived metrics that combine two values — typically a numerator indicator divided by a denominator (another indicator, or a population-based figure). For example, ANC1 visits divided by the target pregnant-women population gives an ANC1 coverage estimate. Calculated indicators can be displayed as a percent, a count, or a rate per 10,000, and they support traffic-light thresholds for quick performance review (e.g., green at or above 80%, yellow 70–79%, red below 70%).
+- **DHIS2 element**: one DHIS2 data element or indicator, fetched by a DHIS2 import.
+- **Uploaded**: values supplied in a CSV file.
+- **Sum**: the sum of other indicators.
+- **Calculated**: a formula over other indicators and population figures, typically a numerator divided by a denominator. For example, ANC1 visits divided by the target pregnant-women population gives an ANC1 coverage estimate. Calculated indicators can be displayed as a percent, a count, or a rate per 10,000, and they support traffic-light thresholds.
 
-Calculated indicators are computed at HMIS-import time, so changing a definition requires a re-import to take effect. Population-based denominators require a population CSV to be uploaded at the instance level before they can be used.
+Calculated indicators are computed by the Service utilization module when a results package is generated, so a changed definition takes effect in the next package. Population-based denominators require a population CSV to be uploaded at the instance level before they can be used.
 
 ### Datasets and versions
 
@@ -136,7 +137,7 @@ A **dataset** is a collection of health data, either HMIS or HFA. Each time data
 
 ### Modules
 
-**Modules** are the analytical methods built into the platform: data quality assessment, data quality adjustments, disruption detection, coverage denominators, coverage estimates, and indicator values. Each module takes a dataset or another module's outputs as input and produces result tables. Some modules depend on others, so coverage estimates need coverage denominators first.
+**Modules** are the analytical methods built into the platform: data quality assessment, data quality adjustments, service utilization, disruption detection, coverage denominators, and coverage estimates. Each module takes a dataset or another module's outputs as input and produces result tables. Some modules depend on others, so coverage estimates need coverage denominators first.
 
 Modules run when an administrator generates a results package, with the settings chosen at that time (**Module defaults** on the Results page). The platform shows modules by their label; in a product or in Explore, a user picks a module and one of its metrics.
 
@@ -172,8 +173,9 @@ Two further settings decide what a user sees. **Data access** is either unrestri
 
 The platform automatically assesses data completeness and accuracy, generating quality scores that help users identify potential data issues. These scores support data quality review processes and help prioritize areas requiring attention.
 
-!!! tip "User guide"
-    For step-by-step tutorials on using the platform, see the [FASTR user guide](11_user_guide.md).
+> **User guide**
+>
+> For step-by-step tutorials on using the platform, see the [FASTR user guide](11_user_guide.md).
 
 ---
 

@@ -3,25 +3,23 @@
 
 # Identificar questões e indicadores
 
-> Nota: O conteúdo desta secção baseia-se nos materiais de apresentação existentes do FASTR e está sujeito a revisão.
-
 ## Visão geral
 
 Esta secção descreve o processo de identificação de questões políticas e programáticas prioritárias e de seleção de indicadores apropriados para a análise FASTR. Ela fornece uma abordagem estruturada para garantir que as análises FASTR sejam orientadas pela demanda, analiticamente viáveis e alinhadas com as prioridades nacionais.
 
 Especificamente, esta secção abrange:
 
-1. **Introdução ao FASTR: lacunas e desafios**
-   Uma visão geral das lacunas analíticas que o FASTR foi concebido para colmatar, o seu papel na redução da fragmentação na análise de dados de rotina e a forma como o FASTR pode ser posicionado como um ponto de entrada para o envolvimento com as partes interessadas do governo.
+1. **Definição de questões prioritárias**  
+   Um quadro para formular questões analíticas prioritárias, relevantes, com resposta possível e alinhadas com as estratégias nacionais e as necessidades de decisão.
 
-2. **Desenvolvimento de um caso de utilização de dados**
-   Orientação sobre o co-desenvolvimento de casos de utilização de dados através de workshops com o Ministério da Saúde e outras partes interessadas, incluindo exemplos práticos de implementações nacionais.
+2. **Seleção de indicadores**  
+   O que faz um bom indicador FASTR: volume elevado, boa completude, e contagens em vez de percentagens.
 
-3. **Definição de questões prioritárias e seleção de indicadores**
-   Um quadro para formular questões analíticas prioritárias, selecionar indicadores adequados e alinhar a análise FASTR com as estratégias nacionais e as necessidades de tomada de decisões.
+3. **Indicadores principais FASTR**  
+   O conjunto principal de indicadores RMNCAH-N e a forma como os países acrescentam os seus.
 
-4. **Preparação para a extração de dados**
-   Uma visão geral de alto nível das considerações pré-extração, incluindo a compreensão da configuração do DHIS2, o mapeamento de indicadores para elementos de dados e o planeamento do calendário de extração.
+4. **Preparação para a extração de dados**  
+   O que deve ser decidido antes da extração dos dados, descrito no capítulo seguinte.
 
 ---
 
@@ -71,8 +69,6 @@ Uma pergunta é considerada respondível se as seguintes condições forem satis
 - A análise pode ser concluída dentro do prazo exigido (por exemplo, ciclos de relatórios trimestrais).
 
 ### Estrutura PICO para formular perguntas com resposta
-
-**Nota:** Esta estrutura foi incluída no material de apresentação original e é mantida aqui como uma ferramenta opcional.
 
 A estrutura PICO, comummente utilizada na saúde pública e na investigação baseada em evidências, fornece uma forma estruturada de formular perguntas claras e com resposta.
 
@@ -153,13 +149,24 @@ Embora possam ser utilizados métodos estatísticos como a imputação para trat
 
 A abordagem FASTR centra-se num conjunto central de indicadores RMNCAH-N que representam pontos-chave ao longo da continuidade da saúde e nutrição reprodutiva, materna, neonatal, infantil e do adolescente em países de baixo e médio rendimento. Estes indicadores têm normalmente um maior volume de relatórios e são mais completos e servem como indicadores de padrões mais alargados de prestação de serviços.
 
+Os indicadores principais são:
+
+- Consulta pré-natal, 1.ª visita (CPN1)
+- Consulta pré-natal, 4.ª visita (CPN4)
+- Parto institucional
+- Cuidados pós-natais, 1.ª visita
+- Doses de BCG
+- Pentavalente, 1.ª dose (Penta1)
+- Pentavalente, 3.ª dose (Penta3)
+- Consultas externas
+
 As consultas externas também são incluídas como um indicador da utilização global dos serviços de saúde. Podem ser acrescentados indicadores específicos de cada país ou programa, conforme necessário, para refletir as prioridades nacionais.
 
 ---
 
 ## Preparação para a extração de dados
 
-Esta etapa inclui uma lista de verificação pré-extração, revisão da configuração do DHIS2, mapeamento de indicadores para elementos de dados e planeamento do cronograma de extração. Estes passos garantem que as análises a jusante se baseiam em dados consistentes e bem compreendidos.
+Antes da extração, a equipa confirma como cada indicador selecionado é registado no DHIS2, associa cada indicador ao seu elemento de dados DHIS2 e acorda o período a extrair. O capítulo seguinte, [Extração de dados](02_data_extraction.md), descreve estes passos e a importação dos dados na plataforma FASTR.
 
 ---
 

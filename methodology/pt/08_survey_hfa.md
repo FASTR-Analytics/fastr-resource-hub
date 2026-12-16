@@ -147,7 +147,7 @@ Uma característica central da abordagem FASTR é a comparação das respostas d
 ### Casos de utilização da análise ligada
 
 - **Unidades que não reportam**: o inquérito confirma se a unidade está encerrada ou simplesmente não reporta
-- **Variações no volume de serviços**: o inquérito mostra como as variações da cobertura se relacionam com fatores da prestação, como a disponibilidade de equipamento, as ruturas de stock de medicamentos ou o pessoal
+- **Variações no volume de serviços**: o inquérito mostra como as variações dos volumes de serviços se relacionam com fatores da prestação, como a disponibilidade de equipamento, as ruturas de stock de medicamentos ou o pessoal
 - **Interpretação da qualidade**: os dados do inquérito dão contexto aos alertas de qualidade dos dados de rotina
 
 ---

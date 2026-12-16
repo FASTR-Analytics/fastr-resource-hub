@@ -3,7 +3,7 @@
 
 # Clause de non-responsabilité et droits d'auteur
 
-2024 Banque internationale pour la reconstruction et le développement / Banque mondiale
+© 2024 Banque internationale pour la reconstruction et le développement / Banque mondiale
 
 1818 H Street NW
 Washington DC 20433
@@ -28,7 +28,7 @@ Toute question concernant les droits et les licences, y compris les droits subsi
 
 Pour citer cette documentation méthodologique :
 
-> Mécanisme de financement mondial. *FASTR Suivi de l'utilisation des services SRMNIA-N : Documentation méthodologique*. Washington, DC : Banque mondiale, 2025. Disponible à : [https://fastr-analytics.github.io/fastr-resource-hub/](https://fastr-analytics.github.io/fastr-resource-hub/)
+> Mécanisme de financement mondial. *FASTR : documentation méthodologique*. Washington, DC : Banque mondiale, 2025. Disponible à : [https://fastr-analytics.org/fr/methodology/](https://fastr-analytics.org/fr/methodology/)
 
 ## Remerciements
 

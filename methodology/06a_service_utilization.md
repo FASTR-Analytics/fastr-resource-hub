@@ -4,23 +4,23 @@
 
 ### Objective of the module
 
-Service utilization analysis describes how much of each health service is delivered over time: how many antenatal visits, deliveries, vaccinations or consultations are recorded each month, how those volumes change from one year to the next and from one quarter to the next, and how much the data quality adjustments change the picture.
+The Service utilization module shows how much of each health service is delivered over time: how many antenatal visits, deliveries, vaccinations or consultations are recorded each month, and how those numbers change from one quarter to the next and from one year to the next. It also shows calculated indicators, such as rates and proportions, and a scorecard that colors each indicator against its own targets.
 
-It answers the first question a program asks of its routine data: are more or fewer people using the service than before, and where? It does not say whether a change is unusual given trend and seasonality. That question is answered by the [Disruption detection module](06b_disruption_detection.md), which models each facility's expected volume and flags the months that fall outside it.
+It answers the first question a program asks of its routine data: are more or fewer people using the service than before, and where? It does not say whether a change is unusual once the usual trend and seasonal pattern are taken into account. That question is answered by the [Disruption detection module](06b_disruption_detection.md), which estimates the expected volume for each month and flags the months that fall outside it.
 
 ### Analytical rationale
 
-Raw monthly counts are hard to read directly. Volumes rise and fall with the season, a facility that stops reporting pulls the total down, and an outlier can double a district's figure for a month. Service utilization analysis therefore works on the adjusted data produced by the Data quality adjustment module and presents it in three ways that are easy to compare: annual totals with the change from the previous year, quarterly totals with the change from the previous quarter, and the same volumes under each adjustment scenario so that the effect of the adjustments is visible.
+Raw monthly counts are hard to read directly. Volumes rise and fall with the season, a facility that stops reporting pulls the total down, and one wrong entry can double a district's figure for a month. The Service utilization module therefore starts from the adjusted data produced by the Data quality adjustments module, adds the counts up by area and period, and presents them in a few standard views that are easy to compare.
 
-Because the analysis is descriptive, its reading depends on the direction of the indicator. More deliveries in facilities is good; more stillbirths is not. Indicator directionality is recorded so that increases and decreases are colored consistently.
+The analysis is descriptive: it shows what was recorded, not why. Reading it well depends on knowing which direction is good for each indicator. More deliveries in facilities is good news; more stillbirths is not.
 
 ### Key points
 
 | Component | Details |
 |-----------|---------|
-| **Inputs** | Adjusted service volumes from the Data quality adjustments module: unadjusted, outlier-adjusted, completeness-adjusted, and both<br>Indicator values from the Indicator values module for calculated indicators |
-| **Outputs** | Monthly and annual service volumes by indicator and area<br>Year-over-year change<br>Quarter-on-quarter change<br>Volume under each adjustment scenario |
-| **Purpose** | Describe and compare service volumes over time and across areas, as the starting point for interpretation and for disruption detection |
+| **Inputs** | Adjusted monthly counts from the Data quality adjustments module, using one count chosen in **Module defaults** (outlier-adjusted by default)<br>Population figures, for indicators whose formula uses a population |
+| **Outputs** | One value per indicator, area and month, which the charts add up by quarter, year and area<br>Five ready-made views: Scorecard table; Indicator values over time (monthly); Quarterly change; Annual change; Annual change by Admin Area 2 |
+| **Purpose** | Describe and compare service volumes and indicator values over time and across areas, as the starting point for interpretation |
 
 ---
 
@@ -28,89 +28,121 @@ Because the analysis is descriptive, its reading depends on the direction of the
 
 ### Overview of analytical steps
 
-1. **Start from adjusted data.** The Data quality adjustment module produces one monthly count per facility and indicator under four scenarios: no adjustment, outliers adjusted, completeness adjusted, and both. The service utilization views aggregate these counts to the chosen geographic level.
+1. **Start from adjusted data.** The Data quality adjustments module produces monthly counts for each facility and indicator in four versions: unadjusted, adjusted for outliers, adjusted for completeness, and adjusted for both. The Service utilization module uses one of them, set in **Module defaults** before a results package is generated. The default is the count adjusted for outliers.
 
-2. **Compare years.** Annual totals are computed per indicator and area, and the change from the previous year is expressed as a percentage.
+2. **Add up by area.** Facility counts are added up to the administrative areas of the instance, month by month. Charts can then show any level of area and any period (month, quarter or year).
 
-3. **Compare quarters.** Quarterly totals are compared with the previous quarter in the same way, which captures more recent shifts than the annual view.
+3. **Work out calculated indicators.** For indicators defined by a formula, for example a proportion of deliveries or a rate per population, the module prepares the parts of the formula (numerator, denominator, population). When a chart is drawn, the parts are added up for the area and period shown and the formula is applied once.
 
-4. **Flag large changes.** Changes beyond ±10 % are highlighted for follow-up. A flag is a prompt to investigate, not a conclusion: the change may be a real program effect, a data quality problem, or an expected event such as a campaign.
+4. **Compare periods.** The quarterly and annual views show each period's total next to the previous one, with the percent change written on each bar. Changes larger than 10% in either direction are colored.
 
-5. **Show the effect of adjustments.** The same volumes are displayed under each adjustment scenario so that users can see how much of a change is due to the data corrections rather than to service delivery.
+5. **Compare against targets.** The scorecard shows the latest 12 months for each indicator and area, colored green, yellow or red using the thresholds set for that indicator.
 
 ### Key decision points
 
-**Which count to display**
+**Which count to use**
 
-The outlier-adjusted count is the usual choice for reporting. The completeness-adjusted counts estimate what the volume would have been if every facility had reported, which is useful for planning but should be labeled as an estimate. Showing the unadjusted count alongside makes the size of the correction explicit.
+The count adjusted for outliers is the default and the usual choice for reporting. Counts adjusted for completeness estimate what the volume would have been if every facility had reported; they are useful for planning but should be presented as estimates. The choice is made once in **Module defaults** and applies to every results package generated afterwards; each package keeps the setting it ran with. The Data quality adjustments module shows how much each adjustment changes the volumes.
 
 **Geographic level**
 
-National and provincial totals are stable enough to read month by month. District totals are noisier, especially for low-volume indicators, where a small absolute change becomes a large percentage. Cross-check district changes against the provincial trend before acting on them.
+National and regional totals are stable enough to read month by month. District totals are noisier, especially for low-volume indicators, where a small change in numbers becomes a large percentage. Check district changes against the regional trend before acting on them.
 
-**Indicator directionality**
+**Indicator direction**
 
-For most RMNCAH-N service indicators an increase is favorable. For a few, such as stillbirths or maternal deaths, an increase is unfavorable and the color coding is inverted. The direction is set per indicator in the indicator manager.
+For most maternal, newborn and child health service indicators an increase is good. For a few, such as stillbirths or maternal deaths, an increase is bad. Each indicator has a **Direction** (Higher is better or Lower is better) on the **Indicators** page, and its thresholds follow that direction. The direction drives the scorecard colors. It does not change the colors of the quarterly and annual change charts, which always show an increase in green unless the chart setting **Invert red/green for higher/lower** is ticked.
 
 ### Analysis outputs and visualization
 
-**1. Change in service volume**
+The module comes with five ready-made views. Each can be filtered by indicator and area and adapted in the visualization editor.
 
-Bar chart of annual service volumes by area and indicator, annotated with the year-on-year percent change.
+**1. Scorecard table**
 
-![Change in service volume over time.](resources/default_outputs/Module3_1_Change_in_service_volume.png)
+A table with one column per indicator and one row per region (Admin Area 2), covering the latest 12 months. Each cell is colored by that indicator's own rule: green when it meets the target, yellow when it is close, red when it is far off. The thresholds and direction are set for each calculated indicator on the **Indicators** page. Indicators without a rule are shown without color.
 
-**2. Number of services reported**
+**2. Indicator values over time (monthly)**
 
-Monthly volumes over time, by indicator and area, from the adjusted data.
+A line chart of monthly values, with one panel per indicator. Use it to see the overall trend and to spot sudden drops or spikes.
 
-![Number of services reported.](resources/default_outputs/Module3_5_Number_of_services_reported.png)
+![Monthly service volumes, one panel per indicator.](resources/default_outputs/Module3_5_Number_of_services_reported.png)
 
-**3. Quarter-on-quarter change**
+**3. Quarterly change**
 
-Heatmap comparing each quarter with the previous one, with changes beyond ±10 % flagged.
+A bar chart of quarterly totals over the latest 12 months, with one row per indicator. Each bar is labeled with the percent change from the previous quarter.
 
-![Quarter-on-quarter change.](resources/default_outputs/Module3_QoQ_change.png)
+**4. Annual change**
 
-**4. Volume change due to data quality adjustments**
+A bar chart of yearly totals, with one row per indicator. Each bar is labeled with the percent change from the previous year.
 
-Grouped bar chart comparing service volumes across the four adjustment scenarios.
+**5. Annual change by Admin Area 2**
 
-![Volume change due to data quality adjustments.](resources/default_outputs/Module3_4_Volume_change_adjustments.png)
+The same annual chart, with one column per region, to compare regions side by side.
 
-**Interpretation guide**
+**Reading the change charts**
 
-- **Bars and annotations** (output 1): annual volumes, with the percent change between consecutive years.
-- **Heatmap cells** (output 3): the percent change for each area and quarter; flagged cells exceed the ±10 % threshold in either direction.
-- **Four bars per year** (output 4): one per adjustment scenario; compare heights to see how much the adjustments change the reported volume.
+- The height of a bar is the total for that quarter or year.
+- The label is the percent change from the bar before it. The first bar has no label because there is nothing to compare it with.
+- Green bars rose by more than 10%, red bars fell by more than 10%, and grey bars changed less than that. The threshold can be set between 0% and 25% in the chart settings.
+- Annual change compares calendar-year totals. If the latest year is not complete, for example January to September only, its total will look much lower than the full previous year and the bar will show a large drop. The same applies to an incomplete last quarter. Check the date range under the chart title before reading the last bar.
 
 ---
 
 ## Detailed reference
 
+### Inputs and settings
+
+| Input | Source |
+|-------|--------|
+| Adjusted counts | Data quality adjustments module, one row per facility, month and indicator |
+| Count used | **Module defaults** › Service utilization › Count variable to use: unadjusted, adjusted for outliers (default), adjusted for completeness, or adjusted for outliers and completeness |
+| Indicator formulas | **Indicators** page: each indicator's type (Uploaded, DHIS2 element, Sum, Calculated) and, for calculated indicators, its formula |
+| Population | Instance population figures, used only when a formula includes a population |
+
+The module stores one row per indicator, area and month. When no formula uses a population, the rows are at the finest administrative level of the data. When any formula uses a population, they are at the level of the population figures, and finer levels are added up.
+
+### Calculated indicators and rates
+
+A calculated indicator is a formula built from other indicators and, if needed, a population. The module keeps the parts of each formula separately. A chart adds up each part for the area and period it shows and then applies the formula once. A regional or annual value is therefore the formula applied to the totals, never an average of monthly or district percentages.
+
+The parts are prepared when a results package is generated, so a change to an indicator or its formula appears in the next package.
+
+Rates per population are annualized: the numerator is divided by the population multiplied by the number of months covered and divided by 12. A monthly or quarterly rate therefore reads as a rate per year and can be compared directly with an annual one.
+
+Population figures are spread between the yearly values and extended at most one year beyond the last one. Where an area or year has no population figure in that range, the rate has no value for that area and period, and larger totals include only the areas and periods that have one. A rate is only as precise as the population estimates behind it.
+
+A row is kept only if the formula gives a number for it. An indicator whose formula cannot be computed anywhere, for example because one of its parts is never reported, does not appear in the package.
+
 ### Change metrics
 
-**Year-over-year change** compares a period with the same period one year earlier:
+**Quarterly change** compares a quarter's total with the previous quarter:
 
 $$
-\text{YoY change (\%)} = \frac{\text{this year} - \text{last year}}{\text{last year}} \times 100
+\text{Quarterly change (\%)} = \frac{\text{this quarter} - \text{previous quarter}}{\text{previous quarter}} \times 100
 $$
 
-**Quarter-on-quarter change** compares a quarter with the previous quarter:
+**Annual change** compares a calendar year's total (January to December) with the previous calendar year:
 
 $$
-\text{QoQ change (\%)} = \frac{\text{current quarter} - \text{previous quarter}}{\text{previous quarter}} \times 100
+\text{Annual change (\%)} = \frac{\text{this year} - \text{previous year}}{\text{previous year}} \times 100
 $$
 
-Both are computed per indicator and geographic area. Changes beyond ±10 % are flagged. The threshold is a presentation setting on the chart and can be changed per visualization.
+Both are computed for each indicator and area shown. When the previous value is zero or missing, no change is shown. Instances that use the Ethiopian calendar group quarters by that calendar.
+
+### Colors and thresholds
+
+| View | What sets the color |
+|------|---------------------|
+| Quarterly change, Annual change | The percent change against a threshold (10% by default, adjustable from 0% to 25%). Above the threshold is green, below minus the threshold is red, in between is grey. **Invert red/green for higher/lower** swaps red and green for indicators where a rise is bad. |
+| Scorecard table | Each indicator's conditional formatting rule, set on the **Indicators** page. The rule follows the indicator's **Direction**. |
 
 ### Interpretation
 
-- A flagged change asks a question; the answer comes from context. Check for campaigns, stock-outs, strikes, policy changes, and reporting problems in the same months.
-- Compare the flagged change under the different adjustment scenarios. A change that disappears once completeness is adjusted was a reporting change, not a service change.
-- For low-volume indicators and small areas, read the absolute change next to the percentage.
-- Sustained movements over several periods carry more weight than a single flagged quarter.
+- A colored bar asks a question; the answer comes from context. Check for campaigns, stockouts, strikes, policy changes and reporting problems in the same months.
+- Before reading the last bar of an annual or quarterly chart, check that the period is complete.
+- For low-volume indicators and small areas, read the change in numbers next to the percentage.
+- Sustained movements over several periods carry more weight than a single colored quarter.
 - The last months of a series are provisional, because late reports arrive after the package is generated.
+- To check whether a change is larger than the usual trend and seasonal pattern would predict, use the Disruption detection module.
 
 ---
 
@@ -134,11 +166,11 @@ Both are computed per indicator and geographic area. Changes beyond ±10 % are f
 
 The Data quality adjustments module produced the adjusted dataset — outliers replaced, gaps imputed. Service utilization analysis is where that work pays off.
 
-In the service utilization views, users can analyze **either the adjusted or the unadjusted data**, depending on the question. Adjusted data tells you about underlying patterns; unadjusted data tells you what was actually reported.
+Service utilization uses **one count**, chosen in **Module defaults** before a results package is generated: unadjusted, or adjusted for outliers, completeness or both. The default is adjusted for outliers. Adjusted data tells you about underlying patterns; unadjusted data tells you what was actually reported.
 
 The next slides cover two views of service delivery:
 
-- **Service utilization** — volumes over time, quarter-on-quarter and year-on-year comparisons
+- **Service utilization** — volumes and calculated indicators over time, quarterly and annual change, and the scorecard
 - **Disruption detection** — a statistical model that flags when actual volumes deviate from what the facility's history would predict
 
 Coverage estimation, which divides services by a target population, comes after.
@@ -149,7 +181,7 @@ Coverage estimation, which divides services by a target population, comes after.
 
 Service utilization analysis measures changes in health service volumes over time. By comparing service delivery across consecutive years, this analysis identifies increases or decreases in utilization patterns across regions and indicators.
 
-The primary metric is **year-over-year percent change**, which quantifies shifts in service delivery between consecutive years. The formula calculates the difference between current and previous year volumes, expressed as a percentage of the previous year. Changes exceeding ±10% are flagged for review, as these typically represent meaningful shifts in service delivery rather than normal variation.
+The primary metric is **year-over-year percent change**, which quantifies shifts in service delivery between consecutive years. The formula calculates the difference between current and previous year volumes, expressed as a percentage of the previous year. Changes exceeding ±10% are colored for review, as these typically represent meaningful shifts in service delivery rather than normal variation. The comparison uses calendar-year totals, so an incomplete latest year shows as a drop.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_1c -->
@@ -184,7 +216,7 @@ The primary metric is **year-over-year percent change**, which quantifies shifts
 </div>
 <div style="flex: 1; font-size: 0.85em;">
 
-**What you see:** Heatmap comparing current quarter to the previous quarter, with changes >±10% flagged.
+**What you see:** Bar chart of quarterly totals. Each bar is labeled with the percent change from the previous quarter; changes beyond ±10% are colored green (rise) or red (fall).
 
 **Formula:** QoQ change % = (current quarter – previous quarter) / previous quarter × 100
 
@@ -206,7 +238,7 @@ The primary metric is **year-over-year percent change**, which quantifies shifts
 </div>
 <div class="output-text">
 
-**What you see:** Heatmap comparing current period to same period last year, with changes >±10% flagged.
+**What you see:** Bar chart of calendar-year totals. Each bar is labeled with the percent change from the previous year; changes beyond ±10% are colored green (rise) or red (fall). An incomplete latest year shows as a large drop.
 
 **Formula:** YoY change % = (this year - last year) / last year × 100
 
@@ -221,9 +253,9 @@ The primary metric is **year-over-year percent change**, which quantifies shifts
 
 A flagged change only becomes a finding once you know which direction you want the indicator to move.
 
-- **Service-use indicators** (ANC visits, skilled birth attendance, immunisations) should **rise** as systems strengthen.
+- **Service-use indicators** (ANC visits, skilled birth attendance, immunizations) should **rise** as systems strengthen.
 - **Morbidity and mortality indicators** (maternal deaths, severe malnutrition, disease incidence) should **fall**.
-- **Range indicators** sit between two thresholds. The C-section rate is the canonical case — too low means under-access, too high means over-medicalisation.
+- **Range indicators** sit between two thresholds. The C-section rate is the canonical case — too low means under-access, too high means over-medicalization.
 
 A 15% rise in postnatal care is good news; the same rise in maternal deaths is not. Always check the direction before reading the signal.
 <!-- /SLIDE -->
@@ -251,7 +283,7 @@ Each sub-topic ends with the FASTR outputs you'll see in the platform, and how t
 <!-- SLIDE:m6_s0b -->
 ## What is service utilization?
 
-Service utilization measures **how many health services are being delivered** — antenatal visits, vaccinations, deliveries, outpatient consultations — by who, where, and over time.
+Service utilization measures **how many health services are being delivered** — antenatal visits, vaccinations, deliveries, outpatient consultations — for whom, where, and over time.
 
 Tracking it tells you whether the system is meeting demand. A rising trend may show better access; a falling one may signal a stockout, a strike, a shock, or a real drop in need.
 
@@ -311,7 +343,7 @@ Service utilization analysis tracks how many health services are being delivered
 </div>
 <div class="output-text">
 
-**What you see:** Heatmap comparing current period to same period last year, with changes >±10% flagged.
+**What you see:** Bar chart of calendar-year totals. Each bar is labeled with the percent change from the previous year; changes beyond ±10% are colored green (rise) or red (fall). An incomplete latest year shows as a large drop.
 
 **Formula:** YoY change % = (this year - last year) / last year × 100
 
@@ -325,9 +357,10 @@ PRESENTER NOTES:
 - Condensed version combining service trends and YoY comparison
 - First chart shows absolute volumes - identify overall patterns
 - Second chart shows relative changes - easier to compare across indicators
-- YoY changes >±10% are flagged - but threshold is configurable
+- YoY changes >±10% are colored - the threshold is configurable
+- Check the date range: an incomplete latest year shows as a drop
 - For flagged changes, ask: data quality issue, real program change, or external event?
-- These outputs don't require population denominators - useful when denominators uncertain
+- Count indicators don't require population denominators - useful when denominators are uncertain
 -->
 <!-- /SLIDE -->
 
@@ -336,9 +369,9 @@ PRESENTER NOTES:
 
 A flagged change only becomes a finding once you know which direction you want the indicator to move.
 
-- **Service-use indicators** (ANC visits, skilled birth attendance, immunisations) should **rise** as systems strengthen.
+- **Service-use indicators** (ANC visits, skilled birth attendance, immunizations) should **rise** as systems strengthen.
 - **Morbidity and mortality indicators** (maternal deaths, severe malnutrition, disease incidence) should **fall**.
-- **Range indicators** sit between two thresholds. The C-section rate is the canonical case — too low means under-access, too high means over-medicalisation.
+- **Range indicators** sit between two thresholds. The C-section rate is the canonical case — too low means under-access, too high means over-medicalization.
 
 A 15% rise in postnatal care is good news; the same rise in maternal deaths is not. Always check the direction before reading the signal.
 <!-- /SLIDE -->
@@ -354,7 +387,7 @@ A 15% rise in postnatal care is good news; the same rise in maternal deaths is n
 </div>
 <div style="flex: 1; font-size: 0.85em;">
 
-**What you see:** Heatmap comparing current quarter to the previous quarter, with changes >±10% flagged.
+**What you see:** Bar chart of quarterly totals. Each bar is labeled with the percent change from the previous quarter; changes beyond ±10% are colored green (rise) or red (fall).
 
 **Formula:** QoQ change % = (current quarter – previous quarter) / previous quarter × 100
 
@@ -365,9 +398,9 @@ A 15% rise in postnatal care is good news; the same rise in maternal deaths is n
 
 <!--
 PRESENTER NOTES:
-- QoQ changes >±10% are flagged — but threshold is configurable
+- QoQ changes >±10% are colored — the threshold is configurable
 - For flagged changes, ask: data quality issue, real program change, or external event?
-- These outputs don't require population denominators — useful when denominators uncertain
+- Count indicators don't require population denominators — useful when denominators are uncertain
 - Complementary to the year-over-year view: captures more recent changes
 -->
 <!-- /SLIDE -->

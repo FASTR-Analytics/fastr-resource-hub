@@ -7,9 +7,9 @@
 
 ### Objectif du module
 
-Le module d'analyse de l'enquête d'évaluation des établissements de santé (EES) complète les données de routine du SIGS en recueillant des informations directement auprès des établissements de santé par des enquêtes téléphoniques. Les données de routine assurent un suivi continu des volumes de services fournis ; les enquêtes téléphoniques évaluent les lacunes de la prestation de soins primaires et saisissent des dimensions absentes des systèmes administratifs : disponibilité des services, capacité opérationnelle des établissements, effet des chocs sur la performance des soins de santé primaires, difficultés de prestation et autres caractéristiques des établissements.
+Le module d'analyse de l'enquête d'évaluation des établissements de santé (EES) complète les données de routine du SNIS en recueillant des informations directement auprès des établissements de santé par des enquêtes téléphoniques. Les données de routine assurent un suivi continu des volumes de services fournis ; les enquêtes téléphoniques évaluent les lacunes de la prestation de soins primaires et saisissent des dimensions absentes des systèmes administratifs : disponibilité des services, capacité opérationnelle des établissements, effet des chocs sur la performance des soins de santé primaires, difficultés de prestation et autres caractéristiques des établissements.
 
-L'enquête téléphonique EES à cycle rapide de FASTR est conçue pour être peu coûteuse et souple, et pour appuyer le suivi du système de soins primaires en renforçant l'utilisation systématique et rapide des données des établissements pour la décision. En contactant directement les établissements de soins primaires, l'enquête recueille en temps réel des informations sur l'état opérationnel, le personnel, la disponibilité des intrants et la prestation de services, qui peuvent être triangulées avec les données de routine du SIGS pour produire une information exploitable sur la prestation des services de santé.
+L'enquête téléphonique EES à cycle rapide de FASTR est conçue pour être peu coûteuse et souple, et pour appuyer le suivi du système de soins primaires en renforçant l'utilisation systématique et rapide des données des établissements pour la décision. En contactant directement les établissements de soins primaires, l'enquête recueille en temps réel des informations sur l'état opérationnel, le personnel, la disponibilité des intrants et la prestation de services, qui peuvent être triangulées avec les données de routine du SNIS pour produire une information exploitable sur la prestation des services de santé.
 
 ### Que sont les enquêtes téléphoniques à cycle rapide auprès des établissements de santé ?
 
@@ -22,7 +22,7 @@ Des systèmes de soins de santé primaires efficaces sont indispensables pour pa
 
 ### Raison d'être de l'analyse
 
-Les données de routine du SIGS indiquent *combien* de services sont fournis, mais pas *pourquoi* les schémas de prestation changent. Les enquêtes téléphoniques auprès des établissements répondent à des questions que les données de routine ne peuvent pas traiter :
+Les données de routine du SNIS indiquent *combien* de services sont fournis, mais pas *pourquoi* les schémas de prestation changent. Les enquêtes téléphoniques auprès des établissements répondent à des questions que les données de routine ne peuvent pas traiter :
 
 - Les intrants essentiels, vaccins et médicaments sont-ils disponibles pour répondre à la demande de services ?
 - Le personnel formé est-il présent ?
@@ -36,8 +36,8 @@ En reliant les réponses à l'enquête aux schémas des données de routine, l'a
 
 | Composante | Détails |
 |-----------|---------|
-| **Objectif** | Compléter le suivi de routine du SIGS par le contexte des établissements, pour mieux interpréter les tendances d'utilisation des services et de couverture et orienter des interventions ciblées d'amélioration de la performance des soins primaires |
-| **Intrants** | Base de sondage des établissements issue du SIGS / du ministère de la Santé<br>Questionnaire téléphonique standardisé<br>Coordonnées validées des établissements |
+| **Objectif** | Compléter le suivi de routine du SNIS par le contexte des établissements, pour mieux interpréter les tendances d'utilisation des services et de couverture et orienter des interventions ciblées d'amélioration de la performance des soins primaires |
+| **Intrants** | Base de sondage des établissements issue du SNIS / du ministère de la Santé<br>Questionnaire téléphonique standardisé<br>Coordonnées validées des établissements |
 | **Produits** | - Indicateurs de disponibilité des services<br>- Scores de capacité opérationnelle des établissements<br>- Profil synthétique de la chaîne d'approvisionnement<br>- Informations sur le personnel<br>- Analyses reliant enquête et données de routine |
 
 ---
@@ -51,7 +51,7 @@ L'EES FASTR repose sur un échantillon aléatoire stratifié d'établissements d
 1. **La région géographique** - Assurer la représentation des provinces/districts, dans la mesure du possible
 2. **Le type d'établissement** - Hôpitaux de district, centres de santé, postes de santé
 3. **Le statut de l'établissement** - Public, privé, confessionnel
-4. **Le statut de rapportage dans le SIGS** - Établissements qui rapportent activement et établissements qui ne rapportent pas
+4. **Le statut de rapportage dans le SNIS** - Établissements qui rapportent activement et établissements qui ne rapportent pas
 
 La taille de l'échantillon est déterminée par la précision requise pour les indicateurs clés et par les ressources disponibles pour la collecte.
 
@@ -136,18 +136,18 @@ Intégrer les retours du pré-test et préparer la version finale pour la collec
 
 ## Lien entre l'enquête et les données de routine
 
-### Relier les réponses à l'enquête aux données du SIGS
+### Relier les réponses à l'enquête aux données du SNIS
 
-Une caractéristique clé de l'approche FASTR est la comparaison des réponses à l'enquête téléphonique avec les données de routine du SIGS. Elle comprend la comparaison agrégée des résultats au niveau national ou infranational, ainsi que l'analyse liée des mêmes établissements. Ces analyses permettent :
+Une caractéristique clé de l'approche FASTR est la comparaison des réponses à l'enquête téléphonique avec les données de routine du SNIS. Elle comprend la comparaison agrégée des résultats au niveau national ou infranational, ainsi que l'analyse liée des mêmes établissements. Ces analyses permettent :
 
-1. **La validation** - Vérifier si la disponibilité des services déclarée dans l'enquête correspond aux schémas de rapportage du SIGS
+1. **La validation** - Vérifier si la disponibilité des services déclarée dans l'enquête correspond aux schémas de rapportage du SNIS
 2. **La contextualisation** - Comprendre les raisons possibles pour lesquelles les données de routine présentent certains schémas
 3. **La triangulation** - Comparer plusieurs sources de données pour les mêmes établissements afin d'obtenir une image plus complète
 
 ### Cas d'usage de l'analyse liée
 
 - **Établissements qui ne rapportent pas** : l'enquête confirme si l'établissement est fermé ou s'il ne rapporte simplement pas
-- **Variations des volumes de services** : l'enquête montre comment les variations de couverture se rapportent à des facteurs de prestation tels que la disponibilité des équipements, les ruptures de stock de médicaments ou le personnel
+- **Variations des volumes de services** : l'enquête montre comment les variations des volumes de services se rapportent à des facteurs de prestation tels que la disponibilité des équipements, les ruptures de stock de médicaments ou le personnel
 - **Interprétation de la qualité** : les données de l'enquête éclairent les alertes de qualité des données de routine
 
 ---
@@ -158,7 +158,7 @@ Une caractéristique clé de l'approche FASTR est la comparaison des réponses �
 
 Les résultats de l'enquête doivent servir à :
 
-1. **Interpréter les données de routine** - Expliquer les schémas observés dans les données du SIGS
+1. **Interpréter les données de routine** - Expliquer les schémas observés dans les données du SNIS
 2. **Évaluer la capacité opérationnelle des établissements** - Repérer les zones où elle est faible pour y répondre concrètement
 3. **Gérer la chaîne d'approvisionnement** - Suivre les ruptures de stock
 4. **Renforcer le système de santé** - Orienter les améliorations plus larges du système

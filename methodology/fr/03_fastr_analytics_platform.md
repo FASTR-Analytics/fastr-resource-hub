@@ -13,11 +13,11 @@ La plateforme d'analyse FASTR est un outil en ligne conçu pour faciliter l'éva
 
 ### Gestion des données
 
-La plateforme offre des fonctionnalités complètes de gestion des données. Les utilisateurs peuvent importer et gérer les structures des établissements de santé, y compris les zones administratives et les établissements individuels. Le système prend en charge l’importation de données provenant des systèmes d’information de gestion de la santé (SIGS) et des évaluations des établissements de santé (EES), permettant ainsi aux utilisateurs de gérer des indicateurs provenant de multiples sources tout en assurant le suivi des versions des ensembles de données au fil du temps.
+La plateforme offre des fonctionnalités complètes de gestion des données. Les utilisateurs peuvent importer et gérer les structures des établissements de santé, y compris les zones administratives et les établissements individuels. Le système prend en charge l’importation de données provenant du système national d'information sanitaire (SNIS) et des évaluations des établissements de santé (EES), permettant ainsi aux utilisateurs de gérer des indicateurs provenant de multiples sources tout en assurant le suivi des versions des ensembles de données au fil du temps.
 
 ### Analyse des données
 
-Les capacités d'analyse sont fournies par des modules : évaluation de la qualité des données, ajustements de la qualité des données, détection des perturbations, dénominateurs de couverture, estimations de couverture et valeurs des indicateurs. Un administrateur choisit les modules et génère un **paquet de résultats**, un ensemble versionné de résultats déjà calculés pour toute l'instance. Un paquet est épinglé comme référence ; un nouveau mois de données donne un nouveau paquet. Les utilisateurs n'exécutent jamais d'analyses eux-mêmes : ils lisent des paquets.
+Les capacités d'analyse sont fournies par des modules : évaluation de la qualité des données, ajustements de la qualité des données, détection des perturbations, utilisation des services, détection des perturbations, dénominateurs de couverture et estimations de couverture. Un administrateur choisit les modules et génère un **paquet de résultats**, un ensemble versionné de résultats déjà calculés pour toute l'instance. Un paquet est épinglé comme référence ; un nouveau mois de données donne un nouveau paquet. Les utilisateurs n'exécutent jamais d'analyses eux-mêmes : ils lisent des paquets.
 
 ### Assistant IA
 
@@ -59,7 +59,7 @@ Les administrateurs système sont chargés de mettre en place la plateforme, de 
 
 ### Niveau organisationnel (instance)
 
-L'**instance** est l'espace de travail du pays au sein de la plateforme. Chaque instance contient tous les utilisateurs enregistrés, la structure administrative partagée (zones administratives et établissements de santé), les définitions d'indicateurs partagées, les sources de données (SIGS et HFA), les paquets de résultats calculés à partir d'elles, les portées, et chaque produit créé par l'équipe.
+L'**instance** est l'espace de travail du pays au sein de la plateforme. Chaque instance contient tous les utilisateurs enregistrés, la structure administrative partagée (zones administratives et établissements de santé), les définitions d'indicateurs partagées, les sources de données (SNIS et HFA), les paquets de résultats calculés à partir d'elles, les portées, et chaque produit créé par l'équipe.
 
 ### Produits, dossiers et portées
 
@@ -79,7 +79,7 @@ La plateforme suit un flux de données structuré : **Importation des données �
 
 ### Langues prises en charge
 
-L'application prend actuellement en charge l'anglais et le français. Les paramètres linguistiques peuvent être configurés au niveau de l'instance afin de répondre aux besoins des différentes communautés d'utilisateurs.
+L'application est disponible en anglais, en français et en portugais. Chaque instance pays a une langue par défaut, et chaque utilisateur peut changer de langue avec le bouton de la barre du haut ; ce choix est conservé dans son navigateur.
 
 ### Configuration requise pour le navigateur
 
@@ -103,7 +103,7 @@ Un **paquet de résultats** est un ensemble versionné de résultats calculés p
 
 ### Portées
 
-Une **portée** est une vue nommée des données de l'instance à travers laquelle un produit lit. Par famille de données (SIGS, HFA, ICEH), elle peut tout inclure ou limiter la géographie à une région, les années, les modules et les indicateurs. La portée intégrée **Toutes les données** ne limite rien et ne peut être ni modifiée ni supprimée. Les utilisateurs ayant un accès non restreint aux données créent les portées sur la page Portées ; tout utilisateur approuvé voit la liste et en choisit une en créant un produit ou dans Explorer. Une portée est indépendante du paquet de résultats : le paquet dit quel calcul, la portée dit quelle partie en est montrée.
+Une **portée** est une vue nommée des données de l'instance à travers laquelle un produit lit. Par famille de données (SNIS, HFA, ICEH), elle peut tout inclure ou limiter la géographie à une région, les années, les modules et les indicateurs. La portée intégrée **Toutes les données** ne limite rien et ne peut être ni modifiée ni supprimée. Les utilisateurs ayant un accès non restreint aux données créent les portées sur la page Portées ; tout utilisateur approuvé voit la liste et en choisit une en créant un produit ou dans Explorer. Une portée est indépendante du paquet de résultats : le paquet dit quel calcul, la portée dit quelle partie en est montrée.
 
 ### Structure
 
@@ -115,31 +115,32 @@ Les **établissements de santé** sont les points de prestation de soins de sant
 
 ### Sources de données
 
-#### Données SIGS
+#### Données SNIS
 
-Les données du Système d'information sur la gestion de la santé (SIGS) contiennent des statistiques de routine sur les services de santé collectées auprès des établissements. Cela inclut des indicateurs de prestation de services, des données de surveillance des maladies et des mesures de performance des programmes. Les données SIGS sont généralement communiquées sur une base mensuelle et constituent le fondement de la plupart des analyses de routine du système de santé.
+Les données du Système national d'information sanitaire (SNIS) contiennent des statistiques de routine sur les services de santé collectées auprès des établissements. Cela inclut des indicateurs de prestation de services, des données de surveillance des maladies et des mesures de performance des programmes. Les données SNIS sont généralement communiquées sur une base mensuelle et constituent le fondement de la plupart des analyses de routine du système de santé.
 
 #### Données HFA
 
-Les données de l'évaluation des établissements de santé (HFA) contiennent des informations sur les caractéristiques et la capacité des établissements. Cela inclut des données sur la disponibilité des infrastructures, les équipements et les fournitures, les effectifs et l'état de préparation des services. Les données HFA complètent les données SIGS en fournissant un contexte sur les établissements à partir desquels les données de routine sont communiquées.
+Les données de l'évaluation des établissements de santé (HFA) contiennent des informations sur les caractéristiques et la capacité des établissements. Cela inclut des données sur la disponibilité des infrastructures, les équipements et les fournitures, les effectifs et l'état de préparation des services. Les données HFA complètent les données SNIS en fournissant un contexte sur les établissements à partir desquels les données de routine sont communiquées.
 
 ### Indicateurs
 
-Les **indicateurs** sont des mesures de santé quantifiables utilisées au sein de la plateforme. Il en existe trois types :
+Les **indicateurs** sont des mesures de santé quantifiables utilisées au sein de la plateforme. Tous les indicateurs de l'instance figurent dans une seule table, et chacun a l'un de quatre types :
 
-- Les **indicateurs communs** sont définis et partagés à l’échelle de l’instance pour garantir la cohérence des mesures.
-- Les **indicateurs DHIS2** sont importés depuis des systèmes DHIS2 externes et peuvent suivre des conventions de nommage ou des méthodes de calcul différentes.
-- Les **indicateurs calculés** sont des mesures dérivées qui combinent deux valeurs — généralement un indicateur numérateur divisé par un dénominateur (un autre indicateur ou un chiffre basé sur la population). Par exemple, le nombre de consultations prénatales de premier trimestre (CPN1) divisé par la population cible de femmes enceintes donne une estimation de la couverture CPN1. Les indicateurs calculés peuvent être affichés sous forme de pourcentage, de nombre ou de taux pour 10 000, et ils prennent en charge des seuils de type « feu tricolore » pour une évaluation rapide des performances (par exemple, vert à 80 % ou plus, jaune entre 70 et 79 %, rouge en dessous de 70 %).
+- **Élément DHIS2** : un élément de données ou indicateur DHIS2, récupéré par une importation DHIS2.
+- **Téléversé** : des valeurs fournies dans un fichier CSV.
+- **Somme** : la somme d'autres indicateurs.
+- **Calculé** : une formule portant sur d'autres indicateurs et des chiffres de population, en général un numérateur divisé par un dénominateur. Par exemple, les visites CPN1 divisées par la population cible de femmes enceintes donnent une estimation de la couverture CPN1. Les indicateurs calculés peuvent être affichés en pourcentage, en nombre ou en taux pour 10 000, et acceptent des seuils de couleur.
 
-Les indicateurs calculés sont calculés au moment de l'importation SIGS ; par conséquent, la modification d'une définition nécessite une réimportation pour prendre effet. Les dénominateurs basés sur la population nécessitent le téléchargement d’un fichier CSV de population au niveau de l’instance avant de pouvoir être utilisés.
+Les indicateurs calculés sont calculés par le module Utilisation des services lors de la génération d'un paquet de résultats ; une définition modifiée prend donc effet dans le paquet suivant. Les dénominateurs basés sur la population nécessitent le téléchargement d’un fichier CSV de population au niveau de l’instance avant de pouvoir être utilisés.
 
 ### Ensembles de données et versions
 
-Un **ensemble de données** est un recueil de données de santé, qu'il s'agisse de données SIGS ou HFA. Chaque fois que des données sont importées dans la plateforme, une nouvelle version est créée. Ce système de gestion des versions permet aux utilisateurs de suivre les modifications au fil du temps, de basculer entre les versions si nécessaire et de conserver un historique complet des données à des fins d'audit et de comparaison.
+Un **ensemble de données** est un recueil de données de santé, qu'il s'agisse de données SNIS ou HFA. Chaque fois que des données sont importées dans la plateforme, une nouvelle version est créée. Ce système de gestion des versions permet aux utilisateurs de suivre les modifications au fil du temps, de basculer entre les versions si nécessaire et de conserver un historique complet des données à des fins d'audit et de comparaison.
 
 ### Modules
 
-Les **modules** sont les méthodes d'analyse intégrées à la plateforme : évaluation de la qualité des données, ajustements de la qualité des données, détection des perturbations, dénominateurs de couverture, estimations de couverture et valeurs des indicateurs. Chaque module prend en entrée un ensemble de données ou les résultats d'un autre module et produit des tableaux de résultats. Certains modules dépendent d'autres : les estimations de couverture ont d'abord besoin des dénominateurs de couverture.
+Les **modules** sont les méthodes d'analyse intégrées à la plateforme : évaluation de la qualité des données, ajustements de la qualité des données, utilisation des services, détection des perturbations, dénominateurs de couverture et estimations de couverture. Chaque module prend en entrée un ensemble de données ou les résultats d'un autre module et produit des tableaux de résultats. Certains modules dépendent d'autres : les estimations de couverture ont d'abord besoin des dénominateurs de couverture.
 
 Les modules s'exécutent quand un administrateur génère un paquet de résultats, avec les réglages choisis à ce moment-là (**Paramètres par défaut des modules** sur la page Résultats). La plateforme affiche les modules par leur libellé ; dans un produit ou dans Explorer, l'utilisateur choisit un module puis l'une de ses métriques.
 
@@ -175,8 +176,9 @@ Deux autres réglages décident de ce qu'un utilisateur voit. L'**accès aux don
 
 La plateforme évalue automatiquement l'exhaustivité et l'exactitude des données, générant des scores de qualité qui aident les utilisateurs à identifier les problèmes potentiels liés aux données. Ces scores facilitent les processus de contrôle de la qualité des données et aident à hiérarchiser les domaines nécessitant une attention particulière.
 
-!!! conseil « Guide de l'utilisateur »
-    Pour des tutoriels étape par étape sur l'utilisation de la plateforme, consultez le [guide de l'utilisateur FASTR](11_user_guide.md).
+> **Guide de l'utilisateur**
+>
+> Pour des tutoriels étape par étape sur l'utilisation de la plateforme, consultez le [guide de l'utilisateur FASTR](11_user_guide.md).
 
 ---
 

@@ -6,6 +6,8 @@ The FASTR platform includes an AI assistant that provides on-demand support for 
 
 The AI assistant helps bridge this gap by explaining trends and patterns in plain language, generating draft reports and key messages, and answering questions about the data or methodology.
 
+To open the assistant, click the **AI** button on the right of the top bar. It opens a chat panel next to the page you are working on.
+
 ## Capabilities
 
 ### Data exploration and analysis

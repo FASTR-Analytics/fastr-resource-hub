@@ -7,23 +7,23 @@
 
 ### Objetivo do módulo
 
-A análise da utilização dos serviços descreve a quantidade de cada serviço de saúde prestado ao longo do tempo: quantas consultas pré-natais, partos, vacinações ou consultas são registadas todos os meses, como esses volumes variam de um ano para o outro e de um trimestre para o outro, e em que medida os ajustamentos na qualidade dos dados alteram o panorama.
+O módulo Utilização dos serviços mostra a quantidade de cada serviço de saúde prestado ao longo do tempo: quantas consultas pré-natais, partos, vacinações ou consultas são registados todos os meses, e como esses números variam de um trimestre para o outro e de um ano para o outro. Mostra também os indicadores calculados, como taxas e proporções, e um painel de indicadores que colore cada indicador em função das suas próprias metas.
 
-Responde à primeira pergunta que um programa coloca aos seus dados de rotina: há mais ou menos pessoas a utilizar o serviço do que antes, e onde? Não indica se uma alteração é invulgar, tendo em conta a tendência e a sazonalidade. Essa questão é respondida pelo [Módulo de deteção de perturbações](06b_disruption_detection.md), que modela o volume esperado de cada unidade de saúde e assinala os meses que se desviam desse valor.
+Responde à primeira pergunta que um programa coloca aos seus dados de rotina: há mais ou menos pessoas a utilizar o serviço do que antes, e onde? Não indica se uma alteração é invulgar depois de tidas em conta a tendência e a sazonalidade habituais. Essa questão é respondida pelo [módulo Detecção de perturbações](06b_disruption_detection.md), que estima o volume esperado para cada mês e assinala os meses que se afastam desse valor.
 
 ### Fundamento analítico
 
-As contagens mensais brutas são difíceis de interpretar diretamente. Os volumes aumentam e diminuem com a estação do ano, uma instalação que deixa de comunicar dados faz baixar o total e um valor atípico pode duplicar o número de um distrito num determinado mês. A análise da utilização dos serviços baseia-se, portanto, nos dados ajustados produzidos pelo módulo de ajuste da qualidade dos dados e apresenta-os de três formas fáceis de comparar: totais anuais com a variação em relação ao ano anterior, totais trimestrais com a variação em relação ao trimestre anterior e os mesmos volumes em cada cenário de ajuste, para que o efeito dos ajustes seja visível.
+As contagens mensais brutas são difíceis de interpretar diretamente. Os volumes aumentam e diminuem com a estação do ano, uma unidade de saúde que deixa de reportar faz baixar o total e um único registo errado pode duplicar o número de um distrito num mês. O módulo Utilização dos serviços parte, portanto, dos dados ajustados produzidos pelo módulo Ajustes da qualidade dos dados, soma as contagens por área e por período e apresenta-as em algumas vistas padrão fáceis de comparar.
 
-Como a análise é descritiva, a sua interpretação depende da direção do indicador. Mais partos nas unidades de saúde são positivos; mais natimortos, não. A direcionalidade do indicador é registada para que os aumentos e as diminuições sejam destacados de forma consistente.
+A análise é descritiva: mostra o que foi registado, não porquê. Para a interpretar bem, é preciso saber que sentido é favorável para cada indicador. Mais partos nas unidades de saúde é uma boa notícia; mais natimortos, não.
 
 ### Pontos-chave
 
 | Componente | Detalhes |
 |-----------|---------|
-| **Entradas** | Volumes de serviços ajustados a partir do módulo Ajustes da qualidade dos dados: não ajustados, ajustados em relação a valores atípicos, ajustados em termos de exaustividade e ambos<br>Valores dos indicadores a partir do módulo Valores dos indicadores para indicadores calculados |
-| **Resultados** | Volumes de serviços mensais e anuais por indicador e área<br>Variação ano a ano<br>Variação trimestre a trimestre<br>Volume em cada cenário de ajuste |
-| **Objetivo** | Descrever e comparar os volumes de serviços ao longo do tempo e entre áreas, como ponto de partida para a interpretação e para a deteção de perturbações |
+| **Entradas** | Contagens mensais ajustadas do módulo Ajustes da qualidade dos dados, com uma única contagem escolhida em **Predefinições dos módulos** (ajustada para valores atípicos por predefinição)<br>Valores de população, para os indicadores cuja fórmula utiliza uma população |
+| **Resultados** | Um valor por indicador, área e mês, que os gráficos somam por trimestre, ano e área<br>Cinco vistas pré-definidas: Tabela de painel de indicadores; Valores dos indicadores ao longo do tempo (mensal); Variação trimestral; Variação anual; Variação anual por Área administrativa 2 |
+| **Objetivo** | Descrever e comparar os volumes de serviços e os valores dos indicadores ao longo do tempo e entre áreas, como ponto de partida para a interpretação |
 
 ---
 
@@ -31,89 +31,121 @@ Como a análise é descritiva, a sua interpretação depende da direção do ind
 
 ### Visão geral das etapas analíticas
 
-1. **Partir dos dados ajustados.** O módulo de ajuste da qualidade dos dados produz uma contagem mensal por unidade e por indicador em quatro cenários: sem ajuste, valores atípicos ajustados, completude ajustada e ambos. As visualizações de utilização dos serviços agregam estas contagens ao nível geográfico escolhido.
+1. **Partir dos dados ajustados.** O módulo Ajustes da qualidade dos dados produz contagens mensais por unidade de saúde e por indicador em quatro versões: não ajustadas, ajustadas para valores atípicos, ajustadas para a completude e ajustadas para ambos. O módulo Utilização dos serviços usa uma delas, escolhida em **Predefinições dos módulos** antes de gerar um pacote de resultados. Por predefinição, é a contagem ajustada para valores atípicos.
 
-2. **Comparar anos.** Os totais anuais são calculados por indicador e área, e a variação em relação ao ano anterior é expressa em percentagem.
+2. **Somar por área.** As contagens das unidades de saúde são somadas por área administrativa da instância, mês a mês. Os gráficos podem depois mostrar qualquer nível de área e qualquer período (mês, trimestre ou ano).
 
-3. **Comparar trimestres.** Os totais trimestrais são comparados com o trimestre anterior da mesma forma, o que permite captar alterações mais recentes do que a visualização anual.
+3. **Calcular os indicadores calculados.** Para os indicadores definidos por uma fórmula, por exemplo uma proporção de partos ou uma taxa por população, o módulo prepara as partes da fórmula (numerador, denominador, população). Quando um gráfico é desenhado, as partes são somadas para a área e o período mostrados e a fórmula é aplicada uma única vez.
 
-4. **Assinalar grandes variações.** As variações superiores a ±10 % são destacadas para acompanhamento. Uma marcação é um aviso para investigar, não uma conclusão: a variação pode ser um efeito real do programa, um problema de qualidade dos dados ou um evento esperado, como uma campanha.
+4. **Comparar períodos.** As vistas trimestral e anual mostram o total de cada período ao lado do anterior, com a variação percentual escrita em cada barra. As variações superiores a 10% em qualquer sentido são coloridas.
 
-5. **Mostrar o efeito dos ajustamentos.** Os mesmos volumes são apresentados em cada cenário de ajustamento, para que os utilizadores possam ver em que medida uma variação se deve às correções dos dados e não à prestação do serviço.
+5. **Comparar com as metas.** O painel de indicadores mostra os últimos 12 meses para cada indicador e área, a verde, amarelo ou vermelho segundo os limiares definidos para esse indicador.
 
 ### Pontos-chave de decisão
 
-**Qual contagem apresentar**
+**Que contagem utilizar**
 
-A contagem ajustada em relação aos valores atípicos é a escolha habitual para a elaboração de relatórios. As contagens ajustadas em função da completude estimam qual teria sido o volume se todas as unidades tivessem reportado, o que é útil para o planeamento, mas deve ser identificado como uma estimativa. Apresentar a contagem não ajustada em paralelo torna explícita a dimensão da correção.
+A contagem ajustada para valores atípicos é a predefinição e a escolha habitual para relatórios. As contagens ajustadas para a completude estimam qual teria sido o volume se todas as unidades de saúde tivessem reportado; são úteis para o planeamento, mas devem ser apresentadas como estimativas. A escolha é feita uma vez em **Predefinições dos módulos** e aplica-se a todos os pacotes de resultados gerados a seguir; cada pacote mantém a definição com que foi produzido. O módulo Ajustes da qualidade dos dados mostra quanto cada ajuste altera os volumes.
 
 **Nível geográfico**
 
-Os totais nacionais e provinciais são suficientemente estáveis para serem analisados mês a mês. Os totais distritais apresentam maior variabilidade, especialmente no caso de indicadores de baixo volume, em que uma pequena variação absoluta se traduz numa grande percentagem. Verifique as variações distritais em relação à tendência provincial antes de tomar medidas com base nelas.
+Os totais nacionais e regionais são suficientemente estáveis para serem lidos mês a mês. Os totais distritais são mais irregulares, sobretudo nos indicadores de baixo volume, em que uma pequena variação em números se traduz numa grande percentagem. Verifique as variações distritais em relação à tendência regional antes de agir.
 
-**Direcionalidade dos indicadores**
+**Sentido do indicador**
 
-Para a maioria dos indicadores de serviços RMNCAH-N, um aumento é favorável. Para alguns, como natimortos ou mortes maternas, um aumento é desfavorável e a codificação por cores é invertida. A direção é definida por indicador no gestor de indicadores.
+Para a maioria dos indicadores de serviços de saúde materna, neonatal e infantil, um aumento é favorável. Para alguns, como natimortos ou mortes maternas, um aumento é desfavorável. Cada indicador tem uma **Direção** (Mais alto é melhor ou Mais baixo é melhor) na página **Indicadores**, e os seus limiares seguem esse sentido. A direção determina as cores do painel de indicadores. Não altera as cores dos gráficos de variação trimestral e anual, que mostram sempre um aumento a verde, a menos que a opção **Inverter vermelho/verde para superior/inferior** esteja marcada nas definições do gráfico.
 
 ### Resultados da análise e visualização
 
-**1. Variação no volume de serviços**
+O módulo inclui cinco vistas pré-definidas. Cada uma pode ser filtrada por indicador e área e adaptada no editor de visualizações.
 
-Gráfico de barras dos volumes anuais de serviços por área e indicador, acompanhado da variação percentual em relação ao ano anterior.
+**1. Tabela de painel de indicadores**
 
-![Variação no volume de serviços ao longo do tempo.](resources/default_outputs/Module3_1_Change_in_service_volume.png)
+Uma tabela com uma coluna por indicador e uma linha por região (Área administrativa 2), referente aos últimos 12 meses. Cada célula é colorida segundo a regra própria do indicador: verde quando cumpre a meta, amarelo quando está próximo, vermelho quando está longe. Os limiares e a direção são definidos para cada indicador calculado na página **Indicadores**. Os indicadores sem regra aparecem sem cor.
 
-**2. Número de serviços registados**
+**2. Valores dos indicadores ao longo do tempo (mensal)**
 
-Volumes mensais ao longo do tempo, por indicador e área, a partir dos dados ajustados.
+Um gráfico de linhas dos valores mensais, com um painel por indicador. Serve para ver a tendência geral e detetar quedas ou picos repentinos.
 
-![Número de serviços registados.](resources/default_outputs/Module3_5_Number_of_services_reported.png)
+![Volumes mensais de serviços, um painel por indicador.](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
 
 **3. Variação trimestral**
 
-Mapa de calor que compara cada trimestre com o anterior, com as variações superiores a ±10 % assinaladas.
+Um gráfico de barras dos totais trimestrais dos últimos 12 meses, com uma linha por indicador. Cada barra indica a variação percentual em relação ao trimestre anterior.
 
-![Variação trimestral.](resources/default_outputs/Module3_QoQ_change.png)
+**4. Variação anual**
 
-**4. Variação do volume devido a ajustamentos na qualidade dos dados**
+Um gráfico de barras dos totais anuais, com uma linha por indicador. Cada barra indica a variação percentual em relação ao ano anterior.
 
-Gráfico de barras agrupadas que compara os volumes de serviços nos quatro cenários de ajustamento.
+**5. Variação anual por Área administrativa 2**
 
-![Variação de volume devido a ajustes de qualidade dos dados.](resources/default_outputs/Module3_4_Volume_change_adjustments.png)
+O mesmo gráfico anual, com uma coluna por região, para comparar regiões lado a lado.
 
-**Guia de interpretação**
+**Como ler os gráficos de variação**
 
-- **Barras e anotações** (resultado 1): volumes anuais, com a variação percentual entre anos consecutivos.
-- **Células do mapa de calor** (resultado 3): a variação percentual para cada área e trimestre; as células assinaladas excedem o limiar de ±10 % em qualquer direção.
-- **Quatro barras por ano** (resultado 4): uma por cenário de ajuste; compare as alturas para ver em que medida os ajustes alteram o volume reportado.
+- A altura de uma barra é o total desse trimestre ou ano.
+- O rótulo é a variação percentual em relação à barra anterior. A primeira barra não tem rótulo, porque não há termo de comparação.
+- As barras verdes subiram mais de 10%, as vermelhas desceram mais de 10% e as cinzentas variaram menos do que isso. O limiar pode ser definido entre 0% e 25% nas definições do gráfico.
+- A variação anual compara os totais de anos civis. Se o último ano estiver incompleto, por exemplo apenas de janeiro a setembro, o seu total parecerá muito mais baixo do que o ano anterior completo e a barra mostrará uma grande queda. O mesmo acontece com um último trimestre incompleto. Verifique o período indicado por baixo do título do gráfico antes de ler a última barra.
 
 ---
 
 ## Referência detalhada
 
+### Entradas e definições
+
+| Entrada | Origem |
+|-------|--------|
+| Contagens ajustadas | Módulo Ajustes da qualidade dos dados, uma linha por unidade de saúde, mês e indicador |
+| Contagem utilizada | **Predefinições dos módulos** › Utilização dos serviços › Variável de contagem a utilizar: não ajustada, ajustada para valores atípicos (predefinição), ajustada para a completude, ou ajustada para ambos |
+| Fórmulas dos indicadores | Página **Indicadores**: o tipo de cada indicador (Carregado, Elemento DHIS2, Soma, Calculado) e, para os indicadores calculados, a sua fórmula |
+| População | Valores de população da instância, usados apenas quando uma fórmula inclui uma população |
+
+O módulo guarda uma linha por indicador, área e mês. Quando nenhuma fórmula usa uma população, as linhas ficam no nível administrativo mais fino dos dados do HMIS. Quando alguma fórmula usa uma população, ficam no nível dos valores de população, e os níveis mais finos são somados.
+
+### Indicadores calculados e taxas
+
+Um indicador calculado é uma fórmula construída a partir de outros indicadores e, se necessário, de uma população. O módulo guarda separadamente as partes de cada fórmula. Um gráfico soma cada parte para a área e o período que mostra e aplica depois a fórmula uma única vez. Um valor regional ou anual é, portanto, a fórmula aplicada aos totais, nunca uma média de percentagens mensais ou distritais.
+
+As partes são preparadas quando um pacote de resultados é gerado, pelo que uma alteração a um indicador ou à sua fórmula aparece no pacote seguinte.
+
+As taxas por população são anualizadas: o numerador é dividido pela população multiplicada pelo número de meses abrangidos e dividida por 12. Uma taxa mensal ou trimestral lê-se, assim, como uma taxa anual e pode ser comparada diretamente com um valor anual.
+
+Os valores de população são repartidos entre os valores anuais e prolongados no máximo um ano para além do último. Quando uma área ou um ano não tem valor de população nesse intervalo, a taxa não tem valor para essa área e período, e os totais mais amplos incluem apenas as áreas e períodos que o têm. Uma taxa nunca é mais precisa do que as estimativas de população em que se baseia.
+
+Uma linha só é mantida se a fórmula der um número. Um indicador cuja fórmula não pode ser calculada em lado nenhum, por exemplo porque uma das partes nunca é reportada, não aparece no pacote.
+
 ### Métricas de variação
 
-A **variação ano a ano** compara um período com o mesmo período do ano anterior:
+A **variação trimestral** compara o total de um trimestre com o trimestre anterior:
 
 $$
-\text{YoY change (\%)} = \frac{\text{this year} - \text{last year}}{\text{last year}} \times 100
+\text{Variação trimestral (\%)} = \frac{\text{este trimestre} - \text{trimestre anterior}}{\text{trimestre anterior}} \times 100
 $$
 
-**Variação trimestral** compara um trimestre com o trimestre anterior:
+A **variação anual** compara o total de um ano civil (janeiro a dezembro) com o ano civil anterior:
 
 $$
-\text{QoQ change (\%)} = \frac{\text{current quarter} - \text{previous quarter}}{\text{previous quarter}} \times 100
+\text{Variação anual (\%)} = \frac{\text{este ano} - \text{ano anterior}}{\text{ano anterior}} \times 100
 $$
 
-Ambas são calculadas por indicador e por área geográfica. As variações superiores a ±10 % são assinaladas. O limiar é uma configuração de apresentação no gráfico e pode ser alterado por visualização.
+Ambas são calculadas para cada indicador e área mostrados. Quando o valor anterior é zero ou está em falta, não é mostrada variação. As instâncias que usam o calendário etíope agrupam os trimestres segundo esse calendário.
+
+### Cores e limiares
+
+| Vista | O que define a cor |
+|------|---------------------|
+| Variação trimestral, Variação anual | A variação percentual comparada com um limiar (10% por predefinição, ajustável de 0% a 25%). Acima do limiar: verde; abaixo de menos o limiar: vermelho; entre os dois: cinzento. **Inverter vermelho/verde para superior/inferior** troca o vermelho e o verde para indicadores em que um aumento é desfavorável. |
+| Tabela de painel de indicadores | A regra de formatação condicional de cada indicador, definida na página **Indicadores**. A regra segue a **Direção** do indicador. |
 
 ### Interpretação
 
-- Uma variação assinalada levanta uma questão; a resposta surge do contexto. Verifique se houve campanhas, rupturas de stock, greves, alterações de política e problemas de reporte nos mesmos meses.
-- Compare a variação assinalada nos diferentes cenários de ajuste. Uma variação que desaparece após o ajuste da completude foi uma alteração no reporte, não uma alteração no serviço.
-- Para indicadores de baixo volume e áreas pequenas, observe a variação absoluta ao lado da percentagem.
-- Movimentos sustentados ao longo de vários períodos têm mais peso do que um único trimestre assinalado.
+- Uma barra colorida levanta uma questão; a resposta vem do contexto. Verifique se houve campanhas, ruturas de stock, greves, alterações de política e problemas de reporte nos mesmos meses.
+- Antes de ler a última barra de um gráfico anual ou trimestral, verifique se o período está completo.
+- Para indicadores de baixo volume e áreas pequenas, observe a variação em números ao lado da percentagem.
+- Movimentos sustentados ao longo de vários períodos têm mais peso do que um único trimestre colorido.
 - Os últimos meses de uma série são provisórios, porque os relatórios atrasados chegam depois de o pacote ter sido gerado.
+- Para saber se uma variação é maior do que a tendência e a sazonalidade habituais fariam prever, use o módulo Detecção de perturbações.
 
 ---
 
@@ -137,11 +169,11 @@ Ambas são calculadas por indicador e por área geográfica. As variações supe
 
 O módulo Ajustes da qualidade dos dados produziu o conjunto de dados ajustado - outliers substituídos, gaps imputados. A análise da utilização de serviços é onde esse trabalho compensa.
 
-Nas vistas de utilização de serviços, os utilizadores podem analisar **os dados ajustados ou não ajustados**, dependendo da pergunta. Os dados ajustados informam-no sobre os padrões subjacentes; os dados não ajustados informam-no sobre o que foi efetivamente comunicado.
+O módulo Utilização dos serviços usa **uma única contagem**, escolhida em **Predefinições dos módulos** antes de gerar um pacote de resultados: não ajustada, ou ajustada para valores atípicos, completude ou ambos. Por predefinição, é a contagem ajustada para valores atípicos. Os dados ajustados informam-no sobre os padrões subjacentes; os dados não ajustados informam-no sobre o que foi efetivamente comunicado.
 
 Os próximos diapositivos abordam duas perspectivas da prestação de serviços:
 
-- **Utilização do serviço** - volumes ao longo do tempo, comparações trimestrais e anuais
+- **Utilização dos serviços** - volumes e indicadores calculados ao longo do tempo, variação trimestral e anual, e painel de indicadores
 - **Deteção de perturbações** - um modelo estatístico que assinala quando os volumes reais se desviam do que o historial da instituição prevê
 
 A estimativa da cobertura, que divide os serviços por uma população-alvo, vem depois.
@@ -152,7 +184,7 @@ A estimativa da cobertura, que divide os serviços por uma população-alvo, vem
 
 A análise da utilização de serviços mede as mudanças nos volumes de serviços de saúde ao longo do tempo. Ao comparar a prestação de serviços em anos consecutivos, esta análise identifica aumentos ou diminuições nos padrões de utilização entre regiões e indicadores.
 
-A principal métrica é a **variação percentual anual**, que quantifica as mudanças na prestação de serviços entre anos consecutivos. A fórmula calcula a diferença entre os volumes do ano atual e do ano anterior, expressa em percentagem do ano anterior. As alterações superiores a ±10% são assinaladas para revisão, uma vez que representam normalmente alterações significativas na prestação de serviços e não uma variação normal.
+A principal métrica é a **variação percentual anual**, que quantifica as mudanças na prestação de serviços entre anos consecutivos. A fórmula calcula a diferença entre os volumes do ano atual e do ano anterior, expressa em percentagem do ano anterior. As alterações superiores a ±10% são coloridas para revisão, uma vez que representam normalmente alterações significativas na prestação de serviços e não uma variação normal. A comparação usa os totais de anos civis, pelo que um último ano incompleto aparece como uma queda.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_1c -->
@@ -187,7 +219,7 @@ A principal métrica é a **variação percentual anual**, que quantifica as mud
 </div>
 <div style="flex: 1; font-size: 0.85em;">
 
-**O que você vê:** Mapa de calor comparando o trimestre atual com o trimestre anterior, com alterações >±10% sinalizadas.
+**O que você vê:** Gráfico de barras dos totais trimestrais. Cada barra indica a variação percentual em relação ao trimestre anterior; as variações superiores a ±10% são coloridas a verde (aumento) ou a vermelho (queda).
 
 **Fórmula:** Variação QoQ % = (trimestre atual - trimestre anterior) / trimestre anterior × 100
 
@@ -199,7 +231,7 @@ A principal métrica é a **variação percentual anual**, que quantifica as mud
 
 <!-- SLIDE:m6_1e -->
 <!-- _class: output -->
-## Mudança de ano para ano output
+## Variação anual
 
 <div class="output-layout">
 <div class="output-viz">
@@ -209,7 +241,7 @@ A principal métrica é a **variação percentual anual**, que quantifica as mud
 </div>
 <div class="output-text">
 
-**O que você vê:** Mapa de calor comparando o período atual com o mesmo período do ano passado, com alterações >±10% sinalizadas.
+**O que você vê:** Gráfico de barras dos totais por ano civil. Cada barra indica a variação percentual em relação ao ano anterior; as variações superiores a ±10% são coloridas a verde (aumento) ou a vermelho (queda). Um último ano incompleto aparece como uma grande queda.
 
 **Fórmula:** Variação anual % = (este ano - ano passado) / ano passado × 100
 
@@ -254,7 +286,7 @@ Cada sub-tópico termina com os resultados FASTR que verá na plataforma e como 
 <!-- SLIDE:m6_s0b -->
 ## O que é utilização de serviço?
 
-A utilização de serviços mede **quantos serviços de saúde estão a ser prestados** - consultas pré-natais, vacinas, partos, consultas externas - por quem, onde e ao longo do tempo.
+A utilização de serviços mede **quantos serviços de saúde estão a ser prestados** - consultas pré-natais, vacinas, partos, consultas externas - para quem, onde e ao longo do tempo.
 
 O seu acompanhamento indica-lhe se o sistema está a satisfazer a procura. Uma tendência crescente pode mostrar um melhor acesso; uma tendência decrescente pode indicar uma rutura de stock, uma greve, um choque ou uma diminuição real das necessidades.
 
@@ -273,7 +305,7 @@ Os volumes de serviços sobem e descem naturalmente - mais casos de malária na 
 Depois compara os **volumes observados** com os **volumes esperados**:
 
 - **abaixo** do esperado → potencial perturbação (rutura de stock? greve? conflito?)
-- **Acima do esperado → aumento invulgar (campanha de vacinação? novo programa?)
+- **Acima** do esperado → aumento invulgar (campanha de vacinação? novo programa?)
 
 O módulo mede **quantos serviços foram perdidos ou ganhos** e durante que período.
 <!-- /SLIDE -->
@@ -304,7 +336,7 @@ A análise da utilização de serviços acompanha o número de serviços de saú
 
 <!-- SLIDE:m6_s1b -->
 <!-- _class: output -->
-## Mudança de ano para ano output
+## Variação anual
 
 <div class="output-layout">
 <div class="output-viz">
@@ -314,7 +346,7 @@ A análise da utilização de serviços acompanha o número de serviços de saú
 </div>
 <div class="output-text">
 
-**O que você vê:** Mapa de calor comparando o período atual com o mesmo período do ano passado, com alterações >±10% sinalizadas.
+**O que você vê:** Gráfico de barras dos totais por ano civil. Cada barra indica a variação percentual em relação ao ano anterior; as variações superiores a ±10% são coloridas a verde (aumento) ou a vermelho (queda). Um último ano incompleto aparece como uma grande queda.
 
 **Fórmula:** Variação anual % = (este ano - ano passado) / ano passado × 100
 
@@ -328,9 +360,10 @@ NOTAS DO APRESENTADOR:
 - Versão condensada combinando tendências de serviço e comparação anual
 - O primeiro gráfico mostra volumes absolutos - identifica padrões gerais
 - O segundo gráfico mostra as alterações relativas - mais fácil de comparar entre indicadores
-- As alterações anuais >±10% são assinaladas - mas o limiar é configurável
+- As alterações anuais >±10% são coloridas - o limiar é configurável
+- Verifique o período: um último ano incompleto aparece como uma queda
 - Para as alterações assinaladas, perguntar: problema de qualidade dos dados, alteração real do programa ou evento externo?
-- Estes resultados não requerem denominadores de população - útil quando os denominadores são incertos
+- Os indicadores de contagem não requerem denominadores de população - útil quando os denominadores são incertos
 -->
 <!-- /SLIDE -->
 
@@ -357,7 +390,7 @@ Um aumento de 15% nos cuidados pós-natais é uma boa notícia; o mesmo aumento 
 </div>
 <div style="flex: 1; font-size: 0.85em;">
 
-**O que você vê:** Mapa de calor comparando o trimestre atual com o trimestre anterior, com alterações >±10% sinalizadas.
+**O que você vê:** Gráfico de barras dos totais trimestrais. Cada barra indica a variação percentual em relação ao trimestre anterior; as variações superiores a ±10% são coloridas a verde (aumento) ou a vermelho (queda).
 
 **Fórmula:** Variação QoQ % = (trimestre atual - trimestre anterior) / trimestre anterior × 100
 
@@ -368,9 +401,9 @@ Um aumento de 15% nos cuidados pós-natais é uma boa notícia; o mesmo aumento 
 
 <!--
 NOTAS DO APRESENTADOR:
-- As alterações QoQ >±10% são sinalizadas - mas o limite é configurável
+- As alterações trimestrais >±10% são coloridas - o limiar é configurável
 - Para alterações sinalizadas, perguntar: problema de qualidade dos dados, alteração real do programa ou evento externo?
-- Estes resultados não requerem denominadores de população - útil quando os denominadores são incertos
+- Os indicadores de contagem não requerem denominadores de população - útil quando os denominadores são incertos
 - Complementar à visão anual: capta as alterações mais recentes
 -->
 <!-- /SLIDE -->

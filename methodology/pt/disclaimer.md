@@ -28,7 +28,7 @@ Quaisquer questões sobre direitos e licenças, incluindo direitos subsidiários
 
 Para citar esta documentação metodológica:
 
-> Global Financing Facility. *Monitorização da utilização dos serviços do FASTR RMNCAH-N: Documentação metodológica*. Washington, DC: Banco Mundial, 2025. Disponível em: [https://fastr-analytics.github.io/fastr-resource-hub/](https://fastr-analytics.github.io/fastr-resource-hub/)
+> Global Financing Facility. *FASTR: documentação metodológica*. Washington, DC: Banco Mundial, 2025. Disponível em: [https://fastr-analytics.org/methodology/](https://fastr-analytics.org/methodology/)
 
 ## Agradecimentos
 

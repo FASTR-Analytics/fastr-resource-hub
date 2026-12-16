@@ -23,7 +23,7 @@ Estes procedimentos exigem operações de processamento de dados e estatísticas
 
 **Complexidade da análise
 
-O FASTR aplica métodos analíticos - principalmente técnicas baseadas em regressão - que vão além da análise descritiva de tendências disponível no DHIS2. Enquanto o DHIS2 suporta a visualização de tendências brutas de prestação de serviços, o FASTR permite capacidades analíticas adicionais, incluindo:
+O FASTR aplica métodos estatísticos que têm em conta a sazonalidade e as lacunas de notificação, e que vão além da análise descritiva de tendências disponível no DHIS2. Enquanto o DHIS2 suporta a visualização de tendências brutas de prestação de serviços, o FASTR permite capacidades analíticas adicionais, incluindo:
 
 - Identificação de aumentos ou diminuições estatisticamente significativos nos volumes de serviços
 - Ajuste para limitações de qualidade dos dados
@@ -32,24 +32,24 @@ O FASTR aplica métodos analíticos - principalmente técnicas baseadas em regre
 
 A escolha entre confiar apenas na análise do DHIS2 e aplicar a abordagem FASTR deve ser orientada pelo objetivo analítico pretendido. A FASTR foi concebida para análises que exigem maior rigor estatístico, comparabilidade ao longo do tempo e consistência entre níveis geográficos.
 
-!!! aviso "Extrair contagens, não percentagens"
-
-    O pipeline FASTR requer **contagens de serviços brutos** - o número real de eventos relatados por cada instalação a cada mês (por exemplo, *"152 crianças receberam Penta1 nesta instalação em março de 2024"*). Ele **não** aceita porcentagens, proporções, taxas ou números de cobertura pré-calculados.
-
-    **Porque é que isto é importante
-
-    - **A deteção de valores atípicos funciona com base na magnitude.** Um estabelecimento que regista 850 visitas ANC1 quando o seu intervalo habitual é de 100-200 é obviamente um valor atípico. O mesmo estabelecimento que comunica *"92% de cobertura "* não nos diz nada - a percentagem é limitada por 100, oculta o volume subjacente e apaga o sinal que utilizamos para assinalar erros de comunicação.
-    - **Para obter um total regional ou nacional, a plataforma soma as contagens dos estabelecimentos. A média das percentagens entre estabelecimentos de diferentes dimensões dá uma resposta errada (um hospital com 100 camas e um posto de saúde com 5 camas teriam o mesmo peso).
-    - **O módulo Denominadores de cobertura deriva a população alvo (mulheres grávidas, bebés, etc.) dos dados do HMIS, inquéritos e projecções da ONU. O módulo Estimativas de cobertura calcula então a cobertura como `count ÷ denominator`. Se introduzir uma % de cobertura diretamente, não há contagem a dividir nem comparação a fazer.
-    - **Os módulos de avaliação e de ajustes da qualidade dos dados detectam valores anómalos utilizando limiares estatísticos em valores brutos e preenchem os meses em falta utilizando médias móveis de contagens anteriores. Ambos os métodos são estatisticamente insignificantes em percentagens.
-
-    **O que extrair:** apenas o numerador - número de serviços prestados, doses administradas, visitas registadas, óbitos registados, etc. A plataforma trata da agregação, do ajustamento e do cálculo da cobertura.
-
-    **Armadilhas comuns a evitar
-
-    - Os *"elementos de dados "* do DHIS2 que armazenam diretamente a % de cobertura (por exemplo, `ANC1 coverage rate`) - extrair antes a contagem subjacente (por exemplo, `ANC1 visits — first contact`).
-    - Indicadores pré-agregados por mês ou trimestre a nível distrital - extrair em vez disso as linhas do mês da instalação.
-    - Indicadores computados como *"% de crianças totalmente imunizadas "* - introduzir os componentes subjacentes separadamente (BCG, Penta1, Sarampo1, etc.).
+> **Extrair contagens, não percentagens**
+>
+> O pipeline FASTR requer **contagens de serviços brutos** - o número real de eventos relatados por cada instalação a cada mês (por exemplo, *"152 crianças receberam Penta1 nesta instalação em março de 2024"*). Ele **não** aceita porcentagens, proporções, taxas ou números de cobertura pré-calculados.
+>
+> **Porque é que isto é importante
+>
+> - **A deteção de valores atípicos funciona com base na magnitude.** Um estabelecimento que regista 850 visitas ANC1 quando o seu intervalo habitual é de 100-200 é obviamente um valor atípico. O mesmo estabelecimento que comunica *"92% de cobertura "* não nos diz nada - a percentagem é limitada por 100, oculta o volume subjacente e apaga o sinal que utilizamos para assinalar erros de comunicação.
+> - **Para obter um total regional ou nacional, a plataforma soma as contagens dos estabelecimentos. A média das percentagens entre estabelecimentos de diferentes dimensões dá uma resposta errada (um hospital com 100 camas e um posto de saúde com 5 camas teriam o mesmo peso).
+> - **O módulo Denominadores de cobertura deriva a população alvo (mulheres grávidas, bebés, etc.) dos dados do HMIS, inquéritos e projecções da ONU. O módulo Estimativas de cobertura calcula então a cobertura como `count ÷ denominator`. Se introduzir uma % de cobertura diretamente, não há contagem a dividir nem comparação a fazer.
+> - **O ajustamento imputa contagens.** Os módulos de avaliação e de ajustes da qualidade dos dados detetam valores anómalos utilizando limiares estatísticos em valores brutos e preenchem os meses em falta com a média dos meses vizinhos. Ambos os métodos são estatisticamente insignificantes em percentagens.
+>
+> **O que extrair:** apenas o numerador - número de serviços prestados, doses administradas, visitas registadas, óbitos registados, etc. A plataforma trata da agregação, do ajustamento e do cálculo da cobertura.
+>
+> **Armadilhas comuns a evitar
+>
+> - Os *"elementos de dados "* do DHIS2 que armazenam diretamente a % de cobertura (por exemplo, `ANC1 coverage rate`) - extrair antes a contagem subjacente (por exemplo, `ANC1 visits — first contact`).
+> - Indicadores pré-agregados por mês ou trimestre a nível distrital - extrair em vez disso as linhas do mês da instalação.
+> - Indicadores computados como *"% de crianças totalmente imunizadas "* - introduzir os componentes subjacentes separadamente (BCG, Penta1, Sarampo1, etc.).
 
 ### Que formato e granularidade são necessários?
 
@@ -160,7 +160,7 @@ Todos os indicadores da instância vivem numa única tabela (**Dados → HMIS �
 | **Elemento DHIS2** | Um elemento de dados ou indicador do DHIS2, opcionalmente uma combinação de opções de categoria | Obtido por uma importação DHIS2 |
 | **Carregado** | Valores fornecidos num ficheiro CSV | Carregado na página Importações |
 | **Soma** | A soma de outros indicadores | Calculado a partir dos seus membros |
-| **Calculado** | Uma fórmula sobre outros indicadores e números de população | Calculado pelo módulo Valores dos indicadores quando um pacote de resultados é gerado |
+| **Calculado** | Uma fórmula sobre outros indicadores e números de população | Calculado pelo módulo Utilização dos serviços quando um pacote de resultados é gerado |
 
 As linhas marcadas **Especial** são os indicadores que os módulos de análise leem pelo ID (`anc1`, `delivery`, `bcg`, `penta1` e os outros). Preenchem-se com o código DHIS2 certo em vez de serem recriadas.
 
@@ -173,11 +173,11 @@ Para adicionar elementos DHIS2, clique em **Adicionar do DHIS2**, pesquise no DH
 1. **Indicadores**: assinale os indicadores a obter. Os indicadores calculados, somas e carregados não são obtidos, porque uma importação DHIS2 não os consegue obter; o assistente avisa.
 2. **Hora**: **Agora**, **Uma vez, a uma hora definida**, ou **Recorrente** (diária, semanal, mensal ou de três em três meses, com hora de início e fuso horário). Uma importação recorrente é o que mantém uma instância atualizada sem que ninguém se lembre de a correr.
 3. **Configuração**: o intervalo de períodos, como ano e mês de início e número de meses.
-4. **Rever e lançar**: a ligação, os indicadores, a janela e o número de pares (elemento DHIS2, mês) a obter. Desde a versão 1.76, este passo também pergunta ao DHIS2 sobre a seleção antes do lançamento e avisa sobre ids que apontam para uma fórmula do DHIS2 em vez de um elemento de dados, e sobre ids que o DHIS2 já não conhece. Clique em **Iniciar importação**.
+4. **Rever e iniciar**: a ligação, os indicadores, a janela e o número de pares (elemento DHIS2, mês) a obter. Este passo também pergunta ao DHIS2 sobre a seleção antes do lançamento e avisa sobre ids que apontam para uma fórmula do DHIS2 em vez de um elemento de dados, e sobre ids que o DHIS2 já não conhece. Clique em **Iniciar a importação**.
 
 A importação corre no servidor. O separador **Atual** mostra o progresso, o **Histórico** regista o resultado, e a importação mantém todos os pares que tiveram sucesso mesmo que alguns tenham falhado. O separador **Registo** da página de dados HMIS lista, por indicador, os meses com dados, a última importação e os meses falhados, e permite repetir só esses.
 
-Uma importação muda os dados da instância, não o que os projetos veem. Os projetos leem um pacote de resultados; por isso, depois de uma importação, um administrador gera um novo pacote (**Resultados → Gerar novo pacote de resultados**) e fixa-o ou anexa-o. A sequência importar, gerar, fixar é a rotina mensal de uma instância.
+Uma importação muda os dados da instância, não o que as visualizações, apresentações e relatórios mostram. Estes produtos leem um pacote de resultados; por isso, depois de uma importação, um administrador gera um novo pacote (**Resultados → Gerar novo pacote de resultados**), abre-o quando estiver **Pronto**, fixa-o e move cada produto para ele. A sequência importar, gerar, fixar é a rotina mensal de uma instância.
 
 ---
 
@@ -215,7 +215,7 @@ A abordagem FASTR centra-se nos ajustamentos da qualidade dos dados para expandi
 
 **Complexidade da análise
 
-A abordagem FASTR utiliza métodos estatísticos mais avançados, como a análise de regressão, que não estão disponíveis no DHIS2. Enquanto o DHIS2 pode traçar tendências ao longo do tempo utilizando dados em bruto, o FASTR pode ir mais longe, identificando aumentos ou diminuições significativas no volume de serviços, ajustando para questões de qualidade dos dados, contabilizando variações sazonais esperadas e comparando períodos-chave, como antes e depois de uma reforma.
+A abordagem FASTR utiliza métodos estatísticos mais avançados, como modelos estatísticos dos volumes esperados, que não estão disponíveis no DHIS2. Enquanto o DHIS2 pode traçar tendências ao longo do tempo utilizando dados em bruto, o FASTR pode ir mais longe, identificando aumentos ou diminuições significativas no volume de serviços, ajustando para questões de qualidade dos dados, contabilizando variações sazonais esperadas e comparando períodos-chave, como antes e depois de uma reforma.
 
 A escolha entre o DHIS2 e a abordagem FASTR deve ser orientada pelo objetivo específico da sua análise. Selecione a ferramenta que melhor se adapta às suas necessidades analíticas!
 <!-- /SLIDE -->

@@ -77,8 +77,9 @@ You only do these steps once.
      showing a small number).
 
 That's it. Once you push, the website at <https://fastr-analytics.org>
-will pick up your change on its next sync (usually within an hour), and
-the workshop slides will regenerate automatically.
+will show your change the next time someone copies the methodology into the
+website repo (`pnpm sync:methodology` in FASTR-Analytics/site, run by hand and
+merged as a pull request). The workshop slides regenerate automatically.
 
 ## Markdown basics
 

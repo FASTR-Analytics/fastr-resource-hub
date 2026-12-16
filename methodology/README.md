@@ -24,15 +24,21 @@ So a change here flows into two live downstream surfaces — fix once, ripple ou
 
 ```
 methodology/
-├── 00_introduction.md             # one file per module — slide markers + content
+├── 00_introduction.md             # one file per chapter — slide markers + content
 ├── 01_identify_questions_indicators.md
 ├── …
-├── 11_user_guide.md
-├── disclaimer.md                  # site-level pages
-├── index.md
-├── mkdocs.yml                     # MkDocs site config
-├── javascripts/                   # site enhancements
-└── fr/                            # French mirror — same filenames, translated
+├── 06a_service_utilization.md     # 06a service utilization, 06b disruption
+├── 06b_disruption_detection.md    #   detection, 06c coverage estimates
+├── 06c_coverage_estimates.md
+├── …
+├── 11_user_guide.md               # not published on the site
+├── disclaimer.md                  # the site keeps its own copy
+├── index.md                       # not published on the site
+├── references.bib                 # citations, resolved by the site sync
+├── mkdocs.yml                     # retired MkDocs config (redirect only)
+├── javascripts/                   # redirect script for the old address
+├── fr/                            # French mirror — same filenames, translated
+└── pt/                            # Portuguese mirror (slides; not on the site)
 ```
 
 Slide boundaries are marked with HTML comments the extractor reads:
@@ -51,7 +57,7 @@ The marker id (`m4_2`) becomes the slide filename in `core_content/`.
 
 1. Edit the EN file in `methodology/` (the source of truth).
 2. Update the FR mirror at `methodology/fr/<same-filename>` — there is no
-   English fallback on the site.
+   English fallback on the site — and the PT mirror at `methodology/pt/`.
 3. Re-run extraction so the slide library and metadata stay in sync:
    ```bash
    python3 tools/00_extract_slides.py

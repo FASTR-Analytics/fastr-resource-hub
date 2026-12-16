@@ -11,7 +11,7 @@
 
 **Documentation méthodologique**
 
-Cette documentation décrit l'approche [FASTR](https://data.gffportal.org/key-theme/FASTR) de l'analyse de routine des données SIGS pour le suivi des services de santé reproductive, maternelle, néonatale, infantile et adolescente et de nutrition (SRMNIA-N).
+Cette documentation décrit l'approche [FASTR](https://data.gffportal.org/key-theme/FASTR) de l'analyse de routine des données SNIS pour le suivi des services de santé reproductive, maternelle, néonatale, infantile et adolescente et de nutrition (SRMNIA-N).
 
 ## Modules de documentation
 
@@ -19,7 +19,7 @@ Cette documentation décrit l'approche [FASTR](https://data.gffportal.org/key-th
 |---------|-------------|
 | [**Introduction**](00_introduction.md) | Vue d'ensemble de FASTR, de l'analyse en cycle rapide et de l'approche de l'analyse des données de routine |
 | [**Identifier les questions et les indicateurs**](01_identify_questions_indicators.md) | Définir les questions prioritaires et sélectionner les indicateurs de base |
-| [**L'extraction des données**](02_data_extraction.md) | Extraire et préparer les données SIGS pour l'analyse |
+| [**L'extraction des données**](02_data_extraction.md) | Extraire et préparer les données SNIS pour l'analyse |
 | [**La plateforme d'analyse de données FASTR**](03_fastr_analytics_platform.md) | Utilisation de la plateforme pour l'analyse automatisée |
 | [**Évaluation de la qualité des données**](04_data_quality_assessment.md) | Dans la plateforme : Évaluation de la qualité des données. Évaluation de l'exhaustivité et de la cohérence |
 | [**Ajustement de la qualité des données**](05_data_quality_adjustment.md) | Dans la plateforme : Ajustements de la qualité des données. Ajustement pour les valeurs aberrantes et les données manquantes |
@@ -35,5 +35,5 @@ Cette documentation décrit l'approche [FASTR](https://data.gffportal.org/key-th
 
 ## À propos de FASTR
 
-Le Mécanisme de financement mondial (GFF) soutient les efforts menés par les pays pour améliorer l'utilisation opportune des données pour la prise de décision par le biais des **évaluations fréquentes et des outils du système de santé pour la résilience (FASTR)**. Cette documentation méthodologique se concentre sur le suivi de l'utilisation des services du SRMNIA-N à l'aide de données SIGS de routine.
+Le Mécanisme de financement mondial (GFF) soutient les efforts menés par les pays pour améliorer l'utilisation opportune des données pour la prise de décision par le biais des **évaluations fréquentes et des outils du système de santé pour la résilience (FASTR)**. Cette documentation méthodologique se concentre sur le suivi de l'utilisation des services du SRMNIA-N à l'aide de données SNIS de routine.
 

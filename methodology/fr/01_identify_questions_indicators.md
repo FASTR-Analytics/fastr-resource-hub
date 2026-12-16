@@ -3,25 +3,23 @@
 
 # Identifier les questions et les indicateurs
 
-**Note:** Le contenu de cette section s'inspire des documents de présentation existants du FASTR et est susceptible d'être révisé.
-
 ## Vue d'ensemble
 
 Cette section décrit le processus d'identification des questions politiques et programmatiques prioritaires et de sélection des indicateurs appropriés pour l'analyse FASTR. Elle fournit une approche structurée pour s'assurer que les analyses FASTR sont axées sur la demande, réalisables sur le plan analytique et alignées sur les priorités nationales.
 
 Cette section couvre en particulier les points suivants
 
-1. **Introduction au FASTR : lacunes et défis**
-   Une vue d'ensemble des lacunes analytiques que FASTR est conçu pour combler, son rôle dans la réduction de la fragmentation dans l'analyse des données de routine, et comment FASTR peut être positionné comme un point d'entrée pour l'engagement avec les parties prenantes du gouvernement.
+1. **Définir les questions prioritaires**  
+   Un cadre pour formuler des questions analytiques prioritaires, pertinentes, auxquelles il est possible de répondre et alignées sur les stratégies nationales et les besoins de décision.
 
-2. **Développement d'un cas d'utilisation des données**
-   Des conseils sur l'élaboration conjointe de cas d'utilisation des données par le biais d'ateliers avec le ministère de la santé et d'autres parties prenantes, y compris des exemples pratiques issus de la mise en œuvre dans les pays.
+2. **Sélectionner les indicateurs**  
+   Ce qui fait un bon indicateur FASTR : un volume élevé, une bonne exhaustivité, et des volumes plutôt que des pourcentages.
 
-3. **Définition des questions prioritaires et sélection des indicateurs**
-   Un cadre pour formuler des questions analytiques prioritaires, sélectionner des indicateurs appropriés et aligner l'analyse FASTR sur les stratégies nationales et les besoins en matière de prise de décision.
+3. **Indicateurs de base du FASTR**  
+   L'ensemble des indicateurs SRMNIA-N de base et la manière dont les pays ajoutent les leurs.
 
-4. **Préparation de l'extraction des données**
-   Un aperçu de haut niveau des considérations préalables à l'extraction, y compris la compréhension de la configuration du DHIS2, la mise en correspondance des indicateurs avec les éléments de données et la planification du calendrier d'extraction.
+4. **Préparation de l'extraction des données**  
+   Ce qu'il faut régler avant l'extraction des données, décrit dans le chapitre suivant.
 
 ---
 
@@ -71,8 +69,6 @@ Une question est considérée comme susceptible de recevoir une réponse si les 
 - L'analyse peut être réalisée dans les délais impartis (par exemple, les cycles de déclaration trimestriels).
 
 ### Cadre PICO pour la formulation de questions auxquelles il est possible de répondre
-
-**Note:** Ce cadre était inclus dans le matériel de présentation original et est conservé ici en tant qu'outil facultatif.
 
 Le cadre PICO, couramment utilisé dans le domaine de la santé publique et de la recherche fondée sur des données probantes, offre une méthode structurée pour formuler des questions claires et auxquelles il est possible de répondre.
 
@@ -153,13 +149,24 @@ Bien que des méthodes statistiques telles que l'imputation puissent être utili
 
 L'approche FASTR se concentre sur un ensemble d'indicateurs SRMNIA-N qui représentent des points clés du continuum de la santé reproductive, maternelle, néonatale, infantile et adolescente et de la nutrition dans les pays à revenu faible et intermédiaire. Ces indicateurs font généralement l'objet d'un plus grand nombre de rapports et d'une plus grande complétude, et servent d'indicateurs pour des modèles plus larges de prestation de services.
 
+Les indicateurs de base sont :
+
+- 1ère visite prénatale (CPN1)
+- 4ème visite prénatale (CPN4)
+- Accouchement en établissement
+- Soins postnatals, 1ère visite (CPoN1)
+- Doses de BCG
+- Pentavalent, 1ère dose (Penta1)
+- Pentavalent, 3ème dose (Penta3)
+- Consultations externes
+
 Les consultations externes sont également incluses en tant qu'indicateur de l'utilisation globale des services de santé. Des indicateurs spécifiques à un pays ou à un programme peuvent être ajoutés si nécessaire pour refléter les priorités nationales.
 
 ---
 
 ## Préparation de l'extraction des données
 
-Cette étape comprend une liste de contrôle préalable à l'extraction, l'examen de la configuration de DHIS2, la mise en correspondance des indicateurs avec les éléments de données et la planification du calendrier d'extraction. Ces étapes garantissent que les analyses en aval sont basées sur des données cohérentes et bien comprises.
+Avant l'extraction, l'équipe vérifie comment chaque indicateur retenu est saisi dans DHIS2, associe chaque indicateur à son élément de données DHIS2 et s'accorde sur la période à extraire. Le chapitre suivant, [Extraction des données](02_data_extraction.md), décrit ces étapes et l'importation des données dans la plateforme FASTR.
 
 ---
 
@@ -229,7 +236,7 @@ Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de 
 <!-- SLIDE:m1_1a3 -->
 ## Éthiopie : Suivi des résultats des programmes gouvernementaux
 
-<p style="font-size: 0.85em;">Utilisation de l'analyse SIGS FASTR pour le suivi des résultats prioritaires dans le cadre du programme gouvernemental soutenu par la BM/GFF en Éthiopie.</p>
+<p style="font-size: 0.85em;">Utilisation de l'analyse SNIS FASTR pour le suivi des résultats prioritaires dans le cadre du programme gouvernemental soutenu par la BM/GFF en Éthiopie.</p>
 
 ![Suivi FASTR Éthiopie h:440](resources/screenshots/country_examples/ethiopia_example.png)
 <!-- /SLIDE -->

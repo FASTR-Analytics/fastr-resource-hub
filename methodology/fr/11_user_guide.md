@@ -2,8 +2,9 @@
 
 Tutoriels étape par étape pour utiliser la plateforme d'analyse FASTR.
 
-!!! info "Vous cherchez les concepts de la plateforme ?"
-    Pour un aperçu des capacités de la plateforme, de son architecture et des concepts clés, consultez [Plateforme d'analyse FASTR](03_fastr_analytics_platform.md).
+> **Vous cherchez les concepts de la plateforme ?**
+>
+> Pour un aperçu des capacités de la plateforme, de son architecture et des concepts clés, consultez [Plateforme d'analyse FASTR](03_fastr_analytics_platform.md).
 
 ## 0. Aperçu de la plateforme
 

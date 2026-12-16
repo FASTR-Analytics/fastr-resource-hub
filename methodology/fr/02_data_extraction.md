@@ -23,7 +23,7 @@ Ces procédures nécessitent un traitement des données et des opérations stati
 
 **Complexité de l'analyse**
 
-FASTR applique des méthodes analytiques - notamment des techniques de régression - qui vont au-delà de l'analyse descriptive des tendances disponible dans DHIS2. Alors que DHIS2 permet de visualiser les tendances brutes de la prestation de services, FASTR offre des capacités analytiques supplémentaires, notamment :
+FASTR applique des méthodes statistiques qui tiennent compte de la saisonnalité et des lacunes de rapportage, et qui vont au-delà de l'analyse descriptive des tendances disponible dans DHIS2. Alors que DHIS2 permet de visualiser les tendances brutes de la prestation de services, FASTR offre des capacités analytiques supplémentaires, notamment :
 
 - L'identification d'augmentations ou de diminutions statistiquement significatives des volumes de services
 - L'ajustement des limites de la qualité des données
@@ -32,24 +32,24 @@ FASTR applique des méthodes analytiques - notamment des techniques de régressi
 
 Le choix entre l'utilisation exclusive des données analytiques du DHIS2 et l'application de l'approche FASTR doit être guidé par l'objectif analytique visé. L'approche FASTR est conçue pour les analyses qui nécessitent une plus grande rigueur statistique, une comparabilité dans le temps et une cohérence entre les différents niveaux géographiques.
 
-!!! warning "Extraire des volumes, pas des pourcentages"
-
-    Le pipeline FASTR exige des **volumes bruts de services** — le nombre réel d'événements déclarés par chaque établissement chaque mois (par exemple, *« 152 enfants ont reçu Penta1 dans cet établissement en mars 2024 »*). Il **n'accepte pas** de pourcentages, de proportions, de taux ou de chiffres de couverture pré-calculés.
-
-    **Pourquoi cela compte :**
-
-    - **La détection des valeurs aberrantes repose sur l'ampleur.** Un établissement déclarant 850 visites CPN1 alors que sa fourchette habituelle est de 100 à 200 est manifestement aberrant. Le même établissement déclarant *« 92 % de couverture »* ne nous apprend rien — le pourcentage est plafonné à 100, masque le volume sous-jacent et efface le signal qui sert à détecter les erreurs de déclaration.
-    - **On peut additionner des volumes entre établissements ; pas des pourcentages.** Pour obtenir un total régional ou national, la plateforme additionne les volumes des établissements. Faire une moyenne des pourcentages entre établissements de tailles différentes donne le mauvais résultat (un hôpital de 100 lits et un poste de santé de 5 lits pèseraient à parts égales).
-    - **La plateforme construit elle-même le dénominateur.** Le module Dénominateurs de couverture dérive la population cible (femmes enceintes, nourrissons, etc.) à partir des données SIGS, des enquêtes et des projections de l'ONU. Le module Estimations de couverture calcule ensuite la couverture comme `volume ÷ dénominateur`. Si vous fournissez directement un % de couverture, il n'y a plus de volume à diviser ni de comparaison à faire.
-    - **L'ajustement impute des volumes.** Les modules d'évaluation et d'ajustements de la qualité des données détectent les valeurs aberrantes au moyen de seuils statistiques sur les valeurs brutes et comblent les mois manquants par moyennes mobiles des volumes passés. Ces deux méthodes sont statistiquement dénuées de sens sur des pourcentages.
-
-    **Que faut-il extraire :** uniquement le numérateur — nombre de services rendus, doses administrées, visites enregistrées, décès déclarés, etc. La plateforme se charge de l'agrégation, de l'ajustement et du calcul de la couverture.
-
-    **Pièges courants à éviter :**
-
-    - Les *« data elements »* DHIS2 qui stockent directement la couverture en % (par exemple `Taux de couverture CPN1`) — extraire plutôt le volume sous-jacent (par exemple `Visites CPN1 — premier contact`).
-    - Les indicateurs pré-agrégés par mois ou par trimestre au niveau du district — extraire plutôt des lignes établissement-mois.
-    - Les indicateurs calculés comme *« % d'enfants complètement vaccinés »* — fournir séparément les composants sous-jacents (BCG, Penta1, Rougeole 1, etc.).
+> **Extraire des volumes, pas des pourcentages**
+>
+> Le pipeline FASTR exige des **volumes bruts de services** — le nombre réel d'événements déclarés par chaque établissement chaque mois (par exemple, *« 152 enfants ont reçu Penta1 dans cet établissement en mars 2024 »*). Il **n'accepte pas** de pourcentages, de proportions, de taux ou de chiffres de couverture pré-calculés.
+>
+> **Pourquoi cela compte :**
+>
+> - **La détection des valeurs aberrantes repose sur l'ampleur.** Un établissement déclarant 850 visites CPN1 alors que sa fourchette habituelle est de 100 à 200 est manifestement aberrant. Le même établissement déclarant *« 92 % de couverture »* ne nous apprend rien — le pourcentage est plafonné à 100, masque le volume sous-jacent et efface le signal qui sert à détecter les erreurs de déclaration.
+> - **On peut additionner des volumes entre établissements ; pas des pourcentages.** Pour obtenir un total régional ou national, la plateforme additionne les volumes des établissements. Faire une moyenne des pourcentages entre établissements de tailles différentes donne le mauvais résultat (un hôpital de 100 lits et un poste de santé de 5 lits pèseraient à parts égales).
+> - **La plateforme construit elle-même le dénominateur.** Le module Dénominateurs de couverture dérive la population cible (femmes enceintes, nourrissons, etc.) à partir des données SNIS, des enquêtes et des projections de l'ONU. Le module Estimations de couverture calcule ensuite la couverture comme `volume ÷ dénominateur`. Si vous fournissez directement un % de couverture, il n'y a plus de volume à diviser ni de comparaison à faire.
+> - **L'ajustement impute des volumes.** Les modules d'évaluation et d'ajustements de la qualité des données détectent les valeurs aberrantes au moyen de seuils statistiques sur les valeurs brutes et comblent les mois manquants par la moyenne des mois voisins. Ces deux méthodes sont statistiquement dénuées de sens sur des pourcentages.
+>
+> **Que faut-il extraire :** uniquement le numérateur — nombre de services rendus, doses administrées, visites enregistrées, décès déclarés, etc. La plateforme se charge de l'agrégation, de l'ajustement et du calcul de la couverture.
+>
+> **Pièges courants à éviter :**
+>
+> - Les *« data elements »* DHIS2 qui stockent directement la couverture en % (par exemple `Taux de couverture CPN1`) — extraire plutôt le volume sous-jacent (par exemple `Visites CPN1 — premier contact`).
+> - Les indicateurs pré-agrégés par mois ou par trimestre au niveau du district — extraire plutôt des lignes établissement-mois.
+> - Les indicateurs calculés comme *« % d'enfants complètement vaccinés »* — fournir séparément les composants sous-jacents (BCG, Penta1, Rougeole 1, etc.).
 
 ### Quel est le format et la granularité requis ?
 
@@ -160,7 +160,7 @@ Tous les indicateurs de l'instance vivent dans une seule table (**Données → S
 | **Élément DHIS2** | Un élément de données ou un indicateur DHIS2, avec au besoin une combinaison d'options de catégorie | Récupéré par une importation DHIS2 |
 | **Téléversé** | Des valeurs fournies dans un fichier CSV | Téléversé sur la page Importations |
 | **Somme** | La somme d'autres indicateurs | Calculé à partir de ses membres |
-| **Calculé** | Une formule sur d'autres indicateurs et des chiffres de population | Calculé par le module Valeurs des indicateurs à la génération d'un paquet de résultats |
+| **Calculé** | Une formule sur d'autres indicateurs et des chiffres de population | Calculé par le module Utilisation des services à la génération d'un paquet de résultats |
 
 Les lignes marquées **Spécial** sont les indicateurs que les modules d'analyse lisent par leur ID (`anc1`, `delivery`, `bcg`, `penta1` et les autres). On les remplit avec le bon code DHIS2 plutôt que de les recréer.
 
@@ -173,11 +173,11 @@ Pour ajouter des éléments DHIS2 : cliquez sur **Ajouter depuis DHIS2**, cherch
 1. **Indicateurs** : cochez les indicateurs à récupérer. Les indicateurs calculés, sommes et téléversés ne sont pas récupérés, parce qu'une importation DHIS2 ne peut pas le faire ; l'assistant le signale.
 2. **Heure** : **Maintenant**, **Une fois, à une heure donnée**, ou **Récurrente** (chaque jour, semaine, mois ou tous les trois mois, avec une heure de début et un fuseau horaire). Une importation récurrente est ce qui garde une instance à jour sans que personne ait à y penser.
 3. **Configuration** : la plage de périodes, sous la forme d'une année et d'un mois de départ et d'un nombre de mois.
-4. **Vérifier et lancer** : la connexion, les indicateurs, la fenêtre et le nombre de paires (élément DHIS2, mois) à récupérer. Depuis la version 1.76, cette étape interroge aussi DHIS2 sur la sélection avant le lancement et avertit des ID qui pointent vers une formule DHIS2 plutôt qu'un élément de données, et des ID que DHIS2 ne connaît plus. Cliquez sur **Lancer l'importation**.
+4. **Vérifier et lancer** : la connexion, les indicateurs, la fenêtre et le nombre de paires (élément DHIS2, mois) à récupérer. Cette étape interroge aussi DHIS2 sur la sélection avant le lancement et avertit des ID qui pointent vers une formule DHIS2 plutôt qu'un élément de données, et des ID que DHIS2 ne connaît plus. Cliquez sur **Démarrer l'importation**.
 
 L'importation tourne sur le serveur. L'onglet **En cours** montre la progression, **Historique** garde le résultat, et l'importation conserve toutes les paires réussies même si certaines ont échoué. L'onglet **Registre** de la page Données SNIS liste, par indicateur, les mois qui ont des données, la dernière importation et les mois en échec, et permet de relancer seulement ceux-là.
 
-Une importation change les données de l'instance, pas ce que voient les projets. Les projets lisent un paquet de résultats ; après une importation, un administrateur génère donc un nouveau paquet (**Résultats → Générer un nouveau paquet de résultats**) et l'épingle ou le rattache. La séquence importer, générer, épingler est la routine mensuelle d'une instance.
+Une importation change les données de l'instance, pas ce que montrent les visualisations, présentations et rapports. Ces produits lisent un paquet de résultats ; après une importation, un administrateur génère donc un nouveau paquet (**Résultats → Générer un nouveau paquet de résultats**), l'ouvre quand il est **Prêt**, l'épingle, puis déplace chaque produit vers ce paquet. La séquence importer, générer, épingler est la routine mensuelle d'une instance.
 
 ---
 
@@ -216,7 +216,7 @@ L'approche FASTR se concentre sur les ajustements de la qualité des données af
 
 **Complexité de l'analyse**
 
-L'approche FASTR utilise des méthodes statistiques plus avancées, telles que l'analyse de régression, qui ne sont pas disponibles dans DHIS2. Alors que DHIS2 permet de tracer des tendances dans le temps à partir de données brutes, FASTR peut aller plus loin en identifiant les augmentations ou diminutions significatives du volume de services, en ajustant les problèmes de qualité des données, en tenant compte des variations saisonnières attendues et en comparant des périodes clés, par exemple avant et après une réforme.
+L'approche FASTR utilise des méthodes statistiques plus avancées, telles que des modèles statistiques des volumes attendus, qui ne sont pas disponibles dans DHIS2. Alors que DHIS2 permet de tracer des tendances dans le temps à partir de données brutes, FASTR peut aller plus loin en identifiant les augmentations ou diminutions significatives du volume de services, en ajustant les problèmes de qualité des données, en tenant compte des variations saisonnières attendues et en comparant des périodes clés, par exemple avant et après une réforme.
 
 Le choix entre DHIS2 et l'approche FASTR doit être guidé par l'objectif spécifique de votre analyse. Sélectionnez l'outil qui correspond le mieux à vos besoins analytiques !
 <!-- /SLIDE -->

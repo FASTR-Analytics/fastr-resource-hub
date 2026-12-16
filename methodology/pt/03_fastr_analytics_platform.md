@@ -17,7 +17,7 @@ A plataforma oferece funcionalidades abrangentes de gestão de dados. Os utiliza
 
 ### Análise de dados
 
-As capacidades analíticas são fornecidas por módulos: avaliação da qualidade dos dados, ajustes da qualidade dos dados, deteção de perturbações, denominadores de cobertura, estimativas de cobertura e valores dos indicadores. Um administrador escolhe os módulos e gera um **pacote de resultados**, um conjunto versionado de resultados já calculados para toda a instância. Um pacote fica fixado como referência; um novo mês de dados dá um novo pacote. Os utilizadores nunca executam análises: leem pacotes.
+As capacidades analíticas são fornecidas por módulos: avaliação da qualidade dos dados, ajustes da qualidade dos dados, deteção de perturbações, utilização dos serviços, deteção de perturbações, denominadores de cobertura e estimativas de cobertura. Um administrador escolhe os módulos e gera um **pacote de resultados**, um conjunto versionado de resultados já calculados para toda a instância. Um pacote fica fixado como referência; um novo mês de dados dá um novo pacote. Os utilizadores nunca executam análises: leem pacotes.
 
 ### Assistente de IA
 
@@ -79,7 +79,7 @@ A plataforma segue um fluxo de dados estruturado: **Importação de dados → Pa
 
 ### Idiomas suportados
 
-A aplicação suporta atualmente inglês e francês. As definições de idioma podem ser configuradas ao nível da instância para satisfazer as necessidades de diferentes comunidades de utilizadores.
+A aplicação está disponível em inglês, francês e português. Cada instância de país tem um idioma predefinido, e cada utilizador pode mudar de idioma com o botão da barra superior; a escolha fica guardada no seu navegador.
 
 ### Requisitos do navegador
 
@@ -125,13 +125,14 @@ Os dados da Avaliação de Unidades de Saúde (HFA) contêm informações sobre 
 
 ### Indicadores
 
-**Os indicadores** são métricas de saúde mensuráveis utilizadas na plataforma. Existem três tipos:
+**Os indicadores** são métricas de saúde mensuráveis utilizadas na plataforma. Todos os indicadores da instância estão numa única tabela, e cada um tem um de quatro tipos:
 
-- **Os indicadores comuns** são definidos e partilhados em toda a instância para uma medição consistente.
-- **Os indicadores DHIS2** são importados de sistemas DHIS2 externos e podem seguir diferentes convenções de nomenclatura ou métodos de cálculo.
-- **Os indicadores calculados** são métricas derivadas que combinam dois valores — tipicamente um indicador numerador dividido por um denominador (outro indicador ou um valor baseado na população). Por exemplo, as consultas de ANC1 divididas pela população-alvo de mulheres grávidas fornecem uma estimativa da cobertura de ANC1. Os indicadores calculados podem ser apresentados como uma percentagem, uma contagem ou uma taxa por 10 000, e suportam limiares de semáforo para uma análise rápida do desempenho (por exemplo, verde a partir de 80%, amarelo entre 70% e 79%, vermelho abaixo de 70%).
+- **Elemento DHIS2**: um elemento de dados ou indicador DHIS2, obtido por uma importação DHIS2.
+- **Carregado**: valores fornecidos num ficheiro CSV.
+- **Soma**: a soma de outros indicadores.
+- **Calculado**: uma fórmula sobre outros indicadores e números de população, normalmente um numerador dividido por um denominador. Por exemplo, as consultas CPN1 divididas pela população-alvo de grávidas dão uma estimativa da cobertura de CPN1. Os indicadores calculados podem ser apresentados em percentagem, em número ou em taxa por 10 000, e aceitam limiares de cor.
 
-Os indicadores calculados são calculados no momento da importação do HMIS, pelo que a alteração de uma definição obriga a uma reimportação para ter efeito. Os denominadores baseados na população requerem que um ficheiro CSV da população seja carregado ao nível da instância antes de poderem ser utilizados.
+Os indicadores calculados são calculados pelo módulo Utilização dos serviços quando é gerado um pacote de resultados; uma definição alterada tem efeito no pacote seguinte. Os denominadores baseados na população requerem que um ficheiro CSV da população seja carregado ao nível da instância antes de poderem ser utilizados.
 
 ### Conjuntos de dados e versões
 
@@ -139,7 +140,7 @@ Um **conjunto de dados** é uma coleção de dados de saúde, sejam eles HMIS ou
 
 ### Módulos
 
-**Módulos** são os métodos analíticos integrados na plataforma: avaliação da qualidade dos dados, ajustes da qualidade dos dados, deteção de perturbações, denominadores de cobertura, estimativas de cobertura e valores dos indicadores. Cada módulo recebe como entrada um conjunto de dados ou os resultados de outro módulo e produz tabelas de resultados. Alguns módulos dependem de outros: as estimativas de cobertura precisam primeiro dos denominadores de cobertura.
+**Módulos** são os métodos analíticos integrados na plataforma: avaliação da qualidade dos dados, ajustes da qualidade dos dados, utilização dos serviços, deteção de perturbações, denominadores de cobertura e estimativas de cobertura. Cada módulo recebe como entrada um conjunto de dados ou os resultados de outro módulo e produz tabelas de resultados. Alguns módulos dependem de outros: as estimativas de cobertura precisam primeiro dos denominadores de cobertura.
 
 Os módulos executam-se quando um administrador gera um pacote de resultados, com as definições escolhidas nesse momento (**Predefinições dos módulos** na página Resultados). A plataforma mostra os módulos pelo seu rótulo; num produto ou no Explorar, o utilizador escolhe um módulo e uma das suas métricas.
 
@@ -175,8 +176,9 @@ Duas outras definições decidem o que um utilizador vê. O **acesso aos dados**
 
 A plataforma avalia automaticamente a integridade e a precisão dos dados, gerando pontuações de qualidade que ajudam os utilizadores a identificar potenciais problemas nos dados. Estas pontuações apoiam os processos de revisão da qualidade dos dados e ajudam a priorizar áreas que requerem atenção.
 
-!!! dica "Guia do utilizador"
-    Para tutoriais passo a passo sobre a utilização da plataforma, consulte o [Guia do utilizador do FASTR](11_user_guide.md).
+> **Guia do utilizador**
+>
+> Para tutoriais passo a passo sobre a utilização da plataforma, consulte o [Guia do utilizador do FASTR](11_user_guide.md).
 
 ---
 

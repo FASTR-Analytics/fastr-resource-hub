@@ -1,4 +1,4 @@
-# Health Facility Assessment (HFA) Phone Survey
+# Health facility assessment (HFA) phone survey
 
 ## Background and purpose
 
@@ -10,7 +10,7 @@ FASTR's rapid-cycle HFA phone survey is designed to be low-cost, flexible, and t
 
 ### What are rapid-cycle health facility phone surveys?
 
-Effective PHC systems are critical to scaling up high-impact interventions to improve RMNCAH-N outcomes. Rapid-cycle longitudinal phone surveys conducted with health care facilities establish an ongoing monitoring platform, enabling countries to:
+Effective primary health care (PHC) systems are critical to scaling up high-impact interventions to improve reproductive, maternal, newborn, child, and adolescent health and nutrition (RMNCAH-N) outcomes. Rapid-cycle longitudinal phone surveys conducted with health care facilities establish an ongoing monitoring platform, enabling countries to:
 
 1. Continuously evaluate PHC readiness and identify obstacles to delivering high-quality care, with feedback loops to inform strengthening actions at multiple levels
 2. Keep a close watch on the implementation of health care reforms, providing the insights needed to course-correct or scale up implementation
@@ -67,7 +67,7 @@ Phone surveys have been validated against in-person surveys and give consistent 
 
 ### Questionnaire structure
 
-The standard FASTR HFA questionnaire is completed over the course of four quarterly contacts with a panel of health facilities. It covers ten core modules: three are collected every quarter, and the remaining seven are each implemented annually, at one survey round. Questions are drawn from the WHO Primary Health Care Measurement Framework and Indicators (PHCMFI) and harmonized with the HHFA, SARA, SPA, and SDI facility-assessment tools. The final questionnaire structure and module design are customized by each country and may differ from country to country.
+The standard FASTR HFA questionnaire is completed over the course of four quarterly contacts with a panel of health facilities. It covers ten core modules: three are collected every quarter, and the remaining seven are each implemented annually, at one survey round. Questions are drawn from the WHO Primary Health Care Measurement Framework and Indicators (PHCMFI) and harmonized with the facility-assessment tools HHFA (Harmonized Health Facility Assessment), SARA (Service Availability and Readiness Assessment), SPA (Service Provision Assessment) and SDI (Service Delivery Indicators). The final questionnaire structure and module design are customized by each country and may differ from country to country.
 
 | Round 1 | Round 2 | Round 3 | Round 4 |
 |---------|---------|---------|---------|
@@ -96,7 +96,7 @@ The standard FASTR HFA questionnaire is completed over the course of four quarte
 - Workforce and staffing
 - Leadership and coordination
 
-Optional modules include emergency preparedness, immunization (with Gavi), ANC operational capacity, and delivery/EmONC operational capacity.
+Optional modules include emergency preparedness, immunization (with Gavi), ANC operational capacity, and delivery and emergency obstetric and newborn care (EmONC) operational capacity.
 
 ---
 
@@ -144,7 +144,7 @@ A key feature of the FASTR approach is comparing phone survey responses to routi
 ### Use cases for linked analysis
 
 - **Non-reporting facilities**: Survey confirms whether a facility is closed or just not reporting
-- **Service volume changes**: Survey reveals how changes in coverage relate to service delivery factors such as equipment availability, stockouts of medicines, or staffing
+- **Service volume changes**: Survey reveals how changes in service volumes relate to service delivery factors such as equipment availability, stockouts of medicines, or staffing
 - **Quality interpretation**: Survey data adds context to routine data quality flags
 
 ---

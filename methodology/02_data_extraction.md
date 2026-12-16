@@ -20,7 +20,7 @@ These procedures require data processing and statistical operations that cannot 
 
 **Analysis complexity**
 
-FASTR applies analytical methods—most notably regression-based techniques—that extend beyond the descriptive trend analysis available in DHIS2. While DHIS2 supports visualization of raw service delivery trends, FASTR enables additional analytical capabilities, including:
+FASTR applies statistical methods that account for seasonality and reporting gaps, and that extend beyond the descriptive trend analysis available in DHIS2. While DHIS2 supports visualization of raw service delivery trends, FASTR enables additional analytical capabilities, including:
 
 - Identification of statistically significant increases or decreases in service volumes  
 - Adjustment for data quality limitations  
@@ -29,24 +29,24 @@ FASTR applies analytical methods—most notably regression-based techniques—th
 
 The choice between relying solely on DHIS2 analytics and applying the FASTR approach should be guided by the intended analytical purpose. FASTR is designed for analyses that require greater statistical rigor, comparability over time, and consistency across geographic levels.
 
-!!! warning "Extract counts, not percentages"
-
-    The FASTR pipeline requires **raw service counts** — the actual number of events reported by each facility each month (e.g., *"152 children received Penta1 at this facility in March 2024"*). It does **not** accept percentages, proportions, rates, or pre-calculated coverage figures.
-
-    **Why this matters:**
-
-    - **Outlier detection works on magnitude.** A facility reporting 850 ANC1 visits when its usual range is 100–200 is obviously an outlier. The same facility reporting *"92% coverage"* tells us nothing — the percentage is bounded by 100, hides the underlying volume, and erases the signal we use to flag reporting errors.
-    - **Counts can be added across facilities; percentages cannot.** To get a regional or national total, the platform sums facility counts. Averaging percentages across facilities of different sizes gives the wrong answer (a 100-bed hospital and a 5-bed health post would weigh equally).
-    - **The platform builds the denominator itself.** The Coverage denominators module derives the target population (pregnant women, infants, etc.) from HMIS data, surveys, and UN projections. The Coverage estimates module then calculates coverage as `count ÷ denominator`. If you feed in a coverage % directly, there is no count to divide and no comparison to make.
-    - **Adjustment imputes counts.** The data quality assessment and adjustments modules detect outliers using statistical thresholds on raw values and fill missing months using rolling averages of past counts. Both methods are statistically meaningless on percentages.
-
-    **What to extract:** the numerator only — number of services delivered, doses given, visits recorded, deaths registered, etc. The platform handles aggregation, adjustment, and coverage calculation.
-
-    **Common pitfalls to avoid:**
-
-    - DHIS2 *"data elements"* that store coverage % directly (e.g. `ANC1 coverage rate`) — extract the underlying count instead (e.g. `ANC1 visits — first contact`).
-    - Indicators pre-aggregated by month or quarter at the district level — extract facility-month rows instead.
-    - Computed indicators like *"% of fully immunized children"* — feed in the underlying components separately (BCG, Penta1, Measles1, etc.).
+> **Extract counts, not percentages**
+>
+> The FASTR pipeline requires **raw service counts** — the actual number of events reported by each facility each month (e.g., *"152 children received Penta1 at this facility in March 2024"*). It does **not** accept percentages, proportions, rates, or pre-calculated coverage figures.
+>
+> **Why this matters:**
+>
+> - **Outlier detection works on magnitude.** A facility reporting 850 ANC1 visits when its usual range is 100–200 is obviously an outlier. The same facility reporting *"92% coverage"* tells us nothing — the percentage is bounded by 100, hides the underlying volume, and erases the signal we use to flag reporting errors.
+> - **Counts can be added across facilities; percentages cannot.** To get a regional or national total, the platform sums facility counts. Averaging percentages across facilities of different sizes gives the wrong answer (a 100-bed hospital and a 5-bed health post would weigh equally).
+> - **The platform builds the denominator itself.** The Coverage denominators module derives the target population (pregnant women, infants, etc.) from HMIS data, surveys, and UN projections. The Coverage estimates module then calculates coverage as `count ÷ denominator`. If you feed in a coverage % directly, there is no count to divide and no comparison to make.
+> - **Adjustment imputes counts.** The data quality assessment and adjustments modules detect outliers using statistical thresholds on raw values and fill missing months using averages of the surrounding months. Both methods are statistically meaningless on percentages.
+>
+> **What to extract:** the numerator only — number of services delivered, doses given, visits recorded, deaths registered, etc. The platform handles aggregation, adjustment, and coverage calculation.
+>
+> **Common pitfalls to avoid:**
+>
+> - DHIS2 *"data elements"* that store coverage % directly (e.g. `ANC1 coverage rate`) — extract the underlying count instead (e.g. `ANC1 visits — first contact`).
+> - Indicators pre-aggregated by month or quarter at the district level — extract facility-month rows instead.
+> - Computed indicators like *"% of fully immunized children"* — feed in the underlying components separately (BCG, Penta1, Measles1, etc.).
 
 ### What format and granularity is required?
 
@@ -157,7 +157,7 @@ All indicators of the instance live in one table (**Data → HMIS → Indicators
 | **DHIS2 element** | One DHIS2 data element or indicator, optionally one category option combination | Fetched by a DHIS2 import |
 | **Uploaded** | Values supplied in a CSV file | Uploaded on the Imports page |
 | **Sum** | The sum of other indicators | Computed from its members |
-| **Calculated** | A formula over other indicators and population figures | Computed by the Indicator values module when a results package is generated |
+| **Calculated** | A formula over other indicators and population figures | Computed by the Service utilization module when a results package is generated |
 
 Rows marked **Special** are the indicators the analysis modules read by ID (`anc1`, `delivery`, `bcg`, `penta1` and the others). They are filled with the right DHIS2 code rather than recreated.
 
@@ -170,11 +170,11 @@ To add DHIS2 elements, click **Add from DHIS2**, search DHIS2 by name or ID, cli
 1. **Indicators**: tick the indicators to fetch. Calculated, Sum and Uploaded indicators are not fetched, because a DHIS2 import cannot fetch them; the wizard says so.
 2. **Time**: **Now**, **Once, at a set time**, or **Recurring** (daily, weekly, monthly or every three months, with a start time and time zone). A recurring import is how an instance stays current without anyone remembering to run it.
 3. **Config**: the period range, as a starting year and month and a number of months.
-4. **Review & launch**: the connection, the indicators, the window and the number of (DHIS2 element, month) pairs to fetch. Since version 1.76 the review step also asks DHIS2 about the selection before launch and warns about ids that point to a DHIS2 formula rather than a data element, and about ids DHIS2 no longer knows. Click **Start import**.
+4. **Review & launch**: the connection, the indicators, the window and the number of (DHIS2 element, month) pairs to fetch. The review step also asks DHIS2 about the selection before launch and warns about ids that point to a DHIS2 formula rather than a data element, and about ids DHIS2 no longer knows. Click **Start import**.
 
 The import runs on the server. The **Current** tab shows progress, **History** records the result, and the import keeps every pair that succeeded even if some failed. The HMIS Data page's **Ledger** tab lists, per indicator, the months with data, the last import and any failed months, and lets you retry just those.
 
-An import changes the instance's data, not what projects see. Projects read from a results package, so after an import an administrator generates a new package (**Results → Generate new results package**) and pins or attaches it. The sequence import, generate, pin is the monthly routine of an instance.
+An import changes the instance's data, not what visualizations, slide decks and reports show. These products read from a results package, so after an import an administrator generates a new package (**Results → Generate new results package**), opens it when it is **Ready**, pins it, and moves each product to it. The sequence import, generate, pin is the monthly routine of an instance.
 
 ---
 
@@ -212,7 +212,7 @@ The FASTR approach focuses on data quality adjustments to expand the analyses co
 
 **Analysis complexity**
 
-The FASTR approach uses more advanced statistical methods, such as regression analysis, which are not available in DHIS2. While DHIS2 can plot trends over time using raw data, FASTR can go further by identifying significant increases or decreases in service volume, adjusting for data quality issues, accounting for expected seasonal variations, and comparing key periods, such as before and after a reform.
+The FASTR approach uses more advanced statistical methods, such as statistical models of expected volumes, which are not available in DHIS2. While DHIS2 can plot trends over time using raw data, FASTR can go further by identifying significant increases or decreases in service volume, adjusting for data quality issues, accounting for expected seasonal variations, and comparing key periods, such as before and after a reform.
 
 The choice between DHIS2 and the FASTR approach should be guided by the specific purpose of your analysis. Select the tool that best aligns with your analytical needs!
 <!-- /SLIDE -->

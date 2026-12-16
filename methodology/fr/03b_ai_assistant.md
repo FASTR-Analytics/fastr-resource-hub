@@ -8,6 +8,8 @@ La plateforme FASTR inclut un assistant IA qui fournit un support à la demande 
 
 L'assistant IA aide à combler cet écart en expliquant les tendances et les patterns en langage clair, en générant des ébauches de rapports et des messages clés, et en répondant aux questions sur les données ou la méthodologie.
 
+Pour ouvrir l'assistant, cliquez sur le bouton **IA** à droite de la barre du haut. Il ouvre un panneau de conversation à côté de la page sur laquelle vous travaillez.
+
 ## Capacités
 
 ### Exploration et analyse des données
