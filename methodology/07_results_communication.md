@@ -1,20 +1,17 @@
 # Results communication and data use
 
-> **Note:** Content in this section draws on existing FASTR presentation materials and is subject to revision.
-
 ## Overview
 
-This section covers the complete process of communicating and using FASTR results:
+This section covers how FASTR results are turned into messages and actions:
 
-1. **Analytical thinking & interpretation** - Frameworks for interpreting FASTR outputs, connecting data patterns to programmatic meaning, common interpretation pitfalls to avoid, building analytical thinking skills
-
-2. **Data visualization, communication & message development** - Principles of effective data visualization, tailoring messages to different audiences, creating compelling narratives from data, best practices for presenting findings
-
-3. **Using data for decision-making** - Translating insights into action, decision-making frameworks, prioritization approaches, monitoring implementation of decisions
-
-4. **Stakeholder engagement & advocacy** - Identifying key stakeholders, engagement strategies, building buy-in for data-driven decisions, advocacy approaches
-
-5. **Practice: Generating quarterly reporting products** - Quarterly reporting workflow, using the FASTR platform for automated reports, quality assurance for reports, distribution and feedback mechanisms
+1. **Moving from data to key messages** - The difference between a result and a key takeaway, with an example
+2. **Choosing the right report format** - Matching the format to the audience and purpose
+3. **Storytelling with data** - Types and elements of a data story
+4. **Dissemination and data use roadmap** - Planning who receives which results, when and how
+5. **Three spheres of influence** - Focusing on the actions a team can control or influence
+6. **Action plan** - Planning FASTR activities for the year ahead
+7. **End user mapping** - Understanding who will use the results and what they need
+8. **Building a scorecard in the platform** - A table of indicators colored against targets
 
 ## Moving from data to key messages
 
@@ -88,7 +85,7 @@ They should be...
 
 Storytelling is a powerful communication tool to help translate data and data visualizations into compelling narratives to guide decision-making and convey important health information.
 
-### The goal of storytelling with data can vary and take various forms
+### Types of data stories
 
 - Explanation of a data visualization
 - "Once upon a time story" and what we can learn from it
@@ -105,7 +102,7 @@ Storytelling is a powerful communication tool to help translate data and data vi
 - **Issue**: What is the main health issue?
 - **Implication**: What are the actions/recommendations?
 
-### Storytelling can take different forms
+### Forms a data story can take
 
 - Can include data visualizations/images
 - With or without numbers
@@ -164,7 +161,7 @@ A data use roadmap is a strategic plan that outlines how data will be utilized, 
 
 The Three Spheres of Influence framework helps direct attention to the actions that can be taken from FASTR data. The **sphere of control** encompasses actions within a team's immediate capacity — such as defaulter tracing, register reviews, and outreach coordination. The **sphere of influence** covers actions requiring collaboration with partners, such as securing logistics or advocating for policy changes. The **sphere of concern** includes broader systemic factors like the national policy environment, external financing, and population dynamics that provide important context but are outside direct control. When planning actions from FASTR findings, teams should focus first on what they can control, then on what they can influence.
 
-## Action plan for FASTR moving forward
+## Action plan for the year ahead
 
 An action plan will help guide FASTR activities at the country level over the next year. Consider:
 
@@ -172,14 +169,14 @@ An action plan will help guide FASTR activities at the country level over the ne
 - Is there anything you want to change or add to your data use case?
 
 **Report finalization**
-- Is the report you made at the workshop the one you want to use moving forward? If not, how will you finalize your report?
+- Is your current report the one you want to use moving forward? If not, how will you finalize it?
 
 **The process for continuously updating and disseminating your quarterly analyses**
-- Who will be responsible for uploading data to the analytics platform? Creating the reports?
+- Who will be responsible for importing data and generating results packages in the platform? For creating the reports?
 
 **Continued competency building and step-down**
 - How would you like to practice? (e.g., solo, in a group, in regular weekly meetings?)
-- Who wasn't at this training that needs to understand this content? What additional training is needed?
+- Who else needs to understand this content? What additional training is needed?
 
 ### Action plan structure
 
@@ -220,17 +217,17 @@ End user mapping helps ensure that our outputs will meet the real needs of our e
 
 ## Building a scorecard in the platform
 
-A scorecard is a table of indicators by area, each cell colored green, yellow or red against thresholds. In the platform it is not a separate module or a special page: it is a table visualization on the **Indicator values** module, colored by rules that live in the indicator dictionary. Building one takes four moves.
+A scorecard is a table of indicators by area, each cell colored green, yellow or red against thresholds. In the platform it is not a separate module or a special page: it is a table visualization on the **Service utilization** module, colored by rules that are stored with each indicator. Building one takes four steps.
 
-**1. Define the indicators as calculated indicators.** On **Data → HMIS → Indicators**, click **Add indicator**, choose the type **Calculated**, and write the **Formula** over existing indicators and population figures, for example `anc4 / anc1` or `anc1 / population_pregnancies`. The **Insert indicator** and **Insert population** buttons paste the right names. Population terms come from the instance **Population** page, where person-years by area, year and population type are stored.
+**1. Define the indicators as calculated indicators.** On **Data → HMIS → Indicators**, click **Create new**, choose the type **Calculated**, and write the **Formula** over existing indicators and population figures, for example `anc4 / anc1` or `anc1 / population_pregnancies`. The **Insert indicator** and **Insert population** buttons paste the right names. Population terms come from the instance **Population** page, which stores yearly population figures by area and population type.
 
-**2. Set the display rules on each indicator.** In the same form, under **Analysis and display**, set the **Format** (number, percent, or rate per 10,000), the **Direction** (**Higher is better** or **Lower is better**), an optional **Target**, and the **Conditional formatting rule**: ascending thresholds that define the bands, for example 70 and 80 for a coverage where below 70 % is red, 70 to 80 % is yellow and above 80 % is green. The rule belongs to the indicator, so every scorecard that shows it colors it the same way.
+**2. Set the display rules on each indicator.** In the same form, under **Analysis and display**, set the **Format** (number, percent, or rate per 10,000), the **Direction** (**Higher is better** or **Lower is better**; it starts as **Not set**, and a conditional formatting rule cannot be saved until a direction is chosen), an optional **Target**, and the **Conditional formatting rule**: ascending thresholds that define the bands, for example 70 and 80 for a coverage where below 70% is red, 70 to 80% is yellow and above 80% is green. The rule belongs to the indicator, so every scorecard that shows it colors it the same way.
 
-**3. Generate a results package with Indicator values.** Calculated indicators have no values until the **Indicator values** module runs. Generate a results package (**Results → Generate new results package**) with that module ticked, then pin it; products that should show the new values are moved to it with **Results package and scope…** in their menu. Edits to formulas, thresholds or population figures take effect in the next package, not in the current one.
+**3. Generate a results package.** Calculated indicators have no values until the **Service utilization** module runs. Generate a results package (**Results → Generate new results package**) with that module ticked, open it when it is **Ready**, then pin it; products that should show the new values are moved to it with **Results package and scope…** in their menu. Edits to formulas, thresholds or population figures take effect in the next package, not in the current one.
 
-**4. Create the table as a visualization.** On the **Products** page, click **New → New visualization**, confirm the package and scope, then pick the **Indicator values** module, the metric **Indicator value**, and the preset **Scorecard table**. The table lists indicators by area for the chosen period. In the **Presentation** tab, set **Conditional formatting** to **Indicator**: each value is then colored by its own indicator's rule, and the legend shows the bands. The visualization saves itself in your folder; insert a copy of it into a report or a slide deck like any other.
+**4. Create the table as a visualization.** On the **Products** page, click **New → New visualization**, confirm the package and scope, then pick the **Service utilization** module, the metric **Indicator value**, and the preset **Scorecard table**. The table lists indicators by area for the chosen period, and each value is already colored by its own indicator's rule; the legend shows the bands. The setting is **Conditional formatting: Indicator** in the **Presentation** tab, if you want to check it. The visualization saves itself in your folder; insert a copy of it into a report or a slide deck like any other.
 
-Two habits keep a scorecard trustworthy. Decide thresholds with the program, and record where they come from, because the colors carry the message. And check the Ledger before each package, because an indicator with missing months shows a misleading value rather than an empty cell.
+Two habits keep a scorecard trustworthy. Decide thresholds with the program, and record where they come from, because the colors carry the message. And before each package, check the **Ledger** tab of the HMIS data page (**Data → HMIS → Data**), which lists for each indicator the months with data and the months that failed to import, because an indicator with missing months shows a misleading value rather than an empty cell.
 
 ---
 

@@ -3,21 +3,18 @@
 
 # Comunicação de resultados e utilização de dados
 
-**Nota:** O conteúdo desta secção baseia-se em materiais de apresentação existentes da FASTR e está sujeito a revisão.
-
 ## Visão geral
 
-Esta secção abrange o processo completo de comunicação e utilização dos resultados FASTR:
+Esta secção explica como transformar os resultados FASTR em mensagens e ações:
 
-1. **Pensamento analítico e interpretação** - Quadros de interpretação dos resultados FASTR, ligação dos padrões de dados ao significado programático, armadilhas de interpretação comuns a evitar, desenvolvimento de competências de pensamento analítico
-
-2. **Visualização de dados, comunicação e desenvolvimento de mensagens** - Princípios de visualização eficaz de dados, adaptação de mensagens a diferentes audiências, criação de narrativas convincentes a partir de dados, melhores práticas de apresentação de resultados
-
-3. **Utilização de dados para a tomada de decisões** - Traduzir as ideias em acções, quadros de tomada de decisões, abordagens de definição de prioridades, monitorização da implementação de decisões
-
-4. **Envolvimento das partes interessadas e sensibilização** - Identificar as principais partes interessadas, estratégias de envolvimento, criar adesão às decisões baseadas em dados, abordagens de sensibilização
-
-5. **Prática: Geração de produtos de relatórios trimestrais** - Fluxo de trabalho dos relatórios trimestrais, utilização da plataforma FASTR para relatórios automatizados, garantia de qualidade dos relatórios, mecanismos de distribuição e feedback
+1. **Passagem dos dados às mensagens-chave** - A diferença entre um resultado e uma mensagem-chave, com um exemplo
+2. **Escolher o formato de relatório correto** - Adequar o formato ao público e ao objetivo
+3. **Contar histórias com dados** - Tipos e elementos de uma história de dados
+4. **Roteiro de divulgação e utilização dos dados** - Planear quem recebe que resultados, quando e como
+5. **Três esferas de influência** - Concentrar-se nas ações que uma equipa pode controlar ou influenciar
+6. **Plano de ação** - Planear as atividades FASTR do ano seguinte
+7. **Mapeamento do utilizador final** - Compreender quem vai utilizar os resultados e de que precisa
+8. **Construir um scorecard na plataforma** - Uma tabela de indicadores coloridos em relação a metas
 
 ## Passagem dos dados às mensagens-chave
 
@@ -91,7 +88,7 @@ Eles deveriam ser...
 
 A narração de histórias é uma poderosa ferramenta de comunicação para ajudar a traduzir dados e visualizações de dados em narrativas convincentes para orientar a tomada de decisões e transmitir informações importantes sobre saúde.
 
-### O objetivo da narração de histórias com dados pode variar e assumir várias formas
+### Tipos de histórias de dados
 
 - Explicação de uma visualização de dados
 - "História de outrora" e o que podemos aprender com ela
@@ -108,7 +105,7 @@ A narração de histórias é uma poderosa ferramenta de comunicação para ajud
 - **Problema**: Qual é o principal problema de saúde?
 - **Implicação**: Quais são as acções/recomendações?
 
-### A narração de histórias pode assumir diferentes formas
+### As formas de uma história de dados
 
 - Pode incluir visualizações de dados/imagens
 - Com ou sem números
@@ -167,22 +164,22 @@ Um roteiro de utilização de dados é um plano estratégico que descreve como o
 
 O quadro das Três Esferas de Influência ajuda a direcionar a atenção para as acções que podem ser tomadas a partir dos dados FASTR. A **esfera de controlo** engloba acções dentro da capacidade imediata de uma equipa - tais como o rastreio de incumpridores, revisões de registos e coordenação de acções de sensibilização. A **esfera de influência** abrange acções que requerem a colaboração de parceiros, tais como a garantia de logística ou a defesa de alterações de políticas. A **esfera de preocupação** inclui factores sistémicos mais amplos, como o ambiente político nacional, o financiamento externo e a dinâmica populacional, que fornecem um contexto importante mas estão fora do controlo direto. Ao planear acções com base nas conclusões do FASTR, as equipas devem concentrar-se primeiro no que podem controlar e depois no que podem influenciar.
 
-## Plano de ação para o avanço do FASTR
+## Plano de ação para o próximo ano
 
 Um plano de ação ajudará a orientar as actividades FASTR a nível nacional durante o próximo ano. Considerar:
 
 **Os seus casos de utilização**
 - Há alguma coisa que queira alterar ou acrescentar ao seu caso de utilização de dados?
 
-**Finalização do relatório
-- O relatório que elaborou no workshop é o que pretende utilizar no futuro? Se não, como é que vai finalizar o seu relatório?
+**Finalização do relatório**
+- O seu relatório atual é o que pretende utilizar no futuro? Se não, como é que o vai finalizar?
 
-**O processo de atualização e divulgação contínua das suas análises trimestrais
-- Quem será responsável pelo carregamento de dados para a plataforma de análise? Criar os relatórios?
+**O processo de atualização e divulgação contínua das suas análises trimestrais**
+- Quem será responsável por importar os dados e gerar os pacotes de resultados na plataforma? E por criar os relatórios?
 
-**Desenvolvimento contínuo de competências e redução gradual
-- Como gostaria de exercer a sua atividade? (por exemplo, sozinho, em grupo, em reuniões semanais regulares?)
-- Quem é que não esteve presente nesta formação e precisa de compreender este conteúdo? Que formação adicional é necessária?
+**Desenvolvimento contínuo de competências e transmissão**
+- Como gostaria de praticar? (por exemplo, sozinho, em grupo, em reuniões semanais regulares?)
+- Quem mais precisa de compreender este conteúdo? Que formação adicional é necessária?
 
 ### Estrutura do plano de ação
 
@@ -223,17 +220,17 @@ O mapeamento do utilizador final ajuda a garantir que os nossos resultados satis
 
 ## Construir um scorecard na plataforma
 
-Um scorecard é uma tabela de indicadores por área, com cada célula colorida a verde, amarelo ou vermelho segundo limiares. Na plataforma não é um módulo à parte nem uma página especial: é uma visualização em tabela sobre o módulo **Valores dos indicadores**, colorida por regras que vivem no dicionário de indicadores. Construir um leva quatro passos.
+Um scorecard é uma tabela de indicadores por área, com cada célula colorida a verde, amarelo ou vermelho segundo limiares. Na plataforma não é um módulo à parte nem uma página especial: é uma visualização em tabela sobre o módulo **Utilização dos serviços**, colorida por regras guardadas com cada indicador. Construir um leva quatro passos.
 
-**1. Definir os indicadores como indicadores calculados.** Em **Dados → HMIS → Indicadores**, clique em **Adicionar indicador**, escolha o tipo **Calculado** e escreva a **Fórmula** sobre indicadores existentes e números de população, por exemplo `anc4 / anc1` ou `anc1 / population_pregnancies`. Os botões **Inserir indicador** e **Inserir população** colam os nomes certos. Os termos de população vêm da página **População** da instância, onde estão guardadas as pessoas-ano por área, ano e tipo de população.
+**1. Definir os indicadores como indicadores calculados.** Em **Dados → HMIS → Indicadores**, clique em **Criar**, escolha o tipo **Calculado** e escreva a **Fórmula** sobre indicadores existentes e números de população, por exemplo `anc4 / anc1` ou `anc1 / population_pregnancies`. Os botões **Inserir indicador** e **Inserir população** colam os nomes certos. Os termos de população vêm da página **População** da instância, que guarda os números anuais de população por área e tipo de população.
 
-**2. Definir as regras de apresentação em cada indicador.** No mesmo formulário, em **Análise e apresentação**, defina o **Formato** (número, percentagem ou taxa por 10 000), a **Direção** (**Mais alto é melhor** ou **Mais baixo é melhor**), uma **Meta** opcional e a **Regra de formatação condicional**: limiares ascendentes que definem as faixas, por exemplo 70 e 80 para uma cobertura em que abaixo de 70 % é vermelho, de 70 a 80 % amarelo e acima de 80 % verde. A regra pertence ao indicador, por isso todos os scorecards que o mostram colorem-no da mesma forma.
+**2. Definir as regras de apresentação em cada indicador.** No mesmo formulário, em **Análise e apresentação**, defina o **Formato** (número, percentagem ou taxa por 10 000), a **Direção** (**Mais alto é melhor** ou **Mais baixo é melhor**; começa como **Não definida**, e uma regra de formatação condicional não pode ser guardada enquanto não for escolhida uma direção), uma **Meta** opcional e a **Regra de formatação condicional**: limiares ascendentes que definem as faixas, por exemplo 70 e 80 para uma cobertura em que abaixo de 70 % é vermelho, de 70 a 80 % amarelo e acima de 80 % verde. A regra pertence ao indicador, por isso todos os scorecards que o mostram colorem-no da mesma forma.
 
-**3. Gerar um pacote de resultados com Valores dos indicadores.** Os indicadores calculados não têm valores até o módulo **Valores dos indicadores** correr. Gere um pacote de resultados (**Resultados → Gerar novo pacote de resultados**) com esse módulo assinalado e depois fixe-o; os produtos que devem mostrar os novos valores são movidos para ele com **Pacote de resultados e âmbito…** no seu menu. As alterações a fórmulas, limiares ou números de população têm efeito no pacote seguinte, não no atual.
+**3. Gerar um pacote de resultados.** Os indicadores calculados não têm valores até o módulo **Utilização dos serviços** correr. Gere um pacote de resultados (**Resultados → Gerar novo pacote de resultados**) com esse módulo assinalado, abra-o quando estiver **Pronto** e depois fixe-o; os produtos que devem mostrar os novos valores são movidos para ele com **Pacote de resultados e âmbito…** no seu menu. As alterações a fórmulas, limiares ou números de população têm efeito no pacote seguinte, não no atual.
 
-**4. Criar a tabela como visualização.** Na página **Produtos**, clique em **Novo → Nova visualização**, confirme o pacote e o âmbito, depois escolha o módulo **Valores dos indicadores**, a métrica **Valor do indicador** e a predefinição **Tabela scorecard**. A tabela lista os indicadores por área para o período escolhido. No separador **Apresentação**, defina a **Formatação condicional** como **Indicador**: cada valor passa a ser colorido pela regra do seu próprio indicador, e a legenda mostra as bandas. A visualização guarda-se sozinha na sua pasta; insira uma cópia dela num relatório ou numa apresentação como qualquer outra.
+**4. Criar a tabela como visualização.** Na página **Produtos**, clique em **Novo → Nova visualização**, confirme o pacote e o âmbito, depois escolha o módulo **Utilização dos serviços**, a métrica **Valor do indicador** e a predefinição **Tabela de painel de indicadores**. A tabela lista os indicadores por área para o período escolhido, e cada valor já está colorido pela regra do seu próprio indicador; a legenda mostra as faixas. A definição correspondente é **Formatação condicional: Indicador** no separador **Apresentação**, se quiser verificá-la. A visualização guarda-se sozinha na sua pasta; insira uma cópia dela num relatório ou numa apresentação como qualquer outra.
 
-Dois hábitos mantêm um scorecard fiável. Decida os limiares com o programa e registe de onde vêm, porque são as cores que transmitem a mensagem. E verifique o Registo antes de cada pacote, porque um indicador com meses em falta mostra um valor enganador em vez de uma célula vazia.
+Dois hábitos tornam um scorecard fiável. Decida os limiares com o programa e registe a sua origem, porque são as cores que transmitem a mensagem. E antes de cada pacote, verifique o separador **Registo** da página de dados HMIS (**Dados → HMIS → Dados**), que lista para cada indicador os meses com dados e os meses cuja importação falhou, porque um indicador com meses em falta mostra um valor enganador em vez de uma célula vazia.
 
 ---
 

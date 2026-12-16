@@ -3,21 +3,18 @@
 
 # Communication des résultats et utilisation des données
 
-**Note:** Le contenu de cette section s'appuie sur les documents de présentation existants du FASTR et est sujet à révision.
-
 ## Aperçu
 
-Cette section couvre l'ensemble du processus de communication et d'utilisation des résultats du FASTR :
+Cette section explique comment transformer les résultats du FASTR en messages et en actions :
 
-1. **Réflexion analytique et interprétation** - Cadres d'interprétation des résultats du FASTR, liens entre les modèles de données et la signification programmatique, pièges courants à éviter en matière d'interprétation, développement des compétences en matière de réflexion analytique
-
-2. **Visualisation des données, communication et élaboration de messages** - Principes de visualisation efficace des données, adaptation des messages à différents publics, création de récits convaincants à partir des données, meilleures pratiques de présentation des résultats
-
-3. **Utilisation des données pour la prise de décision** - Traduire les idées en actions, cadres de prise de décision, approches de priorisation, suivi de la mise en œuvre des décisions
-
-4. **Engagement des parties prenantes et plaidoyer** - Identifier les parties prenantes clés, stratégies d'engagement, susciter l'adhésion à des décisions fondées sur des données, approches en matière de plaidoyer
-
-5. **Pratique : Génération de rapports trimestriels** - Flux de travail pour les rapports trimestriels, utilisation de la plateforme FASTR pour les rapports automatisés, assurance qualité pour les rapports, distribution et mécanismes de retour d'information
+1. **Passer des données aux messages clés** - La différence entre un résultat et un message clé, avec un exemple
+2. **Choisir le bon format de rapport** - Adapter le format au public et à l'objectif
+3. **Raconter une histoire avec des données** - Types et éléments d'un récit de données
+4. **Feuille de route pour la diffusion et l'utilisation des données** - Prévoir qui reçoit quels résultats, quand et comment
+5. **Trois sphères d'influence** - Se concentrer sur les actions qu'une équipe peut maîtriser ou influencer
+6. **Plan d'action** - Planifier les activités FASTR de l'année à venir
+7. **Cartographie des utilisateurs finaux** - Comprendre qui utilisera les résultats et ce dont ils ont besoin
+8. **Construire un tableau de bord dans la plateforme** - Une table d'indicateurs colorés selon des cibles
 
 ## Passer des données aux messages clés
 
@@ -91,7 +88,7 @@ Ils devraient être...
 
 La narration est un outil de communication puissant qui permet de traduire des données et des visualisations de données en récits convaincants pour guider la prise de décision et transmettre des informations importantes sur la santé.
 
-### L'objectif de la narration avec des données peut varier et prendre diverses formes
+### Types de récits de données
 
 - Explication d'une visualisation de données
 - Histoire « Il était une fois » et ce que nous pouvons en apprendre
@@ -108,7 +105,7 @@ La narration est un outil de communication puissant qui permet de traduire des d
 - **Problématique** : Quel est le principal problème de santé ?
 - **Implications** : Quelles sont les actions/recommandations ?
 
-### La narration peut prendre différentes formes
+### Les formes d'un récit de données
 
 - Peut inclure des visualisations/images de données
 - Avec ou sans chiffres
@@ -163,7 +160,11 @@ Une feuille de route pour l'utilisation des données est un plan stratégique qu
 | **Étapes requises et responsabilités** | Définir les étapes et attribuer les rôles et responsabilités | Inscription à l'ordre du jour – Directeur ; Finalisation de la présentation – Agent |
 | **Suivi et évaluation** | Comment saurez-vous si vous avez réussi ? | Le % de rapports trimestriels diffusés dans les forums pertinents ; une liste des actions prises suite aux données est créée et maintenue |
 
-## Un plan d'action pour le FASTR qui va de l'avant
+## Trois sphères d'influence
+
+Le cadre des trois sphères d'influence aide à orienter l'attention vers les actions qui peuvent découler des données FASTR. La **sphère de contrôle** regroupe les actions à la portée immédiate d'une équipe, comme la recherche des perdus de vue, la revue des registres et la coordination des activités avancées. La **sphère d'influence** couvre les actions qui demandent une collaboration avec des partenaires, comme obtenir un appui logistique ou plaider pour un changement de politique. La **sphère de préoccupation** comprend des facteurs plus larges, comme le cadre politique national, le financement extérieur et la dynamique de la population, qui donnent un contexte important mais échappent au contrôle direct. Pour planifier des actions à partir des résultats FASTR, les équipes se concentrent d'abord sur ce qu'elles maîtrisent, puis sur ce qu'elles peuvent influencer.
+
+## Plan d'action FASTR pour l'année à venir
 
 Un plan d'action permettra d'orienter les activités du FASTR au niveau national au cours de l'année prochaine. A considérer :
 
@@ -171,14 +172,14 @@ Un plan d'action permettra d'orienter les activités du FASTR au niveau national
 - Souhaitez-vous modifier ou ajouter quelque chose à votre cas d'utilisation des données ?
 
 **Finalisation du rapport**
-- Le rapport que vous avez redige lors de l'atelier est-il celui que vous souhaitez utiliser à l'avenir ? Si ce n'est pas le cas, comment allez-vous finaliser votre rapport ?
+- Votre rapport actuel est-il celui que vous souhaitez utiliser à l'avenir ? Si ce n'est pas le cas, comment allez-vous le finaliser ?
 
 **Le processus de mise à jour et de diffusion en continu de vos analyses trimestrielles**
-- Qui sera chargé de télécharger les données sur la plateforme analytique ? De la création des rapports ?
+- Qui sera chargé d'importer les données et de générer les paquets de résultats dans la plateforme ? De créer les rapports ?
 
-**Le renforcement continu des compétences et la réduction progressive de celles-ci**
+**Le renforcement continu des compétences et leur transmission**
 - Comment souhaitez-vous exercer ? (par exemple, seul, en groupe, dans le cadre de réunions hebdomadaires régulières)
-- Qui n'était pas présent à cette formation et qui a besoin de comprendre ce contenu ? Quelle formation supplémentaire est nécessaire ?
+- Qui d'autre a besoin de comprendre ce contenu ? Quelle formation supplémentaire est nécessaire ?
 
 ### Structure du plan d'action
 
@@ -219,17 +220,17 @@ La cartographie des utilisateurs finaux permet de s'assurer que nos produits ré
 
 ## Construire un tableau de bord dans la plateforme
 
-Un tableau de bord (scorecard) est une table d'indicateurs par zone, chaque cellule colorée en vert, jaune ou rouge selon des seuils. Dans la plateforme, ce n'est ni un module à part ni une page spéciale : c'est une visualisation de type table sur le module **Valeurs des indicateurs**, colorée par des règles qui vivent dans le dictionnaire des indicateurs. La construire prend quatre gestes.
+Un tableau de bord (scorecard) est une table d'indicateurs par zone, chaque cellule colorée en vert, jaune ou rouge selon des seuils. Dans la plateforme, ce n'est ni un module à part ni une page spéciale : c'est une visualisation de type table sur le module **Utilisation des services**, colorée par des règles enregistrées avec chaque indicateur. La construire prend quatre étapes.
 
-**1. Définir les indicateurs comme indicateurs calculés.** Sur **Données → SNIS → Indicateurs**, cliquez sur **Ajouter un indicateur**, choisissez le type **Calculé**, et écrivez la **Formule** à partir des indicateurs existants et des chiffres de population, par exemple `anc4 / anc1` ou `anc1 / population_pregnancies`. Les boutons **Insérer un indicateur** et **Insérer une population** collent les bons noms. Les termes de population viennent de la page **Population** de l'instance, où sont stockées les personnes-années par zone, année et type de population.
+**1. Définir les indicateurs comme indicateurs calculés.** Sur **Données → SNIS → Indicateurs**, cliquez sur **Créer**, choisissez le type **Calculé**, et écrivez la **Formule** à partir des indicateurs existants et des chiffres de population, par exemple `anc4 / anc1` ou `anc1 / population_pregnancies`. Les boutons **Insérer un indicateur** et **Insérer une population** collent les bons noms. Les termes de population viennent de la page **Population** de l'instance, qui stocke les chiffres de population annuels par zone et type de population.
 
-**2. Régler les règles d'affichage sur chaque indicateur.** Dans le même formulaire, sous **Analyse et affichage**, réglez le **Format** (nombre, pourcentage ou taux pour 10 000), la **Direction** (**Plus élevé = meilleur** ou **Plus bas = meilleur**), une **Cible** facultative, et la **Règle de mise en forme conditionnelle** : des seuils croissants qui définissent les tranches, par exemple 70 et 80 pour une couverture où moins de 70 % est rouge, de 70 à 80 % jaune et plus de 80 % vert. La règle appartient à l'indicateur ; chaque tableau de bord qui le montre le colore de la même façon.
+**2. Régler les règles d'affichage sur chaque indicateur.** Dans le même formulaire, sous **Analyse et affichage**, réglez le **Format** (nombre, pourcentage ou taux pour 10 000), la **Direction** (**Plus élevé = meilleur** ou **Plus bas = meilleur** ; elle est d'abord **Non définie**, et une règle de mise en forme conditionnelle ne peut pas être enregistrée tant qu'une direction n'est pas choisie), une **Cible** facultative, et la **Règle de mise en forme conditionnelle** : des seuils croissants qui définissent les tranches, par exemple 70 et 80 pour une couverture où moins de 70 % est rouge, de 70 à 80 % jaune et plus de 80 % vert. La règle appartient à l'indicateur ; chaque tableau de bord qui le montre le colore de la même façon.
 
-**3. Générer un paquet de résultats avec Valeurs des indicateurs.** Les indicateurs calculés n'ont pas de valeurs tant que le module **Valeurs des indicateurs** n'a pas tourné. Générez un paquet de résultats (**Résultats → Générer un nouveau paquet de résultats**) avec ce module coché, puis épinglez-le ; les produits qui doivent montrer les nouvelles valeurs y sont déplacés avec **Paquet de résultats et portée…** dans leur menu. Les modifications de formules, de seuils ou de chiffres de population prennent effet dans le paquet suivant, pas dans le paquet courant.
+**3. Générer un paquet de résultats.** Les indicateurs calculés n'ont pas de valeurs tant que le module **Utilisation des services** n'a pas tourné. Générez un paquet de résultats (**Résultats → Générer un nouveau paquet de résultats**) avec ce module coché, ouvrez-le quand il est **Prêt**, puis épinglez-le ; les produits qui doivent montrer les nouvelles valeurs y sont déplacés avec **Paquet de résultats et portée…** dans leur menu. Les modifications de formules, de seuils ou de chiffres de population prennent effet dans le paquet suivant, pas dans le paquet courant.
 
-**4. Créer la table comme visualisation.** Sur la page **Produits**, cliquez sur **Nouveau → Nouvelle visualisation**, confirmez le paquet et la portée, puis choisissez le module **Valeurs des indicateurs**, la mesure **Valeur de l'indicateur** et le préréglage **Tableau de bord**. La table liste les indicateurs par zone pour la période choisie. Dans l'onglet **Présentation**, mettez la **Mise en forme conditionnelle** sur **Indicateur** : chaque valeur est alors colorée selon la règle de son propre indicateur, et la légende montre les bandes. La visualisation s'enregistre toute seule dans votre dossier ; insérez-en une copie dans un rapport ou une présentation comme n'importe quelle autre.
+**4. Créer la table comme visualisation.** Sur la page **Produits**, cliquez sur **Nouveau → Nouvelle visualisation**, confirmez le paquet et la portée, puis choisissez le module **Utilisation des services**, la mesure **Valeur de l'indicateur** et le préréglage **Tableau de bord**. La table liste les indicateurs par zone pour la période choisie, et chaque valeur est déjà colorée selon la règle de son propre indicateur ; la légende montre les bandes. Le réglage correspondant est **Mise en forme conditionnelle : Indicateur** dans l'onglet **Présentation**, si vous voulez le vérifier. La visualisation s'enregistre toute seule dans votre dossier ; insérez-en une copie dans un rapport ou une présentation comme n'importe quelle autre.
 
-Deux habitudes gardent un tableau de bord fiable. Décidez les seuils avec le programme, et notez d'où ils viennent, parce que ce sont les couleurs qui portent le message. Et vérifiez le Registre avant chaque paquet, parce qu'un indicateur à mois manquants affiche une valeur trompeuse plutôt qu'une cellule vide.
+Deux habitudes rendent un tableau de bord fiable. Décidez les seuils avec le programme et notez leur origine, car ce sont les couleurs qui portent le message. Et avant chaque paquet, vérifiez l'onglet **Registre** de la page des données SNIS (**Données → SNIS → Données**), qui liste pour chaque indicateur les mois avec données et les mois dont l'importation a échoué, car un indicateur avec des mois manquants affiche une valeur trompeuse plutôt qu'une cellule vide.
 
 ---
 
