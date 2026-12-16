@@ -17,4 +17,4 @@ Les résultats des contrôles de valeurs aberrantes, de complétude et de cohér
 
 - Toutes les données des indicateurs clés sont rapportées (complets)
 - Aucune valeur n'est signalée comme aberrante
-- Les seuils de cohérence sont atteints pour les paires d'indicateurs disponibles (ex. Penta1/Penta3, CPN1/CPN4)
+- Les seuils de cohérence sont atteints pour les paires d'indicateurs disponibles (ex. Penta1/Penta3, CPN1/CPN4 ; la paire BCG/accouchements n'est pas comptée)

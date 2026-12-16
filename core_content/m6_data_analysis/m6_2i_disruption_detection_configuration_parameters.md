@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Disruption detection module: Configuration parameters
+## Disruption detection module: configuration parameters
 
 **Note:** Set in Results → Module defaults. They apply to every results package generated afterward.
 

@@ -14,11 +14,11 @@ paginate: true
 </div>
 <div style="flex: 1; font-size: 0.85em;">
 
-**Ce que vous voyez :** Graphique linéaire de la couverture dans le temps. Noir = enquête, Gris = dérivé SIGS, Rouge = projeté.
+**Ce que vous voyez :** Graphique linéaire de la couverture dans le temps. Noir = enquête, Gris = dérivé SNIS, Rouge = projeté.
 
 **Formule :** Couverture % = (services / population cible) × 100
 
-**Interprétation :** Comparez les valeurs SIGS et enquête — les écarts importants suggèrent des problèmes de dénominateur. Les valeurs projetées étendent les enquêtes en utilisant les tendances SIGS.
+**Interprétation :** Comparez les valeurs SNIS et enquête — les écarts importants suggèrent des problèmes de dénominateur. Les valeurs projetées étendent les enquêtes en utilisant les tendances SNIS.
 
 </div>
 </div>

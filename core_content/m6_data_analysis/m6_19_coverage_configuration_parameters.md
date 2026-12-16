@@ -27,9 +27,9 @@ Country-specific mortality rates may be obtained from DHS reports, UN IGME, or n
 <!--
 PRESENTER NOTES:
 - Configuration parameters control denominator calculations
-- Count variable: which adjusted data to use (recommend "both")
+- Count variable: which adjusted data to use (default: adjusted for outliers)
 - Analysis levels: national, provincial, district - choose based on data quality
-- Demographic rates: defaults provided but should use country-specific values
+- Demographic rates: defaults provided (e.g. neonatal 0.03, post-neonatal 0.02, infant 0.05, under-5 0.07) but should use country-specific values
 - Sources for rates: DHS reports, UN IGME estimates, national vital statistics
 - Mortality rates affect denominator calculations significantly
 - Higher mortality = smaller surviving population denominators

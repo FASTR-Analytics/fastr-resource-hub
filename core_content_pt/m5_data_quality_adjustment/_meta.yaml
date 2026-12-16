@@ -14,7 +14,7 @@ slides:
 - file: m5_2a_completeness_adjustment_output.md
   order: 2.01
   variant: full
-  title: Resultado do ajustamento de exaustividade
+  title: Resultado do ajustamento de completude
 - file: m5_3_why_adjust_for_outliers.md
   order: 3.0
   variant: full

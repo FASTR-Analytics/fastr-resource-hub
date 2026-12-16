@@ -26,7 +26,7 @@ paginate: true
 
 <!--
 PRESENTER NOTES:
-- Outliers are values that are extreme relative to a facility's usual reporting volume; only suspiciously high values are flagged.
+- Outliers are values that are extreme relative to a facility's usual reporting volume; most are suspiciously high, but a low value above 100 can also be flagged.
 - High outlier rates can reflect data entry errors OR real programmatic events (campaigns, surges). Investigation distinguishes the two — see m4_3a "Investigating a flagged outlier".
 - The formula and method follow m4_3c "Outlier detection methodology".
 -->

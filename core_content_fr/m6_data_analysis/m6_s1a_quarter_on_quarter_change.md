@@ -15,7 +15,7 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Heatmap comparant le trimestre en cours au trimestre précédent, avec les variations >±10 % signalées.
+**Ce que vous voyez :** Diagramme à barres des totaux trimestriels. Chaque barre porte la variation en pourcentage par rapport au trimestre précédent ; les variations au-delà de ±10 % sont colorées en vert (hausse) ou en rouge (baisse).
 
 **Formule :** Variation trimestrielle % = (trimestre en cours – trimestre précédent) / trimestre précédent × 100
 
@@ -26,8 +26,8 @@ paginate: true
 
 <!--
 NOTES DU PRÉSENTATEUR :
-- Les variations trimestrielles >±10 % sont signalées — mais le seuil est configurable
+- Les variations trimestrielles >±10 % sont colorées — le seuil est configurable
 - Pour les variations signalées, demandez : problème de qualité des données, changement réel du programme ou événement externe ?
-- Ces résultats ne nécessitent pas de dénominateurs de population — utile lorsque les dénominateurs sont incertains
+- Les indicateurs de comptage ne nécessitent pas de dénominateurs de population — utile lorsque les dénominateurs sont incertains
 - Complémentaire à la vue annuelle : capture les changements plus récents
 -->

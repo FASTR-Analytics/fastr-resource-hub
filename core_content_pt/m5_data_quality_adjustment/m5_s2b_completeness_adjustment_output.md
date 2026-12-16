@@ -17,9 +17,9 @@ paginate: true
 
 **O que vê:** Mapa de calor que mostra a alteração do volume de serviço após a imputação de dados em falta com médias móveis.
 
-**Fórmula:** % de alteração = (ajustado - original) / original × 100
+**Fórmula:** % de alteração = |original - ajustado| / original × 100
 
-**Interpretação:** Os valores são normalmente positivos (a imputação acrescenta volume). Ajustes grandes indicam áreas que precisam ser melhoradas em termos de completude.
+**Interpretação:** Os valores mostram a dimensão da alteração, nunca o seu sentido; o preenchimento dos meses em falta acrescenta volume. Ajustes grandes indicam áreas que precisam ser melhoradas em termos de completude.
 
 </div>
 </div>
@@ -27,9 +27,9 @@ paginate: true
 <!--
 NOTAS DO APRESENTADOR:
 - Dois resultados mostrados: ajuste de outlier e ajuste de completude
-- Mapa de calor de outliers: valores negativos significam que os outliers foram removidos (redução das contagens inflacionadas)
-- Mapa de calor da integralidade: valores positivos significam que as lacunas foram preenchidas (aumento do volume total)
+- Ambos os mapas de calor mostram a dimensão da alteração em percentagem do volume comunicado; os valores nunca são negativos
+- Mapa de calor de outliers: sobretudo contagens inflacionadas reduzidas; mapa de calor da completude: lacunas preenchidas, acrescentando volume
 - Os grandes ajustamentos (cores escuras) indicam áreas/indicadores com problemas de qualidade dos dados
 - Utilize-os para identificar onde concentrar os esforços de melhoria da qualidade dos dados
-- Comparar regiões: quais as que têm mais problemas de anomalias do que problemas de exaustividade?
+- Comparar regiões: quais as que têm mais problemas de anomalias do que problemas de completude?
 -->

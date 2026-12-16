@@ -19,7 +19,7 @@ paginate: true
 
 **Fórmula:** % de consistência = (distritos que atendem aos critérios / total de distritos) × 100
 
-**Interpretação: A baixa consistência pode indicar problemas de fluxo de dados, dupla contagem ou subnotificação sistemática a nível distrital.
+**Interpretação:** A baixa consistência pode indicar problemas de fluxo de dados, dupla contagem ou subnotificação sistemática a nível distrital.
 
 </div>
 </div>

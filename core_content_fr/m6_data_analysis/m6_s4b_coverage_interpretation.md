@@ -27,8 +27,8 @@ paginate: true
 <!--
 PRESENTER NOTES:
 - Deux résultats présentés : tendances nationales et comparaison infranationale
-- National : comparer SIGS (gris), enquête (noir), projeté (rouge)
-- L'écart entre SIGS et enquête indique la précision du dénominateur
+- National : comparer SNIS (gris), enquête (noir), projeté (rouge)
+- L'écart entre SNIS et enquête indique la précision du dénominateur
 - Infranational : identifier les disparités géographiques pour la priorisation
 - Couverture >100% : dénominateur trop petit ou services comptés deux fois
 - Couverture très basse : dénominateur trop grand ou sous-déclaration

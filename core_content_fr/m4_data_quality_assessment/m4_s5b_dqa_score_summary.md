@@ -15,7 +15,7 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Heatmap montrant le pourcentage d'établissements-mois qui passent **tous** les contrôles de qualité, par indicateur et région.
+**Ce que vous voyez :** Heatmap montrant le pourcentage d'établissements-mois qui passent **tous** les contrôles de qualité, par région et par période.
 
 **Score :** Binaire — chaque établissement-mois est soit adéquat (passe tous les contrôles) soit non. Le pourcentage reflète la part qui réussit.
 

@@ -18,11 +18,11 @@ paginate: true
 
 **Pour l'analyse FASTR, la complétude est définie comme :** Le pourcentage d'établissements déclarants chaque mois par rapport au nombre total d'établissements censés déclarer.
 - Un établissement est considéré comme "déclarant" si une valeur non manquante est enregistrée pour l'indicateur et le mois
-- Un établissement est censé déclarer s'il a déclaré un volume quelconque pour cet indicateur à tout moment au cours de l'année
+- Un établissement est censé déclarer s'il a déclaré un volume quelconque pour cet indicateur au moins une fois au cours de la période analysée
 - Les établissements qui ne déclarent pas pendant six mois consécutifs ou plus au début ou à la fin de leur période de déclaration sont classés comme **inactifs** plutôt qu'incomplets. Cela permet de ne pas pénaliser les établissements qui n'ont pas encore commencé à déclarer ou qui ont définitivement cessé leurs activités
 
 **Notes :**
-- Un niveau élevé de complétude n'indique pas nécessairement que le SIGS est représentatif de l'ensemble de la prestation de services — certains services peuvent ne pas être fournis dans les établissements, ou certains établissements peuvent ne pas déclarer
+- Un niveau élevé de complétude n'indique pas nécessairement que le SNIS est représentatif de l'ensemble de la prestation de services — certains services peuvent ne pas être fournis dans les établissements, ou certains établissements peuvent ne pas déclarer
 - Pour les pays où DHIS2 ne stocke pas les 0, la complétude des indicateurs peut être sous-estimée s'il y a beaucoup d'établissements à faible volume
 
 <!--
@@ -32,5 +32,5 @@ PRESENTER NOTES:
 - Ceci est différent de la complétude globale du rapportage car on examine la complétude d'éléments de données spécifiques et pas seulement la réception du formulaire mensuel
 - Pour l'analyse FASTR, la complétude est définie comme : Le pourcentage d'établissements déclarants chaque mois par rapport au nombre total d'établissements censés déclarer
 - Un établissement est considéré comme "déclarant" si une valeur non manquante est enregistrée pour l'indicateur et le mois
-- Un établissement est censé déclarer s'il a déclaré un volume quelconque pour chaque indicateur à tout moment au cours de l'année
+- Un établissement est censé déclarer s'il a déclaré un volume quelconque pour cet indicateur au moins une fois au cours de la période analysée, et s'il n'est pas inactif
 -->

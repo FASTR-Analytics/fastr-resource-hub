@@ -17,5 +17,5 @@ NOTES DU PRÉSENTATEUR :
 - Lire l'acronyme à voix haute. La plupart des participants n'auront jamais entendu épeler « Frequent Assessments and System Tools for Resilience », et les mots eux-mêmes expliquent ce qu'est FASTR.
 - Le paragraphe d'ouverture reprend la formulation officielle du GFF. Rester proche du texte.
 - La phrase sur les quatre piliers en bas est un pointeur vers la diapo 4. Ne pas énumérer les piliers ici ; la diapo dédiée s'en charge.
-- Si on demande ce qui distingue FASTR de l'analyse SIGS existante : la combinaison de cycles rapides, de méthodes complémentaires multiples et d'un appui aux capacités intégré, et non une technique unique.
+- Si on demande ce qui distingue FASTR de l'analyse SNIS existante : la combinaison de cycles rapides, de méthodes complémentaires multiples et d'un appui aux capacités intégré, et non une technique unique.
 -->

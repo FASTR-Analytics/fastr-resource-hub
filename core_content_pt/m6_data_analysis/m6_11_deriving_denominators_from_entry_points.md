@@ -4,24 +4,24 @@ theme: fastr
 paginate: true
 ---
 
-## Derivando denominadores de pontos de entrada
+## Derivar denominadores a partir dos pontos de entrada
 
-Cada indicador HMIS (ANC1, entregas, BCG, Penta1) serve como um **ponto de entrada** para calcular denominadores. A partir de qualquer ponto de entrada, a cascata deriva outras populações em ambas as direcções:
+Cada indicador HMIS (ANC1, partos, BCG, Penta1) serve de **ponto de entrada** para calcular denominadores. A partir de qualquer ponto de entrada, a cascata deriva outras populações nos dois sentidos:
 
-- **Para a frente:** Aplicar taxas de mortalidade/atrito para descer na cascata
-  - *Exemplo: Elegível para DPT → Elegível para Sarampo1 → Elegível para Sarampo2
-- **Inverter as taxas de mortalidade (adicionar mortes) para subir na cascata
-  - *Exemplo:* Penta1 → Nados-vivos → Partos → Gravidezes
+- **Para a frente:** aplicar taxas de mortalidade/perda para descer na cascata
+  - *Exemplo:* elegíveis para a DPT → elegíveis para Sarampo1 → elegíveis para Sarampo2
+- **Para trás:** inverter as taxas de mortalidade (voltar a somar as mortes) para subir na cascata
+  - *Exemplo:* Penta1 → nados-vivos → nascimentos → gravidezes
 
-Isto dá-nos **múltiplas estimativas independentes do denominador** para cada população-alvo, permitindo-nos selecionar a mais exacta.
+Isto dá-nos **várias estimativas independentes do denominador** para cada população-alvo. A plataforma mantém depois uma cadeia, comparando as cadeias ANC1, parto e Penta1 com o WPP da ONU.
 
 <!--
 NOTAS DO APRESENTADOR:
-- Cada indicador do HMIS pode servir como ponto de entrada para o cálculo do denominador
-- A cascata funciona em duas direcções - para a frente e para trás
-- Para a frente: aplicar taxas de mortalidade para obter populações a jusante
-- Para trás: inverter a lógica (adicionar mortes de volta) para obter populações a montante
-- Exemplo: a partir do Penta1, pode estimar os nados-vivos, depois os partos e depois as gravidezes
-- Múltiplos pontos de entrada dão-nos múltiplas estimativas independentes do denominador
-- A existência de múltiplas estimativas permite a validação e a seleção da melhor opção
+- Cada indicador HMIS pode servir de ponto de entrada para o cálculo do denominador
+- A cascata funciona nos dois sentidos - para a frente e para trás
+- Para a frente: aplicar taxas de mortalidade para obter as populações a jusante
+- Para trás: inverter a lógica (voltar a somar as mortes) para obter as populações a montante
+- Exemplo: a partir da Penta1, pode estimar-se os nados-vivos, depois os nascimentos e depois as gravidezes
+- Vários pontos de entrada dão-nos várias estimativas independentes do denominador
+- Ter várias estimativas permite compará-las; é mantida uma cadeia, a mais próxima do WPP da ONU
 -->

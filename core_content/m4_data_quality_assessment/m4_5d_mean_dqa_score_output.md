@@ -15,7 +15,7 @@ paginate: true
 </div>
 <div class="output-text">
 
-**What you see:** Heatmap showing the average DQA score across facility-months, by indicator and region.
+**What you see:** Heatmap showing the average DQA score across facility-months, by region and period.
 
 **Score:** Average of the completeness-outlier score and the consistency score. Ranges from 0% to 100%.
 

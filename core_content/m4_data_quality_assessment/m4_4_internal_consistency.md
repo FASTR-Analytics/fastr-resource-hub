@@ -21,6 +21,7 @@ Program indicators with a predictable relationship are examined to determine whe
 | ANC1 / ANC4 | Ratio should be ≥ 0.95 |
 | Penta1 / Penta3 | Ratio should be ≥ 0.95 |
 | BCG / Facility delivery | Within 30% (≥0.7 and ≤1.3) |
+| Confirmed malaria / Treated with ACT (optional) | Within 10% (≥0.9 and ≤1.1) |
 
 We expect the number of pregnant women receiving a first ANC visit will always be higher than the number of pregnant women receiving a fourth ANC visit.
 
@@ -40,5 +41,7 @@ PRESENTER NOTES:
 - We assess at DISTRICT level because patients move between facilities within a district
 - Example: woman has ANC1 at health post, ANC4 at district hospital - still consistent at district level
 - BCG vs deliveries allows 30% tolerance because not all births happen in facilities
+- The BCG/delivery pair is shown in the consistency outputs but is not counted in the DQA score
+- The malaria pair is used only when it is chosen in the settings and the malaria indicators are in the data
 - Ask: In your context, do patients commonly seek different services at different facilities?
 -->

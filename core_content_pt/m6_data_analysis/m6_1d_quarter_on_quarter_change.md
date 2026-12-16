@@ -14,7 +14,7 @@ paginate: true
 </div>
 <div style="flex: 1; font-size: 0.85em;">
 
-**O que você vê:** Mapa de calor comparando o trimestre atual com o trimestre anterior, com alterações >±10% sinalizadas.
+**O que você vê:** Gráfico de barras dos totais trimestrais. Cada barra indica a variação percentual em relação ao trimestre anterior; as variações superiores a ±10% são coloridas a verde (aumento) ou a vermelho (queda).
 
 **Fórmula:** Variação QoQ % = (trimestre atual - trimestre anterior) / trimestre anterior × 100
 

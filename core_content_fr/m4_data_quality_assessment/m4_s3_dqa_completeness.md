@@ -12,7 +12,7 @@ La complétude de l'indicateur mesure si les établissements qui devraient décl
 
 **Définition :** Pourcentage d'établissements déclarants chaque mois par rapport aux établissements censés déclarer.
 - Un établissement est "déclarant" s'il y a une valeur non manquante pour l'indicateur ce mois-là
-- Un établissement est "censé déclarer" s'il a déclaré un volume quelconque pour cet indicateur au cours de l'année écoulée
+- Un établissement est "censé déclarer" s'il a déclaré un volume quelconque pour cet indicateur au moins une fois au cours de la période analysée
 
 Une complétude plus élevée et stable améliore la fiabilité des données.
 
@@ -20,7 +20,7 @@ Une complétude plus élevée et stable améliore la fiabilité des données.
 
 **Notes sur la complétude :**
 
-- Un niveau élevé de complétude n'indique pas nécessairement que le SIGS est représentatif de toute la prestation de services dans le pays car certains services peuvent ne pas être fournis dans les établissements, ou certains établissements peuvent ne pas déclarer.
+- Un niveau élevé de complétude n'indique pas nécessairement que le SNIS est représentatif de toute la prestation de services dans le pays car certains services peuvent ne pas être fournis dans les établissements, ou certains établissements peuvent ne pas déclarer.
 - Pour les pays où le système DHIS2 ne stocke pas les 0, la complétude des indicateurs peut être sous-estimée s'il y a beaucoup d'établissements à faible volume pour un indicateur donné.
 
 </div>

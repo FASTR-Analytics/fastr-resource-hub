@@ -11,9 +11,9 @@ Each HMIS indicator (ANC1, deliveries, BCG, Penta1) serves as an **entry point**
 - **Forward:** Apply mortality/attrition rates to move down the cascade
   - *Example:* DPT-eligible → Measles1-eligible → Measles2-eligible
 - **Backward:** Reverse mortality rates (add deaths back) to move up the cascade
-  - *Example:* Penta1 → Live births → Deliveries → Pregnancies
+  - *Example:* Penta1 → Live births → Births → Pregnancies
 
-This gives us **multiple independent denominator estimates** for each target population, allowing us to select the most accurate one.
+This gives us **multiple independent denominator estimates** for each target population. The platform then keeps one chain by comparing the ANC1, delivery and Penta1 chains with UN WPP.
 
 <!--
 PRESENTER NOTES:
@@ -21,7 +21,7 @@ PRESENTER NOTES:
 - Cascade works in two directions - forward and backward
 - Forward: apply mortality rates to get downstream populations
 - Backward: reverse the logic (add deaths back) to get upstream populations
-- Example: from Penta1, can estimate live births, then deliveries, then pregnancies
+- Example: from Penta1, can estimate live births, then births, then pregnancies
 - Multiple entry points give us multiple independent denominator estimates
-- Having multiple estimates allows validation and selection of best option
+- Having multiple estimates allows comparison; one chain is kept, the one closest to UN WPP
 -->

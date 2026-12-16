@@ -42,7 +42,7 @@ slides:
 - file: m6_2i_disruption_detection_configuration_parameters.md
   order: 2.09
   variant: full
-  title: 'Disruption detection module: Configuration parameters'
+  title: 'Disruption detection module: configuration parameters'
 - file: m6_5b_coverage_section_opener.md
   order: 5.02
   variant: full
@@ -146,7 +146,7 @@ slides:
 - file: m6_s3f_five_denominator_options.md
   order: 3.06
   variant: condensed
-  title: Five denominator options for FASTR analysis
+  title: Four entry points and one yardstick
 - file: m6_s3g_how_fastr_estimates_coverage.md
   order: 3.07
   variant: condensed

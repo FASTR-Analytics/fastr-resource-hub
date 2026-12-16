@@ -29,8 +29,8 @@ The denominator is not one number — it is a different group for every service.
 | Service | Target population (denominator) |
 |---|---|
 | **ANC1, ANC4** | Pregnant women in the period |
-| **Skilled delivery** | Pregnant women (expected deliveries) |
-| **Postnatal care — mother** | Recent live births / postpartum women |
+| **Skilled delivery** | Live births |
+| **Postnatal care — mother** | Live births |
 | **BCG (at birth)** | Live births |
 | **PENTA1, PENTA3** | Surviving infants in the age-eligible cohort |
 | **Measles 1 (9 months)** | Surviving infants aged 9–12 months |

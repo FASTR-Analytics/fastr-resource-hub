@@ -8,7 +8,7 @@ paginate: true
 
 O módulo Avaliação da qualidade dos dados assinalou os problemas de qualidade dos dados - valores extremos, relatórios em falta, inconsistências internas. O módulo Ajustes da qualidade dos dados continua a partir daí.
 
-O FASTR substitui os valores assinalados por estimativas razoáveis a partir dos padrões históricos de cada estabelecimento, para que as análises de utilização de serviços e de cobertura a jusante funcionem com dados mais limpos.
+O FASTR substitui os valores assinalados por estimativas razoáveis a partir dos padrões históricos de cada unidade sanitária, para que as análises de utilização de serviços e de cobertura a jusante funcionem com dados mais limpos.
 
 Para apoiar a transparência, o FASTR produz **quatro conjuntos de dados paralelos**:
 

@@ -8,6 +8,6 @@ paginate: true
 
 ![Pipeline analytique w:1000](../../resources/diagrams_fr/analytical_pipeline.svg)
 
-FASTR exécute cinq modules séquentiels : **évaluer** la qualité des données, **ajuster** les problèmes détectés, **analyser** les volumes de services ajustés, **construire** les dénominateurs de population cible, puis **estimer** la couverture.
+FASTR comprend six modules : **Évaluation de la qualité des données**, **Ajustements de la qualité des données**, **Utilisation des services**, **Détection des perturbations**, **Dénominateurs de couverture** et **Estimations de couverture**. Ils évaluent la qualité des données, ajustent les problèmes détectés, analysent les volumes de services, détectent les perturbations, construisent les dénominateurs de population cible, puis estiment la couverture.
 
 Nous allons regarder comment chaque étape fonctionne.

@@ -17,9 +17,9 @@ paginate: true
 
 **O que você vê:** Mapa de calor mostrando o quanto o volume de serviço mudou após a substituição de valores atípicos por médias móveis.
 
-**Fórmula:** % de alteração = (ajustado - original) / original × 100
+**Fórmula:** % de alteração = |original − ajustado| / original × 100
 
-**Interpretação:** Os valores são tipicamente negativos - a remoção de outliers reduz o volume. Ajustes grandes justificam uma investigação sobre a sua origem.
+**Interpretação:** Os valores mostram a dimensão da alteração, nunca o seu sentido. A substituição de outliers normalmente reduz o volume, pois a maioria dos valores assinalados é elevada. Ajustes grandes justificam uma investigação sobre a sua origem.
 
 </div>
 </div>

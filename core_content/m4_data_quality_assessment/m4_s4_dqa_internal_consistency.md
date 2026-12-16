@@ -12,8 +12,8 @@ Internal consistency checks whether related indicators maintain expected logical
 
 | Indicator pair | Expected relationship |
 |----------------|----------------------|
-| ANC1/ANC4 | Ratio should be greater than 1 |
-| Penta1/Penta3 | Ratio should be greater than 1 |
+| ANC1/ANC4 | Ratio should be at least 0.95 |
+| Penta1/Penta3 | Ratio should be at least 0.95 |
 | BCG/Facility delivery | Ratio should be within 30% (i.e. >=0.7 and <=1.3) |
 
 We expect the number of pregnant women receiving a first ANC visit will always be higher than the number of pregnant women receiving a fourth ANC visit.

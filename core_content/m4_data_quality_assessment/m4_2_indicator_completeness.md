@@ -18,7 +18,7 @@ paginate: true
 
 **For the FASTR analysis, completeness is defined as:** The percentage of reporting facilities each month out of the total number of facilities expected to report.
 - A facility is deemed to be "reporting" if there is a non-missing value recorded for the indicator and month
-- A facility is expected to report if it has reported any volume for that indicator anytime within a year
+- A facility is expected to report if it has reported any volume for that indicator at least once in the period analyzed
 - Facilities that do not report for six or more consecutive months at the beginning or end of their reporting period are classified as **inactive** rather than incomplete. This prevents penalizing facilities that have not yet begun reporting or have permanently ceased operations
 
 </div>
@@ -30,5 +30,5 @@ PRESENTER NOTES:
 - This is different from overall reporting completeness in that it looks at completeness of specific data elements and not only at the receipt of the monthly reporting form
 - For the FASTR analysis, completeness is defined as: The percentage of reporting facilities each month out of the total number of facilities expected to report
 - A facility is deemed to be "reporting" if there is a non-missing value recorded for the indicator and month
-- A facility is expected to report if it has reported any volume for each indicator anytime within a year
+- A facility is expected to report if it has reported any volume for that indicator at least once in the period analyzed, and is not inactive
 -->

@@ -12,6 +12,6 @@ A abordagem FASTR centra-se nos ajustamentos da qualidade dos dados para expandi
 
 **Complexidade da análise
 
-A abordagem FASTR utiliza métodos estatísticos mais avançados, como a análise de regressão, que não estão disponíveis no DHIS2. Enquanto o DHIS2 pode traçar tendências ao longo do tempo utilizando dados em bruto, o FASTR pode ir mais longe, identificando aumentos ou diminuições significativas no volume de serviços, ajustando para questões de qualidade dos dados, contabilizando variações sazonais esperadas e comparando períodos-chave, como antes e depois de uma reforma.
+A abordagem FASTR utiliza métodos estatísticos mais avançados, como modelos estatísticos dos volumes esperados, que não estão disponíveis no DHIS2. Enquanto o DHIS2 pode traçar tendências ao longo do tempo utilizando dados em bruto, o FASTR pode ir mais longe, identificando aumentos ou diminuições significativas no volume de serviços, ajustando para questões de qualidade dos dados, contabilizando variações sazonais esperadas e comparando períodos-chave, como antes e depois de uma reforma.
 
 A escolha entre o DHIS2 e a abordagem FASTR deve ser orientada pelo objetivo específico da sua análise. Selecione a ferramenta que melhor se adapta às suas necessidades analíticas!

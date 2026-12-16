@@ -15,7 +15,7 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Heatmap comparant la période actuelle à la même période l'année dernière, avec les changements > ±10% signalés.
+**Ce que vous voyez :** Diagramme à barres des totaux par année civile. Chaque barre porte la variation en pourcentage par rapport à l'année précédente ; les variations au-delà de ±10 % sont colorées en vert (hausse) ou en rouge (baisse). Une dernière année incomplète apparaît comme une forte baisse.
 
 **Formule :** Changement annuel % = (cette année - année dernière) / année dernière × 100
 
@@ -29,7 +29,8 @@ PRESENTER NOTES:
 - Version condensée combinant les tendances de service et la comparaison annuelle
 - Le premier graphique montre les volumes absolus - identifier les schémas globaux
 - Le deuxième graphique montre les changements relatifs - plus facile à comparer entre les indicateurs
-- Les changements annuels > ±10% sont signalés - mais le seuil est configurable
+- Les changements annuels > ±10 % sont colorés - le seuil est configurable
+- Vérifiez la période : une dernière année incomplète apparaît comme une baisse
 - Pour les changements signalés, demandez : problème de qualité des données, vrai changement de programme ou événement externe ?
-- Ces résultats ne nécessitent pas de dénominateurs de population - utile quand les dénominateurs sont incertains
+- Les indicateurs de comptage ne nécessitent pas de dénominateurs de population - utile quand les dénominateurs sont incertains
 -->

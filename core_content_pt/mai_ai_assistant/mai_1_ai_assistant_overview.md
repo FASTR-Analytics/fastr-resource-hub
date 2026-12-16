@@ -17,5 +17,5 @@ A plataforma FASTR inclui um assistente de IA que fornece suporte sob demanda pa
 **O que faz:** O assistente de IA ajuda a colmatar esta lacuna ao
 
 - Explicar tendências e padrões numa linguagem simples
-- Gerar projectos de relatórios e mensagens-chave
+- Gerar rascunhos de relatórios e mensagens-chave
 - Respondendo a perguntas sobre os dados ou a metodologia

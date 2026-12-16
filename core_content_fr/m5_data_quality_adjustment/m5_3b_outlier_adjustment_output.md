@@ -17,9 +17,9 @@ paginate: true
 
 **Ce que vous voyez :** Carte de chaleur montrant l'évolution du volume de services après remplacement des valeurs aberrantes par des moyennes mobiles.
 
-**Formule :** % de variation = (ajusté − initial) / initial × 100
+**Formule :** % de variation = |initial − ajusté| / initial × 100
 
-**Interprétation :** Les valeurs sont généralement négatives — retirer les valeurs aberrantes réduit le volume. De larges ajustements justifient une enquête sur leur origine.
+**Interprétation :** Les valeurs indiquent l'ampleur de la variation, jamais son sens. Le remplacement des valeurs aberrantes diminue généralement le volume, car la plupart des valeurs signalées sont élevées. De larges ajustements justifient une enquête sur leur origine.
 
 </div>
 </div>

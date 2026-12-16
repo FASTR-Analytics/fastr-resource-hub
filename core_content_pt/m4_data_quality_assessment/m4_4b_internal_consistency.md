@@ -11,7 +11,7 @@ paginate: true
 <div class="panel-layout">
 <div>
 
-Os pacientes muitas vezes acedem a diferentes serviços em diferentes instalações dentro de um distrito:
+Os pacientes muitas vezes acedem a diferentes serviços em diferentes unidades sanitárias dentro de um distrito:
 
 - Uma mulher pode receber **ANC1** num posto de saúde próximo, mas deslocar-se a um centro de saúde para **ANC4**
 - Uma criança pode receber **Penta1** numa clínica local, mas completar **Penta3** num hospital distrital

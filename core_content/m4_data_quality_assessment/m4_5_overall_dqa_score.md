@@ -14,4 +14,4 @@ By integrating multiple dimensions of data quality into a single score, it simpl
 
 - No missing indicator data for OPD, Penta1, and ANC1, where available
 - No outliers for OPD, Penta1, and ANC1, where available
-- Consistent reporting between Penta1/Penta3 and ANC1/ANC4
+- Consistent reporting between Penta1/Penta3 and ANC1/ANC4 (the BCG/delivery pair is not counted)

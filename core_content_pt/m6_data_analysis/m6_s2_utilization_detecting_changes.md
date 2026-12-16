@@ -15,6 +15,6 @@ Os volumes de serviços sobem e descem naturalmente - mais casos de malária na 
 Depois compara os **volumes observados** com os **volumes esperados**:
 
 - **abaixo** do esperado → potencial perturbação (rutura de stock? greve? conflito?)
-- **Acima do esperado → aumento invulgar (campanha de vacinação? novo programa?)
+- **Acima** do esperado → aumento invulgar (campanha de vacinação? novo programa?)
 
 O módulo mede **quantos serviços foram perdidos ou ganhos** e durante que período.

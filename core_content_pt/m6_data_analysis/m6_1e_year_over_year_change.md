@@ -5,7 +5,7 @@ paginate: true
 ---
 
 <!-- _class: output -->
-## Mudança de ano para ano output
+## Variação anual
 
 <div class="output-layout">
 <div class="output-viz">
@@ -15,7 +15,7 @@ paginate: true
 </div>
 <div class="output-text">
 
-**O que você vê:** Mapa de calor comparando o período atual com o mesmo período do ano passado, com alterações >±10% sinalizadas.
+**O que você vê:** Gráfico de barras dos totais por ano civil. Cada barra indica a variação percentual em relação ao ano anterior; as variações superiores a ±10% são coloridas a verde (aumento) ou a vermelho (queda). Um último ano incompleto aparece como uma grande queda.
 
 **Fórmula:** Variação anual % = (este ano - ano passado) / ano passado × 100
 

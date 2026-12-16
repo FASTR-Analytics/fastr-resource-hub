@@ -8,6 +8,6 @@ paginate: true
 
 ![Pipeline analítico w:1000](../../resources/diagrams_pt/analytical_pipeline.svg)
 
-O FASTR passa por cinco módulos sequenciais: **avaliar** a qualidade dos dados, **ajustar** os problemas encontrados, **analisar** os volumes de serviços ajustados, **construir** os denominadores da população-alvo e, em seguida, **estimar** a cobertura.
+O FASTR passa por seis módulos: **Avaliação da qualidade dos dados**, **Ajustes da qualidade dos dados**, **Utilização dos serviços**, **Detecção de perturbações**, **Denominadores de cobertura** e **Estimativas de cobertura**. Estes avaliam a qualidade dos dados, ajustam os problemas encontrados, analisam os volumes de serviços, detetam perturbações, constroem os denominadores da população-alvo e, por fim, estimam a cobertura.
 
 Veremos como funciona cada passo de cada vez.

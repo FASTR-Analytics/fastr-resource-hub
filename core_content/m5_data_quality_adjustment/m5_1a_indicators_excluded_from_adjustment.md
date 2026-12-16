@@ -8,7 +8,7 @@ paginate: true
 
 Certain indicators are excluded from the adjustment process:
 
-- **Mortality indicators** (maternal deaths, neonatal deaths, under-5 deaths): These represent discrete events where smoothing or imputation is not appropriate
+- **Mortality and stillbirth indicators** (maternal deaths, neonatal deaths, under-5 deaths, stillbirths): These represent discrete events where smoothing or imputation is not appropriate
 - **Low-volume indicators**: Indicators that never exceed 100 reported events in any month are excluded from adjustment
 
 <!--

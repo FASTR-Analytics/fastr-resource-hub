@@ -14,4 +14,4 @@ Ao integrar várias dimensões da qualidade dos dados numa única pontuação, s
 
 - Não há dados de indicadores em falta para OPD, Penta1 e ANC1, quando disponíveis
 - Ausência de valores anómalos para OPD, Penta1 e ANC1, quando disponíveis
-- Relatórios consistentes entre Penta1/Penta3 e ANC1/ANC4
+- Relatórios consistentes entre Penta1/Penta3 e ANC1/ANC4 (o par BCG/partos não é contado)

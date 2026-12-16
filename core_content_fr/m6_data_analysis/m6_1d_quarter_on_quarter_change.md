@@ -14,7 +14,7 @@ paginate: true
 </div>
 <div style="flex: 1; font-size: 0.85em;">
 
-**Ce que vous voyez :** Carte de chaleur comparant le trimestre en cours au précédent, avec les variations >±10% signalées.
+**Ce que vous voyez :** Diagramme à barres des totaux trimestriels. Chaque barre porte la variation en pourcentage par rapport au trimestre précédent ; les variations au-delà de ±10 % sont colorées en vert (hausse) ou en rouge (baisse).
 
 **Formule :** Variation TT % = (trimestre actuel – trimestre précédent) / trimestre précédent × 100
 

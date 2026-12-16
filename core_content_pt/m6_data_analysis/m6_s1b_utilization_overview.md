@@ -5,7 +5,7 @@ paginate: true
 ---
 
 <!-- _class: output -->
-## Mudança de ano para ano output
+## Variação anual
 
 <div class="output-layout">
 <div class="output-viz">
@@ -15,7 +15,7 @@ paginate: true
 </div>
 <div class="output-text">
 
-**O que você vê:** Mapa de calor comparando o período atual com o mesmo período do ano passado, com alterações >±10% sinalizadas.
+**O que você vê:** Gráfico de barras dos totais por ano civil. Cada barra indica a variação percentual em relação ao ano anterior; as variações superiores a ±10% são coloridas a verde (aumento) ou a vermelho (queda). Um último ano incompleto aparece como uma grande queda.
 
 **Fórmula:** Variação anual % = (este ano - ano passado) / ano passado × 100
 
@@ -29,7 +29,8 @@ NOTAS DO APRESENTADOR:
 - Versão condensada combinando tendências de serviço e comparação anual
 - O primeiro gráfico mostra volumes absolutos - identifica padrões gerais
 - O segundo gráfico mostra as alterações relativas - mais fácil de comparar entre indicadores
-- As alterações anuais >±10% são assinaladas - mas o limiar é configurável
+- As alterações anuais >±10% são coloridas - o limiar é configurável
+- Verifique o período: um último ano incompleto aparece como uma queda
 - Para as alterações assinaladas, perguntar: problema de qualidade dos dados, alteração real do programa ou evento externo?
-- Estes resultados não requerem denominadores de população - útil quando os denominadores são incertos
+- Os indicadores de contagem não requerem denominadores de população - útil quando os denominadores são incertos
 -->

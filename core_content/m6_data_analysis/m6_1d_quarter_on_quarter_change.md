@@ -14,7 +14,7 @@ paginate: true
 </div>
 <div style="flex: 1; font-size: 0.85em;">
 
-**What you see:** Heatmap comparing current quarter to the previous quarter, with changes >±10% flagged.
+**What you see:** Bar chart of quarterly totals. Each bar is labeled with the percent change from the previous quarter; changes beyond ±10% are colored green (rise) or red (fall).
 
 **Formula:** QoQ change % = (current quarter – previous quarter) / previous quarter × 100
 

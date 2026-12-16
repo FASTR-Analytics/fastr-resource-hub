@@ -14,7 +14,7 @@ paginate: true
 </div>
 <div style="flex: 1; font-size: 0.85em;">
 
-**What you see:** Line chart showing coverage over time. Black = survey, Grey = HMIS-derived, Red = projected.
+**What you see:** Line chart showing coverage over time. Black = survey, Gray = HMIS-derived, Red = projected.
 
 **Formula:** Coverage % = (services / target population) × 100
 

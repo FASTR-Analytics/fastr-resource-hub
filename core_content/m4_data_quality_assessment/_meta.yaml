@@ -84,7 +84,7 @@ slides:
 - file: m4_6_dqa_configuration_parameters.md
   order: 6.0
   variant: full
-  title: 'DQA module: Configuration parameters'
+  title: 'DQA module: configuration parameters'
 - file: m4_s0_fastr_analytical_pipeline.md
   order: 0.0
   variant: condensed

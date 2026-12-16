@@ -19,14 +19,14 @@ paginate: true
 
 **Fórmula:** % de valores atípicos = (valores sinalizados / valores totais) × 100
 
-**Interpretação:** Taxas elevadas podem indicar erros de introdução de dados ou eventos legítimos, como campanhas. Rever os registos das instalações para distinguir entre os dois.
+**Interpretação:** Taxas elevadas podem indicar erros de introdução de dados ou eventos legítimos, como campanhas. Rever os registos das unidades sanitárias para distinguir entre os dois.
 
 </div>
 </div>
 
 <!--
 NOTAS DO APRESENTADOR:
-- Os valores anómalos são valores extremos em relação ao volume habitual de relatórios de uma instituição; apenas os valores suspeitosamente elevados são assinalados.
+- Os valores anómalos são valores extremos em relação ao volume habitual de relatórios de uma unidade sanitária; a maioria é suspeitosamente elevada, mas um valor baixo acima de 100 também pode ser sinalizado.
 - As taxas elevadas de valores anómalos podem refletir erros de introdução de dados OU eventos programáticos reais (campanhas, picos). A investigação distingue os dois - ver m4_3a "Investigação de um valor atípico assinalado".
 - A fórmula e o método seguem m4_3c "Metodologia de deteção de valores atípicos".
 -->

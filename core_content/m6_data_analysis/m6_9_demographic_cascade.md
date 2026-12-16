@@ -16,7 +16,7 @@ Demographic cascade shows how populations transform through life stages
 - Births → subtract stillbirths → live births
 - Live births → subtract neonatal deaths → DPT-eligible
 - DPT-eligible → subtract post-neonatal deaths → Measles-eligible
-- Each step uses country-specific mortality rates
+- Each step uses a demographic rate set in the Coverage denominators module (defaults can be replaced with country values)
 - This logic works in both directions (forward and backward)
 
 Key formulas:

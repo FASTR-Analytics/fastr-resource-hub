@@ -6,6 +6,6 @@ paginate: true
 
 ## Notes sur la complétude
 
-- Un niveau élevé de complétude n'indique pas nécessairement que le SIGS est représentatif de l'ensemble des prestations de services dans le pays, car certains services peuvent ne pas être délivrés dans les établissements, ou certains établissements peuvent ne pas notifier
+- Un niveau élevé de complétude n'indique pas nécessairement que le SNIS est représentatif de l'ensemble des prestations de services dans le pays, car certains services peuvent ne pas être délivrés dans les établissements, ou certains établissements peuvent ne pas notifier
 
 - Pour les pays où le système DHIS2 ne stocke pas les zéros, la complétude des indicateurs peut être sous-estimée s'il existe de nombreux établissements à faible volume pour un indicateur donné

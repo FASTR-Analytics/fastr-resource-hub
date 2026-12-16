@@ -17,9 +17,9 @@ paginate: true
 
 **Ce que vous voyez :** Carte de chaleur montrant l'évolution du volume de services après imputation des données manquantes par des moyennes mobiles.
 
-**Formule :** % de variation = (ajusté − initial) / initial × 100
+**Formule :** % de variation = |initial − ajusté| / initial × 100
 
-**Interprétation :** Les valeurs sont généralement positives — l'imputation ajoute du volume. De larges ajustements signalent des zones où la complétude doit être améliorée à la source.
+**Interprétation :** Les valeurs indiquent l'ampleur de la variation, jamais son sens ; le remplissage des mois manquants ajoute du volume. De larges ajustements signalent des zones où la complétude doit être améliorée à la source.
 
 </div>
 </div>

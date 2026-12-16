@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Saída de cobertura: Tendências nacionais
+## Resultado da cobertura: tendências nacionais
 
 <div style="display: flex; gap: 1em;">
 <div style="flex: 1.2;">
@@ -14,11 +14,11 @@ paginate: true
 </div>
 <div style="flex: 1; font-size: 0.85em;">
 
-**O que você vê:** Gráfico de linhas mostrando a cobertura ao longo do tempo. Preto = inquérito, Cinzento = derivado do HMIS, Vermelho = projetado.
+**O que se vê:** gráfico de linhas que mostra a cobertura ao longo do tempo. Preto = inquérito, Cinzento = derivado do HMIS, Vermelho = projetado.
 
 **Fórmula:** % de cobertura = (serviços / população-alvo) × 100
 
-**Interpretação: Compare os valores do HMIS e do inquérito - grandes lacunas sugerem problemas de denominador. Os valores projectados ampliam os inquéritos utilizando as tendências do HMIS.
+**Interpretação:** compare os valores do HMIS e dos inquéritos - grandes diferenças sugerem problemas de denominador. Os valores projetados prolongam os inquéritos usando as tendências do HMIS.
 
 </div>
 </div>

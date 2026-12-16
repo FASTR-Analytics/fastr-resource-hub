@@ -15,7 +15,7 @@ paginate: true
 </div>
 <div class="output-text">
 
-**What you see:** Heatmap comparing current period to same period last year, with changes >±10% flagged.
+**What you see:** Bar chart of calendar-year totals. Each bar is labeled with the percent change from the previous year; changes beyond ±10% are colored green (rise) or red (fall). An incomplete latest year shows as a large drop.
 
 **Formula:** YoY change % = (this year - last year) / last year × 100
 

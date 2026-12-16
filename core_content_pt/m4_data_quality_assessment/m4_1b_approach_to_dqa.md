@@ -8,7 +8,7 @@ paginate: true
 
 **Desafio:** Os dados de rotina das unidades de saúde podem conter limitações de qualidade:
 - Os valores reportados podem estar fora de intervalos plausíveis
-- As lacunas nos relatórios afectam a exaustividade dos dados
+- As lacunas nos relatórios afectam a completude dos dados
 - Existem incoerências entre indicadores relacionados
 
 &nbsp;

@@ -6,7 +6,7 @@ paginate: true
 
 ## Qu'est-ce que l'utilisation des services ?
 
-L'utilisation des services mesure **combien de services de santé sont délivrés** — visites prénatales, vaccinations, accouchements, consultations externes — par qui, où, et dans le temps.
+L'utilisation des services mesure **combien de services de santé sont délivrés** — visites prénatales, vaccinations, accouchements, consultations externes — pour qui, où, et dans le temps.
 
 La suivre vous dit si le système répond à la demande. Une tendance à la hausse peut indiquer un meilleur accès ; une baisse peut signaler une rupture de stock, une grève, un choc, ou une vraie baisse du besoin.
 

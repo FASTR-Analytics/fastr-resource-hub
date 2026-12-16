@@ -16,7 +16,7 @@ La cascade démographique montre comment les populations se transforment au fil 
 - Naissances → soustraire les mort-nés → naissances vivantes
 - Naissances vivantes → soustraire les décès néonataux → éligibles au DTC
 - Éligibles au DTC → soustraire les décès post-néonataux → éligibles à la rougeole
-- Chaque étape utilise des taux de mortalité spécifiques au pays
+- Chaque étape utilise un taux démographique fixé dans le module Dénominateurs de couverture (les valeurs par défaut peuvent être remplacées par celles du pays)
 - Cette logique fonctionne dans les deux sens (avant et arrière)
 
 Formules clés :

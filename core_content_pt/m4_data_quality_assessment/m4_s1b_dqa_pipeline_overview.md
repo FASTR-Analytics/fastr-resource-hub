@@ -13,4 +13,4 @@ A FASTR adopta uma abordagem multifacetada, baseada na convicção de que **a qu
 - Dar ênfase à variação no tempo e no espaço em vez de estimativas pontuais
 - Interpretar os resultados de forma colaborativa com os decisores nacionais
 
-**A utilização de dados e o fornecimento de feedback são vistos como o primeiro passo para melhorar a qualidade dos dados
+**A utilização de dados e o fornecimento de feedback são vistos como o primeiro passo para melhorar a qualidade dos dados.**

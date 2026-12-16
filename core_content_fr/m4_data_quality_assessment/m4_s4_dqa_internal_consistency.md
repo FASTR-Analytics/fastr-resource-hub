@@ -11,8 +11,8 @@ La cohérence interne vérifie si les indicateurs connexes maintiennent les rela
 
 | Paire d'indicateurs | Relation attendue |
 |----------------|----------------------|
-| CPN1/CPN4 | Le rapport doit être supérieur à 1 |
-| Penta1/Penta3 | Le rapport doit être supérieur à 1 |
+| CPN1/CPN4 | Le rapport doit être au moins égal à 0,95 |
+| Penta1/Penta3 | Le rapport doit être au moins égal à 0,95 |
 | BCG/Accouchement en établissement | Le rapport doit être dans les 30% (c.-à-d. >=0,7 et <=1,3) |
 
 Nous nous attendons à ce que le nombre de femmes enceintes recevant une première visite CPN soit toujours supérieur au nombre de femmes enceintes recevant une quatrième visite CPN.

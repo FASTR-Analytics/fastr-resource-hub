@@ -4,14 +4,14 @@ theme: fastr
 paginate: true
 ---
 
-## Cinco opções de denominador para análise FASTR
+## Quatro pontos de entrada e uma referência
 
-O FASTR constrói o denominador a partir dos dados que possui. Quatro das cinco opções baseiam-se num serviço HMIS de rotina cuja população-alvo é conhecida através de inquéritos; a quinta utiliza projecções demográficas da ONU.
+O FASTR constrói o denominador a partir dos dados de que dispõe. Quatro cadeias ancoram-se num serviço HMIS de rotina cuja cobertura é conhecida através dos inquéritos; as projeções demográficas da ONU servem de referência.
 
 - **ANC1** → calcula retroativamente as gravidezes
-- **Assistência qualificada ao parto** → cálculo retroativo dos partos
-- **Imunização BCG** → cálculo retroativo de nados vivos *(apenas nacional)*
-- **Imunização Penta1** → cálculo retroativo de bebés elegíveis para DPT *(apenas nacional)*
-- **Perspectivas da população mundial da ONU** → projecções demográficas de nados-vivos *(apenas a nível nacional)*
+- **Parto institucional** → calcula retroativamente os nados-vivos
+- **Vacinação BCG** → calcula retroativamente os nados-vivos *(apenas nacional, só escolhida manualmente)*
+- **Vacinação Penta1** → calcula retroativamente os lactentes elegíveis para a DPT
+- **Perspectivas da População Mundial das Nações Unidas** → projeções nacionais de nascimentos e lactentes, usadas para comparar as cadeias *(nunca escolhidas como denominador)*
 
-Cada opção produz uma cascata de denominadores completa para cada um dos outros indicadores. O FASTR calcula todos os cinco e seleciona o melhor ajuste - ver os próximos slides.
+Cada cadeia produz uma cascata de denominadores completa para todos os outros indicadores. O FASTR compara as cadeias ANC1, parto e Penta1 com o WPP da ONU e mantém a mais próxima — ver os próximos diapositivos.

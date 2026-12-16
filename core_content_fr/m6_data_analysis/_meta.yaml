@@ -146,7 +146,7 @@ slides:
 - file: m6_s3f_five_denominator_options.md
   order: 3.06
   variant: condensed
-  title: Cinq options de dénominateur pour l'analyse FASTR
+  title: Quatre points d'entrée et un étalon
 - file: m6_s3g_how_fastr_estimates_coverage.md
   order: 3.07
   variant: condensed

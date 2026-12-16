@@ -15,7 +15,7 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Carte de chaleur montrant le pourcentage de mois-établissement qui passent **tous** les contrôles qualité, par indicateur et par région.
+**Ce que vous voyez :** Carte de chaleur montrant le pourcentage de mois-établissement qui passent **tous** les contrôles qualité, par région et par période.
 
 **Score :** Binaire — chaque mois-établissement est soit adéquat (passe tous les contrôles), soit non. Le pourcentage reflète la part qui passe.
 

@@ -16,9 +16,9 @@ paginate: true
 
 **What you see:** Heatmap showing how much service volume changed after replacing outliers with rolling averages.
 
-**Formula:** % change = (adjusted - original) / original × 100
+**Formula:** % change = |original - adjusted| / original × 100
 
-**Interpretation:** Values are typically negative (outliers removed reduce volume). Large adjustments warrant investigation into their source.
+**Interpretation:** Values show the size of the change, never its direction. Replacing outliers usually lowers volume, since most flagged values are high. Large adjustments warrant investigation into their source.
 
 </div>
 </div>

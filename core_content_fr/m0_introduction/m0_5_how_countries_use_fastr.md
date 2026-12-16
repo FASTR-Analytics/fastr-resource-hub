@@ -21,6 +21,6 @@ Dans tous les cas, FASTR permet aux pays de :
 NOTES DU PRÉSENTATEUR :
 - Différents points d'entrée, même méthodologie sous-jacente. L'équipe pays décide quelles questions de politique sont prioritaires ; les méthodes FASTR s'adaptent à ces questions.
 - Le suivi des perturbations est un point d'entrée, pas l'offre complète. Certains pays commencent par là à cause de changements de financement extérieur ; d'autres entrent pour d'autres raisons.
-- Les quatre piliers s'appliquent à tous les cas. Un pays peut faire tourner le pilier SIGS sans enquête ménages, ou l'inverse.
+- Les quatre piliers s'appliquent à tous les cas. Un pays peut faire tourner le pilier SNIS sans enquête ménages, ou l'inverse.
 - Les trois puces « dans tous les cas » sont le fil rouge. Quel que soit le point d'entrée, FASTR finit par servir le suivi de la continuité, l'identification des disparités et le dialogue de planification.
 -->

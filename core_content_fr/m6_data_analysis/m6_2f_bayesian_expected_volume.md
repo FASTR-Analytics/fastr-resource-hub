@@ -23,6 +23,6 @@ Pour chaque zone et chaque mois, le modèle additionne le volume attendu **des s
 <!--
 NOTES POUR LE PRÉSENTATEUR :
 - La ligne clé est la dernière. Quand un établissement cesse de rapporter, l'ancien modèle voyait une baisse du total. Le nouveau retire cet établissement de l'observé et de l'attendu pour ce mois, et la comparaison reste à périmètre égal.
-- « Bande de crédibilité » : la fourchette dans laquelle le modèle s'attend à voir le volume 95 fois sur 100. Hors de la bande, c'est un signal ; dedans, c'est la variation normale.
+- « Bande de crédibilité » : la fourchette qui contient le volume attendu avec une probabilité de 95 %, compte tenu des données. Elle dit à quel point le modèle est sûr du volume attendu, pas où chaque comptage rapporté doit tomber. Un observé hors de la bande est un signal à regarder ; dedans, il n'est pas signalé.
 - La bande est plus large pour les petites zones et les indicateurs à faible volume, et c'est normal : moins de données, moins de certitude.
 -->

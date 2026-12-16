@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Módulo de deteção de perturbações: parâmetros de configuração
+## Módulo Detecção de perturbações: parâmetros de configuração
 
 **Nota:** definem-se em Resultados → Predefinições dos módulos. Aplicam-se a todos os pacotes de resultados gerados depois.
 

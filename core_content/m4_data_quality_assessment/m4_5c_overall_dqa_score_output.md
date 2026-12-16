@@ -15,7 +15,7 @@ paginate: true
 </div>
 <div class="output-text">
 
-**What you see:** Heatmap showing the percentage of facility-months that pass **all** quality checks, by indicator and region.
+**What you see:** Heatmap showing the percentage of facility-months that pass **all** quality checks, by region and period.
 
 **Score:** Binary — each facility-month is either adequate (passes every check) or not. The percentage reflects the share that pass.
 

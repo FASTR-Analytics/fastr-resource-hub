@@ -4,14 +4,14 @@ theme: fastr
 paginate: true
 ---
 
-## Five denominator options for FASTR analysis
+## Four entry points and one yardstick
 
-FASTR builds the denominator from the data it does have. Four of the five options anchor on a routine HMIS service whose target population is known from surveys; the fifth uses UN demographic projections.
+FASTR builds the denominator from the data it does have. Four chains anchor on a routine HMIS service whose coverage is known from surveys; UN demographic projections serve as the yardstick.
 
 - **ANC1** → back-calculates pregnancies
-- **Skilled birth attendance** → back-calculates deliveries
-- **BCG immunization** → back-calculates live births *(national only)*
-- **Penta1 immunization** → back-calculates DPT-eligible infants *(national only)*
-- **UN World Population Prospects** → demographic projections of live births *(national only)*
+- **Institutional delivery** → back-calculates live births
+- **BCG immunization** → back-calculates live births *(national only, chosen by hand only)*
+- **Penta1 immunization** → back-calculates DPT-eligible infants
+- **UN World Population Prospects** → national projections of births and infants, used to compare the chains *(never chosen as the denominator)*
 
-Each option produces a complete denominator cascade for every other indicator. FASTR computes all five and selects the best fit — see the next slides.
+Each chain produces a complete denominator cascade for every other indicator. FASTR compares the ANC1, delivery and Penta1 chains with UN WPP and keeps the closest — see the next slides.

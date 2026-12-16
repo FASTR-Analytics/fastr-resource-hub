@@ -6,9 +6,9 @@ paginate: true
 
 ## Service coverage example: ANC4+
 
-What goes into the coverage rate for one indicator. **Numerator** = the number of pregnant women with four or more antenatal visits, taken directly from DHIS-2. **Denominator** = the total number of pregnancies in the population over the same period.
+What goes into the coverage rate for one indicator. **Numerator** = the number of pregnant women with four or more antenatal visits, taken directly from DHIS2. **Denominator** = the total number of pregnancies in the population over the same period.
 
-The numerator is easy: facilities report it every month. The denominator is the hard part: DHIS-2 does not hold a count of pregnancies. Without a defensible denominator the coverage percentage is meaningless.
+The numerator is easy: facilities report it every month. The denominator is the hard part: DHIS2 does not hold a count of pregnancies. Without a defensible denominator the coverage percentage is meaningless.
 
 The next few slides explain how FASTR builds that denominator from the data it does have.
 

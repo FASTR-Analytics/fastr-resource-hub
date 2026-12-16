@@ -18,7 +18,7 @@ slides:
 - file: m6_1e_year_over_year_change.md
   order: 1.05
   variant: full
-  title: Mudança de ano para ano output
+  title: Variação anual
 - file: m6_1f_indicator_directionality.md
   order: 1.06
   variant: full
@@ -42,15 +42,15 @@ slides:
 - file: m6_2i_disruption_detection_configuration_parameters.md
   order: 2.09
   variant: full
-  title: 'Módulo de deteção de perturbações: parâmetros de configuração'
+  title: 'Módulo Detecção de perturbações: parâmetros de configuração'
 - file: m6_5b_coverage_section_opener.md
   order: 5.02
   variant: full
-  title: Estimativa de cobertura
+  title: Estimativa da cobertura
 - file: m6_6_service_coverage_introduction.md
   order: 6.0
   variant: full
-  title: Estimativa de cobertura de serviço
+  title: Estimativa da cobertura dos serviços
 - file: m6_6b_service_coverage_introduction.md
   order: 6.02
   variant: full
@@ -62,7 +62,7 @@ slides:
 - file: m6_7_definition_of_coverage.md
   order: 7.0
   variant: full
-  title: Exemplo de cobertura de serviços
+  title: Exemplo de cobertura dos serviços
 - file: m6_8_denominators_by_service_type.md
   order: 8.0
   variant: full
@@ -70,15 +70,15 @@ slides:
 - file: m6_9_demographic_cascade.md
   order: 9.0
   variant: full
-  title: Relações esperadas que ajudam na estimativa de denominadores
+  title: Relações esperadas que ajudam a estimar os denominadores
 - file: m6_10_denominator_cascade_illustration.md
   order: 10.0
   variant: full
-  title: Estimando denominadores a partir de ANC-1
+  title: Estimar os denominadores a partir da ANC-1
 - file: m6_11_deriving_denominators_from_entry_points.md
   order: 11.0
   variant: full
-  title: Derivando denominadores de pontos de entrada
+  title: Derivar denominadores a partir dos pontos de entrada
 - file: m6_13_denominator_selection_methodology.md
   order: 13.0
   variant: full
@@ -86,23 +86,23 @@ slides:
 - file: m6_14_coverage_output_national.md
   order: 14.0
   variant: full
-  title: 'Saída de cobertura: Tendências nacionais'
+  title: 'Resultado da cobertura: tendências nacionais'
 - file: m6_14b_coverage_output_subnational.md
   order: 14.02
   variant: full
-  title: 'Saída de cobertura: Comparação subnacional'
+  title: 'Resultado da cobertura: comparação subnacional'
 - file: m6_19_coverage_configuration_parameters.md
   order: 19.0
   variant: full
-  title: 'Módulo de cobertura: Parâmetros de configuração'
+  title: 'Módulo de cobertura: parâmetros de configuração'
 - file: m6_20_fastr_pipeline_adds_on_top_of_dhis2.md
   order: 20.0
   variant: full
-  title: O que o pipeline FASTR acrescenta ao DHIS2
+  title: O que o processo FASTR acrescenta ao DHIS2
 - file: m6_21_key_takeaway.md
   order: 21.0
   variant: full
-  title: Principais conclusões
+  title: Mensagem principal
 - file: m6_s00_module_overview.md
   order: 0.0
   variant: condensed
@@ -126,7 +126,7 @@ slides:
 - file: m6_s1b_utilization_overview.md
   order: 1.02
   variant: condensed
-  title: Mudança de ano para ano output
+  title: Variação anual
 - file: m6_s2_utilization_detecting_changes.md
   order: 2.0
   variant: condensed
@@ -134,19 +134,19 @@ slides:
 - file: m6_s2c_bayesian_disruption_what_to_look_at.md
   order: 2.03
   variant: condensed
-  title: 'Deteção de perturbações (bayesiana): o que olhar'
+  title: 'Detecção de perturbações (bayesiana): o que olhar'
 - file: m6_s3_coverage_methods.md
   order: 3.0
   variant: condensed
-  title: O que é cobertura?
+  title: O que é a cobertura?
 - file: m6_s3c_coverage_example.md
   order: 3.03
   variant: condensed
-  title: 'Exemplo de cobertura de serviço: ANC4+'
+  title: 'Exemplo de cobertura dos serviços: ANC4+'
 - file: m6_s3f_five_denominator_options.md
   order: 3.06
   variant: condensed
-  title: Cinco opções de denominador para análise FASTR
+  title: Quatro pontos de entrada e uma referência
 - file: m6_s3g_how_fastr_estimates_coverage.md
   order: 3.07
   variant: condensed
@@ -154,28 +154,28 @@ slides:
 - file: m6_s3ga_demographic_relationships_intro.md
   order: 3.0701
   variant: condensed
-  title: Usando relações demográficas para estimar denominadores
+  title: Usar as relações demográficas para estimar os denominadores
 - file: m6_s3h_expected_relationships.md
   order: 3.08
   variant: condensed
-  title: Relações esperadas que ajudam na estimativa de denominadores
+  title: Relações esperadas que ajudam a estimar os denominadores
 - file: m6_s3j_four_parallel_chains.md
   order: 3.1
   variant: condensed
-  title: Quatro cadeias paralelas, o melhor ajuste vence
+  title: Quatro cadeias paralelas, vence a que melhor se ajusta
 - file: m6_s4_coverage_interpretation.md
   order: 4.0
   variant: condensed
-  title: 'Saída de cobertura: Tendências nacionais'
+  title: 'Resultado da cobertura: tendências nacionais'
 - file: m6_s4b_coverage_interpretation.md
   order: 4.02
   variant: condensed
-  title: 'Saída de cobertura: Comparação subnacional'
+  title: 'Resultado da cobertura: comparação subnacional'
 - file: m6_s6_fastr_value_beyond_dhis2.md
   order: 6.0
   variant: condensed
-  title: O que o pipeline FASTR acrescenta ao DHIS2
+  title: O que o processo FASTR acrescenta ao DHIS2
 - file: m6_s7_key_takeaway.md
   order: 7.0
   variant: condensed
-  title: Principais conclusões
+  title: Mensagem principal

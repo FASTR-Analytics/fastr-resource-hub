@@ -17,9 +17,9 @@ paginate: true
 
 **What you see:** Heatmap showing how much service volume changed after imputing missing data with rolling averages.
 
-**Formula:** % change = (adjusted − original) / original × 100
+**Formula:** % change = |original − adjusted| / original × 100
 
-**Interpretation:** Values are typically positive — imputation adds volume. Large adjustments indicate areas needing completeness improvement at source.
+**Interpretation:** Values show the size of the change, never its direction; filling missing months adds volume. Large adjustments indicate areas needing completeness improvement at source.
 
 </div>
 </div>

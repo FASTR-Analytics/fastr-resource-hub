@@ -17,9 +17,9 @@ paginate: true
 
 **What you see:** Heatmap showing how much service volume changed after imputing missing data with rolling averages.
 
-**Formula:** % change = (adjusted - original) / original × 100
+**Formula:** % change = |original - adjusted| / original × 100
 
-**Interpretation:** Values are typically positive (imputation adds volume). Large adjustments indicate areas needing completeness improvement.
+**Interpretation:** Values show the size of the change, never its direction; filling missing months adds volume. Large adjustments indicate areas needing completeness improvement.
 
 </div>
 </div>
@@ -27,8 +27,8 @@ paginate: true
 <!--
 PRESENTER NOTES:
 - Two outputs shown: outlier adjustment and completeness adjustment
-- Outlier heatmap: negative values mean outliers were removed (reduced inflated counts)
-- Completeness heatmap: positive values mean gaps were filled (increased total volume)
+- Both heatmaps show the size of the change as a percentage of reported volume; values are never negative
+- Outlier heatmap: mostly inflated counts brought down; completeness heatmap: gaps filled, adding volume
 - Large adjustments (dark colors) indicate areas/indicators with data quality issues
 - Use these to identify where to focus data quality improvement efforts
 - Compare regions: which have more outlier issues vs completeness issues?

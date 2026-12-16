@@ -10,7 +10,7 @@ Indicator completeness measures whether facilities that should be reporting data
 
 **Definition:** Percentage of facilities reporting each month out of facilities expected to report.
 - A facility is "reporting" if there is a non-missing value for the indicator that month
-- A facility is "expected to report" if it has reported any volume for that indicator within the past year
+- A facility is "expected to report" if it has reported any volume for that indicator at least once in the period analyzed
 
 Higher and stable completeness improves data reliability.
 
@@ -18,7 +18,7 @@ Higher and stable completeness improves data reliability.
 
 **Notes on completeness:**
 
-- A high level of completeness does not necessarily indicate that the HMIS is representative of all service delivery in the country as some services many not be delivered in facilities, or some facilities may not report.
+- A high level of completeness does not necessarily indicate that the HMIS is representative of all service delivery in the country as some services may not be delivered in facilities, or some facilities may not report.
 - For countries where the DHIS2 system does not store 0's, indicator completeness may be underestimated if there are many low-volume facilities for a given indicator.
 
 </div>
