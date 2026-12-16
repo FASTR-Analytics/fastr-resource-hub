@@ -1,7 +1,7 @@
 <!-- AUTO-TRANSLATED from 00_introduction.md -->
 <!-- Add REVIEWED marker after human review to protect from overwrite -->
 
-# FASTR SRMNIA-N surveillance de l'utilisation des services : Documentation méthodologique
+# Introduction
 
 ## Introduction à FASTR
 
