@@ -2266,6 +2266,7 @@ function App() {
           isBuilding={isBuilding}
           jumpTo={jumpTo}
           onJumped={() => setJumpTo(null)}
+          onImportSlides={() => setAppMode('import')}
           onCopyDeck={() => {
             const deck = workshops.find(w => w.id === currentWorkshopId) || null
             setAppMode('select')

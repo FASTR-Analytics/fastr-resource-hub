@@ -17,8 +17,10 @@ export interface EditableSlide extends SlideOrigin {
 /** Under the slide: Edit opens simple slides in fields and the rest in the
  *  Markdown editor. Saving keeps the view on the same slide; `onSaved` asks
  *  the workspace to rebuild it. */
-export function SlideEditPanel({ workshopId, slide, locked, onSaved }: {
+export function SlideEditPanel({ workshopId, slide, locked, onSaved, autoOpen, onOpened }: {
   workshopId: string; slide: EditableSlide; locked: boolean; onSaved: () => void
+  /** Open at once (a new text slide). */
+  autoOpen?: boolean; onOpened?: () => void
 }) {
   const ui = useWorkshopStore(s => s.contentLanguage)
   const L = (k: TranslationKey) => t(k, ui)
@@ -45,11 +47,22 @@ export function SlideEditPanel({ workshopId, slide, locked, onSaved }: {
     }
   }
 
+  useEffect(() => {
+    if (autoOpen && !locked && slide.editable && state === 'idle') { onOpened?.(); open() }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoOpen, slide.id])
+
   const save = async () => {
     if (!fields) return
     setBusy(true)
     try {
       const r = await saveSlide(workshopId, slide, serialize(fields))
+      // A deck's own one-slide session is named after its slide: keep the
+      // name in step when the title changes.
+      const before = parse(original)
+      if (slide.sourceKind === 'custom' && before && slide.sessionName === before.title && fields.title.trim() !== before.title) {
+        useWorkshopStore.getState().updateSession(slide.dayNumber, slide.sessionIndex, { session: fields.title.trim() })
+      }
       showToast(L(r === 'copied' ? 'smeCopyCreated' : 'smeSaved'), 'success')
       setState('idle')
       onSaved()

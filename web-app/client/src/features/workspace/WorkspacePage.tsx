@@ -6,6 +6,7 @@ import { SessionPanel } from './SessionPanel'
 import { AddContentPanel } from './AddContentPanel'
 import { SlideEditPanel, type EditableSlide } from './SlideEditPanel'
 import { useWorkshopStore } from '../../stores/workshop'
+import { workshopAPI } from '../../../lib/api'
 import { t, type TranslationKey } from '../../i18n/translations'
 import { slideDocument, SlideFrame } from '../../lib/slideFrame'
 import { allowedTarget, buildOutline, slideTitle, type OutlineSession, type WorkspaceSlide } from './outlineModel'
@@ -22,6 +23,8 @@ interface Props {
   onJumped?: () => void
   /** Opens New deck with this deck as the copy source. */
   onCopyDeck: () => void
+  /** Opens the slide import wizard. */
+  onImportSlides: () => void
 }
 
 /** Where the reader is: a session, and a slide in it (-1 when it has none). */
@@ -34,7 +37,7 @@ const isTyping = (el: EventTarget | null) => {
   return !!n && (n.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName))
 }
 
-export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBuilding, jumpTo, onJumped, onCopyDeck }: Props) {
+export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBuilding, jumpTo, onJumped, onCopyDeck, onImportSlides }: Props) {
   const id = useWorkshopStore(s => s.currentWorkshopId)
   const config = useWorkshopStore(s => s.currentConfig)
   const ui = useWorkshopStore(s => s.contentLanguage)
@@ -50,6 +53,8 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const [retry, setRetry] = useState(0)
   const [addingTo, setAddingTo] = useState<number | null>(null)
   const [flashId, setFlashId] = useState<string | null>(null)
+  // A new text slide's session: its slide opens in fields once built.
+  const [editNew, setEditNew] = useState<string | null>(null)
   // The deck version the slides were built from: the panel trusts slide
   // counts only while they match the deck as it is now.
   const [builtFrom, setBuiltFrom] = useState<unknown>(null)
@@ -215,6 +220,25 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
     showToast(`\u201C${added.session}\u201D ${L('acAddedTo')} ${d}, ${start}`, 'info', undoAction)
   }
 
+  /** A new one-slide session with a text slide, opened in fields. */
+  const addTextSlide = async (d: number) => {
+    if (!id) return
+    const title = L('newSlide')
+    const filename = `slide_${Date.now().toString(36)}.md`
+    try {
+      await workshopAPI.saveCustomSlide(id, filename, `## ${title}\n`)
+    } catch (err: any) {
+      showToast(`${L('smeSaveFailed')}: ${err.message}`, 'error')
+      return
+    }
+    const before: any[] = (useWorkshopStore.getState().currentConfig?.schedule as any)?.[`day${d}`] || []
+    addToDay(d, { session: title, slides: [`custom_slides/${filename}`], duration: 5 })
+    const now: any[] = (useWorkshopStore.getState().currentConfig?.schedule as any)?.[`day${d}`] || []
+    const added = now.find(x => !before.includes(x))
+    if (added?._id) setEditNew(added._id)
+    setAddingTo(null)
+  }
+
   const removeSession = (s: OutlineSession) => {
     if (pos?.sessionId === s.id) {
       const i = stops.findIndex(p => p.sessionId === s.id)
@@ -325,6 +349,8 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
                 workshopId={id}
                 slide={slide as unknown as EditableSlide}
                 locked={locked}
+                autoOpen={editNew === slide.sessionId}
+                onOpened={() => setEditNew(null)}
                 onSaved={() => setRetry(r => r + 1)}
               />
             )}
@@ -334,7 +360,8 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
         {/* Session */}
         <aside className="bg-white border-l border-fastr-rule overflow-y-auto px-6 py-5">
           {addingTo !== null ? (
-            <AddContentPanel day={addingTo} locked={locked} onClose={() => setAddingTo(null)} onAdd={s => addToDay(addingTo, s)} />
+            <AddContentPanel day={addingTo} locked={locked} onClose={() => setAddingTo(null)} onAdd={s => addToDay(addingTo, s)}
+              onNewTextSlide={() => addTextSlide(addingTo)} onImport={onImportSlides} />
           ) : session && currentDay && (
             <SessionPanel session={session} day={currentDay} slidesCurrent={builtFrom === config} locked={locked} onRemove={locked ? null : removeSession} />
           )}

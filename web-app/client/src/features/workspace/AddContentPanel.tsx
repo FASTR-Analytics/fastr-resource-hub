@@ -12,11 +12,15 @@ interface Props {
   onAdd: (session: Record<string, unknown>) => void
   onClose: () => void
   locked: boolean
+  /** Adds a one-slide session with a new text slide and opens it in fields. */
+  onNewTextSlide: () => void
+  /** Opens the slide import wizard. */
+  onImport: () => void
 }
 
 const INPUT = 'w-full min-h-[40px] bg-white border border-[#C9BFB4] rounded-md px-3 text-body-sm text-slate-900 focus:outline-none focus:border-fastr-secondary focus:ring-2 focus:ring-fastr-secondary/30'
 
-export function AddContentPanel({ day, onAdd, onClose, locked }: Props) {
+export function AddContentPanel({ day, onAdd, onClose, locked, onNewTextSlide, onImport }: Props) {
   const ui = useWorkshopStore(s => s.contentLanguage)
   const deckLang = ((useWorkshopStore(s => s.currentConfig?.workshop) as any)?.language || 'en') as 'en' | 'fr' | 'pt'
   const lib = useDeckLibrary(deckLang)
@@ -48,6 +52,16 @@ export function AddContentPanel({ day, onAdd, onClose, locked }: Props) {
         <label htmlFor="ac-search" className="sr-only">{L('acSearch')}</label>
         <input id="ac-search" ref={searchRef} type="search" className={INPUT} placeholder={L('acSearch')} value={query} onChange={e => setQuery(e.target.value)} />
       </div>
+
+      {!query.trim() && (
+        <div>
+          <h3 className="m-0 mb-2 text-body-sm font-semibold text-fastr-ink">{L('newSlide')}</h3>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn-primary" disabled={locked} onClick={onNewTextSlide}>{L('acTextSlide')}</button>
+            <button type="button" className="btn-secondary" disabled={locked} onClick={onImport}>{L('importSlides')}</button>
+          </div>
+        </div>
+      )}
 
       {!lib ? (
         <p className="m-0 text-body-sm text-slate-600">{L('loading')}</p>

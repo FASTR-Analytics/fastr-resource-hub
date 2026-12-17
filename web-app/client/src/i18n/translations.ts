@@ -167,7 +167,7 @@ export const translations = {
     previewDeck: 'Preview Deck',
     export: 'Export',
     rebuild: 'Rebuild',
-    newSlide: 'New Slide',
+    newSlide: 'New slide',
 
     // Content Library
     contentLibrary: 'Content Library',
@@ -422,7 +422,7 @@ export const translations = {
 
 
     // Slide Import
-    importSlides: 'Import Slides',
+    importSlides: 'Import slides',
     importSlidesDesc: 'Convert slides or insert external presentations into your deck',
     importUploadStep: 'Upload',
     importSelectStep: 'Select',
@@ -836,6 +836,7 @@ export const translations = {
     sfRemovePoint: 'Remove point',
     sfTooLong: 'A slide holds up to 4 paragraphs and 8 points. Shorten it, or use Edit as Markdown.',
     sfMarkdown: 'Edit as Markdown',
+    acTextSlide: 'Text slide',
   },
   fr: {
     // Landing page
@@ -1669,6 +1670,7 @@ export const translations = {
     sfRemovePoint: 'Retirer le point',
     sfTooLong: 'Une diapositive contient au plus 4 paragraphes et 8 points. Raccourcissez-la ou utilisez Modifier en Markdown.',
     sfMarkdown: 'Modifier en Markdown',
+    acTextSlide: 'Diapositive de texte',
   }
 } as const
 
