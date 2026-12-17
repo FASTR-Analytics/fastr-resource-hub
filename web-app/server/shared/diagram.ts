@@ -11,7 +11,7 @@
 export const CANVAS = { w: 864, h: 380 } as const
 export const GRID = 8
 
-export type Shape = 'rect' | 'rounded' | 'diamond' | 'ellipse' | 'text'
+export type Shape = 'rect' | 'diamond' | 'ellipse' | 'text'
 export type Side = 'top' | 'right' | 'bottom' | 'left'
 export type TextSize = 's' | 'm' | 'l'
 export type Border = 'none' | 'thin' | 'thick'
@@ -64,7 +64,7 @@ export interface Diagram {
 
 // ─── Reading and checking ──────────────────────────────────────────────────
 
-const SHAPES: Shape[] = ['rect', 'rounded', 'diamond', 'ellipse', 'text']
+const SHAPES: Shape[] = ['rect', 'diamond', 'ellipse', 'text']
 const SIDES: Side[] = ['top', 'right', 'bottom', 'left']
 const num = (v: unknown, d: number, lo: number, hi: number) =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d
@@ -86,7 +86,9 @@ export function normalizeDiagram(raw: unknown): Diagram | null {
     const h = num(n.h, 64, 16, CANVAS.h)
     nodes.push({
       id,
-      shape: SHAPES.includes(n.shape) ? n.shape : 'rounded',
+      // Boxes are square-cornered: the old rounded box (removed December
+      // 2026) and anything unknown become a plain box.
+      shape: SHAPES.includes(n.shape) ? n.shape : 'rect',
       x: num(n.x, 0, 0, CANVAS.w - w),
       y: num(n.y, 0, 0, CANVAS.h - h),
       w, h,
@@ -350,7 +352,6 @@ export function shapeSvg(n: DNode): string {
   const stroke = sw ? ` stroke="${['white', 'paleTeal', 'lightCyan'].includes(n.fill) ? INK : '#00413C'}" stroke-width="${sw}"` : ''
   switch (n.shape) {
     case 'rect': return `<rect x="${r1(n.x)}" y="${r1(n.y)}" width="${r1(n.w)}" height="${r1(n.h)}" fill="${fill}"${stroke}/>`
-    case 'rounded': return `<rect x="${r1(n.x)}" y="${r1(n.y)}" width="${r1(n.w)}" height="${r1(n.h)}" rx="10" fill="${fill}"${stroke}/>`
     case 'ellipse': return `<ellipse cx="${r1(n.x + n.w / 2)}" cy="${r1(n.y + n.h / 2)}" rx="${r1(n.w / 2)}" ry="${r1(n.h / 2)}" fill="${fill}"${stroke}/>`
     case 'diamond': {
       const cx = n.x + n.w / 2, cy = n.y + n.h / 2

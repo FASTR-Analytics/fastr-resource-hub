@@ -372,7 +372,7 @@ Claire, December 2026: update every SVG figure we made so it loses its rounded c
 - **How:** a script sets box corners (`rect` with `rx`/`ry`) to 2 px or 0. It must not touch circles, ellipses, or `rx` on `<ellipse>`. Write each file through a temp file plus `shutil.copymode` plus `os.replace`.
 - **Check:** render a before/after contact sheet of every changed figure, EN, FR and PT, and look for anything that relied on round ends: pill-shaped labels, progress bars, speech bubbles.
 - **Scripts that draw figures** (for example `tools/build_instance_packages_diagram.py`) get the same change, so a rebuilt figure doesn't bring the corners back.
-- **Open question for Claire:** the diagram editor's "Rounded box" shape (`rx="10"` in `server/shared/diagram.ts`, also used in PowerPoint and by the starting layouts). Keep it as a choice, make it 4 px, or drop it.
+- **Diagram editor:** done. Claire removed the "Rounded box" shape (December 2026). Old diagrams open with square boxes, and the starting layouts and PowerPoint export use plain boxes.
 - Slides and handouts that use these figures pick up the change on the next extraction and PDF build.
 
 **Done when:**

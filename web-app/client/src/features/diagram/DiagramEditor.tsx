@@ -9,7 +9,7 @@ import './DiagramEditor.css'
 import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignHorizontalSpaceAround,
   AlignStartHorizontal, AlignStartVertical, AlignVerticalSpaceAround, ArrowLeftRight, BringToFront, Circle, Copy,
-  Diamond, Loader2, MousePointer2, MoveRight, Redo2, RectangleHorizontal, SendToBack, Square, Trash2, Type, Undo2,
+  Diamond, Loader2, MousePointer2, MoveRight, Redo2, SendToBack, Square, Trash2, Type, Undo2,
 } from 'lucide-react'
 import {
   CANVAS, FILLS, FONT, GRID, INK, LINE, TEXT_PX, autoSides, routeEdge, routeMiddle, shapeSvg, sidePoint, textBox,
@@ -393,7 +393,6 @@ function Editor({ title: startTitle, diagram, language, onSave, onClose }: Diagr
   const tools: { tool: Tool; label: TranslationKey; icon: ReactNode }[] = [
     { tool: 'select', label: 'dgSelect', icon: <MousePointer2 className="w-5 h-5" /> },
     { tool: 'rect', label: 'dgRect', icon: <Square className="w-5 h-5" /> },
-    { tool: 'rounded', label: 'dgRounded', icon: <RectangleHorizontal className="w-5 h-5" /> },
     { tool: 'diamond', label: 'dgDiamond', icon: <Diamond className="w-5 h-5" /> },
     { tool: 'ellipse', label: 'dgEllipse', icon: <Circle className="w-5 h-5" /> },
     { tool: 'text', label: 'dgText', icon: <Type className="w-5 h-5" /> },

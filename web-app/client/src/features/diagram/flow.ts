@@ -25,7 +25,6 @@ export type ArrowEdge = Edge<ArrowData, 'arrow'>
  *  lines up with the others and arrows between them run straight. */
 export const DEFAULT_SIZE: Record<Shape, { w: number; h: number }> = {
   rect: { w: 160, h: 80 },
-  rounded: { w: 160, h: 80 },
   diamond: { w: 176, h: 112 },
   ellipse: { w: 160, h: 96 },
   text: { w: 208, h: 48 },

@@ -4,11 +4,11 @@ import type { Diagram } from './diagram.js'
 export const FLOW: Diagram = {
   version: 1,
   nodes: [
-    { id: 'a', shape: 'rounded', x: 16, y: 150, w: 152, h: 72, text: 'Monthly data import', fill: 'paleTeal', size: 'm', border: 'thin' },
+    { id: 'a', shape: 'rect', x: 16, y: 150, w: 152, h: 72, text: 'Monthly data import', fill: 'paleTeal', size: 'm', border: 'thin' },
     { id: 'b', shape: 'rect', x: 208, y: 150, w: 152, h: 72, text: 'Data quality check', fill: 'paleTeal', size: 'm', border: 'thin' },
     { id: 'c', shape: 'diamond', x: 400, y: 126, w: 168, h: 120, text: 'Problems found?', fill: 'white', size: 'm', border: 'thin' },
-    { id: 'd', shape: 'rounded', x: 624, y: 40, w: 176, h: 72, text: 'Follow up with districts', fill: 'midGreen', size: 'm', border: 'none' },
-    { id: 'e', shape: 'rounded', x: 624, y: 260, w: 176, h: 72, text: 'Publish the results package', fill: 'logoGreen', size: 'm', border: 'none' },
+    { id: 'd', shape: 'rect', x: 624, y: 40, w: 176, h: 72, text: 'Follow up with districts', fill: 'midGreen', size: 'm', border: 'none' },
+    { id: 'e', shape: 'rect', x: 624, y: 260, w: 176, h: 72, text: 'Publish the results package', fill: 'logoGreen', size: 'm', border: 'none' },
   ],
   edges: [
     { id: 'e1', from: 'a', to: 'b' },

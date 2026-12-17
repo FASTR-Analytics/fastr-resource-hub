@@ -17,7 +17,8 @@ async function slideXml(): Promise<string> {
 describe('diagram as PowerPoint shapes', () => {
   it('draws each shape as a native shape with its text inside', async () => {
     const xml = await slideXml()
-    expect(xml.match(/prst="roundRect"/g)!.length).toBe(3)
+    expect(xml).not.toContain('roundRect')
+    expect(xml.match(/prst="rect"/g)!.length).toBeGreaterThanOrEqual(4)
     expect(xml.match(/prst="diamond"/g)!.length).toBe(1)
     expect(xml).toContain('<a:t>Problems</a:t>')
     expect(xml).toContain('<a:t>found?</a:t>')

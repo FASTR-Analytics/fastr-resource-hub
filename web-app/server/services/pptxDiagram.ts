@@ -62,7 +62,7 @@ function addNode(pptx: PptxGenJS, slide: PptxGenJS.Slide, n: DNode,
   const { px, lines } = n.text.trim() ? fitText(n) : { px: 18, lines: [] as string[] }
   const isText = n.shape === 'text'
   const shape = {
-    rect: pptx.ShapeType.rect, rounded: pptx.ShapeType.roundRect, diamond: pptx.ShapeType.diamond,
+    rect: pptx.ShapeType.rect, diamond: pptx.ShapeType.diamond,
     ellipse: pptx.ShapeType.ellipse, text: pptx.ShapeType.rect,
   }[n.shape]
   const borderPx = isText || n.border === 'none' ? 0 : n.border === 'thick' ? 3 : 1.25
@@ -73,7 +73,6 @@ function addNode(pptx: PptxGenJS, slide: PptxGenJS.Slide, n: DNode,
   slide.addText(runs.length ? runs : '', {
     shape,
     x: s.X(n.x), y: s.Y(n.y), w: n.w * s.k, h: n.h * s.k,
-    ...(n.shape === 'rounded' ? { rectRadius: 10 * s.k } : {}),
     fill: isText ? { type: 'none' } : { color: hex(FILLS[n.fill]) },
     line: borderPx ? { color: '00413C', width: s.PT(borderPx) } : { type: 'none' },
     fontFace: s.fontFace, fontSize: s.PT(px), color: hex(isText ? INK : textColor(n.fill)),

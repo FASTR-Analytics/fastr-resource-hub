@@ -54,11 +54,11 @@ export function layoutDiagram(kind: LayoutKind, items?: string[], lang: Lang = '
       // A decision with Yes and No and a loop back, as in the plan's frame 7.
       const t = [items?.[0] || W.start, items?.[1] || W.step, items?.[2] || W.check, items?.[3] || W.action, items?.[4] || W.end]
       nodes.push(
-        node('a', 'rounded', 16, cy - 40, 160, 80, t[0]),
+        node('a', 'rect', 16, cy - 40, 160, 80, t[0]),
         node('b', 'rect', 208, cy - 40, 160, 80, t[1]),
         node('c', 'diamond', 400, cy - 56, 176, 112, t[2], 'white'),
-        node('d', 'rounded', 640, 48, 176, 80, t[3], 'midGreen', { border: 'none' }),
-        node('e', 'rounded', 640, CANVAS.h - 128, 176, 80, t[4], 'logoGreen', { border: 'none' }),
+        node('d', 'rect', 640, 48, 176, 80, t[3], 'midGreen', { border: 'none' }),
+        node('e', 'rect', 640, CANVAS.h - 128, 176, 80, t[4], 'logoGreen', { border: 'none' }),
       )
       edges.push(
         arrow('e1', 'a', 'b'), arrow('e2', 'b', 'c'),
@@ -72,7 +72,7 @@ export function layoutDiagram(kind: LayoutKind, items?: string[], lang: Lang = '
       const n = count(items, 4, 2, 6)
       const t = texts(items, n, W.item)
       const w = n <= 4 ? 160 : n === 5 ? 128 : 112
-      across(n, w).forEach((x, i) => nodes.push(node(`s${i}`, 'rounded', x, cy - 48, w, 96, t[i], i === n - 1 ? 'midGreen' : 'paleTeal',
+      across(n, w).forEach((x, i) => nodes.push(node(`s${i}`, 'rect', x, cy - 48, w, 96, t[i], i === n - 1 ? 'midGreen' : 'paleTeal',
         i === n - 1 ? { border: 'none' } : {})))
       for (let i = 1; i < n; i++) edges.push(arrow(`e${i}`, `s${i - 1}`, `s${i}`))
       break
@@ -83,7 +83,7 @@ export function layoutDiagram(kind: LayoutKind, items?: string[], lang: Lang = '
       const w = 160, h = 72
       for (let i = 0; i < n; i++) {
         const a = -Math.PI / 2 + (2 * Math.PI * i) / n
-        nodes.push(node(`s${i}`, 'rounded', CANVAS.w / 2 + 300 * Math.cos(a) - w / 2, cy + 128 * Math.sin(a) - h / 2, w, h, t[i]))
+        nodes.push(node(`s${i}`, 'rect', CANVAS.w / 2 + 300 * Math.cos(a) - w / 2, cy + 128 * Math.sin(a) - h / 2, w, h, t[i]))
       }
       // Arrows run round the outside: out along the direction of travel
       // (clockwise), then turn into the next shape.
@@ -122,7 +122,7 @@ export function layoutDiagram(kind: LayoutKind, items?: string[], lang: Lang = '
       across(n, w).forEach((x, i) => {
         nodes.push(node(`d${i}`, 'text', x, cy - 104, w, 48, opts.dates?.[i]?.trim() || `${W.date} ${i + 1}`, 'white', { size: 'l' }))
         nodes.push(node(`m${i}`, 'ellipse', x + w / 2 - 16, cy - 32, 32, 32, '', 'teal', { border: 'none' }))
-        nodes.push(node(`t${i}`, 'rounded', x, cy + 24, w, 88, t[i]))
+        nodes.push(node(`t${i}`, 'rect', x, cy + 24, w, 88, t[i]))
       })
       for (let i = 1; i < n; i++) edges.push(arrow(`e${i}`, `m${i - 1}`, `m${i}`))
       break
@@ -151,7 +151,7 @@ export function layoutDiagram(kind: LayoutKind, items?: string[], lang: Lang = '
         const k = onRight ? i : i - right
         const m = onRight ? right : n - right
         const y = (CANVAS.h - (m * h + (m - 1) * 32)) / 2 + k * (h + 32)
-        nodes.push(node(`s${i}`, 'rounded', onRight ? CANVAS.w - 16 - w : 16, y, w, h, t[i]))
+        nodes.push(node(`s${i}`, 'rect', onRight ? CANVAS.w - 16 - w : 16, y, w, h, t[i]))
         edges.push(arrow(`e${i}`, 'c', `s${i}`, onRight ? { fromSide: 'right', toSide: 'left' } : { fromSide: 'left', toSide: 'right' }))
       }
       break

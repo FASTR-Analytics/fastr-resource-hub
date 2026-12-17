@@ -20,7 +20,7 @@ describe('normalizeDiagram', () => {
       edges: [{ id: 'x', from: 'a', to: 'b', fromSide: 'middle' }, { id: 'y', from: 'a', to: 'zz' }, { id: 'z', from: 'b', to: 'b' }],
     })!
     expect(d.nodes.map(n => n.id)).toEqual(['a', 'b'])
-    expect(d.nodes[0]).toMatchObject({ shape: 'rounded', x: 0, y: CANVAS.h - 50, fill: 'paleTeal', text: '' })
+    expect(d.nodes[0]).toMatchObject({ shape: 'rect', x: 0, y: CANVAS.h - 50, fill: 'paleTeal', text: '' })
     expect(d.edges).toEqual([{ id: 'x', from: 'a', to: 'b' }])
   })
   it('refuses what is not a diagram', () => {
@@ -108,5 +108,13 @@ describe('diagramToSvg', () => {
   it('escapes text', () => {
     const svg = diagramToSvg({ version: 1, nodes: [{ ...FLOW.nodes[0], text: '<b>&' }], edges: [] })
     expect(svg).toContain('&lt;b&gt;&amp;')
+  })
+})
+
+describe('old rounded boxes', () => {
+  it('open as square-cornered boxes', () => {
+    const d = normalizeDiagram({ version: 1, nodes: [{ id: 'a', shape: 'rounded', x: 0, y: 0, w: 160, h: 80, text: 'Old' }], edges: [] })!
+    expect(d.nodes[0].shape).toBe('rect')
+    expect(diagramToSvg(d)).not.toContain('rx="10"')
   })
 })
