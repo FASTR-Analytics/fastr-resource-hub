@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url'
 import imageSize from 'image-size'
 import JSZip from 'jszip'
 import { COLORS, getThemeSpec, mapFontForPptx, type ThemeSpec } from './themeTokens.js'
-import { ACCENT_BAR, BULLET_INDENT_PT, CELL_PAD, COL_GAP, COLS, FOOT, HEAD, MODULE, TITLE_LINE, LINE, ROW_GAP, ROW_H, colX, flow, setTitleRows, type FlowItem, type FlowSegment, FOOTER_RULE_Y, M, SLIDE_W, SPACE, TYPE, ZONE, bodySizeFor, cell, lineCount, pictureInColumns, planTextPicture, rowY, rowsFor, spanH, spanW, splitBlocks, textCols, textHeight, type Box, type TextBlock } from './pptxGrid.js'
+import { ACCENT_BAR, BULLET_INDENT_PT, CELL_PAD, COL_GAP, COLS, ROWS, SLIDE_H, FOOT, HEAD, MODULE, TITLE_LINE, LINE, ROW_GAP, ROW_H, colX, flow, setTitleRows, type FlowItem, type FlowSegment, FOOTER_RULE_Y, M, SLIDE_W, SPACE, TYPE, ZONE, bodySizeFor, cell, lineCount, pictureInColumns, planTextPicture, rowY, rowsFor, spanH, spanW, splitBlocks, textCols, textHeight, type Box, type TextBlock } from './pptxGrid.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Slide geometry unit helpers (from the FASTR platform's PPTX renderer,
@@ -743,318 +743,190 @@ function addChrome(slide: PptxGenJS.Slide, data: ParsedSlide, pageNum: number): 
   } as any)
 }
 
+// Places a picture with a dark or full-slide background, if the slide has one.
+function addBackground(slide: PptxGenJS.Slide, data: ParsedSlide, fallback: string): boolean {
+  const bgMatch = data.raw.match(/!\[bg\]\(([^)]+)\)/)
+  const bgPath = bgMatch ? resolveImagePath(bgMatch[1].split(/\s/)[0]) : null
+  if (bgPath) {
+    addSlideImage(slide, { path: bgPath, x: 0, y: 0, w: SLIDE_W, h: SLIDE_H })
+    return true
+  }
+  slide.background = { color: fallback }
+  return false
+}
+
+// Text on the grid, rows sized from its measured height (exact line spacing).
+function gridText(slide: PptxGenJS.Slide, text: string, o: {
+  c: number; cs: number; r: number; size: number; color: string; bold?: boolean; italic?: boolean
+  face?: string; line?: number; align?: 'left' | 'center'; name: string; maxRows?: number
+}): number {
+  const line = o.line ?? LINE
+  const lines = lineCount(text, o.size, spanW(o.cs), !!o.bold)
+  const rows = Math.min(o.maxRows ?? ROWS, rowsFor((lines * o.size * line) / 72))
+  slide.addText(text, {
+    ...cell(o.c, o.cs, o.r, rows), margin: 0, valign: 'top', align: o.align ?? 'left',
+    fontSize: o.size, fontFace: o.face ?? bodyFace, color: o.color, bold: !!o.bold, italic: !!o.italic,
+    lineSpacing: o.size * line, objectName: o.name,
+  } as any)
+  return o.r + rows
+}
+
+// Cover: the brand background, the white FASTR logo top left, title, subtitle
+// and place and date on the grid, left-aligned; the GFF logo on the last row.
 function buildTitleSlide(pptx: PptxGenJS, data: ParsedSlide): void {
   const slide = pptx.addSlide()
+  addBackground(slide, data, COLORS.green900)
 
-  // Check for background image
-  const bgMatch = data.raw.match(/!\[bg\]\(([^)]+)\)/)
-  let hasBgImage = false
-
-  if (bgMatch) {
-    const bgPath = resolveImagePath(bgMatch[1].split(/\s/)[0])
-    if (bgPath) {
-      addSlideImage(slide,{ path: bgPath, x: 0, y: 0, w: LAYOUT.width, h: LAYOUT.height })
-      hasBgImage = true
-    }
-  }
-
-  if (!hasBgImage) {
-    slide.background = { color: COLORS.deepGreen }
-  }
-
-  const title = data.headers[0]?.text || 'FASTR Workshop'
-  const titleColor = hasBgImage ? COLORS.white : COLORS.white
-  const titleTop = hasBgImage ? 2.8 : 2.2
-
-  // Main title - Poppins Bold
-  slide.addText(cleanMarkdownText(title), {
-    x: 0.8, y: titleTop, w: 11.733, h: 1.4,
-    fontSize: hasBgImage ? 32 : FONTS.h1Size,
-    fontFace: titleFace,
-    color: titleColor,
-    bold: true,
-    align: 'center',
-    valign: 'middle',
-  })
-
-  // Subtitle - look for **bold text** on its own line (not date format)
+  const title = cleanMarkdownText(data.headers[0]?.text || 'FASTR workshop')
   const subtitleMatch = data.raw.match(/^\*\*([^*|]+)\*\*$/m)
-  if (subtitleMatch) {
-    slide.addText(cleanMarkdownText(subtitleMatch[1]), {
-      x: 1, y: titleTop + 1.5, w: 11.333, h: 0.5,
-      fontSize: hasBgImage ? 18 : 20,
-      fontFace: bodyFace,
-      color: hasBgImage ? 'F5F5F5' : COLORS.lime,
-      align: 'center',
-    })
-  }
-
-  // Location, Country line — first plain "X, Y" line. Must skip bold-only
-  // lines: the **subtitle** often contains a comma and would otherwise be
-  // re-rendered verbatim (with literal asterisks) as the location.
+  // Place line (first plain "X, Y" line; bold-only lines are the subtitle).
   const locationLine = data.raw.split('\n').map(l => l.trim()).find(l =>
     l && !l.startsWith('#') && !l.startsWith('!') && !l.startsWith('<') && !l.startsWith('**')
-    && /^[^,]+,\s*.+$/.test(l)
-  )
-  if (locationLine) {
-    slide.addText(cleanMarkdownText(locationLine), {
-      x: 1, y: titleTop + 2.1, w: 11.333, h: 0.4,
-      fontSize: hasBgImage ? 16 : 18,
-      fontFace: bodyFace,
-      color: hasBgImage ? 'E8E8E8' : COLORS.white,
-      align: 'center',
-    })
-  }
-
-  // Date line — skip the line already shown as location (it often carries the date too).
-  const usedLocation = locationLine || ''
+    && /^[^,]+,\s*.+$/.test(l))
   const lines = data.raw.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#') && !l.startsWith('!') && !l.startsWith('<!--') && !l.startsWith('**'))
-  const dateLine = lines.find(l => l !== usedLocation && /\d/.test(l) && (/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/i.test(l) || /\d{4}/.test(l)))
-  if (dateLine) {
-    slide.addText(cleanMarkdownText(dateLine), {
-      x: 1, y: titleTop + 2.5, w: 11.333, h: 0.4,
-      fontSize: hasBgImage ? 14 : 16,
-      fontFace: bodyFace,
-      color: hasBgImage ? 'D0D0D0' : COLORS.white,
-      align: 'center',
-    })
-  }
+  const dateLine = lines.find(l => l !== (locationLine || '') && /\d/.test(l) && (/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/i.test(l) || /\d{4}/.test(l)))
 
-  // Add logos with correct aspect ratios.
-  // - GFF (partner badge): top-left
-  // - FASTR white wordmark: bottom-left
-  // - UsefulData wordmark: bottom-left, immediately right of FASTR (matched height)
-  // Layout is order-independent in the markdown — we place each logo at its
-  // designated slot based on the filename.
-  const FASTR_LOGO_H = 0.5
-  const FASTR_LOGO_X = 0.6
-  const FASTR_LOGO_Y = 6.85
-  // Reserve space for FASTR wordmark first so we can place UsefulData beside it.
-  // Compute FASTR width from its aspect once if it's present, else fall back.
-  let fastrWidth = 0
-  for (const img of data.images) {
-    if (/FASTR.*White/i.test(img.path)) {
-      const imgPath = resolveImagePath(img.path)
-      if (!imgPath) continue
-      try {
-        const dims = imageSize(imgPath)
-        if (dims.width && dims.height) fastrWidth = FASTR_LOGO_H * (dims.width / dims.height)
-      } catch {}
-      break
-    }
-  }
-  const LOGO_GAP = 0.3
+  // The text block sits on the grid and ends on row 11, above the GFF logo
+  // on row 12; it starts no higher than row 3 (below the FASTR logo).
+  type Item = { text: string; size: number; color: string; bold?: boolean; face?: string; line?: number; name: string }
+  const items: Item[] = [{ text: title, size: 44, color: COLORS.white, bold: true, face: titleFace, line: TITLE_LINE, name: 'cover-title' }]
+  if (subtitleMatch) items.push({ text: cleanMarkdownText(subtitleMatch[1]), size: 22, color: COLORS.lightBlue, name: 'subtitle' })
+  if (locationLine) items.push({ text: cleanMarkdownText(locationLine), size: 16, color: COLORS.white, name: 'place' })
+  if (dateLine) items.push({ text: cleanMarkdownText(dateLine), size: 16, color: COLORS.white, name: 'date' })
+  const rowsOf = (it: Item, cs: number) => rowsFor((lineCount(it.text, it.size, spanW(cs), !!it.bold) * it.size * (it.line ?? LINE)) / 72)
+  const totalAt = (cs: number) => items.reduce((n, it) => n + rowsOf(it, cs), 0)
+  const cs = totalAt(10) <= ROWS - 3 ? 10 : COLS
+  const total = totalAt(cs)
+  let r = Math.max(2, ROWS - 1 - total)
+  if (r + total > ROWS - 1) buildWarnings.push(`Cover: title and details are too long for the cover; shorten the title`)
+  for (const it of items) r = gridText(slide, it.text, { c: 0, cs, r, ...it })
 
+  // Logos: FASTR white wordmark top left (row 1), any partner wordmark beside
+  // it, the GFF lockup on the last row. Heights are whole rows; widths follow
+  // each logo's shape.
+  let x = colX(0)
+  const logoH = spanH(1)
   for (const img of data.images) {
     if (isBackgroundImage(img)) continue
     const imgPath = resolveImagePath(img.path)
     if (!imgPath) continue
-    try {
-      const dims = imageSize(imgPath)
-      if (!dims.width || !dims.height) continue
-      const aspect = dims.width / dims.height
-      if (/GFF_Logo/i.test(img.path)) {
-        const h = 0.4
-        addSlideImage(slide, { path: imgPath, x: 0.6, y: 0.3, w: h * aspect, h })
-      } else if (/FASTR.*White/i.test(img.path)) {
-        addSlideImage(slide, { path: imgPath, x: FASTR_LOGO_X, y: FASTR_LOGO_Y, w: FASTR_LOGO_H * aspect, h: FASTR_LOGO_H })
-      } else if (/UsefulData/i.test(img.path)) {
-        // UsefulData wordmark is much wider than FASTR's; render shorter so it
-        // doesn't visually dominate. Vertically centered with the FASTR baseline.
-        const h = 0.36
-        const x = FASTR_LOGO_X + (fastrWidth || 2) + LOGO_GAP
-        const y = FASTR_LOGO_Y + (FASTR_LOGO_H - h) / 2
-        addSlideImage(slide, { path: imgPath, x, y, w: h * aspect, h })
-      }
-    } catch {}
+    const aspect = pictureAspect(imgPath)
+    if (/GFF_Logo/i.test(img.path)) {
+      addSlideImage(slide, { path: imgPath, x: colX(0), y: rowY(ROWS - 1), w: logoH * aspect, h: logoH, objectName: 'logo-gff' } as any)
+    } else if (/FASTR.*White|UsefulData/i.test(img.path)) {
+      const h = logoH
+      addSlideImage(slide, { path: imgPath, x, y: rowY(0), w: h * aspect, h, objectName: 'logo' } as any)
+      // The next logo starts on the next column edge.
+      let c = 0
+      while (c < COLS && colX(c) < x + h * aspect + COL_GAP - 1e-6) c++
+      x = colX(Math.min(c, COLS - 1))
+    }
   }
 }
 
+// Section divider: deep green (or the theme's background), title white and
+// left-aligned on the grid, an optional icon above it, the presenter below.
 function buildSectionSlide(pptx: PptxGenJS, data: ParsedSlide): void {
   const slide = pptx.addSlide()
+  addBackground(slide, data, COLORS.green900)
+  const title = cleanMarkdownText(data.headers[0]?.text || 'Section')
 
-  // Check for background image
-  const bgMatch = data.raw.match(/!\[bg\]\(([^)]+)\)/)
-  let hasBgImage = false
-
-  if (bgMatch) {
-    const bgPath = resolveImagePath(bgMatch[1].split(/\s/)[0])
-    if (bgPath) {
-      addSlideImage(slide,{ path: bgPath, x: 0, y: 0, w: LAYOUT.width, h: LAYOUT.height })
-      hasBgImage = true
-    }
+  const icon = data.images.find(img => isDecorativeIcon(img) && !isBackgroundImage(img))
+  const iconPath = icon ? resolveImagePath(icon.path) : null
+  if (iconPath) {
+    const h = spanH(3)
+    addSlideImage(slide, { path: iconPath, x: colX(0), y: rowY(1), w: h * pictureAspect(iconPath), h, objectName: 'icon' } as any)
   }
+  let r = gridText(slide, title, { c: 0, cs: 10, r: 5, size: 40, color: COLORS.white, bold: true,
+    face: titleFace, line: TITLE_LINE, name: 'section-title' })
 
-  if (!hasBgImage) {
-    slide.background = { color: COLORS.darkGreen }
-  }
-
-  const title = data.headers[0]?.text || 'Section'
-
-  // Check for decorative icon
-  const decorativeIcon = data.images.find(img => isDecorativeIcon(img))
-  const hasIcon = decorativeIcon && !isBackgroundImage(decorativeIcon)
-
-  // Position title higher if there's an icon below
-  const titleY = hasIcon ? 2.2 : 2.8
-
-  slide.addText(cleanMarkdownText(title), {
-    x: 1, y: titleY, w: 11.333, h: 1.5,
-    fontSize: 44,
-    fontFace: titleFace,
-    color: COLORS.white,
-    bold: true,
-    align: 'center',
-    valign: 'middle',
-  })
-
-  // Add decorative icon centered below title
-  if (hasIcon && decorativeIcon) {
-    const iconPath = resolveImagePath(decorativeIcon.path)
-    if (iconPath) {
-      // Extract width from alt text if specified (w:120 -> 120px -> ~1.25 inches)
-      const widthMatch = decorativeIcon.alt.match(/w:(\d+)/)
-      const iconWidth = widthMatch ? parseInt(widthMatch[1]) / 96 : 1.5  // Convert px to inches
-      const iconX = (LAYOUT.width - iconWidth) / 2
-      addSlideImage(slide,{ path: iconPath, x: iconX, y: 4.0, w: iconWidth })
-    }
-  }
-
-  // Vertical anchor for the optional "Presented by" subtitle — kept where the
-  // lime rule used to sit so the subtitle still drops below the icon when present.
-  const subtitleAnchorY = hasIcon ? 5.5 : 4.5
-
-  // "Presented by <name>" subtitle — pulled from the first italic paragraph
-  // emitted by deckBuilder when session.speaker is set. Match either the EN
-  // ("Presented by …") or FR ("Présenté par …") form so the section cover
-  // mirrors the agenda's facilitator column.
-  const presenterPara = data.paragraphs.find(p =>
-    /^\*?(Presented by|Présenté par|Apresentado por)\s+/i.test(p)
-  )
+  const presenterPara = data.paragraphs.find(p => /^\*?(Presented by|Présenté par|Apresentado por)\s+/i.test(p))
   if (presenterPara) {
-    const presenterText = presenterPara.replace(/^\*|\*$/g, '').trim()
-    slide.addText(cleanMarkdownText(presenterText), {
-      x: 1, y: subtitleAnchorY + 0.2, w: 11.333, h: 0.5,
-      fontSize: 18,
-      fontFace: titleFace,
-      color: COLORS.lightBlue,
-      italic: true,
-      align: 'center',
-      valign: 'middle',
-    })
+    r = gridText(slide, cleanMarkdownText(presenterPara.replace(/^\*|\*$/g, '').trim()),
+      { c: 0, cs: 9, r: r + 1, size: 18, color: COLORS.lightBlue, name: 'presenter' })
   }
 }
 
+// Break: what kind of break, the duration large, and when the session resumes,
+// centered across all twelve columns. No lime rule, no capitals.
 function buildBreakSlide(pptx: PptxGenJS, data: ParsedSlide): void {
   const slide = pptx.addSlide()
-  // classic/minimal: warm off-white field. fastr2026: the waves ![bg] (deep
-  // green baked in), falling back to a solid deep-green if the image is missing.
   const dark = currentTheme.breakStyle === 'dark'
-  const bgMatch = dark ? data.raw.match(/!\[bg\]\(([^)]+)\)/) : null
-  const bgPath = bgMatch ? resolveImagePath(bgMatch[1].split(/\s/)[0]) : null
-  if (bgPath) {
-    addSlideImage(slide, { path: bgPath, x: 0, y: 0, w: LAYOUT.width, h: LAYOUT.height })
-  } else {
-    slide.background = { color: dark ? COLORS.deepGreen : COLORS.paper2 }
-  }
+  if (dark) addBackground(slide, data, COLORS.green900)
+  else slide.background = { color: COLORS.paper2 }
 
-  // New structure: kind label + big duration (h1) + "we resume at" line.
-  // Fall back to the old "**N minutes** / resume at HH:MM" prose if present.
   const kindMatch = data.raw.match(/<div class="kind">([\s\S]*?)<\/div>/i)
   const backMatch = data.raw.match(/<div class="back">([\s\S]*?)<\/div>/i)
-  let kind = kindMatch ? cleanMarkdownText(kindMatch[1]) : ''
-  let big = cleanMarkdownText(data.headers[0]?.text || 'Break')
+  const kind = kindMatch ? cleanMarkdownText(kindMatch[1]) : ''
+  const big = cleanMarkdownText(data.headers[0]?.text || 'Break')
   let back = backMatch ? cleanMarkdownText(backMatch[1]) : ''
-
   if (!backMatch) {
     const resumeMatch = data.raw.match(/resume at\s*\**(\d{1,2}:\d{2})/i)
     if (resumeMatch) back = `We resume at ${resumeMatch[1]}`
   }
-
-  if (kind) {
-    slide.addText(kind.toUpperCase(), {
-      x: 0.5, y: 2.35, w: 12.33, h: 0.5,
-      fontSize: 16, fontFace: bodyFace, color: dark ? COLORS.lime : COLORS.deepGreen,
-      bold: true, charSpacing: 3, align: 'center',
-    })
-  }
-
-  slide.addText(big, {
-    x: 0.5, y: 2.75, w: 12.33, h: 2.1,
-    fontSize: 130, fontFace: titleFace, color: dark ? COLORS.white : COLORS.deepGreen,
-    bold: true, align: 'center', valign: 'middle',
-  })
-
-  if (dark) {
-    // Short lime rule under the duration (mirrors the CSS underline)
-    slide.addShape('rect', {
-      x: 5.67, y: 4.95, w: 2, h: 0.045,
-      fill: { color: COLORS.lime },
-      line: { type: 'none' },
-    } as any)
-  }
-
-  if (back) {
-    slide.addText(back, {
-      x: 0.5, y: 5.1, w: 12.33, h: 0.6,
-      fontSize: 24, fontFace: bodyFace, color: dark ? 'E6F0EF' : COLORS.ink, align: 'center',
-    })
-  }
+  const ink = dark ? COLORS.white : COLORS.green900
+  const soft = dark ? COLORS.lightBlue : COLORS.darkGreen
+  let r = 3
+  if (kind) r = gridText(slide, kind.charAt(0).toUpperCase() + kind.slice(1).toLowerCase(),
+    { c: 0, cs: 12, r, size: 22, color: soft, bold: true, align: 'center', name: 'kind' })
+  r = gridText(slide, big, { c: 0, cs: 12, r, size: 96, color: ink, bold: true, face: titleFace,
+    line: 1.05, align: 'center', name: 'duration' })
+  if (back) gridText(slide, back, { c: 0, cs: 12, r: r + 1, size: 22, color: dark ? COLORS.white : COLORS.ink, align: 'center', name: 'resume' })
 }
 
+// Agenda: a table whose columns are whole grid columns (time 2, session 7,
+// facilitator 3; or time 2, session 10). Rows take whole modules; a long day
+// continues on the next slide with the header repeated.
 function buildAgendaSlide(pptx: PptxGenJS, data: ParsedSlide): void {
-  const slide = pptx.addSlide()
-  slide.background = { color: COLORS.white }
-
-  const title = data.headers[0]?.text || 'Workshop Agenda'
-  const agendaTop = addHeaderBar(slide, title)
-
-  if (data.table && data.table.length > 0) {
-    const rows = data.table.length
-
-    const fontSize = rows > 10 ? FONTS.smallSize : FONTS.tableSize
-    const rowHeight = rows > 10 ? 0.28 : 0.35
-
-    // Build simple table - array of arrays of strings
-    const tableRows: PptxGenJS.TableRow[] = data.table.map((row, rIdx) => {
-      return row.map((cell) => {
-        // Check if cell content is wrapped in bold markers
-        const isBoldCell = /^\*\*.*\*\*$/.test(cell.trim())
-        const cellObj: PptxGenJS.TableCell = {
-          text: cleanMarkdownText(cell),
-          options: {
-            fontSize: fontSize,
-            fontFace: bodyFace,
-            color: rIdx === 0 ? COLORS.deepGreen : COLORS.ink,
-            bold: rIdx === 0 || isBoldCell,
-            valign: 'middle',
-            border: rIdx === 0 ? TABLE_BORDER_HEADER : TABLE_BORDER,
-          },
-        }
-        return cellObj
-      })
-    })
-
-    // Set column widths based on number of columns
-    const cols = data.table[0].length
-    let colW: number[]
-    if (cols === 3) {
-      colW = [2.2, 6.8, 2.8]  // Time, Session, Facilitator
-    } else {
-      colW = [2.5, 9.3]  // Time, Session only
-    }
-
-    slide.addTable(tableRows, {
-      x: LAYOUT.contentLeft,
-      y: agendaTop,
-      w: LAYOUT.contentWidth,
-      rowH: rowHeight,
-      border: TABLE_BORDER,
-      colW,
-    })
+  const rawTitle = data.headers[0]?.text || 'Workshop agenda'
+  const table = data.table || []
+  if (!table.length) { newWhiteSlide(pptx, rawTitle); return }
+  // Drop columns with nothing under the header (e.g. no facilitators named).
+  const keep = table[0].map((_, k) => table.slice(1).some(row => cleanMarkdownText(row[k] || '').trim()))
+  const tbl = table.map(row => row.filter((_, k) => keep[k]))
+  const n = tbl[0].length
+  const spans = n === 3 ? [2, 7, 3] : n === 2 ? [2, 10] : Array(n).fill(0).map((_, k) => k < n - 1 ? Math.floor(COLS / n) : COLS - Math.floor(COLS / n) * (n - 1))
+  const colW = spans.map((c, k) => spanW(c) + (k < spans.length - 1 ? COL_GAP : 0))
+  const size = TYPE.small
+  // A table keeps its own even step: every line of text is one step, the
+  // same for every row (a secondary rhythm inside the grid's body rows).
+  const step = (size * LINE) / 72
+  const pad = CELL_PAD.t + CELL_PAD.b + 0.06
+  const rowH = (row: string[], header: boolean) => {
+    const lines = Math.max(1, ...row.map((c, k) => lineCount(cleanMarkdownText(c), size, colW[k] - CELL_PAD.l - CELL_PAD.r, header || /^\*\*.*\*\*$/.test(c.trim()))))
+    return lines * step + pad
   }
-
-  addFooterBar(slide)
+  const header = tbl[0]
+  const body = tbl.slice(1)
+  const pages: string[][][] = []
+  let cur: string[][] = [], used = rowH(header, true)
+  const capH = () => spanH(ZONE.bodyRows)
+  for (const row of body) {
+    const h = rowH(row, false)
+    if (cur.length && used + h > capH() + 1e-6) { pages.push(cur); cur = []; used = rowH(header, true) }
+    cur.push(row); used += h
+  }
+  if (cur.length || !pages.length) pages.push(cur)
+  if (pages.length > 1) buildWarnings.push(`"${cleanMarkdownText(rawTitle).slice(0, 60)}": agenda continues over ${pages.length} slides`)
+  const isBreak = (row: string[]) => /\b(break|lunch|pause|déjeuner|almoço|intervalo|café|coffee)\b/i.test(row.map(cleanMarkdownText).join(' '))
+  pages.forEach((rows, k) => {
+    const slide = newWhiteSlide(pptx, pages.length > 1 ? `${rawTitle} (${k + 1}/${pages.length})` : rawTitle)
+    const all = [header, ...rows]
+    const tableRows = all.map((row, rIdx) => row.map((c, cIdx) => ({
+      text: cleanMarkdownText(c),
+      options: {
+        fontSize: size, fontFace: bodyFace, lineSpacing: size * LINE,
+        color: rIdx === 0 ? COLORS.green900 : cIdx === 0 ? COLORS.darkGreen : isBreak(row) ? COLORS.ink2 : COLORS.ink,
+        bold: rIdx === 0 || /^\*\*.*\*\*$/.test(c.trim()),
+        valign: 'top', margin: [CELL_PAD.t, CELL_PAD.r, CELL_PAD.b, CELL_PAD.l],
+        border: rIdx === 0 ? TABLE_BORDER_HEADER : TABLE_BORDER,
+      },
+    }))) as any
+    slide.addTable(tableRows, {
+      x: colX(0), y: rowY(ZONE.bodyRow), w: spanW(COLS), colW,
+      rowH: all.map((row, rIdx) => rowH(row, rIdx === 0)), border: TABLE_BORDER, autoPage: false,
+    } as any)
+  })
 }
 
 // ── Column content: text blocks and table rows, drawn through the grid flow ──
