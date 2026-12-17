@@ -234,6 +234,13 @@ Done when every deck-check item opens its slide, and a locked deck cannot be cha
 - The edited slide appears once in the export.
 - The view stays on the slide after saving.
 
+**Status, 17 December 2026.** Done and live on main, apart from diagrams (phase 3b):
+- `client/src/lib/slideShape.ts` and its round-trip test: 127 of the 566 EN/FR library slides open in fields and all come back unchanged. Most of the rest have a picture (216).
+- Under the slide in the workspace, "Edit slide" opens the fields or, for any other slide, the Markdown editor. The first save copies a library slide for this deck only; "Reset to library version" drops the copy; a line says when the library slide has changed.
+- Add content has a "New slide" row: Text slide (a one-slide session opened in fields, named after its title) and Import slides (the import wizard). Section dividers and breaks stay in the blocks list.
+- Checked in a browser on a copy of the database: the edit shows once in the export, other decks are unchanged, the view stays on the slide.
+- Next candidate: a picture field (swap, resize, remove) so slides with one picture open in fields too.
+
 ### Phase 3b: diagram editor (2 to 3 weeks)
 
 **What it is.** A drawing tool for flow charts and diagrams, like the shapes and arrows in PowerPoint or Google Slides. It replaces the fixed-template builder (`components/DiagramBuilder.tsx`, 1,230 lines). Figma frames "6 New diagram" and "7 Diagram editor" show it.
@@ -323,7 +330,9 @@ Claire, 17 December 2026: slides need a proper grid and gutters so they do not l
 
 **Changed target.** The 85% fill target conflicts with the grid rule that empty space is left rather than content stretched. The emptiest slides now are short by design (quiz questions, one-sentence slides) or the "PLACEHOLDER" slides of sessions with no content. New done-when: no slide split leaves a near-empty second slide, and no content slide overflows, overlaps or leaves the grid.
 
-**Still open in 3c:** slide masters for the footer and slide number (so numbers update when slides are moved in PowerPoint); the Figma page fixes (Figma call limit).
+**Slide numbers (done 17 December 2026).** The page number is now PowerPoint's slide-number field, so numbers update when slides are moved, added or deleted. It shows the slide's position in the file; covers, sections and breaks carry none. The footer text stays on each slide, because it changes from session to session.
+
+**Still open in 3c:** the Figma page fixes (Figma call limit).
 
 ### Phase 4: AI, export, Library, handouts (1 to 2 weeks)
 

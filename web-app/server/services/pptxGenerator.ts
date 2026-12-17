@@ -711,7 +711,11 @@ function addFooterBar(slide: PptxGenJS.Slide): void {
 // "FASTR · country · date" left + page number right. Driven by the deck's
 // header/footer directives. Covers and breaks are self-contained → no chrome.
 const CHROME_BARE = new Set(['title', 'title-cover', 'section', 'section-cover', 'break', 'lead'])
-function addChrome(slide: PptxGenJS.Slide, data: ParsedSlide, pageNum: number): void {
+// Slides that carry the slide-number field; every other slide has it removed
+// before the file is written (pptxgenjs copies it to each new slide).
+const numbered = new WeakSet<PptxGenJS.Slide>()
+
+function addChrome(slide: PptxGenJS.Slide, data: ParsedSlide): void {
   if (data.cssClass && CHROME_BARE.has(data.cssClass)) return
 
   const header = data.header || ''
@@ -746,10 +750,13 @@ function addChrome(slide: PptxGenJS.Slide, data: ParsedSlide, pageNum: number): 
       color: COLORS.ink2, valign: 'middle', objectName: 'footer',
     } as any)
   }
-  slide.addText(String(pageNum), {
+  // A slide-number field, not typed text, so PowerPoint renumbers the slides
+  // when they are moved, added or deleted.
+  slide.slideNumber = {
     x: FOOT.x + half + COL_GAP, y: FOOT.y, w: half, h: FOOT.h, margin: 0, fontSize: TYPE.chrome, fontFace: bodyFace,
-    color: COLORS.ink2, align: 'right', valign: 'middle', objectName: 'page',
-  } as any)
+    color: COLORS.ink2, align: 'right', valign: 'middle',
+  } as any
+  numbered.add(slide)
 }
 
 // Places a picture with a dark or full-slide background, if the slide has one.
@@ -1542,7 +1549,6 @@ export async function generatePPTX(
   const typeCounts: Record<string, number> = {}
   const FITTED = new Set<SlideType>(['content', 'image', 'table', 'two_column', 'agenda'])
 
-  let pageNum = 0
   for (let i = 0; i < slides.length; i++) {
     const slideType = detectSlideType(slides[i], i)
     typeCounts[slideType] = (typeCounts[slideType] || 0) + 1
@@ -1575,10 +1581,8 @@ export async function generatePPTX(
 
       // Slide chrome (kicker · locator · footer · page number) on every slide
       // the builder made (a long slide may be split); content slides only.
-      const cls = slides[i].cssClass
       made.forEach((slide, k) => {
-        if (!(cls && CHROME_BARE.has(cls))) pageNum++
-        addChrome(slide, slides[i], pageNum)
+        addChrome(slide, slides[i])
         if (k === 0 && slides[i].presenterNotes) slide.addNotes(slides[i].presenterNotes!)
       })
     } catch (e) {
@@ -1589,6 +1593,11 @@ export async function generatePPTX(
         // Skip slide
       }
     }
+  }
+
+  // Covers, sections and breaks carry no slide number.
+  for (const slide of (pptx as any).slides as PptxGenJS.Slide[]) {
+    if (!numbered.has(slide)) (slide as any)._slideNumberProps = null
   }
 
   // Save

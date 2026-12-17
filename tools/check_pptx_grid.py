@@ -34,8 +34,9 @@ ROW_T = [M + r * (ROW_H + RG) for r in range(ROWS)]
 ROW_B = [y + ROW_H for y in ROW_T]
 TOL = 0.02
 LINE = 1.5        # Poppins' own line height, used when no exact spacing is set
-RUNNING = {'kicker', 'locator', 'footer', 'page'}   # running heads, in the margins by design
-CHROME = {'title', 'kicker', 'locator', 'footer', 'page', 'footer-rule'}
+# 'PlaceHolder 1' is the slide-number field pptxgenjs writes.
+RUNNING = {'kicker', 'locator', 'footer', 'page', 'PlaceHolder 1'}   # running heads, in the margins by design
+CHROME = {'title', 'kicker', 'locator', 'footer', 'page', 'PlaceHolder 1', 'footer-rule'}
 
 NS = {'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
       'a': 'http://schemas.openxmlformats.org/drawingml/2006/main',
