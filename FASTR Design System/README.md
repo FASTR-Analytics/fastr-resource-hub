@@ -151,7 +151,7 @@ The guidelines also list subheadings at 32–40 pt; at that size a subhead would
 
 **One main thing per slide.** Related items are grouped (two use cases side by side, text beside a pale-teal panel of key questions, a chart with its one message beside it). Empty columns are a choice, not a leftover.
 
-**When content does not fit,** change the content, not the grid: never shrink text, squeeze the gaps or move something off the grid. Long text first goes into two columns on the same slide; only then onto a second slide titled "(2/2)". The export lists every split so the source slide can be shortened.
+**When content does not fit,** keep it on one slide: a sentence, a picture or one table row alone on a second slide is worse than smaller text. Long text first goes into two columns on the same slide; then the text steps down (body/table 18/16, then 16/14, then 14/13 pt; 14 pt body is the floor) when that keeps the slide whole; only then onto a second slide titled "(2/2)". Never squeeze the gaps or move something off the grid. The export lists every slide set smaller or split, so the source slide can be shortened.
 
 **Checks.** `tools/check_pptx_grid.py deck.pptx` reports anything off the grid, outside the margins, overlapping, overflowing (measured with the real font) or out of place from slide to slide. `tools/measure_pptx_fill.py` reports how much of the body each slide uses.
 

@@ -71,7 +71,21 @@ export const TYPE = {
   subhead: 24,
   body: 18,       // GFF guidelines: body 16-28
   small: 16,      // tables, notes, captions (the guideline minimum)
-} as const
+}
+
+/** Text steps for a slide that would otherwise spill onto another slide by a
+ *  little: body/table 18/16, then 16/14, then 14/13 pt. The export lays each
+ *  slide out at every step and keeps the largest step that needs the fewest
+ *  slides, so text only gets smaller when that keeps it on one slide (Claire,
+ *  Dec 2026: a sentence or one table row alone on a slide is worse than
+ *  smaller text). 14 pt body is the floor for projected text. */
+const TYPE_STEPS = [
+  { body: 18, small: 16, subhead: 24, lead: 28, large: 22 },
+  { body: 16, small: 14, subhead: 22, lead: 24, large: 20 },
+  { body: 14, small: 13, subhead: 20, lead: 22, large: 18 },
+]
+export const TYPE_STEP_COUNT = TYPE_STEPS.length
+export function setTypeStep(k: number): void { Object.assign(TYPE, TYPE_STEPS[k]) }
 export const LINE = 1.3                       // body line spacing, in ems (set exactly)
 export const TITLE_LINE = 1.15
 export const BULLET_INDENT_PT = 18            // hanging indent of a bullet

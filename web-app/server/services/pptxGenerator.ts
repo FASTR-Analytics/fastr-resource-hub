@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url'
 import imageSize from 'image-size'
 import JSZip from 'jszip'
 import { COLORS, getThemeSpec, mapFontForPptx, type ThemeSpec } from './themeTokens.js'
-import { ACCENT_BAR, BULLET_INDENT_PT, CELL_PAD, COL_GAP, COLS, ROWS, SLIDE_H, FOOT, HEAD, MODULE, TITLE_LINE, LINE, ROW_GAP, ROW_H, colX, flow, setTitleRows, type FlowItem, type FlowSegment, FOOTER_RULE_Y, M, SLIDE_W, SPACE, TYPE, ZONE, bodySizeFor, cell, lineCount, pictureInColumns, planTextPicture, rowY, rowsFor, spanH, spanW, splitBlocks, textCols, textHeight, type Box, type TextBlock } from './pptxGrid.js'
+import { ACCENT_BAR, BULLET_INDENT_PT, CELL_PAD, COL_GAP, COLS, ROWS, SLIDE_H, FOOT, HEAD, MODULE, TITLE_LINE, LINE, ROW_GAP, ROW_H, colX, flow, setTitleRows, type FlowItem, type FlowSegment, FOOTER_RULE_Y, M, SLIDE_W, SPACE, TYPE, TYPE_STEP_COUNT, setTypeStep, ZONE, bodySizeFor, cell, lineCount, pictureInColumns, planTextPicture, rowY, rowsFor, spanH, spanW, splitBlocks, textCols, textHeight, type Box, type TextBlock } from './pptxGrid.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Slide geometry unit helpers (from the FASTR platform's PPTX renderer,
@@ -84,6 +84,15 @@ let bodyFace = mapFontForPptx(currentTheme.bodyFont)
 // safe default and lets callers override via opts.altText for a meaningful description.
 function addSlideImage(slide: PptxGenJS.Slide, opts: PptxGenJS.ImageProps): void {
   slide.addImage({ altText: 'FASTR slide graphic', ...opts })
+}
+
+/** Runs a slide builder against a stand-in presentation and returns how many
+ *  slides it would add (Infinity if it fails). Nothing is drawn. */
+function countSlides(build: (p: PptxGenJS) => void): number {
+  let n = 0
+  const fakeSlide: any = new Proxy({}, { get: () => () => fakeSlide, set: () => true })
+  try { build({ addSlide: () => { n++; return fakeSlide } } as any) } catch { return Infinity }
+  return n
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -1514,6 +1523,7 @@ export async function generatePPTX(
   }
 
   const typeCounts: Record<string, number> = {}
+  const FITTED = new Set<SlideType>(['content', 'image', 'table', 'two_column', 'agenda'])
 
   let pageNum = 0
   for (let i = 0; i < slides.length; i++) {
@@ -1527,7 +1537,23 @@ export async function generatePPTX(
       const t = cleanMarkdownText(slides[i].headers[0]?.text || '')
       const tl = t ? lineCount(t + ' (9/9)', TYPE.title, spanW(COLS), true) : 1
       setTitleRows(Math.max(2, rowsFor((tl * TYPE.title * TITLE_LINE) / 72)))
-      builders[slideType](pptx, slides[i])
+      // Content slides: a trial layout at each text step; keep the largest
+      // step that needs the fewest slides.
+      let step = 0
+      if (FITTED.has(slideType)) {
+        let bestN = Infinity
+        for (let k = 0; k < TYPE_STEP_COUNT; k++) {
+          setTypeStep(k)
+          const w = buildWarnings.length
+          const n = countSlides(p => builders[slideType](p, slides[i]))
+          buildWarnings.length = w
+          if (n < bestN) { bestN = n; step = k }
+          if (n <= 1) break
+        }
+        setTypeStep(step)
+        if (step > 0) buildWarnings.push(`"${t.slice(0, 60)}": text set at ${TYPE.body} pt to keep it on ${bestN === 1 ? 'one slide' : `${bestN} slides`}`)
+      }
+      try { builders[slideType](pptx, slides[i]) } finally { setTypeStep(0) }
       const made = ((pptx as any).slides as PptxGenJS.Slide[]).slice(before)
 
       // Slide chrome (kicker · locator · footer · page number) on every slide
