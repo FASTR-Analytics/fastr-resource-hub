@@ -190,6 +190,10 @@ def main() -> int:
 
     print(f"\nDone — {built} PDF(s) written under {OUT.relative_to(REPO)}/")
 
+    # First-page pictures for the Deck Builder's Handouts page.
+    if built > 0:
+        subprocess.run(["python3", str(Path(__file__).resolve().parent / "build_handout_thumbs.py")], check=False)
+
     overflow_exit = 0
     if not args.no_overflow_check and _OVERFLOW_CHECKER.exists() and built > 0:
         scope = OUT

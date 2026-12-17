@@ -12,7 +12,7 @@ import { SlideImportWizard } from './components/SlideImportWizard'
 import { LibraryPage } from './features/library/LibraryPage'
 import { HomePage } from './features/home/HomePage'
 import { NewDeckDialog, type NewDeckBasics, type AIStep } from './features/new-deck/NewDeckDialog'
-import { HandoutsPanel } from './components/HandoutsPanel'
+import { HandoutsPage } from './features/library/HandoutsPage'
 import {
   Layers,
   BookOpen,
@@ -2036,13 +2036,7 @@ function App() {
 
     let libraryChild
     if (effectiveLibraryView === 'handouts') {
-      libraryChild = (
-        <div className="h-full overflow-y-auto p-4">
-          <div className="max-w-6xl mx-auto bg-white border border-slate-200 rounded-lg">
-            <HandoutsPanel />
-          </div>
-        </div>
-      )
+      libraryChild = <HandoutsPage />
     } else {
       libraryChild = <LibraryPage onAddedToDeck={() => setAppMode('workshop')} />
     }

@@ -47,6 +47,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Install poppler (first-page pictures of the PDFs)
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
       - name: Install Marp CLI
         run: npm install -g @marp-team/marp-cli
 

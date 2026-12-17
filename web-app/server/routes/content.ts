@@ -714,6 +714,8 @@ interface HandoutEntry {
   duration: string | null
   footer: string | null
   pdfUrl: string | null
+  /** A picture of the PDF's first page (tools/build_handout_thumbs.py). */
+  thumbUrl: string | null
   markdownUrl: string
 }
 
@@ -806,7 +808,7 @@ function resolvePdfUrl(
   // (e.g. "Disruption Report", "Pipeline d'analyse"). Special folders that
   // aren't tied to a single module use the raw folder id instead — their
   // PDFs sit under `_out/{lang}/{moduleId}/` directly.
-  const SPECIAL_FOLDER_IDS = new Set(['methodology', 'm7'])
+  const SPECIAL_FOLDER_IDS = new Set(['methodology', 'm7', 'custom'])
   const folderName = SPECIAL_FOLDER_IDS.has(moduleId) ? moduleId : moduleName
 
   if (fs.existsSync(langDir) && folderName) {
@@ -816,6 +818,7 @@ function resolvePdfUrl(
     const short = stem
       .replace(/^h_m[a-z0-9]+_/, '')
       .replace(/^h_methodology_/, '')
+      .replace(/^h_custom_/, '')
     const participantDir = path.join(langDir, folderName)
     const facilitatorDir = path.join(langDir, 'Facilitator', folderName)
 
@@ -846,6 +849,13 @@ function resolvePdfUrl(
     return `/handouts-pdf/${legacy}`
   }
   return null
+}
+
+/** The first-page picture of a PDF, when it has been made. */
+function thumbOf(pdfUrl: string | null): string | null {
+  if (!pdfUrl?.startsWith('/handouts-pdf/')) return null
+  const rel = decodeURIComponent(pdfUrl.slice('/handouts-pdf/'.length)).replace(/\.pdf$/, '.jpg')
+  return fs.existsSync(path.join(HANDOUTS_OUT, '_thumbs', rel)) ? `/handouts-pdf/_thumbs/${encodeRelPath(rel)}` : null
 }
 
 // GET /api/content/handouts - Get all handouts grouped by module
@@ -918,6 +928,11 @@ router.get('/handouts', (req, res) => {
           fr: 'Méthodologie FASTR (partagée)',
           pt: 'Metodologia FASTR (partilhada)',
         },
+        custom: {
+          en: 'Other handouts',
+          fr: 'Autres fiches',
+          pt: 'Outras fichas',
+        },
         m7: {
           en: 'Results communication (shared guide)',
           fr: 'Communication des résultats (guide commun)',
@@ -941,6 +956,7 @@ router.get('/handouts', (req, res) => {
         const content = fs.readFileSync(path.join(moduleDir, file), 'utf-8')
         const stem = file.replace(/\.md$/, '')
         const type = classifyHandout(content)
+        const pdfUrl = resolvePdfUrl(stem, language, moduleId, type, moduleName)
         handouts.push({
           id: stem,
           file,
@@ -949,7 +965,8 @@ router.get('/handouts', (req, res) => {
           type,
           duration: extractDuration(content),
           footer: extractFooter(content),
-          pdfUrl: resolvePdfUrl(stem, language, moduleId, type, moduleName),
+          pdfUrl,
+          thumbUrl: thumbOf(pdfUrl),
           markdownUrl: `/api/content/handouts/source/${encodeURIComponent(moduleId)}/${encodeURIComponent(file)}?language=${language}`,
         })
       }
