@@ -46,6 +46,13 @@ describe('migrateConfig', () => {
     expect(r.questions[0]).toMatch(/matches no country/)
   })
 
+  it('applies a decision instead of asking', () => {
+    const r = migrateConfig(deck([{ session: 'Coverage' }], { country: 'Global' }), { language: 'en', noCountry: true })
+    expect(r.config.workshop.language).toBe('en')
+    expect(r.config.workshop.countryCode).toBeUndefined()
+    expect(r.questions).toEqual([])
+  })
+
   it('does not change the input', () => {
     const input = deck([{ session: 'X', module: 'm4', topics: ['m4_3'], slides: ['m4_3_outliers.md'] }])
     const copy = JSON.stringify(input)

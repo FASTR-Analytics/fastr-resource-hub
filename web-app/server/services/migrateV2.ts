@@ -45,14 +45,24 @@ const CLOSERS = new Set(['day_recap', 'day_end'])
 
 const title = (s: any) => (s?.session ? `"${s.session}"` : '(untitled session)')
 
-export function migrateConfig(input: any): MigrationResult {
+/** A decision Claire made about one deck, applied instead of a question. */
+export interface DeckDecision {
+  language?: 'en' | 'fr' | 'pt'
+  /** The deck belongs to no single country */
+  noCountry?: boolean
+}
+
+export function migrateConfig(input: any, decision: DeckDecision = {}): MigrationResult {
   const config = JSON.parse(JSON.stringify(input))
   const changes: string[] = []
   const questions: string[] = []
   config.workshop = config.workshop || {}
 
   // Language
-  if (!config.workshop.language) {
+  if (!config.workshop.language && decision.language) {
+    config.workshop.language = decision.language
+    changes.push(`Language set to ${decision.language} (decided)`)
+  } else if (!config.workshop.language) {
     const guess = inferLanguage(config)
     if (guess) {
       config.workshop.language = guess
@@ -63,7 +73,7 @@ export function migrateConfig(input: any): MigrationResult {
   }
 
   // Country code, so "Benin" and "Bénin" are one country
-  if (!config.workshop.countryCode) {
+  if (!config.workshop.countryCode && !decision.noCountry) {
     const country = matchCountry(config.workshop.country)
     if (country) {
       config.workshop.countryCode = country.iso3

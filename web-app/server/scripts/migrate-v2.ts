@@ -12,7 +12,7 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { getAllWorkshops, getWorkshop, getWorkshopMeta, updateWorkshop } from '../db/database'
-import { migrateConfig } from '../services/migrateV2'
+import { migrateConfig, type DeckDecision } from '../services/migrateV2'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -21,6 +21,12 @@ async function main() {
   const outDir = path.join(__dirname, '../../data/migrations')
   fs.mkdirSync(outDir, { recursive: true })
   const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+
+  // Per-deck decisions (deck id → DeckDecision), kept next to this script
+  const decisionsFile = path.join(__dirname, 'migrate-v2.decisions.json')
+  const decisions: Record<string, DeckDecision> = fs.existsSync(decisionsFile)
+    ? JSON.parse(fs.readFileSync(decisionsFile, 'utf-8'))
+    : {}
 
   const decks = await getAllWorkshops()
   const report: string[] = [`# Deck migration ${dryRun ? 'dry run' : 'run'}, ${new Date().toISOString()}`, '', `${decks.length} decks.`, '']
@@ -31,7 +37,7 @@ async function main() {
     const config = await getWorkshop(deck.id)
     if (!config) continue
     const meta = await getWorkshopMeta(deck.id)
-    const result = migrateConfig(config)
+    const result = migrateConfig(config, decisions[deck.id])
     report.push(`## ${deck.name || deck.id} (${deck.id})${deck.locked ? ', locked' : ''}`, '')
     if (!result.changes.length && !result.questions.length) report.push('No change.')
     for (const c of result.changes) report.push(`- Change: ${c}`)
