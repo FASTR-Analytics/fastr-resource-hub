@@ -16,8 +16,12 @@ describe('deckHandoutGroups', () => {
   it('matches module folders and skips empty groups and custom', () => {
     expect(ids(['m9c', 'm0'])).toEqual(['m9c'])
   })
-  it('adds the shared methodology handouts for methods modules', () => {
-    expect(ids(['m5'])).toEqual(['methodology'])
+  it('adds only the matching shared methodology handouts for methods modules', () => {
+    const meth = { moduleId: 'methodology', moduleName: 'm', handouts: ['h_methodology_dqa', 'h_methodology_adjustment', 'h_methodology_service_use', 'h_methodology_coverage'].map(id => ({ id, title: id, type: 'participant' as const, pdfUrl: null })) }
+    const pick = (mods: string[]) => deckHandoutGroups([meth], new Set(mods)).flatMap(x => x.handouts.map(h => h.id))
+    expect(pick(['m5'])).toEqual(['h_methodology_adjustment'])
+    expect(pick(['m4', 'm6'])).toEqual(['h_methodology_dqa', 'h_methodology_service_use', 'h_methodology_coverage'])
+    expect(pick(['m0'])).toEqual([])
   })
   it('adds the shared m7 guide for m7c to m7f, and all m7 for an old m7 deck', () => {
     expect(ids(['m7c'])).toEqual(['m7', 'm7c'])

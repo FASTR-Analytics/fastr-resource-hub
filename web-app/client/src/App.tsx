@@ -9,6 +9,7 @@ import { ExportProgressDialog } from './components/ExportProgressDialog'
 import { SlideSorter } from './components/SlideSorter'
 import { AIAssistant } from './components/AIAssistant'
 import { SlideImportWizard } from './components/SlideImportWizard'
+import { LibraryPage } from './features/library/LibraryPage'
 import { HomePage } from './features/home/HomePage'
 import { NewDeckDialog, type NewDeckBasics, type AIStep } from './features/new-deck/NewDeckDialog'
 import { HandoutsPanel } from './components/HandoutsPanel'
@@ -266,6 +267,9 @@ function TopicThumb({ getHtml, title, onClick, badge }: { getHtml: () => Promise
 // ─────────────────────────────────────────────────────────────────────────────
 // Library Mode Component - Browse and preview content (two-panel with search)
 // ─────────────────────────────────────────────────────────────────────────────
+// The old library view, replaced by features/library/LibraryPage; kept until
+// the phase 5 clean-up removes it.
+void LibraryMode
 function LibraryMode() {
   const { contentLibrary, loadContentLibrary, contentLanguage } = useWorkshopStore()
   const [searchQuery, setSearchQuery] = useState('')
@@ -2040,7 +2044,7 @@ function App() {
         </div>
       )
     } else {
-      libraryChild = <LibraryMode />
+      libraryChild = <LibraryPage onAddedToDeck={() => setAppMode('workshop')} />
     }
 
     return renderShell({

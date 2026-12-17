@@ -851,6 +851,18 @@ export const translations = {
     wsHandoutFacilitator: 'For facilitators',
     wsHandoutParticipant: 'For participants',
     wsHandoutNoPdf: 'No PDF yet',
+    libModules: 'Modules',
+    libLanguage: 'Language',
+    libVersion: 'Version',
+    libDownloadPdf: 'Download slides (PDF)',
+    libPdfBusy: 'Preparing the PDF…',
+    libPdfFailed: 'Could not make the PDF',
+    libAddToDeck: 'Add to a deck…',
+    libHandouts: 'Handouts',
+    libSlides: 'Slides',
+    libDeck: 'Deck',
+    libChooseDeck: 'Choose a deck',
+    libAdded: 'Added to the deck',
   },
   fr: {
     // Landing page
@@ -1699,6 +1711,18 @@ export const translations = {
     wsHandoutFacilitator: 'Pour les animateurs',
     wsHandoutParticipant: 'Pour les participants',
     wsHandoutNoPdf: 'Pas encore de PDF',
+    libModules: 'Modules',
+    libLanguage: 'Langue',
+    libVersion: 'Version',
+    libDownloadPdf: 'Télécharger les diapositives (PDF)',
+    libPdfBusy: 'Préparation du PDF…',
+    libPdfFailed: 'Impossible de créer le PDF',
+    libAddToDeck: 'Ajouter à un deck…',
+    libHandouts: 'Supports',
+    libSlides: 'Diapositives',
+    libDeck: 'Deck',
+    libChooseDeck: 'Choisir un deck',
+    libAdded: 'Ajouté au deck',
   }
 } as const
 

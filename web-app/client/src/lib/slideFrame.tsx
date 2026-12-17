@@ -50,10 +50,19 @@ export function LazySlideFrame({ html, title }: { html: string; title: string })
   )
 }
 
-/** One slide scaled to the width of its container, keeping 16:9. */
-export function SlideFrame({ html, title }: { html: string; title: string }) {
+/** One slide scaled to the width of its container, keeping 16:9. With
+ *  `lazy`, the slide loads only while it is near the viewport. */
+export function SlideFrame({ html, title, lazy }: { html: string; title: string; lazy?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)
+  const [near, setNear] = useState(!lazy)
+  useEffect(() => {
+    const el = ref.current
+    if (!lazy || !el || typeof IntersectionObserver === 'undefined') { setNear(true); return }
+    const io = new IntersectionObserver(es => es.forEach(e => setNear(e.isIntersecting)), { rootMargin: '900px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [lazy])
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -66,7 +75,7 @@ export function SlideFrame({ html, title }: { html: string; title: string }) {
   }, [])
   return (
     <div ref={ref} className="relative w-full bg-white overflow-hidden" style={{ aspectRatio: `${SLIDE_W} / ${SLIDE_H}` }}>
-      {scale > 0 && (
+      {scale > 0 && near && (
         <iframe
           srcDoc={html}
           title={title}

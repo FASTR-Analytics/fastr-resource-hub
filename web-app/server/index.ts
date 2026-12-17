@@ -13,6 +13,7 @@ import exportRouter from './routes/export.js'
 import assetsRouter from './routes/assets.js'
 import importRouter from './routes/import.js'
 import diagramsRouter from './routes/diagrams.js'
+import libraryRouter from './routes/library.js'
 
 // Services
 import { initializeMarp } from './services/marpService.js'
@@ -187,6 +188,7 @@ app.use('/api/export', exportRouter)
 app.use('/api/assets', assetsRouter)
 app.use('/api/import', importRouter)
 app.use('/api/diagrams', diagramsRouter)
+app.use('/api/library', libraryRouter)
 
 // Health check
 app.get('/api/health', (_req, res) => {
