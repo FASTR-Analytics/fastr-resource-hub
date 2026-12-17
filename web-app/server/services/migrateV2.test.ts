@@ -28,10 +28,10 @@ describe('migrateConfig', () => {
     expect(r.changes).toHaveLength(1)
   })
 
-  it('reports sessions after End of day without moving them', () => {
-    const r = migrateConfig(deck([{ session: 'A' }, { session: 'End', type: 'day_end' }, { session: 'Late' }], { language: 'en' }))
-    expect(r.config.schedule.day1.map((s: any) => s.session)).toEqual(['A', 'End', 'Late'])
-    expect(r.questions[0]).toMatch(/after End of day/)
+  it('moves sessions after End of day to just before it, in order', () => {
+    const r = migrateConfig(deck([{ session: 'A' }, { session: 'End', type: 'day_end' }, { session: 'Late 1' }, { session: 'Late 2' }], { language: 'en' }))
+    expect(r.config.schedule.day1.map((s: any) => s.session)).toEqual(['A', 'Late 1', 'Late 2', 'End'])
+    expect(r.changes[0]).toMatch(/moved 2 session/)
   })
 
   it('adds the country code and keeps the name', () => {

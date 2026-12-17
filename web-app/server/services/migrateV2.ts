@@ -86,17 +86,20 @@ export function migrateConfig(input: any): MigrationResult {
     }
   }
 
-  // Content placed after the day's closing slides (the old app appended there)
+  // Content placed after End of day (the old app appended there) moves to
+  // just before the day's closing slides (recap, End of day), in its order.
   const days = Number(config?.schedule?.days) || 0
   for (let d = 1; d <= days; d++) {
     const list: any[] = config.schedule[`day${d}`] || []
     const endIdx = list.findIndex(s => s?.type === 'day_end')
-    if (endIdx >= 0) {
-      const after = list.slice(endIdx + 1).filter(s => !CLOSERS.has(s?.type))
-      if (after.length) {
-        questions.push(`Day ${d}: ${after.length} session(s) after End of day (${after.map(title).join(', ')}). Move them before it?`)
-      }
-    }
+    if (endIdx < 0) continue
+    const after = list.slice(endIdx + 1).filter(s => !CLOSERS.has(s?.type))
+    if (!after.length) continue
+    const rest = list.filter(s => !after.includes(s))
+    let at = rest.findIndex(s => s?.type === 'day_end')
+    while (at > 0 && rest[at - 1]?.type === 'day_recap') at--
+    config.schedule[`day${d}`] = [...rest.slice(0, at), ...after, ...rest.slice(at)]
+    changes.push(`Day ${d}: moved ${after.length} session(s) before End of day (${after.map(title).join(', ')})`)
   }
 
   return { config, changes, questions }
