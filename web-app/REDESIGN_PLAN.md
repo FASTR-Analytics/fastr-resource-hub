@@ -289,6 +289,30 @@ So they can still be edited in PowerPoint. One limit: pptxgenjs cannot attach an
 - Its boxes and text can be edited in PowerPoint.
 - It still shows after the preview site is redeployed.
 
+### Phase 3c: slide layout grid, PowerPoint first (about 2 weeks)
+
+Claire, 17 December 2026: slides need a proper grid and gutters so they do not leave large white areas, PowerPoint above all.
+
+**What the PowerPoint export does now** (Kenya refresher, 129 slides, rendered and measured):
+- Of 115 white content slides, the content fills on average 69% of the height between title and footer; 32 slides use less than 60%. Text sits in the top half and the bottom stays empty.
+- Body text is small for a 13.33 × 7.5 in slide, and it does not grow when a slide has little text.
+- Images are placed small and float in their area (charts, screenshots, the DQA heatmap), often with a narrow caption column beside a large gap.
+- Text-and-image splits have no fixed proportions, so left edges and column widths change from slide to slide.
+- Some slides are one huge icon and a title (Day 1 recap); some tables are tiny.
+
+**What to build** (in `server/services/pptxGenerator.ts`, the PowerPoint path, which does not use the slide CSS):
+- One grid for every slide: 12 columns, fixed outer margins and gutters, a fixed title band and a footer band, so the content area is the same box on every slide.
+- A small set of layouts on that grid, picked from the slide's content: text only; text + image (5/7 and 4/8 splits, image side chosen by image shape); image full width with a short caption row; two and three columns; table; big number; quote.
+- Content fills its box: text size steps up when there is little text (within a set range) and down only to a minimum readable size; images scale to fill their cell keeping their shape; leftover space goes to even spacing, not to one empty band at the bottom.
+- Recap, break and section slides get their own balanced layouts.
+- Slide masters (roadmap item 5 in the PowerPoint notes) hold the bands, logo and slide number, so builders only place content.
+- The same grid values go into the slide CSS afterwards, so the workspace preview and the PDF match the PowerPoint.
+
+**Done when:**
+- On the Kenya, Niger and Mauritania decks, no white content slide uses less than 75% of the content box, and the average is above 85%, measured by a script on the rendered PowerPoint (kept in `tools/`, run in the checks).
+- Left edges and column widths line up across slides.
+- Claire reviews a contact sheet of each deck before and after.
+
 ### Phase 4: AI, export, Library, handouts (1 to 2 weeks)
 
 - **AI panel.**
