@@ -379,6 +379,26 @@ Claire, December 2026: update every SVG figure we made so it loses its rounded c
 - No figure in the folders above has corners rounder than the 2–4 px rule.
 - The contact sheet shows nothing broken.
 
+### Phase 4d: rethink the Session panel (1 to 2 days)
+
+Claire, December 2026: review and rethink the **Session** panel on the right of the workspace. What it holds today, from top to bottom:
+
+- the session: title, start time (read only), minutes, slide count, presenter, and "Remove session";
+- under it, the day: day title and the time the day starts.
+
+**Points to look at first:**
+- **Session and day in one column.** It is unclear that the lower half changes the whole day, not this session.
+- **Long titles are cut off** in the title box.
+- **Minutes.** Opening and closing slides show "0", which looks like an error.
+- **Missing.** There is no way from here to switch the session between Full and Short, or to see which module it comes from and its handouts.
+- **Locked decks.** Every field turns grey with no word of why. The banner above says it, but far from the panel.
+
+**How:** list what people actually change in a session, sketch two or three options for Claire to choose from, then build the chosen one in EN and FR.
+
+**Done when:**
+- Claire has picked an option.
+- It is built, and checked in EN and FR at 1280 px.
+
 ### Phase 5: cutover (about 1 week)
 
 - **Parity check:** lock, clone, existing webinar decks, import, diagrams, custom slides, assets, multi-day editing.
