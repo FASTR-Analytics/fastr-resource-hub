@@ -2,11 +2,12 @@ import PptxGenJS from 'pptxgenjs'
 import { WorkshopConfig } from '../db/database.js'
 import path from 'path'
 import fs from 'fs'
+import zlib from 'zlib'
 import { fileURLToPath } from 'url'
 import imageSize from 'image-size'
 import JSZip from 'jszip'
 import { COLORS, getThemeSpec, mapFontForPptx, type ThemeSpec } from './themeTokens.js'
-import { ACCENT_BAR, BULLET_INDENT_PT, CELL_PAD, COL_GAP, COLS, MODULE, ROW_GAP, ROW_H, colX, flow, type FlowItem, type FlowSegment, FOOTER_RULE_Y, M, SLIDE_W, SPACE, TYPE, ZONE, bodySizeFor, cell, lineCount, pictureInColumns, planTextPicture, rowY, rowsFor, spanH, spanW, splitBlocks, textCols, textHeight, type Box, type TextBlock } from './pptxGrid.js'
+import { ACCENT_BAR, BULLET_INDENT_PT, CELL_PAD, COL_GAP, COLS, FOOT, HEAD, MODULE, TITLE_LINE, LINE, ROW_GAP, ROW_H, colX, flow, setTitleRows, type FlowItem, type FlowSegment, FOOTER_RULE_Y, M, SLIDE_W, SPACE, TYPE, ZONE, bodySizeFor, cell, lineCount, pictureInColumns, planTextPicture, rowY, rowsFor, spanH, spanW, splitBlocks, textCols, textHeight, type Box, type TextBlock } from './pptxGrid.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Slide geometry unit helpers (from the FASTR platform's PPTX renderer,
@@ -683,27 +684,12 @@ function addHeaderBar(slide: PptxGenJS.Slide, title: string): number {
   const clean = cleanMarkdownText(title)
   const box = cell(0, COLS, ZONE.titleRow, ZONE.titleRows)
   const lines = lineCount(clean, TYPE.title, box.w, true)
-  const textH = (Math.min(lines, 2) * TYPE.title * 1.22) / 72
   if (lines > 2) buildWarnings.push(`Title longer than two lines: "${clean.slice(0, 60)}"`)
-
-  if (currentTheme.accent === 'bar') {
-    slide.addShape('rect', {
-      x: ACCENT_BAR.x, y: box.y, w: ACCENT_BAR.w, h: textH,
-      fill: { color: COLORS.deepGreen }, line: { type: 'none' }, objectName: 'title-accent',
-    } as any)
-  }
+  // GFF guidelines: Poppins Bold, deep green. No accent bar or underline.
   slide.addText(clean, {
-    ...box, margin: 0, fontSize: TYPE.title, fontFace: titleFace,
-    color: COLORS.deepGreen, bold: true, valign: 'top', objectName: 'title',
+    ...box, margin: 0, fontSize: TYPE.title, fontFace: titleFace, lineSpacing: TYPE.title * TITLE_LINE,
+    color: COLORS.green900, bold: true, valign: 'top', objectName: 'title',
   } as any)
-  if (currentTheme.accent === 'underline-green') {
-    const lastLine = lines > 1 ? clean.slice(Math.floor(clean.length / 2)) : clean
-    const ruleW = Math.min(Math.max((lastLine.length * 0.5 * TYPE.title) / 72, 1.2), box.w)
-    slide.addShape('rect', {
-      x: box.x, y: box.y + textH + 0.04, w: ruleW, h: 0.035,
-      fill: { color: COLORS.green }, line: { type: 'none' }, objectName: 'title-accent',
-    } as any)
-  }
   return rowY(ZONE.bodyRow)
 }
 
@@ -725,42 +711,35 @@ function addChrome(slide: PptxGenJS.Slide, data: ParsedSlide, pageNum: number): 
   const kick = kickMatch ? cleanMarkdownText(kickMatch[1]) : (header.includes('<span') ? '' : cleanMarkdownText(header))
   const loc = locMatch ? cleanMarkdownText(locMatch[1]) : ''
 
-  const chromeRow = (c: number, cs: number) => cell(c, cs, ZONE.chromeRow, 1)
+  // Running heads in the margins: topic and day/session in the top band,
+  // a hairline then footer and page number in the bottom band. Sentence case.
+  const half = (HEAD.w - COL_GAP) / 2
   if (kick) {
-    if (currentTheme.accent === 'kicker-only') {
-      // Minimal theme: a short lime tick in the margin before the kicker.
-      slide.addShape('rect', {
-        x: M - 0.26 - 0.08, y: chromeRow(0, 1).y + chromeRow(0, 1).h / 2 - 0.022, w: 0.26, h: 0.045,
-        fill: { color: COLORS.lime }, line: { type: 'none' }, objectName: 'kicker-tick',
-      } as any)
-    }
-    slide.addText(kick.toUpperCase(), {
-      ...chromeRow(0, 8), margin: 0, fontSize: TYPE.chrome, fontFace: bodyFace,
-      color: COLORS.deepGreen, bold: true, charSpacing: 2, valign: 'middle', objectName: 'kicker',
+    slide.addText(kick, {
+      x: HEAD.x, y: HEAD.y, w: half, h: HEAD.h, margin: 0, fontSize: TYPE.chrome, fontFace: bodyFace,
+      color: COLORS.darkGreen, valign: 'middle', objectName: 'kicker',
     } as any)
   }
   if (loc) {
-    slide.addText(loc.toUpperCase(), {
-      ...chromeRow(8, 4), margin: 0, fontSize: TYPE.chrome, fontFace: bodyFace,
-      color: COLORS.ink3, bold: true, charSpacing: 2, align: 'right', valign: 'middle', objectName: 'locator',
+    slide.addText(loc, {
+      x: HEAD.x + half + COL_GAP, y: HEAD.y, w: half, h: HEAD.h, margin: 0, fontSize: TYPE.chrome, fontFace: bodyFace,
+      color: COLORS.ink2, align: 'right', valign: 'middle', objectName: 'locator',
     } as any)
   }
-
-  // Footer: rule in the middle of the gap above the footer row, then text and page number.
   slide.addShape('line', {
     x: M, y: FOOTER_RULE_Y, w: SLIDE_W - 2 * M, h: 0,
-    line: { color: COLORS.rule, width: 0.75 }, objectName: 'footer-rule',
+    line: { color: COLORS.lightBlue, width: 0.75 }, objectName: 'footer-rule',
   } as any)
   const footer = data.footer ? cleanMarkdownText(data.footer) : ''
   if (footer) {
-    slide.addText(footer.toUpperCase(), {
-      ...cell(0, 9, ZONE.footerRow, 1), margin: 0, fontSize: 9, fontFace: bodyFace,
-      color: COLORS.ink3, charSpacing: 1.5, valign: 'middle', objectName: 'footer',
+    slide.addText(footer, {
+      x: FOOT.x, y: FOOT.y, w: half, h: FOOT.h, margin: 0, fontSize: TYPE.chrome, fontFace: bodyFace,
+      color: COLORS.ink2, valign: 'middle', objectName: 'footer',
     } as any)
   }
   slide.addText(String(pageNum), {
-    ...cell(9, 3, ZONE.footerRow, 1), margin: 0, fontSize: 9, fontFace: bodyFace,
-    color: COLORS.ink3, align: 'right', valign: 'middle', objectName: 'page',
+    x: FOOT.x + half + COL_GAP, y: FOOT.y, w: half, h: FOOT.h, margin: 0, fontSize: TYPE.chrome, fontFace: bodyFace,
+    color: COLORS.ink2, align: 'right', valign: 'middle', objectName: 'page',
   } as any)
 }
 
@@ -1113,18 +1092,18 @@ function toFlowItems(items: ColItem[]): FlowItem<ColItem>[] {
 }
 
 function colRuns(items: ColItem[], colors?: { text: string; header: string }): PptxGenJS.TextProps[] {
-  const textColor = colors?.text ?? COLORS.textDark
+  const textColor = colors?.text ?? COLORS.ink
   const headerColor = colors?.header ?? COLORS.darkGreen
   const runs: PptxGenJS.TextProps[] = []
   for (const i of items) {
     if (i.type === 'header') {
-      runs.push({ text: cleanMarkdownText(i.text), options: { fontSize: TYPE.subhead, fontFace: bodyFace, color: headerColor, bold: true, breakLine: true, paraSpaceAfter: SPACE.header } })
+      runs.push({ text: cleanMarkdownText(i.text), options: { fontSize: TYPE.subhead, fontFace: bodyFace, color: headerColor, bold: true, breakLine: true, lineSpacing: TYPE.subhead * LINE, paraSpaceAfter: SPACE.header, paraSpaceBefore: runs.length ? SPACE.beforeHeader : 0 } })
     } else if (i.type === 'bullet') {
-      const r = parseInlineFormatting(i.text, { fontSize: TYPE.body, fontFace: bodyFace, color: textColor, paraSpaceAfter: SPACE.bullet })
+      const r = parseInlineFormatting(i.text, { fontSize: TYPE.body, fontFace: bodyFace, color: textColor, lineSpacing: TYPE.body * LINE, paraSpaceAfter: SPACE.bullet })
       r[0].options = { ...r[0].options, bullet: { indent: BULLET_INDENT_PT } } as any
       runs.push(...r)
     } else {
-      runs.push(...parseInlineFormatting(i.text, { fontSize: TYPE.body, fontFace: bodyFace, color: textColor, paraSpaceAfter: SPACE.paragraph }))
+      runs.push(...parseInlineFormatting(i.text, { fontSize: TYPE.body, fontFace: bodyFace, color: textColor, lineSpacing: TYPE.body * LINE, paraSpaceAfter: SPACE.paragraph }))
     }
   }
   return runs
@@ -1146,7 +1125,7 @@ function drawSegments(slide: PptxGenJS.Slide, segs: FlowSegment<ColItem>[], c0: 
       const tableRows = rows.map((row, k) => row.map(c => ({
         text: c,
         options: {
-          fontSize: TYPE.small, fontFace: bodyFace,
+          fontSize: TYPE.small, fontFace: bodyFace, lineSpacing: TYPE.small * LINE,
           color: k === 0 && seg.header ? COLORS.deepGreen : colors?.text ?? COLORS.ink,
           bold: k === 0 && !!seg.header,
           border: k === 0 && seg.header ? TABLE_BORDER_HEADER : TABLE_BORDER,
@@ -1217,11 +1196,11 @@ function buildTwoColumnSlide(pptx: PptxGenJS, data: ParsedSlide): void {
   const rows = ZONE.bodyRows - introRows - noteRows
 
   const decorate = (slide: PptxGenJS.Slide) => {
-    if (intro) slide.addText(parseInlineFormatting(intro, { fontSize: TYPE.body, fontFace: bodyFace, color: COLORS.textDark }), {
+    if (intro) slide.addText(parseInlineFormatting(intro, { fontSize: TYPE.body, fontFace: bodyFace, color: COLORS.ink, lineSpacing: TYPE.body * LINE }), {
       ...cell(0, textCols(TYPE.body), ZONE.bodyRow, introRows), margin: 0, valign: 'top', objectName: 'intro',
     } as any)
     if (after) slide.addText(parseInlineFormatting(after, {
-      fontSize: TYPE.small, fontFace: bodyFace, color: isQuote ? COLORS.darkGreen : COLORS.textDark, italic: isQuote,
+      fontSize: TYPE.small, fontFace: bodyFace, color: isQuote ? COLORS.darkGreen : COLORS.ink, italic: isQuote, lineSpacing: TYPE.small * LINE,
     }), { ...cell(0, COLS, r0 + rows, noteRows), margin: 0, valign: 'top', objectName: 'note' } as any)
   }
 
@@ -1359,21 +1338,21 @@ function textRuns(items: ParsedSlide['content'], body: number): PptxGenJS.TextPr
       runs.push({
         text: cleanMarkdownText(item.text),
         options: {
-          fontSize: TYPE.subhead, fontFace: bodyFace, color: COLORS.darkGreen,
-          bold: true, breakLine: true, paraSpaceAfter: SPACE.header,
+          fontSize: TYPE.subhead, fontFace: bodyFace, color: COLORS.darkGreen, lineSpacing: TYPE.subhead * LINE,
+          bold: true, breakLine: true, paraSpaceAfter: SPACE.header, paraSpaceBefore: runs.length ? SPACE.beforeHeader : 0,
         },
       })
     } else if (item.type === 'bullet') {
       runs.push({
         text: cleanMarkdownText(item.text),
         options: {
-          fontSize: body, fontFace: bodyFace, color: COLORS.textDark,
+          fontSize: body, fontFace: bodyFace, color: COLORS.ink, lineSpacing: body * LINE,
           bullet: { indent: BULLET_INDENT_PT }, breakLine: true, paraSpaceAfter: SPACE.bullet,
         },
       })
     } else {
       runs.push(...parseInlineFormatting(item.text, {
-        fontSize: body, fontFace: bodyFace, color: COLORS.darkGray, paraSpaceAfter: SPACE.paragraph,
+        fontSize: body, fontFace: bodyFace, color: COLORS.ink, lineSpacing: body * LINE, paraSpaceAfter: SPACE.paragraph,
       }))
     }
   }
@@ -1397,11 +1376,81 @@ function addBodyText(slide: PptxGenJS.Slide, items: ParsedSlide['content'], body
 
 function addPicture(slide: PptxGenJS.Slide, imgPath: string, b: Box): void {
   addSlideImage(slide, { path: imgPath, x: b.x, y: b.y, w: b.w, h: b.h, objectName: 'picture' } as any)
+  // A screenshot or a picture with a white edge would melt into the white
+  // slide: a very thin black outline shows where it ends.
+  if (needsOutline(imgPath)) {
+    slide.addShape('rect', {
+      x: b.x, y: b.y, w: b.w, h: b.h, fill: { type: 'none' } as any,
+      line: { color: '000000', width: 0.5 }, objectName: 'picture-outline',
+    } as any)
+  }
+}
+
+const outlineCache = new Map<string, boolean>()
+function needsOutline(imgPath: string): boolean {
+  if (outlineCache.has(imgPath)) return outlineCache.get(imgPath)!
+  let r = /[\\/]screenshots[\\/]/.test(imgPath)
+  if (!r && /\.png$/i.test(imgPath)) {
+    try { r = whiteBorderShare(fs.readFileSync(imgPath)) >= 0.85 } catch { r = false }
+  }
+  outlineCache.set(imgPath, r)
+  return r
+}
+
+/** Share of a PNG's border pixels that are white or near white (transparent
+ *  counts as white: it shows the white slide). 8-bit, non-interlaced PNGs
+ *  only; anything else returns 0. */
+export function whiteBorderShare(buf: Buffer): number {
+  if (buf.readUInt32BE(0) !== 0x89504e47) return 0
+  let pos = 8, w = 0, h = 0, depth = 0, type = 0, interlace = 0
+  let palette: Buffer | null = null, trns: Buffer | null = null
+  const idat: Buffer[] = []
+  while (pos < buf.length) {
+    const len = buf.readUInt32BE(pos), kind = buf.toString('ascii', pos + 4, pos + 8)
+    const data = buf.subarray(pos + 8, pos + 8 + len)
+    if (kind === 'IHDR') { w = data.readUInt32BE(0); h = data.readUInt32BE(4); depth = data[8]; type = data[9]; interlace = data[12] }
+    else if (kind === 'PLTE') palette = data
+    else if (kind === 'tRNS') trns = data
+    else if (kind === 'IDAT') idat.push(data)
+    else if (kind === 'IEND') break
+    pos += 12 + len
+  }
+  const channels = ({ 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 } as Record<number, number>)[type]
+  if (depth !== 8 || interlace || !channels || !w || !h) return 0
+  const raw = zlib.inflateSync(Buffer.concat(idat))
+  const stride = w * channels
+  const px = Buffer.alloc(stride * h)
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)], src = y * (stride + 1) + 1, dst = y * stride
+    for (let i = 0; i < stride; i++) {
+      const a = i >= channels ? px[dst + i - channels] : 0
+      const up = y ? px[dst - stride + i] : 0
+      const ul = y && i >= channels ? px[dst - stride + i - channels] : 0
+      let v = raw[src + i]
+      if (f === 1) v += a
+      else if (f === 2) v += up
+      else if (f === 3) v += (a + up) >> 1
+      else if (f === 4) { const p = a + up - ul, pa = Math.abs(p - a), pb = Math.abs(p - up), pc = Math.abs(p - ul); v += pa <= pb && pa <= pc ? a : pb <= pc ? up : ul }
+      px[dst + i] = v & 255
+    }
+  }
+  const white = (x: number, y: number) => {
+    const o = y * stride + x * channels
+    let r: number, g: number, b: number, al = 255
+    if (type === 3) { const k = px[o]; r = palette![k * 3]; g = palette![k * 3 + 1]; b = palette![k * 3 + 2]; if (trns && k < trns.length) al = trns[k] }
+    else if (type === 0 || type === 4) { r = g = b = px[o]; if (type === 4) al = px[o + 1] }
+    else { r = px[o]; g = px[o + 1]; b = px[o + 2]; if (type === 6) al = px[o + 3] }
+    return al < 16 || (r >= 235 && g >= 235 && b >= 235)
+  }
+  let n = 0, k = 0
+  for (let x = 0; x < w; x++) { n += 2; k += +white(x, 0) + +white(x, h - 1) }
+  for (let y = 1; y < h - 1; y++) { n += 2; k += +white(0, y) + +white(w - 1, y) }
+  return k / n
 }
 
 function newWhiteSlide(pptx: PptxGenJS, title: string): PptxGenJS.Slide {
   const slide = pptx.addSlide()
-  slide.background = { color: COLORS.white }
+  slide.background = { color: COLORS.paper2 }
   if (title) addHeaderBar(slide, title)
   return slide
 }
@@ -1453,6 +1502,40 @@ function placeText(pptx: PptxGenJS, blocks: Block[], r0: number, rows: number,
   const size = bodySizeFor(blocks)
   const cols = textCols(size)
   const single = splitBlocks(blocks, size, cols, rows) as Block[][]
+
+  // Two subhead groups that do not fit one column: any lead text across the
+  // top, then one group per half-width column, on one slide.
+  if (single.length > 1) {
+    const firstHead = blocks.findIndex(x => x.kind === 'header')
+    const heads = blocks.map((x, i) => x.kind === 'header' ? i : -1).filter(i => i >= 0)
+    if (firstHead >= 0 && heads.length === 2) {
+      const lead = blocks.slice(0, firstHead)
+      const groups = [blocks.slice(heads[0], heads[1]), blocks.slice(heads[1])]
+      const leadRows = lead.length ? rowsFor(textHeight(lead, size, spanW(cols))) : 0
+      const half = COLS / 2
+      const groupRows = groups.map(g => rowsFor(textHeight(g, size, spanW(half))))
+      const gap = lead.length ? 1 : 0
+      if (leadRows + gap + Math.max(...groupRows) <= rows) {
+        const target = slide ?? newWhiteSlide(pptx, rawTitle)
+        if (lead.length) addBodyText(target, lead.map(x => x.src), size, cell(0, cols, r0, leadRows))
+        groups.forEach((g, j) => addBodyText(target, g.map(x => x.src), size,
+          cell(j * half, half, r0 + leadRows + gap, groupRows[j])))
+        return
+      }
+      // Too long for one slide: the lead with the first group, then the
+      // second group, each in one column on its own slide.
+      const parts = [[...lead, ...groups[0]], groups[1]]
+      const need = parts.map(g => rowsFor(textHeight(g, size, spanW(cols))))
+      if (need[0] <= rows && need[1] <= ZONE.bodyRows) {
+        buildWarnings.push(`"${title.slice(0, 60)}": text too long for one slide; split over 2 slides`)
+        parts.forEach((g, k) => {
+          const target = k === 0 ? (slide ?? newWhiteSlide(pptx, `${rawTitle} (1/2)`)) : newWhiteSlide(pptx, `${rawTitle} (2/2)`)
+          addBodyText(target, g.map(x => x.src), size, cell(0, cols, k === 0 ? r0 : ZONE.bodyRow, need[k]))
+        })
+        return
+      }
+    }
+  }
 
   // Each slide holds one column, or two half-width columns.
   let slides: Block[][][]
@@ -1567,6 +1650,11 @@ export async function generatePPTX(
 
     try {
       const before = ((pptx as any).slides as PptxGenJS.Slide[]).length
+      // A title that runs to two lines (allowing for a "(n/total)" suffix)
+      // takes three rows; the body starts below it.
+      const t = cleanMarkdownText(slides[i].headers[0]?.text || '')
+      const tl = t ? lineCount(t + ' (9/9)', TYPE.title, spanW(COLS), true) : 1
+      setTitleRows(Math.max(2, rowsFor((tl * TYPE.title * TITLE_LINE) / 72)))
       builders[slideType](pptx, slides[i])
       const made = ((pptx as any).slides as PptxGenJS.Slide[]).slice(before)
 

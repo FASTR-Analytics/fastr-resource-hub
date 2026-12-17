@@ -11,12 +11,12 @@ Needs soffice, pdftoppm and ImageMagick (magick) on the PATH.
 """
 import argparse, csv, glob, os, subprocess, sys, tempfile
 
-# Content area: the grid's body rows (rows 4-11 of 12, margin 0.5 in), the
+# Content area: the grid's body rows (rows 3-12 of 12, margin 0.65 in), the
 # same area as web-app/server/services/pptxGrid.ts.
-_M, _RG = 0.5, 0.125
+_M, _RG = 0.65, 0.1625
 _RH = (7.5 - 2 * _M - 11 * _RG) / 12
-TOP = (_M + 3 * (_RH + _RG)) / 7.5
-BOTTOM = (_M + 10 * (_RH + _RG) + _RH) / 7.5
+TOP = (_M + 2 * (_RH + _RG)) / 7.5
+BOTTOM = (_M + 11 * (_RH + _RG) + _RH) / 7.5
 
 
 def magick(*args):
@@ -33,7 +33,7 @@ def measure(pptx, dpi=30):
     for i, f in enumerate(sorted(glob.glob(os.path.join(out, 'p-*.png'))), 1):
         w, h = map(int, magick(f, '-format', '%w %h', 'info:').split())
         edge = float(magick(f, '-format', f'%[fx:min(p{{3,{h // 2}}}.r,p{{3,{h // 2}}}.b)]', 'info:'))
-        if edge < 0.98:         # coloured or cream slide (cover, section, break): not measured
+        if edge < 0.93:         # coloured slide (cover, section, break): not measured
             continue
         y0, y1 = int(h * TOP), int(h * BOTTOM)
         box = magick(f, '-crop', f'{w}x{y1 - y0}+0+{y0}', '+repage', '-fuzz', '6%', '-format', '%@', 'info:')

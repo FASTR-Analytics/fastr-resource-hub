@@ -18,17 +18,16 @@ describe('grid from one unit', () => {
     expect(rowY(ROWS - 1) + spanH(1)).toBeCloseTo(SLIDE_H - M, 6)
   })
   it('zones do not overlap and cover the rows', () => {
-    expect(ZONE.titleRow).toBe(ZONE.chromeRow + 1)
+    expect(ZONE.titleRow).toBe(0)
     expect(ZONE.bodyRow).toBe(ZONE.titleRow + ZONE.titleRows)
-    expect(ZONE.footerRow).toBe(ZONE.bodyRow + ZONE.bodyRows)
-    expect(ZONE.footerRow).toBe(ROWS - 1)
+    expect(ZONE.bodyRow + ZONE.bodyRows).toBe(ROWS)
   })
 })
 
-describe('measuring text with Calibri widths', () => {
+describe('measuring text with Poppins widths', () => {
   it('measures plausible widths', () => {
     const w = textWidth('The quick brown fox jumps over the lazy dog', 24)
-    expect(w).toBeGreaterThan(5); expect(w).toBeLessThan(7)
+    expect(w).toBeGreaterThan(6.5); expect(w).toBeLessThan(8)
   })
   it('wraps by words', () => {
     expect(lineCount('one two three', 24, 100)).toBe(1)
@@ -64,7 +63,8 @@ describe('splitting instead of shrinking', () => {
   })
   it('uses the lead size only for one or two short paragraphs', () => {
     expect(bodySizeFor([{ kind: 'paragraph', text: 'A short statement.' }])).toBe(TYPE.lead)
-    expect(bodySizeFor(bullets(2))).toBe(TYPE.body)
+    expect(bodySizeFor(bullets(2))).toBe(TYPE.large)
+    expect(bodySizeFor(bullets(12))).toBe(TYPE.body)
   })
 })
 
@@ -97,7 +97,7 @@ describe('text with a picture', () => {
       const p = planTextPicture(bullets(4), a)
       const r0 = cell(0, 1, ZONE.bodyRow, 1).y
       expect(p.text.y).toBeCloseTo(r0)
-      expect([1, 2, 3, 4, 5, 6, 7, 8].some(n => Math.abs(spanH(n) - p.text.h) < 1e-6)).toBe(true)
+      expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].some(n => Math.abs(spanH(n) - p.text.h) < 1e-6)).toBe(true)
       expect(p.picture.y + p.picture.h).toBeLessThanOrEqual(rowY(ZONE.bodyRow) + spanH(ZONE.bodyRows) + 1e-6)
     }
   })

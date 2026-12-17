@@ -75,8 +75,10 @@ export interface ThemeSpec {
 // ships with Office on Windows + Mac. Adopted from the FASTR platform's own
 // PPTX renderer (panther/_122_pptx/font_mapping.ts) so the two stay aligned.
 const PPTX_FONT_MAP: Record<string, string> = {
-  // Sans-serif → Calibri
-  Poppins: 'Calibri',
+  // Poppins is the GFF brand font (GFF Branding Guidelines 2026 ask staff to
+  // install it), so it stays Poppins in PowerPoint.
+  Poppins: 'Poppins',
+  // Other sans-serif → Calibri
   Inter: 'Calibri',
   Roboto: 'Calibri',
   'Fira Sans': 'Calibri',

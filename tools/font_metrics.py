@@ -2,7 +2,7 @@
 """Character widths from a TrueType font, for the PowerPoint layout grid.
 
 Reads cmap (format 4) and hmtx directly, so it needs no extra packages.
-Carlito has the same character widths as Calibri, the font the PowerPoint
+Poppins is the GFF brand font the PowerPoint
 export uses.
 
   python3 tools/font_metrics.py            # writes web-app/server/services/fontMetrics.json
@@ -10,7 +10,7 @@ export uses.
 """
 import json, os, struct, sys
 
-FONT_DIR = '/Applications/LibreOffice.app/Contents/Resources/fonts/truetype'
+FONT_DIR = os.path.expanduser('~/Library/Fonts')   # Poppins from Google Fonts
 OUT = os.path.join(os.path.dirname(__file__), '..', 'web-app', 'server', 'services', 'fontMetrics.json')
 CHARS = [chr(c) for c in range(32, 383)] + list('–—‘’“”•…→≤≥×')
 
@@ -59,10 +59,10 @@ def load_widths(path):
 
 
 if __name__ == '__main__':
-    widths = {'regular': load_widths(os.path.join(FONT_DIR, 'Carlito-Regular.ttf')),
-              'bold': load_widths(os.path.join(FONT_DIR, 'Carlito-Bold.ttf'))}
+    widths = {'regular': load_widths(os.path.join(FONT_DIR, 'Poppins-Regular.ttf')),
+              'bold': load_widths(os.path.join(FONT_DIR, 'Poppins-Bold.ttf'))}
     with open(OUT, 'w') as fh:
-        json.dump({'source': 'Carlito (Calibri-compatible widths), ems', **widths}, fh, ensure_ascii=False, separators=(',', ':'))
+        json.dump({'source': 'Poppins (GFF brand font) widths, ems', **widths}, fh, ensure_ascii=False, separators=(',', ':'))
     r = widths['regular']
     print('written', os.path.relpath(OUT), '| space', r[' '], 'a', r['a'], 'M', r['M'], 'avg a-z',
           round(sum(r[c] for c in 'abcdefghijklmnopqrstuvwxyz') / 26, 3))

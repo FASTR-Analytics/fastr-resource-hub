@@ -17,7 +17,7 @@ import metrics from './fontMetrics.json' with { type: 'json' }
 
 export const SLIDE_W = 13.333
 export const SLIDE_H = 7.5
-export const M = 0.5                       // margin: 3.75% of the slide width
+export const M = 0.65                      // margin: 4.9% of the slide width
 export const COL_GAP = M / 2
 export const ROW_GAP = COL_GAP / 2
 export const COLS = 12
@@ -39,34 +39,48 @@ export const spanH = (n: number): number => n * ROW_H + (n - 1) * ROW_GAP
 export const cell = (c: number, cs: number, r: number, rs: number): Box =>
   ({ x: colX(c), y: rowY(r), w: spanW(cs), h: spanH(rs) })
 
-// Zones on every white slide.
+// Zones on every content slide. The title takes two rows, or three when it
+// runs to two lines; the body runs from the row after it to the last row.
+// Set per slide with setTitleRows. The topic line and the footer are running
+// heads in the top and bottom margins, not on the grid rows.
 export const ZONE = {
-  chromeRow: 0,          // kicker (topic) and locator (day · session)
-  titleRow: 1, titleRows: 2,
-  bodyRow: 3, bodyRows: 8,
-  footerRow: 11,
-} as const
-/** Footer rule: in the middle of the gap above the footer row. */
-export const FOOTER_RULE_Y = rowY(ZONE.footerRow) - ROW_GAP / 2
+  titleRow: 0, titleRows: 2,
+  bodyRow: 2, bodyRows: 10,
+  lastRow: ROWS - 1,
+}
+export function setTitleRows(n: number): void {
+  ZONE.titleRows = n
+  ZONE.bodyRow = ZONE.titleRow + n
+  ZONE.bodyRows = ROWS - ZONE.bodyRow
+}
+/** Running head: the top margin band. */
+export const HEAD = { x: M, y: 0, w: SLIDE_W - 2 * M, h: M }
+/** Footer rule a quarter-margin below the grid; the footer text sits in the
+ *  rest of the bottom margin band. */
+export const FOOTER_RULE_Y = SLIDE_H - M + M / 4
+export const FOOT = { x: M, y: FOOTER_RULE_Y, w: SLIDE_W - 2 * M, h: SLIDE_H - FOOTER_RULE_Y }
 /** Accent bar left of the title: a colour block, so it may sit in the margin. */
 export const ACCENT_BAR = { x: M - 0.08 - COL_GAP / 2, w: 0.08 }
 
 // Type scale (points) for a projected slide.
 export const TYPE = {
   chrome: 10,
-  title: 28,
-  lead: 32,       // one or two short paragraphs, nothing else
-  subhead: 22,
-  body: 22,
-  small: 18,      // tables, captions
+  title: 36,      // GFF guidelines for PowerPoint: titles 36-44
+  lead: 28,       // one or two short paragraphs, nothing else
+  large: 22,      // a short text-only slide
+  subhead: 24,
+  body: 18,       // GFF guidelines: body 16-28
+  small: 16,      // tables, notes, captions (the guideline minimum)
 } as const
-export const LINE = 1.22                      // line height, in ems
+export const LINE = 1.3                       // body line spacing, in ems (set exactly)
+export const TITLE_LINE = 1.15
 export const BULLET_INDENT_PT = 18            // hanging indent of a bullet
 const PT = 72
 export const SPACE = {                        // space after each block, points
-  bullet: ROW_GAP * PT,                       // 9 pt
-  paragraph: 2 * ROW_GAP * PT,                // 18 pt
-  header: ROW_GAP * PT,
+  bullet: 8,
+  paragraph: 12,
+  header: 6,
+  beforeHeader: 12,
 }
 
 // ── Measuring text ───────────────────────────────────────────────────────────
@@ -116,6 +130,7 @@ export function textHeight(blocks: TextBlock[], body: number, width: number): nu
   blocks.forEach((b, i) => {
     const size = b.kind === 'header' ? TYPE.subhead : body
     const w = b.kind === 'bullet' ? width - BULLET_INDENT_PT / PT : width
+    if (b.kind === 'header' && i > 0) h += SPACE.beforeHeader / PT
     h += (lineCount(b.text, size, w, b.kind === 'header') * size * LINE) / PT
     if (i < blocks.length - 1) h += SPACE[b.kind] / PT
   })
@@ -144,7 +159,15 @@ export function rowsFor(h: number): number {
 export function bodySizeFor(blocks: TextBlock[]): number {
   const short = blocks.length <= 2 && blocks.every(b => b.kind === 'paragraph')
     && blocks.reduce((n, b) => n + b.text.length, 0) <= 220
-  return short ? TYPE.lead : TYPE.body
+  if (short) return TYPE.lead
+  // A short text-only slide: one step up the scale, when the text takes at
+  // most half the body at the body size and still fits one column at the
+  // larger size.
+  const rows = ZONE.bodyRows
+  const bodyRows = rowsFor(textHeight(blocks, TYPE.body, spanW(textCols(TYPE.body))))
+  if (bodyRows <= rows / 2 + 1
+    && rowsFor(textHeight(blocks, TYPE.large, spanW(textCols(TYPE.large)))) <= rows) return TYPE.large
+  return TYPE.body
 }
 
 /** Splits blocks into runs that each fit `rows` body rows at `size` in `cols`
@@ -153,27 +176,40 @@ export function splitBlocks(blocks: TextBlock[], size: number, cols: number, row
   // Fill greedily to learn how many slides are needed, then find the smallest
   // height per slide that still needs no more slides, so the parts come out
   // about even instead of one full slide and one nearly empty one.
-  const full = greedySplit(blocks, size, cols, spanH(rows))
-  if (full.length <= 1) return full
+  // Breaking at subheads is preferred whenever it needs no more parts.
+  const plain = greedySplit(blocks, size, cols, spanH(rows), false)
+  if (plain.length <= 1) return plain
+  const heads = greedySplit(blocks, size, cols, spanH(rows), true)
+  const byHeads = heads.length <= plain.length
+  const full = byHeads ? heads : plain
   let lo = 0, hi = spanH(rows)
   for (let i = 0; i < 30; i++) {
     const mid = (lo + hi) / 2
-    if (greedySplit(blocks, size, cols, mid).length <= full.length) hi = mid
+    if (greedySplit(blocks, size, cols, mid, byHeads).length <= full.length) hi = mid
     else lo = mid
   }
-  return greedySplit(blocks, size, cols, hi)
+  return greedySplit(blocks, size, cols, hi, byHeads)
 }
 
-function greedySplit(blocks: TextBlock[], size: number, cols: number, maxH: number): TextBlock[][] {
+function greedySplit(blocks: TextBlock[], size: number, cols: number, maxH: number, atHeads: boolean): TextBlock[][] {
   const pages: TextBlock[][] = []
   let cur: TextBlock[] = []
   for (const b of blocks) {
     const next = [...cur, b]
     if (cur.length && textHeight(next, size, spanW(cols)) > maxH + 1e-9) {
-      // Keep a subhead with what follows it.
-      const last = cur[cur.length - 1]
-      if (last.kind === 'header' && cur.length > 1) { cur.pop(); pages.push(cur); cur = [last, b] }
-      else { pages.push(cur); cur = [b] }
+      // Break before the last subhead on the page when that still leaves the
+      // page at least half full, so each part starts with its own heading;
+      // otherwise keep a subhead with what follows it.
+      let k = -1
+      for (let i = cur.length - 1; i > 0; i--) if (cur[i].kind === 'header') { k = i; break }
+      if (k > 0 && (atHeads || textHeight(cur.slice(0, k), size, spanW(cols)) >= maxH / 2)) {
+        pages.push(cur.slice(0, k)); cur = [...cur.slice(k), b]
+        if (textHeight(cur, size, spanW(cols)) > maxH + 1e-9) { const last = cur.pop()!; pages.push(cur); cur = [last] }
+      } else {
+        const last = cur[cur.length - 1]
+        if (last.kind === 'header' && cur.length > 1) { cur.pop(); pages.push(cur); cur = [last, b] }
+        else { pages.push(cur); cur = [b] }
+      }
     } else cur = next
   }
   if (cur.length) pages.push(cur)

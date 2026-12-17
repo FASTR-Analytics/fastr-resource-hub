@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Check a PowerPoint export against the slide grid (redesign phase 3c).
 
-Grid: margin M = 0.5 in, column gap M/2, row gap M/4, 12 columns x 12 rows
+Grid: margin M = 0.65 in, column gap M/2, row gap M/4, 12 columns x 12 rows
 inside the margins (same numbers as web-app/server/services/pptxGrid.ts).
 
-On every white slide it lists:
+On every content slide (white or GFF Tone background) it lists:
   off-grid     text or picture not starting on a column and row edge, or text
                not ending on one (pictures may end where their shape puts them)
   margin       text or picture past the margins (colour blocks, lines and
                full-slide pictures may bleed)
   overlap      two text boxes or pictures on top of each other
-  overflow     text taller than its box, measured with Calibri widths (Carlito)
+  overflow     text taller than its box, measured with Poppins widths and the
+               exact line spacing set in the file
   position     a title, kicker, locator, footer or page number in a different
                place from the same element on the other slides
 
@@ -24,7 +25,7 @@ from font_metrics import FONT_DIR, load_widths  # noqa: E402
 
 EMU = 914400
 SLIDE_W, SLIDE_H = 13.333, 7.5
-M = 0.5; CG = M / 2; RG = CG / 2; COLS = ROWS = 12
+M = 0.65; CG = M / 2; RG = CG / 2; COLS = ROWS = 12
 COL_W = (SLIDE_W - 2 * M - (COLS - 1) * CG) / COLS
 ROW_H = (SLIDE_H - 2 * M - (ROWS - 1) * RG) / ROWS
 COL_L = [M + c * (COL_W + CG) for c in range(COLS)]
@@ -32,7 +33,8 @@ COL_R = [x + COL_W for x in COL_L]
 ROW_T = [M + r * (ROW_H + RG) for r in range(ROWS)]
 ROW_B = [y + ROW_H for y in ROW_T]
 TOL = 0.02
-LINE = 1.22
+LINE = 1.5        # Poppins' own line height, used when no exact spacing is set
+RUNNING = {'kicker', 'locator', 'footer', 'page'}   # running heads, in the margins by design
 CHROME = {'title', 'kicker', 'locator', 'footer', 'page', 'footer-rule'}
 
 NS = {'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
@@ -40,8 +42,8 @@ NS = {'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
       'r': 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'}
 REL = '{http://schemas.openxmlformats.org/package/2006/relationships}'
 
-W_REG = load_widths(os.path.join(FONT_DIR, 'Carlito-Regular.ttf'))
-W_BOLD = load_widths(os.path.join(FONT_DIR, 'Carlito-Bold.ttf'))
+W_REG = load_widths(os.path.expanduser('~/Library/Fonts/Poppins-Regular.ttf'))
+W_BOLD = load_widths(os.path.expanduser('~/Library/Fonts/Poppins-Bold.ttf'))
 
 
 def near(v, edges):
@@ -91,7 +93,7 @@ def is_white(root):
     if root.find('.//p:bg//a:blip', NS) is not None:
         return False                      # picture background: cover or section
     bg = root.find('.//p:bg//a:srgbClr', NS)
-    return bg is None or bg.get('val', '').upper() == 'FFFFFF'
+    return bg is None or bg.get('val', '').upper() in ('FFFFFF', 'FEF7F1')
 
 
 def shapes(root):
@@ -134,7 +136,13 @@ def text_height(sh):
         if not runs or not ''.join(t for t, _, _ in runs).strip():
             continue
         lines, lh = wrap_lines(runs, width - mar)
+        exact = ppr.find('a:lnSpc/a:spcPts', NS) if ppr is not None else None
+        if exact is not None:
+            lh = int(exact.get('val')) / 100 / 72
         total += lines * lh
+        bef = ppr.find('a:spcBef/a:spcPts', NS) if ppr is not None else None
+        if bef is not None and i > 0:
+            total += int(bef.get('val')) / 100 / 72
         aft = ppr.find('a:spcAft/a:spcPts', NS) if ppr is not None else None
         if aft is not None and i < len(paras) - 1:
             total += int(aft.get('val')) / 100 / 72
@@ -160,7 +168,7 @@ def check(path, list_n):
                 chrome_pos[nm][key] += 1
                 seen.append((n, nm, key))
             full = s['w'] >= SLIDE_W - 0.05 and s['h'] >= SLIDE_H - 0.05
-            if k in ('text', 'picture') and not full:
+            if k in ('text', 'picture') and not full and nm not in RUNNING:
                 if s['x'] < M - TOL or s['y'] < M - TOL or s['x'] + s['w'] > SLIDE_W - M + TOL \
                         or s['y'] + s['h'] > SLIDE_H - M + TOL:
                     issues['margin'].append(f"slide {n}: {k} '{nm or s['text'][:30]}' crosses the margin")
@@ -189,7 +197,7 @@ def check(path, list_n):
         if not same_place:
             issues['position'].append(f"slide {n}: {nm} at {key[:2]}, elsewhere at {mode[:2]}")
 
-    print(f'{os.path.basename(path)}: {white} white slides checked')
+    print(f'{os.path.basename(path)}: {white} content slides checked')
     for k in ('off-grid', 'margin', 'overlap', 'overflow', 'position'):
         v = issues.get(k, [])
         print(f'  {k:9} {len(v)}')

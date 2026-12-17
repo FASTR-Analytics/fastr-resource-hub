@@ -80,8 +80,8 @@ describe('getThemeSpec — theme resolution', () => {
 })
 
 describe('mapFontForPptx — deck font → PPTX-safe system font', () => {
-  it('maps the brand Poppins to Calibri (matches the platform)', () => {
-    expect(mapFontForPptx('Poppins')).toBe('Calibri')
+  it('keeps the GFF brand font Poppins', () => {
+    expect(mapFontForPptx('Poppins')).toBe('Poppins')
   })
 
   it('maps serif and mono families to their system fallbacks', () => {
@@ -95,10 +95,10 @@ describe('mapFontForPptx — deck font → PPTX-safe system font', () => {
     expect(mapFontForPptx('Some Custom Face')).toBe('Some Custom Face')
   })
 
-  it('every theme resolves to a PPTX-safe face (all current themes → Calibri)', () => {
+  it('every theme uses the brand font Poppins', () => {
     for (const spec of Object.values(THEMES)) {
-      expect(mapFontForPptx(spec.titleFont)).toBe('Calibri')
-      expect(mapFontForPptx(spec.bodyFont)).toBe('Calibri')
+      expect(mapFontForPptx(spec.titleFont)).toBe('Poppins')
+      expect(mapFontForPptx(spec.bodyFont)).toBe('Poppins')
     }
   })
 })
