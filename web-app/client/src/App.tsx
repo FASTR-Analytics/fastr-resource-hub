@@ -9,9 +9,8 @@ import { ExportProgressDialog } from './components/ExportProgressDialog'
 import { SlideSorter } from './components/SlideSorter'
 import { AIAssistant } from './components/AIAssistant'
 import { SlideImportWizard } from './components/SlideImportWizard'
-import { GuidedTour, type GuidedTourHandle } from './components/GuidedTour'
-import { HelpButton } from './components/HelpButton'
-import { HelpPanel } from './components/HelpPanel'
+import { HomePage } from './features/home/HomePage'
+import { NewDeckDialog, type NewDeckBasics, type AIStep } from './features/new-deck/NewDeckDialog'
 import { HandoutsPanel } from './components/HandoutsPanel'
 import {
   Layers,
@@ -34,7 +33,6 @@ import {
   Copy,
   Trash2,
   ArrowLeft,
-  Folder,
   FolderOpen,
   KeyRound,
   Search,
@@ -87,6 +85,16 @@ function makeWorkshopId(country: string, existing: { id: string }[]): string {
   const taken = new Set(existing.map(w => w.id))
   let id = `${year}-${slug}`
   for (let n = 2; taken.has(id); n++) id = `${year}-${slug}-${n}`
+  return id
+}
+
+/** A deck id from its name, unique among existing decks. */
+function makeDeckId(name: string, existing: { id: string }[]): string {
+  const slug = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'deck'
+  const taken = new Set(existing.map(w => w.id))
+  let id = slug
+  for (let n = 2; taken.has(id); n++) id = `${slug}-${n}`
   return id
 }
 
@@ -1034,7 +1042,6 @@ function App() {
 
   // App mode - starts with mode selector
   const [appMode, setAppMode] = useState<AppMode>('select')
-  const [expandedCountries, setExpandedCountries] = useState<Set<string>>(new Set())
 
   const [rightPanelOpen, setRightPanelOpen] = useState(false)
   const [addContentDrawerOpen, setAddContentDrawerOpen] = useState(false)
@@ -1056,11 +1063,8 @@ function App() {
     index: number
   } | null>(null)
   const [activeDragData, setActiveDragData] = useState<{ id: string; data: any } | null>(null)
-  const landingTourRef = useRef<GuidedTourHandle>(null)
-  const builderTourRef = useRef<GuidedTourHandle>(null)
-  const libraryTourRef = useRef<GuidedTourHandle>(null)
-  const settingsTourRef = useRef<GuidedTourHandle>(null)
-  const [showHelp, setShowHelp] = useState(false)
+  const [showNewDeck, setShowNewDeck] = useState(false)
+  const [newDeckCopyFrom, setNewDeckCopyFrom] = useState<WorkshopInfo | null>(null)
   const [showCreateWorkshop, setShowCreateWorkshop] = useState(false)
   const [exportJob, setExportJob] = useState<{ format: 'html' | 'pdf' | 'pptx'; startedAt: number; controller: AbortController } | null>(null)
   const currentLocked = !!workshops.find(w => w.id === currentWorkshopId)?.locked
@@ -1279,8 +1283,8 @@ function App() {
   }
 
   // Shared: convert AI response → config + create workshop
-  const buildWorkshopFromAIResponse = async (data: any) => {
-    const workshopId = makeWorkshopId(data.country, workshops)
+  const buildWorkshopFromAIResponse = async (data: any): Promise<string | null> => {
+    const workshopId = data._id || makeWorkshopId(data.country, workshops)
     const isFr = data.language === 'fr'
 
     const ts = Date.now()
@@ -1339,8 +1343,9 @@ function App() {
           sessionObj.type = 'break'
           sessionObj.duration = aiSession.duration || 15
         } else if (aiSession.type === 'custom') {
+          // A titled divider slide, not an empty placeholder session
           sessionObj._id = `custom-${d}-${sessionNum}-${ts}`
-          sessionObj.type = 'custom'
+          sessionObj.slides = ['section_divider.md']
           sessionObj.duration = aiSession.duration || 30
         }
 
@@ -1380,6 +1385,7 @@ function App() {
         facilitators: data.facilitators || '',
         objectives: data.objectives || '',
         expected_outputs: data.expected_outputs || '',
+        countryCode: data.countryCode || undefined,
         language: (data.language === 'french' ? 'fr' : data.language === 'portuguese' ? 'pt' : (['en', 'fr', 'pt'].includes(data.language) ? data.language : 'en')),
       },
       schedule,
@@ -1405,10 +1411,61 @@ function App() {
       await createWorkshop(workshopId, config)
     } catch (err: any) {
       showToast(err?.message || t('createFailed', contentLanguage), 'error')
-      return
+      return null
     }
     setShowCreateWorkshop(false)
     setShowWorkshopSelector(false)
+    return workshopId
+  }
+
+  // Open a deck in the workspace
+  const openDeck = (id: string, deckType?: 'workshop' | 'webinar') => {
+    selectWorkshop(id).catch((err: any) => showToast(err?.message || t('openFailed', contentLanguage), 'error'))
+    setPendingDeckType(deckType || 'workshop')
+    setShowWorkshopSelector(false)
+    setAppMode('workshop')
+  }
+
+  // New deck dialog, "Describe it to the AI": the dialog's language, country,
+  // name and dates win over what the AI infers from the text.
+  const generateDeckWithAI = async (
+    b: NewDeckBasics,
+    prompt: string,
+    answers?: { question: string; answer: string }[],
+  ): Promise<AIStep> => {
+    const context = [
+      `Deck language: ${b.language === 'fr' ? 'French' : 'English'}`,
+      b.countryName ? `Country: ${b.countryName}` : '',
+      `Number of days: ${b.days}`,
+    ].filter(Boolean).join('\n')
+    const body: any = { prompt: `${prompt}\n\n${context}` }
+    if (answers?.length) body.clarifications = answers
+    const response = await fetch('/api/ai/generate-workshop', {
+      credentials: 'include',
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}))
+      throw new Error(err.error || `HTTP ${response.status}`)
+    }
+    const data = await response.json()
+    if (data.needsClarification && data.questions?.length) return { questions: data.questions }
+    const id = await buildWorkshopFromAIResponse({
+      ...data,
+      _id: makeDeckId(b.name, workshops),
+      name: b.name,
+      language: b.language,
+      country: b.countryName || data.country || '',
+      countryCode: b.countryCode || undefined,
+      location: b.location || data.location || '',
+      start_date: b.start_date || data.start_date || '',
+      end_date: b.end_date || data.end_date || '',
+      days: data.days || b.days,
+    })
+    if (!id) throw new Error(t('createFailed', contentLanguage))
+    return { id }
   }
 
   // Handle AI workshop generation - creates workshop directly
@@ -1889,182 +1946,50 @@ function App() {
   // Landing Page / Mode Selector
   // ─────────────────────────────────────────────────────────────────────────
   if (appMode === 'select') {
-    // Group workshops by country
-    const workshopsByCountry: Record<string, typeof workshops> = {}
-    workshops.forEach(w => {
-      const country = w.country || 'Other'
-      if (!workshopsByCountry[country]) workshopsByCountry[country] = []
-      workshopsByCountry[country].push(w)
-    })
-    const countries = Object.keys(workshopsByCountry).sort()
-
-    const toggleCountry = (country: string) => {
-      const next = new Set(expandedCountries)
-      if (next.has(country)) {
-        next.delete(country)
-      } else {
-        next.add(country)
-      }
-      setExpandedCountries(next)
-    }
-
-    const landingPrimary = (
-      <div className="relative" data-tour="new-workshop">
-        <button
-          onClick={(e) => {
-            e.stopPropagation()
-            setShowNewDeckMenu(!showNewDeckMenu)
-          }}
-          className="btn-primary"
-        >
-          <Plus className="w-4 h-4" />
-          <span>{t('newWorkshop', contentLanguage)}</span>
-          <ChevronDown className="w-4 h-4" />
-        </button>
-        {showNewDeckMenu && (
-          <div className="absolute right-0 top-full mt-1 w-72 bg-white rounded-xl shadow-lg ring-1 ring-black/5 border border-slate-200 py-1 z-30">
-            <button
-              onClick={() => {
-                setShowNewDeckMenu(false)
-                setPendingDeckType('workshop')
-                setAppMode('workshop')
-                setShowWorkshopSelector(true)
-                setShowCreateWorkshop(true)
-              }}
-              className="w-full flex items-start gap-3 px-4 py-3 text-left hover:bg-slate-50 focus-ring"
-            >
-              <Presentation className="w-5 h-5 text-fastr-primary mt-0.5 flex-shrink-0" />
-              <div className="flex-1 min-w-0">
-                <div className="text-body-sm font-semibold text-slate-900">{t('buildSlideDeck', contentLanguage)}</div>
-                <div className="text-caption text-slate-500 mt-0.5">{t('workshopDeckDesc', contentLanguage)}</div>
-              </div>
-            </button>
-          </div>
-        )}
-      </div>
-    )
-
     return renderShell({
       section: t('navWorkshops', contentLanguage),
-      breadcrumb: undefined,
-      primaryAction: landingPrimary,
+      hideTopBar: true,
       children: (
-        <div className="h-full overflow-auto p-8">
-          <div className="max-w-5xl mx-auto">
-          {workshops.length > 0 ? (
-            <div data-tour="existing-decks">
-              <h3 className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-3">{t('existingDecks', contentLanguage)}</h3>
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm ring-1 ring-black/5 overflow-hidden divide-y divide-slate-100">
-                {countries.map(country => (
-                  <div key={country} className="border-b border-slate-100 last:border-b-0">
-                    <button
-                      onClick={() => toggleCountry(country)}
-                      className="w-full px-4 py-3 flex items-center gap-3 hover:bg-slate-50 transition-colors text-left focus-ring"
-                    >
-                      {expandedCountries.has(country) ? (
-                        <FolderOpen className="w-5 h-5 text-fastr-primary" />
-                      ) : (
-                        <Folder className="w-5 h-5 text-slate-400" />
-                      )}
-                      <span className="text-body-sm font-semibold text-slate-800">{country}</span>
-                      <span className="text-caption text-slate-500">({workshopsByCountry[country].length})</span>
-                      <ChevronDown className={`w-4 h-4 text-slate-400 ml-auto transition-transform ${expandedCountries.has(country) ? 'rotate-180' : ''}`} />
-                    </button>
-                    {expandedCountries.has(country) && (
-                      <div className="bg-slate-50 border-t border-slate-100">
-                        {workshopsByCountry[country].map(workshop => (
-                          <div
-                            key={workshop.id}
-                            className="group flex items-center hover:bg-slate-100 transition-colors"
-                          >
-                            <button
-                              onClick={() => {
-                                selectWorkshop(workshop.id).catch((err: any) => showToast(err?.message || t('openFailed', contentLanguage), 'error'))
-                                setPendingDeckType((workshop as any).deckType || 'workshop')
-                                setAppMode('workshop')
-                              }}
-                              className="flex-1 px-4 py-2 pl-12 flex items-center gap-3 text-left focus-ring"
-                            >
-                              <FileText className="w-4 h-4 text-slate-400" />
-                              <span className="text-body-sm text-slate-700">{workshop.name}</span>
-                              {(workshop as any).deckType === 'webinar' && (
-                                <span className="inline-flex items-center rounded-pill px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide bg-indigo-50 text-indigo-700">
-                                  {t('webinarBadge', contentLanguage)}
-                                </span>
-                              )}
-                              {workshop.locked && <Lock className="w-3 h-3 text-amber-500 ml-auto" />}
-                            </button>
-                            {!workshop.locked && (
-                              <button
-                                onClick={async (e) => {
-                                  e.stopPropagation()
-                                  const confirmMsg = contentLanguage === 'fr'
-                                    ? `Supprimer le deck « ${workshop.name} » ? Cette action est irréversible.`
-                                    : `Delete the deck "${workshop.name}"? This cannot be undone.`
-                                  if (!window.confirm(confirmMsg)) return
-                                  try {
-                                    await deleteWorkshop(workshop.id)
-                                    showToast(
-                                      contentLanguage === 'fr' ? 'Deck supprimé' : 'Deck deleted',
-                                      'success'
-                                    )
-                                  } catch (err) {
-                                    showToast(
-                                      contentLanguage === 'fr' ? 'Échec de la suppression' : 'Delete failed',
-                                      'error'
-                                    )
-                                  }
-                                }}
-                                className="px-3 py-2 mr-2 opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-red-600 focus-ring rounded"
-                                title={contentLanguage === 'fr' ? 'Supprimer ce deck' : 'Delete this deck'}
-                                aria-label={contentLanguage === 'fr' ? 'Supprimer ce deck' : 'Delete this deck'}
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="bg-white rounded-2xl border border-slate-200 ring-1 ring-black/5 shadow-sm p-12 text-center">
-              <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-fastr-light flex items-center justify-center">
-                <Presentation className="w-7 h-7 text-fastr-primary" />
-              </div>
-              <h2 className="text-h2 text-slate-900 m-0 mb-1">{t('noWorkshopsYet', contentLanguage)}</h2>
-              <p className="text-body-sm text-slate-500 mb-5">{t('noWorkshopsYetDesc', contentLanguage)}</p>
-              <button
-                onClick={() => { setPendingDeckType('workshop'); setAppMode('workshop'); setShowWorkshopSelector(true); setShowCreateWorkshop(true) }}
-                className="btn-primary"
-              >
-                <Plus className="w-4 h-4" />
-                <span>{t('newWorkshop', contentLanguage)}</span>
-              </button>
-            </div>
-          )}
-          </div>
-          <GuidedTour
-            ref={landingTourRef}
-            tour="landing"
+        <>
+          <HomePage
+            decks={workshops}
             language={contentLanguage}
-            workshopCount={workshops.length}
+            onOpen={(deck) => openDeck(deck.id, (deck as any).deckType)}
+            onNew={() => { setNewDeckCopyFrom(null); setShowNewDeck(true) }}
+            onCopy={(deck) => { setNewDeckCopyFrom(deck); setShowNewDeck(true) }}
+            onDelete={async (deck) => {
+              if (!window.confirm(t('deleteDeckConfirm', contentLanguage).replace('{name}', deck.name))) return
+              try {
+                await deleteWorkshop(deck.id)
+                showToast(t('deckDeleted', contentLanguage), 'success')
+              } catch {
+                showToast(t('deleteFailed', contentLanguage), 'error')
+              }
+            }}
           />
-          <HelpButton
-            onClick={() => setShowHelp(true)}
-            language={contentLanguage}
+          <NewDeckDialog
+            open={showNewDeck}
+            uiLanguage={contentLanguage}
+            decks={workshops}
+            copyFrom={newDeckCopyFrom}
+            onClose={() => setShowNewDeck(false)}
+            onCreated={async (id) => {
+              setShowNewDeck(false)
+              await loadWorkshops()
+              openDeck(id, 'workshop')
+            }}
+            onCopy={async (sourceId, b) => {
+              const newId = makeDeckId(b.name, workshops)
+              await cloneWorkshop(sourceId, newId, {
+                name: b.name,
+                country: b.countryName || undefined,
+                location: b.location || undefined,
+              })
+              return newId
+            }}
+            onAIGenerate={generateDeckWithAI}
           />
-          <HelpPanel
-            open={showHelp}
-            onClose={() => setShowHelp(false)}
-            language={contentLanguage}
-            view="landing"
-            onStartTour={() => landingTourRef.current?.startTour()}
-          />
-        </div>
+        </>
       ),
     })
   }
@@ -2119,15 +2044,6 @@ function App() {
       children: (
         <>
           {libraryChild}
-          <GuidedTour ref={libraryTourRef} tour="library" language={contentLanguage} />
-          <HelpButton onClick={() => setShowHelp(true)} language={contentLanguage} />
-          <HelpPanel
-            open={showHelp}
-            onClose={() => setShowHelp(false)}
-            language={contentLanguage}
-            view="library"
-            onStartTour={() => libraryTourRef.current?.startTour()}
-          />
         </>
       ),
     })
@@ -2161,15 +2077,6 @@ function App() {
       children: (
         <>
           <SettingsPage />
-          <GuidedTour ref={settingsTourRef} tour="settings" language={contentLanguage} />
-          <HelpButton onClick={() => setShowHelp(true)} language={contentLanguage} />
-          <HelpPanel
-            open={showHelp}
-            onClose={() => setShowHelp(false)}
-            language={contentLanguage}
-            view="settings"
-            onStartTour={() => settingsTourRef.current?.startTour()}
-          />
         </>
       ),
     })
@@ -3714,28 +3621,6 @@ function App() {
           ContentLibrary inside it can register drag sources. */}
 
 
-      {/* Guided tour for builder mode */}
-      {currentWorkshopId && (
-        <>
-          <GuidedTour
-            ref={builderTourRef}
-            tour="builder"
-            language={contentLanguage}
-            panelControls={{ setRightPanelOpen }}
-          />
-          <HelpButton
-            onClick={() => setShowHelp(true)}
-            language={contentLanguage}
-          />
-          <HelpPanel
-            open={showHelp}
-            onClose={() => setShowHelp(false)}
-            language={contentLanguage}
-            view="builder"
-            onStartTour={() => builderTourRef.current?.startTour()}
-          />
-        </>
-      )}
       </div>
     </div>
     ),

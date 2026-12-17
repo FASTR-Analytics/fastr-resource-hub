@@ -161,6 +161,12 @@ Estimates assume one developer (Claude sessions) with Claire reviewing.
   - Copy start: reuse `POST /:id/clone`.
 - Remove the tour, the help panel, the one-item "New workshop" menu and the text that explains internals.
 
+**Status, 17 December 2026** (branch `redesign/phase-0`):
+- Built: GFF colors and Poppins, deep green header with Decks, Library and Settings, Home (table, search, "⋯" menu: open, copy, delete), New deck dialog with the four starting points, Settings reduced to the interface language. Tour, help panel, sidebar and `Pill` removed.
+- Checked by a click-through on a copy of the local database: template (FR), blank (EN), copy and AI (EN) all created decks. The template, blank and AI decks have no placeholder slides; a copy keeps whatever the source deck has.
+- AI sessions without library slides now get a titled divider slide (`section_divider.md`) instead of an empty placeholder.
+- Not done: a link to a user guide in Settings (no Deck Builder user guide exists yet); the 1-day template content is still the draft.
+
 **Done when:**
 - From Home, each of the four starting points gives a deck with no placeholder sessions, in EN and in FR.
 - Home lists every existing deck under one country name each.

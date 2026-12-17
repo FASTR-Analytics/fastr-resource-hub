@@ -81,6 +81,40 @@ export function instantiateTemplate(template: DeckTemplate, fill: TemplateFill):
   return config
 }
 
+const BLANK_WORDS = {
+  en: { day: 'Day', agenda: (d: number) => `Day ${d} Agenda`, recap: (d: number) => `Recap: Day ${d}`, end: (d: number) => `End of Day ${d}` },
+  fr: { day: 'Jour', agenda: (d: number) => `Agenda Jour ${d}`, recap: (d: number) => `Récapitulatif : Jour ${d}`, end: (d: number) => `Fin du jour ${d}` },
+  pt: { day: 'Dia', agenda: (d: number) => `Agenda Dia ${d}`, recap: (d: number) => `Recapitulação: Dia ${d}`, end: (d: number) => `Fim do dia ${d}` },
+}
+
+/** A blank deck: each day has only its opening and closing slides, no placeholder sessions. */
+export function blankTemplate(language: TemplateLanguage, days: number): DeckTemplate {
+  const w = BLANK_WORDS[language]
+  const n = Math.min(Math.max(Math.round(days) || 1, 1), 10)
+  const schedule: any = { days: n, day_start_times: {} as Record<string, string> }
+  for (let d = 1; d <= n; d++) {
+    schedule.day_start_times[String(d)] = '09:00'
+    schedule[`day${d}`] = [
+      d === 1
+        ? { session: '{{NAME}}', type: 'day_title', slides: ['title_slide.md'], duration: 0 }
+        : { session: `${w.day} ${d}`, type: 'day_title', slides: ['day_title.md'], duration: 0 },
+      ...(d > 1 ? [{ session: w.recap(d - 1), type: 'day_recap', duration: 10 }] : []),
+      { session: w.agenda(d), type: 'section', duration: 5 },
+      { session: w.end(d), type: 'day_end', slides: ['day_end.md'], duration: 5 },
+    ]
+  }
+  return {
+    id: 'blank',
+    language,
+    name: 'Blank',
+    config: {
+      workshop: { name: '{{NAME}}', country: '', location: '', facilitators: '', language, deckType: 'workshop' },
+      schedule,
+      content: { modules: [], custom_slides: [] },
+    },
+  }
+}
+
 /** A deck id from its name: "FASTR Bénin 2027" → "fastr-benin-2027". */
 export function slugId(name: string): string {
   const slug = name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()

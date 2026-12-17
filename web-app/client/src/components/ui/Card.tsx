@@ -7,12 +7,12 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const variantClass: Record<CardVariant, string> = {
-  // Canonical: white, 16px radius, slate-200 border, ring-1 black/5, shadow-sm
+  // Flat white pane with a 1px rule
   default: 'card-elevated',
   // No shadow/ring — just border. Useful for nested cards.
-  flat: 'bg-white rounded-2xl border border-slate-200',
+  flat: 'bg-white rounded-lg border border-fastr-rule',
   // Right-rail inspector / panel — flat top, slim border
-  inspector: 'bg-white border border-slate-200 rounded-xl',
+  inspector: 'bg-white border border-fastr-rule rounded-lg',
 }
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(

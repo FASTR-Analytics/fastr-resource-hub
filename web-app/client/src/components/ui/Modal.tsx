@@ -119,7 +119,7 @@ export function Modal({
         aria-labelledby={title ? 'modal-title' : undefined}
         aria-describedby={description ? 'modal-description' : undefined}
         onKeyDown={handleKeyDown}
-        className={`relative w-full ${sizeClass[size]} bg-white rounded-2xl border border-slate-200 shadow-elevated ring-1 ring-black/5 flex flex-col max-h-[90vh] ${className}`}
+        className={`relative w-full ${sizeClass[size]} bg-white rounded-lg shadow-elevated flex flex-col max-h-[90vh] ${className}`}
       >
         {(title || showCloseButton) && (
           <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-slate-200">
@@ -151,7 +151,7 @@ export function Modal({
         <div className={`flex-1 overflow-y-auto px-6 py-5 ${bodyClassName}`}>{children}</div>
 
         {footer && (
-          <div className="flex items-center justify-end gap-2 px-6 py-3 border-t border-slate-200 bg-slate-50 rounded-b-2xl">
+          <div className="flex items-center justify-end gap-2 px-6 py-3 border-t border-fastr-rule bg-white rounded-b-lg">
             {footer}
           </div>
         )}

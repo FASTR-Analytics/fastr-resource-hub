@@ -21,7 +21,7 @@ export function TopBar({
   actions,
 }: TopBarProps) {
   return (
-    <header className="h-14 bg-white border-b border-slate-200 px-5 flex items-center justify-between gap-4">
+    <header className="h-14 bg-white border-b border-fastr-rule px-5 flex items-center justify-between gap-4">
       {/* Left: breadcrumb */}
       <div className="flex items-baseline gap-2 min-w-0">
         <h1 className="text-body font-semibold text-fastr-primary m-0 truncate">{section}</h1>

@@ -43,6 +43,8 @@ function allSessions(config: any): { day: number; i: number; s: any }[] {
 
 const CLOSERS = new Set(['day_recap', 'day_end'])
 
+const title = (s: any) => (s?.session ? `"${s.session}"` : '(untitled session)')
+
 export function migrateConfig(input: any): MigrationResult {
   const config = JSON.parse(JSON.stringify(input))
   const changes: string[] = []
@@ -77,7 +79,7 @@ export function migrateConfig(input: any): MigrationResult {
     if (s.module && Array.isArray(s.topics) && s.topics.length && Array.isArray(s.slides) && s.slides.length) {
       const kept = s.slides.filter((f: string) => !s.topics.some((t: string) => path.basename(f).startsWith(t)))
       if (kept.length !== s.slides.length) {
-        changes.push(`Day ${day}, "${s.session}": removed ${s.slides.length - kept.length} repeated slide entr${s.slides.length - kept.length === 1 ? 'y' : 'ies'}`)
+        changes.push(`Day ${day}, ${title(s)}: removed ${s.slides.length - kept.length} repeated slide entr${s.slides.length - kept.length === 1 ? 'y' : 'ies'}`)
         if (kept.length) s.slides = kept
         else delete s.slides
       }
@@ -92,7 +94,7 @@ export function migrateConfig(input: any): MigrationResult {
     if (endIdx >= 0) {
       const after = list.slice(endIdx + 1).filter(s => !CLOSERS.has(s?.type))
       if (after.length) {
-        questions.push(`Day ${d}: ${after.length} session(s) after End of day (${after.map(s => `"${s.session}"`).join(', ')}). Move them before it?`)
+        questions.push(`Day ${d}: ${after.length} session(s) after End of day (${after.map(title).join(', ')}). Move them before it?`)
       }
     }
   }

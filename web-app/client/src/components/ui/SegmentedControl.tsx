@@ -27,7 +27,7 @@ export function SegmentedControl<V extends string>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className={`inline-flex items-stretch border border-slate-200 bg-white rounded-lg p-0.5 ${className}`}
+      className={`inline-flex items-stretch border border-[#C9BFB4] bg-white rounded-md p-0.5 ${className}`}
     >
       {options.map(opt => {
         const isActive = opt.value === value

@@ -8,18 +8,24 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        // Titles (GFF 2026 brand)
+        display: ['Poppins', 'Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
+        // GFF 2026 palette (gff-branding-guidelines-2026). Names kept so
+        // existing utilities re-skin without edits.
         fastr: {
-          primary: '#1B365D',       // Dark blue
-          'primary-dark': '#122544', // Deeper navy
-          'primary-light': '#2A4A7A', // Lighter navy
-          secondary: '#00A9CE',     // Teal
-          'secondary-light': '#33BFDB', // Light teal
-          accent: '#B85C00',        // Orange, darkened so white text passes 4.5:1
-          'accent-light': '#F7941D', // Original orange, decorative use only
-          light: '#E8F4F8',         // Light blue
-          'light-warm': '#F0F7FA',  // Warm light bg
+          primary: '#0A544F',        // Logo Green: primary actions, selection
+          'primary-dark': '#00413C', // Deep Green: header, hover
+          'primary-light': '#13706A',
+          secondary: '#1FA29C',      // Teal: focus, progress (not for text on white)
+          'secondary-light': '#4DB8B3',
+          accent: '#21568C',         // Blue: links, secondary emphasis
+          'accent-light': '#91C2E8', // Sky, decorative only
+          light: '#E8F4F3',          // Selected rows, light fills
+          'light-warm': '#FEF7F1',   // Tone: page ground
+          ink: '#002A27',            // Text on teal or lime
+          rule: '#E6DDD3',           // 1px rules on Tone
         },
       },
       // Design-system type scale (Inter, web surface)
@@ -38,13 +44,14 @@ export default {
         pill: '9999px',
       },
       // Additive shadows; defaults preserved
+      // Flat panes: cards are a 1px rule, not a shadow. Only overlays lift.
       boxShadow: {
-        card: '0 1px 2px rgba(15,23,42,.05), 0 0 0 1px rgba(0,0,0,.05)',
-        'card-hover': '0 4px 12px rgba(15,23,42,.08), 0 0 0 1px rgba(0,0,0,.05)',
-        elevated: '0 12px 32px rgba(15,23,42,.12)',
+        card: '0 0 0 1px #E6DDD3',
+        'card-hover': '0 0 0 1px #C9BFB4',
+        elevated: '0 12px 32px rgba(0,40,36,.16)',
       },
       ringColor: {
-        focus: '#00A9CE',
+        focus: '#1FA29C',
       },
     },
   },

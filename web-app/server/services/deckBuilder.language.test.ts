@@ -22,4 +22,10 @@ describe('deck language from the deck', () => {
     expect(fr).toBeTruthy()
     expect(r?.markdown).toMatch(/aberrant/i)
   })
+
+  it('a session with only a section divider shows its title, no placeholder', async () => {
+    const r = await buildSessionMarkdownWithSources({ session: 'Travail en groupe', slides: ['section_divider.md'] }, frConfig, 1)
+    expect(r?.markdown).toContain('# Travail en groupe')
+    expect(r?.markdown).not.toMatch(/\{\{|PLACEHOLDER/)
+  })
 })

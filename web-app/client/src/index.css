@@ -13,6 +13,10 @@ body {
   height: 100vh;
 }
 
+h1, h2, .font-display {
+  font-family: var(--font-display);
+}
+
 /* Thin scrollbars (light surfaces) */
 ::-webkit-scrollbar {
   width: 6px;
@@ -50,7 +54,7 @@ body {
 @layer components {
   /* Canonical card surface — white, 16px radius, slate border, thin ring */
   .card-elevated {
-    @apply bg-white rounded-2xl border border-slate-200 shadow-sm ring-1 ring-black/5 transition-all;
+    @apply bg-white rounded-lg border border-fastr-rule;
   }
 
   .duration-bar {
@@ -71,39 +75,39 @@ body {
 
   /* Buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 min-h-[32px]
            text-body-sm font-semibold bg-fastr-primary text-white
            hover:bg-fastr-primary-dark active:bg-fastr-primary-dark
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-primary
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-fastr-secondary
            disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5
-           text-body-sm font-semibold bg-white text-slate-700 border border-slate-200
-           hover:bg-slate-50 active:bg-slate-100
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-primary
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 min-h-[32px]
+           text-body-sm font-semibold bg-white text-fastr-primary-dark border border-[#C9BFB4]
+           hover:bg-fastr-light active:bg-slate-100
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-fastr-secondary
            disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 min-h-[32px]
            text-body-sm font-semibold bg-fastr-accent text-white
-           hover:bg-[#9E4E00] active:bg-[#874200]
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-primary
+           hover:bg-[#1A4570] active:bg-[#153A5E]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-fastr-secondary
            disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 min-h-[32px]
            text-body-sm font-semibold text-slate-700
            hover:bg-slate-100 active:bg-slate-200
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-primary
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-fastr-secondary
            disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 min-h-[32px]
            text-body-sm font-semibold bg-red-600 text-white
            hover:bg-red-700 active:bg-red-800
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300
@@ -112,6 +116,6 @@ body {
 
   /* Shared focus ring helper */
   .focus-ring {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-primary;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-fastr-secondary;
   }
 }

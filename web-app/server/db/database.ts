@@ -222,6 +222,9 @@ export async function getAllWorkshops() {
     SELECT id, name, country, location, date,
            json_extract(config, '$.schedule.days') as days,
            json_extract(config, '$.workshop.deckType') as deckType,
+           json_extract(config, '$.workshop.language') as language,
+           json_extract(config, '$.workshop.countryCode') as countryCode,
+           updated_at,
            locked
     FROM workshops
     ORDER BY updated_at DESC
@@ -234,6 +237,9 @@ export async function getAllWorkshops() {
     date: row.date,
     days: row.days,
     deckType: row.deckType || 'workshop',
+    language: row.language || null,
+    countryCode: row.countryCode || null,
+    updatedAt: row.updated_at == null ? null : String(row.updated_at),
     locked: row.locked === 1
   }))
 }

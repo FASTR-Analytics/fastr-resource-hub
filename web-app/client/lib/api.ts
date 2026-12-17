@@ -18,6 +18,29 @@ export interface WorkshopInfo {
   end_date?: string
   facilitators?: string
   locked?: boolean
+  days?: number
+  deckType?: 'workshop' | 'webinar'
+  /** Deck language; null for decks saved before it was recorded */
+  language?: Language | null
+  /** ISO 3166-1 alpha-3, worked out from the name for older decks */
+  countryCode?: string | null
+  /** ISO time of the last save */
+  updatedAt?: string | null
+}
+
+export interface CountryOption { iso3: string; en: string; fr: string; pt: string }
+
+export interface DeckTemplateInfo { id: string; language: Language; name: string; draft: boolean; days: number }
+
+export interface FromTemplateRequest {
+  templateId: string
+  language: Language
+  name: string
+  countryCode?: string
+  location?: string
+  start_date?: string
+  end_date?: string
+  days?: number
 }
 
 export interface DaySchedule {
@@ -178,6 +201,23 @@ export const workshopAPI = {
    */
   async list(): Promise<WorkshopInfo[]> {
     return fetchJSON('/workshops')
+  },
+
+  async countries(): Promise<CountryOption[]> {
+    return fetchJSON('/workshops/countries')
+  },
+
+  async templates(): Promise<DeckTemplateInfo[]> {
+    return fetchJSON('/workshops/templates')
+  },
+
+  /** Create a deck from a template ("blank" for empty days). Returns the new id. */
+  async fromTemplate(req: FromTemplateRequest): Promise<{ id: string }> {
+    return fetchJSON('/workshops/from-template', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(req),
+    })
   },
 
   /**
@@ -849,6 +889,9 @@ export const previewAPI = {
 const api = {
   // Workshop operations
   listWorkshops: workshopAPI.list,
+  listCountries: workshopAPI.countries,
+  listDeckTemplates: workshopAPI.templates,
+  createFromTemplate: workshopAPI.fromTemplate,
   getWorkshop: workshopAPI.get,
   getWorkshopWithMeta: workshopAPI.getWithMeta,
   createWorkshop: workshopAPI.create,

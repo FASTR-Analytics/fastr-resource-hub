@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { listTemplates, getTemplate, instantiateTemplate, slugId } from './deckTemplates'
+import { listTemplates, getTemplate, instantiateTemplate, slugId, blankTemplate } from './deckTemplates'
 import { buildSessionMarkdownWithSources } from './deckBuilder'
 
 describe('deck templates', () => {
@@ -29,6 +29,18 @@ describe('deck templates', () => {
         expect(built, `${lang}: ${s.session}`).toBeTruthy()
         expect(built!.markdown, `${lang}: ${s.session}`).not.toMatch(/PLACEHOLDER/)
       }
+    }
+  })
+
+  it('a blank deck has only opening and closing slides on each day', async () => {
+    const config = instantiateTemplate(blankTemplate('fr', 2), { name: 'Atelier', countryCode: 'TCD' })
+    expect(config.schedule.days).toBe(2)
+    expect(config.schedule.day1.map((s: any) => s.type)).toEqual(['day_title', 'section', 'day_end'])
+    expect(config.schedule.day2.map((s: any) => s.type)).toEqual(['day_title', 'day_recap', 'section', 'day_end'])
+    expect(config.workshop.country).toBe('Tchad')
+    for (const d of [1, 2]) for (const s of config.schedule[`day${d}`]) {
+      const built = await buildSessionMarkdownWithSources(s, config, d)
+      expect(built!.markdown).not.toMatch(/PLACEHOLDER/)
     }
   })
 

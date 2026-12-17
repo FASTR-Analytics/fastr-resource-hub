@@ -26,7 +26,7 @@ for hex in "${DECK_HEXES[@]}"; do
 done
 
 if [ "$FAIL" = "1" ]; then
-  echo "Web-chrome code must use the navy/teal/orange web palette." >&2
+  echo "Web-chrome code must use the GFF web palette (tailwind fastr.* / --fastr-web-* vars), not the slide palette." >&2
   echo "Use --fastr-web-* CSS vars or tailwind fastr.* utilities instead." >&2
   exit 1
 fi

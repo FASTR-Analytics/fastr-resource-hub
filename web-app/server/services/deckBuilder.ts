@@ -1281,6 +1281,9 @@ function substituteVariables(
     '{{DAY_NUMBER}}': String(dayNumber),
     '{{DAY_TITLE}}': config.schedule.day_titles?.[dayNumber] || `Day ${dayNumber}`,
     '{{SESSION_NAME}}': session.session || '',
+    // section_divider.md: a titled divider for sessions without library slides
+    '{{SECTION_TITLE}}': session.session || '',
+    '{{SECTION_SUBTITLE}}': session.speaker || '',
     '{{RESUME_TIME}}': calculateResumeTime(session),
     '{{LAST_DAY}}': String(config.schedule.days || 1),
     // Cover slide fields

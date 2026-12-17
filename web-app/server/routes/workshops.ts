@@ -21,7 +21,8 @@ import {
 } from '../db/database.js'
 import { resolveLibrarySlideContent, hashLibrarySource, type Language } from '../services/deckBuilder.js'
 import { checkExpectedUpdatedAt, sqliteTimestampToIso } from '../services/workshopConcurrency.js'
-import { listTemplates, getTemplate, instantiateTemplate, slugId, type TemplateLanguage } from '../services/deckTemplates.js'
+import { matchCountry, getCountries } from '../services/countries.js'
+import { listTemplates, getTemplate, blankTemplate, instantiateTemplate, slugId, type TemplateLanguage } from '../services/deckTemplates.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Version / conflict contract
@@ -112,7 +113,13 @@ router.post('/import', async (_req, res) => {
 router.get('/', async (_req, res) => {
   try {
     const workshops = await getAllWorkshops()
-    res.json(workshops)
+    // Decks saved before country codes existed get one from their country
+    // name, so "Benin" and "Bénin" list as the same country.
+    res.json(workshops.map(w => ({
+      ...w,
+      countryCode: w.countryCode || matchCountry(w.country)?.iso3 || null,
+      updatedAt: sqliteTimestampToIso(w.updatedAt),
+    })))
   } catch (error: any) {
     console.error('Error listing workshops:', error)
     res.status(500).json({ error: error.message })
@@ -120,6 +127,11 @@ router.get('/', async (_req, res) => {
 })
 
 // GET /api/workshops/:id - Get workshop config
+// GET /api/workshops/countries - ISO 3166 countries with EN/FR/PT names
+router.get('/countries', (_req, res) => {
+  res.json(getCountries().map(({ iso3, en, fr, pt }) => ({ iso3, en, fr, pt })))
+})
+
 // GET /api/workshops/templates - deck templates, one entry per template and language
 router.get('/templates', (_req, res) => {
   res.json(listTemplates().map(t => ({
@@ -132,15 +144,21 @@ router.get('/templates', (_req, res) => {
 })
 
 // POST /api/workshops/from-template - create a deck from a template.
-// Body: { templateId, language, name, countryCode?, location?, start_date?, end_date? }
+// Body: { templateId, language, name, countryCode?, location?, start_date?, end_date?, days? }
+// templateId "blank" gives empty days (days = how many).
 // The id is made from the name, with -2, -3… added when taken.
 router.post('/from-template', async (req, res) => {
   try {
-    const { templateId, language, name, countryCode, location, start_date, end_date } = req.body || {}
+    const { templateId, language, name, countryCode, location, start_date, end_date, days } = req.body || {}
     if (!templateId || !language || !name || !String(name).trim()) {
       return res.status(400).json({ error: 'Missing templateId, language or name' })
     }
-    const template = getTemplate(String(templateId), language as TemplateLanguage)
+    if (!['en', 'fr', 'pt'].includes(language)) {
+      return res.status(400).json({ error: 'language must be en, fr or pt' })
+    }
+    const template = templateId === 'blank'
+      ? blankTemplate(language as TemplateLanguage, Number(days) || 1)
+      : getTemplate(String(templateId), language as TemplateLanguage)
     if (!template) {
       return res.status(404).json({ error: `No template "${templateId}" in ${language}` })
     }
