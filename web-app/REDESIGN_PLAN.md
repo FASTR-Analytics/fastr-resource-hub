@@ -349,6 +349,19 @@ Claire, 17 December 2026: slides need a proper grid and gutters so they do not l
 - Every module with handouts lists them in the Library, in EN and FR.
 - A deck lists the handouts of its modules.
 
+### Phase 4b: Handouts page (2 to 3 days, after phase 3b)
+
+The Library's **Handouts** tab is still the old `HandoutsPanel.tsx`: group names in capitals, an icon on every row, counts in badges, and everything folded inside a card. Claire, December 2026: "they look ugly". Rebuild it in the style of the new Library slides view:
+
+- **Left column:** the EN/FR switch, then the groups in sentence case with a plain count. No icons, no badges.
+- **Main area:** every handout of the chosen group, open, not folded. Each shows its title, whether it is for participants or facilitators, a small picture of its first page, and an "Open PDF" link.
+- **Groups:** each handout under its module's name, as on the slides view, instead of catch-alls such as "Other", "Slide decks" or "Workshop tools". Handouts that belong to no module (`custom/`) keep a group of their own.
+- Reuses the handout list from `/api/content/handouts` and the module-to-handout mapping from phase 4 (`deckHandouts.ts`). The old `HandoutsPanel.tsx` goes on the phase 5 removal list.
+
+**Done when:**
+- No capitals, icons or badges on the page; every handout visible without opening anything.
+- Each handout sits under its module name in EN and FR, and every PDF link opens.
+
 ### Phase 5: cutover (about 1 week)
 
 - **Parity check:** lock, clone, existing webinar decks, import, diagrams, custom slides, assets, multi-day editing.
@@ -358,7 +371,7 @@ Claire, 17 December 2026: slides need a proper grid and gutters so they do not l
   - Tasks: change a session to Short, edit a slide's text, move a session, export in French.
   - Fix what they trip on.
 - **Migration on the live database**, then merge `redesign` into `main`.
-- **Remove the old code** after Claire approves the list: the board part of `App.tsx`, `SlideSorter.tsx`, `DeckPreview.tsx` (already unused), `GuidedTour.tsx` and `HelpPanel.tsx`.
+- **Remove the old code** after Claire approves the list: the board part of `App.tsx`, `SlideSorter.tsx`, `DeckPreview.tsx` (already unused), `GuidedTour.tsx`, `HelpPanel.tsx` and the old `HandoutsPanel.tsx`.
 - **Update the docs:**
   - `web-app/README.md`, `ABOUT.md` and `ARCHITECTURE.md`;
   - the web row of `FASTR Design System/README.md`, which says navy/orange and that pills are fine;
