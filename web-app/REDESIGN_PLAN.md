@@ -200,6 +200,8 @@ Done when a session can be moved within a day and to another day, by mouse and b
 
 Done when switching Full/Short changes the slide count and minutes at once, and the export matches.
 
+*Status, 17 December 2026:* built. Session panel: title, minutes and presenter save on Enter or leaving the field; Full / Short switch with the deck's real slide counts (module opening slide included), minutes scaled to the slide count; Remove session; day title and day start time. The workspace saves before rebuilding slides, so the slides always match the saved deck. Checked on a copy of the live data (Kenya refresher, Data quality assessment): Short → Full shows 22 slides and 95 minutes at once, the rebuilt deck and a real HTML export both have 22 slides for it, and the deck totals match the export (137, and 117 for Niger). The export check's own slide count is lower (it counts source files, not slides): to fix in 2e.
+
 **2d. Add content panel.**
 - Build the shared module list `features/library/ModuleList.tsx` and use it in `AddContentPanel.tsx`.
 - Add the "Choose slides" checklist.

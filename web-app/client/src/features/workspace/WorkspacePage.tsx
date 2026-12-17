@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useToast } from '../../components/Toast'
 import { Outline } from './Outline'
+import { SessionPanel } from './SessionPanel'
 import { useWorkshopStore } from '../../stores/workshop'
 import { t, type TranslationKey } from '../../i18n/translations'
 import { slideDocument, SlideFrame } from '../../lib/slideFrame'
@@ -40,20 +41,32 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const [pos, setPos] = useState<Pos | null>(null)
   const [exportOpen, setExportOpen] = useState(false)
   const [retry, setRetry] = useState(0)
+  // The deck version the slides were built from: the panel trusts slide
+  // counts only while they match the deck as it is now.
+  const [builtFrom, setBuiltFrom] = useState<unknown>(null)
 
   // Build the slides on open, and again shortly after each change to the deck.
-  const firstLoad = useRef(true)
+  // The deck the last build was for: a different deck builds at once.
+  const builtDeck = useRef<string | null>(null)
   useEffect(() => {
     if (!id) return
     let cancelled = false
+    const requested = config
+    const firstBuild = builtDeck.current !== id
+    builtDeck.current = id
+    if (firstBuild) { setLoading(true); setPos(null) }
     const run = async () => {
       try {
+        // The server builds from the saved deck: save the latest change first.
+        if (!firstBuild) await useWorkshopStore.getState().flushSave()
+        if (cancelled) return
         const res = await fetch(`/api/export/${encodeURIComponent(id)}/slides`, { method: 'POST', credentials: 'include' })
         if (!res.ok) throw new Error(String(res.status))
         const data = await res.json()
         if (cancelled) return
         setFrameCss(data.frameCss || '')
         setSlides(data.slides || [])
+        setBuiltFrom(requested)
         setFailed(false)
       } catch {
         if (!cancelled) setFailed(true)
@@ -61,13 +74,11 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
         if (!cancelled) setLoading(false)
       }
     }
-    const wait = firstLoad.current ? 0 : 400
-    firstLoad.current = false
+    const wait = firstBuild ? 0 : 400
     const timer = setTimeout(run, wait)
     return () => { cancelled = true; clearTimeout(timer) }
   }, [id, config, retry])
 
-  useEffect(() => { firstLoad.current = true; setLoading(true); setPos(null) }, [id])
 
   const outline = useMemo(() => buildOutline(config, slides), [config, slides])
   const sessions = useMemo(() => outline.flatMap(d => d.sessions), [outline])
@@ -90,6 +101,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
 
   const session: OutlineSession | undefined = pos ? sessions.find(s => s.id === pos.sessionId) : undefined
   const slide = session && pos && pos.slide >= 0 ? session.slides[pos.slide] : undefined
+  const currentDay = session ? outline.find(d => d.day === session.day) : undefined
   const stopIndex = pos ? stops.findIndex(p => p.sessionId === pos.sessionId && p.slide === pos.slide) : -1
 
   const go = useCallback((delta: number) => {
@@ -124,7 +136,6 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const langName = L(lang === 'fr' ? 'langNameFr' : lang === 'pt' ? 'langNamePt' : 'langNameEn')
   const saved = saveStatus === 'saving' ? L('wsSaving') : saveStatus === 'error' || saveStatus === 'conflict' ? L('wsNotSaved') : L('wsSaved')
   const sessionName = (s: OutlineSession) => s.name || L('wsUntitled')
-  const presenter = (config?.schedule as any)?.[`day${session?.day}`]?.[session?.index ?? -1]?.speaker || ''
 
   const { showToast } = useToast()
   const locked = useWorkshopStore(s => !!s.workshops.find(w => w.id === s.currentWorkshopId)?.locked)
@@ -246,7 +257,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
               ) : failed ? (
                 <div className="aspect-video flex flex-col gap-3 items-center justify-center text-body-sm text-slate-700">
                   {L('wsBuildFailed')}
-                  <button type="button" className="btn-secondary" onClick={() => { setLoading(true); firstLoad.current = true; setRetry(r => r + 1) }}>{L('tryAgain')}</button>
+                  <button type="button" className="btn-secondary" onClick={() => { setLoading(true); builtDeck.current = null; setRetry(r => r + 1) }}>{L('tryAgain')}</button>
                 </div>
               ) : slide ? (
                 <SlideFrame key={slide.id} html={slideDocument(frameCss, slide.body)} title={slideTitle(slide.body) || sessionName(session!)} />
@@ -259,19 +270,8 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
 
         {/* Session */}
         <aside className="bg-white border-l border-fastr-rule overflow-y-auto px-6 py-5">
-          {session && (
-            <>
-              <h2 className="m-0 mb-4 font-display font-semibold text-[17px] text-fastr-primary-dark">{L('wsSession')}</h2>
-              <dl className="m-0 grid gap-3 text-body-sm">
-                <div><dt className="font-semibold text-fastr-ink">{L('wsTitle')}</dt><dd className="m-0 text-slate-800">{sessionName(session)}</dd></div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div><dt className="font-semibold text-fastr-ink">{L('wsStart')}</dt><dd className="m-0 tabular-nums text-slate-800">{session.start}</dd></div>
-                  <div><dt className="font-semibold text-fastr-ink">{L('wsMinutes')}</dt><dd className="m-0 tabular-nums text-slate-800">{session.minutes}</dd></div>
-                </div>
-                <div><dt className="font-semibold text-fastr-ink">{L('wsSlides')}</dt><dd className="m-0 tabular-nums text-slate-800">{session.slides.length}</dd></div>
-                {presenter && <div><dt className="font-semibold text-fastr-ink">{L('wsPresenter')}</dt><dd className="m-0 text-slate-800">{presenter}</dd></div>}
-              </dl>
-            </>
+          {session && currentDay && (
+            <SessionPanel session={session} day={currentDay} slidesCurrent={builtFrom === config} locked={locked} onRemove={locked ? null : removeSession} />
           )}
         </aside>
       </div>

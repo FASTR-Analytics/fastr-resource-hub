@@ -26,6 +26,7 @@ export interface OutlineSession {
 
 export interface OutlineDay {
   day: number
+  title: string
   start: string
   sessions: OutlineSession[]
 }
@@ -69,7 +70,8 @@ export function buildOutline(config: any, slides: WorkspaceSlide[]): OutlineDay[
       at += minutes
       return row
     })
-    out.push({ day: d, start: clock(toMinutes(start)), sessions })
+    const title = schedule.day_titles?.[d] || schedule.day_titles?.[String(d)] || ''
+    out.push({ day: d, title, start: clock(toMinutes(start)), sessions })
   }
   return out
 }

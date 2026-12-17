@@ -99,10 +99,15 @@ export const Outline = forwardRef<HTMLElement, Props>(function Outline({ days, c
           const open = openDays.has(day.day)
           return (
             <section key={day.day} className="border-b border-fastr-rule">
-              <button type="button" onClick={() => toggleDay(day.day)} aria-expanded={open} className={`w-full flex items-baseline gap-2 px-4 py-3 text-left hover:bg-fastr-light-warm ${FOCUS}`}>
-                <span className="font-display font-semibold text-[17px] text-fastr-primary-dark">{labels.day} {day.day}</span>
-                <span className="text-caption text-slate-600">· {labels.starts} {day.start}{open ? '' : ` · ${day.sessions.length} ${labels.sessionsCount}`}</span>
-                <ChevronDown className={`ml-auto w-4 h-4 text-slate-500 transition-transform ${open ? '' : '-rotate-90'}`} aria-hidden />
+              <button type="button" onClick={() => toggleDay(day.day)} aria-expanded={open} className={`w-full flex items-start gap-2 px-4 py-3 text-left hover:bg-fastr-light-warm ${FOCUS}`}>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline gap-2 min-w-0">
+                    <span className="font-display font-semibold text-[17px] text-fastr-primary-dark whitespace-nowrap">{labels.day} {day.day}</span>
+                    {day.title && <span className="truncate text-body-sm text-fastr-primary-dark">{day.title}</span>}
+                  </span>
+                  <span className="block text-caption text-slate-600">{labels.starts} {day.start}{open ? '' : ` · ${day.sessions.length} ${labels.sessionsCount}`}</span>
+                </span>
+                <ChevronDown className={`mt-1.5 w-4 h-4 text-slate-500 transition-transform ${open ? '' : '-rotate-90'}`} aria-hidden />
               </button>
               {open && (
                 <SortableContext items={day.sessions.map(s => s.id)} strategy={verticalListSortingStrategy}>

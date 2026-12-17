@@ -797,6 +797,13 @@ export const translations = {
     wsDragOver: '{x} is over {y}.',
     wsDragDropped: '{x} moved to the place of {y}.',
     wsDragCancelled: '{x} not moved.',
+    wsLength: 'Length of the module',
+    wsFull: 'Full',
+    wsShort: 'Short version',
+    wsSlidesLower: 'slides',
+    wsAddName: 'Add a name',
+    wsDayTitle: 'Day title',
+    wsDayStarts: 'Day starts at',
   },
   fr: {
     // Landing page
@@ -1591,6 +1598,13 @@ export const translations = {
     wsDragOver: '{x} au-dessus de {y}.',
     wsDragDropped: '{x} déplacée à la place de {y}.',
     wsDragCancelled: '{x} non déplacée.',
+    wsLength: 'Longueur du module',
+    wsFull: 'Complète',
+    wsShort: 'Version courte',
+    wsSlidesLower: 'diapositives',
+    wsAddName: 'Ajouter un nom',
+    wsDayTitle: 'Titre du jour',
+    wsDayStarts: 'Début de la journée',
   }
 } as const
 
