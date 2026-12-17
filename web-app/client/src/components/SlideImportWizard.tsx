@@ -339,7 +339,7 @@ export function SlideImportWizard({ onBack, onGoToLibrary, language }: SlideImpo
             {steps.map((s, i) => (
               <React.Fragment key={s.key}>
                 {i > 0 && <ChevronRight className="w-4 h-4 text-gray-300 flex-shrink-0" />}
-                <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                <div className={`flex items-center gap-2 px-3 py-1.5 rounded text-sm font-medium transition-colors ${
                   i === currentStepIndex
                     ? 'bg-fastr-primary text-white'
                     : i < currentStepIndex

@@ -39,9 +39,19 @@ export default {
         caption:   ['12px', { lineHeight: '1.4',  fontWeight: '500' }],
       },
       // Additive radii; Tailwind defaults preserved
+      // Nearly square corners everywhere (GFF look). rounded-full stays
+      // round only for true circles; labels and chips use it too, so they
+      // are listed in index.css.
       borderRadius: {
-        xs: '4px',
-        pill: '9999px',
+        xs: '2px',
+        sm: '2px',
+        DEFAULT: '2px',
+        md: '2px',
+        lg: '3px',
+        xl: '3px',
+        '2xl': '4px',
+        '3xl': '4px',
+        pill: '2px',
       },
       // Additive shadows; defaults preserved
       // Flat panes: cards are a 1px rule, not a shadow. Only overlays lift.
