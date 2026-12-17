@@ -26,6 +26,13 @@ const THEME_FILES: Record<string, string> = Object.fromEntries(
   Object.values(THEMES).map(spec => [spec.marpTheme, spec.cssFile])
 )
 
+// FASTR 2026 breaks sit on the dark waves picture: white and light blue.
+const DARK_BREAK_CSS = `
+section.break .kind { color: #CAE6E9; }
+section.break h1 { color: #fff; }
+section.break .back, section.break .back b { color: #fff; }
+`
+
 /**
  * Initialize the global Marp instance with all FASTR themes
  * Called once at startup, reused for all renders
@@ -41,10 +48,16 @@ export async function initializeMarp(): Promise<void> {
   const names = Object.keys(THEME_FILES).sort((a, b) =>
     a === 'fastr' ? -1 : b === 'fastr' ? 1 : a.localeCompare(b)
   )
+  // The brand layer (GFF 2026) goes after every theme's own rules, so the
+  // preview and PDF match the PowerPoint export. Loaded from the source tree
+  // (like the themes), so it is found in dev and in the deployed build.
+  const brandPath = path.join(REPO_ROOT, 'web-app', 'server', 'services', 'deckBrand.css')
+  const brandCSS = fs.existsSync(brandPath) ? fs.readFileSync(brandPath, 'utf-8') : ''
   for (const themeName of names) {
     const themePath = path.join(REPO_ROOT, THEME_FILES[themeName])
     if (fs.existsSync(themePath)) {
-      const css = fs.readFileSync(themePath, 'utf-8')
+      let css = fs.readFileSync(themePath, 'utf-8') + '\n' + brandCSS
+      if (themeName === 'fastr-2026') css += DARK_BREAK_CSS
       themeCSS[themeName] = css
       marpInstance.themeSet.add(css)
     }

@@ -1,0 +1,187 @@
+/* ========================================
+   DECK BUILDER BRAND LAYER (GFF Branding Guidelines 2026)
+   ========================================
+   Appended by marpService to every deck theme (classic, 2026, minimal), so the
+   Deck Builder preview and its PDF look like the PowerPoint export. The theme
+   files at the repo root stay as they are: standalone decks in decks/ use them.
+
+   Spec: FASTR Design System/README.md, "PowerPoint slides". The slide is
+   1280 x 720 px = 13.333 x 7.5 in, so 1 pt = 1.333 px:
+     title 36 pt = 48 px, subhead 24 pt = 32 px, body 18 pt = 24 px,
+     table/agenda 16 pt = 21.3 px, running heads 10 pt = 13.3 px.
+   Grid: margin 0.65 in = 62.4 px, row 35.3 px, row gap 15.6 px; the title
+   takes at least two rows, so the body starts at 164 px from the top.
+   No lime anywhere (logo only), no rails beside headings, sentence case.
+*/
+
+section {
+  background-color: #FEF7F1;
+  color: #1A1F1E;
+  padding: 62.4px 62.4px 62.4px;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/* Titles: 36 pt Poppins Bold, deep green, two grid rows at least. */
+h1, h2 {
+  color: #00413C;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+  min-height: 86.2px;
+  margin: 0 0 15.6px;
+  border: none;
+  padding: 0;
+  width: auto;
+  flex-shrink: 0;  /* a tall body must not squeeze the title */
+}
+
+/* Subheads: 24 pt, FASTR mid green, no rail. */
+h3 {
+  color: #0C716B;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 16px 0 8px;
+  border: none;
+  padding: 0;
+}
+h3:first-child { margin-top: 0; }
+
+p { margin: 0 0 16px; }
+li { line-height: 1.3; margin-bottom: 10.7px; }
+ul > li::marker { color: #0C716B; }
+ol > li::marker { color: #0C716B; }
+strong, b { color: inherit; font-weight: 700; }
+
+blockquote {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0 0 16px;
+  border-radius: 0;
+  color: #0C716B;
+}
+
+/* Running heads in the margins, sentence case, no lime tick. */
+header {
+  top: 0; left: 62.4px; right: 62.4px;
+  height: 62.4px;
+  align-items: center;
+  font-size: 13.3px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+header .kick { color: #0C716B; }
+header .kick::before { display: none; content: none; }
+header .loc { color: #5A6562; }
+header .loc b { color: #5A6562; font-weight: 400; }
+
+footer {
+  top: 673.2px; bottom: auto; left: 62.4px; right: 62.4px;
+  padding-top: 12px;
+  border-top: 1px solid #CAE6E9;
+  color: #5A6562;
+  font-size: 13.3px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+section::after {
+  top: 685.2px; bottom: auto; right: 62.4px;
+  font-size: 13.3px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #5A6562;
+}
+
+/* Pictures: square corners; screenshots get a thin black outline. */
+img { border-radius: 0; }
+img[src*="/screenshots/"] { outline: 0.67px solid #000; }
+
+/* Tables (and the agenda): 16 pt, header in deep green over a 1.5 pt rule. */
+section table { font-size: 21.3px; line-height: 1.3; margin: 0; }
+section table th {
+  color: #00413C; font-weight: 700;
+  padding: 4.8px 14.4px 4.8px 0;
+  border-bottom: 2px solid #00413C !important;
+}
+section table td {
+  padding: 4.8px 14.4px 4.8px 0;
+  border-bottom: 0.67px solid #E4E7E5 !important;
+}
+
+/* Long slides: the PowerPoint export splits them over two slides; the
+   preview keeps one slide and steps the body down to 16 pt instead. */
+section.compact { font-size: 21.3px; padding: 62.4px; }
+section.compact h2 { margin-bottom: 15.6px; }
+section.compact h3 { font-size: 28px; margin: 12px 0 6px; }
+section.compact li { margin-bottom: 6px; }
+section.compact p { margin: 0 0 10px; }
+section.output, section.two-panel, section.dense-table, section.spacious { padding: 62.4px; }
+
+/* Dark panels and coloured slides: white and light blue, never lime. */
+.split-panel > div:last-child strong { color: #CAE6E9; }
+.split-panel > div:last-child ul > li::marker { color: #CAE6E9; }
+section.bg-green h1, section.bg-green h2, section.bg-green h3,
+section.bg-purple h1, section.bg-purple h2, section.bg-purple h3 { border: none; }
+section.bg-green strong, section.bg-purple strong { color: #CAE6E9; }
+section.bg-green ul > li::marker, section.bg-purple ul > li::marker { color: #CAE6E9; }
+
+/* Cover: deep green (or its picture), text left-aligned at the bottom. */
+section.title-cover {
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  padding: 62.4px 62.4px 113.4px;
+}
+section.title-cover h1 {
+  color: #fff; font-size: 58.7px; line-height: 1.15; min-height: 0;
+  max-width: 1000px; margin: 0 0 12px; border: none; padding: 0; width: auto;
+}
+section.title-cover strong { color: #CAE6E9; font-weight: 400; font-size: 29.3px; }
+section.title-cover p { color: #fff; font-size: 21.3px; margin: 0 0 6px; }
+
+/* Section divider: deep green, white title left-aligned. */
+section.section-cover {
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  padding: 62.4px;
+}
+section.section-cover h1 {
+  color: #fff; font-size: 53.3px; line-height: 1.15; min-height: 0;
+  margin: 0 0 16px; border: none; padding: 0; width: auto; max-width: 1050px;
+}
+section.section-cover p { color: #CAE6E9; font-size: 24px; }
+
+/* Break: sentence case, no lime rule. */
+section.break .kind {
+  font-size: 29.3px; font-weight: 700; letter-spacing: 0;
+  text-transform: none; color: #0C716B; margin: 0 0 16px;
+}
+section.break h1 {
+  font-size: 128px; line-height: 1.05; letter-spacing: 0; min-height: 0;
+  color: #00413C; border: none; padding: 0; margin: 0;
+}
+section.break .back { font-size: 29.3px; color: #1A1F1E; margin-top: 32px; }
+section.break .back b { color: inherit; }
+
+/* Agenda: title like any slide; time 2 columns, session 7, facilitator 3. */
+section.agenda { padding: 62.4px !important; font-size: 21.3px; }
+section.agenda h1 { font-size: 48px; margin: 0 0 15.6px; min-height: 86.2px; }
+section.agenda table, section.agenda > table { font-size: 21.3px; }
+/* The PowerPoint export continues a long day on a second slide; the
+   preview keeps one slide, so its rows are 14 pt with a tight step. */
+section.agenda th, section.agenda td { font-size: 18.7px; line-height: 1.25; padding: 1px 14.4px 1px 0; }
+section.agenda td:first-child { color: #0C716B; }
+section.agenda th:first-child, section.agenda td:first-child { width: 17%; }
+section.agenda th:nth-child(2), section.agenda td:nth-child(2) { width: 58%; }
+section.agenda th:last-child, section.agenda td:last-child { width: 25%; }
+section.agenda strong { font-size: inherit; }
+
+/* Covers and dark slides without a picture still read on deep green. */
+section.lead { background-color: #00413C; }
