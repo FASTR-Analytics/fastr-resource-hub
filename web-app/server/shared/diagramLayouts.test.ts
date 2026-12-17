@@ -44,3 +44,10 @@ describe('starting layouts', () => {
     expect(layoutDiagram('cycle', undefined, 'fr').nodes[0].text).toBe('Étape 1')
   })
 })
+
+describe('timeline dates', () => {
+  it('uses the dates given and placeholders for the rest', () => {
+    const d = layoutDiagram('timeline', ['A', 'B', 'C'], 'en', { dates: ['Jan', 'Mar'] })
+    expect(d.nodes.filter(n => n.id.startsWith('d')).map(n => n.text)).toEqual(['Jan', 'Mar', 'Date 3'])
+  })
+})

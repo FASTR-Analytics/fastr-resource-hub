@@ -9,22 +9,13 @@ import {
   loadModuleMeta,
   type ActivityContext,
 } from '../services/moduleRegistry.js'
-import { generateDiagram, type DiagramRequest } from '../services/diagramTemplates.js'
+import { diagramFromAi } from '../services/aiDiagram.js'
+import { diagramSlide } from '../shared/diagram.js'
 import { saveCustomSlide } from '../db/database.js'
 import { describeAction, roundMinutes, type AIAction } from '../services/aiActions.js'
 
 /** Canonical Claude model used across this route. */
 const AI_MODEL = 'claude-sonnet-4-6'
-
-/** Curated Lucide icon ids the AI may reference for diagram items.
- * Mirrors `client/src/lib/diagramIcons.ts` + `server/services/diagramIcons.ts`. */
-const DIAGRAM_ICON_IDS = [
-  'chart-bar', 'chart-line', 'chart-pie', 'database', 'search', 'table', 'calculator', 'file-spreadsheet',
-  'hospital', 'heart-pulse', 'stethoscope', 'baby', 'pill', 'syringe', 'activity',
-  'message-circle', 'megaphone', 'mail', 'mic', 'phone', 'send',
-  'circle-check', 'triangle-alert', 'target', 'lightbulb', 'refresh-cw', 'key-round', 'arrow-right',
-  'users', 'hand', 'graduation-cap',
-] as const
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -374,67 +365,55 @@ const AI_TOOLS: Anthropic.Tool[] = [
   },
   {
     name: 'add_diagram',
-    description: `Create a diagram using a pre-built template and insert it as a content slide on a day. The diagram is rendered server-side to SVG and shows up as a slide with the title as H1 and the diagram below.
+    description: `Make a diagram slide and insert it on a day. The diagram is drawn from boxes and arrows that the user can then change in the diagram editor.
 
-Pick the template that fits the content:
-- stepper: numbered vertical steps (workflow phases)
-- chevron: horizontal colored bars (progressive stages)
-- cards: side-by-side cards with icon + title + body (comparison of options)
-- comparison: two-panel side-by-side (do/don't, before/after) — uses cards-style input
-- flow: horizontal arrows between boxes (linear process)
-- layers: nested rectangles (concentric levels of an idea)
-- hub: central concept with radiating spokes (one idea + facets)
-- timeline: horizontal milestones (events over time)
+Pick the layout that fits the content:
+- steps: 2 to 6 boxes in a row joined by arrows (a linear process)
+- cycle: 3 to 6 boxes in a loop (something that repeats, like a monthly routine)
+- flow: a small flow chart with a yes/no question: exactly 5 texts, in order: first step, second step, the question, what happens if yes, what happens if no
+- comparison: two columns, each with a title and 2 to 4 points (before/after, option A/option B)
+- timeline: 2 to 6 events from left to right, each with a date
+- layers: 2 to 5 stacked bars, top to bottom (levels of a system)
+- hub: one main idea in the middle with 3 to 6 items around it
 
-For diagram items that support an icon, use a Lucide id from the curated catalog (see catalog list in the system prompt). Plain text labels are also fine; the diagram renderer will show them.`,
+Keep every text short: 2 to 6 words, so it fits in its box.`,
     input_schema: {
       type: 'object' as const,
       properties: {
         day: { type: 'number', description: 'Day number (1-indexed)' },
         after_session: { type: 'string', description: 'Optional. Exact name of the session (in that day) this goes right after, when the user says where it goes, e.g. "Lunch Break". Omit to place it at the end of the day, before the end-of-day slide.' },
-        template: {
+        layout: {
           type: 'string',
-          enum: ['stepper', 'chevron', 'cards', 'comparison', 'flow', 'layers', 'hub', 'timeline'],
-          description: 'Diagram template type',
+          enum: ['steps', 'cycle', 'flow', 'comparison', 'timeline', 'layers', 'hub'],
+          description: 'Diagram layout',
         },
-        slide_title: { type: 'string', description: 'Slide title (becomes the H1 above the diagram)' },
+        slide_title: { type: 'string', description: 'Slide title, shown above the diagram, in sentence case (only the first word and names capitalized)' },
         items: {
           type: 'array',
-          description: 'Diagram items. Shape varies slightly by template. For stepper/flow: {title, description}. For chevron: {line1, line2, icon}. For cards/comparison: {title, body, icon, footer}. For layers: {label}. For hub: {label, description, icon}. For timeline: {label, date, description}.',
+          description: 'The texts of the boxes, in order. For timeline, give each event a date. Not used for comparison.',
           items: {
             type: 'object',
             properties: {
-              title: { type: 'string' },
-              label: { type: 'string' },
-              line1: { type: 'string' },
-              line2: { type: 'string' },
-              description: { type: 'string' },
-              body: { type: 'array', items: { type: 'string' } },
-              question: { type: 'string' },
-              footer: { type: 'string' },
-              quote: { type: 'string' },
-              items: { type: 'string' },
-              symbol: { type: 'string' },
-              date: { type: 'string' },
-              icon: {
-                type: 'string',
-                description: 'Optional Lucide icon id from the curated catalog. Use one of: ' + DIAGRAM_ICON_IDS.join(', '),
-              },
+              text: { type: 'string' },
+              date: { type: 'string', description: 'Timeline only' },
             },
+            required: ['text'],
           },
         },
-        center: {
+        center: { type: 'string', description: 'Hub only: the main idea in the middle.' },
+        left: {
           type: 'object',
-          description: 'For the hub template only — the central node. {label, description, icon}.',
-          properties: {
-            label: { type: 'string' },
-            description: { type: 'string' },
-            icon: { type: 'string' },
-          },
+          description: 'Comparison only: the left column.',
+          properties: { title: { type: 'string' }, points: { type: 'array', items: { type: 'string' } } },
+        },
+        right: {
+          type: 'object',
+          description: 'Comparison only: the right column.',
+          properties: { title: { type: 'string' }, points: { type: 'array', items: { type: 'string' } } },
         },
         duration: { type: 'number', description: 'Duration in minutes. Default 5.' },
       },
-      required: ['day', 'template', 'slide_title'],
+      required: ['day', 'layout', 'slide_title'],
     },
   },
 ]
@@ -960,112 +939,6 @@ async function executeAddCustomSlide(
   return { success: true, message: `Added custom slide "${title}" (${dur}min) to Day ${day}` }
 }
 
-/**
- * Adapt the AI's normalized item array (where each item may carry any of
- * `title | label | line1 | line2 | description | body | icon | …`) to the
- * per-template DiagramRequest shape that `generateDiagram` expects.
- *
- * Key mapping: the AI passes `icon` (Lucide id from the curated catalog) but
- * the diagram templates' internal field is still called `emoji` for backwards
- * compat with legacy data. We rename `icon` → `emoji` here.
- */
-function adaptDiagramRequest(template: string, items: any[], center: any): any {
-  const safeItems = Array.isArray(items) ? items : []
-  // Helper: pick the first defined string from a field list
-  const pick = (obj: any, ...keys: string[]): string | undefined => {
-    for (const k of keys) {
-      if (typeof obj?.[k] === 'string' && obj[k].trim()) return obj[k]
-    }
-    return undefined
-  }
-  const iconOf = (obj: any) => obj?.icon || obj?.emoji
-
-  switch (template) {
-    case 'stepper':
-      return {
-        template,
-        items: safeItems.map(i => ({
-          title: pick(i, 'title', 'label', 'line1') || '',
-          description: pick(i, 'description', 'body', 'line2') || '',
-        })),
-      }
-    case 'chevron':
-      return {
-        template,
-        items: safeItems.map(i => ({
-          line1: pick(i, 'line1', 'title', 'label') || '',
-          line2: pick(i, 'line2', 'description', 'body'),
-          emoji: iconOf(i),
-        })),
-      }
-    case 'cards':
-      return {
-        template,
-        cards: safeItems.map(i => ({
-          emoji: iconOf(i) || '',
-          title: pick(i, 'title', 'label') || '',
-          question: pick(i, 'question'),
-          body: Array.isArray(i.body) ? i.body : i.description ? [i.description] : [],
-          footer: pick(i, 'footer'),
-        })),
-      }
-    case 'comparison': {
-      const [leftRaw, rightRaw] = safeItems
-      const buildSide = (r: any) => ({
-        title: pick(r, 'title', 'label') || '',
-        symbol: pick(r, 'symbol'),
-        quote: pick(r, 'quote'),
-        items: Array.isArray(r?.body) ? r.body : Array.isArray(r?.items) ? r.items : r?.description ? [r.description] : [],
-        footer: pick(r, 'footer'),
-      })
-      return { template, left: buildSide(leftRaw || {}), right: buildSide(rightRaw || {}) }
-    }
-    case 'flow':
-      return {
-        template,
-        nodes: safeItems.map(i => ({
-          emoji: iconOf(i),
-          title: pick(i, 'title', 'label') || '',
-          description: Array.isArray(i.body) ? i.body : i.description ? [i.description] : [],
-        })),
-      }
-    case 'layers':
-      return {
-        template,
-        layers: safeItems.map(i => ({
-          label: pick(i, 'label', 'title') || '',
-          subtitle: pick(i, 'subtitle', 'description'),
-          question: pick(i, 'question'),
-          frequency: pick(i, 'frequency'),
-        })),
-      }
-    case 'hub':
-      return {
-        template,
-        center: {
-          label: pick(center || {}, 'label', 'title') || '',
-          description: pick(center || {}, 'description'),
-          emoji: iconOf(center || {}),
-        },
-        spokes: safeItems.map(i => ({
-          label: pick(i, 'label', 'title') || '',
-          description: pick(i, 'description'),
-          emoji: iconOf(i),
-        })),
-      }
-    case 'timeline':
-      return {
-        template,
-        steps: safeItems.map(i => ({
-          title: Array.isArray(i.title) ? i.title : i.title ? [i.title] : i.label ? [i.label] : [],
-          description: Array.isArray(i.description) ? i.description : i.description ? [i.description] : [],
-        })),
-      }
-    default:
-      return { template, items: safeItems }
-  }
-}
-
 async function executeAddDiagram(
   config: any,
   input: any,
@@ -1074,7 +947,7 @@ async function executeAddDiagram(
   if (!workshopId) {
     return { success: false, message: 'No workshop is currently open (workshopId missing).' }
   }
-  const { day, template, slide_title, items, center, duration } = input
+  const { day, slide_title, duration } = input
   const dayKey = `day${day}`
   if (!config.schedule[dayKey]) config.schedule[dayKey] = []
 
@@ -1082,40 +955,14 @@ async function executeAddDiagram(
   const fit = validateSessionFits(config, day, dur)
   if (!fit.fits) return { success: false, message: fit.message! }
 
-  // Adapt the AI's normalized item array to the per-template DiagramRequest
-  // shape, mapping `icon` → `emoji` so the curated Lucide ids reach the
-  // rendering layer.
-  const diagramReq = adaptDiagramRequest(template, items, center) as DiagramRequest
-
-  let svg: string
+  let markdown: string
   try {
-    svg = generateDiagram(diagramReq)
+    const lang = config.workshop?.language === 'fr' ? 'fr' : 'en'
+    markdown = diagramSlide(slide_title, diagramFromAi(input, lang))
   } catch (err: any) {
-    return { success: false, message: `Diagram generation failed: ${err.message}` }
+    return { success: false, message: `Diagram not made: ${err.message}` }
   }
-
-  // Save SVG to disk
-  const slug = slugify(slide_title)
-  const svgName = `${slug}_${Date.now()}.svg`
-  const svgDir = path.join(REPO_ROOT, 'resources/diagrams')
-  fs.mkdirSync(svgDir, { recursive: true })
-  fs.writeFileSync(path.join(svgDir, svgName), svg, 'utf-8')
-  const svgRelPath = `resources/diagrams/${svgName}`
-
-  // Build slide markdown wrapping the SVG inline (same shape as the manual flow)
-  const markdown = [
-    '---',
-    'marp: true',
-    'theme: fastr',
-    'paginate: true',
-    '---',
-    '',
-    `# ${slide_title}`,
-    '',
-    `![h:500](../../${svgRelPath})`,
-    '',
-  ].join('\n')
-  const slideFilename = `diagram_${slug}_${Date.now()}.md`
+  const slideFilename = `diagram_${slugify(slide_title)}_${Date.now()}.md`
   try {
     await saveCustomSlide(workshopId, slideFilename, markdown)
   } catch (err: any) {
@@ -1129,7 +976,7 @@ async function executeAddDiagram(
     duration: dur,
   }, input.after_session)
 
-  return { success: true, message: `Added diagram "${slide_title}" (${template}) to Day ${day}` }
+  return { success: true, message: `Added diagram "${slide_title}" (${input.layout ?? input.template}) to Day ${day}` }
 }
 
 async function executeTool(
@@ -1252,7 +1099,7 @@ You can use tools to:
 2. **add_break** - Add tea or lunch breaks
 3. **add_custom_session** - Add a placeholder session by name + duration (no slides attached). Use for opening remarks, country presentations, group discussions — anything that lives outside the slide deck.
 4. **add_custom_slide** - Add a freeform content slide (H1 + bullets and/or body paragraph). Use this when the user wants a quick text slide that doesn't fit an existing module.
-5. **add_diagram** - Create a diagram (stepper, chevron, cards, comparison, flow, layers, hub, timeline) and insert it as a content slide. The diagram is rendered server-side to SVG and embedded under the slide title.
+5. **add_diagram** - Make a diagram slide (steps, cycle, flow chart, comparison, timeline, layers, hub). The user can change it afterwards in the diagram editor.
 6. **update_workshop_settings** - Fill in workshop objectives and settings
 7. **move_session** - Move a session within a day (reorder)
 8. **move_session_to_day** - Move a session from one day to another
@@ -1261,17 +1108,6 @@ You can use tools to:
 11. **remove_day** - Remove an entire day (subsequent days shift down)
 12. **add_topic_to_session** - Add one specific topic from a module to an existing session (use when extending a session, not creating a new one)
 
-# DIAGRAM ICON CATALOG
-When using \`add_diagram\` with templates that take icons on items (chevron, cards, hub, timeline), use a Lucide icon id from this curated set — never an emoji and never an arbitrary string. The renderer maps the id to an inline Lucide SVG in FASTR deep green.
-
-Available icon ids, grouped by theme:
-- **Data**: chart-bar, chart-line, chart-pie, database, search, table, calculator, file-spreadsheet
-- **Health**: hospital, heart-pulse, stethoscope, baby, pill, syringe, activity
-- **Communication**: message-circle, megaphone, mail, mic, phone, send
-- **Actions / status**: circle-check, triangle-alert, target, lightbulb, refresh-cw, key-round, arrow-right
-- **People / process**: users, hand, graduation-cap
-
-Pick the icon that best matches the item's meaning. For "Completeness check" use \`circle-check\`; for "Outliers" use \`triangle-alert\`; for "Coverage rate" use \`chart-line\`. If nothing fits, leave \`icon\` out — a text-only diagram is fine.
 
 # SPLITTING MODULES ACROSS SESSIONS
 If a module is too long and needs a break in the middle, you CAN split it:

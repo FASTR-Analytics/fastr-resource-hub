@@ -42,7 +42,8 @@ function across(n: number, w: number): number[] {
   return Array.from({ length: n }, (_, i) => gap + i * (w + gap))
 }
 
-export function layoutDiagram(kind: LayoutKind, items?: string[], lang: Lang = 'en'): Diagram {
+/** `dates`: timeline labels above the events (placeholders when missing). */
+export function layoutDiagram(kind: LayoutKind, items?: string[], lang: Lang = 'en', opts: { dates?: string[] } = {}): Diagram {
   const W = WORDS[lang] ?? WORDS.en
   const nodes: DNode[] = []
   const edges: DEdge[] = []
@@ -119,7 +120,7 @@ export function layoutDiagram(kind: LayoutKind, items?: string[], lang: Lang = '
       const t = texts(items, n, W.event)
       const w = n <= 4 ? 176 : 128
       across(n, w).forEach((x, i) => {
-        nodes.push(node(`d${i}`, 'text', x, cy - 104, w, 48, `${W.date} ${i + 1}`, 'white', { size: 'l' }))
+        nodes.push(node(`d${i}`, 'text', x, cy - 104, w, 48, opts.dates?.[i]?.trim() || `${W.date} ${i + 1}`, 'white', { size: 'l' }))
         nodes.push(node(`m${i}`, 'ellipse', x + w / 2 - 16, cy - 32, 32, 32, '', 'teal', { border: 'none' }))
         nodes.push(node(`t${i}`, 'rounded', x, cy + 24, w, 88, t[i]))
       })
