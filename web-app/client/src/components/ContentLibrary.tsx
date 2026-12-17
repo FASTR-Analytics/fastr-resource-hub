@@ -444,16 +444,25 @@ We resume at **[time]**`
   }
 
   // Add topic to an existing session
-  const addTopicToExistingSession = (topic: Topic, dayNum: number, sessionIdx: number) => {
+  const addTopicToExistingSession = (topic: Topic, module: Module, dayNum: number, sessionIdx: number) => {
     if (!currentConfig) return
     const dayKey = `day${dayNum}`
     const sessions = currentConfig.schedule[dayKey] || []
     const existingSession = sessions[sessionIdx]
     if (existingSession) {
+      // A module session with no topics list already shows the whole module,
+      // and one with the topic listed already shows it. A topics list on a
+      // module session means "only these", so only the list is extended.
+      const wholeModule = existingSession.module && !(existingSession.topics?.length)
+      const sameModule = existingSession.module === module.id
+      if ((wholeModule && sameModule) || existingSession.topics?.includes(topic.id)) {
+        showToast(`${t('alreadyInSession', contentLanguage)}: ${topic.title}`, 'info')
+        setAddToSessionDialog(null)
+        return
+      }
       const topicDuration = Math.max(15, topic.slideCount * 3)
       updateSession(dayNum, sessionIdx, {
         topics: [...(existingSession.topics || []), topic.id],
-        slides: [...(existingSession.slides || []), topic.file],
         duration: (existingSession.duration || 0) + topicDuration,
       })
     }
@@ -1129,7 +1138,7 @@ We resume at **[time]**`
                       {getExistingModuleSessions().map(({ dayNum, sessionIdx, session }) => (
                         <button
                           key={`${dayNum}-${sessionIdx}`}
-                          onClick={() => addTopicToExistingSession(addToSessionDialog.topic, dayNum, sessionIdx)}
+                          onClick={() => addTopicToExistingSession(addToSessionDialog.topic, addToSessionDialog.module, dayNum, sessionIdx)}
                           className="w-full flex items-center gap-3 p-3 rounded-lg border border-gray-200 hover:border-fastr-primary hover:bg-fastr-primary/5 transition-all text-left"
                         >
                           <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-sm font-medium text-blue-700">

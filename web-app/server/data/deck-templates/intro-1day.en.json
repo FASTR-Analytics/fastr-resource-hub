@@ -1,0 +1,135 @@
+{
+  "id": "intro-1day",
+  "language": "en",
+  "name": "1-day FASTR introduction",
+  "draft": true,
+  "config": {
+    "workshop": {
+      "name": "{{NAME}}",
+      "country": "",
+      "location": "",
+      "facilitators": "",
+      "language": "en",
+      "deckType": "workshop"
+    },
+    "schedule": {
+      "days": 1,
+      "day_start_times": {
+        "1": "09:00"
+      },
+      "day1": [
+        {
+          "session": "{{NAME}}",
+          "type": "day_title",
+          "slides": [
+            "title_slide.md"
+          ],
+          "duration": 0
+        },
+        {
+          "session": "Welcome and Opening Remarks",
+          "slides": [
+            "welcome_slide.md"
+          ],
+          "duration": 10
+        },
+        {
+          "session": "Introductions",
+          "slides": [
+            "introductions_slide.md"
+          ],
+          "duration": 15
+        },
+        {
+          "session": "Day 1 Agenda",
+          "type": "section",
+          "duration": 5
+        },
+        {
+          "session": "Workshop Objectives",
+          "slides": [
+            "objectives_slide.md"
+          ],
+          "duration": 5
+        },
+        {
+          "session": "Expectations",
+          "slides": [
+            "expectations_slide.md"
+          ],
+          "duration": 15
+        },
+        {
+          "session": "Introduction to FASTR",
+          "module": "m0",
+          "version": "condensed",
+          "duration": 20
+        },
+        {
+          "session": "Data Quality Assessment",
+          "module": "m4",
+          "version": "condensed",
+          "duration": 15
+        },
+        {
+          "session": "Data Quality Adjustment",
+          "module": "m5",
+          "version": "condensed",
+          "duration": 10
+        },
+        {
+          "session": "Data Analysis",
+          "module": "m6",
+          "version": "condensed",
+          "duration": 25
+        },
+        {
+          "session": "Tea Break",
+          "type": "break",
+          "duration": 15
+        },
+        {
+          "session": "Visualizations & Interpretation",
+          "module": "m9c",
+          "version": "full",
+          "duration": 120
+        },
+        {
+          "session": "Lunch Break",
+          "type": "break",
+          "duration": 60
+        },
+        {
+          "session": "Slide Decks",
+          "module": "m9d",
+          "version": "full",
+          "duration": 90
+        },
+        {
+          "session": "Tea Break",
+          "type": "break",
+          "duration": 15
+        },
+        {
+          "session": "Expected Outputs",
+          "slides": [
+            "expected_outputs_slide.md"
+          ],
+          "duration": 5
+        },
+        {
+          "session": "End of Day 1",
+          "type": "day_end",
+          "slides": [
+            "day_end.md"
+          ],
+          "duration": 5
+        }
+      ]
+    },
+    "content": {
+      "modules": [],
+      "custom_slides": []
+    }
+  }
+}

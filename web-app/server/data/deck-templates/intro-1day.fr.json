@@ -1,0 +1,135 @@
+{
+  "id": "intro-1day",
+  "language": "fr",
+  "name": "Introduction à FASTR en 1 jour",
+  "draft": true,
+  "config": {
+    "workshop": {
+      "name": "{{NAME}}",
+      "country": "",
+      "location": "",
+      "facilitators": "",
+      "language": "fr",
+      "deckType": "workshop"
+    },
+    "schedule": {
+      "days": 1,
+      "day_start_times": {
+        "1": "09:00"
+      },
+      "day1": [
+        {
+          "session": "{{NAME}}",
+          "type": "day_title",
+          "slides": [
+            "title_slide.md"
+          ],
+          "duration": 0
+        },
+        {
+          "session": "Bienvenue et remarques d'ouverture",
+          "slides": [
+            "welcome_slide.md"
+          ],
+          "duration": 10
+        },
+        {
+          "session": "Présentations",
+          "slides": [
+            "introductions_slide.md"
+          ],
+          "duration": 15
+        },
+        {
+          "session": "Agenda Jour 1",
+          "type": "section",
+          "duration": 5
+        },
+        {
+          "session": "Objectifs de l'atelier",
+          "slides": [
+            "objectives_slide.md"
+          ],
+          "duration": 5
+        },
+        {
+          "session": "Attentes des participants",
+          "slides": [
+            "expectations_slide.md"
+          ],
+          "duration": 15
+        },
+        {
+          "session": "Introduction à FASTR",
+          "module": "m0",
+          "version": "condensed",
+          "duration": 20
+        },
+        {
+          "session": "Évaluation de la qualité des données",
+          "module": "m4",
+          "version": "condensed",
+          "duration": 15
+        },
+        {
+          "session": "Ajustement de la qualité des données",
+          "module": "m5",
+          "version": "condensed",
+          "duration": 10
+        },
+        {
+          "session": "Analyse des données",
+          "module": "m6",
+          "version": "condensed",
+          "duration": 25
+        },
+        {
+          "session": "Pause café",
+          "type": "break",
+          "duration": 15
+        },
+        {
+          "session": "Visualisations & Interprétation",
+          "module": "m9c",
+          "version": "full",
+          "duration": 120
+        },
+        {
+          "session": "Pause déjeuner",
+          "type": "break",
+          "duration": 60
+        },
+        {
+          "session": "Présentations",
+          "module": "m9d",
+          "version": "full",
+          "duration": 90
+        },
+        {
+          "session": "Pause café",
+          "type": "break",
+          "duration": 15
+        },
+        {
+          "session": "Résultats attendus",
+          "slides": [
+            "expected_outputs_slide.md"
+          ],
+          "duration": 5
+        },
+        {
+          "session": "Fin du jour 1",
+          "type": "day_end",
+          "slides": [
+            "day_end.md"
+          ],
+          "duration": 5
+        }
+      ]
+    },
+    "content": {
+      "modules": [],
+      "custom_slides": []
+    }
+  }
+}

@@ -1123,6 +1123,21 @@ function App() {
   // Get store actions
   const { reorderSession, updateSession, removeSession, moveSessionToDay, createWorkshop, deleteWorkshop, cloneWorkshop, setWorkshopLocked, updateWorkshopSettings } = useWorkshopStore()
 
+  // Ctrl/Cmd+Z undoes the last deck change, except while typing in a field
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== 'z') return
+      const el = e.target as HTMLElement | null
+      if (el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))) return
+      const store = useWorkshopStore.getState()
+      if (!store.canUndo()) return
+      e.preventDefault()
+      store.undo()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   // Load data only after authentication
   useEffect(() => {
     if (isAuthenticated) {
@@ -1365,7 +1380,7 @@ function App() {
         facilitators: data.facilitators || '',
         objectives: data.objectives || '',
         expected_outputs: data.expected_outputs || '',
-        language: data.language || 'en',
+        language: (data.language === 'french' ? 'fr' : data.language === 'portuguese' ? 'pt' : (['en', 'fr', 'pt'].includes(data.language) ? data.language : 'en')),
       },
       schedule,
       content: {
@@ -1659,6 +1674,8 @@ function App() {
           location: newWorkshop.location,
           date: '',
           facilitators: '',
+          // Slides, agenda and break text are built in this language
+          language: contentLanguage,
           objectives: aiObjectives || '',
           expected_outputs: aiExpectedOutputs || '',
         },

@@ -365,6 +365,17 @@ export function applyThemeAssets(markdown: string, theme: ThemeSpec): string {
 }
 
 /** Classify a `session.slides[]` ref without loading it. */
+/** Topic ids are file stems ("m4_3_outliers"); older decks used short ids
+ *  ("m4_s1") that match by prefix. */
+export function fileMatchesTopic(file: string, topicId: string): boolean {
+  return path.basename(file).startsWith(topicId)
+}
+
+/** Condensed files are named m<N>_s<N>… */
+function isCondensedTopic(topicId: string): boolean {
+  return /^m\d+[a-z]?_s\d/.test(topicId)
+}
+
 function classifySlideRef(ref: string, sessionType?: string): SlideSourceKind {
   if (/^day\d+_(agenda|recap)$/.test(ref)) return 'computed'
   if (ref.startsWith('custom_slides/')) return 'custom'
@@ -386,6 +397,32 @@ async function buildSessionChunks(
   const chunks: SessionChunk[] = []
   const coreContentPath = getCoreContentPath(language)
   const overrides = session.slideOverrides
+  // Library files already placed in this session. Older decks saved a topic
+  // pick as slides + module + topics, which loaded the same file two or three
+  // times; each library file now renders at most once per session.
+  const placed = new Set<string>()
+  const libKey = (ref: string) => path.basename(ref)
+
+  // A module session with a topics list shows only those topics (one topic
+  // dropped from the library, or every topic when the whole module was
+  // dropped). Topics from other modules render after it, from the topics list.
+  const isFileModule = !!session.module
+    && !session.module.startsWith('imported_') && !session.module.startsWith('external_')
+  const moduleFolder = isFileModule ? getModuleFolder(session.module!) : null
+  const moduleDir = moduleFolder ? path.join(coreContentPath, moduleFolder) : null
+  const moduleFileList = moduleDir && fs.existsSync(moduleDir)
+    ? fs.readdirSync(moduleDir).filter(f => f.endsWith('.md'))
+    : []
+  const pickedTopics = moduleFileList.length > 0 && session.topics?.length
+    ? (session.topics as string[]).filter((topic: string) => moduleFileList.some(f => fileMatchesTopic(f, topic)))
+    : []
+  const topicPick = pickedTopics.length > 0 ? pickedTopics : undefined
+  const pickVersion: 'full' | 'condensed' | undefined = topicPick
+    ? (topicPick.every(isCondensedTopic) ? 'condensed' : topicPick.some(isCondensedTopic) ? undefined : 'full')
+    : session.version
+  // In a topic-pick session, slide files that a topic names render with the
+  // module or the topics list, not up front
+  const inPick = (ref: string) => !!topicPick && (session.topics as string[] || []).some((topic: string) => fileMatchesTopic(ref, topic))
 
   // Strip frontmatter + trailing separator and substitute variables — the
   // treatment override (forked) content gets in the module/topics paths.
@@ -411,6 +448,11 @@ async function buildSessionChunks(
   if (session.slides && session.slides.length > 0) {
     for (const slideFile of session.slides) {
       const kind = classifySlideRef(slideFile, session.type)
+      if (kind === 'library') {
+        if (inPick(slideFile)) continue
+        if (placed.has(libKey(slideFile))) continue
+        placed.add(libKey(slideFile))
+      }
       const overrideContent = (kind === 'computed' || kind === 'cover') ? null : loadOverride(slideFile)
       const content = overrideContent
         ?? await loadSlideContent(slideFile, config, dayNumber, session, language, customSlideMap)
@@ -425,11 +467,18 @@ async function buildSessionChunks(
   if (session.module) {
     const moduleChunks = await buildModuleSlides(
       session.module, session.session, sessionNumber, session.topic_range,
-      session.excludedSlides, session.version, language, session.speaker,
-      overrides, loadOverride,
+      session.excludedSlides, pickVersion, language, session.speaker,
+      overrides, loadOverride, topicPick,
     )
     if (moduleChunks) {
-      chunks.push(...moduleChunks)
+      for (const chunk of moduleChunks) {
+        const ref = chunk.source.kind === 'library' ? chunk.source.ref : null
+        if (ref) {
+          if (placed.has(libKey(ref))) continue
+          placed.add(libKey(ref))
+        }
+        chunks.push(chunk)
+      }
     }
   }
 
@@ -445,7 +494,7 @@ async function buildSessionChunks(
       const titleSlide = `<!-- _class: section-cover -->\n![bg](../../resources/backgrounds/section_slide.png)\n\n# ${session.session}${presenter}`
       chunks.push({ content: titleSlide, source: chunkSource(null, 'generated') })
     }
-    const loadedFiles = new Set<string>()
+    const loadedFiles = placed
     for (const topicId of session.topics) {
       // Topic IDs like "m4_s1", "m9c_3" need to be converted to file names
       // Try to find the matching file in core_content
@@ -550,6 +599,8 @@ async function buildModuleSlides(
   overrides?: Record<string, string>,
   /** Resolves a source ref to prepared per-workshop override content, or null. */
   loadOverride?: (sourceRef: string) => string | null,
+  /** When set, keep only the files these topic ids name (a pick from the module). */
+  onlyTopics?: string[],
 ): Promise<SessionChunk[] | null> {
   // Handle imported modules (stored in database, not filesystem)
   if (moduleId.startsWith('imported_')) {
@@ -631,6 +682,13 @@ async function buildModuleSlides(
   // Filter out excluded slides
   if (excludedSlides && excludedSlides.length > 0) {
     files = files.filter(f => !excludedSlides.includes(f))
+  }
+
+  // A pick of topics from the module: keep only those files, in module order.
+  // No fallback to the whole module if nothing matches.
+  if (onlyTopics) {
+    files = files.filter(f => onlyTopics.some(topic => fileMatchesTopic(f, topic)))
+    if (files.length === 0) return null
   }
 
   // Fall back to full variant if condensed has no slides

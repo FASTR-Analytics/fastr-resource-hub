@@ -1,5 +1,7 @@
 import { create } from 'zustand'
 import api, { ApiError, WorkshopInfo, Module, AIMessage, Language } from '../../lib/api'
+import { insertIndexFor } from '../lib/sessionPlacement'
+import { initialUiLanguage, saveUiLanguage } from '../i18n/uiLanguage'
 
 // Types matching the backend
 export interface Session {
@@ -12,6 +14,12 @@ export interface Session {
   slides?: string[]
   /** Per-workshop slide edits: source ref → custom_slides/<fork> */
   slideOverrides?: Record<string, string>
+  /** Full or condensed module slides */
+  version?: 'full' | 'condensed'
+  /** Module slide files left out of this session */
+  excludedSlides?: string[]
+  /** Part of a module, by topic number, when a module is split over sessions */
+  topic_range?: { start: number; end: number } | null
   speaker?: string
   duration?: number
   icon?: string
@@ -42,6 +50,10 @@ export interface LocalWorkshopConfig {
     // Slide style/theme id ('classic' | 'fastr2026' | 'minimal'); unknown
     // values fall back to classic server-side
     theme?: string
+    // ISO 3166-1 alpha-3 code; `country` keeps the display name
+    countryCode?: string
+    // Language the slides are built in (cover, agenda, breaks, content)
+    language?: Language
     // Deck type
     deckType?: 'workshop' | 'webinar'
     // Webinar-specific fields
@@ -93,6 +105,8 @@ interface WorkshopStore {
   lastSaved: Date | null
   /** Version stamp of the open workshop as last seen from the server (ISO). */
   currentUpdatedAt: string | null
+  /** Earlier versions of the open deck, newest last (at most UNDO_LIMIT) */
+  undoStack: LocalWorkshopConfig[]
 
   // AI Assistant
   aiMessages: LocalAIMessage[]
@@ -114,11 +128,15 @@ interface WorkshopStore {
   loadContentLibrary: (language?: Language) => Promise<void>
   setContentLanguage: (language: Language) => void
 
+  /** Go back to the deck as it was before the last change. The undo is saved like any change. */
+  undo: () => void
+  canUndo: () => boolean
+
   // Config mutations (auto-save)
   updateSession: (dayNum: number, sessionIdx: number, updates: Partial<Session>) => void
   setSlideOverride: (dayNum: number, sessionIdx: number, sourceRef: string, forkRef: string) => void
   removeSlideOverride: (dayNum: number, sessionIdx: number, sourceRef: string) => void
-  addSession: (dayNum: number, session: Session) => void
+  addSession: (dayNum: number, session: Session, opts?: { after?: number }) => void
   removeSession: (dayNum: number, sessionIdx: number) => void
   reorderSession: (dayNum: number, fromIdx: number, toIdx: number) => void
   moveSessionToDay: (fromDay: number, fromIdx: number, toDay: number, toIdx: number) => void
@@ -168,7 +186,16 @@ function resolveSaveWaiters() {
   waiters.forEach(resolve => resolve())
 }
 
+const UNDO_LIMIT = 20
+
 export const useWorkshopStore = create<WorkshopStore>((set, get) => {
+  // Replace the open deck's config after a change, keeping the old one for undo.
+  const commit = (next: LocalWorkshopConfig) => {
+    const prev = get().currentConfig
+    const undoStack = prev ? [...get().undoStack, prev].slice(-UNDO_LIMIT) : get().undoStack
+    set({ currentConfig: next, undoStack })
+  }
+
   // Perform one PUT with the current config. Never runs two at once.
   const runSave = () => {
     if (saveInFlight) {
@@ -228,8 +255,9 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
   workshops: [],
   currentWorkshopId: null,
   currentConfig: null,
+  undoStack: [],
   contentLibrary: [],
-  contentLanguage: 'en' as Language,
+  contentLanguage: initialUiLanguage(),
   isLoading: false,
   error: null,
   saveStatus: 'idle',
@@ -261,6 +289,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
         currentWorkshopId: workshopId,
         currentConfig: config as any,
         currentUpdatedAt: updatedAt,
+        undoStack: [],
         saveStatus: 'idle',
         isLoading: false,
       })
@@ -335,7 +364,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
       await api.deleteWorkshop(workshopId)
       // If we deleted the current workshop, clear it
       if (get().currentWorkshopId === workshopId) {
-        set({ currentWorkshopId: null, currentConfig: null, currentUpdatedAt: null, saveStatus: 'idle' })
+        set({ currentWorkshopId: null, currentConfig: null, currentUpdatedAt: null, undoStack: [], saveStatus: 'idle' })
       }
       await get().loadWorkshops()
     } catch (error: any) {
@@ -381,8 +410,22 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
 
   // Set content language (and reload library)
   setContentLanguage: (language: Language) => {
+    saveUiLanguage(language)
     set({ contentLanguage: language })
     get().loadContentLibrary(language)
+  },
+
+  canUndo: () => {
+    const { undoStack, saveStatus } = get()
+    return undoStack.length > 0 && saveStatus !== 'conflict' && !get().isCurrentLocked()
+  },
+
+  undo: () => {
+    if (!get().canUndo()) return
+    const undoStack = [...get().undoStack]
+    const prev = undoStack.pop()!
+    set({ currentConfig: prev, undoStack })
+    get().saveCurrentWorkshop()
   },
 
   // Update a session
@@ -405,7 +448,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
         }
       }
 
-      set({ currentConfig: newConfig })
+      commit(newConfig)
       get().saveCurrentWorkshop()
     }
   },
@@ -434,7 +477,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
   },
 
   // Add a session
-  addSession: (dayNum: number, session: Session) => {
+  addSession: (dayNum: number, session: Session, opts?: { after?: number }) => {
     const { currentConfig } = get()
     if (!currentConfig || get().isCurrentLocked()) return
 
@@ -450,11 +493,14 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
       ...currentConfig,
       schedule: {
         ...currentConfig.schedule,
-        [dayKey]: [...existingSessions, sessionWithId]
+        [dayKey]: (() => {
+          const at = insertIndexFor(existingSessions, opts?.after)
+          return [...existingSessions.slice(0, at), sessionWithId, ...existingSessions.slice(at)]
+        })()
       }
     }
 
-    set({ currentConfig: newConfig })
+    commit(newConfig)
     get().saveCurrentWorkshop()
   },
 
@@ -477,7 +523,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
         }
       }
 
-      set({ currentConfig: newConfig })
+      commit(newConfig)
       get().saveCurrentWorkshop()
     }
   },
@@ -503,7 +549,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
         }
       }
 
-      set({ currentConfig: newConfig })
+      commit(newConfig)
       get().saveCurrentWorkshop()
     }
   },
@@ -532,7 +578,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
         },
       }
 
-      set({ currentConfig: newConfig })
+      commit(newConfig)
       get().saveCurrentWorkshop()
     }
   },
@@ -591,7 +637,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
       newSchedule.day_start_times[newDayNum] = '09:00'
     }
 
-    set({ currentConfig: { ...currentConfig, schedule: newSchedule } })
+    commit({ ...currentConfig, schedule: newSchedule })
     get().saveCurrentWorkshop()
   },
 
@@ -634,7 +680,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
       }
     }
 
-    set({ currentConfig: { ...currentConfig, schedule: newSchedule } })
+    commit({ ...currentConfig, schedule: newSchedule })
     get().saveCurrentWorkshop()
   },
 
@@ -653,7 +699,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
         },
       },
     }
-    set({ currentConfig: newConfig })
+    commit(newConfig)
     get().saveCurrentWorkshop()
   },
 
@@ -672,7 +718,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
         },
       },
     }
-    set({ currentConfig: newConfig })
+    commit(newConfig)
     get().saveCurrentWorkshop()
   },
 
@@ -688,7 +734,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
         ...updates,
       },
     }
-    set({ currentConfig: newConfig })
+    commit(newConfig)
     get().saveCurrentWorkshop()
   },
 
@@ -718,7 +764,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
 
       // If config was updated by AI, refresh it and save to database
       if (response.updatedConfig) {
-        set({ currentConfig: response.updatedConfig as any })
+        commit(response.updatedConfig as any)
         // Save the updated config to the database
         get().saveCurrentWorkshop()
       }

@@ -1,0 +1,381 @@
+# Deck Builder redesign plan
+
+Status: draft, 17 December 2026. Based on the usability review of 16 December (private page: https://claude.ai/artifact/KzkDaNjyP5gvUMxAUk7wv6) and a map of the current code.
+
+## Decisions
+
+- **Who uses it.** The FASTR team and country facilitators build decks. Ministry staff open a deck they were given, adjust it (text, order, length) and export it. A ministry user must be able to do that alone, in French, with no training.
+- **Rollout.** Go straight to the rebuild. The old board and Preview screens are not patched. Engine bugs that the new screens depend on are fixed in phase 0.
+- **Start of a new deck.** One maintained template, "1-day FASTR introduction" (EN and FR), plus "Describe it to the AI", "Copy a past deck" and "Blank".
+- **Look.** GFF Branding Guidelines 2026 (`~/Desktop/10-work/fastr/gff-branding-guidelines-2026/ENG_Branding Guidelines_Secretariat.pdf`). Use the PDF, not `brand-colour-palette.png` in the same folder, which shows the older palette (gold, coral, #09544F).
+- **Type.** Poppins for titles, Inter for interface text.
+- **Claire's design rules.** No shadow cards, pills, gradients or all-caps labels. No on-screen text about how the app works or where data is stored.
+- **Ministry editing.** One workspace for everyone (the app has one shared team password and no user roles, `server/index.ts:36-129`). The simple actions are visible. The advanced ones sit under "More". Lock plus "Copy this deck" protect finished decks.
+- **Content library.** Kept, and rebuilt as a place to read content before using it. It shares one component with the Add content panel.
+- **Handouts.** A product of their own in the Library, downloadable without a deck, and also listed per deck.
+
+## Scope
+
+**In:**
+- Home, New deck, Workspace, Library, Settings.
+- Deck language EN and FR. Interface EN and FR.
+- Laptop screens from 1280 pixels wide. Still usable at 1024.
+
+**Out for this round, named so nobody guesses:**
+- Phones and tablets.
+- New webinar decks. The button stays "coming soon", but existing webinar decks must still open and export.
+- A Portuguese interface or Portuguese decks.
+- User accounts and roles.
+- Two people editing the same deck live. The current conflict check stays, with a clear message: "Someone else changed this deck. Reload to see their version."
+
+**Removed:**
+- The guided tour (`components/GuidedTour.tsx`) and the help panel (`components/HelpPanel.tsx`). Both are on-screen text about how the app works.
+- Empty states show the action to take (a button), not an explanation.
+- A link to the user handout can sit in the Settings page.
+
+## Target design
+
+The mock-up (phase M) is the reference. Where the mock-up and this text disagree, the approved mock-up wins.
+
+### Screens
+
+1. **Home.** Recent decks with country, language, number of days and last edit date, plus search and a "New deck" button. Countries come from a fixed list.
+2. **New deck.** One dialog with:
+   - deck language, country, dates and number of days;
+   - a starting point: the 1-day FASTR introduction template, "Describe it to the AI", "Copy a past deck" or "Blank".
+
+   It never creates placeholder sessions.
+3. **Workspace.** This replaces both the agenda board and Preview.
+   - **Left: the outline.** Days, then sessions with start times, then slides. Reorder by drag or keyboard. Each row has one "⋯" menu (move, duplicate, remove). Remove and move can be undone.
+   - **Middle: the selected slide, large.** Simple slides are edited through fields (rule below). "More" opens the Markdown editor. You stay on the same slide after saving.
+   - **Right: details of the selected session.** Title, presenter, minutes, and a Full / Short switch with the slide count and minutes updating at once. For a whole day, its start time and title.
+   - **Header.** Deck name, deck language, saved status, "Check deck", "Export", Lock.
+   - **Add content panel.** Each module row has a visible "Add to Day N" button with Full or Short. "Choose slides" opens a checklist. New items go before the end-of-day slide, or after the selected session. The outline scrolls to them and highlights them.
+   - **AI panel.** Replies are formatted. Each action shows as a plain sentence, with a red mark when it failed.
+4. **Library.** Browse modules and page through their slides at a readable size, in Full or Short and EN or FR. Handouts sit next to each module. Actions:
+   - "Download slides (PDF)";
+   - "Download handout";
+   - "Add to a deck…".
+
+   The same list, slimmer, is the Add content panel.
+5. **Settings.** Interface language, plus a link to the user handout.
+
+### Which slides open in fields
+
+A slide opens in the field editor only if, after removing the front matter and the `<!-- _class: … -->` directive, it holds just:
+- one `#` or `##` title;
+- optionally up to four paragraphs of text;
+- optionally one bullet list, one level deep, with up to 8 items;
+- optionally presenter notes, written as an HTML comment.
+
+Anything else opens in the Markdown editor: images, tables, columns (`<div>`), other HTML, nested bullets, numbered lists with sub-items, or code. The fields are: title, text, points (add, remove, reorder) and presenter notes.
+
+The rule lives in one tested function, `client/src/lib/slideShape.ts`, with `parse()` and `serialize()`. A round-trip test runs it over every file in `core_content/` and `core_content_fr/`: any slide that qualifies must come back unchanged after parse and serialize.
+
+### Look
+
+- **Colors (GFF 2026):**
+  - Logo Green `#0A544F` for primary actions and selection.
+  - Deep Green `#00413C` for the header.
+  - Teal `#1FA29C` for focus and progress.
+  - Blue `#21568C` for links.
+  - Tone `#FEF7F1` as the page ground, with white panes.
+  - `#C53030` for errors.
+- **Layout.**
+  - Flat panes with 1-pixel rules.
+  - Buttons at least 32 pixels high.
+  - Text contrast at least 4.5:1, with a visible focus ring.
+  - No hover-only actions.
+  - Sentence case.
+  - "Full" and "Short version" (FR "Version courte").
+  - No module codes shown to users.
+
+## Phases
+
+Rules for every phase:
+- Work happens on a `redesign` branch. `main` is merged into it every week.
+- Each phase ends with `npm test` and `npm run build` passing.
+- Each phase has a review point with Claire.
+- A phase is done only when every "Done when" line is true.
+
+Estimates assume one developer (Claude sessions) with Claire reviewing.
+
+### Phase M: mock-up (2 to 3 days)
+
+- A clickable HTML mock-up of Home, New deck, Workspace and Library, in GFF colors, with real FASTR module names. It is published as a private page.
+
+- The diagram editor (phase 3b) is part of the mock-up: frames "6 New diagram" and "7 Diagram editor".
+
+**Done when:** Claire has approved the mock-up, or listed the changes and the revised version is approved.
+
+### Phase 0: engine and data (about 1 week)
+
+1. **Deck language.**
+   - Add `language` to `LocalWorkshopConfig.workshop` (`client/src/stores/workshop.ts`).
+   - Set it at creation (`App.tsx:1655-1669` has none).
+   - Send it on every `/slides`, `/preflight`, `/pdf`, `/pptx` and `/html` call. Today `SlideSorter.tsx:618` and `App.tsx:1734` send none.
+2. **Interface language.** Save it in the browser. On a first visit, use the browser's language (`workshop.ts:232`, `:383`). Add a `useT()` hook around `t()` in `client/src/i18n/translations.ts`.
+3. **Duplicate slides.**
+   - A session with a `module` stores a partial choice in `excludedSlides`/`topic_range`, not in `topics` (`ContentLibrary.tsx:433-445`).
+   - As a safety net, `buildSessionChunks` (`server/services/deckBuilder.ts:378-527`) skips files already loaded from the module.
+4. **Client `Session` type.** Add `version`, `excludedSlides` and `topic_range` (server-only today, `deckBuilder.ts:105-117`).
+5. **Where new sessions go.** `addSession(day, session, {after?})` inserts before `day_end` by default (`workshop.ts:437-456`).
+6. **Undo.**
+   - The store keeps the last 20 configs, with `undo()`. It is cleared when another deck is opened.
+   - An undo is an ordinary change, so autosave saves it as usual.
+   - If the save returns a 409 conflict, undo is turned off until reload.
+7. **Deck check.** Preflight issues (`server/routes/export.ts:90`, `deckPreflight.ts`) carry `sessionId` and the slide index.
+8. **Countries.** `server/data/countries.json` holds the ISO3 code and EN and FR names. Workshops store the code.
+9. **Templates.**
+   - `server/data/deck-templates/intro-1day.{en,fr}.json`.
+   - `POST /api/workshops/from-template`, reusing the clone logic (`server/routes/workshops.ts:164`).
+10. **Moving existing decks** (see "Existing decks and the live site").
+11. **Speed check.**
+    - Time `POST /api/export/:id/slides` on the largest real deck, first call and cached.
+    - Time a re-render after changing one session.
+    - Target: under 1 second for a one-session change. If it is slower, add a per-session endpoint (`POST /:id/slides?session=<id>`) in phase 2a.
+
+**Speed, measured 17 December 2026** (local server, local database copy, `POST /api/export/:id/slides`):
+- Largest deck (Addis, 3 days, 137 slides): 0.55 s on the first call, 0.02 s when cached.
+- Other decks (Mauritania, Senegal, new template deck): about 0.3 s first, 0.02 s cached.
+- After changing one session: 0.02 to 0.03 s.
+- Well under the 1 second target, so no per-session endpoint is needed in phase 2a.
+
+**Status, 17 December 2026** (branch `redesign/phase-0`): items 1 to 9 and 11 built with tests (148 pass). Item 10 has a working dry run on the local copy; the dry run on a copy of the live database is still to do. The 1-day template is a first draft taken from the Sierra Leone one-day deck, for Claire to rework in phase 1.
+
+**Done when:**
+- A deck made by hand in French exports in French (cover, agenda, breaks, end of day).
+- Picking one topic gives one slide in the export.
+- A new session lands before "End of Day".
+- The migration dry-run report on a copy of the live database is reviewed by Claire.
+- The speed numbers are written in this file.
+- Tests exist for each item above.
+
+### Phase 1: shell, look, Home, New deck (1 to 2 weeks)
+
+- Remap the colors in `client/tailwind.config.js` and `client/src/styles/design-tokens.css` to GFF 2026. This also fixes their current mismatch (#F7941D vs #B85C00).
+- Restyle `components/ui/*` flat and remove `Pill`.
+- Load Poppins for titles.
+- Build `features/home/HomePage.tsx` and `features/new-deck/NewDeckDialog.tsx`, moved out of `App.tsx`.
+  - AI start: reuse `/api/ai/generate-workshop` (`ai.ts:1800`), including its clarifying questions.
+  - Copy start: reuse `POST /:id/clone`.
+- Remove the tour, the help panel, the one-item "New workshop" menu and the text that explains internals.
+
+**Done when:**
+- From Home, each of the four starting points gives a deck with no placeholder sessions, in EN and in FR.
+- Home lists every existing deck under one country name each.
+- Home and New deck match the approved mock-up.
+
+### Phase 2: the workspace (3 to 4 weeks, in five steps)
+
+The workspace lives at `/workshops/:id` on the branch (`client/src/lib/urlRoutes.ts`). `/preview` redirects to it.
+
+**2a. Outline and slide view (read-only).**
+- Build `WorkspacePage.tsx` (three panes), `Outline.tsx` and `SlideStage.tsx`.
+- Data comes from `POST /api/export/:id/slides`.
+- Move `slideDocument`/`LazySlideFrame` and the arrow-key navigation out of `SlideSorter.tsx` (:101-105, :703-727) into `client/src/lib/slideFrame.tsx`.
+
+Done when every existing deck (copy of the live data) opens with the right days, sessions and slides, and arrow keys move through slides.
+
+**2b. Reorder and remove.**
+- Drag (`@dnd-kit`, already installed), keyboard moves, the "⋯" menu and the Undo toast.
+- Reuse the store's `reorderSession` and `moveSessionToDay`.
+
+Done when a session can be moved within a day and to another day, by mouse and by keyboard. Remove can be undone. The agenda slide updates.
+
+**2c. Session panel.**
+- Build `SessionPanel.tsx`, merging `EditSessionModal.tsx` and the copy in `SlideSorter.tsx:318`.
+- Add the Full / Short switch and live counts.
+- Add the day start time and title.
+
+Done when switching Full/Short changes the slide count and minutes at once, and the export matches.
+
+**2d. Add content panel.**
+- Build the shared module list `features/library/ModuleList.tsx` and use it in `AddContentPanel.tsx`.
+- Add the "Choose slides" checklist.
+- New items are inserted, scrolled to and highlighted.
+
+Done when a module is added in 2 clicks, and a partial choice exports only the chosen slides.
+
+**2e. Header and deck check.**
+- Build `DeckHeader.tsx` (language, saved status, Lock, Export).
+- Deck-check items jump to their slide.
+- A locked deck offers "Copy this deck".
+
+Done when every deck-check item opens its slide, and a locked deck cannot be changed but can be copied.
+
+### Phase 3: editing slides (about 2 weeks)
+
+- Build `slideShape.ts` with the field rule and the round-trip test over all of `core_content/` and `core_content_fr/`.
+- Build `SlideFieldsEditor.tsx` from the "Simple" mode of `CustomSlideEditor.tsx` (:493, :575).
+- Forking a library slide keeps working through `setSlideOverride` / `SlideMarkdownEditor.tsx`, including the "library changed since you edited this" flag.
+- One "New slide" path: text, section, diagram or import (SlideImportWizard).
+- **Diagrams:** see phase 3b. The fixed-template builder is replaced by a drawing editor.
+
+**Done when:**
+- The round-trip test passes.
+- Editing a library slide's text in fields changes only that deck.
+- The edited slide appears once in the export.
+- The view stays on the slide after saving.
+
+### Phase 3b: diagram editor (2 to 3 weeks)
+
+**What it is.** A drawing tool for flow charts and diagrams, like the shapes and arrows in PowerPoint or Google Slides. It replaces the fixed-template builder (`components/DiagramBuilder.tsx`, 1,230 lines). Figma frames "6 New diagram" and "7 Diagram editor" show it.
+
+**Starting a diagram.** "New slide › Diagram" offers:
+- a blank canvas;
+- a starting layout: flow chart, cycle, steps, comparison, timeline, layers or hub.
+
+A layout is just a set of ordinary shapes already placed. Everything in it can be moved, retyped, recolored or deleted.
+
+**Editing:**
+- **Toolbar on the left:** select, box, rounded box, decision (diamond), circle, text, arrow and image.
+- **Typing:** double-click a shape to type in it. Text wraps inside the shape.
+- **Arrows:** drag from a dot on a shape's edge to another shape. Arrows stay attached when shapes move. Each arrow can have a label ("Yes", "No") and be solid or dashed.
+- **Arranging:** shapes snap to a grid and to each other. Align and Space evenly work on several selected shapes. Duplicate, Bring to front and Delete are always available.
+- **Undo and redo.**
+- **Right panel:** fill (only the brand colors: Logo Green, Teal, Blue, Lime, light green and white), text size (Small, Medium, Large), shape and border. Text color follows the fill automatically, so contrast is always readable.
+- **Canvas:** the canvas is the slide itself at 16:9, with the slide title, so what you draw is what is shown.
+
+**Library.** Build it on React Flow (`@xyflow/react` 13.1, MIT license), which handles shapes, attached arrows, dragging, zoom, selection and snapping. Checked on 17 December 2026:
+- **Excalidraw** (MIT) has a hand-drawn look by default.
+- **tldraw** needs a paid license for production use.
+- **The diagrams.net (draw.io) editor** is complete, but too complicated for ministry users, and it would be another app inside the app.
+
+**How diagrams are stored.** Each diagram is stored as JSON (shapes, positions, text, colors, arrows) inside the slide, in the database, not as a file.
+- When the deck is built, `deckBuilder.ts` draws it as SVG for the slide and the PDF. This needs a server-side drawing function from the JSON. React Flow draws only in the browser.
+- The editor also saves an SVG copy each time, as a fallback.
+- This also fixes diagrams being lost after a redeploy (see Risks).
+
+**PowerPoint export.** `server/services/pptxGenerator.ts` already uses pptxgenjs shapes. Diagrams are exported as native PowerPoint shapes:
+- rectangles, rounded rectangles, diamonds and ellipses with their text;
+- arrows as lines with arrowheads.
+
+So they can still be edited in PowerPoint. One limit: pptxgenjs cannot attach an arrow to a shape. In PowerPoint, moving a box will not move its arrows. Before committing to this, a test file is opened in PowerPoint and Google Slides. First test, 17 December 2026 (pptxgenjs 3.12, rendered with LibreOffice): the flow chart from frame 7 came out right as native shapes. That includes rounded boxes, the diamond, solid and dashed arrows with arrowheads, and labels. Two findings:
+- Text in a diamond broke inside a word ("Proble / ms"), because its text area is small. The exporter must shrink text or widen the shape so no word is split.
+- Arrows that stay attached in PowerPoint would need the exported file edited after pptxgenjs writes it (connector shapes linked to the boxes). This is worth a day's try in phase 3b, step 5.
+
+**AI.** The AI's `add_diagram` (`ai.ts:371`) creates the same JSON from a starting layout, so AI diagrams can be edited like any other.
+
+**Old diagrams.** Diagram slides already in decks stay as images. They can be replaced by drawing them again. The migration lists them.
+
+**Order of work:**
+1. The JSON format and the server SVG drawing, with tests.
+2. The editor with boxes, text and arrows.
+3. Snapping, align and undo.
+4. The starting layouts.
+5. PowerPoint export.
+6. The AI.
+
+**Done when:**
+- A user can draw the flow chart in frame 7 (5 shapes, a decision with Yes and No, a dashed loop) in under 5 minutes.
+- It looks the same in the slide, the PDF and the PowerPoint export.
+- Its boxes and text can be edited in PowerPoint.
+- It still shows after the preview site is redeployed.
+
+### Phase 4: AI, export, Library, handouts (1 to 2 weeks)
+
+- **AI panel.**
+  - Format replies with `react-markdown`, a new dependency.
+  - The tool loop (`ai.ts:1303-1355`) returns `{tool, ok, summary}` in the deck language.
+  - The prompt is changed so it does not add sessions the automatic slides cover, and rounds lengths to 5 minutes.
+- **Export.** One menu (PDF, PPTX) in the deck language, plus "Handouts for this deck".
+- **Library page.** Built on `ModuleList.tsx`: module reader, Full/Short, EN/FR, slide PDF download, handouts, "Add to a deck…".
+- **Handouts.** Map each module to its handouts. Check first whether `modules.yaml` (activity catalog, materials) already gives this. PDFs come from `handouts/_out/<lang>/<Module>/`.
+
+**Done when:**
+- A failed AI action shows in red with a plain sentence.
+- Every module with handouts lists them in the Library, in EN and FR.
+- A deck lists the handouts of its modules.
+
+### Phase 5: cutover (about 1 week)
+
+- **Parity check:** lock, clone, existing webinar decks, import, diagrams, custom slides, assets, multi-day editing.
+- **French pass** at 1280 pixels: no wrapped toolbar labels, no cut-off names, no English left.
+- **User test:**
+  - 3 to 5 people: facilitators, and ministry staff using a deck given to them.
+  - Tasks: change a session to Short, edit a slide's text, move a session, export in French.
+  - Fix what they trip on.
+- **Migration on the live database**, then merge `redesign` into `main`.
+- **Remove the old code** after Claire approves the list: the board part of `App.tsx`, `SlideSorter.tsx`, `DeckPreview.tsx` (already unused), `GuidedTour.tsx` and `HelpPanel.tsx`.
+- **Update the docs:**
+  - `web-app/README.md`, `ABOUT.md` and `ARCHITECTURE.md`;
+  - the web row of `FASTR Design System/README.md`, which says navy/orange and that pills are fine;
+  - the user handout for the Deck Builder.
+
+**Done when:**
+- The user-test participants complete all four tasks without help.
+- The live site runs the new version.
+- The old code is gone.
+
+## Existing decks and the live site
+
+The live database is on Turso (`server/db/database.ts:17`). The local `data/workshops.db` holds 8 decks. Two of them have no language, and Benin appears as both "Benin" and "Bénin".
+
+**Changes are additive.**
+- New fields (`language`, country code, `version`) are added. Nothing is renamed.
+- So the old version on `main` keeps working with migrated decks until the cutover.
+
+**Migration script** (`server/scripts/migrate-v2.ts`). It works in two modes:
+- `--dry-run` writes a report and changes nothing.
+- A real run first saves every deck's config to a backup file.
+
+What it does to each deck:
+- **Language.** Keeps it if set. Otherwise it is set from the AI-set value or from the language of the session titles. Anything unclear is listed for Claire to decide.
+- **Country.** Maps the name to its code. Names it cannot match are listed.
+- **Duplicates.** Fixed when the deck is built, so old decks export correctly even before migration: a module session with a `topics` list shows only those topics, once each, in module order. The migration only drops `slides` entries that a topic already names. Each change is listed.
+- **Sessions after End of day.** Listed for Claire to decide; not moved. In the local copy, the Mauritania deck has 7 such sessions, which may be on purpose.
+
+**Testing on real data.**
+- Download a copy of the live database and run the dry-run on it.
+- Open every deck in the new workspace (phase 2a), and export each one before and after migration to compare.
+
+**Online preview.**
+- A second Render service builds from the `redesign` branch, alongside the live one (`render.yaml`).
+- It uses a separate Turso database, copied from live, so testing never touches real decks.
+- Claire and the test users use this address until the cutover.
+
+## Claire's checkpoints
+
+| When | What Claire does |
+|---|---|
+| End of phase M | Approve the mock-up, including the diagram editor |
+| Phase 0 | Review the migration dry-run report; decide the language of unclear decks |
+| Phase 1 | Build the "1-day FASTR introduction" deck in EN and FR (it becomes the template); review Home and New deck on the preview site |
+| End of phase 2 | Try the workspace on a real deck |
+| Phase 4 | Check the module-to-handout list |
+| Phase 5 | Recruit the 3 to 5 test users; approve the list of files to remove; agree the cutover date |
+
+## Risks
+
+- **Files saved inside the app folder.** On the live server, anything the app writes to its own folder may be lost at each redeploy or restart. Only the database lives elsewhere (Turso). Today these are written to the app folder:
+  - diagrams (`resources/diagrams/`);
+  - shared uploaded images (`resources/custom/`, `server/routes/assets.ts:24`);
+  - per-deck images;
+  - imported slides and external PDF pages (`web-app/data/imports`, `data/external`, `server/routes/import.ts:41-43`).
+
+  Phase 0 checks the live site. Then these files move to storage that survives a redeploy: the database, or the mounted `/data` disk if the plan supports it.
+
+- **Slow slide rebuilds.** Today a save takes about 5 seconds. This is measured in phase 0. If needed, the per-session endpoint is added in 2a before building on top.
+- **Old decks with unusual content** (imported slides, external PDF pages, custom diagrams) may not show well in the outline. Phase 2a must open every live deck.
+- **A long-lived branch.** The weekly merge from `main` keeps conflicts small. Content changes keep going to `main` as usual.
+
+## How the work is checked
+
+- **Unit tests (vitest), added for:**
+  - one topic giving one slide;
+  - no duplicates across module and topics;
+  - insertion before `day_end`;
+  - language reaching the export;
+  - creation from a template;
+  - undo;
+  - the slide-shape round trip;
+  - the migration on a fixture of the 8 local decks.
+- **Build.** `cd web-app && npm run build`. The client type check is stricter than the server's.
+- **Walk-through.** A puppeteer script based on the review scripts, moved into `web-app/scripts/ux-walkthrough/`. It runs the review tasks in EN and FR at 1440 and 1280 pixels after each phase, and the screenshots are compared with the review.
+- **Checks on the result:** contrast measured in the browser, a keyboard-only pass through the outline, and an exported PDF checked page by page for duplicates and agenda order.
+
+## Still to decide
+
+1. **More templates.** Which ones to add after the first works (for example 2-day data quality, 3-day full training)?
+2. **Portuguese.** Interface and decks in Portuguese in a later round?

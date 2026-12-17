@@ -33,6 +33,17 @@ describe('runPreflight — deck health check', () => {
     expect(placeholder!.sessionName).toBe('Empty session')
   })
 
+  it('says which session and slide a finding is on', async () => {
+    const result = await runPreflight('w', configWith([
+      { _id: 'a', session: 'Fine', type: 'day_end' },
+      { _id: 's2', session: 'Empty session' },
+    ]), 'en')
+    const placeholder = result.findings.find(f => f.code === 'placeholder')!
+    expect(placeholder.sessionId).toBe('s2')
+    expect(placeholder.sessionIndex).toBe(1)
+    expect(placeholder.slideIndex).toBe(0)
+  })
+
   it('flags a leaked template token as an unsubstituted-var error', async () => {
     mockedGetCustomSlides.mockResolvedValueOnce([
       { filename: 'x.md', content: '# Title\n\nLeftover {{DAY_1}} token', source_ref: null, source_hash: null } as any,

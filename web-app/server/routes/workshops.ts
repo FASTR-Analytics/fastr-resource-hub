@@ -21,6 +21,7 @@ import {
 } from '../db/database.js'
 import { resolveLibrarySlideContent, hashLibrarySource, type Language } from '../services/deckBuilder.js'
 import { checkExpectedUpdatedAt, sqliteTimestampToIso } from '../services/workshopConcurrency.js'
+import { listTemplates, getTemplate, instantiateTemplate, slugId, type TemplateLanguage } from '../services/deckTemplates.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Version / conflict contract
@@ -119,6 +120,42 @@ router.get('/', async (_req, res) => {
 })
 
 // GET /api/workshops/:id - Get workshop config
+// GET /api/workshops/templates - deck templates, one entry per template and language
+router.get('/templates', (_req, res) => {
+  res.json(listTemplates().map(t => ({
+    id: t.id,
+    language: t.language,
+    name: t.name,
+    draft: !!t.draft,
+    days: t.config?.schedule?.days || 1,
+  })))
+})
+
+// POST /api/workshops/from-template - create a deck from a template.
+// Body: { templateId, language, name, countryCode?, location?, start_date?, end_date? }
+// The id is made from the name, with -2, -3… added when taken.
+router.post('/from-template', async (req, res) => {
+  try {
+    const { templateId, language, name, countryCode, location, start_date, end_date } = req.body || {}
+    if (!templateId || !language || !name || !String(name).trim()) {
+      return res.status(400).json({ error: 'Missing templateId, language or name' })
+    }
+    const template = getTemplate(String(templateId), language as TemplateLanguage)
+    if (!template) {
+      return res.status(404).json({ error: `No template "${templateId}" in ${language}` })
+    }
+    const config = instantiateTemplate(template, { name: String(name).trim(), countryCode, location, start_date, end_date })
+    const base = slugId(config.workshop.name)
+    let id = base
+    for (let n = 2; await getWorkshop(id); n++) id = `${base}-${n}`
+    await createWorkshop(id, config)
+    res.status(201).json({ success: true, id, config })
+  } catch (error: any) {
+    console.error('Error creating workshop from template:', error)
+    res.status(500).json({ error: error.message })
+  }
+})
+
 router.get('/:id', async (req, res) => {
   try {
     const config = await getWorkshop(req.params.id)

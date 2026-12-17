@@ -299,6 +299,7 @@ export const translations = {
     // Drag and drop
     moveToDay: 'Move to day',
     addedToDay: 'Added to Day',
+    alreadyInSession: 'Already in this session',
     dragModuleHint: 'Drag to a day column',
 
     // Edit session modal
@@ -1006,6 +1007,7 @@ export const translations = {
     // Drag and drop
     moveToDay: 'Déplacer au jour',
     addedToDay: 'Ajouté au Jour',
+    alreadyInSession: 'Déjà dans cette session',
     dragModuleHint: 'Glisser vers une colonne de jour',
 
     // Edit session modal

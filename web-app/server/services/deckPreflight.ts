@@ -25,6 +25,12 @@ export interface PreflightFinding {
   message: string
   dayNumber?: number
   sessionName?: string
+  /** The session's _id, so the app can jump to it */
+  sessionId?: string
+  /** Position of the session in its day (0-based), for sessions without an _id */
+  sessionIndex?: number
+  /** Slide position inside the session (0-based) */
+  slideIndex?: number
   detail?: string   // the offending token / image url / filename
 }
 
@@ -70,7 +76,7 @@ export async function runPreflight(
   let sessionNumber = 0
   for (let day = 1; day <= numDays; day++) {
     const sessions = (config.schedule[`day${day}`] || []) as any[]
-    for (const session of sessions) {
+    for (const [sessionIndex, session] of sessions.entries()) {
       const isContentSession = !!session.module
       if (isContentSession) sessionNumber++
 
@@ -79,9 +85,10 @@ export async function runPreflight(
       )
       if (!built) continue
 
-      const where = { dayNumber: day, sessionName: session.session as string }
+      const loc = { dayNumber: day, sessionName: session.session as string, sessionId: session._id as string | undefined, sessionIndex }
 
-      for (const chunk of built.chunks) {
+      for (const [slideIndex, chunk] of built.chunks.entries()) {
+        const where = { ...loc, slideIndex }
         slideCount += 1
 
         if (PLACEHOLDER_RE.test(chunk.content)) {
