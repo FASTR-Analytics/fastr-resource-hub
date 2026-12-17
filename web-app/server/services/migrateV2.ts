@@ -4,7 +4,7 @@
  * migrated deck. Pure function, so the script can run it as a dry run.
  */
 import path from 'path'
-import { matchCountry } from './countries'
+import { matchCountry } from './countries.js'
 
 export interface MigrationResult {
   config: any

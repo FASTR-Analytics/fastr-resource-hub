@@ -383,8 +383,8 @@ export const contentAPI = {
   /**
    * Get template categories
    */
-  async getTemplates(): Promise<TemplateCategory[]> {
-    return fetchJSON('/content/templates')
+  async getTemplates(language: Language = 'en'): Promise<TemplateCategory[]> {
+    return fetchJSON(`/content/templates?language=${language}`)
   },
 
   /**

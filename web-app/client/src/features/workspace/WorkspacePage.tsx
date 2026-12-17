@@ -3,6 +3,7 @@ import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useToast } from '../../components/Toast'
 import { Outline } from './Outline'
 import { SessionPanel } from './SessionPanel'
+import { AddContentPanel } from './AddContentPanel'
 import { useWorkshopStore } from '../../stores/workshop'
 import { t, type TranslationKey } from '../../i18n/translations'
 import { slideDocument, SlideFrame } from '../../lib/slideFrame'
@@ -41,6 +42,8 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const [pos, setPos] = useState<Pos | null>(null)
   const [exportOpen, setExportOpen] = useState(false)
   const [retry, setRetry] = useState(0)
+  const [addingTo, setAddingTo] = useState<number | null>(null)
+  const [flashId, setFlashId] = useState<string | null>(null)
   // The deck version the slides were built from: the panel trusts slide
   // counts only while they match the deck as it is now.
   const [builtFrom, setBuiltFrom] = useState<unknown>(null)
@@ -170,6 +173,24 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
     showToast(msg, 'info', undoAction)
   }
 
+  /** Adds a session after the current one (same day) or before the day's closing slides. */
+  const addToDay = (d: number, newSession: Record<string, unknown>) => {
+    const store = useWorkshopStore.getState()
+    const before: any[] = (store.currentConfig?.schedule as any)?.[`day${d}`] || []
+    const target = before
+    let after: number | undefined
+    if (session && session.day === d) after = allowedTarget(target, session.index + 1, false) - 1
+    store.addSession(d, newSession as any, after === undefined ? undefined : { after })
+    const now: any[] = (useWorkshopStore.getState().currentConfig?.schedule as any)?.[`day${d}`] || []
+    const added = now.find(x => !before.includes(x))
+    if (!added) return
+    setPos({ sessionId: added._id, slide: 0 })
+    setFlashId(added._id)
+    setTimeout(() => setFlashId(f => (f === added._id ? null : f)), 2200)
+    const start = buildOutline(useWorkshopStore.getState().currentConfig, []).find(x => x.day === d)?.sessions.find(x => x.id === added._id)?.start
+    showToast(`\u201C${added.session}\u201D ${L('acAddedTo')} ${d}, ${start}`, 'info', undoAction)
+  }
+
   const removeSession = (s: OutlineSession) => {
     if (pos?.sessionId === s.id) {
       const i = stops.findIndex(p => p.sessionId === s.id)
@@ -224,10 +245,13 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
           onSelect={(sessionId, slide) => setPos({ sessionId, slide })}
           onMove={locked ? null : moveSession}
           onRemove={locked ? null : removeSession}
+          onAddContent={locked ? null : d => setAddingTo(d)}
+          flashId={flashId}
           labels={{
             outline: L('wsOutline'), day: L('wsDay'), starts: L('wsStarts'), sessionsCount: L('wsSessionsCount'),
             untitled: L('wsUntitled'), moreActions: L('moreActions'), moveUp: L('wsMoveUp'), moveDown: L('wsMoveDown'),
             moveToDay: L('wsMoveToDay'), remove: L('wsRemove'), dragHint: L('wsDragHint'),
+            addContent: L('addContent'),
             dragPicked: L('wsDragPicked'), dragOver: L('wsDragOver'), dragDropped: L('wsDragDropped'), dragCancelled: L('wsDragCancelled'),
           }}
         />
@@ -270,7 +294,9 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
 
         {/* Session */}
         <aside className="bg-white border-l border-fastr-rule overflow-y-auto px-6 py-5">
-          {session && currentDay && (
+          {addingTo !== null ? (
+            <AddContentPanel day={addingTo} locked={locked} onClose={() => setAddingTo(null)} onAdd={s => addToDay(addingTo, s)} />
+          ) : session && currentDay && (
             <SessionPanel session={session} day={currentDay} slidesCurrent={builtFrom === config} locked={locked} onRemove={locked ? null : removeSession} />
           )}
         </aside>

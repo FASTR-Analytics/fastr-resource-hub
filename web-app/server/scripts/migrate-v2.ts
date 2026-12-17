@@ -11,8 +11,8 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { getAllWorkshops, getWorkshop, getWorkshopMeta, updateWorkshop } from '../db/database'
-import { migrateConfig, type DeckDecision } from '../services/migrateV2'
+import { getAllWorkshops, getWorkshop, getWorkshopMeta, updateWorkshop } from '../db/database.js'
+import { migrateConfig, type DeckDecision } from '../services/migrateV2.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 

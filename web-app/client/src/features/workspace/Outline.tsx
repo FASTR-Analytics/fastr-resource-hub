@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useState } from 'react'
-import { ChevronDown, GripVertical, MoreHorizontal } from 'lucide-react'
+import { ChevronDown, GripVertical, MoreHorizontal, Plus } from 'lucide-react'
 import { DndContext, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core'
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
@@ -22,6 +22,7 @@ export interface OutlineLabels {
   dragOver: string
   dragDropped: string
   dragCancelled: string
+  addContent: string
 }
 
 interface Props {
@@ -32,12 +33,16 @@ interface Props {
   /** null when the deck cannot be changed (locked). */
   onMove: ((s: OutlineSession, toDay: number, toIdx: number) => void) | null
   onRemove: ((s: OutlineSession) => void) | null
+  /** Opens Add content for a day; null when the deck is locked. */
+  onAddContent: ((day: number) => void) | null
+  /** A session just added: shown highlighted for a moment. */
+  flashId?: string | null
   labels: OutlineLabels
 }
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fastr-secondary'
 
-export const Outline = forwardRef<HTMLElement, Props>(function Outline({ days, current, onSelect, onMove, onRemove, labels }, ref) {
+export const Outline = forwardRef<HTMLElement, Props>(function Outline({ days, current, onSelect, onMove, onRemove, onAddContent, flashId, labels }, ref) {
   const [openDays, setOpenDays] = useState<Set<number>>(new Set([1]))
   const [menuFor, setMenuFor] = useState<string | null>(null)
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }))
@@ -99,7 +104,8 @@ export const Outline = forwardRef<HTMLElement, Props>(function Outline({ days, c
           const open = openDays.has(day.day)
           return (
             <section key={day.day} className="border-b border-fastr-rule">
-              <button type="button" onClick={() => toggleDay(day.day)} aria-expanded={open} className={`w-full flex items-start gap-2 px-4 py-3 text-left hover:bg-fastr-light-warm ${FOCUS}`}>
+              <div className="flex items-start">
+              <button type="button" onClick={() => toggleDay(day.day)} aria-expanded={open} className={`flex-1 min-w-0 flex items-start gap-2 pl-4 pr-2 py-3 text-left hover:bg-fastr-light-warm ${FOCUS}`}>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline gap-2 min-w-0">
                     <span className="font-display font-semibold text-[17px] text-fastr-primary-dark whitespace-nowrap">{labels.day} {day.day}</span>
@@ -109,6 +115,13 @@ export const Outline = forwardRef<HTMLElement, Props>(function Outline({ days, c
                 </span>
                 <ChevronDown className={`mt-1.5 w-4 h-4 text-slate-500 transition-transform ${open ? '' : '-rotate-90'}`} aria-hidden />
               </button>
+              {onAddContent && (
+                <button type="button" onClick={() => onAddContent(day.day)}
+                  className={`mt-2.5 mr-3 flex-shrink-0 inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-md bg-fastr-primary text-white text-caption font-semibold hover:bg-fastr-primary-dark ${FOCUS} focus-visible:ring-offset-1`}>
+                  <Plus className="w-3.5 h-3.5" aria-hidden />{labels.addContent}
+                </button>
+              )}
+              </div>
               {open && (
                 <SortableContext items={day.sessions.map(s => s.id)} strategy={verticalListSortingStrategy}>
                   <ol className="list-none m-0 p-0 pb-2">
@@ -118,6 +131,7 @@ export const Outline = forwardRef<HTMLElement, Props>(function Outline({ days, c
                         s={s}
                         days={days}
                         here={currentSession?.id === s.id}
+                        flash={flashId === s.id}
                         currentSlide={currentSession?.id === s.id ? current!.slide : null}
                         menuOpen={menuFor === s.id}
                         onToggleMenu={() => setMenuFor(m => (m === s.id ? null : s.id))}
@@ -142,6 +156,7 @@ interface RowProps {
   s: OutlineSession
   days: OutlineDay[]
   here: boolean
+  flash: boolean
   currentSlide: number | null
   menuOpen: boolean
   onToggleMenu: () => void
@@ -151,7 +166,7 @@ interface RowProps {
   labels: OutlineLabels
 }
 
-function SessionRow({ s, days, here, currentSlide, menuOpen, onToggleMenu, onSelect, onMove, onRemove, labels }: RowProps) {
+function SessionRow({ s, days, here, flash, currentSlide, menuOpen, onToggleMenu, onSelect, onMove, onRemove, labels }: RowProps) {
   const movable = !!onMove && !isFixed(s.type)
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: s.id, disabled: !movable })
   const name = s.name || labels.untitled
@@ -176,7 +191,7 @@ function SessionRow({ s, days, here, currentSlide, menuOpen, onToggleMenu, onSel
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={`group relative ${here ? 'bg-fastr-light border-l-[3px] border-fastr-secondary' : 'border-l-[3px] border-transparent'} ${isDragging ? 'z-10 bg-white outline outline-1 outline-fastr-rule' : ''}`}
+      className={`group relative transition-colors duration-700 motion-reduce:transition-none ${flash ? 'bg-[#FFF4CC]' : here ? 'bg-fastr-light' : ''} ${here ? 'border-l-[3px] border-fastr-secondary' : 'border-l-[3px] border-transparent'} ${isDragging ? 'z-10 bg-white outline outline-1 outline-fastr-rule' : ''}`}
     >
       <div className="flex items-stretch">
         <span className="w-[13px] flex-shrink-0 flex items-center justify-center">

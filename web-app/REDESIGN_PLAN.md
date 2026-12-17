@@ -209,6 +209,8 @@ Done when switching Full/Short changes the slide count and minutes at once, and 
 
 Done when a module is added in 2 clicks, and a partial choice exports only the chosen slides.
 
+*Status, 17 December 2026:* built. "+ Add content" on each day opens the panel (search, modules in the deck's language with Add / Add short version / Choose slides, breaks and other slides). The new session goes after the selected one (or before the day's closing slides), is selected and highlighted, with Undo. "Choose slides" also in the session panel. Checked on a copy of the live data: a module added in 2 clicks (22 slides), 2 chosen parts export as 3 slides (with the module's opening slide), workspace and HTML export both 135 slides, French deck lists French names. The production build was also run on the live-data copy: server imports fixed (missing `.js`, would have stopped the live server).
+
 **2e. Header and deck check.**
 - Build `DeckHeader.tsx` (language, saved status, Lock, Export).
 - Deck-check items jump to their slide.

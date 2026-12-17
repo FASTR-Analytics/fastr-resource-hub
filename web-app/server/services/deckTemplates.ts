@@ -6,7 +6,7 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { matchCountry, countryName } from './countries'
+import { matchCountry, countryName } from './countries.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 
