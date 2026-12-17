@@ -907,15 +907,25 @@ function buildAgendaSlide(pptx: PptxGenJS, data: ParsedSlide): void {
   }
   const header = tbl[0]
   const body = tbl.slice(1)
-  const pages: string[][][] = []
-  let cur: string[][] = [], used = rowH(header, true)
-  const capH = () => spanH(ZONE.bodyRows)
-  for (const row of body) {
-    const h = rowH(row, false)
-    if (cur.length && used + h > capH() + 1e-6) { pages.push(cur); cur = []; used = rowH(header, true) }
-    cur.push(row); used += h
+  const paginate = (capH: number) => {
+    const out: string[][][] = []
+    let cur: string[][] = [], used = rowH(header, true)
+    for (const row of body) {
+      const h = rowH(row, false)
+      if (cur.length && used + h > capH + 1e-6) { out.push(cur); cur = []; used = rowH(header, true) }
+      cur.push(row); used += h
+    }
+    if (cur.length || !out.length) out.push(cur)
+    return out
   }
-  if (cur.length || !pages.length) pages.push(cur)
+  let pages = paginate(spanH(ZONE.bodyRows))
+  // A day that needs two slides is shared evenly between them, so the second
+  // is not left with two or three rows.
+  if (pages.length > 1) {
+    let lo = 0, hi = spanH(ZONE.bodyRows)
+    for (let k = 0; k < 30; k++) { const mid = (lo + hi) / 2; if (paginate(mid).length === pages.length) hi = mid; else lo = mid }
+    pages = paginate(hi)
+  }
   if (pages.length > 1) buildWarnings.push(`"${cleanMarkdownText(rawTitle).slice(0, 60)}": agenda continues over ${pages.length} slides`)
   const isBreak = (row: string[]) => /\b(break|lunch|pause|déjeuner|almoço|intervalo|café|coffee)\b/i.test(row.map(cleanMarkdownText).join(' '))
   pages.forEach((rows, k) => {
@@ -1036,7 +1046,14 @@ function buildTableSlide(pptx: PptxGenJS, data: ParsedSlide): void {
     text: c.text,
   }))
   ;(data.table || []).forEach((row, k) => items.push({ type: 'table_row', text: '', cells: row.map(c => cleanMarkdownText(c)), isHeader: k === 0 }))
-  const { pages, overflow } = flow(toFlowItems(items), COLS, ZONE.bodyRows, ZONE.bodyRows, textCols(TYPE.body))
+  let { pages, overflow } = flow(toFlowItems(items), COLS, ZONE.bodyRows, ZONE.bodyRows, textCols(TYPE.body))
+  // Over two or more slides: the smallest row budget that needs no more
+  // slides, so the rows are shared out and the last slide is not nearly empty.
+  for (let cap = ZONE.bodyRows - 1; pages.length > 1 && cap >= 1; cap--) {
+    const f = flow(toFlowItems(items), COLS, cap, cap, textCols(TYPE.body))
+    if (f.pages.length > pages.length || f.overflow) break
+    pages = f.pages
+  }
   if (pages.length > 1) buildWarnings.push(`"${title.slice(0, 60)}": too long for one slide; split over ${pages.length} slides`)
   if (overflow) buildWarnings.push(`"${title.slice(0, 60)}": one item is too long for a slide; shorten it`)
   const pics = data.images.filter(img => !isBackgroundImage(img)).map(img => resolveImagePath(img.path)).filter(Boolean) as string[]

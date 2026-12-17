@@ -9,7 +9,7 @@ Usage: python3 tools/measure_pptx_fill.py deck.pptx [--min 75] [--csv out.csv]
 Exit code 1 when a slide is under --min or the average is under --avg.
 Needs soffice, pdftoppm and ImageMagick (magick) on the PATH.
 """
-import argparse, csv, glob, os, subprocess, sys, tempfile
+import argparse, csv, glob, os, re, subprocess, sys, tempfile, zipfile
 
 # Content area: the grid's body rows (rows 3-12 of 12, margin 0.65 in), the
 # same area as web-app/server/services/pptxGrid.ts.
@@ -29,10 +29,16 @@ def measure(pptx, dpi=30):
                    capture_output=True, check=True)
     pdf = os.path.join(out, os.path.splitext(os.path.basename(pptx))[0] + '.pdf')
     subprocess.run(['pdftoppm', '-r', str(dpi), '-png', pdf, os.path.join(out, 'p')], check=True)
+    # Break slides (a large duration, centered on purpose) are not measured.
+    with zipfile.ZipFile(pptx) as z:
+        breaks = {int(re.search(r'(\d+)', n).group(1)) for n in z.namelist()
+                  if re.fullmatch(r'ppt/slides/slide\d+\.xml', n) and 'name="duration"' in z.read(n).decode('utf-8', 'ignore')}
     rows = []
     for i, f in enumerate(sorted(glob.glob(os.path.join(out, 'p-*.png'))), 1):
         w, h = map(int, magick(f, '-format', '%w %h', 'info:').split())
         edge = float(magick(f, '-format', f'%[fx:min(p{{3,{h // 2}}}.r,p{{3,{h // 2}}}.b)]', 'info:'))
+        if i in breaks:
+            continue
         if edge < 0.93:         # coloured slide (cover, section, break): not measured
             continue
         y0, y1 = int(h * TOP), int(h * BOTTOM)

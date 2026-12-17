@@ -313,6 +313,18 @@ Claire, 17 December 2026: slides need a proper grid and gutters so they do not l
 - Left edges and column widths line up across slides.
 - Claire reviews a contact sheet of each deck before and after.
 
+**Status, 17 December 2026.** Built and live on main (commits 70794ef to the "smaller text before a split" commit):
+- 12 x 12 grid, margin 0.65 in, running heads in the margins, GFF 2026 brand (Poppins 36/24/18 pt, Tone background, no lime), outlined screenshots. Cover, section, break and agenda slides on the grid.
+- Text steps down (18/16, 16/14, 14/13 pt) only when that keeps a slide whole; split agendas and tables share their rows evenly between slides.
+- The preview and PDF use the same look through `server/services/deckBrand.css`; `tools/overflow_map.json` re-measured.
+- Grid check (`tools/check_pptx_grid.py`) clean on Kenya, Niger and Mauritania.
+- Slides: Kenya 135, Niger 130, Mauritania 188 (old export 129, 117, 175).
+- Fill (white slides, breaks excluded): Kenya average 80%, Niger 75%, Mauritania 74% (Kenya was 69%).
+
+**Changed target.** The 85% fill target conflicts with the grid rule that empty space is left rather than content stretched. The emptiest slides now are short by design (quiz questions, one-sentence slides) or the "PLACEHOLDER" slides of sessions with no content. New done-when: no slide split leaves a near-empty second slide, and no content slide overflows, overlaps or leaves the grid.
+
+**Still open in 3c:** slide masters for the footer and slide number (so numbers update when slides are moved in PowerPoint); the Figma page fixes (Figma call limit).
+
 ### Phase 4: AI, export, Library, handouts (1 to 2 weeks)
 
 - **AI panel.**
