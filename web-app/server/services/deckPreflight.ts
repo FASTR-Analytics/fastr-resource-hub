@@ -1,6 +1,7 @@
 import { WorkshopConfig, getCustomSlides } from '../db/database.js'
 import {
   buildSessionMarkdownWithSources,
+  countRenderedSlides,
   findMissingImages,
   getOverflowFlags,
   hashLibrarySource,
@@ -85,11 +86,16 @@ export async function runPreflight(
       )
       if (!built) continue
 
-      const loc = { dayNumber: day, sessionName: session.session as string, sessionId: session._id as string | undefined, sessionIndex }
+      // Same session id rule as the slides endpoint, so a finding opens its slide.
+      const loc = { dayNumber: day, sessionName: session.session as string, sessionId: (session._id as string | undefined) || `day${day}-session${sessionIndex}`, sessionIndex }
 
-      for (const [slideIndex, chunk] of built.chunks.entries()) {
-        const where = { ...loc, slideIndex }
-        slideCount += 1
+      // slideIndex counts rendered slides: one source file can hold several.
+      let rendered = 0
+      for (const chunk of built.chunks) {
+        const where = { ...loc, slideIndex: rendered }
+        const n = countRenderedSlides(chunk.content)
+        rendered += n
+        slideCount += n
 
         if (PLACEHOLDER_RE.test(chunk.content)) {
           findings.push({ severity: 'error', code: 'placeholder', message: 'placeholder', ...where })

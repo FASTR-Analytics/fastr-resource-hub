@@ -16,6 +16,11 @@ interface Props {
   onExport: (format: 'pptx' | 'pdf' | 'html') => void
   onCheckDeck: () => void
   isBuilding: boolean
+  /** A deck-check finding to open; cleared with onJumped once shown. */
+  jumpTo?: { sessionId?: string; slideIndex?: number } | null
+  onJumped?: () => void
+  /** Opens New deck with this deck as the copy source. */
+  onCopyDeck: () => void
 }
 
 /** Where the reader is: a session, and a slide in it (-1 when it has none). */
@@ -28,7 +33,7 @@ const isTyping = (el: EventTarget | null) => {
   return !!n && (n.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName))
 }
 
-export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBuilding }: Props) {
+export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBuilding, jumpTo, onJumped, onCopyDeck }: Props) {
   const id = useWorkshopStore(s => s.currentWorkshopId)
   const config = useWorkshopStore(s => s.currentConfig)
   const ui = useWorkshopStore(s => s.contentLanguage)
@@ -107,6 +112,18 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const currentDay = session ? outline.find(d => d.day === session.day) : undefined
   const stopIndex = pos ? stops.findIndex(p => p.sessionId === pos.sessionId && p.slide === pos.slide) : -1
 
+  // Open the slide a deck-check finding points to.
+  useEffect(() => {
+    if (!jumpTo || loading) return
+    const target = sessions.find(s => s.id === jumpTo.sessionId)
+    if (target) {
+      const slide = target.slides.length ? Math.min(Math.max(jumpTo.slideIndex ?? 0, 0), target.slides.length - 1) : -1
+      setAddingTo(null)
+      setPos({ sessionId: target.id, slide })
+    }
+    onJumped?.()
+  }, [jumpTo, loading, sessions, onJumped])
+
   const go = useCallback((delta: number) => {
     const next = stops[stopIndex + delta]
     if (next) setPos(next)
@@ -142,6 +159,12 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
 
   const { showToast } = useToast()
   const locked = useWorkshopStore(s => !!s.workshops.find(w => w.id === s.currentWorkshopId)?.locked)
+  const toggleLock = () => {
+    if (!id) return
+    useWorkshopStore.getState().setWorkshopLocked(id, !locked)
+      .then(() => showToast(L(locked ? 'wsUnlocked' : 'wsLocked'), 'info'))
+      .catch((err: any) => showToast(err?.message || L('lockFailed'), 'error'))
+  }
   const undoAction = { label: L('wsUndo'), onClick: () => useWorkshopStore.getState().undo() }
   const quoted = (s: OutlineSession) => `\u201C${sessionName(s)}\u201D`
 
@@ -212,6 +235,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
         <div className="ml-auto flex items-center gap-2">
           <button type="button" onClick={onOpenBoard} className={`${HEAD_BTN} hover:bg-white/10`}>{L('wsEditAgenda')}</button>
           <button type="button" onClick={onCheckDeck} className={`${HEAD_BTN} hover:bg-white/10`}>{L('checkDeck')}</button>
+          <button type="button" aria-pressed={locked} onClick={toggleLock} className={`${HEAD_BTN} hover:bg-white/10`}>{L(locked ? 'unlock' : 'wsLock')}</button>
           <div className="relative">
             <button
               type="button"
@@ -236,6 +260,12 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
         </div>
       </header>
 
+      {locked && (
+        <div role="status" className="flex-shrink-0 flex items-center gap-3 px-6 py-2.5 bg-[#FEF3D6] border-b border-[#E9D3A0] text-body-sm text-[#5C4400]">
+          <span className="flex-1">{L('wsLockedNote')}</span>
+          <button type="button" onClick={onCopyDeck} className="min-h-[32px] px-3 rounded-md bg-fastr-primary text-white font-semibold hover:bg-fastr-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-secondary focus-visible:ring-offset-1">{L('wsCopyDeck')}</button>
+        </div>
+      )}
       <div className="flex-1 min-h-0 grid grid-cols-[340px_minmax(0,1fr)_300px]">
         {/* Outline */}
         <Outline

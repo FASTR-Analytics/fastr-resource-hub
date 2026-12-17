@@ -12,6 +12,8 @@ interface PreflightDialogProps {
   pendingFormat?: 'html' | 'pdf' | 'pptx' | null
   onExportAnyway?: () => void
   onClose: () => void
+  /** Opens the slide a finding is about; the dialog closes first. */
+  onGoTo?: (f: PreflightFinding) => void
 }
 
 /** Resolve a finding to human copy. message is a key; detail interpolates {x}. */
@@ -30,11 +32,15 @@ function findingText(f: PreflightFinding, lang: 'en' | 'fr' | 'pt'): string {
   return t(k, lang).replace('{x}', f.detail ?? '')
 }
 
-function Row({ finding }: { finding: PreflightFinding }) {
+function Row({ finding, onGoTo }: { finding: PreflightFinding; onGoTo?: (f: PreflightFinding) => void }) {
   const { contentLanguage } = useWorkshopStore()
   const isError = finding.severity === 'error'
+  const go = onGoTo && finding.sessionId ? () => onGoTo(finding) : undefined
+  const Tag = go ? 'button' : 'div'
   return (
-    <li className="flex items-start gap-2 py-1.5">
+    <li>
+    <Tag {...(go ? { type: 'button' as const, onClick: go } : {})}
+      className={`w-full text-left flex items-start gap-2 py-1.5 px-1 -mx-1 rounded ${go ? 'hover:bg-fastr-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-secondary' : ''}`}>
       {isError
         ? <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-red-500" />
         : <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0 text-amber-500" />}
@@ -44,14 +50,16 @@ function Row({ finding }: { finding: PreflightFinding }) {
           <div className="text-caption text-slate-500">
             {finding.dayNumber ? `${t('day', contentLanguage)} ${finding.dayNumber}` : ''}
             {finding.sessionName ? ` · ${finding.sessionName}` : ''}
+            {go && finding.slideIndex !== undefined ? ` · ${t('wsSlide', contentLanguage)} ${finding.slideIndex + 1}` : ''}
           </div>
         )}
       </div>
+    </Tag>
     </li>
   )
 }
 
-export function PreflightDialog({ result, loading, pendingFormat, onExportAnyway, onClose }: PreflightDialogProps) {
+export function PreflightDialog({ result, loading, pendingFormat, onExportAnyway, onClose, onGoTo }: PreflightDialogProps) {
   const { contentLanguage } = useWorkshopStore()
   const errors = result?.findings.filter(f => f.severity === 'error') ?? []
   const warnings = result?.findings.filter(f => f.severity === 'warning') ?? []
@@ -97,7 +105,7 @@ export function PreflightDialog({ result, loading, pendingFormat, onExportAnyway
                 <p className="text-caption text-slate-600 mb-2">{t('preflightFixBeforeExport', contentLanguage)}</p>
               )}
               <ul className="divide-y divide-slate-100">
-                {errors.map((f, i) => <Row key={`e${i}`} finding={f} />)}
+                {errors.map((f, i) => <Row key={`e${i}`} finding={f} onGoTo={onGoTo} />)}
               </ul>
             </div>
           )}
@@ -107,7 +115,7 @@ export function PreflightDialog({ result, loading, pendingFormat, onExportAnyway
                 {t('preflightWarningsLabel', contentLanguage)}
               </div>
               <ul className="divide-y divide-slate-100">
-                {warnings.map((f, i) => <Row key={`w${i}`} finding={f} />)}
+                {warnings.map((f, i) => <Row key={`w${i}`} finding={f} onGoTo={onGoTo} />)}
               </ul>
             </div>
           )}

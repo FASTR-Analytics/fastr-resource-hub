@@ -218,6 +218,8 @@ Done when a module is added in 2 clicks, and a partial choice exports only the c
 
 Done when every deck-check item opens its slide, and a locked deck cannot be changed but can be copied.
 
+*Status, 17 December 2026:* built. Header: Lock / Unlock next to Check deck and Export. A locked deck shows a note with "Copy this deck" (opens New deck with this deck as the copy source); outline menus, Add content and the panel fields are off. Deck-check items open their slide: the check now counts rendered slides and uses the workspace's session ids (Mauritania: 175 in both). Checked on a copy of the live data: three findings each opened a slide showing PLACEHOLDER; lock, copy and unlock worked. Phases 0 to 2d were pushed to main and deployed on 17 December 2026.
+
 ### Phase 3: editing slides (about 2 weeks)
 
 - Build `slideShape.ts` with the field rule and the round-trip test over all of `core_content/` and `core_content_fr/`.

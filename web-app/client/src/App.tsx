@@ -1068,6 +1068,8 @@ function App() {
   const [activeDragData, setActiveDragData] = useState<{ id: string; data: any } | null>(null)
   const [showNewDeck, setShowNewDeck] = useState(false)
   const [newDeckCopyFrom, setNewDeckCopyFrom] = useState<WorkshopInfo | null>(null)
+  // A deck-check finding to open in the workspace
+  const [jumpTo, setJumpTo] = useState<{ sessionId?: string; slideIndex?: number } | null>(null)
   const [showCreateWorkshop, setShowCreateWorkshop] = useState(false)
   const [exportJob, setExportJob] = useState<{ format: 'html' | 'pdf' | 'pptx'; startedAt: number; controller: AbortController } | null>(null)
   const currentLocked = !!workshops.find(w => w.id === currentWorkshopId)?.locked
@@ -2244,6 +2246,7 @@ function App() {
             if (fmt) doExport(fmt)
           }}
           onClose={() => setPreflight(null)}
+          onGoTo={(f) => { setPreflight(null); setShowBoard(false); setJumpTo({ sessionId: f.sessionId, slideIndex: f.slideIndex }) }}
         />
       )}
 
@@ -2261,6 +2264,14 @@ function App() {
           onExport={(f) => handleBuild(f)}
           onCheckDeck={handleCheckDeck}
           isBuilding={isBuilding}
+          jumpTo={jumpTo}
+          onJumped={() => setJumpTo(null)}
+          onCopyDeck={() => {
+            const deck = workshops.find(w => w.id === currentWorkshopId) || null
+            setAppMode('select')
+            setNewDeckCopyFrom(deck)
+            setShowNewDeck(true)
+          }}
         />
         {exportDialogs}
       </>

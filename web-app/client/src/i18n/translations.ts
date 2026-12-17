@@ -817,6 +817,11 @@ export const translations = {
     acNoMatch: 'No module or topic matches.',
     acAddedTo: 'added to day',
     spSaveChoice: 'Save choice',
+    wsLock: 'Lock',
+    wsLocked: 'Deck locked',
+    wsUnlocked: 'Deck unlocked',
+    wsLockedNote: 'This deck is locked and cannot be changed.',
+    wsCopyDeck: 'Copy this deck',
   },
   fr: {
     // Landing page
@@ -1631,6 +1636,11 @@ export const translations = {
     acNoMatch: 'Aucun module ni thème ne correspond.',
     acAddedTo: 'ajoutée au jour',
     spSaveChoice: 'Enregistrer le choix',
+    wsLock: 'Verrouiller',
+    wsLocked: 'Deck verrouillé',
+    wsUnlocked: 'Deck déverrouillé',
+    wsLockedNote: 'Ce deck est verrouillé et ne peut pas être modifié.',
+    wsCopyDeck: 'Copier ce deck',
   }
 } as const
 

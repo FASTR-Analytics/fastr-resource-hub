@@ -491,6 +491,10 @@ export interface PreflightFinding {
   message: string
   dayNumber?: number
   sessionName?: string
+  /** The workspace's session id and the slide's place in that session (rendered slides). */
+  sessionId?: string
+  sessionIndex?: number
+  slideIndex?: number
   detail?: string
 }
 export interface PreflightResult {
