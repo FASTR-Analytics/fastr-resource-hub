@@ -109,7 +109,7 @@ paginate: true
           </div>
           <button
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t('close', contentLanguage)}
             className="p-1.5 rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition-colors focus-ring"
           >
             <X className="w-4 h-4" />

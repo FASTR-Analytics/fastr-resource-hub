@@ -64,7 +64,7 @@ export function AIPanel({ locked, onClose }: { locked: boolean; onClose: () => v
         {messages.length === 0 ? (
           <div className="text-body-sm text-slate-700">
             <p className="m-0 mb-2">{L('wsAIIntro')}</p>
-            <ul className="m-0 pl-5 list-disc grid gap-1.5">
+            <ul className="m-0 p-0 list-none grid gap-2">
               {(['wsAIEx1', 'wsAIEx2', 'wsAIEx3'] as const).map(k => (
                 <li key={k}>
                   <button type="button" disabled={locked} onClick={() => { setInput(L(k)); inputRef.current?.focus() }}

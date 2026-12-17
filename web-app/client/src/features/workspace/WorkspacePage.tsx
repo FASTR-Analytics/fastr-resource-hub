@@ -37,7 +37,7 @@ interface Pos { sessionId: string; slide: number }
 // The editor and its drawing library load only when a diagram is opened.
 const DiagramEditor = lazy(() => import('../diagram/DiagramEditor').then(m => ({ default: m.DiagramEditor })))
 
-const HEAD_BTN = 'inline-flex items-center gap-1 min-h-[34px] px-3 rounded-md border border-white/70 text-body-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-secondary-light disabled:opacity-60'
+const HEAD_BTN = 'inline-flex items-center gap-1 whitespace-nowrap min-h-[34px] px-3 rounded-md border border-white/70 text-body-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-secondary-light disabled:opacity-60'
 
 const isTyping = (el: EventTarget | null) => {
   const n = el as HTMLElement | null
@@ -297,7 +297,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
 
   return (
     <div className="h-screen flex flex-col bg-fastr-light-warm">
-      <header className="h-[60px] flex-shrink-0 bg-fastr-primary-dark text-white flex items-center gap-5 px-6">
+      <header className="h-[60px] flex-shrink-0 bg-fastr-primary-dark text-white flex items-center gap-4 px-6">
         <button type="button" onClick={onBack} className="flex items-center gap-1 text-body-sm text-white/90 hover:text-white rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-secondary-light">
           <ChevronLeft className="w-4 h-4" aria-hidden />{L('navWorkshops')}
         </button>

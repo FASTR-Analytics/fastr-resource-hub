@@ -1,6 +1,8 @@
 import { ReactNode, useEffect, useRef, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
+import { useWorkshopStore } from '../../stores/workshop'
+import { t } from '../../i18n/translations'
 
 type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'
 
@@ -47,6 +49,7 @@ export function Modal({
   bodyClassName = '',
   children,
 }: ModalProps) {
+  const language = useWorkshopStore(s => s.contentLanguage)
   const dialogRef = useRef<HTMLDivElement>(null)
   const previouslyFocusedRef = useRef<HTMLElement | null>(null)
 
@@ -139,7 +142,7 @@ export function Modal({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close"
+                aria-label={t('close', language)}
                 className="flex-shrink-0 p-1.5 rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition-colors focus-ring"
               >
                 <X size={18} aria-hidden />

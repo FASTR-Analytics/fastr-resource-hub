@@ -1,5 +1,6 @@
 import { ReactNode } from 'react'
 import { TopBar } from './TopBar'
+import { t } from '../../i18n/translations'
 
 export type SidebarNavId = 'workshops' | 'library' | 'settings'
 
@@ -69,7 +70,7 @@ export function AppShell(props: AppShellProps) {
           })}
         </nav>
         <div className="ml-auto flex items-center gap-4">
-          <label className="sr-only" htmlFor="ui-language">Language</label>
+          <label className="sr-only" htmlFor="ui-language">{t('libLanguage', props.language)}</label>
           <select
             id="ui-language"
             value={props.language === 'pt' ? 'en' : props.language}

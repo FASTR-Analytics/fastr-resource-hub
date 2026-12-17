@@ -98,9 +98,9 @@ export function PreflightDialog({ result, loading, pendingFormat, onExportAnyway
         <div className="space-y-4">
           {errors.length > 0 && (
             <div>
-              <div className="text-caption font-semibold uppercase tracking-wide text-slate-500 mb-1">
+              <h3 className="m-0 mb-1 text-body-sm font-semibold text-fastr-ink">
                 {t('preflightErrorsLabel', contentLanguage)}
-              </div>
+              </h3>
               {pendingFormat && (
                 <p className="text-caption text-slate-600 mb-2">{t('preflightFixBeforeExport', contentLanguage)}</p>
               )}
@@ -111,9 +111,9 @@ export function PreflightDialog({ result, loading, pendingFormat, onExportAnyway
           )}
           {warnings.length > 0 && (
             <div>
-              <div className="text-caption font-semibold uppercase tracking-wide text-slate-500 mb-1">
+              <h3 className="m-0 mb-1 text-body-sm font-semibold text-fastr-ink">
                 {t('preflightWarningsLabel', contentLanguage)}
-              </div>
+              </h3>
               <ul className="divide-y divide-slate-100">
                 {warnings.map((f, i) => <Row key={`w${i}`} finding={f} onGoTo={onGoTo} />)}
               </ul>
