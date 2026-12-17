@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url'
 import imageSize from 'image-size'
 import JSZip from 'jszip'
 import { COLORS, getThemeSpec, mapFontForPptx, type ThemeSpec } from './themeTokens.js'
+import { ACCENT_BAR, BULLET_INDENT_PT, CELL_PAD, COL_GAP, COLS, MODULE, ROW_GAP, ROW_H, colX, flow, type FlowItem, type FlowSegment, FOOTER_RULE_Y, M, SLIDE_W, SPACE, TYPE, ZONE, bodySizeFor, cell, lineCount, pictureInColumns, planTextPicture, rowY, rowsFor, spanH, spanW, splitBlocks, textCols, textHeight, type Box, type TextBlock } from './pptxGrid.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Slide geometry unit helpers (from the FASTR platform's PPTX renderer,
@@ -46,14 +47,16 @@ const FONTS = {
   smallSize: 12,
 }
 
+// Older builders (tables, columns, agenda) still read these; they now match
+// the grid in ./pptxGrid.ts (margin 0.5 in, 12 columns).
 const LAYOUT = {
-  width: 13.33,
+  width: 13.333,
   height: 7.5,
-  marginLeft: 0.75,
-  marginRight: 0.75,
-  marginTop: 0.6,
-  contentWidth: 11.833,
-  contentLeft: 0.75,
+  marginLeft: M,
+  marginRight: M,
+  marginTop: M,
+  contentWidth: SLIDE_W - 2 * M,
+  contentLeft: M,
 }
 
 // Clean table borders (mirror the CSS): every cell gets only a hairline bottom
@@ -342,8 +345,10 @@ function parseMarkdown(content: string): ParsedSlide[] {
         continue
       }
 
-      slide.paragraphs.push(stripped)
-      slide.content.push({ type: 'paragraph', text: stripped })
+      const para = stripped.replace(/^>\s*/, '')   // blockquote marker
+      if (!para) continue
+      slide.paragraphs.push(para)
+      slide.content.push({ type: 'paragraph', text: para })
     }
 
     // Don't forget the last bullet if any
@@ -603,10 +608,12 @@ function isBackgroundImage(img: { alt: string; path: string; height?: number }):
 
 // Check if an image is a decorative icon (should be rendered centered)
 function isDecorativeIcon(img: { alt: string; path: string; height?: number }): boolean {
-  // Has explicit width or height in alt text (w:120, h:40, etc)
-  if (/[wh]:\d+/.test(img.alt)) return true
-  // In icons folder
+  // Icons folder, or a small explicit size (h:90 badge). Screenshots, charts
+  // and diagrams with a size in their alt text are pictures: the grid sizes them.
   if (/\/icons\//.test(img.path)) return true
+  const w = img.alt.match(/w:(\d+)(?!%)/), h = img.alt.match(/h:(\d+)/)
+  if (h && +h[1] <= 120) return true
+  if (w && !h && +w[1] <= 160) return true
   return false
 }
 
@@ -668,62 +675,36 @@ function getImageLayout(
 // SLIDE BUILDERS
 // ═══════════════════════════════════════════════════════════════════════════════
 
-// Vertical accent bar: deep-green, sits to the LEFT of the title, height matches
-// the wrapped title block. Width / gap mirror the CSS (.h2 border-left: 6px,
-// padding-left: 16px → 0.08" bar + 0.17" gap).
-const BAR_X = 0.5
-const BAR_W = 0.08
-const TITLE_X = 0.75            // bar + gap; also aligns with body's contentLeft
-const TITLE_W = 12.08           // contentWidth less the bar shift
-/** Draws the title with the active theme's accent treatment, returns the Y
- *  where body content should start. classic: vertical deep-green bar left of
- *  the title; fastr2026: tonal-green underline hugging the title; minimal:
- *  clean title (the accent lives in the kicker tick, see addChrome). */
+/** Title on the grid: columns 1-12, rows 2-3, same place on every white
+ *  slide. Returns the top of the body zone. classic: deep-green bar in the
+ *  margin left of the title; fastr2026: green underline under the title;
+ *  minimal: plain title (the accent is the kicker tick, see addChrome). */
 function addHeaderBar(slide: PptxGenJS.Slide, title: string): number {
   const clean = cleanMarkdownText(title)
-
-  // Title sits below the kicker chrome (~0.6"), giving it breathing room.
-  // h2 is 32pt Calibri Light over ~12" — line 1 holds ~58-62 chars; a too-low
-  // divisor over-counts lines and reserves a phantom blank line below the title.
-  const titleY = 0.82
-  const lineH = 0.55
-  const lineCount = Math.max(1, Math.ceil(clean.length / 58))
-  const titleH = lineCount * lineH
+  const box = cell(0, COLS, ZONE.titleRow, ZONE.titleRows)
+  const lines = lineCount(clean, TYPE.title, box.w, true)
+  const textH = (Math.min(lines, 2) * TYPE.title * 1.22) / 72
+  if (lines > 2) buildWarnings.push(`Title longer than two lines: "${clean.slice(0, 60)}"`)
 
   if (currentTheme.accent === 'bar') {
-    // Vertical accent bar (replaces the old horizontal lime rule).
     slide.addShape('rect', {
-      x: BAR_X, y: titleY, w: BAR_W, h: titleH,
-      fill: { color: COLORS.deepGreen },
-      line: { type: 'none' },
+      x: ACCENT_BAR.x, y: box.y, w: ACCENT_BAR.w, h: textH,
+      fill: { color: COLORS.deepGreen }, line: { type: 'none' }, objectName: 'title-accent',
     } as any)
   }
-
   slide.addText(clean, {
-    x: TITLE_X, y: titleY, w: TITLE_W, h: titleH,
-    fontSize: FONTS.h2Size,
-    fontFace: titleFace,
-    color: COLORS.deepGreen,
-    bold: true,
-    valign: 'top',
-  })
-
-  let contentY = titleY + titleH + 0.25
+    ...box, margin: 0, fontSize: TYPE.title, fontFace: titleFace,
+    color: COLORS.deepGreen, bold: true, valign: 'top', objectName: 'title',
+  } as any)
   if (currentTheme.accent === 'underline-green') {
-    // Tonal green underline hugging the title text (mirrors the CSS
-    // fit-content border-bottom). Width from the same char estimate the line
-    // count uses; last line for wrapped titles.
-    const lastLineChars = clean.length - (lineCount - 1) * 58 || 58
-    const ruleW = Math.min(Math.max(lastLineChars * 0.19, 1.2), TITLE_W)
+    const lastLine = lines > 1 ? clean.slice(Math.floor(clean.length / 2)) : clean
+    const ruleW = Math.min(Math.max((lastLine.length * 0.5 * TYPE.title) / 72, 1.2), box.w)
     slide.addShape('rect', {
-      x: TITLE_X, y: titleY + titleH + 0.04, w: ruleW, h: 0.035,
-      fill: { color: COLORS.green },
-      line: { type: 'none' },
+      x: box.x, y: box.y + textH + 0.04, w: ruleW, h: 0.035,
+      fill: { color: COLORS.green }, line: { type: 'none' }, objectName: 'title-accent',
     } as any)
-    contentY += 0.12
   }
-
-  return contentY  // content starts below the title block
+  return rowY(ZONE.bodyRow)
 }
 
 function addFooterBar(slide: PptxGenJS.Slide): void {
@@ -744,42 +725,43 @@ function addChrome(slide: PptxGenJS.Slide, data: ParsedSlide, pageNum: number): 
   const kick = kickMatch ? cleanMarkdownText(kickMatch[1]) : (header.includes('<span') ? '' : cleanMarkdownText(header))
   const loc = locMatch ? cleanMarkdownText(locMatch[1]) : ''
 
+  const chromeRow = (c: number, cs: number) => cell(c, cs, ZONE.chromeRow, 1)
   if (kick) {
-    let kickX = 0.5
     if (currentTheme.accent === 'kicker-only') {
-      // Minimal theme: the accent is a short lime tick before the kicker.
+      // Minimal theme: a short lime tick in the margin before the kicker.
       slide.addShape('rect', {
-        x: 0.5, y: 0.415, w: 0.26, h: 0.045,
-        fill: { color: COLORS.lime },
-        line: { type: 'none' },
+        x: M - 0.26 - 0.08, y: chromeRow(0, 1).y + chromeRow(0, 1).h / 2 - 0.022, w: 0.26, h: 0.045,
+        fill: { color: COLORS.lime }, line: { type: 'none' }, objectName: 'kicker-tick',
       } as any)
-      kickX = 0.86
     }
     slide.addText(kick.toUpperCase(), {
-      x: kickX, y: 0.28, w: 8, h: 0.32, fontSize: 10, fontFace: bodyFace,
-      color: COLORS.deepGreen, bold: true, charSpacing: 2, valign: 'middle',
-    })
+      ...chromeRow(0, 8), margin: 0, fontSize: TYPE.chrome, fontFace: bodyFace,
+      color: COLORS.deepGreen, bold: true, charSpacing: 2, valign: 'middle', objectName: 'kicker',
+    } as any)
   }
   if (loc) {
     slide.addText(loc.toUpperCase(), {
-      x: 5.33, y: 0.28, w: 7.5, h: 0.32, fontSize: 10, fontFace: bodyFace,
-      color: COLORS.ink3, bold: true, charSpacing: 2, align: 'right', valign: 'middle',
-    })
+      ...chromeRow(8, 4), margin: 0, fontSize: TYPE.chrome, fontFace: bodyFace,
+      color: COLORS.ink3, bold: true, charSpacing: 2, align: 'right', valign: 'middle', objectName: 'locator',
+    } as any)
   }
 
-  // Footer rule + text + page number.
-  slide.addShape('line', { x: 0.5, y: 7.04, w: 12.33, h: 0, line: { color: COLORS.rule, width: 0.75 } } as any)
+  // Footer: rule in the middle of the gap above the footer row, then text and page number.
+  slide.addShape('line', {
+    x: M, y: FOOTER_RULE_Y, w: SLIDE_W - 2 * M, h: 0,
+    line: { color: COLORS.rule, width: 0.75 }, objectName: 'footer-rule',
+  } as any)
   const footer = data.footer ? cleanMarkdownText(data.footer) : ''
   if (footer) {
     slide.addText(footer.toUpperCase(), {
-      x: 0.5, y: 7.1, w: 9, h: 0.3, fontSize: 9, fontFace: bodyFace,
-      color: COLORS.ink3, charSpacing: 1.5, valign: 'middle',
-    })
+      ...cell(0, 9, ZONE.footerRow, 1), margin: 0, fontSize: 9, fontFace: bodyFace,
+      color: COLORS.ink3, charSpacing: 1.5, valign: 'middle', objectName: 'footer',
+    } as any)
   }
   slide.addText(String(pageNum), {
-    x: 11.5, y: 7.1, w: 1.33, h: 0.3, fontSize: 9, fontFace: bodyFace,
-    color: COLORS.ink3, align: 'right', valign: 'middle',
-  })
+    ...cell(9, 3, ZONE.footerRow, 1), margin: 0, fontSize: 9, fontFace: bodyFace,
+    color: COLORS.ink3, align: 'right', valign: 'middle', objectName: 'page',
+  } as any)
 }
 
 function buildTitleSlide(pptx: PptxGenJS, data: ParsedSlide): void {
@@ -1096,852 +1078,444 @@ function buildAgendaSlide(pptx: PptxGenJS, data: ParsedSlide): void {
   addFooterBar(slide)
 }
 
-function buildTableSlide(pptx: PptxGenJS, data: ParsedSlide): void {
-  const slide = pptx.addSlide()
-  slide.background = { color: COLORS.white }
+// ── Column content: text blocks and table rows, drawn through the grid flow ──
 
-  const title = data.headers[0]?.text || 'Table'
-  let tableTop = addHeaderBar(slide, title)
+interface ColItem { type: 'bullet' | 'paragraph' | 'header' | 'table_row'; text: string; cells?: string[]; isHeader?: boolean }
 
-  // Check if there's paragraph content before the table - render it first
-  const hasTextContent = data.content.length > 0
-  if (hasTextContent) {
-    const textItems: PptxGenJS.TextProps[] = []
-    for (const item of data.content) {
-      if (item.type === 'header' && item.level) {
-        textItems.push({
-          text: cleanMarkdownText(item.text),
-          options: {
-            fontSize: FONTS.h3Size,
-            fontFace: bodyFace,
-            color: COLORS.darkGreen,
-            bold: true,
-            breakLine: true,
-            paraSpaceAfter: 6,
-          },
-        })
-      } else if (item.type === 'bullet') {
-        textItems.push({
-          text: cleanMarkdownText(item.text),
-          options: {
-            fontSize: FONTS.bodySize - 2,
-            fontFace: bodyFace,
-            color: COLORS.textDark,
-            bullet: true,
-            breakLine: true,
-            paraSpaceAfter: 4,
-          },
-        })
-      } else if (item.type === 'paragraph') {
-        const baseOptions = {
-          fontSize: FONTS.bodySize - 2,
-          fontFace: bodyFace,
-          color: COLORS.darkGray,
-          paraSpaceAfter: 6,
-        }
-        const runs = parseInlineFormatting(item.text, baseOptions)
-        textItems.push(...runs)
-      }
+// Reads a column (or slide body) written in markdown into items.
+function readColumnItems(content: string): ColItem[] {
+  const items: ColItem[] = []
+  let tableRow = 0
+  for (const line of content.split('\n')) {
+    const t = line.trim()
+    if (!t) { tableRow = 0; continue }
+    if (/^<\/?[\w]+[^>]*>$/.test(t) || t.startsWith('![') || t.startsWith('<img')) continue
+    if (t.startsWith('|') && t.endsWith('|')) {
+      if (/^\|[\s\-:|]+\|$/.test(t)) { tableRow++; continue }
+      items.push({ type: 'table_row', text: '', cells: t.replace(/^\||\|$/g, '').split('|').map(c => cleanMarkdownText(c.trim())), isHeader: tableRow === 0 })
+      tableRow++
+      continue
     }
+    tableRow = 0
+    const h = t.match(/^#{1,6}\s+(.+)$/) || t.match(/^\*\*([^*]+)\*\*$/)
+    if (h) { items.push({ type: 'header', text: cleanMarkdownText(h[1]) }); continue }
+    const b = t.match(/^(?:[-*•◦▪►▸‣⁃]|\d+\.)\s+(.+)$/)
+    if (b) { items.push({ type: 'bullet', text: b[1] }); continue }
+    items.push({ type: 'paragraph', text: t.replace(/^>\s*/, '') })
+  }
+  return items
+}
 
-    if (textItems.length > 0) {
-      // Estimate text height - roughly 0.3 inches per line
-      const estimatedTextHeight = Math.min(2, textItems.length * 0.25)
-      const textTop = tableTop
-      slide.addText(textItems, {
-        x: LAYOUT.contentLeft,
-        y: textTop,
-        w: LAYOUT.contentWidth,
-        h: estimatedTextHeight,
-        valign: 'top',
-        fit: 'shrink',
-      })
-      tableTop = textTop + estimatedTextHeight + 0.2
+function toFlowItems(items: ColItem[]): FlowItem<ColItem>[] {
+  return items.map(i => i.type === 'table_row'
+    ? { kind: 'row' as const, cells: i.cells || [], header: !!i.isHeader }
+    : { kind: 'text' as const, block: { kind: i.type as TextBlock['kind'], text: i.text }, src: i })
+}
+
+function colRuns(items: ColItem[], colors?: { text: string; header: string }): PptxGenJS.TextProps[] {
+  const textColor = colors?.text ?? COLORS.textDark
+  const headerColor = colors?.header ?? COLORS.darkGreen
+  const runs: PptxGenJS.TextProps[] = []
+  for (const i of items) {
+    if (i.type === 'header') {
+      runs.push({ text: cleanMarkdownText(i.text), options: { fontSize: TYPE.subhead, fontFace: bodyFace, color: headerColor, bold: true, breakLine: true, paraSpaceAfter: SPACE.header } })
+    } else if (i.type === 'bullet') {
+      const r = parseInlineFormatting(i.text, { fontSize: TYPE.body, fontFace: bodyFace, color: textColor, paraSpaceAfter: SPACE.bullet })
+      r[0].options = { ...r[0].options, bullet: { indent: BULLET_INDENT_PT } } as any
+      runs.push(...r)
+    } else {
+      runs.push(...parseInlineFormatting(i.text, { fontSize: TYPE.body, fontFace: bodyFace, color: textColor, paraSpaceAfter: SPACE.paragraph }))
     }
   }
+  return runs
+}
 
-  if (data.table && data.table.length > 0) {
-    const rows = data.table.length
-    const cols = data.table[0].length
-
-    const fontSize = cols > 4 ? FONTS.smallSize : FONTS.tableSize
-    const rowHeight = cols > 4 ? 0.3 : 0.35
-
-    const tableData: PptxGenJS.TableRow[] = data.table.map((row, rIdx) => {
-      return row.map((cell) => ({
-        text: cleanMarkdownText(cell),
+/** Draws one page of a flow at column c0 from row r0: text in `textColsN`
+ *  columns, tables across `cols`. Returns the row after the last segment. */
+function drawSegments(slide: PptxGenJS.Slide, segs: FlowSegment<ColItem>[], c0: number, cols: number, r0: number,
+  textColsN: number = cols, colors?: { text: string; header: string }): number {
+  let r = r0
+  for (const seg of segs) {
+    if (seg.kind === 'text') {
+      slide.addText(colRuns(seg.items.map(x => x.src), colors), {
+        ...cell(c0, Math.min(cols, textColsN), r, seg.rows), margin: 0, valign: 'top', objectName: 'body',
+      } as any)
+      r += seg.rows
+    } else {
+      const rows = [...(seg.header ? [seg.header] : []), ...seg.rows]
+      const tableRows = rows.map((row, k) => row.map(c => ({
+        text: c,
         options: {
-          fontSize,
-          fontFace: bodyFace,
-          color: rIdx === 0 ? COLORS.deepGreen : COLORS.ink,
-          bold: rIdx === 0,
-          border: rIdx === 0 ? TABLE_BORDER_HEADER : TABLE_BORDER,
+          fontSize: TYPE.small, fontFace: bodyFace,
+          color: k === 0 && seg.header ? COLORS.deepGreen : colors?.text ?? COLORS.ink,
+          bold: k === 0 && !!seg.header,
+          border: k === 0 && seg.header ? TABLE_BORDER_HEADER : TABLE_BORDER,
+          margin: [CELL_PAD.t, CELL_PAD.r, CELL_PAD.b, CELL_PAD.l],
+          valign: 'top',
         },
-      }))
-    })
-
-    slide.addTable(tableData, {
-      x: LAYOUT.contentLeft,
-      y: tableTop,
-      w: 12.3,
-      rowH: rowHeight,
-      border: TABLE_BORDER,
-    })
-
-    // Calculate where the table ends for positioning images below
-    const tableEndY = tableTop + (rows * rowHeight) + 0.3
-
-    // Add images below the table if present
-    const contentImages = data.images.filter(img => !isBackgroundImage(img))
-    if (contentImages.length > 0) {
-      const availableWidth = LAYOUT.contentWidth
-      const availableHeight = 7.0 - tableEndY - 0.3  // Leave margin at bottom
-
-      if (contentImages.length === 1) {
-        // Single image - center it
-        const imgPath = resolveImagePath(contentImages[0].path)
-        if (imgPath) {
-          const imgLayout = getImageLayout(imgPath, availableWidth, availableHeight, LAYOUT.contentLeft, tableEndY)
-          if (imgLayout) {
-            addSlideImage(slide,{ path: imgPath, x: imgLayout.x, y: imgLayout.y, w: imgLayout.w, h: imgLayout.h })
-          }
-        }
-      } else {
-        // Multiple images - arrange horizontally
-        const imgWidth = (availableWidth - (contentImages.length - 1) * 0.3) / contentImages.length
-        let imgX = LAYOUT.contentLeft
-
-        for (const img of contentImages) {
-          const imgPath = resolveImagePath(img.path)
-          if (imgPath) {
-            const imgLayout = getImageLayout(imgPath, imgWidth, availableHeight, imgX, tableEndY)
-            if (imgLayout) {
-              addSlideImage(slide,{ path: imgPath, x: imgLayout.x, y: imgLayout.y, w: imgLayout.w, h: imgLayout.h })
-            }
-            imgX += imgWidth + 0.3
-          }
-        }
-      }
+      }))) as any
+      const n = rows[0]?.length || 1
+      slide.addTable(tableRows, {
+        x: colX(c0), y: rowY(r), w: spanW(cols), colW: Array(n).fill(spanW(cols) / n),
+        rowH: seg.modules.map(m => m * MODULE), border: TABLE_BORDER, autoPage: false,
+      } as any)
+      r += seg.modules.reduce((a, b) => a + b, 0)
     }
   }
+  return r
+}
 
-  addFooterBar(slide)
+const hasTable = (items: ColItem[]) => items.some(i => i.type === 'table_row')
+
+function buildTableSlide(pptx: PptxGenJS, data: ParsedSlide): void {
+  const rawTitle = data.headers[0]?.text || 'Table'
+  const title = cleanMarkdownText(rawTitle)
+  // Body text first, then the table, flowed down the full width.
+  const items: ColItem[] = data.content.map(c => ({
+    type: (c.type === 'header' && c.level ? 'header' : c.type === 'bullet' ? 'bullet' : 'paragraph') as ColItem['type'],
+    text: c.text,
+  }))
+  ;(data.table || []).forEach((row, k) => items.push({ type: 'table_row', text: '', cells: row.map(c => cleanMarkdownText(c)), isHeader: k === 0 }))
+  const { pages, overflow } = flow(toFlowItems(items), COLS, ZONE.bodyRows, ZONE.bodyRows, textCols(TYPE.body))
+  if (pages.length > 1) buildWarnings.push(`"${title.slice(0, 60)}": too long for one slide; split over ${pages.length} slides`)
+  if (overflow) buildWarnings.push(`"${title.slice(0, 60)}": one item is too long for a slide; shorten it`)
+  const pics = data.images.filter(img => !isBackgroundImage(img)).map(img => resolveImagePath(img.path)).filter(Boolean) as string[]
+  ;(pages.length ? pages : [[]]).forEach((segs, k) => {
+    const slide = newWhiteSlide(pptx, pages.length > 1 ? `${rawTitle} (${k + 1}/${pages.length})` : rawTitle)
+    const r = drawSegments(slide, segs, 0, COLS, ZONE.bodyRow, textCols(TYPE.body))
+    // Pictures in the rows left on the last slide, in equal whole-column groups.
+    const left = ZONE.bodyRow + ZONE.bodyRows - r
+    if (k === pages.length - 1 && pics.length && left >= 2) {
+      const per = Math.floor(COLS / Math.min(4, pics.length))
+      pics.slice(0, 4).forEach((p, i) => {
+        const b = pictureInColumns(pictureAspect(p), i * per, per, rowY(r), spanH(left))
+        if (b) addPicture(slide, p, b)
+      })
+    }
+  })
 }
 
 function buildTwoColumnSlide(pptx: PptxGenJS, data: ParsedSlide): void {
-  const slide = pptx.addSlide()
-  slide.background = { color: COLORS.white }
+  const rawTitle = data.headers[0]?.text || ''
+  const title = cleanMarkdownText(rawTitle)
+  if (!data.columns) { newWhiteSlide(pptx, rawTitle); return }
 
-  const title = data.headers[0]?.text || ''
-  const titleBottom = title ? addHeaderBar(slide, title) : 1.6
+  // Intro text before the columns: on top, text width, whole rows.
+  const colDivIndex = data.raw.search(/<div\s+class="(?:columns|split|output-layout|panel-layout|columns-text-left|columns-image-right)/)
+  const intro = colDivIndex > 0 ? data.raw.substring(0, colDivIndex).split('\n').map(l => l.trim())
+    .filter(l => l && !/^(#|---|<|marp:|theme:|paginate:)/.test(l)).join(' ') : ''
+  const introRows = intro ? Math.min(3, rowsFor(textHeight([{ kind: 'paragraph', text: intro }], TYPE.body, spanW(textCols(TYPE.body))))) : 0
 
-  if (!data.columns) return
+  // Quote or note after the columns: small size, bottom rows.
+  const afterMatch = data.raw.match(/<\/div>\s*<\/div>\s*(?:<\/div>)?\s*\n+([\s\S]+?)(?:<!--|$)/)
+  const after = afterMatch ? afterMatch[1].split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('<'))
+    .map(l => l.replace(/^>\s*/, '')).filter(Boolean).join('\n') : ''
+  const isQuote = /> "|> \*"|> —/.test(data.raw)
+  const noteRows = after ? Math.min(3, rowsFor(textHeight([{ kind: 'paragraph', text: after }], TYPE.small, spanW(COLS)))) : 0
 
-  let contentTop = titleBottom
+  const r0 = ZONE.bodyRow + introRows
+  const rows = ZONE.bodyRows - introRows - noteRows
 
-  // --- Render content BEFORE the columns div (intro text) ---
-  // Find text in raw markdown that appears before the columns div
-  const colDivPattern = /<div\s+class="(?:columns|split|output-layout|panel-layout|columns-text-left|columns-image-right)/
-  const colDivIndex = data.raw.search(colDivPattern)
-  if (colDivIndex > 0) {
-    // Extract text between h2 heading and columns div
-    const beforeCols = data.raw.substring(0, colDivIndex)
-    const introLines: string[] = []
-    for (const line of beforeCols.split('\n')) {
-      const trimmed = line.trim()
-      if (!trimmed) continue
-      if (trimmed.startsWith('#')) continue
-      if (trimmed.startsWith('---')) continue
-      if (trimmed.startsWith('<!--')) continue
-      if (trimmed.startsWith('<')) continue
-      if (trimmed.startsWith('marp:') || trimmed.startsWith('theme:') || trimmed.startsWith('paginate:')) continue
-      introLines.push(trimmed)
-    }
-    if (introLines.length > 0) {
-      const introText = introLines.map(l => cleanMarkdownText(l)).join(' ')
-      const runs = parseInlineFormatting(introText, {
-        fontSize: FONTS.bodySize,
-        fontFace: bodyFace,
-        color: COLORS.textDark,
-      })
-      slide.addText(runs, {
-        x: LAYOUT.marginLeft, y: contentTop,
-        w: LAYOUT.contentWidth, h: 0.6,
-        valign: 'top',
-        paraSpaceAfter: 6,
-      })
-      contentTop += 0.65
-    }
-  }
-
-  // --- Render content AFTER the columns div (quotes, notes) ---
-  // Find text after the last </div> that closes the columns
-  const colsEndPattern = /<\/div>\s*<\/div>\s*(?:<\/div>)?\s*$/m
-  const afterColsMatch = data.raw.match(/<\/div>\s*<\/div>\s*(?:<\/div>)?\s*\n+([\s\S]+?)(?:<!--|$)/)
-  let afterColsText = ''
-  if (afterColsMatch) {
-    const afterLines: string[] = []
-    for (const line of afterColsMatch[1].split('\n')) {
-      let trimmed = line.trim()
-      if (!trimmed) continue
-      if (trimmed.startsWith('<')) continue
-      // Strip blockquote prefix
-      trimmed = trimmed.replace(/^>\s*/, '')
-      if (!trimmed) continue
-      afterLines.push(trimmed)
-    }
-    if (afterLines.length > 0) {
-      afterColsText = afterLines.map(l => cleanMarkdownText(l)).join('\n')
-    }
-  }
-
-  // Determine column widths based on layout class
-  // output-layout: 60/40 split (viz takes more space)
-  // columns-text-left: 60/40 split (text takes more space)
-  // columns-image-right: 40/60 split (image takes more space)
-  // default: 50/50 split
-  const isOutputLayout = data.raw.includes('class="output-layout"')
-  const isImageRight = data.raw.includes('class="columns-image-right"')
-  const isTextLeft = data.raw.includes('class="columns-text-left"')
-  const isSplitPanel = data.raw.includes('class="split-panel"')
-  const leftColWidth = isSplitPanel ? 6.9 : isOutputLayout ? 6.8 : isTextLeft ? 6.8 : isImageRight ? 4.5 : 5.5
-  const rightColStart = LAYOUT.marginLeft + leftColWidth + 0.5
-  const rightColWidth = LAYOUT.contentWidth - leftColWidth - 0.5
-
-  // Split panel: draw the deep-green feature panel bleeding to the right and
-  // bottom edges before rendering the (white) right-column content on top.
-  let panelTextX = rightColStart
-  let panelContentTop = contentTop
-  let panelWidth = rightColWidth
-  if (isSplitPanel) {
-    // Panel starts at 60% of the 1280px canvas (matches the CSS grid split) and
-    // bleeds to the right + bottom edges.
-    const panelX = pxToIn(SLIDE_W_PX * 0.6)
-    const panelY = Math.max(contentTop - 0.25, 1.05)
-    slide.addShape('rect', {
-      x: panelX, y: panelY, w: LAYOUT.width - panelX, h: LAYOUT.height - panelY,
-      fill: { color: COLORS.deepGreen },
-      line: { type: 'none' },
+  const decorate = (slide: PptxGenJS.Slide) => {
+    if (intro) slide.addText(parseInlineFormatting(intro, { fontSize: TYPE.body, fontFace: bodyFace, color: COLORS.textDark }), {
+      ...cell(0, textCols(TYPE.body), ZONE.bodyRow, introRows), margin: 0, valign: 'top', objectName: 'intro',
     } as any)
-    panelTextX = panelX + 0.5
-    panelContentTop = panelY + 0.5
-    panelWidth = LAYOUT.width - panelTextX - 0.4
+    if (after) slide.addText(parseInlineFormatting(after, {
+      fontSize: TYPE.small, fontFace: bodyFace, color: isQuote ? COLORS.darkGreen : COLORS.textDark, italic: isQuote,
+    }), { ...cell(0, COLS, r0 + rows, noteRows), margin: 0, valign: 'top', objectName: 'note' } as any)
   }
 
-  // Parse column content into text items (bullets, paragraphs, headers, table rows)
-  interface ColumnContent {
-    type: 'bullet' | 'paragraph' | 'header' | 'table_row'
-    text: string
-    level?: number
-    cells?: string[]
-    isHeader?: boolean
+  const readCol = (content: string) => {
+    const m = content.match(/!\[[^\]]*\]\(([^)]+)\)/)
+    return { img: m ? resolveImagePath(m[1].split(/\s/)[0]) : null, items: readColumnItems(content) }
   }
-  function parseColumnContent(content: string): ColumnContent[] {
-    const items: ColumnContent[] = []
-    const lines = content.split('\n')
-    let tableRowIndex = 0
-    for (const line of lines) {
-      const trimmed = line.trim()
-      if (!trimmed) { tableRowIndex = 0; continue }
-
-      // Skip HTML tags like <div>, </div>, <br/> etc
-      if (/^<\/?[\w]+[^>]*>$/.test(trimmed)) continue
-      if (trimmed === '<br/>' || trimmed === '<br>') continue
-
-      // Skip images
-      if (trimmed.startsWith('![')) continue
-      if (trimmed.startsWith('<img')) continue
-
-      // Table rows (pipe-delimited)
-      if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
-        // Skip separator line (|---|---|)
-        if (/^\|[\s\-:|]+\|$/.test(trimmed)) { tableRowIndex++; continue }
-        const cells = trimmed.replace(/^\||\|$/g, '').split('|').map(c => cleanMarkdownText(c.trim()))
-        items.push({ type: 'table_row', text: '', cells, isHeader: tableRowIndex === 0 })
-        tableRowIndex++
-        continue
-      }
-
-      tableRowIndex = 0
-
-      // Check for headers (### Header)
-      const headerMatch = trimmed.match(/^(#{1,6})\s+(.+)$/)
-      if (headerMatch) {
-        items.push({ type: 'header', text: cleanMarkdownText(headerMatch[2]), level: headerMatch[1].length })
-        continue
-      }
-
-      // Check for bold-only line (acts as sub-header)
-      const boldMatch = trimmed.match(/^\*\*(.+)\*\*$/)
-      if (boldMatch) {
-        items.push({ type: 'header', text: cleanMarkdownText(boldMatch[1]), level: 4 })
-        continue
-      }
-
-      // Check for bullets
-      const bulletMatch = trimmed.match(/^[-*•◦▪►▸‣⁃]\s+(.+)$/)
-      if (bulletMatch) {
-        items.push({ type: 'bullet', text: cleanMarkdownText(bulletMatch[1]) })
-        continue
-      }
-
-      // Check for numbered list
-      const numMatch = trimmed.match(/^\d+\.\s+(.+)$/)
-      if (numMatch) {
-        items.push({ type: 'bullet', text: cleanMarkdownText(numMatch[1]) })
-        continue
-      }
-
-      // Plain paragraph text
-      items.push({ type: 'paragraph', text: cleanMarkdownText(trimmed) })
-    }
-    return items
+  const left = readCol(data.columns.left)
+  const right = readCol(data.columns.right)
+  const fitsIn = (items: ColItem[], cols: number) => {
+    const f = flow(toFlowItems(items), cols, rows, rows)
+    return f.pages.length <= 1 && !f.overflow
   }
 
-  // Legacy function for backward compatibility
-  function parseColumnBullets(content: string): string[] {
-    return parseColumnContent(content)
-      .filter(item => item.type === 'bullet')
-      .map(item => item.text)
-  }
-
-  // Check for images
-  const leftHasImage = /!\[/.test(data.columns.left) || /<img/.test(data.columns.left)
-  const rightHasImage = /!\[/.test(data.columns.right) || /<img/.test(data.columns.right)
-
-  // Helper to render column content (bullets, paragraphs, headers, tables).
-  // opts overrides text/header colors (used by the split-panel right column,
-  // which is white text with lime headers over a deep-green panel).
-  function renderColumnContent(columnContent: string, x: number, y: number, w: number, opts?: { textColor?: string; headerColor?: string }): void {
-    const textColor = opts?.textColor ?? COLORS.textDark
-    const headerColor = opts?.headerColor ?? COLORS.darkGreen
-    const items = parseColumnContent(columnContent)
-    if (items.length === 0) return
-
-    // Separate table rows from other content
-    const tableRows: ColumnContent[] = []
-    const textItems: PptxGenJS.TextProps[] = []
-    let currentY = y
-
-    for (const item of items) {
-      if (item.type === 'table_row') {
-        tableRows.push(item)
-        continue
-      }
-
-      // If we accumulated table rows, render the table first
-      if (tableRows.length > 0) {
-        const tableData = tableRows.map(row => {
-          return (row.cells || []).map(cell => ({
-            text: cell,
-            options: {
-              fontSize: FONTS.tableSize,
-              fontFace: bodyFace,
-              color: row.isHeader ? COLORS.white : COLORS.textDark,
-              bold: row.isHeader,
-            } as PptxGenJS.TextPropsOptions,
-          }))
-        })
-        if (textItems.length > 0) {
-          slide.addText(textItems.splice(0), { x, y: currentY, w, h: 1.5, valign: 'top' })
-          currentY += 1.5
-        }
-        slide.addTable(tableData, {
-          x, y: currentY, w,
-          fontSize: FONTS.tableSize,
-          border: TABLE_BORDER,
-          colW: Array(tableData[0]?.length || 2).fill(w / (tableData[0]?.length || 2)),
-          rowH: 0.35,
-          autoPage: false,
-        })
-        currentY += (tableRows.length + 0.5) * 0.35
-        tableRows.length = 0
-      }
-
-      if (item.type === 'header') {
-        textItems.push({
-          text: item.text,
-          options: {
-            fontSize: item.level === 4 ? FONTS.bodySize : FONTS.h3Size,
-            fontFace: bodyFace,
-            color: headerColor,
-            bold: true,
-            breakLine: true,
-            paraSpaceAfter: 8,
-          },
-        })
-      } else if (item.type === 'bullet') {
-        textItems.push({
-          text: item.text,
-          options: {
-            fontSize: FONTS.bodySize,
-            fontFace: bodyFace,
-            color: textColor,
-            bullet: true,
-            breakLine: true,
-            paraSpaceAfter: 6,
-          },
-        })
-      } else if (item.type === 'paragraph') {
-        const baseOptions = {
-          fontSize: FONTS.bodySize,
-          fontFace: bodyFace,
-          color: textColor,
-          paraSpaceAfter: 10,
-        }
-        const runs = parseInlineFormatting(item.text, baseOptions)
-        textItems.push(...runs)
-      }
-    }
-
-    // Render any remaining table rows
-    if (tableRows.length > 0) {
-      if (textItems.length > 0) {
-        slide.addText(textItems.splice(0), { x, y: currentY, w, h: 1.5, valign: 'top' })
-        currentY += 1.5
-      }
-      const tableData = tableRows.map(row => {
-        return (row.cells || []).map(cell => ({
-          text: cell,
-          options: {
-            fontSize: FONTS.tableSize,
-            fontFace: bodyFace,
-            color: row.isHeader ? COLORS.white : COLORS.textDark,
-            bold: row.isHeader,
-          } as PptxGenJS.TextPropsOptions,
-        }))
+  // Columns that cannot sit side by side: each gets its own slide(s), one
+  // after the other (text is never shrunk).
+  const oneAfterOther = () => {
+    // Text only: the left column then the right, flowed through 6-column text
+    // columns, two to a slide.
+    if (!left.img && !right.img && !hasTable(left.items) && !hasTable(right.items)) {
+      const half = COLS / 2
+      // Every column uses the first slide's height, so the second column there
+      // stays clear of the note at the bottom.
+      const first = flow(toFlowItems(left.items.concat(right.items)), half, rows, ZONE.bodyRows, half, 2)
+      const chunks: FlowSegment<ColItem>[][] = first.pages
+      const slides: FlowSegment<ColItem>[][][] = []
+      for (let i = 0; i < chunks.length; i += 2) slides.push(chunks.slice(i, i + 2))
+      if (slides.length > 1) buildWarnings.push(`"${title.slice(0, 60)}": columns did not fit side by side; split over ${slides.length} slides`)
+      if (first.overflow) buildWarnings.push(`"${title.slice(0, 60)}": one item is too long for a slide; shorten it`)
+      slides.forEach((pair, k) => {
+        const slide = newWhiteSlide(pptx, slides.length > 1 ? `${rawTitle} (${k + 1}/${slides.length})` : rawTitle)
+        if (k === 0) decorate(slide)
+        pair.forEach((segs, j) => drawSegments(slide, segs, j * half, half, k === 0 ? r0 : ZONE.bodyRow))
       })
-      slide.addTable(tableData, {
-        x, y: currentY, w,
-        fontSize: FONTS.tableSize,
-        border: TABLE_BORDER,
-        colW: Array(tableData[0]?.length || 2).fill(w / (tableData[0]?.length || 2)),
-        rowH: 0.35,
-        autoPage: false,
-      })
-      currentY += (tableRows.length + 0.5) * 0.35
+      return
     }
-
-    // Render remaining text items
-    if (textItems.length > 0) {
-      slide.addText(textItems, {
-        x, y: currentY, w, h: 5,
-        valign: 'top',
-        fit: 'shrink',
-      })
+    const parts: Array<{ img?: string; segs?: FlowSegment<ColItem>[]; wide?: boolean }> = []
+    for (const c of [left, right]) {
+      if (c.img) { parts.push({ img: c.img }); continue }
+      const wide = hasTable(c.items)
+      const f = flow(toFlowItems(c.items), COLS, rows, ZONE.bodyRows, textCols(TYPE.body))
+      f.pages.forEach(segs => parts.push({ segs, wide }))
+      if (f.overflow) buildWarnings.push(`"${title.slice(0, 60)}": one item is too long for a slide; shorten it`)
     }
-  }
-
-  // Left column
-  if (leftHasImage) {
-    const imgMatch = data.columns.left.match(/!\[[^\]]*\]\(([^)]+)\)/)
-    if (imgMatch) {
-      const imgPath = resolveImagePath(imgMatch[1].split(/\s/)[0])
-      if (imgPath) {
-        const imgLayout = getImageLayout(imgPath, leftColWidth, 5, LAYOUT.marginLeft, contentTop)
-        if (imgLayout) {
-          addSlideImage(slide,{ path: imgPath, x: imgLayout.x, y: imgLayout.y, w: imgLayout.w, h: imgLayout.h })
-        } else {
-          addSlideImage(slide,{ path: imgPath, x: LAYOUT.marginLeft, y: contentTop, w: leftColWidth })
-        }
-      }
-    }
-  } else {
-    renderColumnContent(data.columns.left, LAYOUT.marginLeft, contentTop, leftColWidth)
-  }
-
-  // Right column
-  if (rightHasImage) {
-    const imgMatch = data.columns.right.match(/!\[[^\]]*\]\(([^)]+)\)/)
-    if (imgMatch) {
-      const imgPath = resolveImagePath(imgMatch[1].split(/\s/)[0])
-      if (imgPath) {
-        const imgLayout = getImageLayout(imgPath, rightColWidth, 5, rightColStart, contentTop)
-        if (imgLayout) {
-          addSlideImage(slide,{ path: imgPath, x: imgLayout.x, y: imgLayout.y, w: imgLayout.w, h: imgLayout.h })
-        } else {
-          addSlideImage(slide,{ path: imgPath, x: rightColStart, y: contentTop, w: rightColWidth })
-        }
-      }
-    }
-  } else if (isSplitPanel) {
-    // White text on the deep-green panel; bold/headers pick up lime.
-    renderColumnContent(data.columns.right, panelTextX, panelContentTop, panelWidth, {
-      textColor: COLORS.white, headerColor: COLORS.lime,
-    })
-  } else {
-    renderColumnContent(data.columns.right, rightColStart, contentTop, rightColWidth)
-  }
-
-  // --- Render after-columns content (quotes, notes, footnotes) ---
-  if (afterColsText) {
-    const isQuote = data.raw.includes('> "') || data.raw.includes('> *"') || data.raw.includes('> —')
-    const runs = parseInlineFormatting(afterColsText, {
-      fontSize: isQuote ? FONTS.smallSize + 2 : FONTS.bodySize - 2,
-      fontFace: bodyFace,
-      color: isQuote ? COLORS.darkGreen : COLORS.textDark,
-      italic: isQuote,
-    })
-    slide.addText(runs, {
-      x: LAYOUT.marginLeft,
-      y: 6.0,
-      w: LAYOUT.contentWidth,
-      h: 1.2,
-      valign: 'top',
+    buildWarnings.push(`"${title.slice(0, 60)}": columns did not fit side by side; split over ${parts.length} slides`)
+    parts.forEach((part, k) => {
+      const slide = newWhiteSlide(pptx, `${rawTitle} (${k + 1}/${parts.length})`)
+      if (k === 0) decorate(slide)
+      const top = k === 0 ? r0 : ZONE.bodyRow
+      const avail = k === 0 ? rows : ZONE.bodyRows
+      if (part.img) {
+        const p = pictureInColumns(pictureAspect(part.img), 0, COLS, rowY(top), spanH(avail), true)
+        if (p) addPicture(slide, part.img, p)
+      } else drawSegments(slide, part.segs!, 0, COLS, top, textCols(TYPE.body))
     })
   }
 
-  addFooterBar(slide)
-}
-
-function buildImageSlide(pptx: PptxGenJS, data: ParsedSlide): void {
-  const slide = pptx.addSlide()
-  slide.background = { color: COLORS.white }
-
-  const title = data.headers[0]?.text || ''
-  const imgTop = title ? addHeaderBar(slide, title) : 1.5
-
-  // Find the main image
-  let mainImgPath: string | null = null
-  for (const img of data.images) {
-    if (isIconImage(img)) continue
-    mainImgPath = resolveImagePath(img.path)
-    if (mainImgPath) break
+  const drawCol = (slide: PptxGenJS.Slide, c: typeof left, c0: number, cols: number, colors?: { text: string; header: string }) => {
+    if (c.img) {
+      const p = pictureInColumns(pictureAspect(c.img), c0, cols, rowY(r0), spanH(rows))
+      if (p) addPicture(slide, c.img, p)
+    } else {
+      const f = flow(toFlowItems(c.items), cols, rows, rows)
+      if (f.pages[0]) drawSegments(slide, f.pages[0], c0, cols, r0, cols, colors)
+    }
   }
 
-  if (!mainImgPath) {
-    addFooterBar(slide)
+  // Split panel: deep-green panel over columns 9-12, running to the right and
+  // bottom edges (a colour block may bleed), with its text on the grid inside.
+  if (data.raw.includes('class="split-panel"')) {
+    if ((!left.img && !fitsIn(left.items, 7)) || (!right.img && !fitsIn(right.items, 4))) { oneAfterOther(); return }
+    const slide = newWhiteSlide(pptx, rawTitle)
+    decorate(slide)
+    const px = colX(8) - COL_GAP / 2
+    const py = rowY(r0) - ROW_GAP / 2
+    slide.addShape('rect', { x: px, y: py, w: SLIDE_W - px, h: 7.5 - py, fill: { color: COLORS.deepGreen }, line: { type: 'none' }, objectName: 'panel' } as any)
+    drawCol(slide, left, 0, 7)
+    drawCol(slide, right, 8, 4, { text: COLORS.white, header: COLORS.lime })
     return
   }
 
-  // Get smart layout based on actual image dimensions
-  const hasTextContent = data.content.length > 0
-
-  if (hasTextContent) {
-    // Try to figure out optimal layout based on image aspect ratio
-    const imgLayout = getImageLayout(mainImgPath, 6.5, 5.2, 6.3, 1.5)
-    const isWideImage = imgLayout ? imgLayout.isLandscape && imgLayout.aspectRatio > 1.5 : false
-
-    if (isWideImage) {
-      // Wide image: stack vertically - text on top, image below
-      const textItems: PptxGenJS.TextProps[] = []
-      for (const item of data.content) {
-        if (item.type === 'header' && item.level) {
-          textItems.push({
-            text: cleanMarkdownText(item.text),
-            options: {
-              fontSize: FONTS.h3Size,
-              fontFace: bodyFace,
-              color: COLORS.darkGreen,
-              bold: true,
-              breakLine: true,
-              paraSpaceAfter: 6,
-            },
-          })
-        } else if (item.type === 'bullet') {
-          textItems.push({
-            text: cleanMarkdownText(item.text),
-            options: {
-              fontSize: FONTS.bodySize - 2,
-              fontFace: bodyFace,
-              color: COLORS.textDark,
-              bullet: true,
-              breakLine: true,
-              paraSpaceAfter: 4,
-            },
-          })
-        } else if (item.type === 'paragraph') {
-          const baseOptions = {
-            fontSize: FONTS.bodySize - 2,
-            fontFace: bodyFace,
-            color: COLORS.darkGray,
-            paraSpaceAfter: 6,
-          }
-          const runs = parseInlineFormatting(item.text, baseOptions)
-          textItems.push(...runs)
-        }
-      }
-
-      if (textItems.length > 0) {
-        slide.addText(textItems, {
-          x: LAYOUT.contentLeft,
-          y: imgTop,
-          w: LAYOUT.contentWidth,
-          h: 2,
-          valign: 'top',
-          fit: 'shrink',
-        })
-      }
-
-      // Wide image below text - calculate proper size
-      const wideLayout = getImageLayout(mainImgPath, 11, 3.8, 1.15, 3.5)
-      if (wideLayout) {
-        addSlideImage(slide,{ path: mainImgPath, x: wideLayout.x, y: wideLayout.y, w: wideLayout.w, h: wideLayout.h })
-      } else {
-        addSlideImage(slide,{ path: mainImgPath, x: 1.15, y: 3.5, w: 11 })
-      }
-    } else {
-      // Normal/tall image: side by side - text left, image right
-      const textItems: PptxGenJS.TextProps[] = []
-      for (const item of data.content) {
-        if (item.type === 'header' && item.level) {
-          textItems.push({
-            text: cleanMarkdownText(item.text),
-            options: {
-              fontSize: FONTS.h3Size,
-              fontFace: bodyFace,
-              color: COLORS.darkGreen,
-              bold: true,
-              breakLine: true,
-              paraSpaceAfter: 10,
-            },
-          })
-        } else if (item.type === 'bullet') {
-          textItems.push({
-            text: cleanMarkdownText(item.text),
-            options: {
-              fontSize: FONTS.bodySize,
-              fontFace: bodyFace,
-              color: COLORS.textDark,
-              bullet: true,
-              breakLine: true,
-              paraSpaceAfter: 8,
-            },
-          })
-        } else if (item.type === 'paragraph') {
-          const baseOptions = {
-            fontSize: FONTS.bodySize,
-            fontFace: bodyFace,
-            color: COLORS.darkGray,
-            paraSpaceAfter: 14,
-          }
-          const runs = parseInlineFormatting(item.text, baseOptions)
-          textItems.push(...runs)
-        }
-      }
-
-      if (textItems.length > 0) {
-        slide.addText(textItems, {
-          x: LAYOUT.contentLeft,
-          y: imgTop,
-          w: 5.5,
-          h: 5.5,
-          valign: 'top',
-          fit: 'shrink',
-        })
-      }
-
-      // Image on right - smart sized
-      if (imgLayout) {
-        addSlideImage(slide,{ path: mainImgPath, x: imgLayout.x, y: imgLayout.y, w: imgLayout.w, h: imgLayout.h })
-      } else {
-        addSlideImage(slide,{ path: mainImgPath, x: 6.3, y: 1.6, w: 6.5 })
-      }
+  // One picture and one text column: the picture gets the most columns (5 to 8)
+  // that still let the text fit.
+  if (!!left.img !== !!right.img) {
+    const pic = left.img ? left : right
+    const txt = left.img ? right : left
+    const aspect = pictureAspect(pic.img!)
+    let best: { p: number; area: number } | null = null
+    for (const p of [5, 6, 7, 8]) {
+      if (!fitsIn(txt.items, COLS - p)) continue
+      const b = pictureInColumns(aspect, 0, p, rowY(r0), spanH(rows))
+      const area = b ? b.w * b.h : 0
+      if (!best || area > best.area) best = { p, area }
     }
-  } else {
-    // No text - center the image with smart sizing
-    const centerLayout = getImageLayout(mainImgPath, 11, 5.5, 1.15, 1.5)
-    if (centerLayout) {
-      addSlideImage(slide,{ path: mainImgPath, x: centerLayout.x, y: centerLayout.y, w: centerLayout.w, h: centerLayout.h })
-    } else {
-      addSlideImage(slide,{ path: mainImgPath, x: 1.5, y: 1.6, w: 10 })
-    }
+    if (!best) { oneAfterOther(); return }
+    const slide = newWhiteSlide(pptx, rawTitle)
+    decorate(slide)
+    const p = best.p
+    drawCol(slide, pic, left.img ? 0 : COLS - p, p)
+    drawCol(slide, txt, left.img ? p : 0, COLS - p)
+    return
   }
 
-  addFooterBar(slide)
+  // Two text columns (7/5 for the wider-text layout), or two pictures.
+  const lc = data.raw.includes('class="columns-text-left"') ? 7 : 6
+  const rc = COLS - lc
+  if ((!left.img && !fitsIn(left.items, lc)) || (!right.img && !fitsIn(right.items, rc))) { oneAfterOther(); return }
+  const slide = newWhiteSlide(pptx, rawTitle)
+  decorate(slide)
+  drawCol(slide, left, 0, lc)
+  drawCol(slide, right, lc, rc)
+}
+
+function buildImageSlide(pptx: PptxGenJS, data: ParsedSlide): void {
+  const img = data.images.find(i => !isIconImage(i))
+  layoutBody(pptx, data, img ? resolveImagePath(img.path) : null)
+}
+
+type Block = TextBlock & { src: ParsedSlide['content'][number] }
+
+// Body text as blocks, for measuring.
+function textBlocks(data: ParsedSlide): Block[] {
+  return data.content.map(c => ({
+    kind: (c.type === 'header' && c.level ? 'header' : c.type === 'bullet' ? 'bullet' : 'paragraph') as TextBlock['kind'],
+    text: c.text.includes('**') ? c.text : cleanMarkdownText(c.text),
+    src: c,
+  }))
+}
+
+// Text runs at one body size. Subheads use the subhead size.
+function textRuns(items: ParsedSlide['content'], body: number): PptxGenJS.TextProps[] {
+  const runs: PptxGenJS.TextProps[] = []
+  for (const item of items) {
+    if (item.type === 'header' && item.level) {
+      runs.push({
+        text: cleanMarkdownText(item.text),
+        options: {
+          fontSize: TYPE.subhead, fontFace: bodyFace, color: COLORS.darkGreen,
+          bold: true, breakLine: true, paraSpaceAfter: SPACE.header,
+        },
+      })
+    } else if (item.type === 'bullet') {
+      runs.push({
+        text: cleanMarkdownText(item.text),
+        options: {
+          fontSize: body, fontFace: bodyFace, color: COLORS.textDark,
+          bullet: { indent: BULLET_INDENT_PT }, breakLine: true, paraSpaceAfter: SPACE.bullet,
+        },
+      })
+    } else {
+      runs.push(...parseInlineFormatting(item.text, {
+        fontSize: body, fontFace: bodyFace, color: COLORS.darkGray, paraSpaceAfter: SPACE.paragraph,
+      }))
+    }
+  }
+  return runs
+}
+
+function pictureAspect(imgPath: string): number {
+  try {
+    const d = imageSize(imgPath)
+    if (d.width && d.height) return d.width / d.height
+  } catch { /* fall through */ }
+  return 16 / 9
+}
+
+function addBodyText(slide: PptxGenJS.Slide, items: ParsedSlide['content'], body: number, box: Box,
+  align?: 'center'): void {
+  slide.addText(textRuns(items, body), {
+    ...box, margin: 0, valign: 'top', align, objectName: 'body',
+  } as any)
+}
+
+function addPicture(slide: PptxGenJS.Slide, imgPath: string, b: Box): void {
+  addSlideImage(slide, { path: imgPath, x: b.x, y: b.y, w: b.w, h: b.h, objectName: 'picture' } as any)
+}
+
+function newWhiteSlide(pptx: PptxGenJS, title: string): PptxGenJS.Slide {
+  const slide = pptx.addSlide()
+  slide.background = { color: COLORS.white }
+  if (title) addHeaderBar(slide, title)
+  return slide
+}
+
+/** Builds one white slide (or more, when the text needs splitting) with the
+ *  body on the grid: text at a fixed size and at most one picture, in whole
+ *  columns, starting at row `r0` (the body row, or lower under an icon). */
+function layoutBody(pptx: PptxGenJS, data: ParsedSlide, imgPath: string | null,
+  opts: { first?: PptxGenJS.Slide; r0?: number; centerText?: boolean } = {}): void {
+  const rawTitle = data.headers[0]?.text || ''
+  const title = cleanMarkdownText(rawTitle)
+  const first = opts.first ?? newWhiteSlide(pptx, rawTitle)
+  const r0 = opts.r0 ?? ZONE.bodyRow
+  const rows = ZONE.bodyRow + ZONE.bodyRows - r0
+  const blocks = textBlocks(data)
+
+  if (imgPath && blocks.length) {
+    const aspect = pictureAspect(imgPath)
+    const plan = planTextPicture(blocks, aspect)
+    if (plan.fits && r0 === ZONE.bodyRow) {
+      addBodyText(first, data.content, TYPE.body, plan.text)
+      addPicture(first, imgPath, plan.picture)
+      return
+    }
+    // Too much text to sit with the picture: the picture gets this slide and
+    // the text follows on the next ones.
+    const pic = pictureInColumns(aspect, 0, COLS, rowY(r0), spanH(rows), true)
+    if (pic) addPicture(first, imgPath, pic)
+    buildWarnings.push(`"${title.slice(0, 60)}": text and picture did not fit on one slide; the text continues on the next slide`)
+    placeText(pptx, blocks, ZONE.bodyRow, ZONE.bodyRows, null, rawTitle, 2)
+    return
+  }
+  if (imgPath) {
+    const pic = pictureInColumns(pictureAspect(imgPath), 0, COLS, rowY(r0), spanH(rows), true)
+    if (pic) addPicture(first, imgPath, pic)
+    return
+  }
+  if (blocks.length) placeText(pptx, blocks, r0, rows, first, rawTitle, 1, opts.centerText)
+}
+
+// Text alone. One column of at most 75 characters a line when it fits; when it
+// does not, two 6-column text columns on the same slide (a bigger module);
+// only when two columns are full does it go on to more slides. Text is never
+// shrunk. With `slide` given, the first part goes there; later slides repeat
+// the title with "(n/total)".
+function placeText(pptx: PptxGenJS, blocks: Block[], r0: number, rows: number,
+  slide: PptxGenJS.Slide | null, rawTitle: string, startPage: number, centerText?: boolean): void {
+  const title = cleanMarkdownText(rawTitle)
+  const size = bodySizeFor(blocks)
+  const cols = textCols(size)
+  const single = splitBlocks(blocks, size, cols, rows) as Block[][]
+
+  // Each slide holds one column, or two half-width columns.
+  let slides: Block[][][]
+  if (single.length === 1) slides = [[single[0]]]
+  else {
+    const half = COLS / 2
+    const chunks = splitBlocks(blocks, size, half, rows) as Block[][]
+    slides = []
+    for (let i = 0; i < chunks.length; i += 2) slides.push(chunks.slice(i, i + 2))
+  }
+  const total = slides.length + startPage - 1
+  if (slides.length > 1 && startPage === 1) {
+    buildWarnings.push(`"${title.slice(0, 60)}": text too long for one slide; split over ${slides.length} slides`)
+  }
+  slides.forEach((parts, k) => {
+    const onFirst = k === 0 && slide !== null
+    const target = onFirst ? slide! : newWhiteSlide(pptx, total > 1 ? `${rawTitle} (${startPage + k}/${total})` : rawTitle)
+    const top = onFirst ? r0 : ZONE.bodyRow
+    const avail = onFirst ? rows : ZONE.bodyRows
+    const w = parts.length === 1 && single.length === 1 ? cols : COLS / 2
+    parts.forEach((part, j) => {
+      const h = textHeight(part, size, spanW(w))
+      if (h > spanH(avail) + 1e-6) buildWarnings.push(`"${title.slice(0, 60)}": one paragraph is too long for a slide; shorten it`)
+      addBodyText(target, part.map(b => b.src), size, cell(j * (COLS / 2), w, top, Math.min(avail, rowsFor(h))),
+        centerText ? 'center' : undefined)
+    })
+  })
 }
 
 function buildContentSlide(pptx: PptxGenJS, data: ParsedSlide): void {
-  const slide = pptx.addSlide()
-  slide.background = { color: COLORS.white }
-
-  const title = data.headers[0]?.text || ''
-  const titleBottom = title ? addHeaderBar(slide, title) : 1.5
-
-  // Separate decorative icons from content images
+  const first = newWhiteSlide(pptx, data.headers[0]?.text || '')
   const decorativeIcon = data.images.find(img => !isBackgroundImage(img) && isDecorativeIcon(img))
   const contentImages = data.images.filter(img => !isBackgroundImage(img) && !isDecorativeIcon(img))
-  const hasContentImage = contentImages.length > 0
-
-  // Calculate layout based on what we have
-  let contentWidth = LAYOUT.contentWidth
-  let contentTop = titleBottom
+  let r0: number = ZONE.bodyRow
   let iconRendered = false
 
-  // If we have a decorative icon, render it below the title
+  // A small icon or badge: whole rows high, on the first column under the title
+  // (centred when it is alone on the slide).
   if (decorativeIcon) {
     const iconPath = resolveImagePath(decorativeIcon.path)
     if (iconPath) {
-      // Extract width or height from alt text (w:120, h:40, etc)
-      const widthMatch = decorativeIcon.alt.match(/w:(\d+)/)
-      const heightMatch = decorativeIcon.alt.match(/h:(\d+)/)
-
-      // Convert pixels to inches (96 dpi)
-      const iconWidth = widthMatch ? parseInt(widthMatch[1]) / 96 : undefined
-      const iconHeight = heightMatch ? parseInt(heightMatch[1]) / 96 : undefined
-
-      // Check if slide has text content - if so, left-align icon with text
-      const hasTextContent = data.content.length > 0
-
-      // Build image options - only set dimensions that are specified to maintain
-      // aspect ratio. Anchor below the actual title (titleBottom), not a fixed Y,
-      // so 2-line titles don't overlap the icon.
-      const imgOpts: any = { path: iconPath, y: titleBottom }
-
-      // Determine icon size. When only one of w/h is set, pptxgenjs defaults
-      // the missing dimension to 1.0" — fine for square icons but disastrous
-      // for landscape diagrams (e.g. 1100×250 SVGs render as 10.42 × 1.0
-      // instead of 10.42 × 2.37). Read the natural aspect and fill in the
-      // missing dimension so the image keeps its proportions.
-      let iconSize = 1.0  // default
-      if (iconWidth && iconHeight) {
-        imgOpts.w = iconWidth
-        imgOpts.h = iconHeight
-        iconSize = iconHeight
-      } else if (iconWidth || iconHeight) {
-        let aspect: number | null = null
-        try {
-          const dim = imageSize(iconPath)
-          if (dim.width && dim.height) aspect = dim.width / dim.height
-        } catch { /* keep aspect=null; fall back to pptxgenjs default */ }
-        if (iconWidth) {
-          imgOpts.w = iconWidth
-          imgOpts.h = aspect ? iconWidth / aspect : undefined
-          iconSize = imgOpts.h ?? iconWidth
-        } else {
-          imgOpts.h = iconHeight
-          imgOpts.w = aspect ? iconHeight! * aspect : undefined
-          iconSize = iconHeight!
-        }
-      } else {
-        imgOpts.w = 1.0
-      }
-
-      // Position: left-aligned with text if there's content, otherwise centered
-      if (hasTextContent) {
-        imgOpts.x = LAYOUT.contentLeft
-      } else {
-        imgOpts.x = (LAYOUT.width - (iconWidth || iconHeight || 1.0)) / 2
-      }
-
-      contentTop = titleBottom + iconSize + 0.3
-      addSlideImage(slide,imgOpts)
+      const aspect = pictureAspect(iconPath)
+      const hm = decorativeIcon.alt.match(/h:(\d+)/)
+      const wm = decorativeIcon.alt.match(/w:(\d+)/)
+      const wanted = hm ? +hm[1] / 96 : wm ? (+wm[1] / 96) / aspect : 1.0
+      const alone = data.content.length === 0 && contentImages.length === 0
+      const rows = alone ? 4 : Math.min(3, rowsFor(wanted))
+      const h = spanH(rows)
+      const w = h * aspect
+      const x = alone ? (SLIDE_W - w) / 2 : M
+      addSlideImage(first, { path: iconPath, x, y: rowY(r0), w, h, objectName: 'icon' } as any)
+      r0 += rows
       iconRendered = true
     }
   }
 
-  // Check if content image is wide - if so, use vertical layout instead of side-by-side
-  let useVerticalLayout = false
-  let contentImagePath: string | null = null
-  let contentImageLayout: ImageLayout | null = null
-
-  if (hasContentImage) {
-    for (const img of contentImages) {
-      contentImagePath = resolveImagePath(img.path)
-      if (contentImagePath) {
-        contentImageLayout = getImageLayout(contentImagePath, 11, 4, 1, 1)
-        // Use vertical layout if image is wide (aspect ratio > 1.5)
-        if (contentImageLayout && contentImageLayout.aspectRatio > 1.5) {
-          useVerticalLayout = true
-        }
-        break
-      }
-    }
-    // Only narrow content width for side-by-side layout
-    if (!useVerticalLayout) {
-      contentWidth = 6
-    }
+  let imgPath: string | null = null
+  for (const img of contentImages) {
+    imgPath = resolveImagePath(img.path)
+    if (imgPath) break
   }
-
-  // Build content text
-  const textItems: PptxGenJS.TextProps[] = []
-
-  for (const item of data.content) {
-    if (item.type === 'header' && item.level) {
-      textItems.push({
-        text: cleanMarkdownText(item.text),
-        options: {
-          fontSize: FONTS.h3Size,
-          fontFace: bodyFace,
-          color: COLORS.darkGreen,
-          bold: true,
-          breakLine: true,
-          paraSpaceAfter: 10,
-        },
-      })
-    } else if (item.type === 'bullet') {
-      textItems.push({
-        text: cleanMarkdownText(item.text),
-        options: {
-          fontSize: FONTS.bodySize,
-          fontFace: bodyFace,
-          color: COLORS.textDark,
-          bullet: true,
-          breakLine: true,
-          paraSpaceAfter: 8,
-        },
-      })
-    } else if (item.type === 'paragraph') {
-      // Parse inline bold formatting
-      const baseOptions = {
-        fontSize: FONTS.bodySize,
-        fontFace: bodyFace,
-        color: COLORS.darkGray,
-        paraSpaceAfter: 14,
-      }
-      const runs = parseInlineFormatting(item.text, baseOptions)
-      textItems.push(...runs)
-    }
-  }
-
-  if (textItems.length > 0) {
-    // Only center text if we have an icon AND very minimal content (1-2 simple paragraphs, no bullets/headers)
-    const hasBullets = data.bullets.length > 0 || data.content.some(c => c.type === 'bullet' || c.type === 'header')
-    const hasMultipleParagraphs = data.paragraphs.length > 2
-    const hasInlineBold = data.paragraphs.some(p => /\*\*[^*]+\*\*/.test(p))
-    const shouldCenter = iconRendered && !hasContentImage && !hasBullets && !hasMultipleParagraphs && !hasInlineBold
-    const textAlign = shouldCenter ? 'center' : undefined
-
-    // Calculate text height based on layout
-    let textHeight = 5.5 - (contentTop - 1.5)
-    if (useVerticalLayout && contentImageLayout) {
-      // For vertical layout, limit text height to leave room for image below
-      textHeight = Math.min(2.5, textHeight)
-    }
-
-    slide.addText(textItems, {
-      x: LAYOUT.contentLeft,
-      y: contentTop,
-      w: contentWidth,
-      h: textHeight,
-      valign: 'top',
-      align: textAlign,
-      fit: 'shrink',
-    })
-  }
-
-  // Add content image if present (not decorative icons) - smart sized based on actual dimensions
-  if (hasContentImage && contentImagePath) {
-    if (useVerticalLayout && contentImageLayout) {
-      // Vertical layout: image below text, centered, using full width
-      const imgLayout = getImageLayout(contentImagePath, 11, 3.5, 1.15, 3.8)
-      if (imgLayout) {
-        addSlideImage(slide,{ path: contentImagePath, x: imgLayout.x, y: imgLayout.y, w: imgLayout.w, h: imgLayout.h })
-      } else {
-        addSlideImage(slide,{ path: contentImagePath, x: 1.15, y: 3.8, w: 11 })
-      }
-    } else {
-      // Side-by-side layout: image on right
-      const imgLayout = getImageLayout(contentImagePath, 6, 5, 6.5, 1.6)
-      if (imgLayout) {
-        addSlideImage(slide,{ path: contentImagePath, x: imgLayout.x, y: imgLayout.y, w: imgLayout.w, h: imgLayout.h })
-      } else {
-        addSlideImage(slide,{ path: contentImagePath, x: 6.5, y: 1.8, w: 6 })
-      }
-    }
-  }
-
-  addFooterBar(slide)
+  const onlyShortParagraphs = data.content.every(c => c.type === 'paragraph') && data.paragraphs.length <= 2
+  layoutBody(pptx, data, imgPath, { first, r0, centerText: iconRendered && !imgPath && onlyShortParagraphs })
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -1992,18 +1566,18 @@ export async function generatePPTX(
     typeCounts[slideType] = (typeCounts[slideType] || 0) + 1
 
     try {
+      const before = ((pptx as any).slides as PptxGenJS.Slide[]).length
       builders[slideType](pptx, slides[i])
+      const made = ((pptx as any).slides as PptxGenJS.Slide[]).slice(before)
 
-      const pptxSlides = (pptx as any).slides as PptxGenJS.Slide[]
-      const currentSlide = pptxSlides[pptxSlides.length - 1]
-
-      // Slide chrome (kicker · locator · footer · page number); content slides only.
+      // Slide chrome (kicker · locator · footer · page number) on every slide
+      // the builder made (a long slide may be split); content slides only.
       const cls = slides[i].cssClass
-      if (!(cls && CHROME_BARE.has(cls))) pageNum++
-      addChrome(currentSlide, slides[i], pageNum)
-
-      // Add presenter notes to the slide if present
-      if (slides[i].presenterNotes) currentSlide.addNotes(slides[i].presenterNotes!)
+      made.forEach((slide, k) => {
+        if (!(cls && CHROME_BARE.has(cls))) pageNum++
+        addChrome(slide, slides[i], pageNum)
+        if (k === 0 && slides[i].presenterNotes) slide.addNotes(slides[i].presenterNotes!)
+      })
     } catch (e) {
       console.warn(`Error building slide ${i + 1} (${slideType}):`, e)
       try {
