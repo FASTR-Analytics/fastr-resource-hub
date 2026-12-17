@@ -4,9 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## Confirmez et l'IA construit vos diapositives
+## Confirmez, l'IA construit les diapos
 
-Une fois que votre équipe est d'accord sur les regroupements d'indicateurs, tapez votre confirmation dans le chat. L'IA va alors générer le rapport complet — une diapositive à la fois — directement dans votre présentation.
+Une fois que votre équipe est d'accord sur les regroupements d'indicateurs, tapez votre confirmation dans le chat. L'IA génère alors le rapport complet, une diapositive à la fois, dans votre présentation.
 
 **1. Vous confirmez** — Répondez à l'IA avec vos regroupements finaux, les modifications et les exclusions
 
@@ -16,4 +16,4 @@ Une fois que votre équipe est d'accord sur les regroupements d'indicateurs, tap
 
 **4. Revue en équipe** — Vérifiez les diapositives dans votre présentation en équipe et signalez tout ce qui doit être ajusté
 
-*Conseil : L'IA prendra 5 à 10 minutes pour générer toutes les diapositives. Si votre connexion internet est faible, cela peut prendre plus de temps. Veuillez la laisser terminer la génération complète avant de cliquer sur une diapositive — cela interromprait le processus. Il est préférable d'attendre que toutes les diapositives soient créées, puis de les réviser et modifier.*
+*Conseil : L'IA prendra 5 à 10 minutes pour générer toutes les diapositives. Si votre connexion internet est faible, cela peut prendre plus de temps. Ne cliquez sur aucune diapositive avant la fin : cela interromprait la génération.*

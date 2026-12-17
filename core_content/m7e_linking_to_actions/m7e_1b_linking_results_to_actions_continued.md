@@ -6,8 +6,6 @@ paginate: true
 
 ## Six questions to turn results into actions
 
-Move from "here's what the data shows" to "here's what we'll do about it".
-
 1. **What is the problem you identified from your findings?**
    *e.g., low ANC1 coverage, high anaemia rates at first ANC, low haemoglobin testing rates.*
 
@@ -18,7 +16,7 @@ Move from "here's what the data shows" to "here's what we'll do about it".
    *e.g., intensify community education on the importance of haemoglobin checks; run trainings on the testing schedule.*
 
 4. **What constraints might block your efforts?**
-   *e.g., low availability of haemoglobinometers and ANC registers at lower-level facilities; trust-building with pregnant women in the community.*
+   *e.g., few haemoglobinometers and ANC registers at lower-level facilities; low trust among pregnant women in the community.*
 
 5. **What can you fix yourself, or through your service, without external approvals?**
    *e.g., conduct supervisory visits to lower-level facilities to provide haemoglobin verification.*

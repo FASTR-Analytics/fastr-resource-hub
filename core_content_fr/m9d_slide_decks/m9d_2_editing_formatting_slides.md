@@ -9,16 +9,16 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Activité : Éditer et finaliser vos diapositives
+## Activité : Finaliser vos diapositives
 
 **Ce que vous apprendrez**
-Les diapos générées par l'IA demandent presque toujours du nettoyage. Le texte et les graphiques ont souvent besoin d'être redimensionnés et repositionnés avant que la diapo soit présentable.
+Les diapos générées par l'IA demandent presque toujours du nettoyage : texte et graphiques sont souvent à redimensionner et repositionner.
 
 **Ce que vous pratiquerez**
 - Revoir une diapo contre les données
 - Redimensionner les blocs de texte trop serrés
 - Redimensionner et repositionner le graphique
-- Ajuster les espaces jusqu'à ce que la diapo se lise proprement
+- Ajuster les espaces pour que la diapo se lise bien
 
 </div>
 

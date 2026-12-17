@@ -244,17 +244,15 @@ Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de 
 <!-- SLIDE:m1_1a4 -->
 ## Ghana : Évaluation mensuelle de la qualité et retour aux régions
 
-Deux cas d'utilisation du Ghana montrent comment les résultats de FASTR nourrissent de vraies décisions.
-
 **Évaluation mensuelle de la qualité et retour aux régions**
 
-- Question : Comment FASTR peut-il fournir des évaluations mensuelles automatisées de la qualité des données et un retour exploitable à chaque région ?
-- Audience : Directions régionales de la santé, responsables régionaux de l'information sanitaire, équipes de suivi
-- Résultat : Tableaux de bord régionaux mensuels de qualité des données, assortis de recommandations d'amélioration précises
+- Question : Comment FASTR peut-il donner à chaque région une évaluation mensuelle automatisée de la qualité des données, avec un retour exploitable ?
+- Audience : Directions régionales de la santé, responsables de l'information sanitaire, équipes de suivi
+- Résultat : Tableaux de bord régionaux mensuels de qualité des données, avec des recommandations d'amélioration
 
 **Suivi de la mise en œuvre de la politique de gratuité des SSP**
 
-- Question : Le déploiement de la gratuité des soins de santé primaires a-t-il augmenté l'utilisation des établissements dans les régions ?
+- Question : La gratuité des soins de santé primaires a-t-elle augmenté l'utilisation des établissements dans les régions ?
 - Audience : Direction de la PPMED et directeurs régionaux de la santé
 - Résultat : Note trimestrielle de tendance comparant les volumes de services avant et après la politique
 <!-- /SLIDE -->
@@ -279,7 +277,7 @@ Suite à d'importants changements dans la disponibilité des ressources provenan
 
 FASTR s'intéresse à la **prestation de services** — la qualité des données, l'évolution de l'utilisation des services (à la hausse ou à la baisse), la capacité des établissements à fournir les services, et la variation de la performance selon les services, les zones géographiques et le temps. En général chaque trimestre.
 
-La cartographie des ressources et le suivi des dépenses (**RMET**) s'intéressent à **l'argent** — l'enveloppe de ressources disponibles par rapport aux besoins, le financement des programmes, l'alignement des investissements sur les priorités et leur allocation équitable, et l'efficacité de l'exécution des budgets engagés. En général chaque année.
+La cartographie des ressources et le suivi des dépenses (**RMET**) s'intéressent à **l'argent** — les ressources disponibles par rapport aux besoins, le financement des programmes, l'alignement des investissements sur les priorités et leur allocation équitable, et l'efficacité de l'exécution des budgets engagés. En général chaque année.
 
 Réunis, ils appuient la priorisation et l'adaptation, en répondant à une question centrale : **la disponibilité des financements correspond-elle à la performance des programmes ?**
 <!-- /SLIDE -->
@@ -387,20 +385,20 @@ Des effectifs plus importants permettent de distinguer plus facilement les véri
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3a -->
-## Pourquoi se concentrer sur des indicateurs à complétude élevée ?
+## Pourquoi privilégier la complétude ?
 
-Les indicateurs à haut degré de complétude sont préférés parce qu'ils :
+Les indicateurs à complétude élevée sont préférés parce qu'ils :
 
 **Améliorent la fiabilité des données**
-Des données plus complètes réduisent les biais et donnent une image plus représentative de la prestation de services.
+Des données plus complètes réduisent les biais et donnent une image plus fidèle de la prestation de services.
 
 **Permettent une analyse cohérente**
-Un niveau élevé de complétude permet des comparaisons significatives dans le temps et dans l'espace.
+Une complétude élevée permet de comparer dans le temps et entre zones.
 
 **Réduisent les erreurs d'interprétation**
-Des données incomplètes peuvent faussement suggérer des changements dans l'utilisation des services lorsque ces changements sont dus à des lacunes dans les rapports plutôt qu'à des tendances réelles.
+Des données incomplètes peuvent faire croire à des changements d'utilisation qui sont en fait des lacunes de rapportage.
 
-Bien que des méthodes statistiques telles que l'imputation puissent être utilisées pour traiter les données incomplètes, ces méthodes requièrent des hypothèses sur les valeurs manquantes.
+L'imputation peut combler les données incomplètes, mais elle repose sur des hypothèses sur les valeurs manquantes.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3b -->

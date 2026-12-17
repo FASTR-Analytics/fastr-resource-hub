@@ -281,9 +281,9 @@ Most items perform strongly by phone. A few supply- and infrastructure-related i
 <!-- SLIDE:m8_0a -->
 <!-- _class: compact -->
 
-## HFA surveys across GFF partner countries
+## HFA surveys in GFF partner countries
 
-Rapid-cycle phone surveys of health facilities are currently implemented in **20 GFF partner countries**.
+Rapid-cycle phone surveys of health facilities run in **20 GFF partner countries**. Each country sets its own survey duration, frequency, and content.
 
 <div class="columns-3">
 
@@ -315,8 +315,6 @@ Burkina Faso
 </div>
 
 </div>
-
-> The approach is designed to adapt to each country's context — survey duration, frequency, and content are defined locally.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_0 -->
@@ -414,17 +412,15 @@ To answer *"is maternal mortality likely to improve?"*, HMIS and HFA data have t
 <!-- SLIDE:m8_3b -->
 <!-- _class: dense-table -->
 
-## What DHIS2 alone already lets you measure
+## What DHIS2 alone can measure
 
-With routine HMIS data alone you can already answer essential questions: *Is institutional delivery coverage trending up or down? Are deliveries increasing significantly over time?* What it cannot answer is *why*.
+With routine HMIS data alone you can already answer essential questions: *Is institutional delivery coverage trending up or down? Are deliveries increasing significantly over time?* What it cannot answer is *why*: for that you need a complementary source.
 
 | | OUTPUT | OUTCOME | IMPACT |
 |---|--------|---------|--------|
 | **Indicator** | **Number of institutional deliveries** | **% of institutional deliveries** | **Institutional maternal mortality** |
 | **Analysis** | Service utilization analysis | Coverage estimation | Multi-source triangulation |
 | **Sources** | DHIS2 (quarterly) | DHIS2 + household surveys | MPDSR · DHIS2 · DHS |
-
-> DHIS2 tells you the *what*. To understand the *why*, you need a complementary source.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_3c -->

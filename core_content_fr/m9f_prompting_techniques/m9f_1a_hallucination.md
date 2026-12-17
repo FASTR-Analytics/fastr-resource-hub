@@ -8,8 +8,6 @@ paginate: true
 
 Une réponse qui semble sûre d'elle n'est pas toujours une réponse correcte. L'IA cherche à être utile, et quand elle ne sait pas quelque chose elle va souvent **combler avec une réponse plausible** plutôt que de dire « je ne sais pas » — un chiffre, un nom, une date.
 
-Bonne nouvelle : c'est facile de repérer les moments où ça compte, et facile à vérifier.
-
 **Choses à regarder de plus près :**
 
 - Un chiffre précis sans source attachée

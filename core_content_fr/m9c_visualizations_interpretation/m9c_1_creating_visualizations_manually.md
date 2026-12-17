@@ -12,13 +12,13 @@ paginate: true
 ## Activité : Créez votre première visualisation
 
 **Ce que vous apprendrez**
-Comment filtre et désagrégation changent ce que dit un graphique, et quand utiliser un préréglage plutôt que Personnalisé.
+Ce que filtre et désagrégation changent dans un graphique, et quand préférer un préréglage à Personnalisé.
 
 **Ce que vous pratiquerez**
 - Construire une série temporelle des volumes mensuels CPN1
 - Faire la même chose pour BCG
 - Construire un graphique pour un indicateur de votre choix
-- Chacun arrive dans votre propre dossier (il n'y a pas d'enregistrement : les modifications sont stockées en direct)
+- Chacun arrive dans votre propre dossier
 
 </div>
 

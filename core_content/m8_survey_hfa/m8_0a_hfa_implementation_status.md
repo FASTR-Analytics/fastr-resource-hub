@@ -6,9 +6,9 @@ paginate: true
 
 <!-- _class: compact -->
 
-## HFA surveys across GFF partner countries
+## HFA surveys in GFF partner countries
 
-Rapid-cycle phone surveys of health facilities are currently implemented in **20 GFF partner countries**.
+Rapid-cycle phone surveys of health facilities run in **20 GFF partner countries**. Each country sets its own survey duration, frequency, and content.
 
 <div class="columns-3">
 
@@ -40,5 +40,3 @@ Burkina Faso
 </div>
 
 </div>
-
-> The approach is designed to adapt to each country's context — survey duration, frequency, and content are defined locally.

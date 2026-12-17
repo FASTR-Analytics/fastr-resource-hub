@@ -38,11 +38,11 @@ slides:
 - file: m9e_4_confirm_ai_builds.md
   order: 4.0
   variant: full
-  title: Confirmez et l'IA construit vos diapositives
+  title: Confirmez, l'IA construit les diapos
 - file: m9e_5_review_checklist.md
   order: 5.0
   variant: full
-  title: 'Liste de vérification : Vérifier le résultat de l''IA'
+  title: Vérifier le résultat de l'IA
 - file: m9e_5a_writing_analytical_titles.md
   order: 5.01
   variant: full

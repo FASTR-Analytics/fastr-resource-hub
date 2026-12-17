@@ -176,9 +176,9 @@ Les résultats de l'enquête doivent servir à :
 <!-- SLIDE:m8_0a -->
 <!-- _class: compact -->
 
-## Les enquêtes FOSA dans les pays partenaires du GFF
+## Les enquêtes FOSA dans les pays du GFF
 
-Les enquêtes téléphoniques rapides auprès des formations sanitaires sont actuellement mises en œuvre dans **20 pays partenaires du GFF**.
+Des enquêtes téléphoniques rapides auprès des formations sanitaires sont menées dans **20 pays partenaires du GFF**. Chaque pays fixe leur durée, leur fréquence et leur contenu.
 
 <div class="columns-3">
 
@@ -210,8 +210,6 @@ Burkina Faso
 </div>
 
 </div>
-
-> L'approche est conçue pour s'adapter au contexte de chaque pays — durée, fréquence, et contenu de l'enquête sont définis localement.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_0 -->
@@ -415,17 +413,15 @@ Pour répondre à *« la mortalité maternelle est-elle susceptible de s'amélio
 <!-- SLIDE:m8_3b -->
 <!-- _class: dense-table -->
 
-## Ce que le DHIS2 seul permet déjà de mesurer
+## Ce que le DHIS2 seul permet de mesurer
 
-Avec les seules données SNIS de routine, vous pouvez déjà répondre à des questions essentielles : *La couverture des accouchements institutionnels évolue-t-elle en hausse ou en baisse ? Y a-t-il des hausses significatives au fil du temps ?* Ce qu'il ne peut pas dire, c'est *pourquoi*.
+Le SNIS de routine répond déjà à deux questions essentielles : *La couverture des accouchements institutionnels évolue-t-elle en hausse ou en baisse ? Y a-t-il des hausses significatives au fil du temps ?* Pour le *pourquoi*, il faut une source complémentaire.
 
 | | SORTIE | RÉSULTAT | IMPACT |
 |---|--------|----------|--------|
 | **Indicateur** | **Nombre d'accouchements en établissement** | **% d'accouchements en établissement** | **Mortalité maternelle institutionnelle** |
 | **Analyse** | Analyse de l'utilisation des services | Estimation de couverture | Triangulation multi-sources |
 | **Sources** | DHIS2 (trimestriel) | DHIS2 + enquêtes ménages | SRDMP · DHIS2 · EDS |
-
-> Le DHIS2 dit le *quoi*. Pour comprendre le *pourquoi*, il faut une source complémentaire.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_3c -->

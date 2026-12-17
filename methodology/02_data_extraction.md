@@ -204,7 +204,7 @@ If so, what are the primary reasons?
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_1 -->
-## Why would you extract data from DHIS2? Why not just do analysis in DHIS2 itself?
+## Why extract data from DHIS2 instead of analyzing it there?
 
 **Data quality adjustment**
 
@@ -212,9 +212,9 @@ The FASTR approach focuses on data quality adjustments to expand the analyses co
 
 **Analysis complexity**
 
-The FASTR approach uses more advanced statistical methods, such as statistical models of expected volumes, which are not available in DHIS2. While DHIS2 can plot trends over time using raw data, FASTR can go further by identifying significant increases or decreases in service volume, adjusting for data quality issues, accounting for expected seasonal variations, and comparing key periods, such as before and after a reform.
+FASTR uses statistical methods not available in DHIS2, such as models of expected volumes. While DHIS2 can plot trends over time using raw data, FASTR can go further by identifying significant increases or decreases in service volume, adjusting for data quality issues, accounting for expected seasonal variations, and comparing key periods, such as before and after a reform.
 
-The choice between DHIS2 and the FASTR approach should be guided by the specific purpose of your analysis. Select the tool that best aligns with your analytical needs!
+Choose DHIS2 or the FASTR approach based on the purpose of your analysis.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_1a -->
@@ -278,14 +278,13 @@ PRESENTER NOTES:
 
 **Initial FASTR analysis**
 
-- Generally recommended to download approximately five years of historical data
-- However, the exact period should be determined based on data availability, consistency in indicator definitions over time, and the specifics of a country's routine data system
-- Ideally, using at least five years of historical data allows for a thorough assessment of trends over time
+- Download about five years of historical data, enough for a thorough assessment of trends over time
+- The exact period depends on data availability, consistent indicator definitions over time, and the country's routine data system
 
 **Routine update to FASTR analysis**
 
-- Start with the existing database and download new data covering the most recent months not previously included – this is usually a three-month period when the FASTR analysis is being implemented on a quarterly basis
-- Additionally, include the three proceeding months to the new data time period, as this relatively recent data is often subject to changes due to late reporting or data quality adjustments
+- Start from the existing database and download the recent months not yet included (usually three months for a quarterly analysis)
+- Also include the three preceding months, as recent data often changes with late reporting or data quality adjustments
 - If you have reason to believe there have been substantial changes to the historical data, you can always choose to redownload a longer time period
 <!-- /SLIDE -->
 
@@ -332,9 +331,7 @@ The Data Downloader is a desktop application for extracting data from DHIS2.
 - Download facility-level data in CSV format
 - Maintain download history
 
-**Download from GitHub:**
-
-https://github.com/worldbank/DHIS2-Downloader/releases/
+**Download from GitHub:** https://github.com/worldbank/DHIS2-Downloader/releases/
 
 ![demo h:35](../resources/icons/demo.svg) *Facilitator will demonstrate the Data Downloader*
 <!-- /SLIDE -->

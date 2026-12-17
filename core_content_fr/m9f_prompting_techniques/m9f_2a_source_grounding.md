@@ -6,8 +6,6 @@ paginate: true
 
 ## Donnez à l'IA les bons documents
 
-Si vous demandiez à un·e collègue de rédiger une section de rapport, vous lui donneriez les documents à utiliser. L'IA, c'est pareil.
-
 Par défaut, l'IA puise dans tout ce qu'elle se rappelle — y compris des choses dépassées ou pas adaptées à votre contexte. Lui dire quels documents utiliser est la façon la plus simple d'obtenir une réponse fiable.
 
 **Trois phrases à glisser dans n'importe quel prompt :**

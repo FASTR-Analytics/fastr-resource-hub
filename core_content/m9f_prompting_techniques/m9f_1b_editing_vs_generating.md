@@ -8,7 +8,7 @@ paginate: true
 
 ## Two ways to ask for help
 
-The AI is great at two different jobs. One is more reliable than the other — and knowing which you're asking for makes a big difference.
+The AI is good at two different jobs, and one is more reliable than the other.
 
 <div class="columns">
 <div>
@@ -34,8 +34,6 @@ Best for: brainstorming, structuring an outline, getting unstuck on a blank page
 
 </div>
 </div>
-
-> **Same idea, different starting points.** If the AI starts from your draft, less to check. If it starts from a blank page, more to check.
 
 <!--
 PRESENTER NOTES:

@@ -992,7 +992,7 @@ The result: temporary reporting gaps no longer translate into artificial decline
 <!-- SLIDE:m5_s1 -->
 ## How the adjustment works
 
-Outliers and missing values are replaced using **7-month rolling averages** from each facility's own historical data. The same hierarchical approach applies to both adjustments:
+Outliers and missing values are replaced from each facility's own history, trying each method in this order:
 
 | Priority | Method | When applied |
 |---|---|---|
@@ -1001,8 +1001,6 @@ Outliers and missing values are replaced using **7-month rolling averages** from
 | 3 | Backward 7-month average | Value sits at the end of the series |
 | 4 | Same month, previous year | When rolling averages aren't possible |
 | 5 | Facility historical mean | Final fallback |
-
-The replacement is based on the facility's own pattern, so each adjustment stays anchored to what that facility usually reports.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_s1a -->

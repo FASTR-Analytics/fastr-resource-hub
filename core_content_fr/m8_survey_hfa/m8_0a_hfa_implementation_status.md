@@ -6,9 +6,9 @@ paginate: true
 
 <!-- _class: compact -->
 
-## Les enquêtes FOSA dans les pays partenaires du GFF
+## Les enquêtes FOSA dans les pays du GFF
 
-Les enquêtes téléphoniques rapides auprès des formations sanitaires sont actuellement mises en œuvre dans **20 pays partenaires du GFF**.
+Des enquêtes téléphoniques rapides auprès des formations sanitaires sont menées dans **20 pays partenaires du GFF**. Chaque pays fixe leur durée, leur fréquence et leur contenu.
 
 <div class="columns-3">
 
@@ -40,5 +40,3 @@ Burkina Faso
 </div>
 
 </div>
-
-> L'approche est conçue pour s'adapter au contexte de chaque pays — durée, fréquence, et contenu de l'enquête sont définis localement.

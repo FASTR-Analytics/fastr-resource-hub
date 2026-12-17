@@ -208,17 +208,17 @@ Si oui, quelles en sont les principales raisons ?
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_1 -->
-## Pourquoi extraire des données du DHIS2 ? Pourquoi ne pas simplement faire l'analyse dans DHIS2 ?
+## Pourquoi extraire les données du DHIS2 ?
 
 **Ajustement de la qualité des données**
 
-L'approche FASTR se concentre sur les ajustements de la qualité des données afin d'élargir les analyses que les pays peuvent effectuer avec les données DHIS2 et de générer des estimations plus robustes.
+FASTR ajuste la qualité des données pour élargir les analyses possibles avec les données DHIS2 et produire des estimations plus robustes.
 
 **Complexité de l'analyse**
 
-L'approche FASTR utilise des méthodes statistiques plus avancées, telles que des modèles statistiques des volumes attendus, qui ne sont pas disponibles dans DHIS2. Alors que DHIS2 permet de tracer des tendances dans le temps à partir de données brutes, FASTR peut aller plus loin en identifiant les augmentations ou diminutions significatives du volume de services, en ajustant les problèmes de qualité des données, en tenant compte des variations saisonnières attendues et en comparant des périodes clés, par exemple avant et après une réforme.
+FASTR utilise des méthodes statistiques absentes de DHIS2, comme des modèles des volumes attendus. Alors que DHIS2 permet de tracer des tendances dans le temps à partir de données brutes, FASTR peut aller plus loin en identifiant les augmentations ou diminutions significatives du volume de services, en ajustant les problèmes de qualité des données, en tenant compte des variations saisonnières attendues et en comparant des périodes clés, par exemple avant et après une réforme.
 
-Le choix entre DHIS2 et l'approche FASTR doit être guidé par l'objectif spécifique de votre analyse. Sélectionnez l'outil qui correspond le mieux à vos besoins analytiques !
+Choisissez DHIS2 ou l'approche FASTR selon l'objectif de votre analyse.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_1a -->
@@ -282,15 +282,14 @@ PRESENTER NOTES:
 
 **Analyse FASTR initiale**
 
-- Il est généralement recommandé de télécharger environ cinq ans de données historiques
-- Toutefois, la période exacte doit être déterminée en fonction de la disponibilité des données, de la cohérence des définitions des indicateurs dans le temps et des spécificités du système de données de routine d'un pays
-- Idéalement, l'utilisation d'au moins cinq ans de données historiques permet une évaluation approfondie des tendances dans le temps
+- Téléchargez environ cinq ans de données historiques, assez pour bien évaluer les tendances dans le temps
+- La période exacte dépend de la disponibilité des données, de la stabilité des définitions des indicateurs et du système de données de routine du pays
 
 **Mise à jour régulière de l'analyse FASTR**
 
-- Commencez par la base de données existante et téléchargez les nouvelles données couvrant les mois les plus récents non précédemment inclus - il s'agit généralement d'une période de trois mois lorsque l'analyse FASTR est mise en œuvre sur une base trimestrielle
-- De plus, incluez les trois mois précédant la nouvelle période de données, car ces données relativement récentes sont souvent sujettes à des changements en raison de rapports tardifs ou d'ajustements de la qualité des données
-- Si vous avez des raisons de croire qu'il y a eu des changements substantiels dans les données historiques, vous pouvez toujours choisir de retélécharger une période plus longue
+- Partez de la base existante et téléchargez les mois récents pas encore inclus (en général trois mois pour une analyse trimestrielle)
+- Incluez aussi les trois mois précédents, car les données récentes changent souvent avec les rapports tardifs ou les ajustements de qualité
+- Si les données historiques ont pu changer de façon importante, retéléchargez une période plus longue
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_2 -->
@@ -336,9 +335,7 @@ Le Data Downloader est une application de bureau permettant d'extraire des donn�
 - Télécharger les données au niveau de l'établissement au format CSV
 - Conserver l'historique des téléchargements
 
-**Télécharger à partir de GitHub :**
-
-https://github.com/worldbank/DHIS2-Downloader/releases/
+**Télécharger sur GitHub :** https://github.com/worldbank/DHIS2-Downloader/releases/
 
 ![demo h:35](../resources/icons/demo.svg) *Le facilitateur fera une démonstration du Data Downloader*
 <!-- /SLIDE -->

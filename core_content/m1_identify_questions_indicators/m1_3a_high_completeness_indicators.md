@@ -6,7 +6,7 @@ paginate: true
 
 ## Why focus on high-completeness indicators?
 
-Indicators with high reporting completeness are preferred because they:
+High-completeness indicators are preferred because they:
 
 **Improve data reliability**
 More complete data reduces bias and provide a more representative picture of service delivery.
@@ -15,6 +15,6 @@ More complete data reduces bias and provide a more representative picture of ser
 High completeness enables meaningful comparisons across time and geographic areas.
 
 **Reduce misinterpretation**
-Incomplete data can falsely suggest changes in service utilization when changes are driven by reporting gaps rather than real trends.
+Incomplete data can suggest changes in service use that are really reporting gaps, not real trends.
 
-While statistical methods such as imputation can be used to address incomplete data, these methods require assumptions about missing values.
+Imputation can fill in incomplete data, but it requires assumptions about the missing values.

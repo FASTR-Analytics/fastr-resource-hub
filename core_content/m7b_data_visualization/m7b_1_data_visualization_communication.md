@@ -8,7 +8,7 @@ paginate: true
 
 A FASTR analysis produces dozens of **results** — DQA scores, outlier rates by district, coverage estimates by indicator, disruption flags. None of those is yet a message.
 
-A **key takeaway** is what someone should decide, act on, or remember after they see those results. It is the "so what" condensed into one or two sentences.
+A **key takeaway** is what someone should decide, act on, or remember after seeing them: the "so what" in one or two sentences.
 
 | | Result | Key takeaway |
 |---|---|---|

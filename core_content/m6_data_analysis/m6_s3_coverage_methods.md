@@ -22,7 +22,7 @@ The numerator is easy — it's what facilities report in DHIS2. But the **denomi
 
 ## Denominators by service type
 
-The denominator is not one number — it is a different group for every service. ANC measures against pregnancies, BCG against live births, Penta against surviving infants.
+The denominator is not one number: it is a different group for every service.
 
 <div style="font-size: 0.85em;">
 

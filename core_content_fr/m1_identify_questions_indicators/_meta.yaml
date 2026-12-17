@@ -61,7 +61,7 @@ slides:
 - file: m1_3a_high_completeness_indicators.md
   order: 3.01
   variant: full
-  title: Pourquoi se concentrer sur des indicateurs à complétude élevée ?
+  title: Pourquoi privilégier la complétude ?
 - file: m1_3b_count_indicators.md
   order: 3.02
   variant: full

@@ -9,14 +9,14 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Activité : Laisser l'IA rédiger une interprétation
+## Activité : Interpréter avec l'IA
 
 **Ce que vous apprendrez**
-L'IA peut décrire un graphique mais ne connaît pas votre contexte. Chaque affirmation doit être vérifiée avant que vous y mettiez votre nom.
+L'IA décrit un graphique mais ne connaît pas votre contexte : vérifiez chaque affirmation avant d'y mettre votre nom.
 
 **Ce que vous pratiquerez**
 - Générer une diapo avec une visualisation de votre choix
-- Lire le texte de l'IA et vérifier chaque affirmation contre le graphique
+- Vérifier chaque affirmation de l'IA sur le graphique
 - Affiner le prompt et regénérer
 - Corriger ce que l'IA a mal interprété avant de le garder
 

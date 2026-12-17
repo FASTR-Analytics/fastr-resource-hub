@@ -22,7 +22,7 @@ Le numérateur est facile — c'est ce que les formations sanitaires rapportent 
 
 ## Dénominateurs par type de service
 
-Le dénominateur n'est pas un seul nombre — c'est un groupe différent pour chaque service. CPN mesure contre les grossesses, BCG contre les naissances vivantes, Penta contre les nourrissons survivants.
+Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour chaque service.
 
 <div style="font-size: 0.85em;">
 

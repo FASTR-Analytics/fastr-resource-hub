@@ -6,8 +6,6 @@ paginate: true
 
 ## Hand the AI the right materials
 
-If you asked a colleague to write a report section, you'd hand them the documents you want them to use. The AI works the same way.
-
 By default, the AI draws on everything it remembers — including things that are outdated or wrong for your context. Telling it which materials to use is the simplest way to get a trustworthy answer.
 
 **Three phrases you can drop into any prompt:**

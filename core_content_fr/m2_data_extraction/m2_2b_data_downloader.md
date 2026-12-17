@@ -14,8 +14,6 @@ Le Data Downloader est une application de bureau permettant d'extraire des donn�
 - Télécharger les données au niveau de l'établissement au format CSV
 - Conserver l'historique des téléchargements
 
-**Télécharger à partir de GitHub :**
-
-https://github.com/worldbank/DHIS2-Downloader/releases/
+**Télécharger sur GitHub :** https://github.com/worldbank/DHIS2-Downloader/releases/
 
 ![demo h:35](../../resources/icons/demo.svg) *Le facilitateur fera une démonstration du Data Downloader*

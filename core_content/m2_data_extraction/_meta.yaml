@@ -6,8 +6,7 @@ slides:
 - file: m2_1_why_extract_data.md
   order: 1.0
   variant: full
-  title: Why would you extract data from DHIS2? Why not just do analysis in DHIS2
-    itself?
+  title: Why extract data from DHIS2 instead of analyzing it there?
 - file: m2_1a_extract_counts_not_percentages.md
   order: 1.01
   variant: full

@@ -1249,16 +1249,14 @@ The purpose of the data quality assessment guides the selection of indicators, m
 
 **What it measures:** The extent to which facilities report data on selected core indicators
 
-**Why it matters:**
-- Higher completeness improves data reliability
-- Stability over time strengthens trend analysis
+**Why it matters:** Higher completeness makes data more reliable; stability over time strengthens trend analysis.
 
 **Key distinction:** Indicator completeness ≠ reporting completeness. This metric examines specific data elements, not just whether the monthly form was submitted.
 
-**For the FASTR analysis, completeness is defined as:** The percentage of reporting facilities each month out of the total number of facilities expected to report.
-- A facility is deemed to be "reporting" if there is a non-missing value recorded for the indicator and month
+**How FASTR defines it:** The percentage of facilities reporting each month out of those expected to report.
+- A facility is "reporting" if it has a non-missing value for the indicator and month
 - A facility is expected to report if it has reported any volume for that indicator at least once in the period analyzed
-- Facilities that do not report for six or more consecutive months at the beginning or end of their reporting period are classified as **inactive** rather than incomplete. This prevents penalizing facilities that have not yet begun reporting or have permanently ceased operations
+- Facilities that do not report for six or more consecutive months at the beginning or end of their reporting period are classified as **inactive**, not incomplete, so facilities that have not started reporting or have closed are not penalized
 
 </div>
 

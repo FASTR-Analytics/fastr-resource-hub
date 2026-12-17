@@ -792,7 +792,7 @@ The numerator is easy — it's what facilities report in DHIS2. But the **denomi
 
 ## Denominators by service type
 
-The denominator is not one number — it is a different group for every service. ANC measures against pregnancies, BCG against live births, Penta against surviving infants.
+The denominator is not one number: it is a different group for every service.
 
 <div style="font-size: 0.85em;">
 
@@ -949,11 +949,11 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_s6 -->
 ## What the FASTR pipeline adds on top of DHIS2
 
-DHIS2 holds the data; FASTR turns it into the analyses you've just seen. Three additions, matching the three sub-topics of this section:
+DHIS2 holds the data; FASTR turns it into the analyses you've just seen. Three additions:
 
 - **Quality-adjusted volumes.** Outliers and reporting gaps are corrected before any analysis runs, so the trends, changes, and disruptions you read reflect service delivery — not data noise.
 - **Disruption detection.** Service volumes are compared against the expected rhythm of each indicator (long-term trend + seasonality). Real drops and surpluses are flagged automatically; one-month noise is not.
-- **Coverage with a derived denominator.** Denominators are back-calculated from HMIS entry points and benchmarked against UN World Population Prospects, giving a more defensible coverage figure than relying on catchment populations alone.
+- **Coverage with a derived denominator.** Denominators are back-calculated from HMIS entry points and benchmarked against UN World Population Prospects, which is more defensible than catchment populations alone.
 
 The same pipeline runs every quarter, so countries get findings on a routine rhythm rather than waiting for a one-off analysis.
 <!-- /SLIDE -->
@@ -980,11 +980,11 @@ The same pipeline runs every quarter, so countries get findings on a routine rhy
 <!-- SLIDE:m6_20 -->
 ## What the FASTR pipeline adds on top of DHIS2
 
-DHIS2 holds the data; FASTR turns it into the analyses you've just seen. Three additions, matching the three sub-topics of this section:
+DHIS2 holds the data; FASTR turns it into the analyses you've just seen. Three additions:
 
 - **Quality-adjusted volumes.** Outliers and reporting gaps are corrected before any analysis runs, so the trends, changes, and disruptions you read reflect service delivery — not data noise.
 - **Disruption detection.** Service volumes are compared against the expected rhythm of each indicator (long-term trend + seasonality). Real drops and surpluses are flagged automatically; one-month noise is not.
-- **Coverage with a derived denominator.** Denominators are back-calculated from HMIS entry points and benchmarked against UN World Population Prospects, giving a more defensible coverage figure than relying on catchment populations alone.
+- **Coverage with a derived denominator.** Denominators are back-calculated from HMIS entry points and benchmarked against UN World Population Prospects, which is more defensible than catchment populations alone.
 
 The same pipeline runs every quarter, so countries get findings on a routine rhythm rather than waiting for a one-off analysis.
 <!-- /SLIDE -->

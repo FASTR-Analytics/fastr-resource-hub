@@ -98,7 +98,7 @@ slides:
 - file: m6_20_fastr_pipeline_adds_on_top_of_dhis2.md
   order: 20.0
   variant: full
-  title: Ce que le pipeline FASTR ajoute par-dessus DHIS2
+  title: Ce que FASTR ajoute à DHIS2
 - file: m6_21_key_takeaway.md
   order: 21.0
   variant: full
@@ -174,7 +174,7 @@ slides:
 - file: m6_s6_fastr_value_beyond_dhis2.md
   order: 6.0
   variant: condensed
-  title: Ce que le pipeline FASTR ajoute par-dessus DHIS2
+  title: Ce que FASTR ajoute à DHIS2
 - file: m6_s7_key_takeaway.md
   order: 7.0
   variant: condensed

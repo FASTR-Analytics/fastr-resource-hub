@@ -240,17 +240,15 @@ In Nigeria, FASTR is enabling quarterly performance monitoring for the National 
 <!-- SLIDE:m1_1a4 -->
 ## Ghana: Monthly quality assessment and feedback
 
-Two use cases from Ghana show how FASTR outputs feed real decisions.
-
 **Monthly quality assessment and feedback to regions**
 
-- Question: How can FASTR deliver automated monthly data quality assessments and actionable feedback to each region?
+- Question: How can FASTR give each region an automated monthly data quality check with actionable feedback?
 - Audience: Regional health directorates, health information officers, monitoring teams
-- Output: Monthly regional data quality scorecards with specific improvement recommendations
+- Output: Monthly regional data quality scorecards with improvement recommendations
 
 **Monitoring Free PHC policy implementation**
 
-- Question: Has the rollout of Free Primary Healthcare increased facility utilization across regions?
+- Question: Has Free Primary Healthcare increased facility utilization across regions?
 - Audience: PPMED leadership and regional health directors
 - Output: Quarterly trend brief comparing pre- and post-policy service volumes
 <!-- /SLIDE -->
@@ -385,7 +383,7 @@ Larger counts make it easier to distinguish genuine outliers from natural variat
 <!-- SLIDE:m1_3a -->
 ## Why focus on high-completeness indicators?
 
-Indicators with high reporting completeness are preferred because they:
+High-completeness indicators are preferred because they:
 
 **Improve data reliability**
 More complete data reduces bias and provide a more representative picture of service delivery.
@@ -394,9 +392,9 @@ More complete data reduces bias and provide a more representative picture of ser
 High completeness enables meaningful comparisons across time and geographic areas.
 
 **Reduce misinterpretation**
-Incomplete data can falsely suggest changes in service utilization when changes are driven by reporting gaps rather than real trends.
+Incomplete data can suggest changes in service use that are really reporting gaps, not real trends.
 
-While statistical methods such as imputation can be used to address incomplete data, these methods require assumptions about missing values.
+Imputation can fill in incomplete data, but it requires assumptions about the missing values.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3b -->
