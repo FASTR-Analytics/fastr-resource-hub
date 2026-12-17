@@ -11,6 +11,7 @@ import {
 } from '../services/moduleRegistry.js'
 import { generateDiagram, type DiagramRequest } from '../services/diagramTemplates.js'
 import { saveCustomSlide } from '../db/database.js'
+import { describeAction, roundMinutes, type AIAction } from '../services/aiActions.js'
 
 /** Canonical Claude model used across this route. */
 const AI_MODEL = 'claude-sonnet-4-6'
@@ -210,6 +211,7 @@ const AI_TOOLS: Anthropic.Tool[] = [
       type: 'object' as const,
       properties: {
         day: { type: 'number', description: 'Which day to add the module to (1, 2, 3, etc.)' },
+        after_session: { type: 'string', description: 'Optional. Exact name of the session (in that day) this goes right after, when the user says where it goes, e.g. "Lunch Break". Omit to place it at the end of the day, before the end-of-day slide.' },
         module_number: { type: 'string', description: 'Module number/ID. Theory: "0", "1", "2", "3" (Platform), "3b" (AI Assistant), "4" (DQA), "5" (DQ Adjustment), "6" (Data Analysis), "8" (Survey & HFA). Results communication: "7a" (Analytical thinking), "7b" (Data viz), "7c" (Audience), "7d" (Storytelling), "7e" (Linking to actions), "7f" (Roadmap). Hands-on activities: "9a" (Instance Setup), "9b" (Getting Started), "9c" (Visualizations), "9d" (Slide Decks), "9e" (Disruption Report), "9f" (Prompting), "9g" (Quiz), "9h" (Platform Demo).' },
         version: { type: 'string', enum: ['full', 'condensed'], description: 'Which version: "full" or "condensed". MUST be specified.' },
         duration: { type: 'number', description: 'Duration in minutes' },
@@ -234,6 +236,7 @@ const AI_TOOLS: Anthropic.Tool[] = [
       type: 'object' as const,
       properties: {
         day: { type: 'number', description: 'Which day to add the break to' },
+        after_session: { type: 'string', description: 'Optional. Exact name of the session (in that day) this goes right after, when the user says where it goes, e.g. "Lunch Break". Omit to place it at the end of the day, before the end-of-day slide.' },
         break_type: { type: 'string', enum: ['tea', 'lunch'], description: 'Type of break' },
         duration: { type: 'number', description: 'Duration in minutes' },
       },
@@ -247,6 +250,7 @@ const AI_TOOLS: Anthropic.Tool[] = [
       type: 'object' as const,
       properties: {
         day: { type: 'number', description: 'Which day to add the session to' },
+        after_session: { type: 'string', description: 'Optional. Exact name of the session (in that day) this goes right after, when the user says where it goes, e.g. "Lunch Break". Omit to place it at the end of the day, before the end-of-day slide.' },
         session_name: { type: 'string', description: 'Name of the session' },
         duration: { type: 'number', description: 'Duration in minutes' },
         presenter: { type: 'string', description: 'Name(s) of the facilitator/presenter for this session. Shown in the agenda Facilitator column. REQUIRED whenever the user has named a presenter/facilitator for this session — never drop it.' },
@@ -352,6 +356,7 @@ const AI_TOOLS: Anthropic.Tool[] = [
       type: 'object' as const,
       properties: {
         day: { type: 'number', description: 'Day number (1-indexed)' },
+        after_session: { type: 'string', description: 'Optional. Exact name of the session (in that day) this goes right after, when the user says where it goes, e.g. "Lunch Break". Omit to place it at the end of the day, before the end-of-day slide.' },
         title: { type: 'string', description: 'Slide title (becomes the H1)' },
         bullets: {
           type: 'array',
@@ -386,6 +391,7 @@ For diagram items that support an icon, use a Lucide id from the curated catalog
       type: 'object' as const,
       properties: {
         day: { type: 'number', description: 'Day number (1-indexed)' },
+        after_session: { type: 'string', description: 'Optional. Exact name of the session (in that day) this goes right after, when the user says where it goes, e.g. "Lunch Break". Omit to place it at the end of the day, before the end-of-day slide.' },
         template: {
           type: 'string',
           enum: ['stepper', 'chevron', 'cards', 'comparison', 'flow', 'layers', 'hub', 'timeline'],
@@ -488,8 +494,20 @@ function validateSessionFits(config: any, dayNum: number, duration: number): { f
 }
 
 // Helper: Add a session before any day_end/section placeholders
-function addSessionToDay(config: any, dayKey: string, session: any): void {
+function addSessionToDay(config: any, dayKey: string, session: any, after?: string): void {
   const sessions = config.schedule[dayKey]
+
+  // Placed right after a named session, when the user said where it goes;
+  // never after the end of the day.
+  if (after && typeof after === 'string') {
+    const want = after.trim().toLowerCase()
+    let at = sessions.findIndex((s: any) => (s.session || '').trim().toLowerCase() === want)
+    if (at < 0) at = sessions.findIndex((s: any) => (s.session || '').toLowerCase().includes(want))
+    if (at >= 0 && sessions[at]?.type !== 'day_end') {
+      sessions.splice(at + 1, 0, session)
+      return
+    }
+  }
 
   // Find the position of any day_end or closing sessions
   let insertIndex = sessions.length
@@ -617,7 +635,7 @@ function executeAddModule(config: any, input: any): { success: boolean; message:
     topic_range: topic_range || null,  // null means all topics
     duration: sessionDuration,
     ...(presenter ? { speaker: presenter } : {}),
-  })
+  }, input.after_session)
 
   const rangeMsg = topic_range ? ` (topics ${topic_range.start}-${topic_range.end})` : ''
   const presenterMsg = presenter ? ` (presenter: ${presenter})` : ''
@@ -649,7 +667,7 @@ function executeAddBreak(config: any, input: any): { success: boolean; message: 
     session: breakName,
     type: 'break',
     duration: breakDuration,
-  })
+  }, input.after_session)
 
   return { success: true, message: `Added ${breakName} (${breakDuration}min) to Day ${day}` }
 }
@@ -675,7 +693,7 @@ function executeAddCustomSession(config: any, input: any): { success: boolean; m
     type: 'custom',
     duration: duration,
     ...(presenter ? { speaker: presenter } : {}),
-  })
+  }, input.after_session)
 
   const presenterMsg = presenter ? ` (presenter: ${presenter})` : ''
   return { success: true, message: `Added "${session_name}" (${duration}min)${presenterMsg} to Day ${day}` }
@@ -937,7 +955,7 @@ async function executeAddCustomSlide(
     // No `type` — keep the session editable (not a locked compulsory).
     slides: [`custom_slides/${filename}`],
     duration: dur,
-  })
+  }, input.after_session)
 
   return { success: true, message: `Added custom slide "${title}" (${dur}min) to Day ${day}` }
 }
@@ -1109,7 +1127,7 @@ async function executeAddDiagram(
     session: slide_title,
     slides: [`custom_slides/${slideFilename}`],
     duration: dur,
-  })
+  }, input.after_session)
 
   return { success: true, message: `Added diagram "${slide_title}" (${template}) to Day ${day}` }
 }
@@ -1288,6 +1306,10 @@ CRITICAL RULES:
 - Each full day should have a lunch break
 - Module 0 (Introduction) belongs on Day 1
 - Activity modules (9a-9h) should follow their paired theory module
+- The deck already makes these slides itself: the day title, the day agenda, the recap of the previous day and the end of day. Never add sessions or slides for them.
+- Session lengths are whole multiples of 5 minutes (5, 10, 15, 20...).
+- Reply in the deck's language (${(workingConfig?.workshop?.language || 'en') === 'fr' ? 'French' : 'English'}) unless the user writes in another language. Refer to modules by name, never by number.
+- Keep replies short and plain: no emoji, no headings. The app lists each change you made under your reply, so do not repeat them one by one; mention only what needs the user's attention.
 
 # WHEN TO ASK FOR CLARIFICATION
 Before making large changes, ask when:
@@ -1299,6 +1321,8 @@ Before making large changes, ask when:
     let currentMessages = messages
     let finalTextContent = ''
     const toolResults: Array<{ tool: string; result: any }> = []
+    const actions: AIAction[] = []
+    const deckLang = workingConfig?.workshop?.language
 
     // Tool use loop - keep going until AI stops calling tools
     let maxIterations = 15
@@ -1319,13 +1343,21 @@ Before making large changes, ask when:
 
       for (const block of response.content) {
         if (block.type === 'text') {
-          finalTextContent += block.text
+          finalTextContent += (finalTextContent && block.text ? '\n\n' : '') + block.text
         } else if (block.type === 'tool_use') {
           hasToolUse = true
 
           // Execute the tool (some are async — write SVGs to disk + DB)
-          const result = await executeTool(block.name, block.input, workingConfig, workshopId)
+          const input = roundMinutes(block.input)
+          const describe = describeAction(block.name, input, workingConfig, deckLang)
+          let result: { success: boolean; message: string }
+          try {
+            result = await executeTool(block.name, input, workingConfig, workshopId)
+          } catch (err: any) {
+            result = { success: false, message: err?.message || String(err) }
+          }
           toolResults.push({ tool: block.name, result })
+          actions.push(describe(!!result.success))
 
           toolUseResults.push({
             type: 'tool_result',
@@ -1352,6 +1384,7 @@ Before making large changes, ask when:
       role: 'assistant',
       message: finalTextContent,
       toolResults: toolResults,
+      actions,
       updatedConfig: workingConfig,
     })
   } catch (error: any) {

@@ -427,6 +427,8 @@ export const aiAPI = {
   ): Promise<{
     message: string
     toolResults?: AIToolResult[]
+    /** One plain sentence per action, in the deck language. */
+    actions?: { tool: string; ok: boolean; summary: string }[]
     updatedConfig?: WorkshopConfig
   }> {
     return fetchJSON('/ai/chat', {

@@ -837,6 +837,15 @@ export const translations = {
     sfTooLong: 'A slide holds up to 4 paragraphs and 8 points. Shorten it, or use Edit as Markdown.',
     sfMarkdown: 'Edit as Markdown',
     acTextSlide: 'Text slide',
+    wsAI: 'AI assistant',
+    wsAIIntro: 'Ask for a change to this deck, for example:',
+    wsAIEx1: 'Add the short version of data quality assessment to day 2',
+    wsAIEx2: 'Move the tea break after data extraction on day 1',
+    wsAIEx3: 'Add a 30-minute group discussion after lunch on day 1',
+    wsAIPlaceholder: 'Ask for a change',
+    wsAISend: 'Send',
+    wsAIWorking: 'Working on it…',
+    wsAIFailed: 'The AI could not answer.',
   },
   fr: {
     // Landing page
@@ -1671,6 +1680,15 @@ export const translations = {
     sfTooLong: 'Une diapositive contient au plus 4 paragraphes et 8 points. Raccourcissez-la ou utilisez Modifier en Markdown.',
     sfMarkdown: 'Modifier en Markdown',
     acTextSlide: 'Diapositive de texte',
+    wsAI: 'Assistant IA',
+    wsAIIntro: 'Demandez une modification de ce deck, par exemple :',
+    wsAIEx1: "Ajouter la version courte de l'évaluation de la qualité des données au jour 2",
+    wsAIEx2: "Placer la pause-café après l'extraction des données au jour 1",
+    wsAIEx3: 'Ajouter une discussion de groupe de 30 minutes après le déjeuner au jour 1',
+    wsAIPlaceholder: 'Demandez une modification',
+    wsAISend: 'Envoyer',
+    wsAIWorking: 'En cours…',
+    wsAIFailed: "L'IA n'a pas pu répondre.",
   }
 } as const
 

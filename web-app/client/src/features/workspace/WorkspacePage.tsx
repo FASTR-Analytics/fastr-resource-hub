@@ -4,6 +4,7 @@ import { useToast } from '../../components/Toast'
 import { Outline } from './Outline'
 import { SessionPanel } from './SessionPanel'
 import { AddContentPanel } from './AddContentPanel'
+import { AIPanel } from './AIPanel'
 import { SlideEditPanel, type EditableSlide } from './SlideEditPanel'
 import { useWorkshopStore } from '../../stores/workshop'
 import { workshopAPI } from '../../../lib/api'
@@ -52,6 +53,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const [exportOpen, setExportOpen] = useState(false)
   const [retry, setRetry] = useState(0)
   const [addingTo, setAddingTo] = useState<number | null>(null)
+  const [aiOpen, setAiOpen] = useState(false)
   const [flashId, setFlashId] = useState<string | null>(null)
   // A new text slide's session: its slide opens in fields once built.
   const [editNew, setEditNew] = useState<string | null>(null)
@@ -259,6 +261,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
         <span className="text-body-sm text-white/80 whitespace-nowrap" aria-live="polite">{langName} · {saved}</span>
         <div className="ml-auto flex items-center gap-2">
           <button type="button" onClick={onOpenBoard} className={`${HEAD_BTN} hover:bg-white/10`}>{L('wsEditAgenda')}</button>
+          <button type="button" aria-pressed={aiOpen} onClick={() => { setAddingTo(null); setAiOpen(o => !o) }} className={`${HEAD_BTN} hover:bg-white/10`}>{L('wsAI')}</button>
           <button type="button" onClick={onCheckDeck} className={`${HEAD_BTN} hover:bg-white/10`}>{L('checkDeck')}</button>
           <button type="button" aria-pressed={locked} onClick={toggleLock} className={`${HEAD_BTN} hover:bg-white/10`}>{L(locked ? 'unlock' : 'wsLock')}</button>
           <div className="relative">
@@ -300,7 +303,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
           onSelect={(sessionId, slide) => setPos({ sessionId, slide })}
           onMove={locked ? null : moveSession}
           onRemove={locked ? null : removeSession}
-          onAddContent={locked ? null : d => setAddingTo(d)}
+          onAddContent={locked ? null : d => { setAiOpen(false); setAddingTo(d) }}
           flashId={flashId}
           labels={{
             outline: L('wsOutline'), day: L('wsDay'), starts: L('wsStarts'), sessionsCount: L('wsSessionsCount'),
@@ -358,8 +361,10 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
         </main>
 
         {/* Session */}
-        <aside className="bg-white border-l border-fastr-rule overflow-y-auto px-6 py-5">
-          {addingTo !== null ? (
+        <aside className={`bg-white border-l border-fastr-rule ${aiOpen ? 'min-h-0' : 'overflow-y-auto px-6 py-5'}`}>
+          {aiOpen ? (
+            <AIPanel locked={locked} onClose={() => setAiOpen(false)} />
+          ) : addingTo !== null ? (
             <AddContentPanel day={addingTo} locked={locked} onClose={() => setAddingTo(null)} onAdd={s => addToDay(addingTo, s)}
               onNewTextSlide={() => addTextSlide(addingTo)} onImport={onImportSlides} />
           ) : session && currentDay && (

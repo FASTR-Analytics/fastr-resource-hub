@@ -83,7 +83,10 @@ export interface LocalAIMessage {
   role: 'user' | 'assistant'
   content: string
   toolCalls?: AIToolCall[]
-  actionsTaken?: string[]
+  /** What the AI changed, one plain sentence each; ok false = it failed. */
+  actions?: { ok: boolean; summary: string }[]
+  /** The request failed: content is the error text. */
+  failed?: boolean
 }
 
 interface WorkshopStore {
@@ -753,14 +756,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
 
       const response = await api.aiChat(messages, get().currentWorkshopId || undefined, currentConfig as any)
 
-      const actionsTaken: string[] = []
-
-      // Process tool results if any
-      if (response.toolResults && response.toolResults.length > 0) {
-        for (const result of response.toolResults) {
-          actionsTaken.push(`${result.tool}: ${JSON.stringify(result.result)}`)
-        }
-      }
+      const actions = (response.actions || []).map(a => ({ ok: a.ok, summary: a.summary }))
 
       // If config was updated by AI, refresh it and save to database
       if (response.updatedConfig) {
@@ -773,7 +769,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
         aiMessages: [...get().aiMessages, {
           role: 'assistant',
           content: response.message,
-          actionsTaken: actionsTaken.length > 0 ? actionsTaken : undefined,
+          actions: actions.length > 0 ? actions : undefined,
         }],
         aiLoading: false,
       })
@@ -781,7 +777,7 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
       set({
         aiMessages: [
           ...get().aiMessages,
-          { role: 'assistant', content: `Error: ${error.message}` },
+          { role: 'assistant', content: error.message, failed: true },
         ],
         aiLoading: false,
       })

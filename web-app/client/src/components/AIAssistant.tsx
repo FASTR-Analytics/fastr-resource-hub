@@ -73,12 +73,12 @@ export function AIAssistant() {
                 <p className="whitespace-pre-wrap">{msg.content}</p>
 
                 {/* Show actions taken */}
-                {msg.actionsTaken && msg.actionsTaken.length > 0 && (
+                {msg.actions && msg.actions.length > 0 && (
                   <div className="mt-2 pt-2 border-t border-gray-200 space-y-1">
-                    {msg.actionsTaken.map((action, i) => (
-                      <div key={i} className="flex items-start gap-1.5 text-xs text-green-600">
+                    {msg.actions.map((action, i) => (
+                      <div key={i} className={`flex items-start gap-1.5 text-xs ${action.ok ? 'text-green-600' : 'text-red-700'}`}>
                         <CheckCircle className="w-3 h-3 mt-0.5 flex-shrink-0" />
-                        <span>{action}</span>
+                        <span>{action.summary}</span>
                       </div>
                     ))}
                   </div>
