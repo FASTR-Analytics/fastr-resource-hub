@@ -6,6 +6,7 @@ import zlib from 'zlib'
 import { fileURLToPath } from 'url'
 import imageSize from 'image-size'
 import JSZip from 'jszip'
+import { readDiagramBlock, DRAWN_RE, type Diagram } from '../shared/diagram.js'
 import { COLORS, getThemeSpec, mapFontForPptx, type ThemeSpec } from './themeTokens.js'
 import { ACCENT_BAR, BULLET_INDENT_PT, CELL_PAD, COL_GAP, COLS, ROWS, SLIDE_H, FOOT, HEAD, MODULE, TITLE_LINE, LINE, ROW_GAP, ROW_H, colX, flow, setTitleRows, type FlowItem, type FlowSegment, FOOTER_RULE_Y, M, SLIDE_W, SPACE, TYPE, TYPE_STEP_COUNT, setTypeStep, ZONE, bodySizeFor, cell, lineCount, pictureInColumns, planTextPicture, rowY, rowsFor, spanH, spanW, splitBlocks, textCols, textHeight, type Box, type TextBlock } from './pptxGrid.js'
 
@@ -110,6 +111,8 @@ interface ParsedSlide {
   columns: { left: string; right: string } | null
   cssClass: string | null
   presenterNotes?: string
+  /** A diagram drawn in the Deck Builder, rebuilt as PowerPoint shapes. */
+  diagram?: Diagram | null
   header?: string   // Marp header directive in effect for this slide (kicker · locator)
   footer?: string   // Marp footer directive in effect for this slide
 }
@@ -182,6 +185,10 @@ function parseMarkdown(content: string): ParsedSlide[] {
     // Remove all presenter notes comments from content
     raw = raw.replace(notesRegex, '')
 
+    // A Deck Builder diagram: keep its data, drop the SVG drawn for the preview.
+    const diagram = readDiagramBlock(raw)
+    raw = raw.replace(DRAWN_RE, '')
+
     // Also remove any other HTML comments that are not directives (multi-line notes without PRESENTER NOTES label)
     raw = raw.replace(/<!--(?!\s*_)[\s\S]*?-->/g, '')
 
@@ -199,6 +206,7 @@ function parseMarkdown(content: string): ParsedSlide[] {
       columns: null,
       cssClass,
       presenterNotes,
+      diagram,
       header: slideHeader,
       footer: slideFooter,
     }

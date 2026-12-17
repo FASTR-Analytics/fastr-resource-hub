@@ -10,6 +10,7 @@ import {
 } from './moduleRegistry.js'
 import { getImportedSlides, getImportedModule, getExternalDeck, getExternalPages, getCustomSlides } from '../db/database.js'
 import { getThemeSpec, type ThemeSpec } from './themeTokens.js'
+import { expandDiagrams } from '../shared/diagram.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -530,9 +531,9 @@ async function buildSessionChunks(
     }
   }
 
-  // If we have any content, return it
+  // If we have any content, return it (stored diagrams drawn as SVG)
   if (chunks.length > 0) {
-    return chunks
+    return chunks.map(c => ({ ...c, content: expandDiagrams(c.content) }))
   }
 
   const computed = (content: string | null): SessionChunk[] | null =>
