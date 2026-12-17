@@ -6,8 +6,8 @@
       .fraction-text { font-family: Poppins, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
       .fraction-text-sm { font-family: Poppins, Arial, sans-serif; font-size: 11px; font-weight: 500; fill: #ffffff; text-anchor: middle; }
       .info-text { font-family: Poppins, Arial, sans-serif; font-size: 11px; fill: #21568C; }
-      .box-num { fill: #91C2E8; stroke: #21568C; stroke-width: 2; rx: 6; }
-      .box-denom { fill: #B673A2; stroke: #501E50; stroke-width: 2; rx: 6; }
+      .box-num { fill: #91C2E8; stroke: #21568C; stroke-width: 2; rx: 0; }
+      .box-denom { fill: #B673A2; stroke: #501E50; stroke-width: 2; rx: 0; }
       .fraction-line { stroke: #0A544F; stroke-width: 3; }
       .times { font-family: Poppins, Arial, sans-serif; font-size: 28px; font-weight: 600; fill: #21568C; }
     </style>

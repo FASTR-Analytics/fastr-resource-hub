@@ -29,12 +29,12 @@ F = "font-family=\"Poppins, Arial, sans-serif\""
 
 def chip(x, y, label, fill, color):
     w = 7 * len(label) + 14
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="16" rx="8" fill="{fill}"/>'
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="16" fill="{fill}"/>'
             f'<text x="{x + w/2}" y="{y + 11.5}" text-anchor="middle" {F} font-size="8.5" font-weight="600" fill="{color}">{label}</text>', w)
 
 def product(x, y, name, typ, pk, sc, dark):
     col = "#0C716B" if dark else "#1FA29C"
-    s = [f'<rect x="{x}" y="{y}" width="300" height="42" rx="6" fill="#fff" stroke="{col}" stroke-width="1.2"/>',
+    s = [f'<rect x="{x}" y="{y}" width="300" height="42" fill="#fff" stroke="{col}" stroke-width="1.2"/>',
          f'<text x="{x+10}" y="{y+16}" {F} font-size="10" font-weight="700" fill="#0A544F">{name}</text>',
          f'<text x="{x+290}" y="{y+16}" text-anchor="end" {F} font-size="8.5" fill="#666">{typ}</text>']
     c1, w1 = chip(x + 10, y + 22, pk, "#E8F4F3", "#0C716B")
@@ -45,12 +45,12 @@ def build(lang):
     t = T[lang]
     g = []
     g.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380">')
-    g.append('<rect x="20" y="20" width="660" height="340" rx="14" fill="#F8F9FA" stroke="#0A544F" stroke-width="2.5"/>')
-    g.append('<rect x="20" y="20" width="220" height="32" rx="8" fill="#0A544F"/>')
+    g.append('<rect x="20" y="20" width="660" height="340" fill="#F8F9FA" stroke="#0A544F" stroke-width="2.5"/>')
+    g.append('<rect x="20" y="20" width="220" height="32" fill="#0A544F"/>')
     g.append(f'<text x="130" y="41" text-anchor="middle" {F} font-size="13" font-weight="700" fill="#fff">{t["title"]}</text>')
     # Products panel
-    g.append('<rect x="40" y="68" width="330" height="262" rx="10" fill="#fff" stroke="#1FA29C" stroke-width="1.5"/>')
-    g.append('<rect x="40" y="68" width="330" height="28" rx="10" fill="#1FA29C"/><rect x="40" y="86" width="330" height="10" fill="#1FA29C"/>')
+    g.append('<rect x="40" y="68" width="330" height="262" fill="#fff" stroke="#1FA29C" stroke-width="1.5"/>')
+    g.append('<rect x="40" y="68" width="330" height="28" fill="#1FA29C"/><rect x="40" y="86" width="330" height="10" fill="#1FA29C"/>')
     g.append(f'<text x="205" y="87" text-anchor="middle" {F} font-size="11" font-weight="700" fill="#fff">{t["products"]}</text>')
     g.append(f'<polygon points="52,109 52,119 60,114" fill="#0C716B"/><text x="66" y="116" {F} font-size="10" font-weight="700" fill="#0C716B">{t["f1"]}</text><text x="358" y="116" text-anchor="end" {F} font-size="8.5" fill="#999">{t["folder"]}</text>')
     g.append(product(58, 124, t["p1"], t["p1t"], t["chip1"], t["chip2"], False))
@@ -59,12 +59,12 @@ def build(lang):
     g.append(product(58, 246, t["p3"], t["p3t"], t["chip1"], t["chip2"], True))
     # Packages panel
     def panel(x, y, h, head, rows, fills):
-        s = [f'<rect x="{x}" y="{y}" width="270" height="{h}" rx="10" fill="#fff" stroke="#0C716B" stroke-width="1.5"/>',
-             f'<rect x="{x}" y="{y}" width="270" height="28" rx="10" fill="#0C716B"/><rect x="{x}" y="{y+18}" width="270" height="10" fill="#0C716B"/>',
+        s = [f'<rect x="{x}" y="{y}" width="270" height="{h}" fill="#fff" stroke="#0C716B" stroke-width="1.5"/>',
+             f'<rect x="{x}" y="{y}" width="270" height="28" fill="#0C716B"/><rect x="{x}" y="{y+18}" width="270" height="10" fill="#0C716B"/>',
              f'<text x="{x+135}" y="{y+19}" text-anchor="middle" {F} font-size="11" font-weight="700" fill="#fff">{head}</text>']
         for i, (r, fl) in enumerate(zip(rows, fills)):
             yy = y + 40 + i * 30
-            s.append(f'<rect x="{x+12}" y="{yy}" width="246" height="22" rx="5" fill="{fl}"/>')
+            s.append(f'<rect x="{x+12}" y="{yy}" width="246" height="22" fill="{fl}"/>')
             s.append(f'<text x="{x+22}" y="{yy+15}" {F} font-size="9.5" font-weight="600" fill="#0A544F">{r}</text>')
         return "\n".join(s)
     g.append(panel(390, 68, 112, t["packages"], [t["pk1"], t["pk2"]], ["#E8F4F3", "#F8F9FA"]))

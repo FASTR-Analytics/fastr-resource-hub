@@ -8,7 +8,7 @@
   </style>
 
   <!-- Top box (teal) -->
-  <rect x="180" y="30" width="440" height="70" rx="8" ry="8" fill="#e0f2f1" stroke="#4db6ac" stroke-width="2"/>
+  <rect x="180" y="30" width="440" height="70" fill="#e0f2f1" stroke="#4db6ac" stroke-width="2"/>
   <text x="400" y="58" text-anchor="middle" class="box-text">Number of pregnant women who had 4+ ANC visits</text>
   <text x="400" y="80" text-anchor="middle" class="box-subtext-teal">(from DHIS-2)</text>
 
@@ -38,7 +38,7 @@
   <polygon points="400,290 395,300 405,300" fill="#fbbf24"/>
 
   <!-- Bottom box (orange/yellow) -->
-  <rect x="180" y="375" width="440" height="70" rx="8" ry="8" fill="#fef3c7" stroke="#fbbf24" stroke-width="2"/>
+  <rect x="180" y="375" width="440" height="70" fill="#fef3c7" stroke="#fbbf24" stroke-width="2"/>
   <text x="400" y="403" text-anchor="middle" class="box-text">Total pregnancies in the population</text>
   <text x="400" y="425" text-anchor="middle" class="box-subtext-orange">(not available in DHIS-2)</text>
 </svg>

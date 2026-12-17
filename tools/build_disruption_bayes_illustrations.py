@@ -59,7 +59,7 @@ def t(x, y, s, size=16, fill=INK, anchor='middle', weight=400):
 
 
 def clinic(x, y, w=70, h=50, col=DG, dim=False):
-    o = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{"#FFFFFF" if not dim else "#F3F5F5"}" stroke="{col if not dim else GREY}" stroke-width="2.5"/>'
+    o = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{"#FFFFFF" if not dim else "#F3F5F5"}" stroke="{col if not dim else GREY}" stroke-width="2.5"/>'
     o += f'<polygon points="{x-5},{y} {x+w/2},{y-22} {x+w+5},{y}" fill="{col if not dim else GREY}"/>'
     o += f'<rect x="{x+w/2-5}" y="{y+13}" width="10" height="26" fill="{RED if not dim else GREY}"/><rect x="{x+w/2-13}" y="{y+21}" width="26" height="10" fill="{RED if not dim else GREY}"/>'
     return o
@@ -82,13 +82,13 @@ def two_questions(L):
             if r == 0: b += t(x + 35, y0 - 16, f'{L["month"]} {c+1}', 11, MUTED)
             b += clinic(x, y + 24, 70, 44, DG, dim=not pattern[r][c])
     ly = y0 + rows * ch + 22
-    b += f'<rect x="{x0+120}" y="{ly-8}" width="16" height="16" rx="3" fill="#FFFFFF" stroke="{DG}" stroke-width="2"/>' + t(x0 + 144, ly + 5, L['rep'], 12, INK, anchor='start')
-    b += f'<rect x="{x0+300}" y="{ly-8}" width="16" height="16" rx="3" fill="#F3F5F5" stroke="{GREY}" stroke-width="2"/>' + t(x0 + 324, ly + 5, L['norep'], 12, INK, anchor='start')
+    b += f'<rect x="{x0+120}" y="{ly-8}" width="16" height="16" fill="#FFFFFF" stroke="{DG}" stroke-width="2"/>' + t(x0 + 144, ly + 5, L['rep'], 12, INK, anchor='start')
+    b += f'<rect x="{x0+300}" y="{ly-8}" width="16" height="16" fill="#F3F5F5" stroke="{GREY}" stroke-width="2"/>' + t(x0 + 324, ly + 5, L['norep'], 12, INK, anchor='start')
     # right: two question cards
     for i, (q, qb, col) in enumerate(((L['q1'], L['q1b'], NAVY), (L['q2'], L['q2b'], DG))):
         y = 70 + i * 150
-        b += f'<rect x="640" y="{y}" width="500" height="120" rx="12" fill="#FFFFFF" stroke="{col}" stroke-width="2"/>'
-        b += f'<rect x="640" y="{y}" width="500" height="40" rx="12" fill="{col}"/><rect x="640" y="{y+22}" width="500" height="18" fill="{col}"/>'
+        b += f'<rect x="640" y="{y}" width="500" height="120" fill="#FFFFFF" stroke="{col}" stroke-width="2"/>'
+        b += f'<rect x="640" y="{y}" width="500" height="40" fill="{col}"/><rect x="640" y="{y+22}" width="500" height="18" fill="{col}"/>'
         b += t(890, y + 26, q, 15, '#FFFFFF', weight=700)
         words, lines, cur = qb.split(), [], ''
         for w_ in words:
@@ -96,7 +96,7 @@ def two_questions(L):
             else: cur = (cur + ' ' + w_).strip()
         lines.append(cur)
         for k, ln in enumerate(lines[:3]): b += t(890, y + 64 + k * 20, ln, 13, INK)
-    b += f'<rect x="60" y="390" width="1080" height="48" rx="24" fill="{TINT}"/>'
+    b += f'<rect x="60" y="390" width="1080" height="48" fill="{TINT}"/>'
     b += t(600, 419, L['why'], 14, DG, weight=600)
     return b, 460
 
@@ -137,11 +137,11 @@ def chart(L):
     b += f'<line x1="{x0}" y1="{y0}" x2="{x0+xw}" y2="{y0}" stroke="{INK}" stroke-width="1.5"/>'
     for i in range(0, n, 3): b += t(X(i), y0 + 22, f'{L["month"]} {i+1}', 11, MUTED)
     # annotations
-    b += f'<rect x="{X(8)-6}" y="{Y(hi[8])-30}" width="200" height="24" rx="12" fill="{REDBG}" stroke="{RED}"/>'
+    b += f'<rect x="{X(8)-6}" y="{Y(hi[8])-30}" width="200" height="24" fill="{REDBG}" stroke="{RED}"/>'
     b += t(X(8) + 94, Y(hi[8]) - 13, L['below'], 12, RED, weight=700)
-    b += f'<rect x="{X(16)}" y="{Y(obs[18])-34}" width="220" height="24" rx="12" fill="{GREENBG}" stroke="{GREEN}"/>'
+    b += f'<rect x="{X(16)}" y="{Y(obs[18])-34}" width="220" height="24" fill="{GREENBG}" stroke="{GREEN}"/>'
     b += t(X(16) + 110, Y(obs[18]) - 17, L['above'], 12, GREEN, weight=700)
-    b += f'<rect x="{X(1)}" y="{Y(lo[1])+6}" width="230" height="24" rx="12" fill="#FFFFFF" stroke="{MUTED}"/>'
+    b += f'<rect x="{X(1)}" y="{Y(lo[1])+6}" width="230" height="24" fill="#FFFFFF" stroke="{MUTED}"/>'
     b += t(X(1) + 115, Y(lo[1]) + 23, L['inside'], 12, MUTED, weight=600)
     # legend
     lx, ly = 120, 410
@@ -157,7 +157,7 @@ def gaps(L):
     x0, y0, scale, bw = 140, 330, 0.26, 150
     for i, (lab, v, stroke, fill) in enumerate(bars):
         x = x0 + i * 330; h = v * scale
-        b += f'<rect x="{x}" y="{y0-h}" width="{bw}" height="{h}" rx="4" fill="{fill}" stroke="{stroke}" stroke-width="2.5" {"stroke-dasharray=\"6,4\"" if i == 0 else ""}/>'
+        b += f'<rect x="{x}" y="{y0-h}" width="{bw}" height="{h}" fill="{fill}" stroke="{stroke}" stroke-width="2.5" {"stroke-dasharray=\"6,4\"" if i == 0 else ""}/>'
         b += t(x + bw / 2, y0 - h - 10, f'{v}', 16, INK, weight=700)
         words, lines, cur = lab.split(), [], ''
         for w_ in words:
@@ -171,13 +171,13 @@ def gaps(L):
         b_ = f'<line x1="{xa+8}" y1="{ya}" x2="{xb-8}" y2="{ya}" stroke="{col}" stroke-width="2" stroke-dasharray="4,4"/>'
         b_ += f'<line x1="{xa+8}" y1="{yb}" x2="{xb-8}" y2="{yb}" stroke="{col}" stroke-width="2" stroke-dasharray="4,4"/>'
         b_ += f'<line x1="{xm}" y1="{ya}" x2="{xm}" y2="{yb}" stroke="{col}" stroke-width="3"/>'
-        b_ += f'<rect x="{xm-78}" y="{(ya+yb)/2-24}" width="156" height="46" rx="8" fill="#FFFFFF" stroke="{col}" stroke-width="2"/>'
+        b_ += f'<rect x="{xm-78}" y="{(ya+yb)/2-24}" width="156" height="46" fill="#FFFFFF" stroke="{col}" stroke-width="2"/>'
         b_ += t(xm, (ya + yb) / 2 - 5, head, 14, col, weight=700) + t(xm, (ya + yb) / 2 + 13, sub, 11, MUTED)
         return b_
     b += brace(x0 + bw, x0 + 330, y0 - 1000 * scale, y0 - 860 * scale, NAVY, L['g1'], L['g1b'])
     b += brace(x0 + 330 + bw, x0 + 660, y0 - 860 * scale, y0 - 700 * scale, RED, L['g2'], L['g2b'])
     b += f'<line x1="{x0-20}" y1="{y0}" x2="{x0+660+bw+20}" y2="{y0}" stroke="{INK}" stroke-width="1.5"/>'
-    b += f'<rect x="100" y="400" width="1000" height="44" rx="22" fill="{TINT}"/>'
+    b += f'<rect x="100" y="400" width="1000" height="44" fill="{TINT}"/>'
     b += t(600, 427, L['note'], 14, DG, weight=600)
     return b, 460
 

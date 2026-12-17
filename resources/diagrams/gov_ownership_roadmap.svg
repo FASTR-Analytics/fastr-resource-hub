@@ -20,7 +20,7 @@
     <text x="775" y="175" text-anchor="middle" dominant-baseline="central" fill="#E8F4F3" font-size="12" font-style="italic">end of GFF strategy period</text>
   </g>
   <g transform="translate(40,240)">
-    <rect x="0" y="0" width="880" height="70" rx="12" fill="#E8F4F3" stroke="#0C716B" stroke-width="1.5"/>
+    <rect x="0" y="0" width="880" height="70" fill="#E8F4F3" stroke="#0C716B" stroke-width="1.5"/>
     <text x="440" y="24" text-anchor="middle" dominant-baseline="central" fill="#0A544F" font-size="15" font-weight="600">What a country needs to take over</text>
     <text x="440" y="49" text-anchor="middle" dominant-baseline="central" fill="#0C716B" font-size="14">A server (its own or rented in the cloud) · an IT team to look after it · a budget for hosting and AI use</text>
   </g>

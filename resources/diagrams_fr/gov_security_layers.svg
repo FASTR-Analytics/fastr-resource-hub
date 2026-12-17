@@ -10,7 +10,7 @@
   <polyline points="120,165 152,165 145,158 152,165 145,172" fill="none" stroke="#0C716B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
   <g transform="translate(160,95)">
-    <rect x="0" y="0" width="200" height="140" rx="12" fill="#0A544F"/>
+    <rect x="0" y="0" width="200" height="140" fill="#0A544F"/>
     <text x="100" y="32" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="15.3" font-weight="600">1 · Connexion</text>
     <text x="100" y="66" text-anchor="middle" dominant-baseline="central" fill="#CAE6E9" font-size="12.6">L'identité est vérifiée —</text>
     <text x="100" y="86" text-anchor="middle" dominant-baseline="central" fill="#CAE6E9" font-size="12.6">à chaque requête,</text>
@@ -20,7 +20,7 @@
   <polyline points="368,165 400,165 393,158 400,165 393,172" fill="none" stroke="#0C716B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
   <g transform="translate(408,95)">
-    <rect x="0" y="0" width="200" height="140" rx="12" fill="#0C716B"/>
+    <rect x="0" y="0" width="200" height="140" fill="#0C716B"/>
     <text x="100" y="32" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="15.3" font-weight="600">2 · Permissions</text>
     <text x="100" y="66" text-anchor="middle" dominant-baseline="central" fill="#CAE6E9" font-size="12.6">Son rôle décide de ce</text>
     <text x="100" y="86" text-anchor="middle" dominant-baseline="central" fill="#CAE6E9" font-size="12.6">qu'il peut ouvrir —</text>
@@ -30,7 +30,7 @@
   <polyline points="616,165 648,165 641,158 648,165 641,172" fill="none" stroke="#0C716B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
   <g transform="translate(656,95)">
-    <rect x="0" y="0" width="200" height="140" rx="12" fill="#1FA29C"/>
+    <rect x="0" y="0" width="200" height="140" fill="#1FA29C"/>
     <text x="100" y="32" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="15.3" font-weight="600">3 · Chiffrement</text>
     <text x="100" y="66" text-anchor="middle" dominant-baseline="central" fill="#E8F4F3" font-size="12.6">Illisible pour quiconque</text>
     <text x="100" y="86" text-anchor="middle" dominant-baseline="central" fill="#E8F4F3" font-size="12.6">l'intercepterait</text>
@@ -46,7 +46,7 @@
   </g>
 
   <g transform="translate(30,290)">
-    <rect x="0" y="0" width="900" height="100" rx="12" fill="#E8F4F3" stroke="#0C716B" stroke-width="1.5"/>
+    <rect x="0" y="0" width="900" height="100" fill="#E8F4F3" stroke="#0C716B" stroke-width="1.5"/>
     <text x="450" y="34" text-anchor="middle" dominant-baseline="central" fill="#0A544F" font-size="14.4" font-weight="600">À part : la protection contre la perte</text>
     <text x="450" y="66" text-anchor="middle" dominant-baseline="central" fill="#0C716B" font-size="13.5">La base est sauvegardée toutes les 30 minutes, l'installation complète chaque jour — si un serveur tombe, tout peut être reconstruit</text>
   </g>

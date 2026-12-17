@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 250">
   <defs>
     <style>
-      .box { rx: 10; stroke-width: 2; }
+      .box { rx: 0; stroke-width: 2; }
       .box-assess { fill: #91C2E8; stroke: #21568C; }
       .box-adjust { fill: #B673A2; stroke: #501E50; }
       .box-util { fill: #1FA29C; stroke: #0C716B; }

@@ -71,7 +71,7 @@ def row(y, title, sub, steps, foot, dark, light, ink, badge_fill, badge_ink, car
     g.append(f'<text x="{x0}" y="{y - 12}" {F} font-size="11" fill="#666">{sub}</text>')
     for i, (n, head, body) in enumerate(steps):
         x = x0 + i * (card_w + gap)
-        g.append(f'<rect x="{x}" y="{y}" width="{card_w}" height="{h}" rx="10" fill="{light}" stroke="{dark}" stroke-width="1.4"/>')
+        g.append(f'<rect x="{x}" y="{y}" width="{card_w}" height="{h}" fill="{light}" stroke="{dark}" stroke-width="1.4"/>')
         g.append(f'<circle cx="{x + 20}" cy="{y + 22}" r="12" fill="{badge_fill}"/>')
         g.append(f'<text x="{x + 20}" y="{y + 26.5}" text-anchor="middle" {F} font-size="12" font-weight="700" fill="{badge_ink}">{n}</text>')
         hy = y + 50

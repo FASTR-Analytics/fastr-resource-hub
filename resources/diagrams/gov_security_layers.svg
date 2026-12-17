@@ -12,7 +12,7 @@
 
   <!-- Check 1 -->
   <g transform="translate(160,95)">
-    <rect x="0" y="0" width="200" height="140" rx="12" fill="#0A544F"/>
+    <rect x="0" y="0" width="200" height="140" fill="#0A544F"/>
     <text x="100" y="32" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="17" font-weight="600">1 · Sign-in</text>
     <text x="100" y="66" text-anchor="middle" dominant-baseline="central" fill="#CAE6E9" font-size="14">Identity is verified —</text>
     <text x="100" y="86" text-anchor="middle" dominant-baseline="central" fill="#CAE6E9" font-size="14">again at every request,</text>
@@ -23,7 +23,7 @@
 
   <!-- Check 2 -->
   <g transform="translate(408,95)">
-    <rect x="0" y="0" width="200" height="140" rx="12" fill="#0C716B"/>
+    <rect x="0" y="0" width="200" height="140" fill="#0C716B"/>
     <text x="100" y="32" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="17" font-weight="600">2 · Permissions</text>
     <text x="100" y="66" text-anchor="middle" dominant-baseline="central" fill="#CAE6E9" font-size="14">Their role decides</text>
     <text x="100" y="86" text-anchor="middle" dominant-baseline="central" fill="#CAE6E9" font-size="14">what they can open —</text>
@@ -34,7 +34,7 @@
 
   <!-- Check 3 -->
   <g transform="translate(656,95)">
-    <rect x="0" y="0" width="200" height="140" rx="12" fill="#1FA29C"/>
+    <rect x="0" y="0" width="200" height="140" fill="#1FA29C"/>
     <text x="100" y="32" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="17" font-weight="600">3 · Encryption</text>
     <text x="100" y="66" text-anchor="middle" dominant-baseline="central" fill="#E8F4F3" font-size="14">Unreadable to anyone</text>
     <text x="100" y="86" text-anchor="middle" dominant-baseline="central" fill="#E8F4F3" font-size="14">who intercepts it</text>
@@ -52,7 +52,7 @@
 
   <!-- Backups band -->
   <g transform="translate(30,290)">
-    <rect x="0" y="0" width="900" height="100" rx="12" fill="#E8F4F3" stroke="#0C716B" stroke-width="1.5"/>
+    <rect x="0" y="0" width="900" height="100" fill="#E8F4F3" stroke="#0C716B" stroke-width="1.5"/>
     <text x="450" y="34" text-anchor="middle" dominant-baseline="central" fill="#0A544F" font-size="16" font-weight="600">Separately: protection against loss</text>
     <text x="450" y="66" text-anchor="middle" dominant-baseline="central" fill="#0C716B" font-size="15">The database is backed up every 30 minutes, the full installation daily — if a server fails, everything can be rebuilt</text>
   </g>

@@ -2,7 +2,7 @@
   <text x="14" y="20" font-size="14" font-weight="700" fill="#0A544F">DISAGGREGATE “ANC1 by district”<tspan font-weight="400" fill="#5A6B6A"> — four ways to display the parts</tspan></text>
 
   <!-- ===== Panel 1: Lines ===== -->
-  <rect x="10" y="34" width="166" height="130" rx="4" fill="#F7FBFA" stroke="#E0E8E7"/>
+  <rect x="10" y="34" width="166" height="130" fill="#F7FBFA" stroke="#E0E8E7"/>
   <line x1="26" y1="44" x2="26" y2="138" stroke="#CAD6D4"/>
   <line x1="26" y1="138" x2="166" y2="138" stroke="#CAD6D4"/>
   <polyline points="30,116 64,104 98,114 132,92 162,104" fill="none" stroke="#0A544F" stroke-width="2"/>
@@ -13,25 +13,25 @@
   <text x="93" y="196" font-size="8" fill="#5A6B6A" text-anchor="middle">one line per district</text>
 
   <!-- ===== Panel 2: Grid (small multiples) ===== -->
-  <rect x="186" y="34" width="166" height="130" rx="4" fill="#F7FBFA" stroke="#E0E8E7"/>
+  <rect x="186" y="34" width="166" height="130" fill="#F7FBFA" stroke="#E0E8E7"/>
   <!-- 4 mini charts -->
   <g>
-    <rect x="196" y="44" width="70" height="52" rx="2" fill="#ffffff" stroke="#DCE6E4"/>
+    <rect x="196" y="44" width="70" height="52" fill="#ffffff" stroke="#DCE6E4"/>
     <rect x="204" y="74" width="9" height="14" fill="#0A544F"/><rect x="218" y="66" width="9" height="22" fill="#0A544F"/><rect x="232" y="70" width="9" height="18" fill="#0A544F"/><rect x="246" y="60" width="9" height="28" fill="#0A544F"/>
     <text x="231" y="56" font-size="6.5" fill="#6b7a78" text-anchor="middle">Dist A</text>
   </g>
   <g>
-    <rect x="272" y="44" width="70" height="52" rx="2" fill="#ffffff" stroke="#DCE6E4"/>
+    <rect x="272" y="44" width="70" height="52" fill="#ffffff" stroke="#DCE6E4"/>
     <rect x="280" y="72" width="9" height="16" fill="#1FA29C"/><rect x="294" y="68" width="9" height="20" fill="#1FA29C"/><rect x="308" y="76" width="9" height="12" fill="#1FA29C"/><rect x="322" y="64" width="9" height="24" fill="#1FA29C"/>
     <text x="307" y="56" font-size="6.5" fill="#6b7a78" text-anchor="middle">Dist B</text>
   </g>
   <g>
-    <rect x="196" y="102" width="70" height="52" rx="2" fill="#ffffff" stroke="#DCE6E4"/>
+    <rect x="196" y="102" width="70" height="52" fill="#ffffff" stroke="#DCE6E4"/>
     <rect x="204" y="132" width="9" height="14" fill="#4FB3B0"/><rect x="218" y="126" width="9" height="20" fill="#4FB3B0"/><rect x="232" y="130" width="9" height="16" fill="#4FB3B0"/><rect x="246" y="122" width="9" height="24" fill="#4FB3B0"/>
     <text x="231" y="114" font-size="6.5" fill="#6b7a78" text-anchor="middle">Dist C</text>
   </g>
   <g>
-    <rect x="272" y="102" width="70" height="52" rx="2" fill="#ffffff" stroke="#DCE6E4"/>
+    <rect x="272" y="102" width="70" height="52" fill="#ffffff" stroke="#DCE6E4"/>
     <rect x="280" y="130" width="9" height="16" fill="#86C9C6"/><rect x="294" y="134" width="9" height="12" fill="#86C9C6"/><rect x="308" y="126" width="9" height="20" fill="#86C9C6"/><rect x="322" y="132" width="9" height="14" fill="#86C9C6"/>
     <text x="307" y="114" font-size="6.5" fill="#6b7a78" text-anchor="middle">Dist D</text>
   </g>
@@ -39,7 +39,7 @@
   <text x="269" y="196" font-size="8" fill="#5A6B6A" text-anchor="middle">a mini chart for each</text>
 
   <!-- ===== Panel 3: Rows ===== -->
-  <rect x="362" y="44" width="150" height="110" rx="3" fill="#ffffff" stroke="#D6E6E4"/>
+  <rect x="362" y="44" width="150" height="110" fill="#ffffff" stroke="#D6E6E4"/>
   <rect x="362" y="44" width="150" height="18" fill="#E8F4F3"/>
   <line x1="452" y1="44" x2="452" y2="154" stroke="#E6EFEE"/>
   <text x="368" y="57" font-size="8" font-weight="700" fill="#0A544F">District</text>
@@ -52,7 +52,7 @@
   <text x="437" y="196" font-size="8" fill="#5A6B6A" text-anchor="middle">one row per district</text>
 
   <!-- ===== Panel 4: Columns ===== -->
-  <rect x="524" y="60" width="184" height="44" rx="3" fill="#ffffff" stroke="#D6E6E4"/>
+  <rect x="524" y="60" width="184" height="44" fill="#ffffff" stroke="#D6E6E4"/>
   <rect x="524" y="60" width="184" height="18" fill="#E8F4F3"/>
   <line x1="570" y1="60" x2="570" y2="104" stroke="#E6EFEE"/>
   <line x1="616" y1="60" x2="616" y2="104" stroke="#E6EFEE"/>

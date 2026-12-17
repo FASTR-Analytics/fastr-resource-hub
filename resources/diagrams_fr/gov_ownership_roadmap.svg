@@ -20,7 +20,7 @@
     <text x="775" y="175" text-anchor="middle" dominant-baseline="central" fill="#E8F4F3" font-size="12" font-style="italic">fin de la période stratégique du GFF</text>
   </g>
   <g transform="translate(40,240)">
-    <rect x="0" y="0" width="880" height="70" rx="12" fill="#E8F4F3" stroke="#0C716B" stroke-width="1.5"/>
+    <rect x="0" y="0" width="880" height="70" fill="#E8F4F3" stroke="#0C716B" stroke-width="1.5"/>
     <text x="440" y="24" text-anchor="middle" dominant-baseline="central" fill="#0A544F" font-size="15" font-weight="600">Ce qu'il faut au pays pour prendre le relais</text>
     <text x="440" y="49" text-anchor="middle" dominant-baseline="central" fill="#0C716B" font-size="14">Un serveur (le sien ou loué dans le cloud) · une équipe informatique pour l'entretenir · un budget hébergement et IA</text>
   </g>

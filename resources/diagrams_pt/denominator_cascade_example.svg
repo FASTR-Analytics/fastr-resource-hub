@@ -37,42 +37,42 @@
   <!-- ==================== ROW 1: Main flow boxes ==================== -->
 
   <!-- Box 0: #ANC-1 (green, center=100) -->
-  <rect class="box-anc" x="45" y="140" width="110" height="70" rx="6"/>
+  <rect class="box-anc" x="45" y="140" width="110" height="70"/>
   <text class="text-white" x="100" y="180">#ANC-1</text>
 
   <!-- Forward arrow 0 -->
   <line class="arrow-forward" x1="155" y1="175" x2="225" y2="175"/>
 
   <!-- Box 1: Pregnancies (center=290) -->
-  <rect class="box-main" x="235" y="140" width="110" height="70" rx="6"/>
+  <rect class="box-main" x="235" y="140" width="110" height="70"/>
   <text class="text-dark" x="290" y="180">#Gravidez</text>
 
   <!-- Forward arrow 1 -->
   <line class="arrow-forward" x1="345" y1="175" x2="415" y2="175"/>
 
   <!-- Box 2: Deliveries (center=480) -->
-  <rect class="box-main" x="425" y="140" width="110" height="70" rx="6"/>
+  <rect class="box-main" x="425" y="140" width="110" height="70"/>
   <text class="text-dark" x="480" y="180">#Entregas</text>
 
   <!-- Forward arrow 2 -->
   <line class="arrow-forward" x1="535" y1="175" x2="605" y2="175"/>
 
   <!-- Box 3: Births (center=670) -->
-  <rect class="box-main" x="615" y="140" width="110" height="70" rx="6"/>
+  <rect class="box-main" x="615" y="140" width="110" height="70"/>
   <text class="text-dark" x="670" y="180">#Nascimentos</text>
 
   <!-- Forward arrow 3 -->
   <line class="arrow-forward" x1="725" y1="175" x2="795" y2="175"/>
 
   <!-- Box 4: Live births (center=860) -->
-  <rect class="box-main" x="805" y="140" width="110" height="70" rx="6"/>
+  <rect class="box-main" x="805" y="140" width="110" height="70"/>
   <text class="text-dark" x="860" y="180"># Nascidos vivos</text>
 
   <!-- Forward arrow 4 -->
   <line class="arrow-forward" x1="915" y1="175" x2="985" y2="175"/>
 
   <!-- Box 5: Infants eligible for DPT1 (center=1060) -->
-  <rect class="box-main" x="995" y="140" width="130" height="70" rx="6"/>
+  <rect class="box-main" x="995" y="140" width="130" height="70"/>
   <text class="text-dark" x="1060" y="168"># Bebés</text>
   <text class="text-dark" x="1060" y="185">elegível para</text>
   <text class="text-dark" x="1060" y="202">DPT1</text>
@@ -83,7 +83,7 @@
   <line class="arrow-down" x1="100" y1="210" x2="100" y2="245"/>
 
   <!-- Adjustment box 0: Divide by ANC-1 coverage (center=100) -->
-  <rect class="box-adjustment" x="35" y="255" width="130" height="70" rx="6"/>
+  <rect class="box-adjustment" x="35" y="255" width="130" height="70"/>
   <text class="text-white" x="100" y="275">Dividir #ANC-1</text>
   <text class="text-white" x="100" y="291">por ANC-1</text>
   <text class="text-white" x="100" y="307">cobertura</text>
@@ -93,7 +93,7 @@
   <line class="arrow-down" x1="385" y1="210" x2="385" y2="245"/>
 
   <!-- Adjustment box 1: Remove pregnancy losses (center=385) -->
-  <rect class="box-adjustment" x="320" y="255" width="130" height="60" rx="6"/>
+  <rect class="box-adjustment" x="320" y="255" width="130" height="60"/>
   <text class="text-white" x="385" y="278">Remover</text>
   <text class="text-white" x="385" y="294">#gravidez</text>
   <text class="text-white" x="385" y="310">perdas</text>
@@ -102,14 +102,14 @@
   <line class="arrow-down" x1="575" y1="210" x2="575" y2="245"/>
 
   <!-- Adjustment box 2: Add twins (center=575) -->
-  <rect class="box-adjustment" x="510" y="255" width="130" height="60" rx="6"/>
+  <rect class="box-adjustment" x="510" y="255" width="130" height="60"/>
   <text class="text-white" x="575" y="285">Adicionar #gémeos</text>
 
   <!-- Down arrow between Births and Live births -->
   <line class="arrow-down" x1="765" y1="210" x2="765" y2="245"/>
 
   <!-- Adjustment box 3: Remove Stillbirths (center=765) -->
-  <rect class="box-adjustment" x="700" y="255" width="130" height="60" rx="6"/>
+  <rect class="box-adjustment" x="700" y="255" width="130" height="60"/>
   <text class="text-white" x="765" y="282">Remover</text>
   <text class="text-white" x="765" y="298">#Nascimentos de fetos</text>
 
@@ -117,38 +117,38 @@
   <line class="arrow-down" x1="955" y1="210" x2="955" y2="245"/>
 
   <!-- Adjustment box 4: Remove neonatal (center=955) -->
-  <rect class="box-adjustment" x="890" y="255" width="130" height="60" rx="6"/>
+  <rect class="box-adjustment" x="890" y="255" width="130" height="60"/>
   <text class="text-white" x="955" y="282">Remover</text>
   <text class="text-white" x="955" y="298">#neonatal</text>
 
   <!-- ==================== ROW 3: Formula boxes (under corresponding main boxes) ==================== -->
 
   <!-- Formula box 0: Pregnancies formula (center=290, under Pregnancies) -->
-  <rect class="box-formula" x="200" y="370" width="180" height="70" rx="6"/>
+  <rect class="box-formula" x="200" y="370" width="180" height="70"/>
   <text class="text-formula" x="290" y="395">#Gravidez</text>
   <text class="text-formula" x="290" y="411">=#ANC-1/ANC-1</text>
   <text class="text-formula" x="290" y="427">cobertura</text>
 
   <!-- Formula box 1: Deliveries formula (center=480, under Deliveries) -->
-  <rect class="box-formula" x="390" y="370" width="180" height="70" rx="6"/>
+  <rect class="box-formula" x="390" y="370" width="180" height="70"/>
   <text class="text-formula" x="480" y="392">#Entregas =</text>
   <text class="text-formula" x="480" y="408">#Pregnancies* (1-</text>
   <text class="text-formula" x="480" y="424">Taxa de perda de gravidez)</text>
 
   <!-- Formula box 2: Births formula (center=670, under Births) -->
-  <rect class="box-formula" x="580" y="370" width="180" height="70" rx="6"/>
+  <rect class="box-formula" x="580" y="370" width="180" height="70"/>
   <text class="text-formula" x="670" y="392">#Nascimentos =</text>
   <text class="text-formula" x="670" y="408">#Entregas/(1-</text>
   <text class="text-formula" x="670" y="424">(tarifa dupla/2))</text>
 
   <!-- Formula box 3: Live births formula (center=860, under Live births) -->
-  <rect class="box-formula" x="770" y="370" width="180" height="70" rx="6"/>
+  <rect class="box-formula" x="770" y="370" width="180" height="70"/>
   <text class="text-formula" x="860" y="392">#Nascidos vivos</text>
   <text class="text-formula" x="860" y="408">#Nascimentos* (1-</text>
   <text class="text-formula" x="860" y="424">Taxa de nados-mortos)</text>
 
   <!-- Formula box 4: DPT1 formula (center=1060, under DPT1) -->
-  <rect class="box-formula" x="965" y="370" width="190" height="70" rx="6"/>
+  <rect class="box-formula" x="965" y="370" width="190" height="70"/>
   <text class="text-formula" x="1060" y="392">#Bebés elegíveis</text>
   <text class="text-formula" x="1060" y="408">para DPT1 = #Live</text>
   <text class="text-formula" x="1060" y="424">nascimentos * (1- NMR)</text>
@@ -156,7 +156,7 @@
   <!-- ==================== Default values section ==================== -->
 
   <!-- Background for defaults -->
-  <rect x="40" y="470" width="1120" height="70" fill="#CAE6E9" rx="6"/>
+  <rect x="40" y="470" width="1120" height="70" fill="#CAE6E9"/>
 
   <!-- Default values label -->
   <text class="default-label" x="60" y="500">Predefinição</text>

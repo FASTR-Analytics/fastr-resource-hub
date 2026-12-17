@@ -7,7 +7,7 @@
   <path d="M745 163 L757 175 L745 187" fill="none" stroke="#1FA29C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- ===== Card 1 — Funding shifts ===== -->
-  <rect x="16" y="58" width="215" height="234" rx="16" fill="#FDE8E8" stroke="#C53030" stroke-width="1.5"/>
+  <rect x="16" y="58" width="215" height="234" fill="#FDE8E8" stroke="#C53030" stroke-width="1.5"/>
   <circle cx="123.5" cy="116" r="27" fill="#C53030"/>
   <path d="M123.5 102 V128 M113.5 119 L123.5 130 L133.5 119" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="123.5" y="184" text-anchor="middle" font-size="20" font-weight="700" fill="#C53030">Funding shifts</text>
@@ -17,7 +17,7 @@
   </text>
 
   <!-- ===== Card 2 — What's affected? ===== -->
-  <rect x="267" y="58" width="215" height="234" rx="16" fill="#F8D7D5" stroke="#C53030" stroke-width="1.5"/>
+  <rect x="267" y="58" width="215" height="234" fill="#F8D7D5" stroke="#C53030" stroke-width="1.5"/>
   <circle cx="374.5" cy="116" r="27" fill="#C53030"/>
   <text x="374.5" y="117" text-anchor="middle" dominant-baseline="central" font-size="30" font-weight="800" fill="#fff">?</text>
   <text x="374.5" y="184" text-anchor="middle" font-size="20" font-weight="700" fill="#C53030">What's affected?</text>
@@ -28,12 +28,12 @@
   </text>
 
   <!-- ===== Card 3 — FASTR (the turn) ===== -->
-  <rect x="518" y="58" width="215" height="234" rx="16" fill="#0A544F"/>
+  <rect x="518" y="58" width="215" height="234" fill="#0A544F"/>
   <circle cx="625.5" cy="116" r="27" fill="#D0CB17"/>
   <g fill="#0A544F">
-    <rect x="612" y="114" width="6.5" height="14" rx="1"/>
-    <rect x="622.25" y="106" width="6.5" height="22" rx="1"/>
-    <rect x="632.5" y="119" width="6.5" height="9" rx="1"/>
+    <rect x="612" y="114" width="6.5" height="14"/>
+    <rect x="622.25" y="106" width="6.5" height="22"/>
+    <rect x="632.5" y="119" width="6.5" height="9"/>
   </g>
   <text x="625.5" y="186" text-anchor="middle" font-size="25" font-weight="800" fill="#ffffff" letter-spacing="0.5">FASTR</text>
   <text x="625.5" y="218" text-anchor="middle" font-size="14.5" fill="#CAE6E9">
@@ -43,7 +43,7 @@
   </text>
 
   <!-- ===== Card 4 — Act in time ===== -->
-  <rect x="769" y="58" width="215" height="234" rx="16" fill="#E8F4F3" stroke="#1FA29C" stroke-width="1.5"/>
+  <rect x="769" y="58" width="215" height="234" fill="#E8F4F3" stroke="#1FA29C" stroke-width="1.5"/>
   <circle cx="876.5" cy="116" r="27" fill="#0C716B"/>
   <path d="M864 116 L872.5 125 L889 107" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="876.5" y="184" text-anchor="middle" font-size="20" font-weight="700" fill="#0A544F">Act in time</text>

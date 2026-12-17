@@ -16,7 +16,7 @@
   <text class="title" x="210" y="25" text-anchor="middle">Distrito X - Serviços ANC</text>
 
   <!-- ANC1 Box (wider, at top) -->
-  <rect class="box-anc1" x="60" y="50" width="300" height="45" rx="6"/>
+  <rect class="box-anc1" x="60" y="50" width="300" height="45"/>
   <text class="box-label" x="210" y="78">ANC1: 5.200 visitas</text>
   <text class="annotation" x="210" y="108">Mulheres que iniciam o ANC</text>
 
@@ -25,7 +25,7 @@
   <path class="connector" d="M 310 95 L 285 130"/>
 
   <!-- ANC4 Box (narrower, at bottom) -->
-  <rect class="box-anc4" x="110" y="130" width="200" height="45" rx="6"/>
+  <rect class="box-anc4" x="110" y="130" width="200" height="45"/>
   <text class="box-label" x="210" y="158">ANC4: 4.100 visitas</text>
   <text class="annotation" x="210" y="188">Mulheres que completam 4 visitas</text>
 
