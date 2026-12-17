@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef, memo } from 'react'
+import React, { useState, useEffect, useMemo, memo } from 'react'
 import { useWorkshopStore } from '../stores/workshop'
 import { t } from '../i18n/translations'
 import {
@@ -31,6 +31,7 @@ function isSessionLocked(sessionName: string, sessionType: string): boolean {
   return false
 }
 import { CustomSlideEditor } from './CustomSlideEditor'
+import { slideDocument, LazySlideFrame } from '../lib/slideFrame'
 import { SlideMarkdownEditor } from './SlideMarkdownEditor'
 import {
   DndContext,
@@ -89,52 +90,6 @@ interface SortableSessionProps {
   onOpenSettings?: () => void
   onEditClick: (session: SessionGroup) => void
   onDeleteClick: (session: SessionGroup) => void
-}
-
-/**
- * A slide thumbnail that only mounts its iframe while it is near the viewport.
- * A deck has one to two hundred slides; keeping every one live was the main
- * cost of the Preview screen. Far-away thumbnails show a flat placeholder and
- * release their document when scrolled away.
- */
-/** Standalone document for one slide: shared frame CSS + the slide's SVG. */
-export function slideDocument(frameCss: string, body: string): string {
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><base href="/"><style>${frameCss}</style></head><body><div class="marpit">${body}</div></body></html>`
-}
-
-function LazySlideFrame({ html, title }: { html: string; title: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [near, setNear] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (typeof IntersectionObserver === 'undefined') { setNear(true); return }
-    const io = new IntersectionObserver(
-      entries => entries.forEach(e => setNear(e.isIntersecting)),
-      { root: null, rootMargin: '900px 0px' }
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return (
-    <div ref={ref} className="w-full h-full bg-white">
-      {near ? (
-        <iframe
-          srcDoc={html}
-          className="pointer-events-none bg-white"
-          style={{
-            width: 960,
-            height: 540,
-            transform: 'scale(calc(var(--slide-zoom, 1) * 0.2083333))',
-            transformOrigin: 'top left',
-          }}
-          title={title}
-        />
-      ) : (
-        <div className="w-full h-full bg-gray-100" aria-hidden />
-      )}
-    </div>
-  )
 }
 
 const SortableSession = memo(function SortableSession({ session, showLabels, workshopLocked, frameCss, onSlideClick, onSlideEdit, onOpenSettings, onEditClick, onDeleteClick }: SortableSessionProps) {

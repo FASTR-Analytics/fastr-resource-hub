@@ -183,6 +183,8 @@ The workspace lives at `/workshops/:id` on the branch (`client/src/lib/urlRoutes
 
 Done when every existing deck (copy of the live data) opens with the right days, sessions and slides, and arrow keys move through slides.
 
+*Status, 17 December 2026:* built. Opening a deck now shows the workspace; the old board is at `/workshops/:id/board` ("Edit agenda") until 2b–2d replace it, and `/preview` opens the workspace. Checked on a copy of the live data: all 11 decks open with the right days and sessions, arrow keys move both ways, no page errors, EN and FR.
+
 **2b. Reorder and remove.**
 - Drag (`@dnd-kit`, already installed), keyboard moves, the "⋯" menu and the Undo toast.
 - Reuse the store's `reorderSession` and `moveSessionToDay`.

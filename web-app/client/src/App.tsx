@@ -64,6 +64,7 @@ import { EditSessionModal } from './features/workshop-builder/EditSessionModal'
 import { Modal } from './components/ui/Modal'
 import { AddContentDrawer } from './features/workshop-builder/AddContentDrawer'
 import { SettingsPage } from './features/settings/SettingsPage'
+import { WorkspacePage } from './features/workspace/WorkspacePage'
 import { AppShell, type SidebarNavId } from './features/app-shell/AppShell'
 
 // SortableSessionCard, DroppableDayColumn, isSessionLocked, and session type
@@ -1053,6 +1054,8 @@ function App() {
   const [cloneBusy, setCloneBusy] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
   const [showPreview, setShowPreview] = useState(false)
+  const [showBoard, setShowBoard] = useState(false)
+  useEffect(() => { if (appMode !== 'workshop') setShowBoard(false) }, [appMode])
   const [showExportMenu, setShowExportMenu] = useState(false)
   const [showNewDeckMenu, setShowNewDeckMenu] = useState(false)
   const [isBuilding, setIsBuilding] = useState(false)
@@ -1084,6 +1087,7 @@ function App() {
     appMode, setAppMode,
     currentWorkshopId, selectWorkshop,
     showPreview, setShowPreview,
+    showBoard, setShowBoard,
     onWorkshopNotFound: () => {
       showToast(t('openFailed', contentLanguage), 'error')
       setAppMode('select')
@@ -2218,6 +2222,51 @@ function App() {
     </div>
   )
 
+  const exportDialogs = (
+    <>
+      {/* Deck health-check dialog (before export, or standalone "Check deck") */}
+      {exportJob && (
+        <ExportProgressDialog
+          format={exportJob.format}
+          startedAt={exportJob.startedAt}
+          onCancel={() => exportJob.controller.abort('cancel')}
+          contentLanguage={contentLanguage}
+        />
+      )}
+      {preflight && (
+        <PreflightDialog
+          result={preflight.result}
+          loading={preflight.loading}
+          pendingFormat={preflight.pendingFormat}
+          onExportAnyway={() => {
+            const fmt = preflight.pendingFormat
+            setPreflight(null)
+            if (fmt) doExport(fmt)
+          }}
+          onClose={() => setPreflight(null)}
+        />
+      )}
+
+    </>
+  )
+
+  // The workspace: outline, slide and session. The old board stays reachable
+  // at /workshops/:id/board until the workspace can edit.
+  if (currentWorkshopId && !showBoard) {
+    return (
+      <>
+        <WorkspacePage
+          onBack={() => setAppMode('select')}
+          onOpenBoard={() => setShowBoard(true)}
+          onExport={(f) => handleBuild(f)}
+          onCheckDeck={handleCheckDeck}
+          isBuilding={isBuilding}
+        />
+        {exportDialogs}
+      </>
+    )
+  }
+
   // Workshop authoring uses the same shell as every other screen; the sidebar
   // collapses to an icon rail here (the user can expand it) and the builder
   // keeps its own dense toolbar instead of the standard topbar.
@@ -3188,28 +3237,7 @@ function App() {
         </Modal>
       )}
 
-      {/* Deck health-check dialog (before export, or standalone "Check deck") */}
-      {exportJob && (
-        <ExportProgressDialog
-          format={exportJob.format}
-          startedAt={exportJob.startedAt}
-          onCancel={() => exportJob.controller.abort('cancel')}
-          contentLanguage={contentLanguage}
-        />
-      )}
-      {preflight && (
-        <PreflightDialog
-          result={preflight.result}
-          loading={preflight.loading}
-          pendingFormat={preflight.pendingFormat}
-          onExportAnyway={() => {
-            const fmt = preflight.pendingFormat
-            setPreflight(null)
-            if (fmt) doExport(fmt)
-          }}
-          onClose={() => setPreflight(null)}
-        />
-      )}
+      {exportDialogs}
 
       {/* Workshop Details Modal */}
       {showSettings && currentConfig && (

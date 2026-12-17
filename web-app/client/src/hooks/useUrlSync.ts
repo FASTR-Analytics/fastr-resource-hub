@@ -11,6 +11,8 @@ interface Args {
   selectWorkshop: (id: string) => Promise<void>
   showPreview: boolean
   setShowPreview: (v: boolean) => void
+  showBoard: boolean
+  setShowBoard: (v: boolean) => void
   onWorkshopNotFound: (id: string) => void
 }
 
@@ -32,7 +34,7 @@ export function useUrlSync(a: Args): { urlPending: React.MutableRefObject<string
 
   const applyPath = (pathname: string) => {
     const r = parsePath(pathname)
-    const { setAppMode, setShowPreview, currentWorkshopId, selectWorkshop, onWorkshopNotFound } = latest.current
+    const { setAppMode, setShowPreview, setShowBoard, currentWorkshopId, selectWorkshop, onWorkshopNotFound } = latest.current
     // Start the fetch before switching mode: the store flags isLoading
     // synchronously, so the builder never sees "no workshop, not loading" and
     // does not open the selector over a deep link.
@@ -45,6 +47,7 @@ export function useUrlSync(a: Args): { urlPending: React.MutableRefObject<string
     }
     setAppMode(r.mode)
     setShowPreview(r.preview)
+    setShowBoard(!!r.board)
   }
 
   // First run after sign-in: the URL wins over the default state.
@@ -66,9 +69,9 @@ export function useUrlSync(a: Args): { urlPending: React.MutableRefObject<string
       pending.current = null
     }
     if (a.appMode === 'workshop' && !a.currentWorkshopId && a.loading) return
-    const path = pathFor({ mode: a.appMode, workshopId: a.appMode === 'select' || a.appMode === 'library' || a.appMode === 'settings' ? null : a.currentWorkshopId, preview: a.showPreview })
+    const path = pathFor({ mode: a.appMode, workshopId: a.appMode === 'select' || a.appMode === 'library' || a.appMode === 'settings' ? null : a.currentWorkshopId, preview: false, board: a.showBoard })
     if (path !== window.location.pathname) window.history.pushState({}, '', path)
-  }, [a.enabled, a.loading, a.appMode, a.currentWorkshopId, a.showPreview])
+  }, [a.enabled, a.loading, a.appMode, a.currentWorkshopId, a.showBoard])
 
   return { urlPending: pending }
 }
