@@ -412,6 +412,8 @@ Claire, December 2026: landing on a table of decks feels like it assumes you alr
 
 **Done when:** Claire has picked an option, and it is built and checked in EN and FR at 1280 px.
 
+**Done December 2026:** Claire picked A. Built, with the login page restyled (deep green, no icon, sentence case); checked in EN at 1440 px and FR at 1280 px. The deck covers use the title-slide background with the deck name, not a picture of the real slide.
+
 ### Phase 5: cutover (about 1 week)
 
 - **Parity check:** lock, clone, existing webinar decks, import, diagrams, custom slides, assets, multi-day editing.

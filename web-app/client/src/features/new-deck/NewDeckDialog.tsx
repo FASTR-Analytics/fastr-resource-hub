@@ -30,6 +30,8 @@ interface NewDeckDialogProps {
   decks: WorkshopInfo[]
   /** Open with "Copy a past deck" chosen and this deck picked */
   copyFrom?: WorkshopInfo | null
+  /** Way of starting chosen when the dialog opens */
+  initialStart?: StartFrom
   onClose: () => void
   onCreated: (id: string) => void
   onAIGenerate: (basics: NewDeckBasics, prompt: string, answers?: { question: string; answer: string }[]) => Promise<AIStep>
@@ -48,7 +50,7 @@ function addDays(iso: string, n: number): string {
   return d.toISOString().slice(0, 10)
 }
 
-export function NewDeckDialog({ open, uiLanguage, decks, copyFrom, onClose, onCreated, onAIGenerate, onCopy }: NewDeckDialogProps) {
+export function NewDeckDialog({ open, uiLanguage, decks, copyFrom, initialStart, onClose, onCreated, onAIGenerate, onCopy }: NewDeckDialogProps) {
   const L = uiLanguage
   const countries = useCountries()
   const [templates, setTemplates] = useState<DeckTemplateInfo[]>([])
@@ -82,13 +84,13 @@ export function NewDeckDialog({ open, uiLanguage, decks, copyFrom, onClose, onCr
       setName(`${copyFrom.name} (${t('deckCopySuffix', copyFrom.language || L)})`)
       setNameTouched(true)
     } else {
-      setStart('template')
+      setStart(initialStart || 'template')
       setCopyId('')
       setCountryCode('')
       setName(t('ndDefaultName', language))
       setNameTouched(false)
     }
-  }, [open, copyFrom]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [open, copyFrom, initialStart]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const sortedCountries = useMemo(
     () => [...countries].sort((a, b) => (a[language] || a.en).localeCompare(b[language] || b.en, language)),

@@ -11,7 +11,7 @@ import { AIAssistant } from './components/AIAssistant'
 import { SlideImportWizard } from './components/SlideImportWizard'
 import { LibraryPage } from './features/library/LibraryPage'
 import { HomePage } from './features/home/HomePage'
-import { NewDeckDialog, type NewDeckBasics, type AIStep } from './features/new-deck/NewDeckDialog'
+import { NewDeckDialog, type NewDeckBasics, type AIStep, type StartFrom } from './features/new-deck/NewDeckDialog'
 import { HandoutsPage } from './features/library/HandoutsPage'
 import {
   Layers,
@@ -35,7 +35,6 @@ import {
   Trash2,
   ArrowLeft,
   FolderOpen,
-  KeyRound,
   Search,
   AlertTriangle,
   Upload,
@@ -1070,6 +1069,7 @@ function App() {
   } | null>(null)
   const [activeDragData, setActiveDragData] = useState<{ id: string; data: any } | null>(null)
   const [showNewDeck, setShowNewDeck] = useState(false)
+  const [newDeckStart, setNewDeckStart] = useState<StartFrom>('template')
   const [newDeckCopyFrom, setNewDeckCopyFrom] = useState<WorkshopInfo | null>(null)
   // A deck-check finding to open in the workspace
   const [jumpTo, setJumpTo] = useState<{ sessionId?: string; slideIndex?: number } | null>(null)
@@ -1856,19 +1856,12 @@ function App() {
   // ─────────────────────────────────────────────────────────────────────────
   if (!isAuthenticated) {
     return (
-      <div className="h-screen bg-fastr-primary flex items-center justify-center p-8">
-        <div className="w-full max-w-md">
-          <div className="text-center mb-8">
-            <div className="w-20 h-20 bg-white/15 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-4 ring-1 ring-white/20">
-              <KeyRound className="w-10 h-10 text-white" />
-            </div>
-            <h1 className="text-2xl font-bold text-white mb-2 tracking-tight">FASTR Deck Builder</h1>
-            <p className="text-white/70">{t('enterPasswordToContinue', contentLanguage)}</p>
-          </div>
-
-          <form onSubmit={handleLogin} className="bg-white rounded-2xl p-6 shadow-sm ring-1 ring-black/5 border border-slate-200">
-            <div className="mb-4">
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+      <div className="h-screen bg-fastr-primary-dark flex items-center justify-center p-8">
+        <div className="w-full max-w-[400px]">
+          <h1 className="font-display text-[30px] leading-tight font-bold text-white m-0 mb-6">FASTR Deck Builder</h1>
+          <form onSubmit={handleLogin} className="bg-white rounded-md p-6 grid gap-4">
+            <div>
+              <label htmlFor="password" className="block text-body-sm font-semibold text-fastr-ink mb-1.5">
                 {t('teamPassword', contentLanguage)}
               </label>
               <input
@@ -1876,25 +1869,23 @@ function App() {
                 id="password"
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-fastr-primary/20 focus:border-fastr-primary transition-colors"
+                className="w-full min-h-[44px] bg-white border border-[#C9BFB4] rounded-md px-3 text-body text-slate-900 focus:outline-none focus:border-fastr-secondary focus:ring-2 focus:ring-fastr-secondary/30"
                 autoFocus
               />
             </div>
 
             {loginError && (
-              <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
-                {loginError}
-              </div>
+              <p role="alert" className="m-0 text-body-sm text-[#C53030]">{loginError}</p>
             )}
 
             <button
               type="submit"
               disabled={isLoggingIn || !loginPassword}
-              className="w-full py-3 bg-fastr-primary text-white rounded-lg font-medium hover:bg-fastr-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+              className="btn-primary w-full min-h-[44px] justify-center"
             >
               {isLoggingIn ? (
                 <>
-                  <RefreshCw className="w-4 h-4 animate-spin" />
+                  <RefreshCw className="w-4 h-4 animate-spin" aria-hidden />
                   {t('signingIn', contentLanguage)}
                 </>
               ) : (
@@ -1963,8 +1954,9 @@ function App() {
             decks={workshops}
             language={contentLanguage}
             onOpen={(deck) => openDeck(deck.id, (deck as any).deckType)}
-            onNew={() => { setNewDeckCopyFrom(null); setShowNewDeck(true) }}
+            onStart={(start) => { setNewDeckCopyFrom(null); setNewDeckStart(start); setShowNewDeck(true) }}
             onCopy={(deck) => { setNewDeckCopyFrom(deck); setShowNewDeck(true) }}
+            onLibrary={(view) => { setLibraryView(view); setAppMode('library') }}
             onDelete={async (deck) => {
               if (!window.confirm(t('deleteDeckConfirm', contentLanguage).replace('{name}', deck.name))) return
               try {
@@ -1980,6 +1972,7 @@ function App() {
             uiLanguage={contentLanguage}
             decks={workshops}
             copyFrom={newDeckCopyFrom}
+            initialStart={newDeckStart}
             onClose={() => setShowNewDeck(false)}
             onCreated={async (id) => {
               setShowNewDeck(false)
