@@ -846,6 +846,11 @@ export const translations = {
     wsAISend: 'Send',
     wsAIWorking: 'Working on it…',
     wsAIFailed: 'The AI could not answer.',
+    wsHandouts: 'Handouts for this deck',
+    wsHandoutsNone: 'None of the modules in this deck has handouts.',
+    wsHandoutFacilitator: 'For facilitators',
+    wsHandoutParticipant: 'For participants',
+    wsHandoutNoPdf: 'No PDF yet',
   },
   fr: {
     // Landing page
@@ -1689,6 +1694,11 @@ export const translations = {
     wsAISend: 'Envoyer',
     wsAIWorking: 'En cours…',
     wsAIFailed: "L'IA n'a pas pu répondre.",
+    wsHandouts: 'Supports de ce deck',
+    wsHandoutsNone: "Aucun module de ce deck n'a de supports.",
+    wsHandoutFacilitator: 'Pour les animateurs',
+    wsHandoutParticipant: 'Pour les participants',
+    wsHandoutNoPdf: 'Pas encore de PDF',
   }
 } as const
 

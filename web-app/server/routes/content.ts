@@ -919,9 +919,9 @@ router.get('/handouts', (req, res) => {
           pt: 'Metodologia FASTR (partilhada)',
         },
         m7: {
-          en: 'Results Communication (m7c–m7f shared)',
-          fr: 'Communication des résultats (m7c–m7f partagés)',
-          pt: 'Comunicação de resultados (m7c–m7f partilhados)',
+          en: 'Results communication (shared guide)',
+          fr: 'Communication des résultats (guide commun)',
+          pt: 'Comunicação de resultados (guia comum)',
         },
       }
       let moduleName: string

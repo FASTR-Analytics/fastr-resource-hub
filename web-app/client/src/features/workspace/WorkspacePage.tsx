@@ -5,6 +5,7 @@ import { Outline } from './Outline'
 import { SessionPanel } from './SessionPanel'
 import { AddContentPanel } from './AddContentPanel'
 import { AIPanel } from './AIPanel'
+import { DeckHandouts } from './DeckHandoutsDialog'
 import { SlideEditPanel, type EditableSlide } from './SlideEditPanel'
 import { useWorkshopStore } from '../../stores/workshop'
 import { workshopAPI } from '../../../lib/api'
@@ -54,6 +55,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const [retry, setRetry] = useState(0)
   const [addingTo, setAddingTo] = useState<number | null>(null)
   const [aiOpen, setAiOpen] = useState(false)
+  const [handoutsOpen, setHandoutsOpen] = useState(false)
   const [flashId, setFlashId] = useState<string | null>(null)
   // A new text slide's session: its slide opens in fields once built.
   const [editNew, setEditNew] = useState<string | null>(null)
@@ -277,11 +279,15 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
             </button>
             {exportOpen && (
               <div role="menu" className="absolute right-0 top-full mt-1 w-52 bg-white border border-fastr-rule rounded-md py-1 z-30 text-fastr-ink shadow-elevated">
-                {(['pptx', 'pdf', 'html'] as const).map(f => (
+                {(['pptx', 'pdf'] as const).map(f => (
                   <button key={f} role="menuitem" type="button" onClick={() => { setExportOpen(false); onExport(f) }} className="w-full text-left px-4 py-2 text-body-sm hover:bg-fastr-light">
-                    {L(f === 'pptx' ? 'wsExportPptx' : f === 'pdf' ? 'wsExportPdf' : 'wsExportHtml')}
+                    {L(f === 'pptx' ? 'wsExportPptx' : 'wsExportPdf')}
                   </button>
                 ))}
+                <div role="separator" className="my-1 border-t border-fastr-rule" />
+                <button role="menuitem" type="button" onClick={() => { setExportOpen(false); setHandoutsOpen(true) }} className="w-full text-left px-4 py-2 text-body-sm hover:bg-fastr-light">
+                  {L('wsHandouts')}
+                </button>
               </div>
             )}
           </div>
@@ -372,6 +378,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
           )}
         </aside>
       </div>
+      <DeckHandouts open={handoutsOpen} onClose={() => setHandoutsOpen(false)} />
     </div>
   )
 }
