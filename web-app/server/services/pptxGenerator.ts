@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url'
 import imageSize from 'image-size'
 import JSZip from 'jszip'
 import { readDiagramBlock, DRAWN_RE, type Diagram } from '../shared/diagram.js'
+import { addDiagram } from './pptxDiagram.js'
 import { COLORS, getThemeSpec, mapFontForPptx, type ThemeSpec } from './themeTokens.js'
 import { ACCENT_BAR, BULLET_INDENT_PT, CELL_PAD, COL_GAP, COLS, ROWS, SLIDE_H, FOOT, HEAD, MODULE, TITLE_LINE, LINE, ROW_GAP, ROW_H, colX, flow, setTitleRows, type FlowItem, type FlowSegment, FOOTER_RULE_Y, M, SLIDE_W, SPACE, TYPE, TYPE_STEP_COUNT, setTypeStep, ZONE, bodySizeFor, cell, lineCount, pictureInColumns, planTextPicture, rowY, rowsFor, spanH, spanW, splitBlocks, textCols, textHeight, type Box, type TextBlock } from './pptxGrid.js'
 
@@ -117,7 +118,7 @@ interface ParsedSlide {
   footer?: string   // Marp footer directive in effect for this slide
 }
 
-type SlideType = 'title' | 'agenda' | 'break' | 'section' | 'two_column' | 'table' | 'image' | 'content'
+type SlideType = 'title' | 'agenda' | 'break' | 'section' | 'two_column' | 'table' | 'image' | 'content' | 'diagram'
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // MARKDOWN PARSER (ported from Python)
@@ -387,6 +388,9 @@ function parseMarkdown(content: string): ParsedSlide[] {
 
 function detectSlideType(slide: ParsedSlide, index: number): SlideType {
   const h1Text = slide.headers[0]?.level === 1 ? slide.headers[0].text : ''
+
+  // A diagram drawn in the Deck Builder
+  if (slide.diagram && slide.diagram.nodes.length) return 'diagram'
 
   // Title slide
   if (index === 0) {
@@ -1361,6 +1365,13 @@ export function whiteBorderShare(buf: Buffer): number {
   return k / n
 }
 
+/** A Deck Builder diagram: the title, then the diagram as native shapes
+ *  across the body (all columns, all body rows). */
+function buildDiagramSlide(pptx: PptxGenJS, data: ParsedSlide): void {
+  const slide = newWhiteSlide(pptx, data.headers[0]?.text || '')
+  addDiagram(pptx, slide, data.diagram!, cell(0, COLS, ZONE.bodyRow, ZONE.bodyRows), bodyFace)
+}
+
 function newWhiteSlide(pptx: PptxGenJS, title: string): PptxGenJS.Slide {
   const slide = pptx.addSlide()
   slide.background = { color: COLORS.paper2 }
@@ -1552,6 +1563,7 @@ export async function generatePPTX(
     table: buildTableSlide,
     image: buildImageSlide,
     content: buildContentSlide,
+    diagram: buildDiagramSlide,
   }
 
   const typeCounts: Record<string, number> = {}
@@ -1691,10 +1703,13 @@ async function sanitizePptx(pptxPath: string): Promise<void> {
     for (const name of slideFiles) {
       const file = zip.file(name)
       if (!file) continue
-      const xml = await file.async('string')
+      const raw = await file.async('string')
+      // Diagram arrowheads at the size the slide drawing uses (pptxgenjs
+      // writes PowerPoint's small default and has no setting for it).
+      const xml = raw.replace(/<a:tailEnd type="triangle"\/>/g, '<a:tailEnd type="triangle" w="lg" len="lg"/>')
       const seen = new Set<number>()
       let next = 1
-      let mutated = false
+      let mutated = xml !== raw
       const fixed = xml.replace(/<p:cNvPr id="(\d+)"/g, (_m, raw: string) => {
         let id = parseInt(raw, 10)
         if (Number.isNaN(id)) id = next

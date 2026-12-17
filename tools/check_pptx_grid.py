@@ -173,7 +173,9 @@ def check(path, list_n):
                 if s['x'] < M - TOL or s['y'] < M - TOL or s['x'] + s['w'] > SLIDE_W - M + TOL \
                         or s['y'] + s['h'] > SLIDE_H - M + TOL:
                     issues['margin'].append(f"slide {n}: {k} '{nm or s['text'][:30]}' crosses the margin")
-                if not (near(s['x'], COL_L) and near(s['y'], ROW_T)):
+                if nm.startswith('diagram '):
+                    pass  # shapes of a drawn diagram sit where the person put them, inside the body
+                elif not (near(s['x'], COL_L) and near(s['y'], ROW_T)):
                     issues['off-grid'].append(f"slide {n}: {k} '{nm or s['text'][:30]}' starts at x {s['x']:.2f}, y {s['y']:.2f}")
                 elif k == 'text' and not (near(s['x'] + s['w'], COL_R) and near(s['y'] + s['h'], ROW_B)):
                     issues['off-grid'].append(f"slide {n}: text '{nm or s['text'][:30]}' does not end on a column and row edge")
