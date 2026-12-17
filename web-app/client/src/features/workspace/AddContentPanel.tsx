@@ -14,13 +14,14 @@ interface Props {
   locked: boolean
   /** Adds a one-slide session with a new text slide and opens it in fields. */
   onNewTextSlide: () => void
+  onNewDiagram: () => void
   /** Opens the slide import wizard. */
   onImport: () => void
 }
 
 const INPUT = 'w-full min-h-[40px] bg-white border border-[#C9BFB4] rounded-md px-3 text-body-sm text-slate-900 focus:outline-none focus:border-fastr-secondary focus:ring-2 focus:ring-fastr-secondary/30'
 
-export function AddContentPanel({ day, onAdd, onClose, locked, onNewTextSlide, onImport }: Props) {
+export function AddContentPanel({ day, onAdd, onClose, locked, onNewTextSlide, onNewDiagram, onImport }: Props) {
   const ui = useWorkshopStore(s => s.contentLanguage)
   const deckLang = ((useWorkshopStore(s => s.currentConfig?.workshop) as any)?.language || 'en') as 'en' | 'fr' | 'pt'
   const lib = useDeckLibrary(deckLang)
@@ -58,6 +59,7 @@ export function AddContentPanel({ day, onAdd, onClose, locked, onNewTextSlide, o
           <h3 className="m-0 mb-2 text-body-sm font-semibold text-fastr-ink">{L('newSlide')}</h3>
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-primary" disabled={locked} onClick={onNewTextSlide}>{L('acTextSlide')}</button>
+            <button type="button" className="btn-secondary" disabled={locked} onClick={onNewDiagram}>{L('acDiagram')}</button>
             <button type="button" className="btn-secondary" disabled={locked} onClick={onImport}>{L('importSlides')}</button>
           </div>
         </div>

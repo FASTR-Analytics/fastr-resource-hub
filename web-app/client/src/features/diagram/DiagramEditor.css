@@ -1,0 +1,22 @@
+/* The slide shows through the canvas. */
+.dg-canvas .react-flow { background: transparent; }
+
+/* Diagram canvas: connection dots show on the shape under the pointer, on
+   selected shapes and while drawing an arrow. */
+.dg-canvas .react-flow__handle.dg-handle {
+  width: 10px; height: 10px; min-width: 0; min-height: 0;
+  background: #fff; border: 1.5px solid #1FA29C; border-radius: 50%;
+  opacity: 0; transition: opacity 80ms;
+}
+.dg-canvas .react-flow__node:hover .dg-handle,
+.dg-canvas .react-flow__node.selected .dg-handle,
+.dg-canvas.dg-arrowing .dg-handle,
+.dg-canvas .react-flow__handle.connectingto { opacity: 1; }
+.dg-canvas .react-flow__handle.dg-handle:hover { background: #1FA29C; }
+.dg-canvas .react-flow__resize-control.handle.dg-resize {
+  width: 8px; height: 8px; border-radius: 1px; background: #fff; border: 1.5px solid #1FA29C;
+}
+.dg-canvas.dg-placing .react-flow__pane,
+.dg-canvas.dg-placing .react-flow__node { cursor: crosshair; }
+.dg-canvas .react-flow__selection { background: rgba(31, 162, 156, 0.08); border: 1px solid #1FA29C; }
+.dg-canvas .react-flow__node.selectable:focus-visible { outline: 2px solid #1FA29C; outline-offset: 2px; }

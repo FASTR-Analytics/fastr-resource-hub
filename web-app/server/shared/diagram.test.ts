@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
-  CANVAS, normalizeDiagram, diagramBlock, readDiagramBlock, diagramSlide, expandDiagrams,
+  CANVAS, normalizeDiagram, diagramSlideParts, diagramBlock, readDiagramBlock, diagramSlide, expandDiagrams,
   wrapText, textWidth, fitText, textBox, routeEdge, edgeRoute, diagramToSvg, textColor, type Diagram, type DNode,
 } from './diagram.js'
 import { FLOW } from './diagramSamples'
@@ -42,6 +42,17 @@ describe('storage in a slide', () => {
     expect(out).toContain('## Cycle')
     expect(out).toContain('<div class="fastr-diagram"><svg')
     expect(readDiagramBlock(out)).toEqual(FLOW) // data kept for the PowerPoint export
+  })
+})
+
+describe('diagramSlideParts', () => {
+  it('gives back the title, diagram and notes', () => {
+    const md = diagramSlide('Monthly cycle', FLOW, 'PRESENTER NOTES: Walk through the loop.')
+    expect(diagramSlideParts(md)).toEqual({ title: 'Monthly cycle', diagram: FLOW, notes: 'PRESENTER NOTES: Walk through the loop.' })
+    expect(diagramSlide('Monthly cycle', FLOW, diagramSlideParts(md)!.notes)).toBe(md)
+  })
+  it('is null for a slide without a diagram', () => {
+    expect(diagramSlideParts('## Title\n\n- point')).toBeNull()
   })
 })
 

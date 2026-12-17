@@ -142,6 +142,21 @@ export function diagramSlide(title: string, d: Diagram, notes = ''): string {
   return parts.join('\n\n') + '\n'
 }
 
+export const EMPTY_DIAGRAM: Diagram = { version: 1, nodes: [], edges: [] }
+
+/** A diagram slide taken apart for the editor: the title, the diagram and
+ *  any other comments (presenter notes), kept as they were. */
+export function diagramSlideParts(markdown: string): { title: string; diagram: Diagram; notes: string } | null {
+  const diagram = readDiagramBlock(markdown)
+  if (!diagram) return null
+  const title = markdown.match(/^#{1,2}\s+(.+)$/m)?.[1].trim() ?? ''
+  const notes = [...markdown.replace(BLOCK_RE, '').matchAll(/<!--([\s\S]*?)-->/g)]
+    .map(m => m[1].trim())
+    .filter(c => c && !/^_?[a-zA-Z]+:/.test(c))
+    .join('\n\n')
+  return { title, diagram, notes }
+}
+
 /** Draw every stored diagram as SVG just before its data, for the slide
  *  preview and PDF. The data stays (as a comment) for the PowerPoint export,
  *  which rebuilds the diagram from it as editable shapes. */

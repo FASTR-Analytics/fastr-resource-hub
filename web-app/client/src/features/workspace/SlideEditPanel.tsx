@@ -7,6 +7,7 @@ import { useWorkshopStore } from '../../stores/workshop'
 import { fieldsFit, parse, serialize, type SlideFields } from '../../lib/slideShape'
 import { SlideFieldsEditor } from './SlideFieldsEditor'
 import { loadSlide, saveSlide, useLibraryVersion, type SlideOrigin } from './slideSource'
+import { hasDiagramBlock } from '../../../../server/shared/diagram'
 
 export interface EditableSlide extends SlideOrigin {
   id: string
@@ -17,8 +18,10 @@ export interface EditableSlide extends SlideOrigin {
 /** Under the slide: Edit opens simple slides in fields and the rest in the
  *  Markdown editor. Saving keeps the view on the same slide; `onSaved` asks
  *  the workspace to rebuild it. */
-export function SlideEditPanel({ workshopId, slide, locked, onSaved, autoOpen, onOpened }: {
+export function SlideEditPanel({ workshopId, slide, locked, onSaved, autoOpen, onOpened, onEditDiagram }: {
   workshopId: string; slide: EditableSlide; locked: boolean; onSaved: () => void
+  /** A diagram slide opens in the diagram editor instead. */
+  onEditDiagram: (markdown: string) => void
   /** Open at once (a new text slide). */
   autoOpen?: boolean; onOpened?: () => void
 }) {
@@ -37,6 +40,7 @@ export function SlideEditPanel({ workshopId, slide, locked, onSaved, autoOpen, o
     setState('loading')
     try {
       const md = await loadSlide(workshopId, slide)
+      if (hasDiagramBlock(md)) { setState('idle'); onEditDiagram(md); return }
       const f = parse(md)
       setOriginal(md)
       setFields(f)

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useToast } from '../../components/Toast'
 import { Outline } from './Outline'
@@ -7,6 +7,8 @@ import { AddContentPanel } from './AddContentPanel'
 import { AIPanel } from './AIPanel'
 import { DeckHandouts } from './DeckHandoutsDialog'
 import { SlideEditPanel, type EditableSlide } from './SlideEditPanel'
+import { saveSlide } from './slideSource'
+import { EMPTY_DIAGRAM, diagramSlide, diagramSlideParts, type Diagram } from '../../../../server/shared/diagram'
 import { useWorkshopStore } from '../../stores/workshop'
 import { workshopAPI } from '../../../lib/api'
 import { t, type TranslationKey } from '../../i18n/translations'
@@ -31,6 +33,9 @@ interface Props {
 
 /** Where the reader is: a session, and a slide in it (-1 when it has none). */
 interface Pos { sessionId: string; slide: number }
+
+// The editor and its drawing library load only when a diagram is opened.
+const DiagramEditor = lazy(() => import('../diagram/DiagramEditor').then(m => ({ default: m.DiagramEditor })))
 
 const HEAD_BTN = 'inline-flex items-center gap-1 min-h-[34px] px-3 rounded-md border border-white/70 text-body-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-secondary-light disabled:opacity-60'
 
@@ -59,6 +64,9 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const [flashId, setFlashId] = useState<string | null>(null)
   // A new text slide's session: its slide opens in fields once built.
   const [editNew, setEditNew] = useState<string | null>(null)
+  const [diagramEdit, setDiagramEdit] = useState<{ slide: EditableSlide; title: string; diagram: Diagram; notes: string } | null>(null)
+  const diagramOpen = useRef(false)
+  diagramOpen.current = !!diagramEdit
   // The deck version the slides were built from: the panel trusts slide
   // counts only while they match the deck as it is now.
   const [builtFrom, setBuiltFrom] = useState<unknown>(null)
@@ -141,7 +149,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (isTyping(e.target) || e.metaKey || e.ctrlKey || e.altKey) return
+      if (diagramOpen.current || isTyping(e.target) || e.metaKey || e.ctrlKey || e.altKey) return
       if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(1) }
       if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1) }
     }
@@ -241,6 +249,38 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
     const added = now.find(x => !before.includes(x))
     if (added?._id) setEditNew(added._id)
     setAddingTo(null)
+  }
+
+  /** A new one-slide session with an empty diagram, opened in the editor. */
+  const addDiagramSlide = async (d: number) => {
+    if (!id) return
+    const title = L('newDiagram')
+    const filename = `diagram_${Date.now().toString(36)}.md`
+    try {
+      await workshopAPI.saveCustomSlide(id, filename, diagramSlide(title, EMPTY_DIAGRAM))
+    } catch (err: any) {
+      showToast(`${L('smeSaveFailed')}: ${err.message}`, 'error')
+      return
+    }
+    const before: any[] = (useWorkshopStore.getState().currentConfig?.schedule as any)?.[`day${d}`] || []
+    addToDay(d, { session: title, slides: [`custom_slides/${filename}`], duration: 5 })
+    const now: any[] = (useWorkshopStore.getState().currentConfig?.schedule as any)?.[`day${d}`] || []
+    const added = now.find(x => !before.includes(x))
+    if (added?._id) setEditNew(added._id)
+    setAddingTo(null)
+  }
+
+  const saveDiagram = async (title: string, diagram: Diagram) => {
+    if (!id || !diagramEdit) return
+    const { slide: s, title: before, notes } = diagramEdit
+    const r = await saveSlide(id, s, diagramSlide(title, diagram, notes))
+    // A deck's own one-slide session is named after its slide.
+    if (s.sourceKind === 'custom' && s.sessionName === before && title !== before) {
+      useWorkshopStore.getState().updateSession(s.dayNumber, s.sessionIndex, { session: title })
+    }
+    showToast(L(r === 'copied' ? 'smeCopyCreated' : 'dgSaved'), 'success')
+    setDiagramEdit(null)
+    setRetry(x => x + 1)
   }
 
   const removeSession = (s: OutlineSession) => {
@@ -361,6 +401,10 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
                 autoOpen={editNew === slide.sessionId}
                 onOpened={() => setEditNew(null)}
                 onSaved={() => setRetry(r => r + 1)}
+                onEditDiagram={md => {
+                  const parts = diagramSlideParts(md)
+                  if (parts) setDiagramEdit({ slide: slide as unknown as EditableSlide, ...parts })
+                }}
               />
             )}
           </div>
@@ -372,13 +416,19 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
             <AIPanel locked={locked} onClose={() => setAiOpen(false)} />
           ) : addingTo !== null ? (
             <AddContentPanel day={addingTo} locked={locked} onClose={() => setAddingTo(null)} onAdd={s => addToDay(addingTo, s)}
-              onNewTextSlide={() => addTextSlide(addingTo)} onImport={onImportSlides} />
+              onNewTextSlide={() => addTextSlide(addingTo)} onNewDiagram={() => addDiagramSlide(addingTo)} onImport={onImportSlides} />
           ) : session && currentDay && (
             <SessionPanel session={session} day={currentDay} slidesCurrent={builtFrom === config} locked={locked} onRemove={locked ? null : removeSession} />
           )}
         </aside>
       </div>
       <DeckHandouts open={handoutsOpen} onClose={() => setHandoutsOpen(false)} />
+      {diagramEdit && (
+        <Suspense fallback={null}>
+          <DiagramEditor title={diagramEdit.title} diagram={diagramEdit.diagram} language={ui}
+            onSave={saveDiagram} onClose={() => setDiagramEdit(null)} />
+        </Suspense>
+      )}
     </div>
   )
 }
