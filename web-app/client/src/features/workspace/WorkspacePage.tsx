@@ -215,7 +215,8 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   }
 
   /** Adds a session after the current one (same day) or before the day's closing slides. */
-  const addToDay = (d: number, newSession: Record<string, unknown>) => {
+  /** `quiet`: no "added" message (a new diagram opens its editor at once). */
+  const addToDay = (d: number, newSession: Record<string, unknown>, quiet = false) => {
     const store = useWorkshopStore.getState()
     const before: any[] = (store.currentConfig?.schedule as any)?.[`day${d}`] || []
     const target = before
@@ -228,6 +229,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
     setPos({ sessionId: added._id, slide: 0 })
     setFlashId(added._id)
     setTimeout(() => setFlashId(f => (f === added._id ? null : f)), 2200)
+    if (quiet) return
     const start = buildOutline(useWorkshopStore.getState().currentConfig, []).find(x => x.day === d)?.sessions.find(x => x.id === added._id)?.start
     showToast(`\u201C${added.session}\u201D ${L('acAddedTo')} ${d}, ${start}`, 'info', undoAction)
   }
@@ -263,7 +265,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
       return
     }
     const before: any[] = (useWorkshopStore.getState().currentConfig?.schedule as any)?.[`day${d}`] || []
-    addToDay(d, { session: title, slides: [`custom_slides/${filename}`], duration: 5 })
+    addToDay(d, { session: title, slides: [`custom_slides/${filename}`], duration: 5 }, true)
     const now: any[] = (useWorkshopStore.getState().currentConfig?.schedule as any)?.[`day${d}`] || []
     const added = now.find(x => !before.includes(x))
     if (added?._id) setEditNew(added._id)

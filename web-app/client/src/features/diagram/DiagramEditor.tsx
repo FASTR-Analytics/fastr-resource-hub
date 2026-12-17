@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import {
   ReactFlow, ReactFlowProvider, Background, BackgroundVariant, BaseEdge, ConnectionMode, EdgeLabelRenderer, Handle,
   NodeResizer, Position, SelectionMode, useEdgesState, useInternalNode, useNodesState, useReactFlow,
-  type Connection, type EdgeProps, type NodeProps,
+  type Connection, type EdgeProps, type NodeChangeset, type NodeProps,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import './DiagramEditor.css'
@@ -13,10 +13,11 @@ import {
 } from 'lucide-react'
 import {
   CANVAS, FILLS, FONT, GRID, INK, LINE, TEXT_PX, autoSides, routeEdge, routeMiddle, shapeSvg, sidePoint, textBox,
-  textColor, textSvg, type Diagram, type DNode, type Fill, type Shape, type Side,
+  diagramToSvg, textColor, textSvg, type Diagram, type DNode, type Fill, type Shape, type Side,
 } from '../../../../server/shared/diagram'
+import { LAYOUTS, layoutDiagram, type LayoutKind } from '../../../../server/shared/diagramLayouts'
 import { t, type TranslationKey, type Language } from '../../i18n/translations'
-import { DEFAULT_SIZE, fromFlow, newId, nodeOf, toFlow, type ArrowEdge, type ShapeData, type ShapeNode } from './flow'
+import { DEFAULT_SIZE, alignTo, fromFlow, newId, nodeOf, toFlow, type ArrowEdge, type ShapeData, type ShapeNode } from './flow'
 
 /** Where the diagram sits on a 960 x 540 slide (measured on the rendered slide). */
 const SLIDE = { w: 960, h: 540, padX: 48, titleY: 47, titlePx: 36, titleLh: 41, areaY: 124 }
@@ -177,6 +178,29 @@ function Editor({ title: startTitle, diagram, language, onSave, onClose }: Diagr
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const { screenToFlowPosition } = useReactFlow()
+  const [guides, setGuides] = useState<{ gx?: number; gy?: number }>({})
+
+  // Dragging one shape: it lines up with the edges and middles of the others.
+  const onNodesChangeAligned = useCallback((changes: NodeChangeset<ShapeNode>) => {
+    const moves = changes.getByType('position').filter(c => c.position)
+    if (moves.length === 1) {
+      // A drag step, or the drop (which must land where the last step showed).
+      const c = moves[0]
+      const me = nodes.find(n => n.id === c.id)
+      if (me && c.position && (c.dragging || me.dragging)) {
+        const box = nodeOf({ ...me, position: c.position })
+        // One grid step: the drag moves in grid steps, so anything closer is caught.
+        const a = alignTo(box, nodes.filter(n => n.id !== c.id && !n.selected).map(nodeOf), GRID)
+        c.position = {
+          x: clamp(c.position.x + a.dx, 0, CANVAS.w - box.w),
+          y: clamp(c.position.y + a.dy, 0, CANVAS.h - box.h),
+        }
+        setGuides(c.dragging ? { gx: a.gx, gy: a.gy } : {})
+      }
+    }
+    if (moves.some(c => !c.dragging)) setGuides({})
+    onNodesChange(changes)
+  }, [nodes, onNodesChange])
   const labelRef = useRef<HTMLInputElement>(null)
 
   // The slide is drawn as large as the space allows.
@@ -376,6 +400,16 @@ function Editor({ title: startTitle, diagram, language, onSave, onClose }: Diagr
     { tool: 'arrow', label: 'dgArrow', icon: <MoveRight className="w-5 h-5" /> },
   ]
   const fills = Object.keys(FILLS) as Fill[]
+  const lang = language === 'fr' ? 'fr' : 'en'
+  const thumbs = useMemo(() => Object.fromEntries(LAYOUTS.map(k => [k, diagramToSvg(layoutDiagram(k, undefined, lang))])), [lang])
+  /** Replaces the diagram with a starting layout (undo brings it back). */
+  const applyLayout = (k: LayoutKind) => {
+    const f = toFlow(layoutDiagram(k, undefined, lang))
+    setNodes(f.nodes)
+    setEdges(f.edges)
+    setEditingId(null)
+    setTool('select')
+  }
   const edge = selNodes.length === 0 && selEdges.length === 1 ? selEdges[0] : null
   const s = scale
 
@@ -441,7 +475,7 @@ function Editor({ title: startTitle, diagram, language, onSave, onClose }: Diagr
                   edges={edges}
                   nodeTypes={nodeTypes}
                   edgeTypes={edgeTypes}
-                  onNodesChange={onNodesChange}
+                  onNodesChange={onNodesChangeAligned}
                   onEdgesChange={onEdgesChange}
                   viewport={{ x: 0, y: 0, zoom: s }}
                   onViewportChange={() => {}}
@@ -481,6 +515,8 @@ function Editor({ title: startTitle, diagram, language, onSave, onClose }: Diagr
                   <Background variant={BackgroundVariant.Dots} gap={GRID * 2} size={1} color="#D6CCC1" bgColor="transparent" />
                 </ReactFlow>
               </EditCtx.Provider>
+              {guides.gx !== undefined && <div className="absolute top-0 bottom-0 w-px pointer-events-none" style={{ left: guides.gx * s, background: SELECT }} />}
+              {guides.gy !== undefined && <div className="absolute left-0 right-0 h-px pointer-events-none" style={{ top: guides.gy * s, background: SELECT }} />}
             </div>
           </div>
           {/* Arrowheads for the canvas, the same shape as on the slide. */}
@@ -549,6 +585,22 @@ function Editor({ title: startTitle, diagram, language, onSave, onClose }: Diagr
                 </div>
               </div>
             </>
+          )}
+          {selNodes.length === 0 && selEdges.length === 0 && (
+            <div>
+              <h2 className="m-0 mb-2 text-body-sm font-semibold text-fastr-ink">{L('dgLayouts')}</h2>
+              <ul className="m-0 p-0 list-none grid grid-cols-2 gap-2">
+                {LAYOUTS.map(k => (
+                  <li key={k}>
+                    <button type="button" onClick={() => applyLayout(k)}
+                      className={`w-full text-left border border-[#C9BFB4] rounded-sm bg-white hover:border-fastr-primary hover:bg-fastr-light ${FOCUS}`}>
+                      <span className="block p-1.5 bg-[#FEF7F1] pointer-events-none" aria-hidden dangerouslySetInnerHTML={{ __html: thumbs[k] }} />
+                      <span className="block px-2 py-1.5 text-body-sm font-semibold text-fastr-ink">{L(`dgLayout_${k}` as TranslationKey)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           {edge && (
             <>

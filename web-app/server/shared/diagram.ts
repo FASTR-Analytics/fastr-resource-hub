@@ -278,18 +278,19 @@ export function routeEdge(a: Pt, sa: Side, b: Pt, sb: Side): Pt[] {
     }
   } else if (horizA && horizB) {
     // Out sideways, across at the middle (or round, when going backwards).
-    const forward = (da.x > 0 && p2.x >= p1.x) || (da.x < 0 && p2.x <= p1.x)
+    // Shapes close together still count as facing: the turn goes halfway.
+    const forward = (b.x - a.x) * da.x > 0
     if (forward && da.x === -db.x) {
-      const mx = (p1.x + p2.x) / 2
+      const mx = (a.x + b.x) / 2
       pts.push({ x: mx, y: p1.y }, { x: mx, y: p2.y })
     } else {
       const my = Math.abs(p1.y - p2.y) > 2 * STUB ? (p1.y + p2.y) / 2 : Math.max(p1.y, p2.y) + 3 * STUB
       pts.push({ x: p1.x, y: my }, { x: p2.x, y: my })
     }
   } else if (!horizA && !horizB) {
-    const forward = (da.y > 0 && p2.y >= p1.y) || (da.y < 0 && p2.y <= p1.y)
+    const forward = (b.y - a.y) * da.y > 0
     if (forward && da.y === -db.y) {
-      const my = (p1.y + p2.y) / 2
+      const my = (a.y + b.y) / 2
       pts.push({ x: p1.x, y: my }, { x: p2.x, y: my })
     } else {
       const mx = Math.abs(p1.x - p2.x) > 2 * STUB ? (p1.x + p2.x) / 2 : Math.max(p1.x, p2.x) + 3 * STUB

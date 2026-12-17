@@ -71,3 +71,22 @@ export function fromFlow(nodes: ShapeNode[], edges: ArrowEdge[]): Diagram {
 
 let counter = 0
 export const newId = (prefix: string) => `${prefix}${Date.now().toString(36)}${(counter++).toString(36)}`
+
+/** Lines a dragged shape lines up with: its left, middle or right against
+ *  another shape's left, middle or right (and the same for top, middle,
+ *  bottom), when within `near` px. Returns the shift to apply and where to
+ *  draw the guide. */
+export function alignTo(me: Pick<DNode, 'x' | 'y' | 'w' | 'h'>, others: Pick<DNode, 'x' | 'y' | 'w' | 'h'>[], near = 6):
+  { dx: number; dy: number; gx?: number; gy?: number } {
+  const best = (mine: number[], theirs: number[]) => {
+    let hit: { d: number; at: number } | undefined
+    for (const t of theirs) for (const m of mine) {
+      const d = t - m
+      if (Math.abs(d) <= near && (!hit || Math.abs(d) < Math.abs(hit.d))) hit = { d, at: t }
+    }
+    return hit
+  }
+  const x = best([me.x, me.x + me.w / 2, me.x + me.w], others.flatMap(o => [o.x, o.x + o.w / 2, o.x + o.w]))
+  const y = best([me.y, me.y + me.h / 2, me.y + me.h], others.flatMap(o => [o.y, o.y + o.h / 2, o.y + o.h]))
+  return { dx: x?.d ?? 0, dy: y?.d ?? 0, gx: x?.at, gy: y?.at }
+}
