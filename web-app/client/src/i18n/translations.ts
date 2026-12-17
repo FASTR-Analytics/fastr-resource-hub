@@ -361,7 +361,7 @@ export const translations = {
     move: 'Move',
     confirmDeleteSession: 'Delete this session?',
     deleteSession: 'Delete Session',
-    saveChanges: 'Save Changes',
+    saveChanges: 'Save changes',
 
     // Kanban
     addSession: 'Add Session',
@@ -822,6 +822,20 @@ export const translations = {
     wsUnlocked: 'Deck unlocked',
     wsLockedNote: 'This deck is locked and cannot be changed.',
     wsCopyDeck: 'Copy this deck',
+    sfEditedForDeck: 'Edited for this deck',
+    sfLibraryChanged: 'The library version of this slide has changed since it was edited for this deck.',
+    sfTitle: 'Title',
+    sfText: 'Text',
+    sfPoints: 'Points',
+    sfPoint: 'Point',
+    sfAddPoint: 'Add point',
+    sfAfter: 'Text below the points',
+    sfNotes: 'Presenter notes',
+    sfMoveUp: 'Move point up',
+    sfMoveDown: 'Move point down',
+    sfRemovePoint: 'Remove point',
+    sfTooLong: 'A slide holds up to 4 paragraphs and 8 points. Shorten it, or use Edit as Markdown.',
+    sfMarkdown: 'Edit as Markdown',
   },
   fr: {
     // Landing page
@@ -1641,6 +1655,20 @@ export const translations = {
     wsUnlocked: 'Deck déverrouillé',
     wsLockedNote: 'Ce deck est verrouillé et ne peut pas être modifié.',
     wsCopyDeck: 'Copier ce deck',
+    sfEditedForDeck: 'Modifiée pour ce deck',
+    sfLibraryChanged: 'La version de la bibliothèque a changé depuis la modification de cette diapositive pour ce deck.',
+    sfTitle: 'Titre',
+    sfText: 'Texte',
+    sfPoints: 'Points',
+    sfPoint: 'Point',
+    sfAddPoint: 'Ajouter un point',
+    sfAfter: 'Texte sous les points',
+    sfNotes: 'Notes de présentation',
+    sfMoveUp: 'Monter le point',
+    sfMoveDown: 'Descendre le point',
+    sfRemovePoint: 'Retirer le point',
+    sfTooLong: 'Une diapositive contient au plus 4 paragraphes et 8 points. Raccourcissez-la ou utilisez Modifier en Markdown.',
+    sfMarkdown: 'Modifier en Markdown',
   }
 } as const
 

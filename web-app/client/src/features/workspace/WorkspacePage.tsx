@@ -4,6 +4,7 @@ import { useToast } from '../../components/Toast'
 import { Outline } from './Outline'
 import { SessionPanel } from './SessionPanel'
 import { AddContentPanel } from './AddContentPanel'
+import { SlideEditPanel, type EditableSlide } from './SlideEditPanel'
 import { useWorkshopStore } from '../../stores/workshop'
 import { t, type TranslationKey } from '../../i18n/translations'
 import { slideDocument, SlideFrame } from '../../lib/slideFrame'
@@ -319,6 +320,14 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
                 <div className="aspect-video flex items-center justify-center text-body-sm text-slate-600">{L('wsNoSlides')}</div>
               )}
             </div>
+            {slide && !loading && !failed && id && (
+              <SlideEditPanel
+                workshopId={id}
+                slide={slide as unknown as EditableSlide}
+                locked={locked}
+                onSaved={() => setRetry(r => r + 1)}
+              />
+            )}
           </div>
         </main>
 

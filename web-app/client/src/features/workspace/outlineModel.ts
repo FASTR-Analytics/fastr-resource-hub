@@ -9,6 +9,11 @@ export interface WorkspaceSlide {
   sessionType: string
   moduleId: string | null
   editable: boolean
+  /** Where the slide came from, for editing (library ref or custom_slides/…). */
+  sourceRef?: string
+  sourceKind?: string
+  overridden?: boolean
+  stale?: boolean
   body: string
 }
 
