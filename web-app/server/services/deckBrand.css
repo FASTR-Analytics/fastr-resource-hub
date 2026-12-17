@@ -51,6 +51,11 @@ h3 {
 h3:first-child { margin-top: 0; }
 
 p { margin: 0 0 16px; }
+/* Lists start on the content edge, like the title and pictures: the bullet
+   hangs in a fixed 1.1em indent, and each nested level steps in by the same. */
+ul, ol { margin: 0 0 16px; padding-left: 1.1em; }
+li > ul, li > ol { margin: 6px 0 0; }
+ol { padding-left: 1.4em; }
 li { line-height: 1.3; margin-bottom: 10.7px; }
 ul > li::marker { color: #0C716B; }
 ol > li::marker { color: #0C716B; }
