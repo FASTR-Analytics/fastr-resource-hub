@@ -674,11 +674,7 @@ We resume at **[time]**`
                   <span className="inline-flex items-center justify-center px-1.5 h-5 rounded bg-purple-100 text-purple-700 text-[10px] font-bold flex-shrink-0">
                     {t('importBadge', contentLanguage)}
                   </span>
-                ) : (
-                  <span className="inline-flex items-center justify-center w-7 h-5 rounded bg-fastr-primary/10 text-fastr-primary text-xs font-bold flex-shrink-0">
-                    M{module.number}
-                  </span>
-                )}
+                ) : null}
                 <div className="flex-1 min-w-0">
                   <div className="font-medium text-sm text-gray-700 truncate">
                     {module.name}
@@ -985,7 +981,7 @@ We resume at **[time]**`
             <div className="flex items-center justify-between px-4 py-3 border-b">
               <div className="flex items-center gap-4">
                 <div>
-                  <h3 className="font-semibold">M{modulePreview.module.number}: {modulePreview.module.name}</h3>
+                  <h3 className="font-semibold">{modulePreview.module.name}</h3>
                   <p className="text-sm text-gray-500">
                     {modulePreview.slideCount} {t('xSlides', contentLanguage)}
                   </p>
@@ -1108,7 +1104,7 @@ We resume at **[time]**`
               <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg mb-4">
                 <div className="text-sm font-medium text-blue-800">{addToSessionDialog.topic.title}</div>
                 <div className="text-xs text-blue-600 mt-1">
-                  {t('from', contentLanguage)}: M{addToSessionDialog.module.number} - {addToSessionDialog.module.name}
+                  {t('from', contentLanguage)}: {addToSessionDialog.module.name}
                 </div>
               </div>
 
@@ -1147,9 +1143,8 @@ We resume at **[time]**`
                           <div className="flex-1 min-w-0">
                             <div className="font-medium text-gray-800 truncate">{session.session}</div>
                             <div className="text-sm text-gray-500">
-                              {session.module && <span className="text-blue-600">{session.module.toUpperCase()}</span>}
-                              {(session.slides?.length ?? 0) > 0 && <span> + {session.slides?.length} extra</span>}
-                              {' • '}{session.duration || 0} min
+                              {(session.slides?.length ?? 0) > 0 && <span>+ {session.slides?.length} extra{' • '}</span>}
+                              {session.duration || 0} min
                             </div>
                           </div>
                         </button>

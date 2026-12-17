@@ -551,9 +551,8 @@ function LibraryMode() {
       .map(g => {
         const theory = g.items.filter(it => !isActivity(it.topic))
         const activities = g.items.filter(it => isActivity(it.topic))
-        const code = g.module.number != null && g.module.number !== '' ? `M${g.module.number} · ` : ''
         const mods: ModuleSlides[] = [{ module: g.module, theory, activities }]
-        return { id: String(g.module.id), name: `${code}${g.module.name}`, modules: mods, theoryCount: theory.length, activityCount: activities.length }
+        return { id: String(g.module.id), name: g.module.name, modules: mods, theoryCount: theory.length, activityCount: activities.length }
       })
       .filter(s => s.theoryCount + s.activityCount > 0)
   }, [groupedByModule, sessions, contentLanguage])
@@ -2599,9 +2598,6 @@ function App() {
         {activeDragData?.data?.type === 'library-module' && (
           <div className="px-3 py-2 bg-white rounded-lg shadow-xl border border-fastr-secondary ring-2 ring-fastr-secondary/30 max-w-[240px]">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center justify-center w-7 h-5 rounded bg-fastr-primary/10 text-fastr-primary text-xs font-bold">
-                M{activeDragData.data.module.number}
-              </span>
               <span className="text-sm font-medium text-gray-800 truncate">{activeDragData.data.module.name}</span>
             </div>
             <div className="text-xs text-gray-400 mt-1 pl-9">
