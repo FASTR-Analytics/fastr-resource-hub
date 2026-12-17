@@ -399,6 +399,19 @@ Claire, December 2026: review and rethink the **Session** panel on the right of 
 - Claire has picked an option.
 - It is built, and checked in EN and FR at 1280 px.
 
+### Phase 4e: the home page, first impression (2 to 3 days)
+
+Claire, December 2026: landing on a table of decks feels like it assumes you already know where to go. The home page should show what you can do here: start a deck, pick one up again, find slides and handouts.
+
+**Options sketched for Claire:**
+- **A. Start here:** the four ways to start a deck on the left, the three most recent decks as covers on the right, then slides and handouts, then all decks.
+- **B. Deck covers:** a grid of deck covers with a country list on the left, built like the Handouts page.
+- **C. One search:** one search box across decks, slides and handouts, with recent decks and handouts below.
+
+**Also:** the login page has Title Case labels ("Team Password", "Sign In") and a key icon. Bring it in line with the rest of the app.
+
+**Done when:** Claire has picked an option, and it is built and checked in EN and FR at 1280 px.
+
 ### Phase 5: cutover (about 1 week)
 
 - **Parity check:** lock, clone, existing webinar decks, import, diagrams, custom slides, assets, multi-day editing.
