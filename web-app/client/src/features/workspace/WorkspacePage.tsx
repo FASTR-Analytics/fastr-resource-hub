@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { useToast } from '../../components/Toast'
+import { Outline } from './Outline'
 import { useWorkshopStore } from '../../stores/workshop'
 import { t, type TranslationKey } from '../../i18n/translations'
 import { slideDocument, SlideFrame } from '../../lib/slideFrame'
-import { buildOutline, formatMinutes, slideTitle, type OutlineSession, type WorkspaceSlide } from './outline'
+import { allowedTarget, buildOutline, slideTitle, type OutlineSession, type WorkspaceSlide } from './outlineModel'
 
 interface Props {
   onBack: () => void
@@ -36,7 +38,6 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
   const [pos, setPos] = useState<Pos | null>(null)
-  const [openDays, setOpenDays] = useState<Set<number>>(new Set([1]))
   const [exportOpen, setExportOpen] = useState(false)
   const [retry, setRetry] = useState(0)
 
@@ -91,12 +92,6 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const slide = session && pos && pos.slide >= 0 ? session.slides[pos.slide] : undefined
   const stopIndex = pos ? stops.findIndex(p => p.sessionId === pos.sessionId && p.slide === pos.slide) : -1
 
-  // The day holding the current position is always open.
-  useEffect(() => {
-    if (session && !openDays.has(session.day)) setOpenDays(prev => new Set(prev).add(session.day))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session?.day])
-
   const go = useCallback((delta: number) => {
     const next = stops[stopIndex + delta]
     if (next) setPos(next)
@@ -113,7 +108,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   }, [go])
 
   // Keep the current row in view in the outline.
-  const outlineRef = useRef<HTMLDivElement>(null)
+  const outlineRef = useRef<HTMLElement>(null)
   useEffect(() => {
     outlineRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' })
   }, [pos])
@@ -131,11 +126,48 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const sessionName = (s: OutlineSession) => s.name || L('wsUntitled')
   const presenter = (config?.schedule as any)?.[`day${session?.day}`]?.[session?.index ?? -1]?.speaker || ''
 
-  const toggleDay = (d: number) => setOpenDays(prev => {
-    const n = new Set(prev)
-    if (n.has(d)) n.delete(d); else n.add(d)
-    return n
-  })
+  const { showToast } = useToast()
+  const locked = useWorkshopStore(s => !!s.workshops.find(w => w.id === s.currentWorkshopId)?.locked)
+  const undoAction = { label: L('wsUndo'), onClick: () => useWorkshopStore.getState().undo() }
+  const quoted = (s: OutlineSession) => `\u201C${sessionName(s)}\u201D`
+
+  /** Where a session object now sits, and its row id there. */
+  const locate = (obj: any) => {
+    const sched: any = useWorkshopStore.getState().currentConfig?.schedule || {}
+    for (let d = 1; d <= (Number(sched.days) || 0); d++) {
+      const i = (sched[`day${d}`] || []).indexOf(obj)
+      if (i >= 0) return { day: d, index: i, id: obj?._id || `day${d}-session${i}` }
+    }
+    return null
+  }
+
+  const moveSession = (s: OutlineSession, toDay: number, toIdx: number) => {
+    const sched: any = config?.schedule || {}
+    const obj = sched[`day${s.day}`]?.[s.index]
+    const target = sched[`day${toDay}`] || []
+    const same = toDay === s.day
+    const idx = allowedTarget(target, toIdx, same)
+    if (same && idx === s.index) return
+    const store = useWorkshopStore.getState()
+    if (same) store.reorderSession(s.day, s.index, idx)
+    else store.moveSessionToDay(s.day, s.index, toDay, idx)
+    const at = locate(obj)
+    if (!at) return
+    if (pos?.sessionId === s.id) setPos({ sessionId: at.id, slide: pos.slide })
+    const start = buildOutline(useWorkshopStore.getState().currentConfig, []).find(d => d.day === at.day)?.sessions[at.index]?.start
+    const msg = same ? `${quoted(s)} ${L('wsMovedTo')} ${start}` : `${quoted(s)} ${L('wsMovedToDay')} ${at.day}, ${start}`
+    showToast(msg, 'info', undoAction)
+  }
+
+  const removeSession = (s: OutlineSession) => {
+    if (pos?.sessionId === s.id) {
+      const i = stops.findIndex(p => p.sessionId === s.id)
+      const next = stops.slice(i).find(p => p.sessionId !== s.id) || stops.slice(0, i).reverse()[0]
+      if (next) setPos(next)
+    }
+    useWorkshopStore.getState().removeSession(s.day, s.index)
+    showToast(`${quoted(s)} ${L('wsRemoved')}`, 'info', undoAction)
+  }
 
   return (
     <div className="h-screen flex flex-col bg-fastr-light-warm">
@@ -174,61 +206,20 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
 
       <div className="flex-1 min-h-0 grid grid-cols-[340px_minmax(0,1fr)_300px]">
         {/* Outline */}
-        <nav ref={outlineRef} aria-label={L('wsOutline')} className="bg-white border-r border-fastr-rule overflow-y-auto">
-          {outline.map(day => {
-            const open = openDays.has(day.day)
-            return (
-              <section key={day.day} className="border-b border-fastr-rule">
-                <button type="button" onClick={() => toggleDay(day.day)} aria-expanded={open} className="w-full flex items-baseline gap-2 px-4 py-3 text-left hover:bg-fastr-light-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fastr-secondary">
-                  <span className="font-display font-semibold text-[17px] text-fastr-primary-dark">{L('wsDay')} {day.day}</span>
-                  <span className="text-caption text-slate-600">· {L('wsStarts')} {day.start}{open ? '' : ` · ${day.sessions.length} ${L('wsSessionsCount')}`}</span>
-                  <ChevronDown className={`ml-auto w-4 h-4 text-slate-500 transition-transform ${open ? '' : '-rotate-90'}`} aria-hidden />
-                </button>
-                {open && (
-                  <ol className="list-none m-0 p-0 pb-2">
-                    {day.sessions.map(s => {
-                      const here = session?.id === s.id
-                      return (
-                        <li key={s.id} className={here ? 'bg-fastr-light border-l-[3px] border-fastr-secondary' : 'border-l-[3px] border-transparent'}>
-                          <button
-                            type="button"
-                            onClick={() => setPos({ sessionId: s.id, slide: s.slides.length ? 0 : -1 })}
-                            aria-current={here && pos?.slide === -1 ? 'true' : undefined}
-                            className="w-full grid grid-cols-[48px_minmax(0,1fr)_auto] gap-2 items-baseline pl-[13px] pr-4 py-2 text-left text-body-sm hover:bg-fastr-light/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fastr-secondary"
-                          >
-                            <span className="tabular-nums text-slate-600">{s.start}</span>
-                            <span className={`truncate ${s.module ? 'font-semibold text-fastr-ink' : 'text-slate-800'}`}>{sessionName(s)}</span>
-                            <span className="tabular-nums text-caption text-slate-600 whitespace-nowrap">{formatMinutes(s.minutes)}</span>
-                          </button>
-                          {here && s.slides.length > 0 && (
-                            <ol className="list-none m-0 pl-[61px] pr-3 pb-2">
-                              {s.slides.map((sl, i) => {
-                                const cur = pos?.slide === i
-                                return (
-                                  <li key={sl.id}>
-                                    <button
-                                      type="button"
-                                      onClick={() => setPos({ sessionId: s.id, slide: i })}
-                                      aria-current={cur ? 'true' : undefined}
-                                      className={`w-full flex gap-2 px-2 py-1 rounded text-left text-caption focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-secondary ${cur ? 'bg-fastr-primary-dark text-white font-semibold' : 'text-slate-700 hover:bg-white'}`}
-                                    >
-                                      <span className="tabular-nums w-5 text-right flex-shrink-0">{i + 1}</span>
-                                      <span className="truncate">{slideTitle(sl.body) || sessionName(s)}</span>
-                                    </button>
-                                  </li>
-                                )
-                              })}
-                            </ol>
-                          )}
-                        </li>
-                      )
-                    })}
-                  </ol>
-                )}
-              </section>
-            )
-          })}
-        </nav>
+        <Outline
+          ref={outlineRef}
+          days={outline}
+          current={pos}
+          onSelect={(sessionId, slide) => setPos({ sessionId, slide })}
+          onMove={locked ? null : moveSession}
+          onRemove={locked ? null : removeSession}
+          labels={{
+            outline: L('wsOutline'), day: L('wsDay'), starts: L('wsStarts'), sessionsCount: L('wsSessionsCount'),
+            untitled: L('wsUntitled'), moreActions: L('moreActions'), moveUp: L('wsMoveUp'), moveDown: L('wsMoveDown'),
+            moveToDay: L('wsMoveToDay'), remove: L('wsRemove'), dragHint: L('wsDragHint'),
+            dragPicked: L('wsDragPicked'), dragOver: L('wsDragOver'), dragDropped: L('wsDragDropped'), dragCancelled: L('wsDragCancelled'),
+          }}
+        />
 
         {/* Slide */}
         <main className="overflow-y-auto px-8 py-6">

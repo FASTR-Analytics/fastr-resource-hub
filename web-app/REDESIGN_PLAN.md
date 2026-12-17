@@ -191,6 +191,8 @@ Done when every existing deck (copy of the live data) opens with the right days,
 
 Done when a session can be moved within a day and to another day, by mouse and by keyboard. Remove can be undone. The agenda slide updates.
 
+*Status, 17 December 2026:* built. Drag handle, "⋯" menu (move up, move down, move to day N, remove), Alt+↑/↓ on a focused session, Undo in the toast. Day title and End of day stay fixed; a session moved to another day lands before its End of day. Checked on a copy of the live data (Kenya refresher): every move and remove saved, each Undo restored the deck exactly, the agenda slide shows the new order, a locked deck shows no menus.
+
 **2c. Session panel.**
 - Build `SessionPanel.tsx`, merging `EditSessionModal.tsx` and the copy in `SlideSorter.tsx:318`.
 - Add the Full / Short switch and live counts.

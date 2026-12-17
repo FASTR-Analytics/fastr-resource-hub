@@ -41,11 +41,12 @@ const clock = (mins: number) =>
 export function buildOutline(config: any, slides: WorkspaceSlide[]): OutlineDay[] {
   const schedule = config?.schedule || {}
   const days = Number(schedule.days) || 0
+  // Matched by session id (the server uses the same id rule), so a session
+  // keeps its slides while the deck is rebuilt after a move.
   const bySession = new Map<string, WorkspaceSlide[]>()
   for (const s of slides) {
-    const key = `${s.dayNumber}:${s.sessionIndex}`
-    if (!bySession.has(key)) bySession.set(key, [])
-    bySession.get(key)!.push(s)
+    if (!bySession.has(s.sessionId)) bySession.set(s.sessionId, [])
+    bySession.get(s.sessionId)!.push(s)
   }
   const out: OutlineDay[] = []
   for (let d = 1; d <= days; d++) {
@@ -53,8 +54,9 @@ export function buildOutline(config: any, slides: WorkspaceSlide[]): OutlineDay[
     let at = toMinutes(start)
     const sessions = (schedule[`day${d}`] || []).map((s: any, i: number): OutlineSession => {
       const minutes = Number(s?.duration) || 0
+      const id = s?._id || `day${d}-session${i}`
       const row: OutlineSession = {
-        id: s?._id || `day${d}-session${i}`,
+        id,
         day: d,
         index: i,
         name: s?.session || '',
@@ -62,7 +64,7 @@ export function buildOutline(config: any, slides: WorkspaceSlide[]): OutlineDay[
         module: s?.module || null,
         start: clock(at),
         minutes,
-        slides: bySession.get(`${d}:${i}`) || [],
+        slides: bySession.get(id) || [],
       }
       at += minutes
       return row
@@ -96,4 +98,19 @@ export function formatMinutes(mins: number): string {
   const h = Math.floor(mins / 60)
   const m = mins % 60
   return m ? `${h} h ${String(m).padStart(2, '0')}` : `${h} h`
+}
+
+/** Day title and End of day stay where they are. */
+export const isFixed = (type?: string) => type === 'day_title' || type === 'day_end'
+
+/**
+ * The index to pass to the store for a move, kept between the day's title
+ * slide and its End of day. Same day: the final position (reorder). Another
+ * day: the insert position in that day's list.
+ */
+export function allowedTarget(target: { type?: string }[], toIdx: number, sameDay: boolean): number {
+  const lo = target[0]?.type === 'day_title' ? 1 : 0
+  const end = target.findIndex(s => s?.type === 'day_end')
+  const hi = sameDay ? (end >= 0 ? end - 1 : target.length - 1) : (end >= 0 ? end : target.length)
+  return Math.max(lo, Math.min(hi, toIdx))
 }

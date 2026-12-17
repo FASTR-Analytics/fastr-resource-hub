@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { buildOutline, slideTitle, formatMinutes, type WorkspaceSlide } from './outline'
+import { buildOutline, slideTitle, formatMinutes, allowedTarget, type WorkspaceSlide } from './outlineModel'
 
-const slide = (day: number, idx: number, n: number, body = '<h1>T</h1>'): WorkspaceSlide => ({
-  id: `d${day}s${idx}-${n}`, sessionId: `s${idx}`, dayNumber: day, sessionIndex: idx, slideIndex: n,
+const slide = (day: number, idx: number, n: number, body = '<h1>T</h1>', sessionId = ['a', 'b', 'c'][idx]): WorkspaceSlide => ({
+  id: `d${day}s${idx}-${n}`, sessionId: day === 2 ? `day2-session${idx}` : sessionId, dayNumber: day, sessionIndex: idx, slideIndex: n,
   sessionName: '', sessionType: 'module', moduleId: null, editable: true, body,
 })
 
@@ -43,5 +43,19 @@ describe('slideTitle', () => {
 describe('formatMinutes', () => {
   it('formats minutes and hours', () => {
     expect([0, 45, 60, 90, 125].map(formatMinutes)).toEqual(['', '45 min', '1 h', '1 h 30', '2 h 05'])
+  })
+})
+
+describe('allowedTarget', () => {
+  const day = [{ type: 'day_title' }, { type: 'module' }, { type: 'break' }, { type: 'day_end' }]
+  it('keeps a reorder between the title and End of day', () => {
+    expect(allowedTarget(day, 0, true)).toBe(1)
+    expect(allowedTarget(day, 3, true)).toBe(2)
+    expect(allowedTarget(day, 2, true)).toBe(2)
+  })
+  it('inserts into another day no later than End of day', () => {
+    expect(allowedTarget(day, 9, false)).toBe(3)
+    expect(allowedTarget(day, 0, false)).toBe(1)
+    expect(allowedTarget([{ type: 'module' }], 5, false)).toBe(1)
   })
 })
