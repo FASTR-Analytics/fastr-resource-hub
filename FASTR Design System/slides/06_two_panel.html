@@ -2,65 +2,70 @@
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
-  html,body { margin:0; height:100%; background:#1a1a1a; overflow:hidden; font-family:'Poppins',sans-serif;}
-  .stage { width:100vw; height:100vh; display:flex; align-items:center; justify-content:center;}
-  .slide { width:1280px; height:720px; background:#fff; padding:48px 64px 36px; box-sizing:border-box; position:relative; transform-origin:center; color:#2C3E50; display:flex; flex-direction:column;}
-  .head { display:flex; align-items:baseline; gap:18px; border-bottom:4px solid #D0CB17; padding-bottom:12px; margin-bottom:18px;}
-  h1 { font-size:36px; font-weight:700; color:#0A544F; margin:0;}
-  .deck { font-size:12px; color:#7F8C8D; letter-spacing:.18em; text-transform:uppercase; margin-left:auto;}
-  .lede { font-size:18px; color:#2C3E50; line-height:1.45; margin:0 0 16px; max-width:1080px;}
-  .lede em { color:#0C716B; font-style:normal; font-weight:600;}
-  .two { display:grid; grid-template-columns:1fr 1fr; gap:24px; flex:1; min-height:0;}
-  .panel { background:#F8F9FA; border-radius:10px; padding:22px 26px 20px; border-left:5px solid #1FA29C; display:flex; flex-direction:column;}
-  .panel.right { border-left-color:#501E50;}
-  .ribbon { display:flex; align-items:center; gap:10px; margin-bottom:8px;}
-  .ribbon b { font-size:22px; color:#0C716B; font-weight:700; letter-spacing:-.01em;}
-  .panel.right .ribbon b { color:#501E50;}
-  .ribbon .sub { font-size:13px; color:#7F8C8D; font-style:italic;}
-  .panel p { margin:0 0 12px; font-size:16px; line-height:1.45;}
-  ul { padding-left:22px; margin:6px 0 14px;}
-  li { font-size:16px; margin-bottom:7px; line-height:1.4;}
-  li::marker { color:#D0CB17;}
-  .panel.right li::marker { color:#B673A2;}
-  li strong { color:#0C716B;}
-  .panel.right li strong { color:#501E50;}
-  .pillrow { display:flex; gap:8px; margin-top:auto; padding-top:10px;}
-  .pill { font-size:11px; font-weight:600; padding:4px 10px; border-radius:9999px; background:rgba(31,154,156,.15); color:#0C716B; letter-spacing:.02em;}
-  .panel.right .pill { background:rgba(122,31,110,.12); color:#501E50;}
-  .footer { position:absolute; bottom:14px; left:64px; right:64px; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#95A5A6;}
-  .footer img { height:20px; opacity:.55;}
+  html,body { margin:0; height:100%; background:#1a1a1a; overflow:hidden; font-family:'Poppins',sans-serif; }
+  .stage { width:100vw; height:100vh; display:flex; align-items:center; justify-content:center; }
+  /* 1280 x 720 = 13.333 x 7.5 in at 96 px/in. 1 pt = 4/3 px. */
+  .slide { width:1280px; height:720px; flex:none; background:#fff; color:#1A1F1E; position:relative; overflow:hidden; transform-origin:center; }
+  .slide.tone { background:#FEF7F1; }
+  /* 12 x 12 grid inside the margin M = 62.4px; column gap M/2, row gap M/4 */
+  .grid { position:absolute; left:62.4px; top:62.4px; width:1155.2px; height:595.2px;
+          display:grid; grid-template-columns:repeat(12,1fr); grid-template-rows:repeat(12,1fr);
+          column-gap:31.2px; row-gap:15.6px; }
+  .grid > * { min-width:0; min-height:0; margin:0; }
+  /* running heads in the margin bands */
+  .runhead { position:absolute; left:62.4px; right:62.4px; top:0; height:62.4px; display:flex;
+             justify-content:space-between; align-items:center; font-size:13.3px; color:#0C716B; font-weight:500; }
+  .runhead .day { font-weight:400; }
+  .rule { position:absolute; left:62.4px; right:62.4px; top:673.2px; height:0; border-top:1px solid #CAE6E9; }
+  .runfoot { position:absolute; left:62.4px; right:62.4px; top:674.2px; bottom:0; display:flex;
+             justify-content:space-between; align-items:center; font-size:13.3px; color:#5B6B69; }
+  /* type */
+  h1 { font-size:48px; font-weight:700; color:#00413C; line-height:1.15; }
+  h2 { font-size:32px; font-weight:600; color:#0C716B; line-height:1.15; margin:16px 0 0; }
+  .body { font-size:24px; line-height:1.3; }
+  .body p { margin:0 0 16px; }
+  .body ul { margin:0 0 16px; padding-left:1.1em; }
+  .body li { margin:0 0 10.7px; padding-left:.2em; }
+  .body li::marker { color:#0C716B; }
+  .body > :first-child { margin-top:0; }
+  .body > :last-child { margin-bottom:0; }
+  .body strong { font-weight:600; color:#00413C; }
+  .small { font-size:21.3px; line-height:1.3; }
+  .large { font-size:29.3px; font-weight:600; color:#0C716B; line-height:1.3; }
+  .shot { display:block; width:100%; height:auto; outline:0.67px solid #000; }
+
+  .title { grid-column:1 / 13; grid-row:1 / 3; }
+  .lede { grid-column:1 / 10; grid-row:3 / 5; }
+  .left { grid-column:1 / 7; grid-row:5 / 13; }
+  .right { grid-column:7 / 13; grid-row:5 / 13; }
+  .left h2, .right h2 { margin-top:0; margin-bottom:8px; }
 </style></head><body>
 <div class="stage"><div class="slide">
-  <div class="head">
-    <h1>HMIS vs. HFA &mdash; two views, one country</h1>
-    <span class="deck">Module 4 · Sources</span>
-  </div>
-  <p class="lede">You will hear both acronyms all week. They sound interchangeable but they answer <em>different questions</em>, on <em>different cadences</em>, with <em>different uncertainties</em>. Use them together.</p>
-  <div class="two">
-    <div class="panel">
-      <div class="ribbon"><b>HMIS</b><span class="sub">routine, monthly, what was delivered</span></div>
-      <p>Facility-level records reported every cycle through DHIS2. The workhorse of rapid-cycle monitoring.</p>
+  <div class="runhead"><span>Data sources</span><span class="day">Day 1 of 2, session 2</span></div>
+  <div class="rule"></div>
+  <div class="runfoot"><span>FASTR workshop, Kenya, 10 March 2026</span><span>22</span></div>
+  <div class="grid">
+    <h1 class="title">HMIS and HFA answer different questions</h1>
+    <p class="lede body">Use them together: one shows what was delivered each month, the other what facilities were ready to deliver.</p>
+    <div class="left body">
+      <h2>HMIS</h2>
+      <p>Routine facility records, reported monthly through DHIS2.</p>
       <ul>
-        <li><strong>High cadence</strong> — monthly, full coverage of registered facilities</li>
-        <li><strong>Quality varies</strong> — completeness and outliers must be checked first</li>
-        <li><strong>Captures volume</strong> — visits, doses, deliveries</li>
-        <li><strong>Misses readiness</strong> — staffing, stock-outs, training</li>
+        <li>Covers all registered facilities</li>
+        <li>Counts visits, doses and deliveries</li>
+        <li>Check completeness and outliers first</li>
       </ul>
-      <div class="pillrow"><span class="pill">DHIS2 export</span><span class="pill">Monthly</span><span class="pill">~1 200 facilities</span></div>
     </div>
-    <div class="panel right">
-      <div class="ribbon"><b>HFA</b><span class="sub">periodic, sampled, what could be delivered</span></div>
-      <p>A survey round at sampled facilities. Slower, but adds the context HMIS alone cannot give you.</p>
+    <div class="right body">
+      <h2>HFA</h2>
+      <p>A survey of sampled facilities, every one or two years.</p>
       <ul>
-        <li><strong>Annual or biennial</strong> — sampled, not census</li>
-        <li><strong>Captures readiness</strong> — staffing, supplies, supervision</li>
-        <li><strong>Anchors trust</strong> — calibrates the HMIS signal</li>
-        <li><strong>Misses month-to-month</strong> change</li>
+        <li>Measures staffing, supplies and supervision</li>
+        <li>Helps judge how far to trust HMIS</li>
+        <li>Misses month-to-month change</li>
       </ul>
-      <div class="pillrow"><span class="pill">HFA round 4</span><span class="pill">2024</span><span class="pill">n = 312</span></div>
     </div>
   </div>
-  <div class="footer"><img src="../assets/logos/FASTR_Primary_01_FullName.png"><span>22 / 32</span></div>
 </div></div>
 <script>function fit(){const s=document.querySelector('.slide');const k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform=`scale(${k})`}addEventListener('resize',fit);fit();</script>
 </body></html>

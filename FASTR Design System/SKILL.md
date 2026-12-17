@@ -6,7 +6,7 @@ user-invocable: true
 
 Read the `README.md` file within this skill, and explore the other available files (`colors_and_type.css`, `assets/`, `slides/`, `ui_kits/web/`, `preview/`).
 
-If creating visual artifacts (slides, mocks, throwaway prototypes), copy assets out of `assets/` and create static HTML files for the user to view. For decks, start from a template in `slides/` and swap in content — keep Poppins, the deep-green / lime palette, and the lime-rule-under-H1 motif. For web/product UI, start from `ui_kits/web/` — use Inter, the navy/teal palette, 16px-radius cards with a 1px slate border + thin ring.
+If creating visual artifacts (slides, mocks, throwaway prototypes), copy assets out of `assets/` and create static HTML files for the user to view. For decks, start from a template in `slides/` and swap in content — keep Poppins and the GFF greens, follow the *PowerPoint slides* section of README.md (grid, sizes, topic line and footer), and use no lime decoration (lime is for the FASTR logo only). For web/product UI, start from `ui_kits/web/` — use Inter, the navy/teal palette, 16px-radius cards with a 1px slate border + thin ring.
 
 If working on production code (e.g. extending the upstream `FASTR-Analytics/fastr-resource-hub` repo), copy assets and read the rules in `README.md` to become an expert in designing with this brand — pay attention to the **content fundamentals** section, especially sentence-case headings, the no-emoji rule, and the "Step / Part" labelling convention.
 

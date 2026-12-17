@@ -2,23 +2,50 @@
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
-  html,body { margin:0; height:100%; background:#1a1a1a; overflow:hidden; font-family:'Poppins',sans-serif;}
-  .stage { width:100vw; height:100vh; display:flex; align-items:center; justify-content:center;}
-  .slide { width:1280px; height:720px; background:#21568C; color:#fff; padding:90px 110px; box-sizing:border-box; position:relative; transform-origin:center; display:flex; flex-direction:column; justify-content:center;}
-  .mark { font-family:Georgia,serif; font-size:200px; line-height:0.6; color:#CAE6E9; opacity:.5; margin:0;}
-  blockquote { margin:0; font-size:44px; font-weight:500; line-height:1.25; max-width:1000px;}
-  blockquote em { color:#D0CB17; font-style:normal; font-weight:600;}
-  cite { margin-top:32px; display:block; font-size:20px; font-style:normal; color:#CAE6E9;}
-  cite b { color:#fff; font-weight:600;}
-  .num { position:absolute; bottom:36px; right:80px; font-size:13px; color:rgba(255,255,255,.6);}
-  .fastr { position:absolute; bottom:30px; left:80px; height:28px; opacity:.7;}
+  html,body { margin:0; height:100%; background:#1a1a1a; overflow:hidden; font-family:'Poppins',sans-serif; }
+  .stage { width:100vw; height:100vh; display:flex; align-items:center; justify-content:center; }
+  /* 1280 x 720 = 13.333 x 7.5 in at 96 px/in. 1 pt = 4/3 px. */
+  .slide { width:1280px; height:720px; flex:none; background:#fff; color:#1A1F1E; position:relative; overflow:hidden; transform-origin:center; }
+  .slide.tone { background:#FEF7F1; }
+  /* 12 x 12 grid inside the margin M = 62.4px; column gap M/2, row gap M/4 */
+  .grid { position:absolute; left:62.4px; top:62.4px; width:1155.2px; height:595.2px;
+          display:grid; grid-template-columns:repeat(12,1fr); grid-template-rows:repeat(12,1fr);
+          column-gap:31.2px; row-gap:15.6px; }
+  .grid > * { min-width:0; min-height:0; margin:0; }
+  /* running heads in the margin bands */
+  .runhead { position:absolute; left:62.4px; right:62.4px; top:0; height:62.4px; display:flex;
+             justify-content:space-between; align-items:center; font-size:13.3px; color:#0C716B; font-weight:500; }
+  .runhead .day { font-weight:400; }
+  .rule { position:absolute; left:62.4px; right:62.4px; top:673.2px; height:0; border-top:1px solid #CAE6E9; }
+  .runfoot { position:absolute; left:62.4px; right:62.4px; top:674.2px; bottom:0; display:flex;
+             justify-content:space-between; align-items:center; font-size:13.3px; color:#5B6B69; }
+  /* type */
+  h1 { font-size:48px; font-weight:700; color:#00413C; line-height:1.15; }
+  h2 { font-size:32px; font-weight:600; color:#0C716B; line-height:1.15; margin:16px 0 0; }
+  .body { font-size:24px; line-height:1.3; }
+  .body p { margin:0 0 16px; }
+  .body ul { margin:0 0 16px; padding-left:1.1em; }
+  .body li { margin:0 0 10.7px; padding-left:.2em; }
+  .body li::marker { color:#0C716B; }
+  .body > :first-child { margin-top:0; }
+  .body > :last-child { margin-bottom:0; }
+  .body strong { font-weight:600; color:#00413C; }
+  .small { font-size:21.3px; line-height:1.3; }
+  .large { font-size:29.3px; font-weight:600; color:#0C716B; line-height:1.3; }
+  .shot { display:block; width:100%; height:auto; outline:0.67px solid #000; }
+
+  .quote { grid-column:2 / 10; grid-row:2 / 8; align-self:end; font-size:29.3px; font-weight:600; line-height:1.3; color:#0C716B; }
+  .cite { grid-column:2 / 10; grid-row:8 / 10; padding-top:16px; font-size:21.3px; line-height:1.3; color:#1A1F1E; }
+  .cite b { font-weight:600; }
 </style></head><body>
 <div class="stage"><div class="slide">
-  <p class="mark">&ldquo;</p>
-  <blockquote>The point of monitoring is not to <em>describe what happened</em>. It is to change what happens <em>next month</em>.</blockquote>
-  <cite><b>Dr. A. Niang</b> &nbsp;·&nbsp; Director, Health Information Systems &nbsp;·&nbsp; Senegal MoH</cite>
-  <img src="../assets/logos/FASTR_White_Horiz.png" class="fastr">
-  <div class="num">11 / 32</div>
+  <div class="runhead"><span>Results communication</span><span class="day">Day 1 of 2, session 2</span></div>
+  <div class="rule"></div>
+  <div class="runfoot"><span>FASTR workshop, Kenya, 10 March 2026</span><span>11</span></div>
+  <div class="grid">
+    <blockquote class="quote">&ldquo;The point of monitoring is not to describe what happened. It is to change what happens next month.&rdquo;</blockquote>
+    <div class="cite"><b>Name Surname</b><br>Director of Health Information Systems, Ministry of Health</div>
+  </div>
 </div></div>
 <script>function fit(){const s=document.querySelector('.slide');const k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform=`scale(${k})`}addEventListener('resize',fit);fit();</script>
 </body></html>

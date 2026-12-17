@@ -8,12 +8,12 @@ This system serves two surfaces:
 
 | Surface | Where it lives | Typeface | Primary palette |
 |---|---|---|---|
-| **Workshop decks** (Marp → PDF/PPTX) | `slides/`, `fastr-theme.css` upstream | Poppins | Deep green `#0A544F` (GFF logo green) + lime `#D0CB17` |
+| **Workshop decks** (Marp → PDF/PPTX) | `slides/`, `fastr-theme.css` upstream | Poppins | GFF deep green `#00413C` and logo green `#0A544F`, FASTR mid green `#0C716B` |
 | **Deck Builder web app** | `ui_kits/web/` | Inter | Navy `#1B365D` + teal `#00A9CE` + orange `#F7941D` |
 
 Both palettes are tokenized in `colors_and_type.css`.
 
-> **GFF brand refresh, September 2026.** Tokens follow the *GFF Branding Guidelines 2026 Edition*: the shared greens use the exact GFF codes (`#00413C` deep, `#0A544F` logo green, `#1FA29C` teal, `#21568C` blue), the warm paper is GFF Tone `#FEF7F1`, and the old gold / coral / sky-blue / purple / orchid accents map to GFF Blush `#FFB09F`, Maroon `#68152B`, Sky `#91C2E8`, Purple `#501E50` and Orchid `#B673A2`. The full GFF palette is exposed as `--gff-*` tokens in `colors_and_type.css`. Lime `#D0CB17` and mid green `#0C716B` come from the FASTR logo itself and are kept. The GFF + World Bank lockup was replaced with the 2026 artwork (weave symbol, new wordmark) under the same file names; the 2025 files sit in `assets/logos/legacy_2025/`. Official logo files should still be requested from the GFF Comms team.
+> **GFF brand refresh, September 2026.** Tokens follow the *GFF Branding Guidelines 2026 Edition*: the shared greens use the exact GFF codes (`#00413C` deep, `#0A544F` logo green, `#1FA29C` teal, `#21568C` blue), the warm paper is GFF Tone `#FEF7F1`, and the old gold / coral / sky-blue / purple / orchid accents map to GFF Blush `#FFB09F`, Maroon `#68152B`, Sky `#91C2E8`, Purple `#501E50` and Orchid `#B673A2`. The full GFF palette is exposed as `--gff-*` tokens in `colors_and_type.css`. Lime `#D0CB17` and mid green `#0C716B` come from the FASTR logo itself and are kept (lime for the logo only, see Colors below). The GFF + World Bank lockup was replaced with the 2026 artwork (weave symbol, new wordmark) under the same file names; the 2025 files sit in `assets/logos/legacy_2025/`. Official logo files should still be requested from the GFF Comms team.
 
 ---
 
@@ -88,11 +88,11 @@ FASTR copy is **dry, instructive, and technical** — written for public-health 
 
 ## Visual foundations
 
-**Colors.** The brand is unmistakably green. Two greens carry every primary surface — deep green `#09544F` for type and dark surfaces, dark green `#0C716B` for the cover slide. A brighter teal `#1F9A9C` is the bridge to lighter UI. Lime `#D0CB17` is the spark — used *only* in thin doses (the underline rule under H1, list markers, the third chevron in the logo, an underline behind a title-slide H1). Blue `#21568C` / `#1A90C0` and a light cyan `#CAE6E9` cover info/links and tinted panels. Gold, coral, purple, and orchid exist as themed accent variants per slide class — they're never mixed together; you pick one accent per section.
+**Colors.** The brand is unmistakably green. GFF deep green `#00413C` carries slide titles and dark surfaces, GFF logo green `#0A544F` and FASTR mid green `#0C716B` carry subheads and emphasis, and teal `#1FA29C` is the bridge to lighter UI. Pale teal `#E8F4F3` / light cyan `#CAE6E9` are for tinted panels and hairlines. GFF Tone `#FEF7F1` is the warm paper and may be the background of content slides. **Lime `#D0CB17` belongs to the FASTR logo and is not used for decoration**: no lime underlines, ticks, dashes, bullet markers or rules (the GFF team disliked them, December 2026). Blue `#21568C` is for links. The secondary GFF colors (Sky, Navy, Blush, Orchid, Purple, Maroon) are for charts and diagrams, one accent per section, never mixed.
 
-**Typography.** **Poppins** is the brand typeface for everything presentation-facing — 400/500/600/700. Set tight: body 21px / 1.4. H1 in 700 with a 4px lime underline. H2 600 with a 4px green left rail. H3 in purple with an orchid left rail. The web app deliberately switches to **Inter** for product UI density. No serifs anywhere.
+**Typography.** **Poppins** is the GFF brand typeface for everything presentation-facing (400/500/600/700). Slide sizes follow the GFF guidelines for PowerPoint (title 36–44 pt, body 16–28 pt): see *PowerPoint slides* below. Titles are Poppins Bold in deep green with no underline or rail; subheads are SemiBold mid green. The web app deliberately switches to **Inter** for product UI density. No serifs anywhere.
 
-**Spacing.** Decks pad 40–60px vertical / 70–100px horizontal. Web app uses a standard 4-pt scale. List items breathe at 0.4–0.5em. Headings get generous space *above* and tight space below them.
+**Spacing.** Slides follow the 12 × 12 grid in *PowerPoint slides* below: one margin unit (0.65 in), column gap M/2, row gap M/4, and fixed space between paragraphs. The web app uses a standard 4-pt scale. Headings get more space above than below.
 
 **Backgrounds.** This is where the brand asserts itself. Cover slides use a **solid dark-teal field with an offset pattern of concentric quarter-arcs in the bottom-right corner** (see `assets/backgrounds/cover_slide_clean.png` and the user-uploaded `ppt design.jpg`). The pattern is geometric — never hand-drawn — and lives in the lower-right ~30% of the frame, leaving the upper-left clean for type. Section-divider slides use a similar treatment. No photography for backgrounds; no gradients in the clean variant; the rich `cover_slide.png` allows a subtle diagonal linear gradient from deep green → dark green. **Never full-bleed photos.** **No hand-drawn illustrations.**
 
@@ -102,21 +102,60 @@ FASTR copy is **dry, instructive, and technical** — written for public-health 
 
 **Press states.** Buttons drop one shade; no scale animation. Form inputs gain a 2px focus ring in `--fastr-blue`.
 
-**Borders.** Thin — `1px solid #DEE2E6` for ordinary dividers and table cells. The signature gesture is a **4px solid colored rail** — under H1 (lime), to the left of H2 (green), to the left of H3 (orchid), and as the left edge of callout boxes (info/warning/error/success in their themed color). Tables get a 1px outer border + 2px header underline. Cards in the web app: 1px slate-200 border + ring-1 black/5.
+**Borders.** Thin: `1px solid #DEE2E6` for ordinary dividers, and a 1px light-cyan hairline for the slide footer rule and table rows. No colored rails under or beside headings. Callout boxes may keep a left edge in their themed color (never lime). Screenshots, and pictures with a white edge, get a **0.5 pt black outline** so they do not melt into the slide. Cards in the web app: 1px slate-200 border.
 
-**Shadows.** Minimal. Decks use none. Web app uses `shadow-sm` plus a 1px outline-ring on cards — flat-but-grounded, not floaty. No inner shadows anywhere.
+**Shadows.** None on slides. The web app keeps shadows off cards and panels: a 1px border is enough. No inner shadows anywhere.
 
-**Capsules vs gradients.** Capsules (pills, rounded buttons) — yes, in the web app. Subtle gradient on the rich cover slide — yes. **No gradient buttons, no glassmorphism, no neon, no glow.** The "clean" deck variant strips all gradients to solid fills.
+**Capsules vs gradients.** No pills or capsule buttons, on slides or in the web app: corners stay nearly square. The rich cover background may keep its subtle gradient. **No gradient buttons, no glassmorphism, no neon, no glow.**
 
-**Layout.** Decks are 1280×720. Common deck classes: `.title-cover`, `.section-cover`, `.lead`, `.bg-green`, `.bg-navy`, `.bg-purple` (full-bleed dark with white text), `.columns` (1:1), `.columns-text-left` (3:2), `.columns-image-right` (2:3), `.columns-3` (1:1:1), `.output` (chart 60% / interpretation 40%), `.two-panel`, `.dense-table`, `.compact`, `.spacious`, `.centered`, `.agenda` (fixed-width table). Logos sit in corners: **GFF top-left**, **FASTR bottom-left or bottom-right** on title slides. Slide number bottom-right.
+**Layout.** Slides are 1280×720 (13.333 × 7.5 in) on the 12 × 12 grid; zones, logo placement and slide types are set out in *PowerPoint slides* below. The HTML deck classes (`.columns`, `.output`, `.agenda`, …) in `fastr-theme.css` still exist for the web preview and are being brought in line with the same grid.
 
 **Transparency & blur.** Used only for tinted panel backgrounds (`rgba(216,168,34,0.15)` etc) — never on text, never as overlays.
 
 **Imagery vibe.** When photos appear, they are **clinic-and-community** documentary stills with no heavy color grade — health workers in real settings. Icons are crisp, single-color or two-color flat illustrations (see the `assets/icons/` set: lecture, hands-on, debrief, etc.). No grain, no warm-tone filters, no b&w treatment.
 
-**Radii.** Decks: 4–8 px on tables, callouts, code blocks. Buttons squareish. Web app cards: **16 px** (`rounded-2xl`). Pills: full-round. No 50% softening on imagery — keep images square.
+**Radii.** Nearly square everywhere: 0–4 px on slide tables and panels, 2–4 px in the web app (no 16 px cards, no full-round pills). Images stay square.
 
-**Cards.** Web app: white, 16px radius, 1px slate-200 border, ring-1 black/5, `shadow-sm`, 24–32 px internal padding. Decks rarely use "card" framing — instead they use the 4px colored left-rail callout to call out an idea.
+**Cards.** Not used on slides: related items are grouped with whitespace or a pale-teal panel instead. Web app: white, 1px slate-200 border, 2–4 px corners, no shadow.
+
+---
+
+## PowerPoint slides
+
+These rules apply to the Deck Builder PowerPoint export and to any slide template. They come from the *GFF Branding Guidelines 2026 Edition* (sizes, font, colors) and from the FASTR layout grid.
+
+**Size and grid.** 16:9, 13.333 × 7.5 in (1280 × 720 px). One spacing unit, the margin M = 0.65 in. Inside the margins: 12 columns with a gap of M/2 (0.325 in) and 12 rows with a gap of M/4 (0.1625 in). Every text box and picture starts on a column and row edge and spans whole columns and rows; positions are computed, never placed by eye. Only color blocks and full-bleed images may cross the margin. Text boxes have no inner padding, so text sits exactly on the column edge.
+
+**Zones, the same on every content slide.** The topic line and the footer are running heads: they sit in the top and bottom margins, close to the slide edges, not on the grid rows. Top margin: topic (left) and day and session (right), centered in the margin band. Rows 1–2: title (rows 1–3 when the title runs to two lines). Body: the rows from there to row 12. Bottom margin: a hairline rule a quarter-margin below the grid, then footer text (left) and page number (right) centered in the rest of the band.
+
+**Type (points).**
+
+| Role | Size | Style |
+|---|---|---|
+| Cover title | 48 | Poppins Bold, white on the cover background |
+| Section divider title | 40 | Poppins Bold, white on deep green |
+| Slide title | 36 | Poppins Bold, deep green `#00413C` |
+| Subhead | 24 | Poppins SemiBold, mid green `#0C716B` |
+| Short slide, or one message beside a chart | 22 | Poppins SemiBold, mid green |
+| Body | 18 | Poppins Regular, ink `#1A1F1E` |
+| Tables, notes, captions | 16 | Poppins Regular |
+| Topic, day and session, footer, page number | 10 | Poppins Medium / Regular, sentence case |
+
+The guidelines also list subheadings at 32–40 pt; at that size a subhead would match or exceed the title, so FASTR uses 24 pt (to confirm with GFF Comms). Line spacing is 1.3 times the font size for body text and 1.15 for titles. Space after a paragraph is 12 pt, after a bullet 8 pt, and before a subhead 12 pt, so text never looks squeezed. Lines hold 60–75 characters: body text alone spans about 9 of the 12 columns, and the space beside it is left empty on purpose.
+
+**Topic line and footer.** Sentence case, never all capitals. No lime tick or other mark before the topic. Footer text reads like "FASTR workshop, Kenya, 10 March 2026".
+
+**Background.** Content slides are white or GFF Tone `#FEF7F1`, one choice for the whole deck. Section dividers are deep green. The cover uses `assets/backgrounds/cover_slide_clean.png` with the white FASTR logo top left and the white GFF logo at the bottom (check logo use with GFF Comms).
+
+**Pictures.** A picture spans whole columns and keeps its shape. Beside text it gets the most columns the text allows. Screenshots and pictures with a white edge get a 0.5 pt black outline.
+
+**One main thing per slide.** Related items are grouped (two use cases side by side, text beside a pale-teal panel of key questions, a chart with its one message beside it). Empty columns are a choice, not a leftover.
+
+**When content does not fit,** change the content, not the grid: never shrink text, squeeze the gaps or move something off the grid. Long text first goes into two columns on the same slide; only then onto a second slide titled "(2/2)". The export lists every split so the source slide can be shortened.
+
+**Checks.** `tools/check_pptx_grid.py deck.pptx` reports anything off the grid, outside the margins, overlapping, overflowing (measured with the real font) or out of place from slide to slide. `tools/measure_pptx_fill.py` reports how much of the body each slide uses.
+
+**Design reference.** The Figma file *Deck Builder redesign*, page *PowerPoint slides (grid)*, shows each slide type on the grid.
 
 ---
 

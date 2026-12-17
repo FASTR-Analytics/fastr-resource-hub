@@ -1,54 +1,53 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
-  :root { --w:1280px; --h:720px; }
-  html,body { margin:0; height:100%; background:#1a1a1a; overflow:hidden; font-family:'Poppins',sans-serif;}
-  .stage { width:100vw; height:100vh; display:flex; align-items:center; justify-content:center;}
-  .slide { width:var(--w); height:var(--h); background:#fff; position:relative; overflow:hidden; transform-origin:center;}
+  html,body { margin:0; height:100%; background:#1a1a1a; overflow:hidden; font-family:'Poppins',sans-serif; }
+  .stage { width:100vw; height:100vh; display:flex; align-items:center; justify-content:center; }
+  /* 1280 x 720 = 13.333 x 7.5 in at 96 px/in. 1 pt = 4/3 px. */
+  .slide { width:1280px; height:720px; flex:none; background:#fff; color:#1A1F1E; position:relative; overflow:hidden; transform-origin:center; }
+  .slide.tone { background:#FEF7F1; }
+  /* 12 x 12 grid inside the margin M = 62.4px; column gap M/2, row gap M/4 */
+  .grid { position:absolute; left:62.4px; top:62.4px; width:1155.2px; height:595.2px;
+          display:grid; grid-template-columns:repeat(12,1fr); grid-template-rows:repeat(12,1fr);
+          column-gap:31.2px; row-gap:15.6px; }
+  .grid > * { min-width:0; min-height:0; margin:0; }
+  /* running heads in the margin bands */
+  .runhead { position:absolute; left:62.4px; right:62.4px; top:0; height:62.4px; display:flex;
+             justify-content:space-between; align-items:center; font-size:13.3px; color:#0C716B; font-weight:500; }
+  .runhead .day { font-weight:400; }
+  .rule { position:absolute; left:62.4px; right:62.4px; top:673.2px; height:0; border-top:1px solid #CAE6E9; }
+  .runfoot { position:absolute; left:62.4px; right:62.4px; top:674.2px; bottom:0; display:flex;
+             justify-content:space-between; align-items:center; font-size:13.3px; color:#5B6B69; }
+  /* type */
+  h1 { font-size:48px; font-weight:700; color:#00413C; line-height:1.15; }
+  h2 { font-size:32px; font-weight:600; color:#0C716B; line-height:1.15; margin:16px 0 0; }
+  .body { font-size:24px; line-height:1.3; }
+  .body p { margin:0 0 16px; }
+  .body ul { margin:0 0 16px; padding-left:1.1em; }
+  .body li { margin:0 0 10.7px; padding-left:.2em; }
+  .body li::marker { color:#0C716B; }
+  .body > :first-child { margin-top:0; }
+  .body > :last-child { margin-bottom:0; }
+  .body strong { font-weight:600; color:#00413C; }
+  .small { font-size:21.3px; line-height:1.3; }
+  .large { font-size:29.3px; font-weight:600; color:#0C716B; line-height:1.3; }
+  .shot { display:block; width:100%; height:auto; outline:0.67px solid #000; }
 
-  /* TITLE / COVER slide */
-  .cover { background:#0C716B; color:#fff; padding:60px 80px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:flex-end;}
-  .cover .gff { position:absolute; top:48px; left:80px; height:38px;}
-  .cover .fastr { position:absolute; top:48px; right:80px; height:52px;}
-  .cover .arcs { position:absolute; right:0; bottom:0; width:60%; height:80%; pointer-events:none;}
-  .cover h1 { font-size:64px; font-weight:700; margin:0 0 .2em; line-height:1.05; max-width:880px; border-bottom:4px solid #D0CB17; padding-bottom:.25em;}
-  .cover .sub { font-size:24px; font-weight:500; opacity:.95; margin:.4em 0;}
-  .cover .meta { font-size:20px; opacity:.85; margin-top:.6em;}
-  .cover .meta i { color:#D0CB17; font-style:normal;}
-</style>
-</head><body>
-<div class="stage"><div class="slide cover">
-  <img src="../assets/logos/GFF_Logo_Horizontal_White_En.png" class="gff" alt="GFF">
-  <img src="../assets/logos/FASTR_White_Horiz.png" class="fastr" alt="FASTR">
-  <svg class="arcs" viewBox="0 0 600 600" preserveAspectRatio="xMaxYMax slice">
-    <defs>
-      <pattern id="arc" patternUnits="userSpaceOnUse" x="600" y="600" width="600" height="600">
-        <g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2">
-          <circle cx="600" cy="600" r="90"/><circle cx="600" cy="600" r="140"/><circle cx="600" cy="600" r="190"/>
-          <circle cx="600" cy="600" r="240"/><circle cx="600" cy="600" r="290"/><circle cx="600" cy="600" r="340"/>
-        </g>
-      </pattern>
-    </defs>
-    <rect x="0" y="0" width="600" height="600" fill="rgba(0,0,0,.06)" style="clip-path: inset(40% 0 0 40%);"/>
-    <g style="opacity:.55">
-      <circle cx="600" cy="600" r="100" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
-      <circle cx="600" cy="600" r="160" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2"/>
-      <circle cx="600" cy="600" r="220" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
-      <circle cx="600" cy="600" r="280" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
-      <circle cx="600" cy="600" r="340" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
-      <circle cx="600" cy="600" r="400" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
-      <circle cx="600" cy="600" r="460" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="2"/>
-    </g>
-    <rect x="430" y="430" width="170" height="170" fill="#0a5e58"/>
-  </svg>
-  <h1>Rapid-cycle analytics for RMNCAH-N</h1>
-  <div class="sub"><strong>FASTR learning exchange · Day 1</strong></div>
-  <div class="meta"><i>Kigali, Rwanda</i> &nbsp; · &nbsp; 14 May 2026</div>
+  .slide { background:#0C716B url('../assets/backgrounds/cover_slide_clean.png') center/cover no-repeat; color:#fff; }
+  .logo-fastr { grid-column:1 / 4; grid-row:1 / 3; align-self:start; width:100%; height:auto; }
+  .cover-title { grid-column:1 / 9; grid-row:5 / 8; align-self:end; font-size:64px; font-weight:700; line-height:1.15; color:#fff; }
+  .cover-sub { grid-column:1 / 9; grid-row:8 / 10; font-size:29.3px; font-weight:500; line-height:1.3; color:#fff; padding-top:16px; }
+  .cover-sub span { display:block; font-size:24px; font-weight:400; color:#CAE6E9; }
+  .logo-gff { grid-column:1 / 4; grid-row:12 / 13; align-self:end; width:100%; height:auto; }
+</style></head><body>
+<div class="stage"><div class="slide">
+  <div class="grid">
+    <img src="../assets/logos/FASTR_White_Horiz.png" class="logo-fastr" alt="FASTR">
+    <h1 class="cover-title">Rapid-cycle analytics for RMNCAH-N</h1>
+    <div class="cover-sub">FASTR learning exchange, day 1<span>Kigali, Rwanda, 14 May 2026</span></div>
+    <img src="../assets/logos/GFF_Logo_Horizontal_White_En.png" class="logo-gff" alt="Global Financing Facility">
+  </div>
 </div></div>
-<script>
-  // Scale 1280x720 into viewport
-  function fit(){ const s=document.querySelector('.slide'); const w=innerWidth, h=innerHeight; const k=Math.min(w/1280,h/720); s.style.transform=`scale(${k})`; }
-  addEventListener('resize',fit); fit();
-</script>
+<script>function fit(){const s=document.querySelector('.slide');const k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform=`scale(${k})`}addEventListener('resize',fit);fit();</script>
 </body></html>
