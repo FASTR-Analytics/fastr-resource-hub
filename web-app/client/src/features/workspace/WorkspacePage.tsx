@@ -6,6 +6,7 @@ import { SessionPanel } from './SessionPanel'
 import { AddContentPanel } from './AddContentPanel'
 import { AIPanel } from './AIPanel'
 import { DeckHandouts } from './DeckHandoutsDialog'
+import { DeckDetailsDialog } from './DeckDetailsDialog'
 import { SlideEditPanel, type EditableSlide } from './SlideEditPanel'
 import { saveSlide } from './slideSource'
 import { EMPTY_DIAGRAM, diagramSlide, diagramSlideParts, type Diagram } from '../../../../server/shared/diagram'
@@ -61,6 +62,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const [addingTo, setAddingTo] = useState<number | null>(null)
   const [aiOpen, setAiOpen] = useState(false)
   const [handoutsOpen, setHandoutsOpen] = useState(false)
+  const [detailsOpen, setDetailsOpen] = useState(false)
   // The session panel can be hidden to give the slide more room; remembered.
   const [panelHidden, setPanelHidden] = useState(() => localStorage.getItem('fastr.sessionPanelHidden') === '1')
   const hidePanel = (h: boolean) => { setPanelHidden(h); localStorage.setItem('fastr.sessionPanelHidden', h ? '1' : '0') }
@@ -298,6 +300,22 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
     showToast(`${quoted(s)} ${L('wsRemoved')}`, 'info', undoAction)
   }
 
+  // A new day opens on its title slide; a deleted day moves you to the day before.
+  const addDay = () => {
+    const st = useWorkshopStore.getState()
+    st.addDay()
+    const sc: any = useWorkshopStore.getState().currentConfig?.schedule
+    const first = sc?.[`day${sc?.days}`]?.[0]
+    if (sc?.days) setPos({ sessionId: first?._id || `day${sc.days}-session0`, slide: 0 })
+  }
+  const deleteDay = (d: number) => {
+    if (!window.confirm(L('wsDeleteDayConfirm').replace('{n}', String(d)))) return
+    useWorkshopStore.getState().removeDay(d)
+    const sc: any = useWorkshopStore.getState().currentConfig?.schedule
+    const prev = Math.max(1, d - 1)
+    const first = sc?.[`day${prev}`]?.[0]
+    setPos({ sessionId: first?._id || `day${prev}-session0`, slide: 0 })
+  }
   const collapsed = panelHidden && !aiOpen && addingTo === null
   return (
     <div className="h-screen flex flex-col bg-fastr-light-warm">
@@ -309,6 +327,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
         <span className="text-body-sm text-white/80 whitespace-nowrap" aria-live="polite">{langName} · {saved}</span>
         <div className="ml-auto flex items-center gap-2">
           <button type="button" onClick={onOpenBoard} className={`${HEAD_BTN} hover:bg-white/10`}>{L('wsEditAgenda')}</button>
+          <button type="button" onClick={() => setDetailsOpen(true)} className={`${HEAD_BTN} hover:bg-white/10`}>{L('ddTitle')}</button>
           <button type="button" aria-pressed={aiOpen} onClick={() => { setAddingTo(null); setAiOpen(o => !o) }} className={`${HEAD_BTN} hover:bg-white/10`}>{L('wsAI')}</button>
           <button type="button" onClick={onCheckDeck} className={`${HEAD_BTN} hover:bg-white/10`}>{L('checkDeck')}</button>
           <button type="button" aria-pressed={locked} onClick={toggleLock} className={`${HEAD_BTN} hover:bg-white/10`}>{L(locked ? 'unlock' : 'wsLock')}</button>
@@ -356,12 +375,13 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
           onMove={locked ? null : moveSession}
           onRemove={locked ? null : removeSession}
           onAddContent={locked ? null : d => { setAiOpen(false); setAddingTo(d) }}
+          onAddDay={locked ? null : addDay}
           flashId={flashId}
           labels={{
             outline: L('wsOutline'), day: L('wsDay'), starts: L('wsStarts'), sessionsCount: L('wsSessionsCount'),
             untitled: L('wsUntitled'), moreActions: L('moreActions'), moveUp: L('wsMoveUp'), moveDown: L('wsMoveDown'),
             moveToDay: L('wsMoveToDay'), remove: L('wsRemove'), dragHint: L('wsDragHint'),
-            addContent: L('addContent'),
+            addContent: L('addContent'), addDay: L('wsAddDay'),
             dragPicked: L('wsDragPicked'), dragOver: L('wsDragOver'), dragDropped: L('wsDragDropped'), dragCancelled: L('wsDragCancelled'),
           }}
         />
@@ -429,11 +449,13 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
             <AddContentPanel day={addingTo} locked={locked} onClose={() => setAddingTo(null)} onAdd={s => addToDay(addingTo, s)}
               onNewTextSlide={() => addTextSlide(addingTo)} onNewDiagram={() => addDiagramSlide(addingTo)} onImport={onImportSlides} />
           ) : session && currentDay && (
-            <SessionPanel session={session} day={currentDay} slidesCurrent={builtFrom === config} locked={locked} onRemove={locked ? null : removeSession} onCollapse={() => hidePanel(true)} />
+            <SessionPanel session={session} day={currentDay} slidesCurrent={builtFrom === config} locked={locked} onRemove={locked ? null : removeSession} onCollapse={() => hidePanel(true)}
+              onDeleteDay={locked || outline.length <= 1 ? null : deleteDay} />
           )}
         </aside>
       </div>
       <DeckHandouts open={handoutsOpen} onClose={() => setHandoutsOpen(false)} />
+      <DeckDetailsDialog open={detailsOpen} onClose={() => setDetailsOpen(false)} locked={locked} />
       {diagramEdit && (
         <Suspense fallback={null}>
           <DiagramEditor title={diagramEdit.title} diagram={diagramEdit.diagram} language={ui}

@@ -23,6 +23,7 @@ export interface OutlineLabels {
   dragDropped: string
   dragCancelled: string
   addContent: string
+  addDay: string
 }
 
 interface Props {
@@ -35,6 +36,8 @@ interface Props {
   onRemove: ((s: OutlineSession) => void) | null
   /** Opens Add content for a day; null when the deck is locked. */
   onAddContent: ((day: number) => void) | null
+  /** Adds a day at the end; null when the deck is locked. */
+  onAddDay: (() => void) | null
   /** A session just added: shown highlighted for a moment. */
   flashId?: string | null
   labels: OutlineLabels
@@ -42,7 +45,7 @@ interface Props {
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fastr-secondary'
 
-export const Outline = forwardRef<HTMLElement, Props>(function Outline({ days, current, onSelect, onMove, onRemove, onAddContent, flashId, labels }, ref) {
+export const Outline = forwardRef<HTMLElement, Props>(function Outline({ days, current, onSelect, onMove, onRemove, onAddContent, onAddDay, flashId, labels }, ref) {
   const [openDays, setOpenDays] = useState<Set<number>>(new Set([1]))
   const [menuFor, setMenuFor] = useState<string | null>(null)
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }))
@@ -148,6 +151,14 @@ export const Outline = forwardRef<HTMLElement, Props>(function Outline({ days, c
           )
         })}
       </DndContext>
+      {onAddDay && (
+        <div className="px-4 py-4">
+          <button type="button" onClick={onAddDay}
+            className={`inline-flex items-center gap-1 min-h-[36px] px-3 rounded-md border border-fastr-primary text-body-sm font-semibold text-fastr-primary-dark hover:bg-fastr-light ${FOCUS}`}>
+            <Plus className="w-4 h-4" aria-hidden />{labels.addDay}
+          </button>
+        </div>
+      )}
     </nav>
   )
 })

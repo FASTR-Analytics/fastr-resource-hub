@@ -65,6 +65,7 @@ export interface LocalWorkshopConfig {
     days: number
     day_titles?: Record<number, string>
     day_start_times?: Record<number, string>
+    day_end_times?: Record<number, string>
     [key: string]: any
   }
   content: {
@@ -147,6 +148,7 @@ interface WorkshopStore {
   removeDay: (dayNum: number) => void
   updateDayTitle: (dayNum: number, title: string) => void
   updateDayStartTime: (dayNum: number, time: string) => void
+  updateDayEndTime: (dayNum: number, time: string) => void
 
   // Workshop settings
   updateWorkshopSettings: (updates: Partial<LocalWorkshopConfig['workshop']>) => void
@@ -593,11 +595,15 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
 
     const newDayNum = currentConfig.schedule.days + 1
     const prevDayNum = newDayNum - 1
+    const fr = (currentConfig.workshop as any)?.language === 'fr'
+    const names = fr
+      ? { title: `Jour ${newDayNum}`, recap: `Récapitulatif : Jour ${prevDayNum}`, agenda: `Agenda Jour ${newDayNum}`, end: `Fin du Jour ${newDayNum}` }
+      : { title: `Day ${newDayNum}`, recap: `Recap of Day ${prevDayNum}`, agenda: `Day ${newDayNum} Agenda`, end: `End of Day ${newDayNum}` }
 
     const starterSessions: Session[] = [
       {
         _id: `day-title-${newDayNum}-${Date.now()}`,
-        session: `Day ${newDayNum}`,
+        session: names.title,
         type: 'day_title',
         slides: ['day_title.md'],
         duration: 0,
@@ -605,21 +611,21 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
       },
       {
         _id: `day-recap-${newDayNum}-${Date.now()}`,
-        session: `Recap of Day ${prevDayNum}`,
+        session: names.recap,
         type: 'day_recap',
         duration: 15,
         icon: 'recap',
       },
       {
         _id: `day-agenda-${newDayNum}-${Date.now()}`,
-        session: `Day ${newDayNum} Agenda`,
+        session: names.agenda,
         type: 'section',
         duration: 5,
         icon: 'list',
       },
       {
         _id: `day-end-${newDayNum}-${Date.now()}`,
-        session: `End of Day ${newDayNum}`,
+        session: names.end,
         type: 'day_end',
         slides: ['day_end.md'],
         duration: 5,
@@ -656,12 +662,14 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
       days: totalDays - 1,
       day_titles: { ...currentConfig.schedule.day_titles },
       day_start_times: { ...currentConfig.schedule.day_start_times },
+      day_end_times: { ...currentConfig.schedule.day_end_times },
     }
 
     // Remove the deleted day key
     delete newSchedule[`day${dayNum}`]
     delete newSchedule.day_titles?.[dayNum]
     delete newSchedule.day_start_times?.[dayNum]
+    delete newSchedule.day_end_times?.[dayNum]
 
     // Renumber days above the deleted one downward
     for (let d = dayNum + 1; d <= totalDays; d++) {
@@ -680,6 +688,10 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
       if (newSchedule.day_start_times?.[d] !== undefined) {
         newSchedule.day_start_times[newD] = newSchedule.day_start_times[d]
         delete newSchedule.day_start_times[d]
+      }
+      if (newSchedule.day_end_times?.[d] !== undefined) {
+        newSchedule.day_end_times[newD] = newSchedule.day_end_times[d]
+        delete newSchedule.day_end_times[d]
       }
     }
 
@@ -722,6 +734,17 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => {
       },
     }
     commit(newConfig)
+    get().saveCurrentWorkshop()
+  },
+
+  // Update day end time
+  updateDayEndTime: (dayNum: number, time: string) => {
+    const { currentConfig } = get()
+    if (!currentConfig || get().isCurrentLocked()) return
+    commit({
+      ...currentConfig,
+      schedule: { ...currentConfig.schedule, day_end_times: { ...currentConfig.schedule.day_end_times, [dayNum]: time } },
+    })
     get().saveCurrentWorkshop()
   },
 

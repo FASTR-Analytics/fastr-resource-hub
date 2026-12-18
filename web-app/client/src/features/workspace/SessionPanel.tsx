@@ -107,11 +107,17 @@ interface Props {
   locked: boolean
   onRemove: ((s: OutlineSession) => void) | null
   onCollapse: () => void
+  /** Deletes a day; null when the deck is locked or has one day. */
+  onDeleteDay: ((day: number) => void) | null
 }
 
-export function SessionPanel({ session, day, slidesCurrent, locked, onRemove, onCollapse }: Props) {
+export function SessionPanel({ session, day, slidesCurrent, locked, onRemove, onCollapse, onDeleteDay }: Props) {
   const ui = useWorkshopStore(s => s.contentLanguage)
   const raw: any = useWorkshopStore(s => (s.currentConfig?.schedule as any)?.[`day${session.day}`]?.[session.index])
+  const dayEnd: string = useWorkshopStore(s => {
+    const sc: any = s.currentConfig?.schedule
+    return sc?.day_end_times?.[session.day] || sc?.day_end_times?.[String(session.day)] || (s.currentConfig?.workshop as any)?.day_end_time || '17:00'
+  })
   const deckLang = ((useWorkshopStore(s => s.currentConfig?.workshop) as any)?.language || 'en') as 'en' | 'fr' | 'pt'
   const library = useDeckLibrary(deckLang)?.modules || []
   const L = (k: TranslationKey) => t(k, ui)
@@ -184,8 +190,18 @@ export function SessionPanel({ session, day, slidesCurrent, locked, onRemove, on
         <div className="grid gap-4 -mt-2">
           <CommitField key={`dt-${day.day}`} id="sp-day-title" label={L('wsDayTitle')} value={day.title} disabled={locked}
             placeholder={dayHeading} onCommit={v => store().updateDayTitle(day.day, v.trim())} />
-          <CommitField key={`ds-${day.day}`} id="sp-day-start" type="time" label={L('wsDayStarts')} value={day.start} disabled={locked}
-            onCommit={v => /^\d{2}:\d{2}$/.test(v) && store().updateDayStartTime(day.day, v)} />
+          <div className="grid grid-cols-2 gap-3">
+            <CommitField key={`ds-${day.day}`} id="sp-day-start" type="time" label={L('wsDayStarts')} value={day.start} disabled={locked}
+              onCommit={v => /^\d{2}:\d{2}$/.test(v) && store().updateDayStartTime(day.day, v)} />
+            <CommitField key={`de-${day.day}`} id="sp-day-end" type="time" label={L('wsDayEnds')} value={dayEnd} disabled={locked}
+              onCommit={v => /^\d{2}:\d{2}$/.test(v) && store().updateDayEndTime(day.day, v)} />
+          </div>
+          {onDeleteDay && day.day > 1 && (
+            <button type="button" onClick={() => onDeleteDay(day.day)}
+              className="justify-self-start -ml-1 px-1 min-h-[32px] rounded-sm text-body-sm font-semibold text-[#C53030] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C53030]/40">
+              {L('wsDeleteDay').replace('{n}', String(day.day))}
+            </button>
+          )}
         </div>
       ) : (
         <>
