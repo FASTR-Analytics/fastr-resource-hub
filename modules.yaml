@@ -435,6 +435,26 @@ modules:
     topics:
     - Team answer sheet
     duration: 30-45 min
+- id: m9h
+  number: 9h
+  folder: m9h_hfa_platform
+  session: hfa
+  name:
+    en: HFA in the platform
+    fr: Les enquêtes FOSA dans la plateforme
+    pt: HFA na plataforma
+  ai_context:
+    description: Hands-on activities for health facility assessment (HFA) work in the
+      platform. Setup track for HFA analysts (survey files, configuration, survey rounds,
+      import, sampling weights, indicator set and code, AI review, generating results)
+      and a results track for all users (Explore HFA views, charts and tables, reading
+      results carefully).
+    topics:
+    - Importing an HFA survey round
+    - Sampling weights
+    - HFA indicators and AI review
+    - Exploring and reading HFA results
+    duration: 3.5 h setup + 65 min results
 # Webinar content lives on disk (core_content/mw_webinar/) but the webinar
 # builder is paused — see web-app/server/routes/ai.ts WEBINAR_PAUSED. Tagged
 # deprecated so the registry knows about the folder but the library doesn't

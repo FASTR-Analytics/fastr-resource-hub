@@ -76,3 +76,19 @@ methodology:
 - h_methodology_adjustment.md   # 2. Data quality adjustment (M2)
 - h_methodology_service_use.md  # 3. Service utilization (M3)
 - h_methodology_coverage.md     # 4. Coverage estimates (M5 + M6)
+
+m9h:
+- h_m9h_facilitator_guide.md   # Facilitator guide
+- h_m9h_prepare_files.md    # 1. Prepare the survey files
+- h_m9h_configuration.md    # 2. HFA configuration
+- h_m9h_time_points.md      # 3. Add a survey round
+- h_m9h_import_round.md     # 4. Import a survey round
+- h_m9h_weights.md          # 5. Sampling weights
+- h_m9h_indicator_set.md    # 6. Build the indicator set
+- h_m9h_indicator_code.md   # 7. Write and check indicator code
+- h_m9h_ai_review.md        # 8. Review with the AI assistant
+- h_m9h_generate_results.md # 9. Generate HFA results
+- h_m9h_explore.md          # 10. Explore HFA results
+- h_m9h_charts_tables.md    # 11. HFA chart or table
+- h_m9h_read_results.md     # 12. Read HFA results carefully
+- h_m9h_faq.md                 # FAQ
