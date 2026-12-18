@@ -439,6 +439,32 @@ Claire, December 2026: landing on a table of decks feels like it assumes you alr
 - The live site runs the new version.
 - The old code is gone.
 
+### Phase 5b: clean out what the new screens no longer use (2 to 3 days)
+
+Claire, 18 December 2026: plan a clean of the older code that is still in the app but that no screen uses since the board went. Same rule as the board: list, check each item, Claire approves, then remove.
+
+**Candidates found 18 December 2026** (to confirm item by item before removing):
+
+- **Client, `App.tsx`:** the old library screen `LibraryMode`, with `SlidePreview` and `TopicThumb` (about 860 lines). Nothing shows it; it is kept alive only by a `void LibraryMode` line. `LibraryPage` and `HandoutsPage` replaced it.
+- **Client, `client/lib/api.ts`:** functions no screen calls: `workshopAPI.get`, `contentAPI.getTopic`, `getTemplate`, `rebuild`, `aiAPI.generate`, `generateObjectives`, `generateSchedule`, `exportAPI.buildMarkdown`, `buildHTML`, `buildPDF`, `buildPPTX`, `listOutputs`, `assetsAPI.delete`, `importAPI.listModules`, `getModule`, `deleteModule`, `updateSlide`, `listExternalDecks`, `getExternalDeck`, `deleteExternalDeck`, `storageAPI` (all three), `previewAPI.initMarp`. Export goes through a direct `fetch` in `App.tsx`, so the `exportAPI.build*` functions are duplicates.
+- **Server routes no screen calls**, once the above is gone:
+  - `routes/ai.ts`: `/generate`, `/objectives`, `/schedule`, `/parse-agenda`, `/generate-webinar` (and the webinar prompts and template list in that file);
+  - `routes/content.ts`: `/sessions`, `/export/module/:id`, `/export/selection`, `/export/download/:filename`, `/cache/stats`, `/cache/clear`, `/rebuild`;
+  - `routes/export.ts`: `/:id/markdown`, `/:id/html`, `/storage`, `/outputs` (GET and DELETE), `/:id/outputs`;
+  - `routes/import.ts`: `/modules` (list, get, delete, update slide), `GET`/`DELETE /external`;
+  - `routes/assets.ts`: the shared `/library` routes and `DELETE /:workshopId/:filename`;
+  - `routes/workshops.ts`: `POST /import`.
+- **Then:** server services and helpers left with no caller (check `pdfGenerator`, `marpService` exports and the webinar code in `deckBuilder.ts`), and the webinar deck type (4 live decks are webinars: they must still open and export).
+
+**Keep:** `/content/handouts/source/...` (the handouts list links to it), `/content/render`, `/content/slide/*` (slide pictures), `/api/export/:id/slides`, `preflight`, `pdf`, `pptx`, `download`, the import wizard routes (`parse`, `convert`, `save`, `export-pptx`, `POST /external`), `/api/library/*`, and everything the workspace, home, library and new deck screens call.
+
+**How:**
+1. For each candidate, search the client, the server, the slide HTML and the scripts in `web-app/scripts/` and `tools/` for a caller.
+2. For any route that might be called from outside the app (an old link, a script), add one log line on the live site and watch the Render logs for two weeks before removing it.
+3. Remove in small commits by area (client, then each route file), running the type check, tests and build after each, and a walk-through of every screen in EN and FR, plus a PowerPoint and PDF export of a workshop deck and of a webinar deck.
+
+**Done when:** every candidate is removed or kept with a reason written here, and the checks above pass.
+
 ## Existing decks and the live site
 
 The live database is on Turso (`server/db/database.ts:17`). The local `data/workshops.db` holds 8 decks. Two of them have no language, and Benin appears as both "Benin" and "Bénin".
