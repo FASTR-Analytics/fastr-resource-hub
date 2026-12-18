@@ -152,6 +152,78 @@ Uma característica central da abordagem FASTR é a comparação das respostas d
 
 ---
 
+## A análise HFA na plataforma
+
+Esta secção descreve como a plataforma FASTR transforma os dados do inquérito HFA em indicadores. Os guias passo a passo de cada tarefa encontram-se nos folhetos do workshop do módulo de atividades HFA.
+
+### Dos dados do inquérito às variáveis
+
+Cada ronda do inquérito é guardada como um **ponto temporal**, com um rótulo e um mês. Uma ronda é importada a partir de dois ficheiros: o ficheiro de dados, com uma linha por unidade sanitária, e o questionário XLSForm que o produziu. O questionário dá a cada variável o seu rótulo, o seu tipo e as suas opções de resposta.
+
+- **As perguntas de escolha única, de número inteiro e de número decimal** dão origem a uma variável cada, que contém o código da resposta ou o número.
+- **As perguntas de escolha múltipla** dão origem a uma variável por opção, codificada 1 quando a unidade escolheu a opção e 0 quando não a escolheu.
+- **As perguntas de texto** não são guardadas e não podem ser utilizadas nos indicadores.
+
+Alguns códigos de resposta não são respostas reais: "não sabe", "recusou", "não se aplica", "outro" e códigos próprios de uma só pergunta. A plataforma reconhece estes **códigos especiais** a partir dos rótulos das respostas no questionário. O código de um indicador nunca deve contá-los como "sim".
+
+A lista de unidades sanitárias HFA é construída a partir dos próprios ficheiros de dados e é distinta da lista de unidades do HMIS. Cada importação acrescenta as novas unidades e pode atualizar as áreas administrativas e os atributos (como o tipo de unidade e a propriedade) das unidades já existentes.
+
+### Definição dos indicadores
+
+Um indicador HFA é definido uma única vez e calculado para cada unidade sanitária em cada ronda para a qual tem código. Compreende:
+
+- **Código do indicador**: uma fórmula sobre as variáveis da ronda que dá o valor de cada unidade, sim/não (indicador **binário**) ou um número (indicador **numérico**). Por exemplo, `inf_19 == 1` dá sim quando o código da resposta é 1.
+- **Código de filtro** (opcional): uma fórmula sim/não que decide que unidades são contadas. Uma condição como "entre as unidades que têm um veículo" vai no filtro e define, assim, o denominador.
+- **Agregação**: **média** ou **total**. Um indicador binário com média dá a percentagem de unidades em que a condição se verifica. Um indicador numérico com média dá a média por unidade e, com total, a soma para o conjunto das unidades.
+- **Categoria, subcategoria e categorias de serviço**, que organizam a lista de indicadores e os gráficos.
+- **Grupo de variantes** (opcional): a desagregação de um indicador por item, cada item com o seu próprio código, por exemplo uma vacina administrada em estratégia fixa ou móvel.
+
+O código pode referir outros indicadores, pelo que um **indicador de índice** (todos os itens presentes, ou a proporção de itens presentes) é construído a partir de indicadores existentes. O código é escrito separadamente para cada ronda, porque o nome ou as opções de resposta de uma pergunta podem mudar de uma ronda para outra. Uma unidade com uma resposta em branco fica excluída de um indicador, salvo se a fórmula der um resultado sem essa resposta.
+
+Está disponível um conjunto padrão de indicadores como ponto de partida. O assistente de IA verifica cada indicador face a uma norma escrita para os conjuntos de indicadores HFA e regista se o alterou ou se está correto tal como está. Em seguida, uma pessoa verifica cada indicador antes de este ser marcado como **Verificado**.
+
+### Estimação
+
+O módulo HFA calcula cada indicador para cada unidade sanitária e cada ronda e, depois, combina as unidades por área administrativa e a nível nacional:
+
+- uma **média** é a soma ponderada dos valores das unidades dividida pela soma das ponderações das unidades que têm um valor;
+- um **total** é a soma ponderada dos valores das unidades.
+
+As **ponderações de amostragem** são carregadas por ronda, uma ponderação por unidade, com um estrato de amostragem opcional. Só são utilizadas quando a definição do módulo **Utilizar ponderações da amostra para os cálculos** está ativada; por predefinição, está desativada. Quando está ativada, uma unidade sem ponderação conta com uma ponderação de 1. Quando está desativada, todas as unidades contam da mesma forma. O estrato é guardado mas ainda não é utilizado, pelo que a plataforma dá estimativas pontuais sem intervalos de confiança nem testes de significância.
+
+**As respostas "Não sabe"** (código -99) nos indicadores binários são tratadas por predefinição como valores em falta: a unidade fica excluída desse indicador. A definição **Como tratar as respostas "Não sabe" (-99) nos indicadores binários** permite contá-las antes como "não". Uma resposta "não se aplica" é atualmente tratada como uma resposta, pelo que um teste como `x == 1` a conta como "não"; em alternativa, um filtro pode excluir essas unidades do denominador.
+
+Quando **Parar o script se algum indicador falhar** está desativada (a predefinição), um indicador cujo código não pode ser executado, por exemplo porque refere uma variável que não existe nessa ronda, é ignorado e os restantes indicadores continuam a ser calculados.
+
+### Rondas sem valor
+
+Um indicador pode não ter valor numa ronda, geralmente porque a pergunta não foi feita nessa ronda. O módulo produz duas versões dos resultados:
+
+- **Observados**: apenas as rondas em que o indicador foi medido.
+- **Com valores transportados**: uma ronda em que o indicador não tem qualquer valor é preenchida com os valores das unidades da ronda medida anterior, ou da ronda medida seguinte quando a lacuna surge antes da primeira. As rondas seguem a ordem definida na página **Pontos temporais**. A ronda preenchida reproduz exatamente os resultados da ronda de origem e regista de que ronda provêm.
+
+O transporte de valores preenche uma lacuna numa série; não são dados novos. Os gráficos e tabelas que utilizam valores transportados devem indicá-lo.
+
+### Resultados produzidos
+
+| Resultado | O que mostra |
+|---|---|
+| **Indicadores HFA** (observados e com valores transportados) | Cada indicador por ronda e por área, em percentagem, média ou total consoante o seu tipo e a sua agregação |
+| **Indicadores HFA por item de variante** (observados e com valores transportados) | Os indicadores com grupo de variantes, desagregados por item |
+| **Taxa de "Não sabe" HFA** | Proporção de unidades que responderam "não sabe", entre as unidades às quais a pergunta se aplicava |
+| **Taxa de dados em falta HFA** | Proporção de unidades sem resposta, entre as unidades às quais a pergunta se aplicava |
+
+As taxas de "não sabe" e de dados em falta são controlos da qualidade dos dados: uma taxa elevada significa que o indicador assenta em menos unidades do que as da amostra. Todos os resultados podem ser visualizados em **Explorar** e em gráficos, tabelas e mapas. As tabelas podem mostrar o número de unidades por detrás de cada valor.
+
+### Limitações
+
+- Os resultados são estimativas pontuais. A plataforma ainda não calcula intervalos de confiança, margens de erro nem testes de significância, pelo que pequenas diferenças entre áreas ou entre rondas não devem ser lidas como mudanças reais.
+- Cada ronda é um retrato num dado momento. Quando uma pergunta mudou entre rondas, o indicador pode não ser comparável entre essas rondas, e a plataforma não deteta essas mudanças.
+- As unidades sanitárias HFA não estão ligadas às unidades do HMIS. A combinação dos resultados HFA com os dados de rotina faz-se ao nível das áreas administrativas.
+- Os valores nos níveis administrativos mais finos podem assentar em poucas unidades, sobretudo quando a amostra foi concebida para estimativas nacionais ou regionais.
+
+---
+
 ## Utilização dos dados e tomada de decisão
 
 ### Utilizar os resultados do HFA
@@ -429,4 +501,163 @@ A adição de dados HFA fecha o ciclo - agora é possível responder *por que* u
 | Fonte** | *Inquérito telefónico rápido (trimestral)* | *DHIS2 (trimestral)* | *DHIS2 + inquéritos aos agregados familiares (DHS)* | *MPDSR - DHIS2 - DHS* |
 
 > As instalações estão **"prontas "** para prestar cuidados EmONC de qualidade? Esta pergunta está agora no início da cadeia e não no fim.
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4 -->
+## O HFA na plataforma: dos ficheiros do inquérito aos resultados
+
+![Dos ficheiros do inquérito aos resultados w:1180](../resources/diagrams_pt/hfa_platform_flow.svg)
+
+Cada ronda do inquérito passa pelas mesmas cinco etapas. As etapas de configuração exigem a permissão **Configurar os dados**; qualquer pessoa com acesso pode explorar os resultados.
+
+<!--
+PRESENTER NOTES:
+- Este é o mapa das atividades HFA. Cada caixa corresponde a um ou dois folhetos do módulo de atividades HFA.
+- A lista de unidades sanitárias HFA é construída a partir dos próprios ficheiros do inquérito. É distinta da lista de unidades do HMIS.
+- Os indicadores são definidos uma única vez e reutilizados em todas as rondas. Para cada nova ronda, basta verificar o código.
+- Folhetos: 01 Preparar os ficheiros do inquérito, 02 Configurar o HFA.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4a -->
+## Uma ronda do inquérito é um ponto temporal
+
+Cada ronda do inquérito telefónico é guardada como um **ponto temporal**: um rótulo, como "Ronda 3", e um mês.
+
+- Uma ronda é importada a partir de dois ficheiros: o **ficheiro de dados**, com uma linha por unidade sanitária, e o **questionário XLSForm** que o produziu.
+- A importação constrói e atualiza a lista de unidades sanitárias HFA: áreas administrativas, tipo de unidade, propriedade.
+- Importar de novo uma ronda substitui os dados dessa ronda. As outras rondas não são alteradas.
+- As **ponderações de amostragem** são carregadas por ronda, depois dos dados.
+
+> A ordem das rondas na página **Pontos temporais** é a ordem utilizada nos resultados.
+
+<!--
+PRESENTER NOTES:
+- As perguntas de escolha múltipla dão origem a uma variável sim/não por opção. As perguntas de texto não são guardadas.
+- O assistente de importação tem seis etapas; é na etapa Alterações que se mantêm ou atualizam os atributos das unidades.
+- Folhetos: 03 Adicionar uma ronda do inquérito, 04 Importar uma ronda do inquérito, 05 Adicionar as ponderações de amostragem.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4b -->
+## Um indicador HFA é uma pequena fórmula
+
+| Elemento | O que faz | Exemplo |
+|---|---|---|
+| **Código do indicador** | Dá o valor de cada unidade, sim/não ou um número | `inf_07d == 1` (veículo em funcionamento, com combustível e motorista) |
+| **Código de filtro** | Decide que unidades são contadas | `inf_07 == 1` (a unidade tem um veículo) |
+| **Tipo** | Booleano (sim/não) ou numérico | Booleano |
+| **Agregação** | Média ou total para o conjunto das unidades | Média: % de unidades |
+
+O código é escrito para cada ronda, porque uma pergunta pode mudar de uma ronda para outra. O ponto de partida é um conjunto padrão de indicadores.
+
+<!--
+PRESENTER NOTES:
+- "== 1" significa "o código da resposta é 1", geralmente o código do sim. Dois códigos de sim: "x IN (1, 2)".
+- "Entre as unidades que..." vai sempre no filtro: o filtro é o denominador.
+- Um indicador de índice (todos os itens presentes, ou uma pontuação) refere outros indicadores pelo seu identificador.
+- Folhetos: 06 Construir o conjunto de indicadores, 07 Escrever e verificar o código dos indicadores.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4c -->
+## Respostas que não são respostas reais
+
+Alguns códigos de resposta não significam sim nem não: **não sabe**, **recusou**, **não se aplica**, **outro**. A plataforma reconhece-os a partir dos rótulos das respostas no questionário.
+
+- Teste diretamente o sim: `x == 1`. Nunca `x != 2` ("diferente de não"), que faz contar "não sabe" como sim.
+- Por predefinição, um **não sabe** num indicador sim/não fica excluído: a unidade sai desse indicador. Uma definição do módulo permite, em vez disso, contá-lo como "não".
+- Um **não se aplica** é atualmente contado como uma resposta, pelo que `x == 1` o conta como "não". Utilize um filtro para excluir essas unidades.
+
+> A **taxa de "não sabe"** e a **taxa de dados em falta** mostram em quantas unidades cada indicador assenta realmente.
+
+<!--
+PRESENTER NOTES:
+- Contar "não sabe" como sim ou como não altera o resultado; é o erro mais frequente no código dos indicadores.
+- O tratamento de "não se aplica" está em discussão com a equipa HFA; confirme antes de apresentar.
+- Folheto: 07 Escrever e verificar o código dos indicadores.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4d -->
+## O assistente de IA verifica o conjunto de indicadores, e você valida-o
+
+Cada indicador mostra em que ponto está na coluna **Verificação**:
+
+1. **Requer verificação pela IA**: novo ou alterado desde a última verificação.
+2. **Requer verificação humana**: a IA verificou-o e indica se deve **verificar com atenção** ou fazer uma **verificação rápida**, com uma nota sobre o que alterou.
+3. **Verificado**: uma pessoa verificou-o.
+
+**Pedir à IA para verificar** envia todo o conjunto ao assistente: este corrige indicadores, acrescenta indicadores para as perguntas não utilizadas e põe o conjunto em ordem. **Verificar as alterações da IA** leva-o depois, uma a uma, pelas alterações feitas.
+
+<!--
+PRESENTER NOTES:
+- A IA trabalha com base numa norma escrita para os indicadores HFA: corretos, completos, coerentes e cuidadosos com os códigos especiais.
+- Qualquer gravação manual, ou uma nova importação para essa ronda, faz o indicador voltar a "Requer verificação pela IA".
+- A IA pergunta antes de eliminar o que quer que seja. A pessoa que marca um indicador como verificado é responsável por ele.
+- Folheto: 08 Rever os indicadores com o assistente de IA.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4e -->
+## Verificar as ponderações e as definições antes de gerar os resultados
+
+O módulo HFA é executado quando se gera um pacote de resultados com dados HFA. Três definições em **Predefinições dos módulos** determinam os resultados:
+
+| Definição | Predefinição | Efeito |
+|---|---|---|
+| **Utilizar ponderações da amostra para os cálculos** | Desativada | Quando desativada, todas as unidades contam da mesma forma, mesmo que tenham sido carregadas ponderações |
+| **Como tratar as respostas "Não sabe" (-99) nos indicadores binários** | Tratadas como valores em falta | A unidade fica excluída desse indicador |
+| **Parar o script se algum indicador falhar** | Desativada | Os indicadores cujo código não pode ser executado são ignorados; os restantes são calculados |
+
+> Se a amostra foi concebida com ponderações, ative as ponderações antes de gerar o pacote.
+
+<!--
+PRESENTER NOTES:
+- Com as ponderações ativadas, uma unidade sem ponderação conta com uma ponderação de 1.
+- O estrato de amostragem é guardado mas ainda não é utilizado: não há intervalos de confiança.
+- As definições não podem ser alteradas na janela de geração; altere primeiro as Predefinições dos módulos e depois gere um novo pacote.
+- Folheto: 09 Gerar os resultados HFA.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4f -->
+## Valores observados e valores transportados
+
+Uma pergunta pode não ser feita em todas as rondas. Os resultados existem em duas versões:
+
+- **Observados**: apenas as rondas em que o indicador foi medido.
+- **Com valores transportados**: uma ronda sem qualquer valor recebe os valores da ronda medida anterior (ou da seguinte, para uma lacuna antes da primeira ronda).
+
+Os valores transportados não são dados novos. Indique-o na legenda de qualquer gráfico ou tabela que os utilize.
+
+<!--
+PRESENTER NOTES:
+- O transporte de valores segue a ordem das rondas na página Pontos temporais.
+- Só preenche uma ronda em que o indicador não tem valor em nenhum ponto do país; não preenche unidades isoladas.
+- Os gráficos ainda não assinalam os valores transportados, por isso a legenda tem de o fazer.
+- Folhetos: 10 Explorar os resultados HFA, 12 Ler os resultados HFA com cuidado.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4g -->
+## Onde ver os resultados HFA
+
+Em **Explorar**, o separador **HFA** tem quatro vistas:
+
+- **Indicadores por ronda de inquérito**: cada indicador ao longo das rondas, observados ou com valores transportados
+- **Indicadores por área**: uma ronda em tabela ou em mapa
+- **Indicadores por item de variante**: a desagregação de indicadores como a estratégia de vacinação
+- **Taxas de « não sabe » e de valores em falta**: o grau de completude de cada indicador
+
+Os mesmos resultados servem para gráficos, para tabelas com o número de unidades nos cabeçalhos das colunas e para diapositivos nos relatórios.
+
+> Os resultados HFA são estimativas pontuais a partir de uma amostra: pequenas diferenças entre áreas ou entre rondas podem não ser reais.
+
+<!--
+PRESENTER NOTES:
+- Uma desagregação por tipo de unidade exige ativar **Tipos de estabelecimentos de saúde** na configuração HFA e gerar um novo pacote.
+- Antes de apresentar um gráfico, confirme: ponderações ativadas ou não, número de unidades por valor, valores transportados, taxa de "não sabe".
+- Folhetos: 10 Explorar os resultados HFA, 11 Criar um gráfico ou uma tabela HFA, 12 Ler os resultados HFA com cuidado.
+-->
 <!-- /SLIDE -->

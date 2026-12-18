@@ -152,6 +152,78 @@ Une caractéristique clé de l'approche FASTR est la comparaison des réponses �
 
 ---
 
+## L'analyse des enquêtes FOSA dans la plateforme
+
+Cette section décrit comment la plateforme FASTR transforme les données des enquêtes FOSA en indicateurs. Les guides pas à pas de chaque tâche se trouvent dans les fiches de l'atelier consacrées aux enquêtes FOSA.
+
+### Des données d'enquête aux variables
+
+Chaque vague d'enquête est enregistrée comme un **point temporel**, avec un libellé et un mois. Une vague s'importe à partir de deux fichiers : le fichier de données, avec une ligne par établissement, et le questionnaire XLSForm qui l'a produit. Le questionnaire donne à chaque variable son libellé, son type et ses modalités de réponse.
+
+- **Les questions à choix unique, à nombre entier ou à nombre décimal** donnent chacune une variable, qui contient le code de réponse ou le nombre
+- **Les questions à choix multiples** donnent une variable par option, codée 1 si l'établissement a choisi l'option et 0 sinon
+- **Les questions texte** ne sont pas enregistrées et ne peuvent pas servir dans les indicateurs
+
+Certains codes de réponse ne sont pas de vraies réponses : « ne sait pas », « refus », « sans objet », « autre » et des codes propres à une seule question. La plateforme reconnaît ces **codes spéciaux** à partir des libellés des réponses dans le questionnaire. Le code d'un indicateur ne doit jamais les compter comme un « oui ».
+
+La liste des établissements FOSA est constituée à partir des fichiers de données eux-mêmes ; elle est distincte de la liste des établissements du SNIS. Chaque importation ajoute les nouveaux établissements et peut mettre à jour les unités administratives et les attributs (type d'établissement, statut public ou privé, par exemple) des établissements existants.
+
+### Définition des indicateurs
+
+Un indicateur FOSA est défini une seule fois, puis calculé pour chaque établissement, à chaque vague pour laquelle il a un code. Il comprend :
+
+- **Code de l'indicateur** : une formule portant sur les variables de la vague, qui donne la valeur de chaque établissement, soit oui/non (indicateur **binaire**), soit un nombre (indicateur **numérique**). Par exemple, `inf_19 == 1` vaut oui lorsque le code de réponse est 1.
+- **Code filtre** (facultatif) : une formule oui/non qui détermine quels établissements sont pris en compte. Une condition comme « parmi les établissements qui disposent d'un véhicule » se met dans le filtre ; c'est donc lui qui définit le dénominateur.
+- **Agrégation** : **moyenne** ou **somme**. Un indicateur binaire agrégé par la moyenne donne le pourcentage d'établissements où la condition est remplie. Un indicateur numérique donne la moyenne par établissement avec la moyenne, et le total sur l'ensemble des établissements avec la somme.
+- **Catégorie, sous-catégorie et catégories de service**, qui organisent la liste des indicateurs et les graphiques.
+- **Groupe de variantes** (facultatif) : la ventilation d'un indicateur par élément, chaque élément ayant son propre code, par exemple un vaccin administré en stratégie fixe ou en stratégie mobile.
+
+Le code peut faire appel à d'autres indicateurs ; un **indicateur composite** (tous les éléments présents, ou la part des éléments présents) se construit donc à partir d'indicateurs existants. Le code s'écrit séparément pour chaque vague, car le nom d'une question ou ses modalités de réponse peuvent changer d'une vague à l'autre. Un établissement sans réponse est exclu d'un indicateur, sauf si la formule donne un résultat sans cette réponse.
+
+Un jeu d'indicateurs standard est disponible comme point de départ. L'assistant IA vérifie chaque indicateur au regard d'une norme écrite pour les jeux d'indicateurs FOSA et indique s'il l'a modifié ou s'il est correct tel quel. Une personne vérifie ensuite chaque indicateur avant qu'il passe à l'état **Vérifié**.
+
+### Estimation
+
+Le module FOSA calcule chaque indicateur pour chaque établissement et chaque vague, puis regroupe les établissements par unité administrative et au niveau national :
+
+- une **moyenne** est la somme pondérée des valeurs des établissements, divisée par la somme des pondérations des établissements qui ont une valeur ;
+- une **somme** est la somme pondérée des valeurs des établissements.
+
+Les **pondérations d'échantillonnage** sont téléversées pour chaque vague, une pondération par établissement, avec une strate d'échantillonnage facultative. Elles ne sont utilisées que si le paramètre du module **Utiliser les pondérations de l'échantillon pour les calculs** est activé ; il est désactivé par défaut. Lorsqu'il est activé, un établissement sans pondération compte avec une pondération de 1. Lorsqu'il est désactivé, tous les établissements comptent de la même façon. La strate est enregistrée mais pas encore utilisée : la plateforme donne donc des estimations ponctuelles, sans intervalles de confiance ni tests de significativité.
+
+**Les réponses « Ne sait pas »** (code -99) dans les indicateurs binaires sont traitées par défaut comme des valeurs manquantes : l'établissement est exclu de l'indicateur. Le paramètre **Comment traiter les réponses « Ne sait pas » (-99) dans les indicateurs binaires** permet de les compter plutôt comme des « non ». Une réponse « sans objet » est pour l'instant traitée comme une réponse : un test comme `x == 1` la compte donc comme un « non ». Un filtre permet en revanche d'exclure ces établissements du dénominateur.
+
+Lorsque le paramètre **Arrêter le script si un indicateur échoue** est désactivé (valeur par défaut), un indicateur dont le code ne peut pas s'exécuter, par exemple parce qu'il fait appel à une variable absente de cette vague, est ignoré, et les autres indicateurs sont tout de même calculés.
+
+### Vagues sans valeur
+
+Un indicateur peut n'avoir aucune valeur pour une vague, le plus souvent parce que la question n'a pas été posée lors de cette vague. Le module produit deux versions des résultats :
+
+- **Observées** : uniquement les vagues où l'indicateur a été mesuré.
+- **Avec valeurs reportées** : une vague où l'indicateur n'a aucune valeur est complétée avec les valeurs des établissements de la vague mesurée précédente, ou de la vague mesurée suivante lorsque le manque se situe avant la première. Les vagues suivent l'ordre défini sur la page **Points temporels**. La vague complétée reproduit exactement les résultats de la vague source et indique de quelle vague elle provient.
+
+Le report des valeurs comble un manque dans une série ; ce ne sont pas de nouvelles données. Les figures qui utilisent des valeurs reportées doivent le signaler.
+
+### Résultats produits
+
+| Résultat | Ce qu'il montre |
+|---|---|
+| **Indicateurs HFA** (observées, et avec valeurs reportées) | Chaque indicateur par vague et par zone, en pourcentage, en moyenne ou en total selon son type et son agrégation |
+| **Indicateurs HFA par élément de variante** (observées, et avec valeurs reportées) | Les indicateurs qui ont un groupe de variantes, ventilés par élément |
+| **Taux de « Ne sait pas » HFA** | Part des établissements qui ont répondu « ne sait pas », parmi ceux auxquels la question s'appliquait |
+| **Taux de données manquantes HFA** | Part des établissements sans réponse, parmi ceux auxquels la question s'appliquait |
+
+Les taux de « ne sait pas » et de données manquantes servent à contrôler la qualité des données : un taux élevé signifie que l'indicateur repose sur moins d'établissements que l'échantillon. Tous ces résultats peuvent être affichés dans **Explorer** ainsi que dans des graphiques, des tableaux et des cartes. Les tableaux peuvent indiquer le nombre d'établissements derrière chaque valeur.
+
+### Limites
+
+- Les résultats sont des estimations ponctuelles. La plateforme ne calcule pas encore d'intervalles de confiance, de marges d'erreur ni de tests de significativité : de petites différences entre zones ou entre vagues ne doivent donc pas être lues comme de vrais changements.
+- Chaque vague est un instantané. Lorsqu'une question a changé d'une vague à l'autre, l'indicateur peut ne pas être comparable entre ces vagues, et la plateforme ne détecte pas ces changements.
+- Les établissements des enquêtes FOSA ne sont pas reliés à ceux du SNIS. Le croisement des résultats FOSA avec les données de routine se fait au niveau des unités administratives.
+- Les valeurs aux niveaux administratifs fins peuvent reposer sur peu d'établissements, surtout lorsque l'échantillon a été conçu pour des estimations nationales ou régionales.
+
+---
+
 ## Utilisation des données et prise de décision
 
 ### Utiliser les résultats de l'EES
@@ -438,4 +510,163 @@ L'ajout des données d'enquêtes FOSA boucle la chaîne — on peut désormais r
 | **Source** | *Enquête téléphonique rapide (trimestrielle)* | *DHIS2 (trimestriel)* | *DHIS2 + enquêtes ménages (EDS)* | *SRDMP · DHIS2 · EDS* |
 
 > Les formations sanitaires sont-elles **« prêtes »** à fournir des soins SONUB de qualité ? Cette question est désormais au début de la chaîne, plus à la fin.
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4 -->
+## Les enquêtes FOSA dans la plateforme : des fichiers d'enquête aux résultats
+
+![Des fichiers d'enquête aux résultats w:1180](../resources/diagrams_fr/hfa_platform_flow.svg)
+
+Chaque vague d'enquête passe par les mêmes cinq étapes. Les étapes de paramétrage demandent l'autorisation **Configurer les données** ; toute personne qui a accès à la plateforme peut explorer les résultats.
+
+<!--
+PRESENTER NOTES:
+- Ce schéma sert de fil conducteur pour les activités FOSA. Chaque case correspond à une ou deux fiches de l'atelier FOSA.
+- La liste des établissements FOSA est constituée à partir des fichiers d'enquête eux-mêmes. Elle est distincte de la liste des établissements du SNIS.
+- Les indicateurs sont définis une seule fois et réutilisés à chaque vague. Pour chaque nouvelle vague, il suffit de vérifier leur code.
+- Fiches : 01 Préparer les fichiers d'enquête, 02 Paramétrer la configuration FOSA.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4a -->
+## Une vague d'enquête est un point temporel
+
+Chaque vague de l'enquête téléphonique est enregistrée comme un **point temporel** : un libellé, par exemple « Vague 3 », et un mois.
+
+- Une vague s'importe à partir de deux fichiers : le **fichier de données**, avec une ligne par établissement, et le **questionnaire XLSForm** qui l'a produit
+- L'importation crée et met à jour la liste des établissements FOSA : unités administratives, type d'établissement, propriété
+- Importer à nouveau une vague remplace les données de cette vague, sans toucher aux autres
+- Les **pondérations d'échantillonnage** se téléversent pour chaque vague, après les données
+
+> L'ordre des vagues sur la page **Points temporels** est celui utilisé dans les résultats.
+
+<!--
+PRESENTER NOTES:
+- Une question à choix multiples donne une variable oui/non par option. Les questions texte ne sont pas enregistrées.
+- L'assistant d'importation compte six étapes ; c'est à l'étape Modifications qu'on choisit de conserver ou de mettre à jour les attributs des établissements.
+- Fiches : 03 Ajouter une vague d'enquête, 04 Importer une vague d'enquête, 05 Ajouter les pondérations d'échantillonnage.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4b -->
+## Un indicateur FOSA est une petite formule
+
+| Élément | Rôle | Exemple |
+|---|---|---|
+| **Code de l'indicateur** | Donne la valeur de chaque établissement : oui/non ou un nombre | `inf_07d == 1` (véhicule en état de marche, avec carburant et chauffeur) |
+| **Code filtre** | Détermine quels établissements sont pris en compte | `inf_07 == 1` (l'établissement dispose d'un véhicule) |
+| **Type** | **Booléen** (oui/non) ou **Numérique** | Booléen |
+| **Agrégation** | Moyenne ou somme sur les établissements | Moyenne : % d'établissements |
+
+Le code s'écrit pour chaque vague, car une question peut changer d'une vague à l'autre. Un jeu d'indicateurs standard sert de point de départ.
+
+<!--
+PRESENTER NOTES:
+- « == 1 » signifie « le code de réponse est 1 », en général le code du oui. S'il y a deux codes pour oui : « x IN (1, 2) ».
+- « Parmi les établissements qui... » va toujours dans le filtre : le filtre, c'est le dénominateur.
+- Un indicateur composite (tous les éléments présents, ou un score) fait appel à d'autres indicateurs par leur identifiant.
+- Fiches : 06 Constituer le jeu d'indicateurs, 07 Écrire et vérifier le code des indicateurs.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4c -->
+## Des réponses qui n'en sont pas vraiment
+
+Certains codes de réponse ne veulent dire ni oui ni non : **ne sait pas**, **refus**, **sans objet**, **autre**. La plateforme les reconnaît à partir des libellés des réponses du questionnaire.
+
+- Tester directement le oui : `x == 1`. Jamais `x != 2` (« pas non »), qui fait compter « ne sait pas » comme un oui
+- Par défaut, un **ne sait pas** dans un indicateur oui/non est exclu : l'établissement sort de cet indicateur. Un paramètre du module permet de le compter plutôt comme un « non »
+- Un **sans objet** est pour l'instant compté comme une réponse : `x == 1` le compte donc comme un « non ». Utiliser un filtre pour exclure ces établissements
+
+> Le **taux de « ne sait pas »** et le **taux de données manquantes** montrent sur combien d'établissements chaque indicateur repose réellement.
+
+<!--
+PRESENTER NOTES:
+- Compter « ne sait pas » comme un oui ou comme un non change le résultat ; c'est l'erreur la plus fréquente dans le code des indicateurs.
+- Le traitement des réponses « sans objet » est en discussion avec l'équipe FOSA ; vérifier avant de présenter.
+- Fiche : 07 Écrire et vérifier le code des indicateurs.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4d -->
+## L'assistant IA contrôle le jeu d'indicateurs, vous le vérifiez
+
+La colonne **Vérification** indique où en est chaque indicateur :
+
+1. **Vérification par l'IA requise** : indicateur nouveau ou modifié depuis le dernier contrôle.
+2. **Vérification humaine requise** : l'IA l'a contrôlé et indique s'il faut l'**examiner de près** ou faire une **vérification rapide**, avec une note sur ce qu'elle a modifié.
+3. **Vérifié** : une personne l'a vérifié.
+
+**Demander à l'IA de vérifier** envoie l'ensemble du jeu à l'assistant : il corrige des indicateurs, en ajoute pour les questions non utilisées et met le jeu en ordre. **Vérifier les modifications de l'IA** vous fait ensuite parcourir ses changements un par un.
+
+<!--
+PRESENTER NOTES:
+- L'IA travaille à partir d'une norme écrite pour les indicateurs FOSA : justes, complets, cohérents et rigoureux avec les codes spéciaux.
+- Tout enregistrement manuel, ou une nouvelle importation pour la vague concernée, ramène l'indicateur à l'état « Vérification par l'IA requise ».
+- L'IA demande avant de supprimer quoi que ce soit. La personne qui marque un indicateur comme vérifié en est responsable.
+- Fiche : 08 Revoir les indicateurs avec l'assistant IA.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4e -->
+## Vérifier les pondérations et les paramètres avant de générer les résultats
+
+Le module FOSA s'exécute lorsqu'un paquet de résultats est généré avec des données FOSA. Trois paramètres des **Paramètres par défaut des modules** influent sur les résultats :
+
+| Paramètre | Par défaut | Effet |
+|---|---|---|
+| **Utiliser les pondérations de l'échantillon pour les calculs** | Désactivé | Désactivé, tous les établissements comptent de la même façon, même si des pondérations ont été téléversées |
+| **Comment traiter les réponses « Ne sait pas » (-99) dans les indicateurs binaires** | Traitées comme manquantes | L'établissement est exclu de l'indicateur |
+| **Arrêter le script si un indicateur échoue** | Désactivé | Les indicateurs dont le code ne peut pas s'exécuter sont ignorés ; les autres sont calculés |
+
+> Si l'échantillon a été conçu avec des pondérations, activer les pondérations avant de générer le paquet.
+
+<!--
+PRESENTER NOTES:
+- Pondérations activées, un établissement sans pondération compte avec une pondération de 1.
+- La strate d'échantillonnage est enregistrée mais pas encore utilisée : pas d'intervalles de confiance.
+- Les paramètres ne se modifient pas dans la fenêtre Générer le paquet de résultats : modifier d'abord les Paramètres par défaut des modules, puis générer un nouveau paquet.
+- Fiche : 09 Générer les résultats FOSA.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4f -->
+## Valeurs observées et valeurs reportées
+
+Une question n'est pas forcément posée à chaque vague. Les résultats existent en deux versions :
+
+- **Observées** : uniquement les vagues où l'indicateur a été mesuré
+- **Avec valeurs reportées** : une vague sans aucune valeur reprend les valeurs de la vague mesurée précédente (ou de la suivante, pour un manque avant la première vague)
+
+Les valeurs reportées ne sont pas de nouvelles données. Le signaler dans la légende de toute figure qui les utilise.
+
+<!--
+PRESENTER NOTES:
+- Le report des valeurs suit l'ordre des vagues sur la page Points temporels.
+- Il ne complète qu'une vague où l'indicateur n'a aucune valeur nulle part dans le pays ; il ne complète pas des établissements isolés.
+- Les graphiques ne signalent pas encore les valeurs reportées : c'est donc à la légende de le faire.
+- Fiches : 10 Explorer les résultats FOSA, 12 Lire les résultats FOSA avec prudence.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4g -->
+## Où consulter les résultats FOSA
+
+Dans **Explorer**, l'onglet **FOSA** propose quatre vues :
+
+- **Indicateurs par vague d'enquête** : chaque indicateur au fil des vagues, valeurs observées ou avec valeurs reportées
+- **Indicateurs par zone** : une vague, sous forme de tableau ou de carte
+- **Indicateurs par élément de variante** : la ventilation de certains indicateurs, comme la stratégie de vaccination
+- **Taux de « ne sait pas » et de valeurs manquantes** : le degré de complétude de chaque indicateur
+
+Les mêmes résultats servent à faire des graphiques, des tableaux avec le nombre d'établissements dans les en-têtes de colonnes, et des diapositives dans les rapports.
+
+> Les résultats FOSA sont des estimations ponctuelles tirées d'un échantillon : de petites différences entre zones ou entre vagues peuvent ne pas être réelles.
+
+<!--
+PRESENTER NOTES:
+- Pour ventiler par type d'établissement, il faut activer **Types d'établissements** dans la configuration FOSA, puis générer un nouveau paquet.
+- Avant de présenter une figure : pondérations activées ou non, nombre d'établissements par valeur, valeurs reportées, taux de « ne sait pas ».
+- Fiches : 10 Explorer les résultats FOSA, 11 Faire un graphique ou un tableau FOSA, 12 Lire les résultats FOSA avec prudence.
+-->
 <!-- /SLIDE -->
