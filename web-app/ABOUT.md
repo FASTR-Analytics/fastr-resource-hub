@@ -1,215 +1,121 @@
 # FASTR Deck Builder
 
-A tool for creating customized workshop presentations for FASTR training.
+The Deck Builder makes the slide decks for FASTR workshops. It runs at
+[fastr-resource-hub.onrender.com](https://fastr-resource-hub.onrender.com),
+and the team signs in with one shared password.
+
+A deck is built from the FASTR slide library rather than from scratch. The
+library holds the slides for every module, in English and French, and it is
+updated from the FASTR methodology, so a new deck always uses the current
+content. You choose the modules and their order, adjust the times, edit any
+slide for your workshop, and export the result as PowerPoint or PDF.
+
+It is for the people who prepare and run FASTR workshops: the FASTR team,
+facilitators and country teams. No technical skills are needed.
 
 ---
 
-## What is this app?
+## The home page
 
-The FASTR Deck Builder helps you create PowerPoint presentations for FASTR workshops without starting from scratch. Instead of copying slides manually, you:
+The home page has four parts:
 
-1. **Pick your content** from a library of pre-made slides
-2. **Arrange your schedule** by dragging sessions around
-3. **Export** a finished presentation ready to deliver
+- **New workshop deck** lists the ways to start a deck (see below).
+- **Continue** shows the three decks edited most recently.
+- **Slides and handouts** opens the library.
+- **All decks** lists every deck, with a search box. The **⋯** menu on a row
+  opens, copies or deletes the deck. A locked deck cannot be deleted.
 
-Think of it like building a playlist - you choose the songs (slides), arrange them in order, and hit play (export).
+## Starting a deck
 
----
+Every new deck asks for its language (English or French), country, name,
+city, first day and number of days. Then you choose how to start:
 
-## Who is it for?
+- **1-day FASTR introduction**: a ready agenda that you adjust afterwards.
+- **Describe it to the AI**: say who the workshop is for and what each day
+  should cover. The AI may ask a few questions, then drafts the agenda.
+- **Copy a past deck**: start from a deck the team has already made.
+- **Blank**: empty days with only the opening and closing slides.
 
-Anyone organizing or facilitating a FASTR workshop:
-- Workshop coordinators
-- Facilitators
-- Technical advisors
-- Country teams
+## The workspace
 
-No technical skills required - if you can use a website, you can use this app.
+Opening a deck shows three columns.
 
----
+**On the left, the outline.** Each day lists its sessions with their start
+times and lengths. Times follow from the day's start time and the length of
+each session, so they update by themselves. Drag a session to move it, or
+use its **⋯** menu to move it up, down or to another day, or to remove it.
+**Add content** on a day opens the list of things to add (below). **Add a
+day** sits at the bottom of the outline.
 
-## What can you do with it?
+**In the middle, the slide.** **Previous** and **Next** step through the
+slides. **Edit slide** under the slide changes its title, text, points and
+presenter notes, or the whole slide as Markdown. An edit applies to this
+deck only: the library slide stays the same for everyone else, and **Reset
+to library version** undoes the edit.
 
-### Create a Workshop
+**On the right, the session.** For a module session it shows the title, the
+time, the minutes, the module it comes from, the full or short version with
+their slide counts, the parts of the module that are shown (tick or untick
+them), the presenter and the module's handouts. **Remove session** is at the
+bottom. Selecting a day's title slide in the outline shows that day's title,
+its start and end times, and **Delete day** (not for day 1, which holds the
+cover). The button at the top right hides the panel and gives the slide more
+room.
 
-Start a new workshop by entering:
-- Country and location
-- Workshop dates
-- Number of days
-- Which FASTR modules to include
+Along the top:
 
-The app can automatically suggest a schedule based on your choices.
+- **Deck details**: the cover title and subtitle, slide style, deck name,
+  dates, country, city, venue, facilitators, contact details, and the text of
+  the objectives and expected outputs slides.
+- **AI assistant**: ask for a change in plain words, for example "Move the
+  tea break after data extraction on day 1". The AI makes the change and
+  lists what it changed.
+- **Check deck**: lists problems such as a slide that still says
+  PLACEHOLDER. Click a problem to open its slide.
+- **Lock**: stops anyone changing a finished deck. **Copy this deck** on a
+  locked deck starts a new one from it.
+- **Export**: PowerPoint, PDF, or the handouts that go with the deck's
+  modules.
 
-### Build Your Agenda
+Changes save by themselves; the top bar says **Saved**. Ctrl+Z (Cmd+Z on a
+Mac) undoes the last change.
 
-Your workshop appears as columns (one per day) with cards (sessions):
+## Adding content
 
-```
-┌─────────────┐  ┌─────────────┐  ┌─────────────┐
-│   Day 1     │  │   Day 2     │  │   Day 3     │
-├─────────────┤  ├─────────────┤  ├─────────────┤
-│ Welcome     │  │ Day Recap   │  │ Day Recap   │
-│ Introduction│  │ Data Quality│  │ Analysis    │
-│ Tea Break   │  │ Tea Break   │  │ Tea Break   │
-│ Module 1    │  │ Module 4    │  │ Module 6    │
-│ Lunch       │  │ Lunch       │  │ Lunch       │
-│ Module 2    │  │ Module 5    │  │ Wrap-up     │
-│ ...         │  │ ...         │  │ Closing     │
-└─────────────┘  └─────────────┘  └─────────────┘
-```
+**Add content** offers:
 
-You can:
-- **Drag** sessions to reorder them
-- **Click** a session to edit details (duration, speaker)
-- **Add** new sessions from the content library
-- **Remove** sessions you don't need
+- **Modules**: add a whole module, its short version, or only some of its
+  slides (**Choose slides**). The search box finds modules and topics.
+- **Breaks and other slides**: tea and lunch breaks, section dividers,
+  activities, meeting norms and closing slides.
+- **New slide**: a text slide, or a diagram drawn in the diagram editor.
+- **Import slides**: bring in slides from a PowerPoint, PDF or Word file.
 
-### Browse the Content Library
+## The library
 
-The library contains all FASTR content organized by module:
-
-- **Module 0**: Introduction to FASTR
-- **Module 1**: Identify Questions & Indicators
-- **Module 2**: Data Extraction
-- **Module 3**: FASTR Analytics Platform
-- **Module 4**: Data Quality Assessment
-- **Module 5**: Data Quality Adjustment
-- **Module 6**: Data Analysis
-- **Module 7**: Results Communication
-
-Each module has multiple topics with pre-made slides. Click to preview, then add to your workshop.
-
-### Use the AI Assistant
-
-Need help? The AI assistant can:
-
-- **Answer questions** about FASTR content
-- **Suggest schedules** based on your needs
-- **Add sessions** when you ask (e.g., "Add a tea break after Module 2")
-- **Generate objectives** tailored to your workshop
-- **Create custom content** for country-specific slides
-
-Just type what you need in plain English.
-
-### Preview Your Deck
-
-See exactly how your slides will look before exporting. Navigate through slides to check content and flow.
-
-### Export Your Presentation
-
-When you're happy with your workshop, export it as:
-
-- **PowerPoint (.pptx)** - Edit further in PowerPoint
-- **PDF** - Share or print as-is
-- **HTML** - Present directly in a web browser
+**Slides and handouts** opens the library without opening a deck. It shows
+each module's slides in English or French, full or short, and can download
+them as a PDF or add the module to a deck. The **Handouts** tab lists the
+participant and facilitator handouts by module, with their PDFs.
 
 ---
 
-## How does the content get there?
+## Questions
 
-All slide content comes from the FASTR methodology documentation. When the methodology is updated, the slides can be refreshed to match. This means:
+**Can I change the slides after exporting?**
+Yes. The PowerPoint file can be edited like any other presentation.
 
-- Content stays consistent across all workshops
-- Updates to methodology flow through to new decks
-- You're always using the latest FASTR content
+**What if two people edit the same deck?**
+Each change is saved with the time it was made. If someone else saved the
+deck after you opened it, your change is not saved and the top bar says
+**Not saved**. Reload the page to see their version, then make your change
+again.
 
----
+**How do I get country-specific slides?**
+Edit a library slide for your deck (**Edit slide**), add a text slide or a
+diagram, or import slides from a file.
 
-## Key Features
-
-| Feature | What it means for you |
-|---------|----------------------|
-| **Pre-made content** | No writing slides from scratch |
-| **Drag-and-drop** | Easy to rearrange your agenda |
-| **AI assistant** | Get help without reading manuals |
-| **Multiple export formats** | Use what works for your situation |
-| **Automatic timing** | App calculates session times for you |
-| **Save your work** | Come back and edit anytime |
-| **Team access** | Multiple people can use the same workshops |
-
----
-
-## Common Tasks
-
-### "I need to create a 3-day workshop for Zambia"
-
-1. Click **New Workshop**
-2. Enter: Zambia, 3 days, your dates
-3. Select the modules you want to cover
-4. Click **Generate Schedule** - AI creates a draft
-5. Adjust as needed
-6. Export to PowerPoint
-
-### "I want to add a group activity"
-
-1. Open the Content Library
-2. Find the activity slide or create a custom session
-3. Drag it to the day you want
-4. Adjust the duration
-
-### "I need to shorten Day 2"
-
-1. Click on sessions to see their duration
-2. Remove or shorten sessions
-3. Times automatically recalculate
-
-### "I want to see what a module covers"
-
-1. Open the Content Library
-2. Click on a module to expand it
-3. Click on topics to preview the slides
-
----
-
-## Tips for Best Results
-
-1. **Start with AI** - Let the AI generate a first draft, then refine it
-2. **Preview often** - Check how slides look before exporting
-3. **Use breaks wisely** - The app includes standard tea (15 min) and lunch (60 min) breaks
-4. **Save frequently** - Your work saves automatically, but check the save indicator
-5. **Lock finished workshops** - Prevents accidental changes
-
----
-
-## Getting Help
-
-- **In the app**: Click the AI assistant button and ask your question
-- **Technical issues**: Contact the development team
-- **Content questions**: Refer to the FASTR methodology documentation
-
----
-
-## Frequently Asked Questions
-
-**Q: Can I edit the slides after exporting?**
-A: Yes! The PowerPoint export is fully editable. You can add your own slides, change text, etc.
-
-**Q: What if I need country-specific content?**
-A: You can create custom sessions with your own content, or ask the AI to generate country-specific slides.
-
-**Q: Can multiple people work on the same workshop?**
-A: Yes, but not at the exact same time. The last person to save will overwrite earlier changes.
-
-**Q: How do I delete a workshop I don't need?**
-A: Open the workshop selector (top left), hover over the workshop, and click the trash icon. You'll need to unlock it first if it's locked.
-
-**Q: What browsers work best?**
-A: Chrome, Firefox, Safari, and Edge all work. Use a recent version for best results.
-
-**Q: Can I use this offline?**
-A: No, you need an internet connection to use the app.
-
----
-
-## Quick Start
-
-1. Go to the app URL
-2. Enter the team password
-3. Select an existing workshop OR create a new one
-4. Build your agenda using the library
-5. Preview your slides
-6. Export and deliver your workshop!
-
----
-
-*Built to make FASTR workshop preparation faster and easier.*
+**Which language is the app in?**
+The app's own buttons and labels can be English or French (**Settings**).
+This is separate from the deck's language, which is chosen when the deck is
+created.

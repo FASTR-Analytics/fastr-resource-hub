@@ -9,9 +9,9 @@ This system serves two surfaces:
 | Surface | Where it lives | Typeface | Primary palette |
 |---|---|---|---|
 | **Workshop decks** (Marp → PDF/PPTX) | `slides/`, `fastr-theme.css` upstream | Poppins | GFF deep green `#00413C` and logo green `#0A544F`, FASTR mid green `#0C716B` |
-| **Deck Builder web app** | `ui_kits/web/` | Inter | Navy `#1B365D` + teal `#00A9CE` + orange `#F7941D` |
+| **Deck Builder web app** | `web-app/client/` (tokens in `tailwind.config.js`) | Poppins headings, Inter text | The same GFF greens: deep green `#00413C` header, logo green `#0A544F` primary buttons, teal `#1FA29C` focus, blue `#21568C` links, GFF Tone `#FEF7F1` page, rules `#E6DDD3` |
 
-Both palettes are tokenized in `colors_and_type.css`.
+The deck palette is tokenized in `colors_and_type.css`. Its `--fastr-web-*` tokens and `ui_kits/web/` still show the navy and orange web app from before December 2026; the current web app's tokens are in `web-app/client/tailwind.config.js`.
 
 > **GFF brand refresh, September 2026.** Tokens follow the *GFF Branding Guidelines 2026 Edition*: the shared greens use the exact GFF codes (`#00413C` deep, `#0A544F` logo green, `#1FA29C` teal, `#21568C` blue), the warm paper is GFF Tone `#FEF7F1`, and the old gold / coral / sky-blue / purple / orchid accents map to GFF Blush `#FFB09F`, Maroon `#68152B`, Sky `#91C2E8`, Purple `#501E50` and Orchid `#B673A2`. The full GFF palette is exposed as `--gff-*` tokens in `colors_and_type.css`. Lime `#D0CB17` and mid green `#0C716B` come from the FASTR logo itself and are kept (lime for the logo only, see Colors below). The GFF + World Bank lockup was replaced with the 2026 artwork (weave symbol, new wordmark) under the same file names; the 2025 files sit in `assets/logos/legacy_2025/`. Official logo files should still be requested from the GFF Comms team.
 
@@ -47,7 +47,7 @@ Everything in this system was derived from materials the user provided:
 | `fonts/` | (Loaded from Google Fonts CDN — see `colors_and_type.css`. No local TTFs.) |
 | `preview/` | Small HTML cards rendered into the Design System tab. |
 | `slides/` | Sample slide templates (title, section divider, content, agenda, two-column, output, dark-section, quote, closing) — drop-in HTML 1280×720. |
-| `ui_kits/web/` | Recreation of the Deck Builder web app — content library, deck preview, workshop builder. |
+| `ui_kits/web/` | Old recreation of the Deck Builder web app (navy and orange, before the December 2026 redesign). Not the current app. |
 
 ---
 
@@ -90,7 +90,7 @@ FASTR copy is **dry, instructive, and technical** — written for public-health 
 
 **Colors.** The brand is unmistakably green. GFF deep green `#00413C` carries slide titles and dark surfaces, GFF logo green `#0A544F` and FASTR mid green `#0C716B` carry subheads and emphasis, and teal `#1FA29C` is the bridge to lighter UI. Pale teal `#E8F4F3` / light cyan `#CAE6E9` are for tinted panels and hairlines. GFF Tone `#FEF7F1` is the warm paper and may be the background of content slides. **Lime `#D0CB17` belongs to the FASTR logo and is not used for decoration**: no lime underlines, ticks, dashes, bullet markers or rules (the GFF team disliked them, December 2026). Blue `#21568C` is for links. The secondary GFF colors (Sky, Navy, Blush, Orchid, Purple, Maroon) are for charts and diagrams, one accent per section, never mixed.
 
-**Typography.** **Poppins** is the GFF brand typeface for everything presentation-facing (400/500/600/700). Slide sizes follow the GFF guidelines for PowerPoint (title 36–44 pt, body 16–28 pt): see *PowerPoint slides* below. Titles are Poppins Bold in deep green with no underline or rail; subheads are SemiBold mid green. The web app deliberately switches to **Inter** for product UI density. No serifs anywhere.
+**Typography.** **Poppins** is the GFF brand typeface for everything presentation-facing (400/500/600/700). Slide sizes follow the GFF guidelines for PowerPoint (title 36–44 pt, body 16–28 pt): see *PowerPoint slides* below. Titles are Poppins Bold in deep green with no underline or rail; subheads are SemiBold mid green. The web app uses Poppins for headings and **Inter** for everything else, for product UI density. No serifs anywhere.
 
 **Spacing.** Slides follow the 12 × 12 grid in *PowerPoint slides* below: one margin unit (0.65 in), column gap M/2, row gap M/4, and fixed space between paragraphs. The web app uses a standard 4-pt scale. Headings get more space above than below.
 

@@ -464,38 +464,31 @@ const tools = [
 ## How They All Work Together
 
 ```
-User clicks "Add Session"
+User clicks "Add" on a module in Add content
          │
          ▼
-    React Component (SessionCard.tsx)
-    - Handles click event
-    - Styled with Tailwind classes
-    - TypeScript ensures correct data shape
+    React component (workspace/AddContentPanel.tsx)
+    - Builds the new session (workspace/newSession.ts)
          │
          ▼
-    Zustand Store (workshop.ts)
-    - Updates local state
-    - Triggers API call
+    Zustand store (stores/workshop.ts)
+    - Puts the change in the deck (undoable)
+    - Saves shortly after (debounced)
          │
          ▼
-    API Client (api.ts)
-    - fetch() to Express server
+    API client (lib/api.ts)
+    - PUT /api/workshops/:id with the deck and its updated_at
          │
          ▼
-    Express Route (workshops.ts)
-    - Receives POST request
-    - Validates data
+    Express route (routes/workshops.ts)
+    - Refuses the save if the deck changed since it was loaded
+    - Otherwise writes it to Turso
          │
          ▼
-    Turso Database
-    - Saves to cloud
-    - Persists forever
-         │
-         ▼
-    Response back up the chain
-    - Express sends JSON
-    - React re-renders
-    - User sees new session
+    Back in the workspace
+    - The top bar shows "Saved"
+    - The slides are rebuilt (POST /api/export/:id/slides)
+      and the outline shows the new session
 ```
 
 ---
@@ -504,37 +497,52 @@ User clicks "Add Session"
 
 ```
 web-app/
-├── client/                  # React frontend
+├── client/                      # React frontend (Vite)
 │   ├── src/
-│   │   ├── components/      # UI components
-│   │   │   ├── App.tsx              # Main layout
-│   │   │   ├── ContentLibrary.tsx   # Browse slides
-│   │   │   ├── SlideSorter.tsx      # Preview/reorder
-│   │   │   ├── AIAssistant.tsx      # Chat panel
-│   │   │   └── ...
-│   │   └── stores/
-│   │       └── workshop.ts  # Zustand store
-│   └── lib/
-│       └── api.ts           # API client functions
+│   │   ├── App.tsx              # Sign-in, screens, export and deck-check dialogs
+│   │   ├── features/
+│   │   │   ├── home/            # Home page (new deck, continue, library, all decks)
+│   │   │   ├── new-deck/        # New deck dialog (template, AI, copy, blank)
+│   │   │   ├── workspace/       # Outline, slide, session panel, add content,
+│   │   │   │                    #   AI panel, deck details, handouts
+│   │   │   ├── diagram/         # Diagram editor (lazy-loaded)
+│   │   │   ├── library/         # Library and handouts pages
+│   │   │   ├── settings/        # Settings page
+│   │   │   └── app-shell/       # Side navigation and top bar
+│   │   ├── components/          # Shared pieces: deck check, export progress,
+│   │   │                        #   slide import wizard, Markdown slide editor, toasts
+│   │   ├── stores/workshop.ts   # Zustand store: the open deck, saving, undo
+│   │   ├── i18n/translations.ts # EN and FR labels
+│   │   ├── hooks/useUrlSync.ts  # Address bar ↔ screen
+│   │   └── lib/                 # urlRoutes, slideFrame, small helpers
+│   └── lib/api.ts               # API client
 │
-├── server/                  # Express backend
-│   ├── index.ts             # Server entry point
-│   ├── db/
-│   │   └── database.ts      # Turso connection
+├── server/                      # Express backend (tsx)
+│   ├── index.ts                 # Server entry point
+│   ├── db/database.ts           # Turso / SQLite connection and tables
+│   ├── shared/                  # Code used by both server and client (diagram model, layouts)
+│   ├── data/deck-templates/     # Deck templates (intro-1day.en/.fr.json)
 │   ├── routes/
-│   │   ├── workshops.ts     # Workshop CRUD
-│   │   ├── content.ts       # Content library
-│   │   ├── export.ts        # Deck building
-│   │   ├── ai.ts            # AI assistant
-│   │   └── assets.ts        # File uploads
+│   │   ├── workshops.ts         # Decks: list, create, save, copy, lock, custom slides
+│   │   ├── content.ts           # Modules, topics, templates, handouts, slide rendering
+│   │   ├── library.ts           # Library page: module slides and slide PDFs
+│   │   ├── export.ts            # Deck check, workspace slides, PDF, PPTX
+│   │   ├── import.ts            # Slide import (PPTX, PDF, Word)
+│   │   ├── ai.ts                # AI chat with tools, AI-drafted decks
+│   │   └── assets.ts            # Uploaded images
 │   └── services/
-│       ├── marpService.ts   # Slide rendering
-│       ├── deckBuilder.ts   # Markdown assembly
-│       ├── pdfGenerator.ts  # PDF export
-│       └── pptxGenerator.ts # PowerPoint export
+│       ├── deckBuilder.ts       # Deck config → Markdown slides
+│       ├── marpService.ts       # Markdown → HTML slides
+│       ├── pdfGenerator.ts      # PDF export
+│       ├── pptxGenerator.ts     # PowerPoint export (layout computed in code)
+│       ├── pptxDiagram.ts       # Diagrams as native PowerPoint shapes
+│       ├── deckPreflight.ts     # Deck check
+│       ├── deckTemplates.ts     # Deck templates
+│       ├── moduleRegistry.ts    # modules.yaml + _meta.yaml loader
+│       └── aiActions.ts, aiDiagram.ts  # What the AI tools do
 │
-├── outputs/                 # Generated decks
-└── data/                    # Local SQLite (dev only)
+├── outputs/                     # Generated decks
+└── data/                        # Local SQLite (dev only)
 ```
 
 ---
@@ -542,17 +550,17 @@ web-app/
 ## URLs
 
 There is no router library. `client/src/hooks/useUrlSync.ts` binds the
-address bar to the app's navigation state (`appMode`, the open workshop, the
-preview toggle) through the History API, using the pure mapping in
+address bar to the app's navigation state (`appMode` and the open deck)
+through the History API, using the pure mapping in
 `client/src/lib/urlRoutes.ts` (unit-tested):
 
 | Path | Screen |
 |------|--------|
-| `/` | Workshops list |
-| `/library`, `/settings` | Content library, Settings |
-| `/workshops` | Builder with no workshop open (selector) |
-| `/workshops/:id` | Builder for that workshop |
-| `/workshops/:id/preview` | Slide preview |
+| `/` | Home page |
+| `/library`, `/settings` | Library, Settings |
+| `/workshops` | Opens the home page (no deck given) |
+| `/workshops/:id` | The workspace for that deck |
+| `/workshops/:id/preview`, `/workshops/:id/board` | Old links: open the workspace |
 | `/workshops/:id/import` | Slide import wizard |
 
 The Express server already falls back to `index.html` for unknown paths in
@@ -641,75 +649,97 @@ Browser                    Server                      Database
 
 ## Database Schema
 
+The tables are created in `server/db/database.ts`.
+
 ### workshops table
 
 ```sql
 CREATE TABLE workshops (
-  id TEXT PRIMARY KEY,           -- e.g., "2026-zambia"
-  name TEXT NOT NULL,            -- "FASTR Training - Zambia"
-  country TEXT NOT NULL,         -- "Zambia"
-  location TEXT,                 -- "Lusaka"
-  date TEXT,                     -- "2026-03-15"
-  facilitators TEXT,             -- "John, Jane"
-  config TEXT NOT NULL,          -- Full JSON config
-  locked INTEGER DEFAULT 0,      -- 0 = editable, 1 = locked
+  id TEXT PRIMARY KEY,           -- year + country, e.g. "2026-zambia"
+  name TEXT NOT NULL,
+  country TEXT NOT NULL,
+  location TEXT, date TEXT, facilitators TEXT, venue TEXT,
+  contact_email TEXT, website TEXT, objectives TEXT,
+  config TEXT NOT NULL,          -- the whole deck as JSON (workshop + schedule)
+  locked INTEGER DEFAULT 0,      -- 1 = locked
   created_at DATETIME,
-  updated_at DATETIME
-);
+  updated_at DATETIME            -- echoed back on save: a save based on an
+);                               -- older version is refused (workshopConcurrency.ts)
 ```
 
-### custom_slides table
+The `config` JSON is the source of truth for a deck: `workshop` holds the
+details (name, title, subtitle, theme, language, dates, venue, objectives and
+so on) and `schedule` holds `days`, `day1`…`dayN` (the sessions), and
+`day_titles`, `day_start_times` and `day_end_times` keyed by day number.
 
-```sql
-CREATE TABLE custom_slides (
-  id INTEGER PRIMARY KEY,
-  workshop_id TEXT NOT NULL,     -- Links to workshops.id
-  filename TEXT NOT NULL,        -- "activity_dq.md"
-  content TEXT NOT NULL,         -- Markdown content
-  created_at DATETIME,
-  updated_at DATETIME,
-  FOREIGN KEY (workshop_id) REFERENCES workshops(id)
-);
-```
+### Other tables
+
+| Table | Holds |
+|-------|-------|
+| `custom_slides` | Slides written or edited for one deck (`workshop_id`, `filename`, Markdown `content`) |
+| `imported_modules`, `imported_slides` | Slides brought in with Import slides, converted to Markdown |
+| `external_decks`, `external_pages` | Imported files kept as page images |
+| `sessions` | Sign-in sessions |
 
 ---
 
 ## API Endpoints
 
-### Workshops
+All routes are under `/api` and need a signed-in session.
+
+### Decks (`routes/workshops.ts`)
 ```
-GET    /api/workshops              # List all workshops
-GET    /api/workshops/:id          # Get workshop config
-POST   /api/workshops              # Create workshop
-PUT    /api/workshops/:id          # Update workshop
-DELETE /api/workshops/:id          # Delete workshop
-PATCH  /api/workshops/:id/lock     # Lock/unlock
+GET    /api/workshops                     # List decks
+GET    /api/workshops/:id                 # One deck
+POST   /api/workshops                     # Create a deck
+POST   /api/workshops/from-template       # Create a deck from a template
+GET    /api/workshops/templates           # Deck templates
+GET    /api/workshops/countries           # Country list (EN/FR names)
+POST   /api/workshops/:id/clone           # Copy a deck
+PUT    /api/workshops/:id                 # Save (refused if based on an older version)
+DELETE /api/workshops/:id                 # Delete
+PATCH  /api/workshops/:id/lock            # Lock or unlock
+GET    /api/workshops/:id/slide-content   # Markdown of one slide, for editing
+GET|POST|DELETE /api/workshops/:id/custom-slides[/:filename]
 ```
 
-### Content Library
+### Content (`routes/content.ts`, `routes/library.ts`)
 ```
-GET    /api/content/modules        # List all modules & topics
-GET    /api/content/topic/:id      # Get topic slide content
-GET    /api/content/templates      # List slide templates
-GET    /api/content/template/:id   # Get template content
-```
-
-### Export
-```
-POST   /api/export/:id/markdown    # Build markdown deck
-POST   /api/export/:id/html        # Build HTML preview
-POST   /api/export/:id/pdf         # Build PDF
-POST   /api/export/:id/pptx        # Build PowerPoint
-GET    /api/export/:id/download/:format  # Download file
+GET    /api/content/modules[/:id]         # Modules and their topics
+GET    /api/content/topic/:id             # Slides of one topic
+GET    /api/content/templates[/:id]       # Breaks, dividers and other building blocks
+GET    /api/content/handouts?language=    # Handouts by module, with PDF and thumbnail URLs
+POST   /api/content/render                # Render Markdown to slide HTML
+GET    /api/library/:moduleId/slides      # Library page: a module's slides
+POST   /api/library/:moduleId/pdf         # Library page: a module's slides as PDF
 ```
 
-### AI Assistant
+### Export (`routes/export.ts`)
 ```
-POST   /api/ai/chat                # Chat with AI (supports tools)
-POST   /api/ai/generate            # Simple text generation
-POST   /api/ai/objectives          # Generate workshop objectives
-POST   /api/ai/schedule            # Generate suggested schedule
+POST   /api/export/:id/slides             # The deck's slides as HTML, for the workspace
+POST   /api/export/:id/preflight          # Deck check
+POST   /api/export/:id/pdf                # Build PDF
+POST   /api/export/:id/pptx               # Build PowerPoint
+GET    /api/export/:id/download/:format   # Download the built file
 ```
+
+### Import (`routes/import.ts`)
+```
+POST   /api/import/parse | convert | save # Import slides from PPTX, PDF or Word
+GET    /api/import/modules[/:id]          # Imported slide sets
+POST   /api/import/external               # Keep a file as page images
+```
+
+### AI (`routes/ai.ts`)
+```
+POST   /api/ai/chat                       # Workspace AI assistant (uses tools)
+POST   /api/ai/generate-workshop          # Draft a new deck from a description
+```
+
+Some older routes are still on the server (for example `/api/ai/objectives`,
+`/api/ai/schedule`, `/api/ai/parse-agenda`, `/api/ai/generate-webinar`,
+`/api/content/export/*`, `/api/content/cache/*`, `/api/export/:id/markdown`
+and `/html`). Check whether the app still calls them before relying on one.
 
 ---
 
@@ -820,94 +850,62 @@ App live at https://fastr-resource-hub.onrender.com
 
 ## AI Tools & Endpoints
 
-The AI assistant can both answer questions AND directly modify the workshop using tools.
-
-### AI Endpoints
-
-| Endpoint | Purpose | Uses Tools |
-|----------|---------|------------|
-| `POST /api/ai/chat` | Interactive chat, can modify deck | Yes |
-| `POST /api/ai/generate` | Simple text generation | No |
-| `POST /api/ai/objectives` | Generate workshop objectives | No |
-| `POST /api/ai/schedule` | Generate suggested schedule | No |
-| `POST /api/ai/generate-workshop` | Create complete workshop from prompt | No |
+The AI assistant in the workspace answers questions and changes the open deck
+with tools. It makes the change, then lists what it changed; Ctrl/Cmd+Z
+undoes it like any other change.
 
 ### AI Tools (Function Calling)
 
-When you chat with the AI, it can call these functions to modify your workshop:
+Defined and carried out in `routes/ai.ts` (`executeTool`), on a working copy
+of the deck. `services/aiActions.ts` turns each tool call into the plain
+sentence the person sees, in the deck's language.
 
-| Tool | What it does | Parameters |
-|------|--------------|------------|
-| `add_module` | Add a FASTR module to a day | `day`, `module_number`, `duration` |
-| `add_break` | Add tea or lunch break | `day`, `break_type` (tea/lunch), `duration` |
-| `add_custom_session` | Add custom session (opening remarks, group work, etc.) | `day`, `session_name`, `duration` |
-| `update_workshop_settings` | Update objectives, facilitators, venue, etc. | `objectives`, `facilitators`, `venue`, `contact_email`, `website` |
-| `move_session` | Reorder sessions within a day | `day`, `from_position`, `to_position` |
-| `remove_session` | Remove a session | `day`, `position` |
-| `restructure_schedule` | Major schedule changes (change days) | `new_num_days`, `strategy` |
+| Tool | What it does |
+|------|--------------|
+| `add_module` | Add a module, or some of its topics, full or short, to a day |
+| `add_topic_to_session` | Add a topic from the library to an existing session |
+| `add_break` | Add a tea or lunch break |
+| `add_custom_session` | Add a session such as opening remarks or group work |
+| `add_custom_slide` | Add a text slide (title, points or paragraph) |
+| `add_diagram` | Add a diagram slide (`services/aiDiagram.ts`) |
+| `move_session` | Move a session within a day |
+| `move_session_to_day` | Move a session to another day |
+| `remove_session` | Remove a session |
+| `remove_day` | Remove a day; later days move up |
+| `restructure_schedule` | Change the number of days |
+| `update_workshop_settings` | Change deck details (objectives, facilitators, venue and so on) |
 
 ### How Tool Calling Works
 
 ```
-User: "Add Module 4 to Day 2"
+User: "Add the short version of data quality assessment to day 2"
          │
          ▼
-    AI receives message + tool definitions
+    AI receives the message, the deck and the tool definitions
          │
          ▼
-    AI decides to call: add_module({ day: 2, module_number: 4 })
+    AI calls add_module({ day: 2, module_number: "m4", version: "condensed" })
          │
          ▼
-    Server receives tool call
+    The server applies it to a working copy of the deck (executeTool)
          │
          ▼
-    Frontend executes the action (updates Zustand store)
+    The reply carries the updated deck and one sentence per action
          │
          ▼
-    AI confirms: "I've added Data Quality Assessment to Day 2"
+    The client puts the updated deck in the store (undoable) and saves it;
+    the panel lists "Added Data Quality Assessment (short version) to day 2"
 ```
 
-### Example AI Interactions
-
-**Adding content:**
-```
-User: "Add the data extraction module after lunch on day 1"
-AI: [Calls add_module tool] → "I've added Module 2: Data Extraction to Day 1"
-```
-
-**Reorganizing:**
-```
-User: "Move the tea break to after the first module"
-AI: [Calls move_session tool] → "Done, tea break is now after Introduction"
-```
-
-**Generating a workshop:**
-```
-User: "Create a 3-day workshop in Zambia covering modules 0-6"
-AI: [Returns JSON config] → Full schedule with objectives
-```
-
-### Module Reference
-
-The AI knows about these FASTR modules:
-
-| Module | Name | Typical Duration |
-|--------|------|------------------|
-| 0 | Introduction to FASTR | 45-60 min |
-| 1 | Identify Questions & Indicators | 60-90 min |
-| 2 | Data Extraction | 90-120 min |
-| 3 | FASTR Analytics Platform | 120-180 min |
-| 4 | Data Quality Assessment | 90-120 min |
-| 5 | Data Quality Adjustment | 60-90 min |
-| 6 | Data Analysis | 180-240 min |
-| 7 | Results Communication | 90-120 min |
+The AI knows the modules by their labels from `modules.yaml` (each module's
+`ai_context` gives its description, topics and typical length). Users never
+see module numbers.
 
 ---
 
 ## Future Improvements
 
-- [ ] Auto-extract slides when methodology files change
-- [ ] Real-time collaboration (multiple users editing)
-- [ ] Version history for workshops
-- [ ] Offline support (PWA)
-- [ ] More AI tools (reorder, suggest improvements)
+- [ ] Remove the older server routes the app no longer calls (see API Endpoints)
+- [ ] Version history for decks
+- [ ] Editing the same deck at the same time (today the second save is refused)
+
