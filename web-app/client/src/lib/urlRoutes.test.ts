@@ -10,7 +10,7 @@ describe('urlRoutes', () => {
     ['/workshops', { mode: 'workshop', workshopId: null, preview: false }],
     ['/workshops/2026-senegal', { mode: 'workshop', workshopId: '2026-senegal', preview: false }],
     ['/workshops/2026-senegal/preview', { mode: 'workshop', workshopId: '2026-senegal', preview: false }],
-    ['/workshops/2026-senegal/board', { mode: 'workshop', workshopId: '2026-senegal', preview: false, board: true }],
+    ['/workshops/2026-senegal/board', { mode: 'workshop', workshopId: '2026-senegal', preview: false }],
     ['/workshops/2026-senegal/import', { mode: 'import', workshopId: '2026-senegal', preview: false }],
   ]
 
@@ -18,7 +18,7 @@ describe('urlRoutes', () => {
     expect(parsePath(path)).toEqual(expected)
   })
 
-  it.each(cases.filter(([p]) => p !== '' && p !== '/settings/' && !p.endsWith('/preview')))('round-trips %s', (path, state) => {
+  it.each(cases.filter(([p]) => p !== '' && p !== '/settings/' && !p.endsWith('/preview') && !p.endsWith('/board')))('round-trips %s', (path, state) => {
     expect(pathFor(state)).toBe(path)
   })
 

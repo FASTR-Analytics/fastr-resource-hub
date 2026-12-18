@@ -18,8 +18,6 @@ import { allowedTarget, buildOutline, slideTitle, type OutlineSession, type Work
 
 interface Props {
   onBack: () => void
-  /** Temporary: the old agenda board, until the workspace can edit. */
-  onOpenBoard: () => void
   onExport: (format: 'pptx' | 'pdf' | 'html') => void
   onCheckDeck: () => void
   isBuilding: boolean
@@ -45,7 +43,7 @@ const isTyping = (el: EventTarget | null) => {
   return !!n && (n.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName))
 }
 
-export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBuilding, jumpTo, onJumped, onCopyDeck, onImportSlides }: Props) {
+export function WorkspacePage({ onBack, onExport, onCheckDeck, isBuilding, jumpTo, onJumped, onCopyDeck, onImportSlides }: Props) {
   const id = useWorkshopStore(s => s.currentWorkshopId)
   const config = useWorkshopStore(s => s.currentConfig)
   const ui = useWorkshopStore(s => s.contentLanguage)
@@ -326,7 +324,6 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
         <h1 className="m-0 font-display font-semibold text-[18px] leading-tight truncate min-w-0">{config?.workshop?.name}</h1>
         <span className="text-body-sm text-white/80 whitespace-nowrap" aria-live="polite">{langName} · {saved}</span>
         <div className="ml-auto flex items-center gap-2">
-          <button type="button" onClick={onOpenBoard} className={`${HEAD_BTN} hover:bg-white/10`}>{L('wsEditAgenda')}</button>
           <button type="button" onClick={() => setDetailsOpen(true)} className={`${HEAD_BTN} hover:bg-white/10`}>{L('ddTitle')}</button>
           <button type="button" aria-pressed={aiOpen} onClick={() => { setAddingTo(null); setAiOpen(o => !o) }} className={`${HEAD_BTN} hover:bg-white/10`}>{L('wsAI')}</button>
           <button type="button" onClick={onCheckDeck} className={`${HEAD_BTN} hover:bg-white/10`}>{L('checkDeck')}</button>

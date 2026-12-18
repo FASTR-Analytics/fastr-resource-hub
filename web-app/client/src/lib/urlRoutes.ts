@@ -13,7 +13,7 @@
  *   /workshops               builder with no workshop open (selector)
  *   /workshops/:id           the workspace for that deck
  *   /workshops/:id/preview   old link: opens the workspace
- *   /workshops/:id/board     the old agenda board (until the workspace can edit)
+ *   /workshops/:id/board     old link: opens the workspace
  *   /workshops/:id/import    the slide import wizard for that workshop
  */
 export type AppMode = 'select' | 'workshop' | 'library' | 'import' | 'settings'
@@ -22,8 +22,6 @@ export interface RouteState {
   mode: AppMode
   workshopId: string | null
   preview: boolean
-  /** The old agenda board instead of the workspace */
-  board?: boolean
 }
 
 const ID = /^[A-Za-z0-9_.-]+$/
@@ -39,7 +37,7 @@ export function parsePath(pathname: string): RouteState {
     if (!ID.test(id)) return { mode: 'select', workshopId: null, preview: false }
     if (parts.length === 2) return { mode: 'workshop', workshopId: id, preview: false }
     if (parts.length === 3 && parts[2] === 'preview') return { mode: 'workshop', workshopId: id, preview: false }
-    if (parts.length === 3 && parts[2] === 'board') return { mode: 'workshop', workshopId: id, preview: false, board: true }
+    if (parts.length === 3 && parts[2] === 'board') return { mode: 'workshop', workshopId: id, preview: false }
     if (parts.length === 3 && parts[2] === 'import') return { mode: 'import', workshopId: id, preview: false }
   }
   return { mode: 'select', workshopId: null, preview: false }
@@ -52,6 +50,6 @@ export function pathFor(state: RouteState): string {
     case 'library': return '/library'
     case 'settings': return '/settings'
     case 'import': return id ? `/workshops/${id}/import` : '/workshops'
-    case 'workshop': return id ? `/workshops/${id}${state.board ? '/board' : ''}` : '/workshops'
+    case 'workshop': return id ? `/workshops/${id}` : '/workshops'
   }
 }
