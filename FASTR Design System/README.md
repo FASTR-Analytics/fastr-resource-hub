@@ -11,7 +11,7 @@ This system serves two surfaces:
 | **Workshop decks** (Marp → PDF/PPTX) | `slides/`, `fastr-theme.css` upstream | Poppins | GFF deep green `#00413C` and logo green `#0A544F`, FASTR mid green `#0C716B` |
 | **Deck Builder web app** | `web-app/client/` (tokens in `tailwind.config.js`) | Poppins headings, Inter text | The same GFF greens: deep green `#00413C` header, logo green `#0A544F` primary buttons, teal `#1FA29C` focus, blue `#21568C` links, GFF Tone `#FEF7F1` page, rules `#E6DDD3` |
 
-The deck palette is tokenized in `colors_and_type.css`. Its `--fastr-web-*` tokens and `ui_kits/web/` still show the navy and orange web app from before December 2026; the current web app's tokens are in `web-app/client/tailwind.config.js`.
+Both palettes are tokenized in `colors_and_type.css`. The `--fastr-web-*` tokens and `ui_kits/web/` match the current Deck Builder (December 2026 redesign) and mirror `web-app/client/tailwind.config.js`.
 
 > **GFF brand refresh, September 2026.** Tokens follow the *GFF Branding Guidelines 2026 Edition*: the shared greens use the exact GFF codes (`#00413C` deep, `#0A544F` logo green, `#1FA29C` teal, `#21568C` blue), the warm paper is GFF Tone `#FEF7F1`, and the old gold / coral / sky-blue / purple / orchid accents map to GFF Blush `#FFB09F`, Maroon `#68152B`, Sky `#91C2E8`, Purple `#501E50` and Orchid `#B673A2`. The full GFF palette is exposed as `--gff-*` tokens in `colors_and_type.css`. Lime `#D0CB17` and mid green `#0C716B` come from the FASTR logo itself and are kept (lime for the logo only, see Colors below). The GFF + World Bank lockup was replaced with the 2026 artwork (weave symbol, new wordmark) under the same file names; the 2025 files sit in `assets/logos/legacy_2025/`. Official logo files should still be requested from the GFF Comms team.
 
@@ -47,7 +47,7 @@ Everything in this system was derived from materials the user provided:
 | `fonts/` | (Loaded from Google Fonts CDN — see `colors_and_type.css`. No local TTFs.) |
 | `preview/` | Small HTML cards rendered into the Design System tab. |
 | `slides/` | Sample slide templates (title, section divider, content, agenda, two-column, output, dark-section, quote, closing) — drop-in HTML 1280×720. |
-| `ui_kits/web/` | Old recreation of the Deck Builder web app (navy and orange, before the December 2026 redesign). Not the current app. |
+| `ui_kits/web/` | Recreation of the current Deck Builder web app (December 2026): home page and deck workspace. |
 
 ---
 
@@ -98,13 +98,13 @@ FASTR copy is **dry, instructive, and technical** — written for public-health 
 
 **Animation.** Decks are static — Marp output. The web app uses calm Tailwind transitions: 150–200 ms ease for hover/border color shifts, no bouncy springs, no entrance choreography. The vibe is "instrument panel that responds", not "delight".
 
-**Hover states.** Links sprout a 2px bottom border in the matching link color. Buttons darken by ~10–15% on hover (no opacity tricks). Web-app cards: a faint ring darkens on hover. Nothing zooms, nothing tilts.
+**Hover states.** Links sprout a 2px bottom border in the matching link color. Buttons darken by ~10–15% on hover (no opacity tricks). Web app: the 1px rule around a panel or row darkens to `#C9BFB4`, or the row takes a pale-teal `#E8F4F3` fill. Nothing zooms, nothing tilts.
 
-**Press states.** Buttons drop one shade; no scale animation. Form inputs gain a 2px focus ring in `--fastr-blue`.
+**Press states.** Buttons drop one shade; no scale animation. Form inputs and buttons gain a 2px focus ring in teal `#1FA29C`.
 
-**Borders.** Thin: `1px solid #DEE2E6` for ordinary dividers, and a 1px light-cyan hairline for the slide footer rule and table rows. No colored rails under or beside headings. Callout boxes may keep a left edge in their themed color (never lime). Screenshots, and pictures with a white edge, get a **0.5 pt black outline** so they do not melt into the slide. Cards in the web app: 1px slate-200 border.
+**Borders.** Thin: `1px solid #DEE2E6` for ordinary dividers, and a 1px light-cyan hairline for the slide footer rule and table rows. No colored rails under or beside headings. Callout boxes may keep a left edge in their themed color (never lime). Screenshots, and pictures with a white edge, get a **0.5 pt black outline** so they do not melt into the slide. Panels, tables and cards in the web app: 1px `#E6DDD3` rule; inputs and secondary buttons: 1px `#C9BFB4`.
 
-**Shadows.** None on slides. The web app keeps shadows off cards and panels: a 1px border is enough. No inner shadows anywhere.
+**Shadows.** None on slides. The web app keeps shadows off cards and panels: a 1px border is enough. Only menus and dialogs lift (`shadow-elevated`). No inner shadows anywhere.
 
 **Capsules vs gradients.** No pills or capsule buttons, on slides or in the web app: corners stay nearly square. The rich cover background may keep its subtle gradient. **No gradient buttons, no glassmorphism, no neon, no glow.**
 
@@ -116,7 +116,7 @@ FASTR copy is **dry, instructive, and technical** — written for public-health 
 
 **Radii.** Nearly square everywhere: 0–4 px on slide tables and panels, 2–4 px in the web app (no 16 px cards, no full-round pills). Images stay square.
 
-**Cards.** Not used on slides: related items are grouped with whitespace or a pale-teal panel instead. Web app: white, 1px slate-200 border, 2–4 px corners, no shadow.
+**Cards.** Not used on slides: related items are grouped with whitespace or a pale-teal panel instead. Web app: white, 1px `#E6DDD3` border, 2–4 px corners, no shadow.
 
 ---
 
@@ -196,13 +196,13 @@ This system **loads Poppins and Inter from Google Fonts CDN** rather than shippi
 ## How to use
 
 1. **Slides.** Open `slides/index.html` to browse the sample templates. Copy a `<section>` block, swap in your content, save as a standalone 1280×720 HTML file. Or, if you're working in Marp natively, lift the rules from `fastr-theme.css` upstream.
-2. **Web product.** Open `ui_kits/web/index.html` to see the Deck Builder recreation — content library + workshop builder + deck preview. Components are factored into small `.jsx` files alongside.
+2. **Web product.** Open `ui_kits/web/index.html` (through a local web server) to see the Deck Builder recreation: the home page and the deck workspace (outline, slide, session panel, add-content list). Components are in `components.jsx` alongside.
 3. **Anything else.** Pull in `colors_and_type.css`, give your root `class="fastr-deck"` (or `fastr-web`), and the cascade does the rest.
 
 ---
 
 ## Caveats
 
-- The web app source `App.tsx` is 214 KB — the UI kit recreates the key surfaces (content library, workshop builder, deck preview) at high fidelity but is *not* a 1:1 port of every feature.
+- The UI kit recreates the home page and the deck workspace of the web app; it is *not* a 1:1 port of every feature (no Library or Settings pages, AI assistant panel or dialogs).
 - No local TTF fonts shipped (Google Fonts CDN only).
 - French / Arabic / Spanish localizations exist in the upstream repo but are not part of this system — extend as needed.

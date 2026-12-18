@@ -1,25 +1,34 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><style>
-  body { margin:0; font-family:'Inter',sans-serif; background:#fff; }
-  .wrap { padding:24px; }
+<html><head><meta charset="utf-8"><title>Deck Builder web app palette</title><style>
+  body { margin:0; font-family:'Inter',sans-serif; background:#FEF7F1; color:#0F172A; }
+  .wrap { padding:20px 24px; }
+  .head { font-family:'Poppins','Inter',sans-serif; font-size:14px; font-weight:600; color:#00413C; margin:0 0 10px; }
   .row { display:flex; gap:10px; }
-  .sw { flex:1; height:88px; border-radius:6px; padding:10px 12px; box-sizing:border-box; color:#fff; display:flex; flex-direction:column; justify-content:space-between; font-size:11px; }
-  .sw .name { font-weight:600; font-size:12px; }
-  .sw .hex  { font-family:'Monaco',monospace; opacity:.85; font-size:11px; }
-  .lite { color:#1B365D !important; }
-  .lite .hex { opacity:.7; }
-  .head { font-size:11px; font-weight:600; color:#64748B; letter-spacing:.06em; text-transform:uppercase; margin-bottom:10px; }
+  .row + .head { margin-top:16px; }
+  .sw { flex:1; height:84px; border-radius:2px; padding:9px 10px; box-sizing:border-box; color:#fff; display:flex; flex-direction:column; justify-content:space-between; font-size:11px; }
+  .sw .name { font-weight:600; font-size:12px; line-height:1.25; }
+  .sw .use  { font-size:10.5px; opacity:.9; line-height:1.3; }
+  .sw .hex  { font-family:'Monaco',monospace; font-size:10.5px; }
+  .lite { color:#002A27; border:1px solid #E6DDD3; }
 </style></head>
 <body>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Poppins:wght@600&display=swap">
   <div class="wrap">
     <div class="head">Deck Builder web app palette</div>
     <div class="row">
-      <div class="sw" style="background:#1B365D"><span class="name">Primary</span><span class="hex">#1B365D</span></div>
-      <div class="sw" style="background:#122544"><span class="name">Primary dark</span><span class="hex">#122544</span></div>
-      <div class="sw" style="background:#00A9CE"><span class="name">Secondary</span><span class="hex">#00A9CE</span></div>
-      <div class="sw" style="background:#F7941D"><span class="name">Accent</span><span class="hex">#F7941D</span></div>
-      <div class="sw lite" style="background:#E8F4F8"><span class="name">Light</span><span class="hex">#E8F4F8</span></div>
+      <div class="sw" style="background:#00413C"><span class="name">Deep green</span><span class="use">Header bar, headings</span><span class="hex">#00413C</span></div>
+      <div class="sw" style="background:#0A544F"><span class="name">Logo green</span><span class="use">Primary buttons</span><span class="hex">#0A544F</span></div>
+      <div class="sw" style="background:#1FA29C"><span class="name">Teal</span><span class="use">Focus rings, current row</span><span class="hex">#1FA29C</span></div>
+      <div class="sw" style="background:#21568C"><span class="name">Blue</span><span class="use">Links</span><span class="hex">#21568C</span></div>
+      <div class="sw" style="background:#002A27"><span class="name">Ink</span><span class="use">Strong text</span><span class="hex">#002A27</span></div>
+    </div>
+    <div class="head">Grounds and lines</div>
+    <div class="row">
+      <div class="sw lite" style="background:#FEF7F1"><span class="name">GFF Tone</span><span class="use">Page ground</span><span class="hex">#FEF7F1</span></div>
+      <div class="sw lite" style="background:#FFFFFF"><span class="name">White</span><span class="use">Panels, tables</span><span class="hex">#FFFFFF</span></div>
+      <div class="sw lite" style="background:#E8F4F3"><span class="name">Pale teal</span><span class="use">Selected, hover rows</span><span class="hex">#E8F4F3</span></div>
+      <div class="sw lite" style="background:#E6DDD3"><span class="name">Rule</span><span class="use">1px rules, borders</span><span class="hex">#E6DDD3</span></div>
+      <div class="sw lite" style="background:#C9BFB4"><span class="name">Input border</span><span class="use">Inputs, secondary buttons</span><span class="hex">#C9BFB4</span></div>
     </div>
   </div>
 </body></html>

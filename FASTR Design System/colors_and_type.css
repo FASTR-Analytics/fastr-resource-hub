@@ -6,8 +6,8 @@
    Two primary surfaces use this system:
      1) Presentation decks  → Poppins, deep-green primary,
         chevron + arc-pattern brand motifs (see fastr-theme.css).
-     2) Deck Builder web app → Inter, navy/teal palette
-        (see ui_kits/web/).
+     2) Deck Builder web app → Poppins headings, Inter text,
+        GFF greens on GFF Tone (see ui_kits/web/).
 
    Both palettes are exposed here so designers can choose the
    right tokens for the surface they are working on.
@@ -82,17 +82,29 @@
   --fastr-error:         var(--fastr-coral);
 
   /* =============================================================
-     WEB APP PALETTE — Deck Builder (web-app/client/tailwind.config.js)
+     WEB APP PALETTE — Deck Builder, December 2026
+     Mirrors web-app/client/tailwind.config.js (colors.fastr.*) and
+     web-app/client/src/styles/design-tokens.css. GFF 2026 colors.
      ============================================================= */
-  --fastr-web-primary:        #1B365D;   /* dark navy */
-  --fastr-web-primary-dark:   #122544;   /* deeper navy */
-  --fastr-web-primary-light:  #2A4A7A;   /* lighter navy */
-  --fastr-web-secondary:      #00A9CE;   /* teal */
-  --fastr-web-secondary-light:#33BFDB;   /* light teal */
-  --fastr-web-accent:         #F7941D;   /* orange */
-  --fastr-web-accent-light:   #FAAB4A;   /* light orange */
-  --fastr-web-light:          #E8F4F8;   /* light blue panel */
-  --fastr-web-light-warm:     #F0F7FA;   /* warm light bg */
+  --fastr-web-primary:         #0A544F;  /* logo green: primary buttons, selection */
+  --fastr-web-primary-dark:    #00413C;  /* deep green: header bar, headings, hover */
+  --fastr-web-primary-light:   #13706A;
+  --fastr-web-secondary:       #1FA29C;  /* teal: focus rings, current-row rail (not for text on white) */
+  --fastr-web-secondary-light: #4DB8B3;  /* focus ring on the deep green header */
+  --fastr-web-accent:          #21568C;  /* blue: links */
+  --fastr-web-accent-light:    #91C2E8;  /* sky: decorative only */
+  --fastr-web-light:           #E8F4F3;  /* selected rows, hover fills */
+  --fastr-web-light-warm:      #FEF7F1;  /* GFF Tone: page ground */
+  --fastr-web-ink:             #002A27;  /* strong text (module names, menus) */
+  --fastr-web-rule:            #E6DDD3;  /* 1px rules and panel borders on Tone */
+  --fastr-web-input-border:    #C9BFB4;  /* inputs, secondary buttons, menus */
+  --fastr-web-header-muted:    #D6ECE9;  /* inactive nav text on the header bar */
+  --fastr-web-danger:          #C53030;  /* remove / delete text */
+  /* Text on white or Tone (Tailwind slate) */
+  --fastr-web-text:            #0F172A;  /* slate-900: field values */
+  --fastr-web-text-2:          #1E293B;  /* slate-800: labels, body rows */
+  --fastr-web-text-3:          #475569;  /* slate-600: meta lines, counts, times */
+  --fastr-web-text-4:          #64748B;  /* slate-500: placeholders, chevrons */
 
   /* =============================================================
      NEUTRALS — shared across surfaces
@@ -103,7 +115,7 @@
   --bg-1: #FFFFFF;    /* page */
   --bg-2: #F8F9FA;    /* subtle */
   --bg-3: #E9ECEF;    /* card-on-page */
-  --bg-app: #F8FAFC;  /* web-app body (slate-50) */
+  --bg-app: #FEF7F1;  /* web-app page ground (GFF Tone) */
   --border-1: #DEE2E6;
   --border-2: #E5E7EB;
 
@@ -162,7 +174,10 @@
   --lh-loose:    1.65;
 
   /* =============================================================
-     TYPE SCALE — web app (Inter, screen)
+     TYPE SCALE — web app (screen; tailwind.config.js fontSize)
+     Text is Inter. Page and panel titles use Poppins (font-display):
+     home section titles 26px bold, day and panel titles 17–20px
+     SemiBold, header deck name 18px SemiBold.
      ============================================================= */
   --w-display:   30px;
   --w-h1:        24px;
@@ -189,8 +204,13 @@
      RADII
      -------------------------------------------------------------
      Decks are mostly square-edged. Tables/cards: 6–8px.
-     Web app cards: 16px (rounded-2xl). Pills: 999px.
+     The web app overrides Tailwind's radii to 2–4px: rounded-sm,
+     rounded, rounded-md and rounded-pill = 2px; rounded-lg and
+     rounded-xl = 3px; rounded-2xl and rounded-3xl = 4px. No pills;
+     rounded-full only for true circles. Use --radius-web below.
      ============================================================= */
+  --radius-web:    2px;   /* buttons, inputs, menus, thumbnails */
+  --radius-web-lg: 3px;   /* tables, panels */
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -199,8 +219,11 @@
   --radius-pill: 9999px;
 
   /* =============================================================
-     SHADOWS — minimal. Web app uses sm + ring; decks rarely use any.
+     SHADOWS — minimal. Decks rarely use any. The web app has no
+     shadows on cards or panels (a 1px --fastr-web-rule border
+     instead); only menus and dialogs lift, with --shadow-web-overlay.
      ============================================================= */
+  --shadow-web-overlay: 0 12px 32px rgba(0, 40, 36, .16);
   --shadow-sm:   0 1px 2px 0 rgba(15, 23, 42, 0.05);
   --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.05);
   --shadow-md:   0 4px 12px rgba(15, 23, 42, 0.08);

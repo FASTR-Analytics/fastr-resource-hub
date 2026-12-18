@@ -1,18 +1,24 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><style>
-  body { margin:0; font-family:'Inter',sans-serif; background:#fff; color:#0F172A; padding:20px 24px;}
-  .row { display:grid; grid-template-columns:80px 1fr 90px; column-gap:18px; align-items:baseline; margin-bottom:10px;}
-  .label { font-size:10px; color:#64748B; font-family:'Monaco',monospace; letter-spacing:.04em; text-transform:uppercase; }
-  .meta { font-size:10px; color:#94A3B8; font-family:'Monaco',monospace; text-align:right;}
-  h1 { margin:0; font-size:24px; font-weight:700; color:#1B365D; letter-spacing:-.01em;}
-  h2 { margin:0; font-size:18px; font-weight:600; color:#1B365D;}
-  p.body { margin:0; font-size:15px; line-height:1.5;}
-  p.cap  { margin:0; font-size:12px; color:#64748B; font-weight:500;}
+<html><head><meta charset="utf-8"><title>Deck Builder web app type</title><style>
+  body { margin:0; font-family:'Inter',sans-serif; background:#FEF7F1; color:#0F172A; padding:18px 24px; }
+  .row { display:grid; grid-template-columns:150px 1fr 70px; column-gap:16px; align-items:baseline; padding:7px 0; border-bottom:1px solid #E6DDD3; }
+  .row:last-child { border-bottom:0; }
+  .label { font-size:11px; color:#475569; }
+  .meta { font-size:11px; color:#64748B; font-family:'Monaco',monospace; text-align:right; }
+  .d  { font-family:'Poppins','Inter',sans-serif; color:#00413C; margin:0; }
+  .d26 { font-size:26px; font-weight:700; line-height:1.2; }
+  .d20 { font-size:20px; font-weight:600; line-height:1.25; }
+  .d17 { font-size:17px; font-weight:600; }
+  .b15 { font-size:15px; font-weight:600; color:#00413C; margin:0; }
+  .b13 { font-size:13px; line-height:1.5; color:#475569; margin:0; }
+  .c12 { font-size:12px; font-weight:600; color:#1E293B; margin:0; }
 </style></head>
 <body>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <div class="row"><div class="label">Inter / H1</div><div><h1>Build your workshop deck</h1></div><div class="meta">24 / 700</div></div>
-  <div class="row"><div class="label">Inter / H2</div><div><h2>Content library</h2></div><div class="meta">18 / 600</div></div>
-  <div class="row"><div class="label">Inter / body</div><div><p class="body">Drag slides from the library into your workshop. The schedule recalculates automatically.</p></div><div class="meta">15 / 400</div></div>
-  <div class="row"><div class="label">Inter / cap</div><div><p class="cap">12 slides · 45–60 min · Module 4</p></div><div class="meta">12 / 500</div></div>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+  <div class="row"><div class="label">Poppins · home section title</div><p class="d d26">New workshop deck</p><div class="meta">26 / 700</div></div>
+  <div class="row"><div class="label">Poppins · panel title</div><p class="d d20">Data Quality Assessment</p><div class="meta">20 / 600</div></div>
+  <div class="row"><div class="label">Poppins · day title, h3</div><p class="d d17">Day 2</p><div class="meta">17 / 600</div></div>
+  <div class="row"><div class="label">Inter · body</div><p class="b15">1-day FASTR introduction</p><div class="meta">15 / 600</div></div>
+  <div class="row"><div class="label">Inter · body-sm</div><p class="b13">Say who it is for and what each day should cover</p><div class="meta">13 / 400</div></div>
+  <div class="row"><div class="label">Inter · caption</div><p class="c12">From the module</p><div class="meta">12 / 600</div></div>
 </body></html>

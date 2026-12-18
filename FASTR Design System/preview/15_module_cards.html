@@ -1,43 +1,40 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><style>
-  body { margin:0; font-family:'Inter',sans-serif; background:#F8FAFC; padding:16px 20px; color:#0F172A;}
-  .row { display:flex; gap:14px;}
-  .card { flex:1; background:#fff; border-radius:16px; border:1px solid #E2E8F0; box-shadow:0 1px 2px rgba(15,23,42,.05); padding:16px 18px; display:flex; flex-direction:column; gap:8px;}
-  .tag { display:inline-block; align-self:flex-start; font-size:10px; font-weight:600; padding:3px 8px; border-radius:9999px; letter-spacing:.04em; text-transform:uppercase;}
-  .tag.m4 { background:#E8F4F8; color:#1B365D;}
-  .tag.m6 { background:rgba(0,169,206,.15); color:#066B82;}
-  .tag.m9 { background:rgba(247,148,29,.16); color:#A6630F;}
-  h5 { margin:0; font-size:14px; font-weight:600; color:#0F172A;}
-  .desc { font-size:12px; color:#475569; line-height:1.4;}
-  .meta { font-size:11px; color:#64748B; display:flex; gap:8px;}
-  .meta span::after { content:"·"; margin-left:8px; color:#CBD5E1;}
-  .meta span:last-child::after { content:"";}
-  .bar { height:3px; background:#E2E8F0; border-radius:9999px; overflow:hidden; margin-top:6px;}
-  .bar > i { display:block; height:100%; background:#00A9CE; opacity:.6;}
+<html><head><meta charset="utf-8"><title>Module list</title><style>
+  body { margin:0; font-family:'Inter',sans-serif; background:#fff; padding:16px 22px; color:#0F172A; }
+  h3 { margin:0 0 8px; font-size:13px; font-weight:600; color:#002A27; }
+  ul { list-style:none; margin:0; padding:0; border-top:1px solid #E6DDD3; border-bottom:1px solid #E6DDD3; max-width:420px; }
+  li { padding:12px 0; }
+  li + li { border-top:1px solid #E6DDD3; }
+  .name { margin:0; font-size:13px; font-weight:600; color:#002A27; }
+  .meta { margin:2px 0 0; font-size:12px; color:#475569; }
+  .btns { display:flex; gap:8px; margin-top:8px; }
+  button { font-family:inherit; min-height:32px; padding:0 12px; border-radius:2px; border:1px solid transparent; font-size:13px; font-weight:600; background:#fff; color:#00413C; display:inline-flex; align-items:center; gap:4px; }
+  .add { background:#0A544F; border-color:#0A544F; color:#fff; }
+  .short { border-color:#0A544F; }
+  .pick { margin-top:12px; padding-left:12px; border-left:2px solid #1FA29C; }
+  .opt { display:flex; align-items:baseline; gap:8px; padding:4px 0; font-size:13px; color:#1E293B; }
+  .opt .n { margin-left:auto; font-size:12px; color:#475569; }
+  input[type=checkbox] { accent-color:#0A544F; margin:0; }
 </style></head>
 <body>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-  <div class="row">
-    <div class="card">
-      <span class="tag m4">Module 4</span>
-      <h5>Data quality assessment</h5>
-      <div class="desc">Completeness, outliers, internal consistency checks.</div>
-      <div class="meta"><span>12 slides</span><span>90–120 min</span></div>
-      <div class="bar"><i style="width:75%"></i></div>
-    </div>
-    <div class="card">
-      <span class="tag m6">Module 6</span>
-      <h5>Service utilization analysis</h5>
-      <div class="desc">Year-over-year change and disruption detection.</div>
-      <div class="meta"><span>18 slides</span><span>180 min</span></div>
-      <div class="bar"><i style="width:100%"></i></div>
-    </div>
-    <div class="card">
-      <span class="tag m9">Module 9c</span>
-      <h5>Visualizations &amp; interpretation</h5>
-      <div class="desc">Hands-on chart creation with AI assistance.</div>
-      <div class="meta"><span>9 slides</span><span>120 min</span></div>
-      <div class="bar"><i style="width:40%"></i></div>
-    </div>
-  </div>
+  <h3>Modules</h3>
+  <ul>
+    <li>
+      <p class="name">Data Quality Assessment</p>
+      <p class="meta">22 slides · Short version: 14 slides</p>
+      <div class="btns"><button class="add">Add</button><button class="short">Add short version</button><button>Choose slides <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      <div class="pick">
+        <label class="opt"><input type="checkbox" checked> Indicator completeness <span class="n">1 slide</span></label>
+        <label class="opt"><input type="checkbox" checked> Outlier detection <span class="n">1 slide</span></label>
+        <label class="opt"><input type="checkbox"> Internal consistency <span class="n">1 slide</span></label>
+        <div class="btns" style="margin-top:10px"><button class="add">Add 2 slides</button><button style="color:#1E293B">Cancel</button></div>
+      </div>
+    </li>
+    <li>
+      <p class="name">Data Quality Adjustment</p>
+      <p class="meta">16 slides · Short version: 8 slides</p>
+      <div class="btns"><button class="add">Add</button><button class="short">Add short version</button><button>Choose slides <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+    </li>
+  </ul>
 </body></html>

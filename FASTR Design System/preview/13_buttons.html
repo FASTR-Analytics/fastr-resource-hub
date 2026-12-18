@@ -1,31 +1,38 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><style>
-  body { margin:0; font-family:'Inter',sans-serif; background:#fff; padding:18px 22px; color:#0F172A;}
-  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
-  button { font-family:inherit; font-size:13px; font-weight:600; border-radius:8px; padding:8px 14px; cursor:pointer; transition:.15s;}
-  .primary  { background:#1B365D; color:#fff; border:1px solid #1B365D;}
-  .primary:hover { background:#122544;}
-  .secondary{ background:#fff; color:#1B365D; border:1px solid #E5E7EB;}
-  .secondary:hover { background:#F8FAFC;}
-  .accent { background:#F7941D; color:#fff; border:1px solid #F7941D;}
-  .accent:hover { background:#D87E12;}
-  .ghost { background:transparent; color:#1B365D; border:1px solid transparent;}
-  .ghost:hover { background:#E8F4F8;}
-  .danger { background:#fff; color:#B91C1C; border:1px solid #FECACA;}
-  .pill { border-radius:9999px; padding:6px 12px; font-size:12px; }
-  .info-pill { background:#E8F4F8; color:#1B365D; border:none;}
-  h4 { margin:0 0 12px; font-size:11px; color:#64748B; letter-spacing:.08em; text-transform:uppercase;}
+<html><head><meta charset="utf-8"><title>Web app buttons</title><style>
+  body { margin:0; font-family:'Inter',sans-serif; background:#FEF7F1; padding:18px 22px; color:#0F172A; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .cap { font-size:11px; color:#475569; margin:0 0 8px; }
+  .cap + .row { margin-bottom:16px; }
+  button { font-family:inherit; font-size:13px; font-weight:600; border-radius:2px; min-height:32px; padding:0 12px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; border:1px solid transparent; }
+  .primary { background:#0A544F; color:#fff; }
+  .primary:hover { background:#00413C; }
+  .secondary { background:#fff; color:#00413C; border-color:#C9BFB4; }
+  .secondary:hover { background:#E8F4F3; }
+  .outline { background:#fff; color:#00413C; border-color:#0A544F; }
+  .text { background:transparent; color:#00413C; }
+  .danger { background:transparent; color:#C53030; padding:0 4px; }
+  .head { background:#00413C; padding:12px 14px; border-radius:2px; display:flex; gap:8px; }
+  .hb { background:transparent; color:#fff; border-color:rgba(255,255,255,.7); min-height:34px; }
+  .hb.white { background:#fff; color:#00413C; border-color:#fff; }
+  .focus { box-shadow:0 0 0 1px #fff, 0 0 0 3px #1FA29C; }
 </style></head>
 <body>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap">
-  <h4>Buttons · Web app</h4>
+  <p class="cap">On white or Tone</p>
   <div class="row">
-    <button class="primary">Build deck</button>
-    <button class="secondary">Cancel</button>
-    <button class="accent">Export PPTX</button>
-    <button class="ghost">Skip</button>
-    <button class="danger">Remove slide</button>
-    <button class="primary pill">+ Add module</button>
-    <button class="info-pill pill">Module 4 · 45 min</button>
+    <button class="primary">Done</button>
+    <button class="secondary">Previous</button>
+    <button class="outline">Add short version</button>
+    <button class="text">Choose slides</button>
+    <button class="danger">Remove session</button>
+    <button class="secondary focus">Focused</button>
+  </div>
+  <p class="cap">On the deep green header</p>
+  <div class="head">
+    <button class="hb">Deck details</button>
+    <button class="hb">AI assistant</button>
+    <button class="hb">Lock</button>
+    <button class="hb white">Export</button>
   </div>
 </body></html>

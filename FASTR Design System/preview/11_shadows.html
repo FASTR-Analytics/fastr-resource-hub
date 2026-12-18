@@ -1,21 +1,27 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><style>
-  body { margin:0; font-family:'Inter',sans-serif; background:#F8FAFC; color:#0F172A; padding:20px 24px;}
-  .row { display:flex; gap:18px;}
-  .card { flex:1; height:108px; background:#fff; padding:14px 16px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between;}
-  .lbl { font-family:'Monaco',monospace; font-size:10px; color:#64748B; }
-  .nm  { font-size:13px; font-weight:600; color:#1B365D;}
-  .s1 { box-shadow: 0 1px 2px 0 rgba(15,23,42,.05); border:1px solid #E5E7EB; border-radius:12px;}
-  .s2 { box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 0 0 1px rgba(0,0,0,.05); border-radius:16px;}
-  .s3 { box-shadow: 0 4px 12px rgba(15,23,42,.08); border-radius:16px;}
-  .s4 { box-shadow: 0 12px 32px rgba(15,23,42,.12); border-radius:16px;}
+<html><head><meta charset="utf-8"><title>Web app surfaces: rules, not shadows</title><style>
+  body { margin:0; font-family:'Inter',sans-serif; background:#FEF7F1; color:#0F172A; padding:20px 24px 28px; }
+  .row { display:flex; gap:18px; align-items:flex-start; }
+  .card { flex:1; height:108px; background:#fff; padding:14px 16px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; border-radius:3px; }
+  .nm  { font-size:13px; font-weight:600; color:#00413C; }
+  .lbl { font-size:11px; color:#475569; line-height:1.4; }
+  .code { font-family:'Monaco',monospace; font-size:10.5px; color:#64748B; }
+  .s1 { border:1px solid #E6DDD3; }
+  .s2 { border:1px solid #C9BFB4; }
+  .menu { flex:1; position:relative; height:108px; }
+  .menu .pop { position:absolute; left:0; right:0; top:0; background:#fff; border:1px solid #E6DDD3; border-radius:2px; padding:4px 0; box-shadow:0 12px 32px rgba(0,40,36,.16); }
+  .menu .it { padding:6px 14px; font-size:13px; color:#002A27; }
+  .menu .it.on { background:#E8F4F3; }
+  .menu .sep { border-top:1px solid #E6DDD3; margin:4px 0; }
 </style></head>
 <body>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
   <div class="row">
-    <div class="card s1"><span class="nm">shadow-sm</span><span class="lbl">border + tiny</span></div>
-    <div class="card s2"><span class="nm">shadow-card</span><span class="lbl">card + ring · default</span></div>
-    <div class="card s3"><span class="nm">shadow-md</span><span class="lbl">hover / lift</span></div>
-    <div class="card s4"><span class="nm">shadow-lg</span><span class="lbl">menus, modals</span></div>
+    <div class="card s1"><span class="nm">Panel or table</span><span class="lbl">No shadow. 1px rule on Tone.</span><span class="code">shadow-card · 1px #E6DDD3</span></div>
+    <div class="card s2"><span class="nm">Hover</span><span class="lbl">The rule darkens. Nothing lifts.</span><span class="code">card-hover · 1px #C9BFB4</span></div>
+    <div class="menu">
+      <div class="pop"><div class="it on">PowerPoint</div><div class="it">PDF</div><div class="sep"></div><div class="it">Handouts for this deck</div></div>
+    </div>
   </div>
+  <div class="row" style="margin-top:4px"><div style="flex:1"></div><div style="flex:1"></div><div class="lbl" style="flex:1">Menus and dialogs only<br><span class="code">shadow-elevated</span></div></div>
 </body></html>
