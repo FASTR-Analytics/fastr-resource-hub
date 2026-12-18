@@ -90,7 +90,7 @@ MODULE_FOLDERS = {
     'm9e': 'm9e_disruption_report',
     'm9f': 'm9f_prompting_techniques',
     'm9g': 'm9g_fastr_quiz',
-    'm9h': 'm9h_platform_demo',
+    'm9h': 'm9h_hfa_platform',
     'mai': 'mai_ai_assistant',
 }
 

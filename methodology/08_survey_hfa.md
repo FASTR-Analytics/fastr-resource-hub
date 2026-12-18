@@ -149,6 +149,78 @@ A key feature of the FASTR approach is comparing phone survey responses to routi
 
 ---
 
+## HFA analysis in the platform
+
+This section describes how the FASTR platform turns HFA survey data into indicators. The step-by-step guides for each task are in the workshop handouts for the HFA activity module.
+
+### From survey data to variables
+
+Each survey round is stored as a **time point** with a label and a month. A round is imported from two files: the data file, with one row per facility, and the XLSForm questionnaire that produced it. The questionnaire gives each variable its label, its type and its answer options.
+
+- **Single-choice, integer and decimal questions** become one variable each, holding the answer code or the number.
+- **Multiple-choice questions** become one variable per option, coded 1 when the facility chose the option and 0 when it did not.
+- **Text questions** are not stored and cannot be used in indicators.
+
+Some answer codes are not real answers: "don't know", "refused", "not applicable", "other" and codes specific to one question. The platform recognizes these **special codes** from the answer labels in the questionnaire. Indicator code must never count them as "yes".
+
+The HFA facility list is built from the data files themselves and is separate from the HMIS facility list. Each import adds new facilities and can update the admin areas and attributes (such as facility type and ownership) of existing ones.
+
+### Indicator definitions
+
+An HFA indicator is defined once and computed for every facility in every round where it has code. It has:
+
+- **Indicator code**: a formula over the round's variables that gives each facility's value, either yes/no (a **binary** indicator) or a number (a **numeric** indicator). For example, `inf_19 == 1` is yes when the answer code is 1.
+- **Filter code** (optional): a yes/no formula that decides which facilities are counted. A condition such as "among facilities that have a vehicle" goes in the filter, so it defines the denominator.
+- **Aggregation**: **average** or **total**. A binary indicator with average gives the percentage of facilities where the condition holds. A numeric indicator with average gives the mean per facility, and with total the sum over facilities.
+- **Category, sub-category and service categories**, which organize the indicator list and the charts.
+- **Variant group** (optional): a breakdown of one indicator by item, each item with its own code, such as a vaccine delivered by fixed or mobile strategy.
+
+Code can name other indicators, so an **index indicator** (all items present, or the share of items present) is built from existing indicators. The code is written separately for each round, because a question's name or answer options can change between rounds. A facility with a blank answer is left out of an indicator unless the formula gives a result without that answer.
+
+A standard set of indicators is available as a starting point. The AI assistant checks each indicator against a written standard for HFA indicator sets and records whether it was changed or is right as it is. A person then verifies each indicator before it is marked **Verified**.
+
+### Estimation
+
+The HFA module computes each indicator for every facility and round, then combines facilities by admin area and nationally:
+
+- an **average** is the weighted sum of facility values divided by the sum of weights of the facilities with a value;
+- a **total** is the weighted sum of facility values.
+
+**Sampling weights** are uploaded per round, one weight per facility, with an optional sampling stratum. They are used only when the module setting **Use sample weights for calculations** is on; it is off by default. When it is on, a facility without a weight counts with a weight of 1. When it is off, every facility counts equally. The stratum is stored but not yet used, so the platform gives point estimates without confidence intervals or significance tests.
+
+**"Don't know" answers** (code -99) in binary indicators are treated as missing by default: the facility is left out of that indicator. The setting **How to treat "Don't know" (-99) responses in binary indicators** can count them as "no" instead. A "not applicable" answer is currently treated as an answer, so a test such as `x == 1` counts it as "no"; a filter can exclude those facilities from the denominator instead.
+
+When **Stop script if any single indicator fails** is off (the default), an indicator whose code cannot run, for example because it names a variable missing from that round, is skipped and the other indicators are still computed.
+
+### Rounds with no value
+
+An indicator can have no value in a round, usually because the question was not asked that round. The module produces two versions of the results:
+
+- **Observed**: only the rounds where the indicator was measured.
+- **With carry-forward**: a round where the indicator has no value at all is filled with the facility values of the previous measured round, or of the next measured round when the gap comes before the first one. The rounds follow the order set on the **Time points** page. The filled round reproduces the source round's results exactly and records which round it came from.
+
+Carry-forward fills a gap in a series; it is not new data. Figures that use carried values should say so.
+
+### Outputs
+
+| Output | What it shows |
+|---|---|
+| **HFA indicators** (observed, and with carry-forward) | Each indicator by round and area, as a percentage, mean or total according to its type and aggregation |
+| **HFA indicators by variant item** (observed, and with carry-forward) | Indicators with a variant group, broken down by item |
+| **HFA don't-know rate** | Share of facilities answering "don't know", among facilities for which the question applied |
+| **HFA missing-data rate** | Share of facilities with no answer, among facilities for which the question applied |
+
+The don't-know and missing-data rates are data quality checks: a high rate means the indicator rests on fewer facilities than the sample. All outputs can be shown in **Explore** and in charts, tables and maps. Tables can show the number of facilities behind each value.
+
+### Limitations
+
+- Results are point estimates. The platform does not yet compute confidence intervals, margins of error or significance tests, so small differences between areas or rounds should not be read as real changes.
+- Each round is a snapshot. When a question changed between rounds, the indicator may not be comparable across those rounds, and the platform does not detect such changes.
+- HFA facilities are not linked to HMIS facilities. Combining HFA results with routine data is done at the level of admin areas.
+- Values at fine admin levels may rest on few facilities, especially when the sample was designed for national or regional estimates.
+
+---
+
 ## Data use and decision-making
 
 ### Using HFA results
@@ -437,4 +509,163 @@ Adding HFA data closes the loop — you can now answer *why* a service delivery 
 | **Source** | *Rapid phone survey (quarterly)* | *DHIS2 (quarterly)* | *DHIS2 + household surveys (DHS)* | *MPDSR · DHIS2 · DHS* |
 
 > Are facilities **"ready"** to deliver quality EmONC care? That question now sits at the start of the chain, not at the end.
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4 -->
+## HFA in the platform: from survey files to results
+
+![From survey files to results w:1180](../resources/diagrams/hfa_platform_flow.svg)
+
+Each survey round goes through the same five steps. The setup steps need the **Configure data** permission; anyone with access can explore the results.
+
+<!--
+PRESENTER NOTES:
+- This is the map for the HFA activities. Each box is one or two handouts in the HFA activity module.
+- The HFA facility list is built from the survey files themselves. It is separate from the HMIS facility list.
+- The indicators are defined once and reused for every round. Each new round only needs its code checked.
+- Handouts: 01 Preparing the survey files, 02 Set up the HFA configuration.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4a -->
+## A survey round is a time point
+
+Each round of the phone survey is stored as a **time point**: a label such as "Round 3" and a month.
+
+- A round is imported from two files: the **data file**, one row per facility, and the **XLSForm questionnaire** that produced it.
+- The import builds and updates the HFA facility list: admin areas, facility type, ownership.
+- Importing a round again replaces that round's data. Other rounds are not touched.
+- **Sampling weights** are uploaded per round, after the data.
+
+> The order of the rounds on the **Time points** page is the order used in the results.
+
+<!--
+PRESENTER NOTES:
+- Multiple-choice questions become one yes/no variable per option. Text questions are not stored.
+- The import wizard has six steps; the Changes step is where facility attributes are kept or updated.
+- Handouts: 03 Add a survey round, 04 Import a survey round, 05 Add sampling weights.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4b -->
+## An HFA indicator is a small formula
+
+| Part | What it does | Example |
+|---|---|---|
+| **Indicator code** | Gives each facility's value, yes/no or a number | `inf_07d == 1` (vehicle in working order, with fuel and driver) |
+| **Filter code** | Decides which facilities are counted | `inf_07 == 1` (facility has a vehicle) |
+| **Type** | Binary (yes/no) or numeric | Binary |
+| **Aggregation** | Average or total across facilities | Average: % of facilities |
+
+The code is written for each round, because a question can change between rounds. A standard set of indicators is the starting point.
+
+<!--
+PRESENTER NOTES:
+- "== 1" means "the answer code is 1", usually the yes code. Two yes codes: "x IN (1, 2)".
+- "Among facilities that..." always goes in the filter: the filter is the denominator.
+- An index indicator (all items present, or a score) names other indicators by their id.
+- Handouts: 06 Build the indicator set, 07 Write and check indicator code.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4c -->
+## Answers that are not real answers
+
+Some answer codes do not mean yes or no: **don't know**, **refused**, **not applicable**, **other**. The platform recognizes them from the questionnaire's answer labels.
+
+- Test for yes directly: `x == 1`. Never `x != 2` ("not no"), which lets "don't know" count as yes.
+- **Don't know** in a yes/no indicator is left out by default: the facility drops out of that indicator. A module setting can count it as "no" instead.
+- **Not applicable** is currently counted as an answer, so `x == 1` counts it as "no". Use a filter to leave those facilities out.
+
+> The **don't-know rate** and **missing-data rate** show how many facilities each indicator really rests on.
+
+<!--
+PRESENTER NOTES:
+- Counting "don't know" as yes or no changes the result; this is the most common error in indicator code.
+- The treatment of "not applicable" is being discussed with the HFA team; check before presenting.
+- Handout: 07 Write and check indicator code.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4d -->
+## The AI assistant checks the indicator set, you verify it
+
+Every indicator shows where it stands in the **Verification** column:
+
+1. **Needs AI verification**: new or changed since the last check.
+2. **Needs human verification**: the AI has checked it and says whether to **check closely** or do a **quick check**, with a note on what it changed.
+3. **Verified**: a person has checked it.
+
+**Ask the AI to verify** sends the whole set to the assistant: it fixes indicators, adds indicators for unused questions and puts the set in order. **Verify AI edits** then walks you through its changes one by one.
+
+<!--
+PRESENTER NOTES:
+- The AI works against a written standard for HFA indicators: correct, complete, consistent, careful with special codes.
+- Any manual save, or a new import for that round, sends the indicator back to "Needs AI verification".
+- The AI asks before deleting anything. The person who marks an indicator verified is responsible for it.
+- Handout: 08 Review indicators with the AI assistant.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4e -->
+## Check weights and settings before generating results
+
+The HFA module runs when a results package is generated with HFA data. Three settings in **Module defaults** shape the results:
+
+| Setting | Default | Effect |
+|---|---|---|
+| **Use sample weights for calculations** | Off | When off, every facility counts the same, even if weights were uploaded |
+| **How to treat "Don't know" (-99) responses in binary indicators** | Treated as missing | The facility is left out of that indicator |
+| **Stop script if any single indicator fails** | Off | Indicators whose code cannot run are skipped; the rest are computed |
+
+> If the sample was designed with weights, switch weights on before generating the package.
+
+<!--
+PRESENTER NOTES:
+- With weights on, a facility without a weight counts with a weight of 1.
+- The sampling stratum is stored but not used yet: no confidence intervals.
+- Settings cannot be changed in the Generate window; change Module defaults first, then generate a new package.
+- Handout: 09 Generate HFA results.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4f -->
+## Observed values and carry-forward
+
+A question may not be asked in every round. The results come in two versions:
+
+- **Observed**: only the rounds where the indicator was measured.
+- **With carry-forward**: a round with no value at all takes the previous measured round's values (or the next one, for a gap before the first round).
+
+Carried values are not new data. Say so in the caption of any figure that uses them.
+
+<!--
+PRESENTER NOTES:
+- Carry-forward follows the order of rounds on the Time points page.
+- It only fills a round where the indicator has no value anywhere in the country; it does not fill single facilities.
+- Charts do not mark carried values yet, so the caption has to.
+- Handouts: 10 Explore HFA results, 12 Read HFA results carefully.
+-->
+<!-- /SLIDE -->
+
+<!-- SLIDE:m8_4g -->
+## Where to see HFA results
+
+In **Explore**, the **HFA** tab has four views:
+
+- **Indicators by survey round**: each indicator across rounds, observed or with carry-forward
+- **Indicators by area**: one round as a table or a map
+- **Indicators by variant item**: the breakdown of indicators such as vaccine delivery strategy
+- **Don't-know and missing rates**: how complete each indicator is
+
+The same results make charts, tables with the number of facilities in the column headers, and slides in reports.
+
+> HFA results are point estimates from a sample: small differences between areas or rounds may not be real.
+
+<!--
+PRESENTER NOTES:
+- A breakdown by facility type needs "Facility types" switched on in the HFA configuration and a new package.
+- Before presenting a figure: weights on or off, how many facilities per value, carried values, don't-know rate.
+- Handouts: 10 Explore HFA results, 11 Make an HFA chart or table, 12 Read HFA results carefully.
+-->
 <!-- /SLIDE -->
