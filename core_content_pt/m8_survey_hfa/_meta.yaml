@@ -39,3 +39,35 @@ slides:
   order: 3.03
   variant: full
   title: A cadeia de resultados completa com HFA
+- file: m8_4_topic_4.md
+  order: 4.0
+  variant: full
+  title: 'O HFA na plataforma: dos ficheiros do inquérito aos resultados'
+- file: m8_4a_topic_4a.md
+  order: 4.01
+  variant: full
+  title: Uma ronda do inquérito é um ponto temporal
+- file: m8_4b_topic_4b.md
+  order: 4.02
+  variant: full
+  title: Um indicador HFA é uma pequena fórmula
+- file: m8_4c_topic_4c.md
+  order: 4.03
+  variant: full
+  title: Respostas que não são respostas reais
+- file: m8_4d_topic_4d.md
+  order: 4.04
+  variant: full
+  title: O assistente de IA verifica o conjunto de indicadores, e você valida-o
+- file: m8_4e_topic_4e.md
+  order: 4.05
+  variant: full
+  title: Verificar as ponderações e as definições antes de gerar os resultados
+- file: m8_4f_topic_4f.md
+  order: 4.06
+  variant: full
+  title: Valores observados e valores transportados
+- file: m8_4g_topic_4g.md
+  order: 4.07
+  variant: full
+  title: Onde ver os resultados HFA
