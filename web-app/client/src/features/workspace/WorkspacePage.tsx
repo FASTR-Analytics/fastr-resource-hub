@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, PanelRightOpen } from 'lucide-react'
 import { useToast } from '../../components/Toast'
 import { Outline } from './Outline'
 import { SessionPanel } from './SessionPanel'
@@ -61,6 +61,9 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
   const [addingTo, setAddingTo] = useState<number | null>(null)
   const [aiOpen, setAiOpen] = useState(false)
   const [handoutsOpen, setHandoutsOpen] = useState(false)
+  // The session panel can be hidden to give the slide more room; remembered.
+  const [panelHidden, setPanelHidden] = useState(() => localStorage.getItem('fastr.sessionPanelHidden') === '1')
+  const hidePanel = (h: boolean) => { setPanelHidden(h); localStorage.setItem('fastr.sessionPanelHidden', h ? '1' : '0') }
   const [flashId, setFlashId] = useState<string | null>(null)
   // A new text slide's session: its slide opens in fields once built.
   const [editNew, setEditNew] = useState<string | null>(null)
@@ -295,6 +298,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
     showToast(`${quoted(s)} ${L('wsRemoved')}`, 'info', undoAction)
   }
 
+  const collapsed = panelHidden && !aiOpen && addingTo === null
   return (
     <div className="h-screen flex flex-col bg-fastr-light-warm">
       <header className="h-[60px] flex-shrink-0 bg-fastr-primary-dark text-white flex items-center gap-4 px-6">
@@ -342,7 +346,7 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
           <button type="button" onClick={onCopyDeck} className="min-h-[32px] px-3 rounded-md bg-fastr-primary text-white font-semibold hover:bg-fastr-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-secondary focus-visible:ring-offset-1">{L('wsCopyDeck')}</button>
         </div>
       )}
-      <div className="flex-1 min-h-0 grid grid-cols-[340px_minmax(0,1fr)_300px]">
+      <div className={`flex-1 min-h-0 grid ${collapsed ? 'grid-cols-[340px_minmax(0,1fr)_48px]' : 'grid-cols-[340px_minmax(0,1fr)_300px]'}`}>
         {/* Outline */}
         <Outline
           ref={outlineRef}
@@ -413,14 +417,19 @@ export function WorkspacePage({ onBack, onOpenBoard, onExport, onCheckDeck, isBu
         </main>
 
         {/* Session */}
-        <aside className={`bg-white border-l border-fastr-rule ${aiOpen ? 'min-h-0' : 'overflow-y-auto px-6 py-5'}`}>
-          {aiOpen ? (
+        <aside className={`bg-white border-l border-fastr-rule ${aiOpen ? 'min-h-0' : collapsed ? 'flex justify-center pt-5' : 'overflow-y-auto px-6 py-5'}`}>
+          {collapsed ? (
+            <button type="button" onClick={() => hidePanel(false)} aria-label={L('spShow')} title={L('spShow')}
+              className="w-8 h-8 inline-flex items-center justify-center rounded-md text-slate-600 hover:bg-fastr-light hover:text-fastr-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fastr-secondary">
+              <PanelRightOpen className="w-4 h-4" aria-hidden />
+            </button>
+          ) : aiOpen ? (
             <AIPanel locked={locked} onClose={() => setAiOpen(false)} />
           ) : addingTo !== null ? (
             <AddContentPanel day={addingTo} locked={locked} onClose={() => setAddingTo(null)} onAdd={s => addToDay(addingTo, s)}
               onNewTextSlide={() => addTextSlide(addingTo)} onNewDiagram={() => addDiagramSlide(addingTo)} onImport={onImportSlides} />
           ) : session && currentDay && (
-            <SessionPanel session={session} day={currentDay} slidesCurrent={builtFrom === config} locked={locked} onRemove={locked ? null : removeSession} />
+            <SessionPanel session={session} day={currentDay} slidesCurrent={builtFrom === config} locked={locked} onRemove={locked ? null : removeSession} onCollapse={() => hidePanel(true)} />
           )}
         </aside>
       </div>

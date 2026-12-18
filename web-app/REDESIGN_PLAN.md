@@ -390,7 +390,7 @@ Claire, December 2026: review and rethink the **Session** panel on the right of 
 - **Session and day in one column.** It is unclear that the lower half changes the whole day, not this session.
 - **Long titles are cut off** in the title box.
 - **Minutes.** Opening and closing slides show "0", which looks like an error.
-- **Missing.** There is no way from here to switch the session between Full and Short, or to see which module it comes from and its handouts.
+- **Missing.** The panel does not show which module the session comes from, its parts or its handouts. (A Full / Short switch exists, but only for modules that have both versions.)
 - **Locked decks.** Every field turns grey with no word of why. The banner above says it, but far from the panel.
 
 **How:** list what people actually change in a session, sketch two or three options for Claire to choose from, then build the chosen one in EN and FR.
@@ -398,6 +398,8 @@ Claire, December 2026: review and rethink the **Session** panel on the right of 
 **Done when:**
 - Claire has picked an option.
 - It is built, and checked in EN and FR at 1280 px.
+
+*Done December 2026:* Claire picked option A ("what the session is"), and asked that it can be hidden. The panel now shows the title as a heading that wraps and can be edited in place; the time ("09:35 to 10:35") and minutes; the module it comes from; Full and Short as two choices with their slide counts; the parts shown, as tick boxes in a list that folds away (open or closed is remembered); the presenter (not on breaks); the module's participant handouts with a picture of the first page; and "Remove session" as a red link at the bottom. Day title and start time show when the day's title slide is selected in the outline, not under every session. A button at the top hides the whole panel and gives the slide the room (remembered); the AI assistant and Add content still open in that column. Checked in EN and FR at 1280 px and 1440 px.
 
 ### Phase 4e: the home page, first impression (2 to 3 days)
 
