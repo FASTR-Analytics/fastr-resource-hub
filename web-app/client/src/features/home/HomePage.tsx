@@ -22,6 +22,7 @@ interface HandoutThumb { id: string; title: string; type: string; pdfUrl: string
 
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const LOCALE: Record<Language, string> = { en: 'en-GB', fr: 'fr-FR', pt: 'pt-PT' }
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
 const H2 = 'font-display text-[26px] leading-tight font-bold text-fastr-primary-dark m-0'
 
 /** Home: ways to start a deck, the decks edited last, the library, then every deck. */
@@ -41,7 +42,7 @@ export function HomePage({ decks, language, onOpen, onStart, onCopy, onDelete, o
       .then(r => (r.ok ? r.json() : []))
       .then((groups: { handouts: HandoutThumb[] }[]) => {
         const all = groups.flatMap(g => g.handouts).filter(h => h.thumbUrl && h.pdfUrl && h.type !== 'facilitator')
-        if (live) setHandouts(all.slice(0, 6))
+        if (live) setHandouts(all.slice(0, 4))
       })
       .catch(() => { if (live) setHandouts([]) })
     return () => { live = false }
@@ -107,24 +108,18 @@ export function HomePage({ decks, language, onOpen, onStart, onCopy, onDelete, o
             <div className="min-w-0">
               <section aria-labelledby="home-continue">
                 <h2 id="home-continue" className={`${H2} mb-4`}>{L('homeContinue')}</h2>
-                <ul className="list-none m-0 p-0 grid grid-cols-3 gap-6">
+                <ul className="list-none m-0 p-0">
                   {recent.map(({ deck, country }) => (
-                    <li key={deck.id} className="min-w-0">
-                      <button type="button" onClick={() => onOpen(deck)} className="group block w-full text-left focus-ring rounded-sm">
-                        <span
-                          aria-hidden
-                          className="block aspect-video rounded-sm bg-fastr-primary bg-cover bg-center p-3.5 overflow-hidden"
-                          style={{ backgroundImage: 'url(/resources/backgrounds/cover_slide_clean.png)' }}
-                        >
-                          <span className="font-display font-semibold text-[13px] leading-snug text-white line-clamp-3 max-w-[85%]">{deck.name || deck.id}</span>
+                    <li key={deck.id} className="border-b border-fastr-rule">
+                      <button type="button" onClick={() => onOpen(deck)} className="group w-full text-left py-3.5 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 items-center focus-ring rounded-sm">
+                        <span className="min-w-0">
+                          <span className="block font-semibold text-fastr-primary-dark group-hover:underline truncate">{deck.name || deck.id}</span>
+                          <span className="block text-body-sm text-slate-600">
+                            {[country, langName(deck.language), daysText(deck.days), lowerFirst(edited(deck.updatedAt)), deck.locked ? lowerFirst(L('lockedLabel')) : ''].filter(Boolean).join(', ')}
+                          </span>
                         </span>
-                        <span className="block mt-2.5 font-semibold text-fastr-primary-dark group-hover:underline line-clamp-2">{deck.name || deck.id}</span>
+                        <span className="text-body-sm font-semibold text-fastr-primary">{L('actionOpen')}</span>
                       </button>
-                      <p className="m-0 mt-1 text-body-sm text-slate-600">
-                        {[country, langName(deck.language), daysText(deck.days)].filter(Boolean).join(', ')}
-                        <br />{edited(deck.updatedAt)}
-                        {deck.locked && <><br />{L('lockedLabel')}</>}
-                      </p>
                     </li>
                   ))}
                 </ul>
@@ -137,11 +132,12 @@ export function HomePage({ decks, language, onOpen, onStart, onCopy, onDelete, o
                   <button type="button" className="btn-secondary" onClick={() => onLibrary('handouts')}>{L('libHandouts')}</button>
                 </div>
                 {handouts.length > 0 && (
-                  <ul className="list-none m-0 p-0 grid grid-cols-6 gap-3">
+                  <ul className="list-none m-0 p-0 grid grid-cols-4 gap-5">
                     {handouts.map(h => (
-                      <li key={h.id}>
-                        <button type="button" onClick={() => setReading(h)} title={h.title} className="block w-full p-0 border-0 bg-transparent cursor-pointer focus-ring rounded-sm hover:opacity-90">
-                          <img src={h.thumbUrl!} alt={h.title} loading="lazy" className="block w-full border border-fastr-rule bg-white rounded-sm" />
+                      <li key={h.id} className="min-w-0">
+                        <button type="button" onClick={() => setReading(h)} className="group block w-full p-0 border-0 bg-transparent text-left cursor-pointer focus-ring rounded-sm">
+                          <img src={h.thumbUrl!} alt="" loading="lazy" className="block w-full border border-fastr-rule bg-white rounded-sm" />
+                          <span className="block mt-2 text-body-sm font-semibold text-fastr-primary-dark group-hover:underline line-clamp-2">{h.title}</span>
                         </button>
                       </li>
                     ))}
