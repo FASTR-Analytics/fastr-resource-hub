@@ -292,11 +292,11 @@ NOTES DU PRÉSENTATEUR :
 <div class="columns-image-right">
 <div>
 
-Analyses trimestrielles des données DHIS2, axées sur les indicateurs nationaux prioritaires.
+Analyses trimestrielles des données DHIS2, sur les indicateurs nationaux prioritaires.
 
-Construction d'outils durables pour que les parties prenantes qui ont besoin d'utiliser les données puissent produire la bonne analyse et les bonnes visualisations, au bon moment, sur leurs indicateurs d'intérêt.
+Des outils durables, pour que ceux qui utilisent les données produisent la bonne analyse et les bons graphiques, au bon moment, sur leurs indicateurs.
 
-Combinaison de l'analyse et de la visualisation avec le renforcement des capacités et l'appui à l'utilisation des données, pour la durabilité et l'institutionnalisation.
+L'analyse et la visualisation, avec le renforcement des capacités et l'appui à l'utilisation des données, pour que la démarche dure et s'institutionnalise.
 
 </div>
 <div>

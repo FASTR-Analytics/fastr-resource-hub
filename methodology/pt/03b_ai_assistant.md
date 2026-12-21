@@ -320,7 +320,7 @@ A IA segue o princípio "ler antes de responder" - nunca adivinha.
 - Interpretação - compreender o contexto
 - Ação - tomar decisões
 
-**Os números provêm de métodos validados
+**Os números provêm de métodos validados**
 
 Todos os cálculos (deteção de anomalias, estimativas de cobertura, pontuações de qualidade dos dados) utilizam fórmulas estatísticas comprovadas - não IA.
 

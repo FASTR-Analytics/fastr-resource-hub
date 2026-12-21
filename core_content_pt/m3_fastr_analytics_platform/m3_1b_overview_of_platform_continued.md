@@ -16,7 +16,7 @@ paginate: true
 
 **Gestão de dados** — Importe unidades e indicadores do DHIS2 ou de ficheiros
 
-**Análise de dados** — Módulos estatísticos, calculados em pacotes de resultados
+**Análise de dados** — Qualidade dos dados, utilização dos serviços, perturbações e cobertura, calculadas em pacotes de resultados
 
 **Visualização** — Explorar para olhar, depois gráficos, mapas e tabelas
 

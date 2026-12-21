@@ -1,0 +1,76 @@
+{
+  "id": "what-is-fastr",
+  "language": "pt",
+  "name": "O que é o FASTR",
+  "draft": true,
+  "config": {
+    "workshop": {
+      "name": "{{NAME}}",
+      "subtitle": "Frequent Assessments and System Tools for Resilience",
+      "country": "",
+      "location": "",
+      "facilitators": "",
+      "language": "pt",
+      "deckType": "workshop",
+      "contact_email": "fastr@usefuldata.com.au",
+      "website": "fastr-analytics.org"
+    },
+    "schedule": {
+      "days": 1,
+      "day_start_times": {
+        "1": "09:00"
+      },
+      "day1": [
+        {
+          "session": "{{NAME}}",
+          "type": "day_title",
+          "slides": [
+            "title_slide.md"
+          ],
+          "duration": 0
+        },
+        {
+          "session": "O que é o FASTR",
+          "slides": [
+            "m0_1_what_is_fastr.md",
+            "m0_2_what_are_we_trying_to_achieve.md",
+            "m0_3_analyze_learn_strengthen_act.md",
+            "m0_4_four_complementary_pillars.md",
+            "mo_2_fastr_in_country.md"
+          ],
+          "duration": 8
+        },
+        {
+          "session": "Como funciona o FASTR",
+          "slides": [
+            "m0_6_fastr_approach_rmncahn.md",
+            "mo_1_what_the_analysis_produces.md",
+            "m3_1b_overview_of_platform_continued.md",
+            "mai_2_ai_assistant_capabilities.md",
+            "m8_0_fastr_hfa_approach.md"
+          ],
+          "duration": 5
+        },
+        {
+          "session": "Da análise à ação",
+          "slides": [
+            "m0_7_from_analysis_to_action.md",
+            "mo_3_next_steps.md"
+          ],
+          "duration": 3
+        },
+        {
+          "session": "Contacto",
+          "slides": [
+            "closing.md"
+          ],
+          "duration": 1
+        }
+      ]
+    },
+    "content": {
+      "modules": [],
+      "custom_slides": []
+    }
+  }
+}

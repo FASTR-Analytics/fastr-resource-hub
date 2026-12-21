@@ -12,7 +12,7 @@ O que é que querem aprender?
 
 Que perguntas sobre o FASTR querem ver respondidas?
 
-*Vamos rever estas questões no dia {{Último dia}} para ver se atingimos as nossas expectativas
+*Vamos rever estas questões no dia {{LAST_DAY}} para ver se atingimos as nossas expectativas
 
 ![w:120](../../resources/icons/pinned-notes.svg)
 

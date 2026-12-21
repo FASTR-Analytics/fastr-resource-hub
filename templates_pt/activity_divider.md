@@ -10,11 +10,11 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Atividade: {{NOME_DA_ACTIVIDADE}}
+## Atividade: {{ACTIVITY_NAME}}
 
 **Ver o folheto do participante
 
-**~{{DURAÇÃO}} min**
+**~{{DURATION}} min**
 
 </div>
 

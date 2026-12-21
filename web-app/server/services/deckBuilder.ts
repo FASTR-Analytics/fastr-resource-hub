@@ -1335,6 +1335,9 @@ function substituteVariables(
   // Clean up any remaining unreplaced custom variables (leave them empty)
   content = content.replace(/\{\{[A-Z_]+\}\}/g, '')
 
+  // "{{LOCATION}}, {{COUNTRY}}" on the cover leaves a lone comma when both are empty
+  content = content.replace(/^[ \t]*,[ \t]*$/gm, '')
+
   return content
 }
 

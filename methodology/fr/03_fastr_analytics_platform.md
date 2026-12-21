@@ -226,7 +226,7 @@ La plateforme offre une interface conviviale pour effectuer des analyses et prop
 
 **Gestion des données** — Importez établissements et indicateurs depuis DHIS2 ou des fichiers
 
-**Analyse des données** — Des modules statistiques, calculés en paquets de résultats
+**Analyse des données** — Qualité des données, utilisation des services, perturbations et couverture, calculées en paquets de résultats
 
 **Visualisation** — Explorer pour regarder, puis graphiques, cartes et tableaux
 

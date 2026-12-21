@@ -16,7 +16,7 @@ paginate: true
 
 **Data Management** — Import facility lists and indicator data from DHIS2 or files
 
-**Data Analysis** — Run statistical modules for quality assessment and adjustment
+**Data Analysis** — Data quality, service use, disruptions and coverage, computed in results packages
 
 **Visualization** — Look at any result in Explore, then build charts, maps and tables
 

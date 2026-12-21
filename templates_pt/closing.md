@@ -6,7 +6,7 @@ paginate: true
 
 # Informações de contacto
 
-**Equipa FASTR
+**Equipa FASTR**
 
 **Email:** {{CONTACT_EMAIL}}
 

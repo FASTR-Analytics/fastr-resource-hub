@@ -1,0 +1,13 @@
+slides:
+- file: mo_1_what_the_analysis_produces.md
+  order: 1
+  variant: full
+  title: "O que a análise produz"
+- file: mo_2_fastr_in_country.md
+  order: 2
+  variant: full
+  title: "O FASTR em [país]"
+- file: mo_3_next_steps.md
+  order: 3
+  variant: full
+  title: "Próximos passos"

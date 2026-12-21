@@ -10,6 +10,6 @@ paginate: true
 
 # 60 min
 
-<div class="back">Retomamos às <b>{{{LUNCH_RESUME_TIME}}</b></div>
+<div class="back">Retomamos às <b>{{LUNCH_RESUME_TIME}}</b></div>
 
 ---

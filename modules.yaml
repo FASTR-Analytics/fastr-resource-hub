@@ -503,3 +503,25 @@ modules:
     - Running costs (hosting, AI usage, operations)
     - Path to country hosting and ownership
     duration: 20-30 min
+# Custom module: the few slides the "What is FASTR" overview template needs
+# that the training modules do not have (what the analysis produces, and two
+# fill-in slides for the country and next steps). No methodology source: edit
+# directly in core_content{,_fr,_pt}/mo_what_is_fastr/. The template
+# (web-app/server/data/deck-templates/what-is-fastr.*.json) mixes these with
+# m0, m3, m8 and mai slides.
+- id: mo
+  number: mo
+  folder: mo_what_is_fastr
+  session: intro
+  name:
+    en: What is FASTR (overview)
+    fr: Qu'est-ce que FASTR (présentation)
+    pt: O que é o FASTR (apresentação)
+  ai_context:
+    description: Slides for a short presentation of FASTR to a ministry or partners -
+      what the analysis produces, plus fill-in slides on FASTR in the country and next steps.
+    topics:
+    - What the analysis produces
+    - FASTR in the country (fill-in)
+    - Next steps (fill-in)
+    duration: 5-10 min

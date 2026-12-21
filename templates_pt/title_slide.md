@@ -19,9 +19,9 @@ paginate: true
 
 # {{TITLE}}
 
-**{{SUBTÍTULO}}**
+**{{SUBTITLE}}**
 
-{{LOCALIZAÇÃO}}, {{PAÍS}}
+{{LOCATION}}, {{COUNTRY}}
 
 {{DATE}}
 

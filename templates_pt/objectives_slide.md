@@ -6,6 +6,6 @@ paginate: true
 
 ## Objectivos do seminário
 
-{{OBJECTIVOS}}
+{{OBJECTIVES}}
 
 ---
