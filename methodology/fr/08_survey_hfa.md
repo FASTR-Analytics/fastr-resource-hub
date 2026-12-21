@@ -13,16 +13,16 @@ L'enquête téléphonique FOSA à cycle rapide de FASTR est conçue pour être p
 
 ### Que sont les enquêtes téléphoniques à cycle rapide auprès des établissements de santé ?
 
-Des systèmes de soins de santé primaires efficaces sont indispensables pour passer à l'échelle les interventions à fort impact et améliorer les résultats en SRMNIA-N. Des enquêtes téléphoniques longitudinales à cycle rapide, menées auprès des établissements de santé, constituent une plateforme de suivi continu qui permet aux pays de :
+Des systèmes de soins de santé primaires efficaces sont indispensables pour étendre à grande échelle les interventions à fort impact et améliorer les résultats en santé reproductive, maternelle, néonatale, infantile et des adolescents, et en nutrition (SRMNIA-N). Des enquêtes téléphoniques longitudinales à cycle rapide, menées auprès des établissements de santé, constituent une plateforme de suivi continu qui permet aux pays de :
 
 1. Évaluer en continu la capacité opérationnelle des soins primaires et repérer les obstacles à des soins de qualité, avec des boucles de rétroaction qui orientent les actions de renforcement à plusieurs niveaux
-2. Suivre de près la mise en œuvre des réformes du système de santé, avec les éléments nécessaires pour corriger le cap ou passer à l'échelle
+2. Suivre de près la mise en œuvre des réformes du système de santé, avec les éléments nécessaires pour corriger le tir ou étendre la mise en œuvre
 3. Saisir les effets d'événements imprévus, comme les épidémies, les catastrophes naturelles ou les violences, sur le système de santé, et ainsi mesurer en quasi-temps réel la résilience du système de soins primaires
 4. Suivre l'évolution de la performance du système de santé dans le temps
 
 ### Raison d'être de l'analyse
 
-Les données de routine du SNIS indiquent *combien* de services sont fournis, mais pas *pourquoi* les schémas de prestation changent. Les enquêtes téléphoniques auprès des établissements répondent à des questions que les données de routine ne peuvent pas traiter :
+Les données de routine du SNIS indiquent *combien* de services sont fournis, mais pas *pourquoi* la prestation évolue. Les enquêtes téléphoniques auprès des établissements répondent à des questions que les données de routine ne peuvent pas traiter :
 
 - Les intrants essentiels, vaccins et médicaments sont-ils disponibles pour répondre à la demande de services ?
 - Le personnel formé est-il présent ?
@@ -30,7 +30,7 @@ Les données de routine du SNIS indiquent *combien* de services sont fournis, ma
 - Quels processus d'amélioration de la qualité sont en place ?
 - Comment l'établissement travaille-t-il avec la communauté qu'il dessert ?
 
-En reliant les réponses à l'enquête aux schémas des données de routine, l'approche FASTR permet une interprétation plus fine des tendances de prestation de services. L'analyse conjointe aide les décideurs à comprendre comment la disponibilité des services et la capacité opérationnelle se rapportent à l'utilisation des services, aux perturbations et à la couverture. Les désagrégations par établissement et par zone géographique, par exemple la comparaison entre niveaux de soins, ou entre régions couvertes par des projets ou réformes prioritaires et régions non couvertes, racontent une histoire plus complète de l'effet des réformes sur l'offre et la demande du système de santé.
+En reliant les réponses à l'enquête aux tendances des données de routine, l'approche FASTR permet une interprétation plus fine des tendances de prestation de services. L'analyse conjointe aide les décideurs à comprendre comment la disponibilité des services et la capacité opérationnelle sont liées à l'utilisation des services, aux perturbations et à la couverture. Les désagrégations par établissement et par zone géographique, par exemple la comparaison entre niveaux de soins, ou entre régions couvertes par des projets ou réformes prioritaires et régions non couvertes, donnent une image plus complète de l'effet des réformes sur l'offre et la demande de soins.
 
 ### Points clés
 
@@ -46,23 +46,23 @@ En reliant les réponses à l'enquête aux schémas des données de routine, l'a
 
 ### Approche d'échantillonnage
 
-L'enquête FOSA de FASTR repose sur un échantillon aléatoire stratifié d'établissements de soins primaires suivis de façon longitudinale dans le temps, avec une stratification généralement fondée sur :
+L'enquête FOSA de FASTR repose sur un échantillon aléatoire stratifié d'établissements de soins primaires suivis dans le temps, avec une stratification généralement fondée sur :
 
-1. **La région géographique** - Assurer la représentation des provinces/districts, dans la mesure du possible
-2. **Le type d'établissement** - Hôpitaux de district, centres de santé, postes de santé
-3. **Le statut de l'établissement** - Public, privé, confessionnel
-4. **Le statut de rapportage dans le SNIS** - Établissements qui rapportent activement et établissements qui ne rapportent pas
+1. **La région géographique** : assurer la représentation des provinces/districts, dans la mesure du possible
+2. **Le type d'établissement** : hôpitaux de district, centres de santé, postes de santé
+3. **Le statut de l'établissement** : public, privé, confessionnel
+4. **Le statut de rapportage dans le SNIS** : établissements qui rapportent activement et établissements qui ne rapportent pas
 
 La taille de l'échantillon est déterminée par la précision requise pour les indicateurs clés et par les ressources disponibles pour la collecte.
 
 ### Collecte des données
 
-Les enquêtes téléphoniques sont menées par des enquêteurs formés à l'aide d'un questionnaire standardisé. Caractéristiques principales :
+Les enquêtes téléphoniques sont menées par des enquêteurs formés, qui utilisent un questionnaire standardisé. Caractéristiques principales :
 
 - **Répondant** : le responsable de l'établissement ou un agent de santé désigné
 - **Durée** : 30 à 45 minutes par établissement
 - **Fréquence** : trimestrielle, ou selon les besoins du pays
-- **Contrôle qualité** : rappels, supervision, validation des données
+- **Contrôle qualité** : contre-appels, supervision des enquêteurs, validation des données
 
 ### Validité des enquêtes téléphoniques
 
@@ -70,9 +70,9 @@ Les enquêtes téléphoniques ont été validées par rapport aux enquêtes en p
 
 ### Structure du questionnaire
 
-Le questionnaire FOSA standard de FASTR est administré au fil de quatre contacts trimestriels avec un panel d'établissements de santé. Il compte dix modules de base : trois sont collectés chaque trimestre, les sept autres une fois par an, lors d'un seul passage. Les questions sont tirées du cadre de mesure des soins de santé primaires de l'OMS (PHCMFI) et harmonisées avec les outils d'évaluation des établissements HHFA, SARA, SPA et SDI. La structure finale du questionnaire et la conception des modules sont adaptées par chaque pays et peuvent différer d'un pays à l'autre.
+Le questionnaire FOSA standard de FASTR est administré au fil de quatre contacts trimestriels avec un panel d'établissements de santé. Il compte dix modules de base : trois sont collectés chaque trimestre, les sept autres une fois par an, lors d'une seule vague. Les questions sont tirées du cadre de mesure des soins de santé primaires de l'OMS (PHCMFI) et harmonisées avec les outils d'évaluation des formations sanitaires HHFA (évaluation harmonisée des formations sanitaires), SARA (disponibilité et capacité opérationnelle des services), SPA (évaluation de la prestation des services) et SDI (indicateurs de prestation de services). La structure finale du questionnaire et la conception des modules sont adaptées par chaque pays et peuvent différer d'un pays à l'autre.
 
-| Passage 1 | Passage 2 | Passage 3 | Passage 4 |
+| Vague 1 | Vague 2 | Vague 3 | Vague 4 |
 |-----------|-----------|-----------|-----------|
 | Caractéristiques de l'établissement | Caractéristiques de l'établissement\* | Caractéristiques de l'établissement\* | Caractéristiques de l'établissement\* |
 | Chocs et résilience | Chocs et résilience | Chocs et résilience | Chocs et résilience |
@@ -81,7 +81,7 @@ Le questionnaire FOSA standard de FASTR est administré au fil de quatre contact
 | Disponibilité des services | Financement | Processus d'amélioration de la qualité | Personnel et effectifs |
 | | Engagement communautaire | | Leadership et coordination |
 
-\* Posé uniquement aux établissements de remplacement. Des questions propres au contexte local sont ajoutées lors de l'adaptation du questionnaire.
+\* Posé uniquement aux établissements entrés dans le panel en remplacement. Des questions propres au contexte local sont ajoutées lors de l'adaptation du questionnaire.
 
 **Modules trimestriels**
 
@@ -109,11 +109,11 @@ Des modules optionnels couvrent la préparation aux urgences, la vaccination (av
 
 Le questionnaire FOSA standard de FASTR est un point de départ à adapter au contexte de chaque pays. Principaux points d'adaptation :
 
-1. **Langue** - Traduction et rétrotraduction
-2. **Terminologie du système de santé** - S'aligner sur les appellations locales
-3. **Priorités d'indicateurs** - Privilégier les services pertinents au niveau national
-4. **Sauts de questions** - Les ajuster selon les types d'établissements et leur pertinence dans le pays
-5. **Modalités de réponse** - Les faire correspondre au contexte local (par exemple les noms des intrants)
+1. **Langue** : traduction et rétrotraduction
+2. **Terminologie du système de santé** : s'aligner sur les appellations locales
+3. **Priorités d'indicateurs** : privilégier les services pertinents au niveau national
+4. **Sauts de questions** : les ajuster selon les types d'établissements et leur pertinence dans le pays
+5. **Modalités de réponse** : les faire correspondre au contexte local (par exemple les noms des intrants)
 
 ### Processus d'adaptation
 
@@ -138,17 +138,17 @@ Intégrer les retours du pré-test et préparer la version finale pour la collec
 
 ### Relier les réponses à l'enquête aux données du SNIS
 
-Une caractéristique clé de l'approche FASTR est la comparaison des réponses à l'enquête téléphonique avec les données de routine du SNIS. Elle comprend la comparaison agrégée des résultats au niveau national ou infranational, ainsi que l'analyse liée des mêmes établissements. Ces analyses permettent :
+Une caractéristique clé de l'approche FASTR est la comparaison des réponses à l'enquête téléphonique avec les données de routine du SNIS. Elle comprend la comparaison agrégée des résultats au niveau national ou infranational, ainsi que l'analyse croisée, établissement par établissement. Ces analyses permettent :
 
-1. **La validation** - Vérifier si la disponibilité des services déclarée dans l'enquête correspond aux schémas de rapportage du SNIS
-2. **La contextualisation** - Comprendre les raisons possibles pour lesquelles les données de routine présentent certains schémas
-3. **La triangulation** - Comparer plusieurs sources de données pour les mêmes établissements afin d'obtenir une image plus complète
+1. **La validation** : vérifier si la disponibilité des services déclarée dans l'enquête correspond aux données rapportées dans le SNIS
+2. **La contextualisation** : comprendre pourquoi les données de routine évoluent de telle ou telle façon
+3. **La triangulation** : comparer plusieurs sources de données pour les mêmes établissements afin d'obtenir une image plus complète
 
-### Cas d'usage de l'analyse liée
+### Exemples d'utilisation de l'analyse croisée
 
 - **Établissements qui ne rapportent pas** : l'enquête confirme si l'établissement est fermé ou s'il ne rapporte simplement pas
-- **Variations des volumes de services** : l'enquête montre comment les variations des volumes de services se rapportent à des facteurs de prestation tels que la disponibilité des équipements, les ruptures de stock de médicaments ou le personnel
-- **Interprétation de la qualité** : les données de l'enquête éclairent les alertes de qualité des données de routine
+- **Variations des volumes de services** : l'enquête montre comment les variations des volumes de services sont liées à des facteurs de prestation tels que la disponibilité des équipements, les ruptures de stock de médicaments ou le personnel
+- **Interprétation de la qualité** : les données de l'enquête aident à interpréter les alertes sur la qualité des données de routine
 
 ---
 
@@ -174,7 +174,7 @@ Un indicateur FOSA est défini une seule fois, puis calculé pour chaque établi
 
 - **Code de l'indicateur** : une formule portant sur les variables de la vague, qui donne la valeur de chaque établissement, soit oui/non (indicateur **binaire**), soit un nombre (indicateur **numérique**). Par exemple, `inf_19 == 1` vaut oui lorsque le code de réponse est 1.
 - **Code filtre** (facultatif) : une formule oui/non qui détermine quels établissements sont pris en compte. Une condition comme « parmi les établissements qui disposent d'un véhicule » se met dans le filtre ; c'est donc lui qui définit le dénominateur.
-- **Agrégation** : **moyenne** ou **somme**. Un indicateur binaire agrégé par la moyenne donne le pourcentage d'établissements où la condition est remplie. Un indicateur numérique donne la moyenne par établissement avec la moyenne, et le total sur l'ensemble des établissements avec la somme.
+- **Agrégation** : **moyenne** ou **somme**. Un indicateur binaire agrégé par la moyenne donne le pourcentage d'établissements où la condition est remplie. Pour un indicateur numérique, la moyenne donne la valeur moyenne par établissement, et la somme donne le total pour l'ensemble des établissements.
 - **Catégorie, sous-catégorie et catégories de service**, qui organisent la liste des indicateurs et les graphiques.
 - **Groupe de variantes** (facultatif) : la ventilation d'un indicateur par élément, chaque élément ayant son propre code, par exemple un vaccin administré en stratégie fixe ou en stratégie mobile.
 
@@ -202,14 +202,14 @@ Un indicateur peut n'avoir aucune valeur pour une vague, le plus souvent parce q
 - **Observées** : uniquement les vagues où l'indicateur a été mesuré.
 - **Avec valeurs reportées** : une vague où l'indicateur n'a aucune valeur est complétée avec les valeurs des établissements de la vague mesurée précédente, ou de la vague mesurée suivante lorsque le manque se situe avant la première. Les vagues suivent l'ordre défini sur la page **Points temporels**. La vague complétée reproduit exactement les résultats de la vague source et indique de quelle vague elle provient.
 
-Le report des valeurs comble un manque dans une série ; ce ne sont pas de nouvelles données. Les figures qui utilisent des valeurs reportées doivent le signaler.
+Le report des valeurs comble un manque dans une série ; il ne s'agit pas de nouvelles données. Les figures qui utilisent des valeurs reportées doivent le signaler.
 
 ### Résultats produits
 
 | Résultat | Ce qu'il montre |
 |---|---|
-| **Indicateurs HFA** (observées, et avec valeurs reportées) | Chaque indicateur par vague et par zone, en pourcentage, en moyenne ou en total selon son type et son agrégation |
-| **Indicateurs HFA par élément de variante** (observées, et avec valeurs reportées) | Les indicateurs qui ont un groupe de variantes, ventilés par élément |
+| **Indicateurs HFA** (valeurs observées et valeurs reportées) | Chaque indicateur par vague et par zone, en pourcentage, en moyenne ou en total selon son type et son agrégation |
+| **Indicateurs HFA par élément de variante** (valeurs observées et valeurs reportées) | Les indicateurs qui ont un groupe de variantes, ventilés par élément |
 | **Taux de « Ne sait pas » HFA** | Part des établissements qui ont répondu « ne sait pas », parmi ceux auxquels la question s'appliquait |
 | **Taux de données manquantes HFA** | Part des établissements sans réponse, parmi ceux auxquels la question s'appliquait |
 
@@ -230,10 +230,10 @@ Les taux de « ne sait pas » et de données manquantes servent à contrôler la
 
 Les résultats de l'enquête doivent servir à :
 
-1. **Interpréter les données de routine** - Expliquer les schémas observés dans les données du SNIS
-2. **Évaluer la capacité opérationnelle des établissements** - Repérer les zones où elle est faible pour y répondre concrètement
-3. **Gérer la chaîne d'approvisionnement** - Suivre les ruptures de stock
-4. **Renforcer le système de santé** - Orienter les améliorations plus larges du système
+1. **Interpréter les données de routine** : expliquer les tendances observées dans les données du SNIS
+2. **Évaluer la capacité opérationnelle des établissements** : repérer les zones où elle est faible pour y répondre concrètement
+3. **Gérer la chaîne d'approvisionnement** : suivre les ruptures de stock
+4. **Renforcer le système de santé** : orienter les améliorations plus larges du système
 
 ---
 
@@ -250,7 +250,7 @@ Les résultats de l'enquête doivent servir à :
 
 ## Les enquêtes FOSA dans les pays du GFF
 
-Des enquêtes téléphoniques rapides auprès des formations sanitaires sont menées dans **20 pays partenaires du GFF**. Chaque pays fixe leur durée, leur fréquence et leur contenu.
+Des enquêtes téléphoniques rapides auprès des formations sanitaires sont menées dans **20 pays partenaires du GFF**. Chaque pays en fixe la durée, la fréquence et le contenu.
 
 <div class="columns-3">
 
@@ -266,7 +266,7 @@ Afghanistan, Cameroun, Éthiopie, Ghana, Mauritanie, RCA, RDC, Tchad, Zambie, Zi
 <div>
 
 ### En cours
-*Cycles 1–4 · 9 pays*
+*Vagues 1–4 · 9 pays*
 
 Bangladesh, Guinée, Madagascar, Mali, Nigéria, Sénégal, Sierra Leone, Somalie, Tadjikistan
 
@@ -293,11 +293,11 @@ Burkina Faso
 
 <div>
 
-Nous concevons et mettons en œuvre des **enquêtes téléphoniques trimestrielles** auprès des formations sanitaires primaires.
+Nous concevons et mettons en œuvre des **enquêtes téléphoniques trimestrielles** auprès des formations sanitaires de soins primaires.
 
 Ces enquêtes produisent des analyses régulières de la performance, de la disponibilité et de la capacité opérationnelle des services — centrées sur les indicateurs prioritaires liés au plan stratégique SRMNIA-N.
 
-Les résultats informent la prise de décisions et les actions concrètes pour renforcer le système de santé.
+Les résultats éclairent les décisions et orientent les actions concrètes pour renforcer le système de santé.
 
 </div>
 
@@ -313,14 +313,14 @@ Les résultats informent la prise de décisions et les actions concrètes pour r
 <!-- SLIDE:m8_1 -->
 ## Pourquoi des enquêtes rapides auprès des formations sanitaires ?
 
-Les données SNIS de routine mesurent le *volume* des services délivrés, mais n'expliquent pas *pourquoi* un chiffre a bougé. Les **enquêtes FOSA** (Formations Sanitaires) — enquêtes téléphoniques à cycle rapide auprès d'un panel d'établissements de soins primaires — comblent cet écart. Elles permettent aux pays de :
+Les données SNIS de routine mesurent le *volume* des services fournis, mais n'expliquent pas *pourquoi* un chiffre a bougé. Les **enquêtes FOSA** (formations sanitaires) — enquêtes téléphoniques à cycle rapide auprès d'un panel d'établissements de soins primaires — comblent cet écart. Elles permettent aux pays de :
 
 - **Évaluer en continu la capacité opérationnelle** des soins primaires et repérer les obstacles à des soins de qualité, avec des boucles de rétroaction vers les actions de renforcement à chaque niveau
-- **Suivre la mise en œuvre des réformes** au fil de l'eau, avec les éléments nécessaires pour corriger le cap ou passer à l'échelle
+- **Suivre la mise en œuvre des réformes** au fil de l'eau, avec les éléments nécessaires pour corriger le tir ou étendre la mise en œuvre
 - **Saisir les effets des chocs** — épidémies, catastrophes naturelles, violences — et mesurer la résilience du système en quasi-temps réel
 - **Suivre la performance du système de santé** dans le temps
 
-> Les enquêtes téléphoniques complètent les données SNIS avec l'information sur la capacité opérationnelle et le contexte que le rapportage de routine ne capte pas.
+> Les enquêtes téléphoniques complètent les données du SNIS par des informations sur la capacité opérationnelle et le contexte, que le rapportage de routine ne fournit pas.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1a -->
@@ -331,21 +331,21 @@ Analyse de la performance et de la capacité opérationnelle des établissements
 
 | Composante | Détails |
 |-----------|---------|
-| **Mode + Durée** | Enquête téléphonique de 30 à 45 min |
+| **Mode et durée** | Enquête téléphonique de 30 à 45 min |
 | **Fréquence** | Collecte sur 4 contacts trimestriels par an |
-| **Cible** | Panel représentatif de 350 SSP avec remplacement partiel annuel |
+| **Cible** | Panel représentatif de 350 formations sanitaires de soins primaires, renouvelé en partie chaque année |
 | **Échantillonnage** | Représentativité au niveau national |
 | **Mise en œuvre** | Gouvernement, partenaire académique/technique ou cabinet d'enquête selon le contexte et la source de financement |
-| **Adaptation rapide** | Revue trimestrielle des sujets prioritaires et des questions émergentes sur les systèmes de santé pour adapter d'un cycle à l'autre |
+| **Adaptation rapide** | Revue trimestrielle des sujets prioritaires et des questions émergentes sur les systèmes de santé pour adapter le questionnaire d'une vague à l'autre |
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1b -->
 <!-- _class: compact -->
 ## Contenu adaptatif de l'enquête axé sur la SRMNIA-N
 
-Le questionnaire standard est administré au fil de quatre contacts trimestriels avec le panel : trois modules passent chaque trimestre, les sept autres une fois par an.
+Le questionnaire standard est administré au fil de quatre contacts trimestriels avec le panel : trois modules sont posés chaque trimestre, les sept autres une fois par an.
 
-| Passage 1 | Passage 2 | Passage 3 | Passage 4 |
+| Vague 1 | Vague 2 | Vague 3 | Vague 4 |
 |-----------|-----------|-----------|-----------|
 | Caractéristiques de l'établissement | Caractéristiques de l'établissement* | Caractéristiques de l'établissement* | Caractéristiques de l'établissement* |
 | Chocs et résilience | Chocs et résilience | Chocs et résilience | Chocs et résilience |
@@ -354,7 +354,7 @@ Le questionnaire standard est administré au fil de quatre contacts trimestriels
 | Disponibilité des services | Financement | Processus d'amélioration de la qualité | Personnel et effectifs |
 | | Engagement communautaire | | Leadership et coordination |
 
-\* Posé uniquement aux établissements de remplacement. Des questions propres au contexte local sont ajoutées lors de l'adaptation.
+\* Posé uniquement aux établissements entrés dans le panel en remplacement. Des questions propres au contexte local sont ajoutées lors de l'adaptation.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1c -->
@@ -362,7 +362,7 @@ Le questionnaire standard est administré au fil de quatre contacts trimestriels
 
 ## Structure de l'enquête — 10 modules
 
-Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outils HHFA, SARA, SPA et SDI d'évaluation des formations. Le résultat est un instrument modulaire que les pays adaptent à leur contexte.
+Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outils HHFA, SARA, SPA et SDI d'évaluation des formations sanitaires. Le résultat est un instrument modulaire que les pays adaptent à leur contexte.
 
 <div class="panel-layout">
 
@@ -381,7 +381,7 @@ Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outi
 - Personnel et effectifs
 - Leadership et coordination
 
-*Les modules sans mention passent une fois par an.*
+*Les autres modules sont posés une fois par an.*
 
 </div>
 
@@ -390,30 +390,30 @@ Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outi
 ### Ce que l'outil apporte
 
 - Aperçu actualisé des performances des soins de santé primaires
-- Capacité opérationnelle des formations primaires
+- Capacité opérationnelle des formations sanitaires de soins primaires
 - Lacunes principales dans la prestation des services
 - Effet des chocs externes ou des réformes sur les services
-- Fréquence et pertinence supérieures aux enquêtes traditionnelles en établissement
+- Plus fréquent et plus utile aux décideurs que les enquêtes classiques en formation sanitaire
 
-*Modules optionnels disponibles : préparation et réponse aux urgences, vaccination (avec Gavi), capacité opérationnelle CPN, capacité opérationnelle accouchements/SONUB.*
-
-</div>
+*Modules optionnels disponibles : préparation et réponse aux urgences, vaccination (avec Gavi), capacité opérationnelle CPN, capacité opérationnelle accouchements/SONU.*
 
 </div>
 
-> L'instrument est **100 % adaptable** par les pays — les modules peuvent être ajoutés, retirés ou séquencés selon les priorités locales.
+</div>
+
+> L'instrument est **100 % adaptable** par les pays — les modules peuvent être ajoutés, retirés ou programmés à d'autres trimestres selon les priorités locales.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_2 -->
 ## Peut-on faire confiance à une enquête par téléphone ?
 
-Une question légitime — une enquête menée par téléphone est-elle aussi fiable qu'une visite en présentiel ? Les données montrent que les deux sont concordantes.
+Une question légitime — une enquête menée par téléphone est-elle aussi fiable qu'une visite sur place ? Les données montrent que les deux donnent des résultats concordants.
 
-**Comparaison au Ghana (n = 63 établissements) :** aucune différence significative des scores moyens entre l'enquête téléphonique et l'enquête en présentiel.
+**Comparaison au Ghana (n = 63 établissements) :** aucune différence significative des scores moyens entre l'enquête téléphonique et l'enquête sur place.
 
-Les vérifications au niveau des items vont dans le même sens — par exemple, les effectifs moyens de personnel ne présentent aucune différence significative entre l'enquête téléphonique et les visites en présentiel.
+Les vérifications question par question vont dans le même sens — par exemple, les effectifs moyens de personnel ne présentent aucune différence significative entre l'enquête téléphonique et les visites sur place.
 
-La plupart des items donnent de bons résultats par téléphone. Quelques items liés aux approvisionnements et aux infrastructures se vérifient mieux en présentiel, et les pays peuvent les signaler pour une visite de suivi.
+La plupart des questions donnent de bons résultats par téléphone. Quelques questions sur les intrants et les infrastructures se vérifient mieux sur place, et les pays peuvent les signaler pour une visite de suivi.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_3 -->
@@ -421,7 +421,7 @@ La plupart des items donnent de bons résultats par téléphone. Quelques items 
 
 ## Pourquoi intégrer SNIS et enquêtes FOSA ?
 
-Aucune des deux sources ne répond seule à la question. Le SNIS dit quels services ont été délivrés. Les enquêtes FOSA disent quels services *pouvaient* l'être. Lus ensemble, ils expliquent pourquoi un chiffre a bougé et où agir.
+Aucune des deux sources ne répond seule à la question. Le SNIS dit quels services ont été fournis. Les enquêtes FOSA disent quels services *pouvaient* l'être. Lus ensemble, ils expliquent pourquoi un chiffre a bougé et où agir.
 
 <div class="panel-layout">
 
@@ -430,9 +430,9 @@ Aucune des deux sources ne répond seule à la question. Le SNIS dit quels servi
 ### SNIS — DHIS2
 *Données de routine, mensuelles*
 
-- Mesure le **volume** : visites, doses, accouchements.
-- Détecte les changements de prestation à mesure qu'ils surviennent.
-- N'explique **pas** pourquoi un changement s'est produit.
+- Mesure le **volume** : visites, doses, accouchements
+- Détecte les changements de prestation à mesure qu'ils surviennent
+- N'explique **pas** pourquoi un changement s'est produit
 
 </div>
 
@@ -441,21 +441,21 @@ Aucune des deux sources ne répond seule à la question. Le SNIS dit quels servi
 ### Enquête FOSA — enquête téléphonique
 *Trimestrielle*
 
-- Mesure la **préparation** : personnel, intrants, infrastructure.
-- Détecte les manques côté offre, formation par formation.
-- Ne mesure **pas** si le manque a affecté la prestation.
+- Mesure la **capacité opérationnelle** : personnel, intrants, infrastructures
+- Détecte les manques côté offre, établissement par établissement
+- Ne mesure **pas** si le manque a affecté la prestation
 
 </div>
 
 </div>
 
-> **Exemple concret.** Une baisse de 20 % des CPN1 dans une région (SNIS) combinée à 60 % des formations de cette région signalant des ruptures d'intrants de CPN (enquête FOSA) ⇒ baisse liée à l'offre. Aucun des deux chiffres seul ne soutient cette conclusion.
+> **Exemple concret.** Dans une région, les CPN1 baissent de 20 % (SNIS) et 60 % des formations sanitaires signalent des ruptures d'intrants de CPN (enquête FOSA) : la baisse est liée à l'offre. Aucun des deux chiffres ne permet à lui seul cette conclusion.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_3a -->
 ## Un exemple de triangulation — mortalité maternelle institutionnelle
 
-Pour répondre à *« la mortalité maternelle est-elle susceptible de s'améliorer ? »*, les données du SNIS et des FOSA doivent être triangulées avec d'autres sources. Aucune source seule ne suffit.
+Pour répondre à *« la mortalité maternelle est-elle susceptible de s'améliorer ? »*, les données du SNIS et des enquêtes FOSA doivent être triangulées avec d'autres sources. Aucune source seule ne suffit.
 
 <div class="columns">
 
@@ -471,7 +471,7 @@ Pour répondre à *« la mortalité maternelle est-elle susceptible de s'amélio
 
 ### Sources de triangulation
 
-- **SRDMP** — surveillance et réponse aux décès maternels
+- **SDMPR** — surveillance des décès maternels et périnatals et riposte
 - **DHIS2** — données SNIS de routine
 - **Enquêtes ménages** — EDS ou équivalent
 
@@ -487,13 +487,13 @@ Pour répondre à *« la mortalité maternelle est-elle susceptible de s'amélio
 
 ## Ce que le DHIS2 seul permet de mesurer
 
-Le SNIS de routine répond déjà à deux questions essentielles : *La couverture des accouchements institutionnels évolue-t-elle en hausse ou en baisse ? Y a-t-il des hausses significatives au fil du temps ?* Pour le *pourquoi*, il faut une source complémentaire.
+Le SNIS de routine répond déjà à deux questions essentielles : *la couverture des accouchements institutionnels est-elle à la hausse ou à la baisse ? Y a-t-il des hausses significatives au fil du temps ?* Pour le *pourquoi*, il faut une source complémentaire.
 
-| | SORTIE | RÉSULTAT | IMPACT |
+| | PRODUIT | RÉSULTAT | IMPACT |
 |---|--------|----------|--------|
 | **Indicateur** | **Nombre d'accouchements en établissement** | **% d'accouchements en établissement** | **Mortalité maternelle institutionnelle** |
 | **Analyse** | Analyse de l'utilisation des services | Estimation de couverture | Triangulation multi-sources |
-| **Sources** | DHIS2 (trimestriel) | DHIS2 + enquêtes ménages | SRDMP · DHIS2 · EDS |
+| **Sources** | DHIS2 (trimestriel) | DHIS2 + enquêtes ménages | SDMPR · DHIS2 · EDS |
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_3c -->
@@ -501,15 +501,15 @@ Le SNIS de routine répond déjà à deux questions essentielles : *La couvertur
 
 ## La chaîne complète des résultats avec les enquêtes FOSA
 
-L'ajout des données d'enquêtes FOSA boucle la chaîne — on peut désormais répondre au *pourquoi* d'un mouvement dans la prestation de services.
+L'ajout des données d'enquêtes FOSA boucle la chaîne — on peut désormais expliquer *pourquoi* la prestation de services a évolué.
 
-| | ENTRÉE | SORTIE | RÉSULTAT | IMPACT |
+| | INTRANT | PRODUIT | RÉSULTAT | IMPACT |
 |---|-------|--------|----------|--------|
-| **Indicateur** | **Capacité opérationnelle SONUB** | **Nombre d'accouchements en établissement** | **Couverture des accouchements institutionnels** | **Mortalité maternelle institutionnelle** |
+| **Indicateur** | **Capacité opérationnelle SONU** | **Nombre d'accouchements en établissement** | **Couverture des accouchements institutionnels** | **Mortalité maternelle institutionnelle** |
 | **Ce qui est mesuré** | Médicaments, personnel qualifié, équipement | Analyse de l'utilisation des services | Estimation de couverture | Triangulation multi-sources |
-| **Source** | *Enquête téléphonique rapide (trimestrielle)* | *DHIS2 (trimestriel)* | *DHIS2 + enquêtes ménages (EDS)* | *SRDMP · DHIS2 · EDS* |
+| **Source** | *Enquête téléphonique rapide (trimestrielle)* | *DHIS2 (trimestriel)* | *DHIS2 + enquêtes ménages (EDS)* | *SDMPR · DHIS2 · EDS* |
 
-> Les formations sanitaires sont-elles **« prêtes »** à fournir des soins SONUB de qualité ? Cette question est désormais au début de la chaîne, plus à la fin.
+> Les formations sanitaires sont-elles **« prêtes »** à fournir des soins SONU de qualité ? Cette question se pose désormais au début de la chaîne, et non plus à la fin.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_4 -->
@@ -517,7 +517,7 @@ L'ajout des données d'enquêtes FOSA boucle la chaîne — on peut désormais r
 
 ![Des fichiers d'enquête aux résultats w:1180](../resources/diagrams_fr/hfa_platform_flow.svg)
 
-Chaque vague d'enquête passe par les mêmes cinq étapes. Les étapes de paramétrage demandent l'autorisation **Configurer les données** ; toute personne qui a accès à la plateforme peut explorer les résultats.
+Chaque vague d'enquête passe par les mêmes cinq étapes. Les étapes de paramétrage demandent la permission **Configurer les données** ; toute personne qui a accès à la plateforme peut explorer les résultats.
 
 <!--
 PRESENTER NOTES:
@@ -534,7 +534,7 @@ PRESENTER NOTES:
 Chaque vague de l'enquête téléphonique est enregistrée comme un **point temporel** : un libellé, par exemple « Vague 3 », et un mois.
 
 - Une vague s'importe à partir de deux fichiers : le **fichier de données**, avec une ligne par établissement, et le **questionnaire XLSForm** qui l'a produit
-- L'importation crée et met à jour la liste des établissements FOSA : unités administratives, type d'établissement, propriété
+- L'importation crée et met à jour la liste des établissements FOSA : unités administratives, type d'établissement, statut (public, privé, confessionnel)
 - Importer à nouveau une vague remplace les données de cette vague, sans toucher aux autres
 - Les **pondérations d'échantillonnage** se téléversent pour chaque vague, après les données
 
@@ -604,7 +604,7 @@ PRESENTER NOTES:
 - L'IA travaille à partir d'une norme écrite pour les indicateurs FOSA : justes, complets, cohérents et rigoureux avec les codes spéciaux.
 - Tout enregistrement manuel, ou une nouvelle importation pour la vague concernée, ramène l'indicateur à l'état « Vérification par l'IA requise ».
 - L'IA demande avant de supprimer quoi que ce soit. La personne qui marque un indicateur comme vérifié en est responsable.
-- Fiche : 08 Revoir les indicateurs avec l'assistant IA.
+- Fiche : 08 Vérifier les indicateurs avec l'assistant IA.
 -->
 <!-- /SLIDE -->
 
@@ -615,7 +615,7 @@ Le module FOSA s'exécute lorsqu'un paquet de résultats est généré avec des 
 
 | Paramètre | Par défaut | Effet |
 |---|---|---|
-| **Utiliser les pondérations de l'échantillon pour les calculs** | Désactivé | Désactivé, tous les établissements comptent de la même façon, même si des pondérations ont été téléversées |
+| **Utiliser les pondérations de l'échantillon pour les calculs** | Désactivé | S'il est désactivé, tous les établissements comptent de la même façon, même si des pondérations ont été téléversées |
 | **Comment traiter les réponses « Ne sait pas » (-99) dans les indicateurs binaires** | Traitées comme manquantes | L'établissement est exclu de l'indicateur |
 | **Arrêter le script si un indicateur échoue** | Désactivé | Les indicateurs dont le code ne peut pas s'exécuter sont ignorés ; les autres sont calculés |
 
@@ -667,6 +667,6 @@ Les mêmes résultats servent à faire des graphiques, des tableaux avec le nomb
 PRESENTER NOTES:
 - Pour ventiler par type d'établissement, il faut activer **Types d'établissements** dans la configuration FOSA, puis générer un nouveau paquet.
 - Avant de présenter une figure : pondérations activées ou non, nombre d'établissements par valeur, valeurs reportées, taux de « ne sait pas ».
-- Fiches : 10 Explorer les résultats FOSA, 11 Faire un graphique ou un tableau FOSA, 12 Lire les résultats FOSA avec prudence.
+- Fiches : 10 Explorer les résultats FOSA, 11 Créer un graphique ou un tableau FOSA, 12 Lire les résultats FOSA avec prudence.
 -->
 <!-- /SLIDE -->

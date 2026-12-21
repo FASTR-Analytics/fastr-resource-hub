@@ -64,7 +64,7 @@ On part rarement d'une liste vide. Il y a deux façons de charger des indicateur
 - **Importer les indicateurs par défaut** charge le jeu FASTR standard, environ 475 indicateurs écrits pour le questionnaire standard. Utilisez-le quand votre enquête suit de près le questionnaire standard.
 - **⋮ → Importer Excel** charge un fichier pays : un classeur Excel préparé pour votre enquête, par exemple par l'équipe d'analyse.
 
-Les deux vous demandent de choisir **Ajouter aux existants**, qui n'ajoute que les indicateurs pas encore présents, ou **Remplacer tous les existants**, qui supprime d'abord le jeu actuel. Pour un remplacement, vous devez saisir la phrase affichée avant que **Importer** fonctionne. Cliquez d'abord sur **Télécharger** pour garder une copie du jeu actuel. Les graphiques déjà construits sur les anciens indicateurs peuvent ne plus fonctionner après un remplacement. <!-- TO CONFIRM: whether a replace with the same indicator ids keeps existing visualizations working, or always breaks them -->
+Les deux vous demandent de choisir **Ajouter aux existants**, qui n'ajoute que les indicateurs pas encore présents, ou **Remplacer tous les existants**, qui supprime d'abord le jeu actuel. Pour un remplacement, vous devez saisir la phrase affichée pour que le bouton **Importer** devienne actif. Cliquez d'abord sur **Télécharger** pour garder une copie du jeu actuel. Les graphiques déjà construits sur les anciens indicateurs peuvent ne plus fonctionner après un remplacement. <!-- TO CONFIRM: whether a replace with the same indicator ids keeps existing visualizations working, or always breaks them -->
 
 Quand un fichier Excel n'a qu'une colonne de code mais que vous avez plusieurs vagues, l'importation affiche une étape sur les points temporels. Choisissez **Appliquer aux N points temporels** (N est votre nombre de vagues) pour donner le même code à toutes les vagues. Sinon, associez chaque colonne du fichier à une vague.
 
@@ -82,11 +82,11 @@ La plateforme vérifie le code de chaque indicateur par rapport aux variables d'
 
 **Statut** compte les vagues, par exemple « 2 prêt, 1 erreur ». Un tiret signifie que l'indicateur n'a de code dans aucune vague.
 
-- **erreur** : le code ne peut pas être lu (une parenthèse manquante, un mot mal orthographié), ou il cite une variable qui n'existe pas dans cette vague. Une variable écrite avec les mauvaises majuscules ou minuscules compte aussi comme absente.
+- **erreur** : le code ne peut pas être lu (une parenthèse manquante, un mot mal orthographié), ou il fait appel à une variable qui n'existe pas dans cette vague. Une variable écrite avec les mauvaises majuscules ou minuscules compte aussi comme absente.
 - **type incohérent** : le résultat ne correspond pas au **Type** de l'indicateur. Un indicateur oui/non dont le code donne un nombre, ou un indicateur numérique dont le code donne oui/non.
 - **prêt** : aucun problème trouvé.
 
-**Cohérent** indique **Non** quand le code diffère d'une vague à l'autre. C'est juste quand la question a changé entre les vagues, et c'est une erreur sinon.
+**Cohérent** indique **Non** quand le code diffère d'une vague à l'autre. C'est normal si la question a changé entre les vagues ; sinon, c'est une erreur.
 
 Cliquez sur l'icône de filtre dans l'en-tête d'une colonne pour n'afficher que les indicateurs en erreur, ou seulement ceux qui ne sont pas cohérents.
 
@@ -123,7 +123,7 @@ Capture d'écran : fenêtre Vérifier les variables inutilisées, variables regr
 
 <h2 class="step-h"><span class="step-n">6</span><span>Garder le jeu en ordre</span></h2>
 
-Tant que vous ne triez pas sur une colonne, la liste suit l'ordre du jeu : l'ordre dans lequel l'analyse lit les indicateurs, et l'ordre dans lequel ils apparaissent dans les résultats. Un nouvel indicateur se place à la fin. Il n'y a pas de bouton pour déplacer les indicateurs. Pour changer l'ordre, demandez-le à l'assistant IA dans le chat, par exemple « regroupe les indicateurs de chaque catégorie, dans l'ordre de l'onglet Catégories ». La fiche sur la revue par l'IA en parle.
+Tant que la liste n'est triée sur aucune colonne, la liste suit l'ordre du jeu : l'ordre dans lequel l'analyse lit les indicateurs, et l'ordre dans lequel ils apparaissent dans les résultats. Un nouvel indicateur se place à la fin. Il n'y a pas de bouton pour déplacer les indicateurs. Pour changer l'ordre, demandez-le à l'assistant IA dans le chat, par exemple « regroupe les indicateurs de chaque catégorie, dans l'ordre de l'onglet Catégories ». La fiche sur la revue par l'IA en parle.
 
 ---
 

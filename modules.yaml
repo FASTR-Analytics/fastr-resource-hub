@@ -305,7 +305,7 @@ modules:
   name:
     en: Survey & HFA
     fr: Enquêtes et FOSA
-    pt: Inquérito e EES
+    pt: Inquéritos e HFA
   ai_context:
     description: Integration of survey data and health facility assessments with routine
       data.

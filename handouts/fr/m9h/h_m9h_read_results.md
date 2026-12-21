@@ -24,7 +24,7 @@ footer: "FASTR · Les enquêtes FOSA dans la plateforme"
 
 <p class="sb-label">Pourquoi c'est important</p>
 
-Un chiffre FOSA a l'air simple : « 62 % des établissements ont une source d'eau améliorée ». Derrière, il y a des choix : quels établissements comptent, comment ils sont pondérés, et de quelle vague vient vraiment la valeur. Vérifiez-les avant de présenter un chiffre, pour que le public le lise comme l'enquête le permet.
+Un chiffre FOSA a l'air simple : « 62 % des établissements ont une source d'eau améliorée ». Derrière, il y a des choix : quels établissements comptent, comment ils sont pondérés, et de quelle vague vient vraiment la valeur. Vérifiez-les avant de présenter un chiffre, pour que le public ne lui fasse pas dire plus que ce que l'enquête permet.
 
 </aside>
 <div class="p1-main">
@@ -35,18 +35,18 @@ Faire sept vérifications sur un tableau FOSA, puis remplir la liste de contrôl
 
 <h2 class="step-h"><span class="step-n">1</span><span>Savoir ce que représente le chiffre</span></h2>
 
-Chaque indicateur FOSA a un **type** et une **agrégation**, qui décident ensemble de ce que signifie sa valeur :
+Chaque indicateur FOSA a un **type** et une **agrégation**, qui déterminent ensemble ce que signifie sa valeur :
 
 | Type | Agrégation | La valeur est |
 |---|---|---|
 | Oui/non | Moyenne | % des établissements où la condition est remplie (le cas le plus courant) |
-| Oui/non | Total | Nombre d'établissements où elle est remplie |
+| Oui/non | Somme | Nombre d'établissements où elle est remplie |
 | Nombre | Moyenne | Moyenne par établissement, par exemple le nombre moyen d'infirmiers |
-| Nombre | Total | Somme sur tous les établissements |
+| Nombre | Somme | Total sur l'ensemble des établissements |
 
 Un indicateur oui/non ne compte que les établissements que son filtre retient. « Véhicule avec carburant et chauffeur » peut être calculé parmi les établissements qui ont un véhicule, et non parmi tous les établissements. Lisez le libellé long de l'indicateur : il doit le dire.
 
-Pour voir le type, l'agrégation et le filtre d'un indicateur, ouvrez **Données** › **Indicateurs** sous FOSA (il faut l'autorisation **Voir les données**), ou demandez à l'assistant IA.
+Pour voir le type, l'agrégation et le filtre d'un indicateur, ouvrez **Données** › **Indicateurs** sous FOSA (il faut la permission **Voir les données**), ou demandez à l'assistant IA.
 
 </div>
 </div>
@@ -73,7 +73,7 @@ Trois choses à savoir en plus :
 
 <h2 class="step-h"><span class="step-n">3</span><span>Regarder la taille de l'échantillon</span></h2>
 
-Activez **Afficher les tailles d'échantillon dans les en-têtes de colonnes** (sur l'onglet **Présentation**). Une colonne avec peu d'établissements, comme un seul district ou un seul type d'établissement, donne une valeur fragile : un ou deux établissements de plus ou de moins peuvent beaucoup la changer. Dites-le, ou montrez un niveau administratif plus élevé. <!-- TO CONFIRM: a minimum number of facilities below which the analysis team advises not to show a value (many survey programs use 25) -->
+Activez **Afficher les tailles d'échantillon dans les en-têtes de colonnes** (sur l'onglet **Présentation**). Une colonne avec peu d'établissements, comme un seul district ou un seul type d'établissement, donne une valeur peu fiable : un ou deux établissements de plus ou de moins peuvent beaucoup la changer. Dites-le, ou montrez un niveau administratif plus élevé. <!-- TO CONFIRM: a minimum number of facilities below which the analysis team advises not to show a value (many survey programs use 25) -->
 
 Chaque indicateur a aussi son propre nombre d'établissements : son filtre, les réponses vides et les réponses « ne sait pas » le réduisent tous. L'en-tête montre le nombre de la colonne, pas celui de chaque indicateur. <!-- TO CONFIRM: what the header n counts -->
 
@@ -85,7 +85,7 @@ Chaque indicateur a aussi son propre nombre d'établissements : son filtre, les 
 
 Avec le report des valeurs, une vague où un indicateur n'a pas été mesuré affiche une copie de la vague mesurée la plus proche (la précédente, ou la suivante si le manque est au début). Ces valeurs ne sont **pas de nouvelles données** :
 
-- Une ligne plate entre deux vagues peut seulement signifier que la question n'a pas été posée entre les deux.
+- Une ligne plate entre deux vagues peut simplement vouloir dire que la question n'a pas été posée entre les deux.
 - L'écart entre une vague reportée et la vague d'où elle est copiée est nul par construction. Ne le présentez pas comme « stable ».
 - Les tableaux et les graphiques ne signalent pas encore les valeurs reportées. Ajoutez vous-même une note de bas de page (voir *Créer un graphique ou un tableau FOSA*, étape 8).
 
@@ -100,7 +100,7 @@ Capture d'écran : le même tableau d'Explorer sous Observées et sous Avec vale
 Ouvrez **Taux de « ne sait pas » et de valeurs manquantes** dans Explorer pour les indicateurs que vous comptez montrer.
 
 - **Ne sait pas** : généralement bien en dessous de 10 %. Un taux plus élevé signale une question à laquelle les répondants n'ont pas pu répondre de façon fiable. Par défaut, le module FOSA traite une réponse « ne sait pas » comme manquante : ces établissements sortent donc de l'indicateur.
-- **Manquant** : au-dessus de 20 %, cela suggère un problème dans les sauts du formulaire ou dans le travail de terrain. Si les établissements sans réponse diffèrent des autres, par exemple si les petits établissements ont plus souvent sauté la question, l'indicateur est biaisé.
+- **Manquant** : un taux supérieur à 20 % suggère un problème dans les sauts du formulaire ou dans le travail de terrain. Si les établissements sans réponse diffèrent des autres, par exemple si les petits établissements ont plus souvent sauté la question, l'indicateur est biaisé.
 
 Un taux appartient à l'indicateur, pas à la question : une seule question sans réponse fait monter le taux de tous les indicateurs qui l'utilisent. Une réponse « sans objet » compte actuellement comme « non », sauf si le filtre de l'indicateur exclut ces établissements. <!-- TO CONFIRM: analysis team's decision on whether "not applicable" should count as "no" or leave the facility out of the denominator -->
 
@@ -116,7 +116,7 @@ Chaque vague est une photographie prise à un moment différent, souvent avec un
 - Vérifiez que les établissements ont été tirés de la même façon, et que les deux vagues sont pondérées (ou toutes les deux non pondérées).
 - Vérifiez qu'aucune des deux valeurs n'est reportée (étape 4).
 
-Préférez « était de 54 % à la vague 1 et de 61 % à la vague 3 » à « a augmenté de 7 points », et montrez les vagues en barres séparées plutôt qu'en ligne continue.
+Préférez « était de 54 % à la vague 1 et de 61 % à la vague 3 » à « a augmenté de 7 points de pourcentage », et montrez les vagues en barres séparées plutôt qu'en ligne continue.
 
 <h2 class="step-h"><span class="step-n">7</span><span>Savoir ce que la plateforme ne peut pas encore vous dire</span></h2>
 

@@ -44,7 +44,7 @@ Cada indicador HFA tem um **tipo** e uma **agregação**, e os dois juntos decid
 | Número | Média | Média por unidade, por exemplo o número médio de enfermeiros |
 | Número | Total | Soma de todas as unidades |
 
-Um indicador sim/não só conta as unidades que o seu filtro mantém. "Viatura com combustível e motorista" pode ser contado entre as unidades que têm viatura, e não entre todas as unidades. Leia o rótulo longo do indicador: deve dizê-lo.
+Um indicador sim/não só conta as unidades que o seu filtro mantém. "Veículo com combustível e motorista" pode ser contado entre as unidades que têm veículo, e não entre todas as unidades. Leia a etiqueta longa do indicador: deve dizê-lo.
 
 Para ver o tipo, a agregação e o filtro de um indicador, abra **Dados** › **Indicadores** em HFA (é preciso a permissão **Ver os dados**), ou pergunte ao assistente de IA.
 
@@ -57,7 +57,7 @@ Para ver o tipo, a agregação e o filtro de um indicador, abra **Dados** › **
 
 <h2 class="step-h"><span class="step-n">2</span><span>Verificar se os resultados são ponderados</span></h2>
 
-As **ponderações de amostragem** corrigem o facto de as unidades terem sido sorteadas com probabilidades diferentes, por exemplo quando se sortearam mais hospitais do que a sua proporção. Os resultados ponderados representam todas as unidades do país; os resultados não ponderados representam as unidades inquiridas.
+As **ponderações de amostragem** corrigem o facto de as unidades terem sido sorteadas com probabilidades diferentes, por exemplo quando se sortearam mais hospitais do que a sua proporção no país justificaria. Os resultados ponderados representam todas as unidades do país; os resultados não ponderados representam as unidades inquiridas.
 
 As ponderações só são usadas quando a opção do módulo HFA **Utilizar ponderações da amostra para os cálculos** está ativada. **Por predefinição, está desativada.** Para verificar um pacote, abra **Resultados**, clique no pacote, escolha o separador **HFA** e o módulo HFA, e leia **Definições**. A opção altera-se em **Predefinições dos módulos** e só tem efeito no próximo pacote gerado. <!-- TO CONFIRM: the setting may be removed soon, with weights used automatically whenever a round has them; update this step if so -->
 
@@ -87,7 +87,7 @@ Com os valores transportados, uma ronda em que um indicador não foi medido most
 
 - Uma linha plana entre duas rondas pode só querer dizer que a pergunta não foi feita entretanto.
 - A variação entre uma ronda transportada e a ronda de onde foi copiada é zero por construção. Não a apresente como "estável".
-- As tabelas e os gráficos ainda não assinalam os valores transportados. Acrescente você uma nota de rodapé (ver *Criar um gráfico ou uma tabela HFA*, passo 8).
+- As tabelas e os gráficos ainda não assinalam os valores transportados. Acrescente uma nota de rodapé (ver *Criar um gráfico ou uma tabela HFA*, passo 8).
 
 Para encontrar os valores transportados, compare em Explorar a mesma tabela com **Valores** em **Observados** e em **Com valores transportados**. Qualquer célula vazia em **Observados** foi transportada.
 
@@ -120,8 +120,8 @@ Prefira "era 54% na ronda 1 e 61% na ronda 3" a "subiu 7 pontos", e mostre as ro
 
 <h2 class="step-h"><span class="step-n">7</span><span>Saber o que a plataforma ainda não lhe diz</span></h2>
 
-- **Não há intervalos de confiança nem testes de significância.** A plataforma dá apenas uma estimativa pontual, sem margem de erro, por isso não pode dizer se uma diferença entre rondas ou zonas é maior do que o acaso. A coluna do estrato no ficheiro de ponderações é guardada, mas ainda não é usada. Para testar uma diferença, transfira os dados (**Transferir** › **Dados do ficheiro de resultados**) e fale com o estatístico do inquérito. Até lá, escreva "diferença observada", não "significativa".
-- **Não há ligação entre as unidades HFA e as do HMIS.** A lista de unidades HFA é separada da do HMIS, por isso não pode pôr os resultados HFA de uma unidade ao lado dos seus dados de rotina. Compare apenas ao nível da zona, e diga que as unidades podem não ser as mesmas.
+- **Não há intervalos de confiança nem testes de significância.** A plataforma dá apenas uma estimativa pontual, sem margem de erro, por isso não pode dizer se uma diferença entre rondas ou zonas se pode explicar pelo acaso. A coluna do estrato no ficheiro de ponderações é guardada, mas ainda não é usada. Para testar uma diferença, transfira os dados (**Transferir** › **Dados do ficheiro de resultados**) e fale com o estatístico do inquérito. Até lá, escreva "diferença observada", não "significativa".
+- **Não há ligação entre as unidades HFA e as do HMIS.** A lista de unidades HFA é separada da do sistema de informação sanitária (HMIS), por isso não pode pôr os resultados HFA de uma unidade ao lado dos seus dados de rotina. Compare apenas ao nível da zona, e diga que as unidades podem não ser as mesmas.
 
 ---
 

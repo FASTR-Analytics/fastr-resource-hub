@@ -61,7 +61,7 @@ Capture d'écran : onglet Indicateurs avec l'encadré au-dessus du tableau (nomb
 
 Tant qu'un indicateur n'est pas vérifié, un encadré au-dessus du tableau indique combien attendent la vérification par l'IA et combien attendent une vérification humaine. Cliquez sur **Demander à l'IA de vérifier**. L'assistant IA s'ouvre dans une nouvelle conversation et parcourt seul tout le jeu :
 
-- il compare à l'enquête chaque indicateur qui attend la vérification par l'IA, puis le corrige ou le note comme juste ;
+- il compare à l'enquête chaque indicateur qui attend la vérification par l'IA, puis le corrige ou le marque comme correct ;
 - il ajoute des indicateurs pour les questions de l'enquête qu'aucun indicateur n'utilise encore ;
 - il met le jeu en ordre, catégorie par catégorie ;
 - après chaque étape de travail, il dit en une ou deux lignes ce qu'il a modifié.
@@ -110,17 +110,17 @@ Capture d'écran : fenêtre Afficher les modifications, avant à gauche et aprè
 
 <h2 class="step-h"><span class="step-n">4</span><span>Savoir ce qu'il faut examiner de près</span></h2>
 
-C'est votre nom qui figure sur les résultats, pas celui de l'IA. Une **vérification rapide** suffit pour un nouvel élément d'une famille qui reprend exactement ses voisins, par exemple un médicament de plus dans « médicament disponible ». Lisez lentement, questionnaire en main, quand :
+C'est votre nom qui figure sur les résultats, pas celui de l'IA. Une **vérification rapide** suffit pour un nouvel élément d'une famille, construit exactement comme les autres, par exemple un médicament de plus dans « médicament disponible ». Lisez lentement, questionnaire en main, quand :
 
 - le libellé contient « parmi », une période ou une unité, et que le code ou le filtre doit y correspondre ;
 - le code utilise `!=`, un code spécial comme « ne sait pas », ou une échelle d'accord ;
 - l'indicateur diffère des autres de sa famille, ou n'a pas de famille ;
 - le code diffère d'une vague à l'autre ;
-- l'indicateur est un indice, ou fait appel à d'autres indicateurs ;
+- l'indicateur est un indicateur composite, ou fait appel à d'autres indicateurs ;
 - le type et l'agrégation ne sont pas oui/non avec moyenne ;
 - l'IA l'a créé.
 
-Prenez **à examiner de près** comme une demande, pas comme un verdict. L'IA peut aussi manquer un problème et indiquer **vérification rapide**.
+Voyez **à examiner de près** comme une invitation à regarder, pas comme un verdict. L'IA peut aussi manquer un problème et indiquer **vérification rapide**.
 
 <h2 class="step-h"><span class="step-n">5</span><span>Quand Marquer comme vérifié ne fonctionne pas</span></h2>
 
@@ -142,7 +142,7 @@ Vous savez :
 ## Ce qui peut mal se passer
 
 - **Demander à l'IA de vérifier n'apparaît pas.** Aucun indicateur n'attend la vérification par l'IA, ou il n'existe aucun point temporel.
-- **Les compteurs remontent après une importation.** Une nouvelle importation remet à zéro les indicateurs qui ont du code pour cette vague. Relancez la revue par l'IA.
+- **Les compteurs remontent après une importation.** Une nouvelle importation renvoie à l'état **Vérification par l'IA requise** les indicateurs qui ont du code pour cette vague. Relancez la revue par l'IA.
 - **Deux personnes modifient le même indicateur en même temps.** **Marquer comme vérifié** refuse la seconde. Laissez une seule personne par table passer en revue les modifications pendant que les autres suivent avec le questionnaire.
 
 ## Étape suivante

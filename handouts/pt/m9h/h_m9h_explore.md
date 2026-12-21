@@ -21,7 +21,7 @@ footer: "FASTR · HFA na plataforma"
 
 - ☐ Tem sessão iniciada na plataforma
 - ☐ Há um pacote de resultados com resultados HFA pronto (ver *Gerar os resultados HFA*)
-- ☐ Sabe que categoria de indicadores lhe interessa, por exemplo infraestruturas ou material médico
+- ☐ Sabe que categoria de indicadores lhe interessa, por exemplo infraestruturas ou insumos médicos
 
 <p class="sb-label">Porque é importante</p>
 
@@ -71,7 +71,7 @@ Escolha **Indicadores por ronda de inquérito**. A linha de filtros por cima da 
 - a caixa dos indicadores, que mostra **Todos os indicadores (N)** enquanto não marcar nenhum;
 - as rondas do inquérito a mostrar.
 
-Cada célula é um indicador numa ronda. Aponte para uma célula para ver a linha, a coluna e o valor na linha por baixo da tabela. **Procurar coluna** leva a uma ronda, e **Transferir** guarda a tabela num ficheiro CSV que abre no Excel.
+Cada célula é um indicador numa ronda. Passe o rato por cima de uma célula para ver a linha, a coluna e o valor na linha por baixo da tabela. **Procurar coluna** leva a uma ronda, e **Transferir** guarda a tabela num ficheiro CSV que abre no Excel.
 
 <div class="screenshot-placeholder">
 Captura de ecrã: a tabela Indicadores por ronda de inquérito para uma categoria, Valores em Observados, indicadores em linhas e rondas em colunas (PT) → resources/screenshots/hfa_v2_pt/61_explore_by_round_observed.png

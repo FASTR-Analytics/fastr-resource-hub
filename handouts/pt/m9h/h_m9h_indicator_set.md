@@ -44,7 +44,7 @@ Vá a **Dados** e, em **HFA**, clique em **Indicadores**. A página **INDICADORE
 - **Categorias de serviço**: um segundo agrupamento por serviço de saúde, como saúde materna. Um indicador pode pertencer a várias.
 - **Grupos de variantes**: listas de itens usadas para desagregar um indicador, como as estratégias de vacinação.
 
-Se ainda não existir nenhum ponto temporal, **Transferir**, **Importar indicadores predefinidos** e os itens do menu **⋮** aparecem a cinzento. Adicione primeiro um ponto temporal (folheto *Adicionar uma ronda do inquérito*).
+Se ainda não existir nenhum ponto temporal, **Transferir**, **Importar indicadores predefinidos** e os itens do menu **⋮** aparecem a cinzento. Adicione primeiro um ponto temporal (ficha *Adicionar uma ronda do inquérito*).
 
 <div class="screenshot-placeholder">
 Captura de ecrã: página INDICADORES HFA, separador Indicadores, lista vazia com Adicionar, Importar indicadores predefinidos, Transferir e o menu ⋮ (PT) → resources/screenshots/hfa_v2_pt/30_indicators_page_empty.png
@@ -106,7 +106,7 @@ Um indicador com erros em todas as rondas e nenhum "pronto" falha em todo o lado
 
 Para cada indicador que falha em todas as rondas, decida:
 
-- **Corrigi-lo** se o seu inquérito tiver a mesma informação com outro nome. Abra-o e altere o código (folheto seguinte).
+- **Corrigi-lo** se o seu inquérito tiver a mesma informação com outro nome. Abra-o e altere o código (ficha seguinte).
 - **Eliminá-lo** se o seu inquérito não tiver a informação. Abra-o e clique em **Eliminar**.
 
 A plataforma ainda não assinala sozinha os indicadores que "falham em todas as rondas". Ordene ou filtre a coluna **Estado** pelos erros e leia as contagens. <!-- TO CONFIRM: whether the default workbook has been corrected for sh_03 and similar text questions -->
@@ -115,7 +115,7 @@ A plataforma ainda não assinala sozinha os indicadores que "falham em todas as 
 
 Clique em **⋮ → Verificar variáveis não utilizadas**. A janela mostra as variáveis do inquérito que nenhum indicador usa, ronda a ronda. Cada uma é uma pergunta que merece um indicador, ou algo a deixar de fora: dados da entrevista, datas, nomes, posição GPS, consentimento e texto de "outro, especifique".
 
-**Adicionar**, ao lado de uma variável, abre um formulário para um novo indicador, com o texto da pergunta já preenchido como etiqueta. Escolha a categoria, o tipo e a agregação, e guarde. O novo indicador ainda não tem código: clique na sua linha na lista e escreva o código (folheto seguinte).
+**Adicionar**, ao lado de uma variável, abre um formulário para um novo indicador, com o texto da pergunta já preenchido como etiqueta. Escolha a categoria, o tipo e a agregação, e guarde. O novo indicador ainda não tem código: clique na sua linha na lista e escreva o código (ficha seguinte).
 
 <div class="screenshot-placeholder">
 Captura de ecrã: janela Verificar variáveis não utilizadas, variáveis agrupadas por ponto temporal com um botão Adicionar em cada linha (PT) → resources/screenshots/hfa_v2_pt/33_unused_variables.png
@@ -123,7 +123,7 @@ Captura de ecrã: janela Verificar variáveis não utilizadas, variáveis agrupa
 
 <h2 class="step-h"><span class="step-n">6</span><span>Manter o conjunto em ordem</span></h2>
 
-Enquanto não ordenar por uma coluna, a lista mostra a ordem do conjunto: a ordem em que a análise lê os indicadores e em que eles aparecem nos resultados. Um novo indicador fica no fim. Não há nenhum botão para mudar os indicadores de posição. Para alterar a ordem, peça ao assistente de IA no chat, por exemplo "junta os indicadores de cada categoria, pela ordem do separador Categorias". O folheto sobre a revisão com a IA trata deste assunto.
+Enquanto não ordenar por uma coluna, a lista mostra a ordem do conjunto: a ordem em que a análise lê os indicadores e em que eles aparecem nos resultados. Um novo indicador fica no fim. Não há nenhum botão para mudar os indicadores de posição. Para alterar a ordem, peça ao assistente de IA no chat, por exemplo "junta os indicadores de cada categoria, pela ordem do separador Categorias". A ficha sobre a revisão com a IA trata deste assunto.
 
 ---
 

@@ -47,7 +47,7 @@ Vá a **Resultados** e clique em **Predefinições dos módulos**. Escolha **Ava
 
 | Opção | Predefinição | O que faz |
 | --- | --- | --- |
-| **Utilizar ponderações da amostra para os cálculos** | Desativada | Desativada: todas as unidades contam o mesmo, mesmo que tenha importado ponderações. Ativada: cada unidade conta segundo a sua ponderação. Uma unidade sem ponderação conta como 1. |
+| **Utilizar ponderações da amostra para os cálculos** | Desativada | Desativada: todas as unidades contam da mesma forma, mesmo que tenha importado ponderações. Ativada: cada unidade conta segundo a sua ponderação. Uma unidade sem ponderação conta como 1. |
 | **Como tratar as respostas "Não sabe" (-99) nos indicadores binários** | Tratar como valor em falta | Em falta: uma unidade que responde "não sabe" fica fora desse indicador sim/não. "Não": conta como não cumprindo o indicador. |
 | **Parar o script se algum indicador falhar** | Desativada | Desativada: um indicador cujo código falha, por exemplo porque refere uma variável desconhecida, é ignorado e os restantes são calculados. Ativada: todo o pacote falha. |
 

@@ -214,7 +214,7 @@ O mapeamento do utilizador final ajuda a garantir que os nossos resultados satis
 | Quem é o utilizador final? Chefe de um gabinete/autoridade regional de saúde
 | O que é que este utilizador final precisa de fazer com este relatório? Tomar uma decisão; dirigir a sua equipa
 | Que tipo de informações necessita? | Tendências de alto nível por serviço e por área subnacional; Comparações de desempenho - quem deve ser responsabilizado? |
-| O que lhes agrada na análise atual? Do que não gostam? | ** Gostam:** informação acionável, imagens simples; ** Não gostam:** conteúdo demasiado técnico ou conteúdo não alinhado com as necessidades de tomada de decisões
+| O que lhes agrada na análise atual? Do que não gostam? | **Gostam:** informação acionável, imagens simples; **Não gostam:** conteúdo demasiado técnico ou conteúdo não alinhado com as necessidades de tomada de decisões
 | Como é que gostam de receber a informação? Apresentações em reuniões de gestão de topo
 | Implicações de design para o seu produto** | PPT curto com resultados focados apenas nas tendências de serviço; Adicionar recomendações acionáveis |
 

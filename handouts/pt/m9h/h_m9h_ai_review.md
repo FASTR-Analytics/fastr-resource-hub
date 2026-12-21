@@ -89,7 +89,7 @@ A caixa no topo da coluna da esquerda mostra o estado e a nota da IA: o que alte
 Para cada indicador:
 
 1. Leia a nota e, se existir, clique em **Mostrar alterações**.
-2. Leia os rótulos e o código ao lado do questionário.
+2. Leia as etiquetas e o código ao lado do questionário.
 3. Se estiver certo, clique em **Marcar como verificado**. Abre-se o indicador seguinte.
 4. Se estiver errado, corrija-o e clique em **Marcar como verificado**. A sua alteração fica guardada e conta como verificada.
 5. Se não devia existir, clique em **Eliminar**. Abre-se o indicador seguinte.
@@ -110,9 +110,9 @@ Captura de ecrã: janela Mostrar alterações, antes à esquerda e depois à dir
 
 <h2 class="step-h"><span class="step-n">4</span><span>Saber o que verificar com atenção</span></h2>
 
-O seu nome é que fica nos resultados, não o da IA. Uma **verificação rápida** basta para um novo item de uma família que copia exatamente os vizinhos, como mais um medicamento em "medicamento disponível". Leia devagar, com o questionário, quando:
+É o seu nome que fica nos resultados, não o da IA. Uma **verificação rápida** basta para um novo item de uma família, igual aos outros itens dessa família, como mais um medicamento em "medicamento disponível". Leia devagar, com o questionário, quando:
 
-- o rótulo tem "entre", um período de tempo ou uma unidade, e o código ou o filtro têm de corresponder;
+- a etiqueta tem "entre", um período de tempo ou uma unidade, e o código ou o filtro têm de corresponder;
 - o código usa `!=`, um código especial como "não sabe", ou uma escala de concordância;
 - o indicador é diferente dos outros da sua família, ou não tem família;
 - o código muda de uma ronda para outra;
@@ -120,7 +120,7 @@ O seu nome é que fica nos resultados, não o da IA. Uma **verificação rápida
 - o tipo e a agregação não são sim/não com média;
 - foi a IA que o criou.
 
-Veja **verificar com atenção** como um pedido, não como um veredicto. A IA também pode deixar passar um problema e indicar **verificação rápida**.
+Encare **verificar com atenção** como um pedido, não como um veredicto. A IA também pode deixar passar um problema e indicar **verificação rápida**.
 
 <h2 class="step-h"><span class="step-n">5</span><span>Quando Marcar como verificado não funciona</span></h2>
 
@@ -131,7 +131,7 @@ Se o indicador foi alterado depois de o abrir, por exemplo porque a IA guardou o
 É capaz de:
 
 - Nomear os três estados de verificação e dizer o que faz um indicador voltar ao primeiro
-- Lançar a revisão pela IA e retomá-la quando para
+- Lançar a revisão pela IA e retomá-la quando se interrompe
 - Percorrer as alterações da IA com **Mostrar alterações**, **Marcar como verificado** e **Seguinte**
 - Dizer que indicadores merecem uma verificação atenta
 
@@ -142,7 +142,7 @@ Se o indicador foi alterado depois de o abrir, por exemplo porque a IA guardou o
 ## O que pode correr mal
 
 - **Não aparece Pedir à IA para verificar.** Nenhum indicador requer verificação pela IA, ou ainda não existe nenhum ponto temporal.
-- **Os números voltam a subir depois de uma importação.** Uma nova importação repõe o estado dos indicadores que têm código para essa ronda. Lance de novo a revisão pela IA.
+- **As contagens voltam a subir depois de uma importação.** Uma nova importação repõe o estado dos indicadores que têm código para essa ronda. Lance de novo a revisão pela IA.
 - **Duas pessoas editam o mesmo indicador ao mesmo tempo.** **Marcar como verificado** recusa a segunda. Em cada mesa, uma pessoa percorre as alterações e as outras acompanham com o questionário.
 
 ## A seguir

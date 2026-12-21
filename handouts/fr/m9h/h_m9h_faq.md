@@ -17,7 +17,7 @@ footer: "FASTR · Les enquêtes FOSA dans la plateforme"
 
 <p class="sb-label">À quoi sert ce document</p>
 
-Des réponses courtes aux questions que les analystes FOSA posent le plus souvent quand ils paramètrent une enquête dans la plateforme et lisent ses résultats. Chaque réponse se termine par la fiche qui donne les étapes.
+Des réponses courtes aux questions que les analystes FOSA posent le plus souvent quand ils paramètrent une enquête dans la plateforme et lisent ses résultats. Chaque réponse renvoie à la fiche qui donne les étapes.
 
 <p class="sb-label">Les fiches</p>
 
@@ -97,7 +97,7 @@ Associez la colonne à une colonne personnalisée à l'étape **Établissements*
 Voir : *04 Importer une vague d'enquête*
 
 **Au fil des vagues, « Ajouter les nouveaux établissements et mettre à jour les existants » est-il le mode d'importation habituel ?**
-Ce choix appartient à l'importation des établissements SNIS. L'importation FOSA n'a pas de mode à choisir : elle ajoute les établissements nouveaux dans la vague, et à l'étape **Modifications** vous décidez de garder ou de reprendre chaque changement concernant un établissement existant. Les établissements absents du fichier de la nouvelle vague restent dans la liste, et l'importation ne remplace que les données de cette vague.
+Ce choix concerne l'importation des établissements du SNIS. L'importation FOSA n'a pas de mode à choisir : elle ajoute les établissements nouveaux dans la vague, et à l'étape **Modifications** vous décidez d'accepter ou de refuser chaque changement concernant un établissement existant. Les établissements absents du fichier de la nouvelle vague restent dans la liste, et l'importation ne remplace que les données de cette vague.
 <!-- TO CONFIRM: that facilities absent from a later round's file are kept, not removed -->
 Voir : *04 Importer une vague d'enquête*
 
@@ -123,7 +123,7 @@ Voir : *04 Importer une vague d'enquête* et *07 Écrire et vérifier le code de
 ## Indicateurs
 
 **Comment transformer en indicateurs des variables catégorielles comme le type d'établissement ou la région ? Un indicateur par fonction SONU est-il la bonne approche ?**
-Le type d'établissement et la région ne sont pas des indicateurs : ce sont des colonnes d'établissement, qui servent à ventiler les résultats (le type d'établissement demande que **Types d'établissements** soit activé dans la configuration). Pour une question à choix unique, créez un indicateur oui/non pour chaque réponse que vous voulez présenter, comme `q == 2` ; chaque option d'une question à choix multiples est déjà une variable à part. Un indicateur oui/non par fonction SONU, regroupés en une famille, est la bonne approche, avec si besoin un indice « toutes les fonctions SONU » construit à partir d'eux.
+Le type d'établissement et la région ne sont pas des indicateurs : ce sont des colonnes d'établissement, qui servent à ventiler les résultats (le type d'établissement demande que **Types d'établissements** soit activé dans la configuration). Pour une question à choix unique, créez un indicateur oui/non pour chaque réponse que vous voulez présenter, comme `q == 2` ; chaque option d'une question à choix multiples est déjà une variable à part. Créer un indicateur oui/non par fonction SONU et les regrouper en une famille est la bonne approche, avec si besoin un indicateur composite « toutes les fonctions SONU » construit à partir d'eux.
 <!-- TO CONFIRM: the analysis team's standard for EmONC signal functions and the index -->
 Voir : *06 Constituer le jeu d'indicateurs* et *07 Écrire et vérifier le code des indicateurs*
 
@@ -135,8 +135,8 @@ Voir : *06 Constituer le jeu d'indicateurs*
 `== 1` signifie « le code de la réponse est 1 », ce qui correspond en général à « oui ». C'est nécessaire : un indicateur oui/non doit donner oui ou non, et sans la comparaison il donne le nombre brut. Testez toujours le code du « oui » ; n'écrivez jamais `!= 2` (« n'est pas 2, le code du non »), qui fait compter « ne sait pas » comme un oui.
 Voir : *07 Écrire et vérifier le code des indicateurs*
 
-**Pourquoi certains indicateurs par défaut nomment-ils deux variables pour une seule question, par exemple `chal_02_a==1 & chal_01_a==1` ?**
-La première variable est en général une question de suivi, posée seulement quand la seconde, la question filtre, a reçu la réponse « oui ». En les combinant, un établissement compte comme « oui » seulement quand les deux sont remplies, et comme « non » quand la réponse à la question filtre était « non ». Si l'indicateur ne doit compter que parmi les établissements qui ont répondu « oui » à la question filtre, la condition de la question filtre doit aller dans le filtre.
+**Pourquoi certains indicateurs par défaut utilisent-ils deux variables pour une seule question, par exemple `chal_02_a==1 & chal_01_a==1` ?**
+La première variable est en général une question de suivi, posée seulement quand la seconde, la question filtre, a reçu la réponse « oui ». Avec cette combinaison, un établissement compte comme « oui » seulement quand les deux conditions sont remplies, et comme « non » quand la réponse à la question filtre était « non ». Si l'indicateur ne doit compter que parmi les établissements qui ont répondu « oui » à la question filtre, la condition de la question filtre doit aller dans le filtre.
 <!-- TO CONFIRM: analysis team's intent for these default indicators (all facilities, or only among those reporting the challenge) -->
 Voir : *07 Écrire et vérifier le code des indicateurs*
 
@@ -151,7 +151,7 @@ Voir : *06 Constituer le jeu d'indicateurs* et *07 Écrire et vérifier le code 
 ## Résultats
 
 **Pourquoi les résultats des vagues 3 et 4 manquent-ils dans une figure ?**
-Un indicateur sans code pour une vague n'a pas de valeur observée pour cette vague ; il n'est complété que dans les résultats avec valeurs reportées. Et quand **Arrêter le script si un indicateur échoue** est désactivé (par défaut), un indicateur dont le code nomme une variable inconnue est entièrement ignoré. Vérifiez le code et le **Statut** de l'indicateur pour ces vagues, puis générez un nouveau paquet. L'état de vérification n'a pas d'effet sur les résultats.
+Un indicateur sans code pour une vague n'a pas de valeur observée pour cette vague ; il n'est complété que dans les résultats avec valeurs reportées. Et quand **Arrêter le script si un indicateur échoue** est désactivé (par défaut), un indicateur dont le code fait appel à une variable inconnue est entièrement ignoré. Vérifiez le code et le **Statut** de l'indicateur pour ces vagues, puis générez un nouveau paquet. L'état de vérification n'a pas d'effet sur les résultats.
 Voir : *09 Générer les résultats FOSA* et *12 Lire les résultats FOSA avec prudence*
 
 **Où se trouve la ventilation par type d'établissement pour les figures ?**

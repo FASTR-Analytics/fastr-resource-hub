@@ -54,14 +54,14 @@ La fenêtre **Insérer une visualisation** a trois étapes : **Métrique**, **Pr
 | Métrique | Ce qu'elle contient |
 |---|---|
 | **Indicateurs HFA**, valeurs observées uniquement | La valeur de chaque indicateur à chaque vague, telle que mesurée |
-| **Indicateurs HFA**, avec valeurs reportées | La même chose, avec les vagues vides complétées à partir de la vague la plus proche qui les a mesurés |
+| **Indicateurs HFA**, avec valeurs reportées | La même chose, avec les vagues vides complétées à partir de la vague la plus proche où l'indicateur a été mesuré |
 | **Indicateurs HFA par variante** | Les indicateurs ventilés par élément de variante, en valeurs observées uniquement ou avec valeurs reportées |
 | **Taux de « Ne sait pas » HFA** | Part des établissements qui ont répondu « ne sait pas » |
 | **Taux de données manquantes HFA** | Part des établissements sans réponse enregistrée |
 
 <!-- TO CONFIRM: how the two "HFA indicators" cards (and the two "HFA indicators by variant" cards) are told apart in the Metric step: "Observed only" and "With carry-forward" on the card? -->
 
-Cliquez sur la première carte **Indicateurs HFA** (valeurs observées uniquement), puis sur **Suivant**.
+Cliquez sur la première vignette **Indicateurs HFA** (valeurs observées uniquement), puis sur **Suivant**.
 
 
 ---
@@ -92,9 +92,9 @@ Capture d'écran : l'étape Préréglages pour Indicateurs HFA, avec l'aperçu d
 
 <h2 class="step-h"><span class="step-n">4</span><span>Choisir la catégorie et nommer le tableau</span></h2>
 
-Le préréglage montre une catégorie d'indicateurs à la fois. Un sélecteur au-dessus de l'aperçu choisit la catégorie ; les flèches ‹ et › passent de l'une à l'autre. Dans une présentation ou un rapport, le tableau montre la catégorie choisie ici. Pour afficher le nom de la catégorie dans le titre, tapez **REPLICANT** dans **Titre** sur l'onglet **Texte**.
+Le préréglage montre une catégorie d'indicateurs à la fois. Un sélecteur au-dessus de l'aperçu permet de choisir la catégorie ; les flèches ‹ et › passent de l'une à l'autre. Dans une présentation ou un rapport, le tableau montre la catégorie choisie ici. Pour afficher le nom de la catégorie dans le titre, tapez **REPLICANT** dans **Titre** sur l'onglet **Texte**.
 
-Cliquez sur le titre en haut de l'éditeur pour renommer la visualisation, par exemple *FOSA infrastructures, par vague*. Les modifications s'enregistrent toutes seules.
+Cliquez sur le titre en haut de l'éditeur pour renommer la visualisation, par exemple *FOSA infrastructures, par vague*. Les modifications sont enregistrées automatiquement.
 
 <div class="screenshot-placeholder">
 Capture d'écran : l'éditeur avec le tableau des indicateurs FOSA, le sélecteur de catégorie au-dessus de l'aperçu et l'onglet Données ouvert (FR) → resources/screenshots/hfa_v2_fr/72_hfa_table_editor.png
@@ -110,7 +110,7 @@ Sur l'onglet **Présentation**, sous **Affichage**, cochez **Afficher les taille
 
 <!-- TO CONFIRM: what n counts: facilities in the column (unweighted), or facilities with a value for the indicator; and whether it is the weighted or unweighted count when weights are on -->
 
-Laissez-la cochée quand vous présentez : une colonne avec peu d'établissements donne des chiffres fragiles.
+Laissez-la cochée quand vous présentez : une colonne avec peu d'établissements donne des chiffres peu fiables.
 
 <div class="screenshot-placeholder">
 Capture d'écran : le tableau FOSA avec Afficher les tailles d'échantillon dans les en-têtes de colonnes coché, n affiché sous chaque vague (FR) → resources/screenshots/hfa_v2_fr/73_hfa_sample_sizes.png
@@ -142,7 +142,7 @@ La case du type d'établissement n'apparaît que si deux conditions sont remplie
 1. **Types d'établissements** est coché dans la **Configuration** FOSA, ou la colonne du type a été associée lors de l'importation, de sorte que la plateforme connaît le type de chaque établissement.
 2. Un **nouveau paquet de résultats** a été généré après cela. Les paquets plus anciens ne l'ont pas.
 
-Les deux demandent l'autorisation **Configurer les données**. Si la case n'apparaît pas, demandez à votre administrateur.
+Les deux demandent la permission **Configurer les données**. Si la case n'apparaît pas, demandez à votre administrateur.
 
 Le libellé **Tous les établissements** ne peut pas encore être modifié. Si votre public a besoin d'un autre mot, expliquez-le dans la **Note de bas de page**.
 
@@ -173,7 +173,7 @@ Pour mettre le tableau dans une présentation ou un rapport, utilisez **Visualis
 ## Autres formes à essayer
 
 - **Indicateurs par zone** : dans **Affichage (désagréger)**, mettez le niveau administratif en **Rangées** et gardez une seule vague dans **Filtre (sous-ensemble)**. Passez le **Type de présentation** sur **Carte** pour obtenir la carte d'un indicateur.
-- **Un indicateur au fil des vagues** : **Graphique à barres** avec les vagues en **Barres**. Les vagues sont des photographies de l'enquête, pas une série continue : des barres se lisent plus honnêtement qu'une ligne.
+- **Un indicateur au fil des vagues** : **Graphique à barres** avec les vagues en **Barres**. Les vagues sont des photographies de l'enquête, pas une série continue : des barres rendent mieux compte de la réalité qu'une ligne.
 - **Taux de « ne sait pas » et de données manquantes** à côté du tableau principal, pour montrer quels indicateurs reposent sur moins de réponses.
 
 ## Point de contrôle

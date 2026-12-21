@@ -8,7 +8,7 @@ paginate: true
 
 **Nesta sessão prática, vai:**
 
-- Abrir o separador **HFA** em **Explorar** e comparar rondas e áreas
+- Abrir o separador **HFA** em **Explorar** e comparar rondas e zonas
 - Alternar entre valores **Observados** e **Com valores transportados**
 - Criar um gráfico ou uma tabela HFA com o tamanho da amostra nos cabeçalhos das colunas
 - Verificar as taxas de "não sabe" e de valores em falta antes de citar um número

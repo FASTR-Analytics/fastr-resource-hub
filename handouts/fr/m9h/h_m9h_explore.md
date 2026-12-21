@@ -21,7 +21,7 @@ footer: "FASTR · Les enquêtes FOSA dans la plateforme"
 
 - ☐ Vous êtes connecté à la plateforme
 - ☐ Un paquet de résultats avec des résultats FOSA est prêt (voir *Générer les résultats FOSA*)
-- ☐ Vous avez choisi une catégorie d'indicateurs qui vous intéresse, par exemple les infrastructures ou les fournitures médicales
+- ☐ Vous avez choisi une catégorie d'indicateurs qui vous intéresse, par exemple les infrastructures ou les intrants médicaux
 
 <p class="sb-label">Pourquoi c'est important</p>
 
@@ -39,7 +39,7 @@ Ouvrir les résultats FOSA dans Explorer, lire une catégorie d'indicateurs d'un
 Cliquez sur **Explorer** dans la navigation latérale, puis sur l'onglet **FOSA** en haut. Deux listes déroulantes se trouvent à droite de cette ligne :
 
 - Le **paquet de résultats**. Le paquet épinglé, marqué « (épinglé) », est choisi à l'ouverture d'Explorer. Chaque paquet correspond à un calcul complet des analyses ; une nouvelle vague d'enquête n'apparaît qu'après la génération d'un nouveau paquet.
-- La **portée**. **Toutes les données** montre tout. Une portée est un ensemble de limites enregistré, par exemple une seule région ou seulement certaines vagues (étape 7).
+- La **portée**. **Toutes les données** montre tout. Une portée est un ensemble de restrictions enregistré, par exemple une seule région ou seulement certaines vagues (étape 7).
 
 <div class="screenshot-placeholder">
 Capture d'écran : Explorer avec l'onglet FOSA sélectionné, la liste des paquets de résultats sur le paquet épinglé et la liste des portées sur Toutes les données (FR) → resources/screenshots/hfa_v2_fr/60_explore_hfa_tab.png
@@ -71,7 +71,7 @@ Choisissez **Indicateurs par vague d'enquête**. La ligne de filtres au-dessus d
 - la case des indicateurs, qui affiche **Tous les indicateurs (N)** tant que vous n'en cochez aucun ;
 - les vagues d'enquête à afficher.
 
-Chaque cellule correspond à un indicateur dans une vague. Pointez une cellule pour voir sa ligne, sa colonne et sa valeur sous le tableau. **Chercher une colonne** va directement à une vague, et **Télécharger** enregistre le tableau dans un fichier CSV qui s'ouvre dans Excel.
+Chaque cellule correspond à un indicateur dans une vague. Survolez une cellule pour voir sa ligne, sa colonne et sa valeur sous le tableau. **Chercher une colonne** va directement à une vague, et **Télécharger** enregistre le tableau dans un fichier CSV qui s'ouvre dans Excel.
 
 <div class="screenshot-placeholder">
 Capture d'écran : le tableau Indicateurs par vague d'enquête pour une catégorie, Valeurs sur Observées, indicateurs en lignes et vagues en colonnes (FR) → resources/screenshots/hfa_v2_fr/61_explore_by_round_observed.png
@@ -96,7 +96,7 @@ Passez de **Observées** à **Avec valeurs reportées** et cherchez les cellules
 Capture d'écran : le même tableau avec Valeurs sur Avec valeurs reportées, une vague vide sous Observées désormais remplie (FR) → resources/screenshots/hfa_v2_fr/62_explore_by_round_carried.png
 </div>
 
-Le report des valeurs ne comble qu'une vague où l'indicateur n'a aucune valeur, nulle part dans le pays. Il ne comble pas une région qui n'a simplement aucun établissement dans une vague. L'ordre des vagues qui décide de la « précédente » et de la « suivante » est celui de la page **Points temporels**. <!-- TO CONFIRM: carry-forward follows the drag order on the Time points page rather than Year and Month -->
+Le report des valeurs ne comble qu'une vague où l'indicateur n'a aucune valeur, nulle part dans le pays. Il ne comble pas une région qui n'a simplement aucun établissement dans une vague. L'ordre des vagues qui détermine la « précédente » et la « suivante » est celui de la page **Points temporels**. <!-- TO CONFIRM: carry-forward follows the drag order on the Time points page rather than Year and Month -->
 
 **Notez :** un indicateur qui change entre **Observées** et **Avec valeurs reportées**, et la vague d'où la valeur a été copiée.
 
@@ -104,11 +104,11 @@ Le report des valeurs ne comble qu'une vague où l'indicateur n'a aucune valeur,
 
 Choisissez la vue **Indicateurs par zone**. Chaque ligne est maintenant une zone et chaque colonne un indicateur.
 
-- La liste des niveaux choisit les lignes : **National**, ou l'un des niveaux administratifs de votre pays (avec les noms de votre pays, comme Région ou District).
-- Le filtre des vagues choisit la vague affichée. <!-- TO CONFIRM: in Indicators by area, is the round chosen in the period/round filter, one round at a time? -->
+- La liste des niveaux permet de choisir les lignes : **National**, ou l'un des niveaux administratifs de votre pays (avec les noms de votre pays, comme Région ou District).
+- Le filtre des vagues permet de choisir la vague affichée. <!-- TO CONFIRM: in Indicators by area, is the round chosen in the period/round filter, one round at a time? -->
 - **Valeurs** fonctionne comme à l'étape 4.
 
-Cliquez sur **Carte** pour colorer les zones selon un indicateur. Si la page indique qu'il n'y a pas de carte, aucun fichier de limites n'a été téléversé pour ce niveau dans les données FOSA ; utilisez le tableau.
+Cliquez sur **Carte** pour colorer les zones selon un indicateur. Si la page indique qu'il n'y a pas de carte, aucun fichier de contours (GeoJSON) n'a été téléversé pour ce niveau dans les données FOSA ; utilisez le tableau.
 
 <div class="screenshot-placeholder">
 Capture d'écran : Indicateurs par zone en carte au premier niveau administratif, un indicateur, une vague (FR) → resources/screenshots/hfa_v2_fr/63_explore_by_area_map.png

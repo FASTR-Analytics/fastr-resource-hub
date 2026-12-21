@@ -32,13 +32,13 @@ Une pondération d'échantillonnage indique combien d'établissements du pays ch
 
 ## Ce que vous allez faire
 
-Téléverser les pondérations d'une vague, puis activer le paramètre qui fait utiliser ces pondérations par les résultats FOSA.
+Téléverser les pondérations d'une vague, puis activer le paramètre qui permet aux résultats FOSA d'utiliser ces pondérations.
 
 <h2 class="step-h"><span class="step-n">1</span><span>Préparer le fichier des pondérations</span></h2>
 
 Un CSV avec une ligne par établissement et au moins deux colonnes : l'**identifiant de l'établissement**, écrit exactement comme dans le fichier de données de la vague, et la **pondération**. Une colonne **strate** (le groupe d'échantillonnage, par exemple région croisée avec type d'établissement) est facultative.
 
-Si les pondérations sont déjà une colonne de votre fichier de données d'enquête, il faut quand même ce téléversement séparé : l'importation des données ne les lit pas. Vous pouvez sélectionner ici le même fichier de données et associer ses colonnes d'identifiant d'établissement et de pondération.
+Si les pondérations sont déjà une colonne de votre fichier de données d'enquête, vous devez quand même les téléverser séparément : l'importation des données ne les lit pas. Vous pouvez sélectionner ici le même fichier de données et associer ses colonnes d'identifiant d'établissement et de pondération.
 
 <!-- TO CONFIRM: does the weights import accept the full survey data file (many extra columns) as the weights CSV, and what happens if it has duplicate facility rows? -->
 
@@ -115,7 +115,7 @@ Sur la page **Pondérations d'échantillonnage**, **Télécharger** enregistre t
 
 - **Les résultats sont toujours non pondérés.** Le paramètre est désactivé, ou le paquet a été généré avant que vous l'activiez. Vérifiez **Paramètres par défaut des modules** et générez un nouveau paquet.
 - **Beaucoup de pondérations ignorées.** Importez d'abord les données de la vague, puis vérifiez que les identifiants d'établissement correspondent à ceux du fichier de données.
-- **Vous avez besoin d'intervalles de confiance ou de marges d'erreur.** La strate est enregistrée mais n'est pas encore utilisée dans les calculs. La plateforme ne sait pas encore le faire : elle ne donne que des estimations pondérées. Calculez la précision en dehors de la plateforme si vous en avez besoin.
+- **Vous avez besoin d'intervalles de confiance ou de marges d'erreur.** La strate est enregistrée mais n'est pas encore utilisée dans les calculs. La plateforme ne sait pas encore le faire : elle ne donne que des estimations ponctuelles pondérées. Calculez la précision en dehors de la plateforme si vous en avez besoin.
 
 ## Étape suivante
 

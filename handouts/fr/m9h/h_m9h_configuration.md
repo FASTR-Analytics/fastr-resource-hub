@@ -25,7 +25,7 @@ footer: "FASTR · Les enquêtes FOSA dans la plateforme"
 
 <p class="sb-label">Pourquoi c'est important</p>
 
-La configuration décide de la façon dont les établissements sont regroupés dans tous les résultats FOSA. Le nombre de niveaux d'unités administratives ne peut être modifié que tant que la liste des établissements FOSA est vide : fixez-le donc avant la première importation.
+La configuration détermine la façon dont les établissements sont regroupés dans tous les résultats FOSA. Le nombre de niveaux d'unités administratives ne peut être modifié que tant que la liste des établissements FOSA est vide : fixez-le donc avant la première importation.
 
 </aside>
 <div class="p1-main">
@@ -36,7 +36,7 @@ Fixer le nombre de niveaux d'unités administratives et les colonnes d'établiss
 
 <h2 class="step-h"><span class="step-n">1</span><span>Ouvrir la configuration FOSA</span></h2>
 
-Cliquez sur **Données** dans la navigation latérale. La page Données présente ses lignes en sections : **SNIS**, **Enquêtes FOSA**, **ICEH** et **Paramètres de l'instance**. Sous **Enquêtes FOSA**, cliquez sur **Configuration**.
+Cliquez sur **Données** dans la navigation latérale. La page Données regroupe ses lignes en sections : **SNIS**, **Enquêtes FOSA**, **ICEH** et **Paramètres de l'instance**. Sous **Enquêtes FOSA**, cliquez sur **Configuration**.
 
 Les enquêtes FOSA ont leur propre configuration et leur propre liste d'établissements, distinctes de celles du SNIS. Paramétrer les enquêtes FOSA ne change rien au SNIS, et l'équipe SNIS n'a pas besoin de charger les établissements FOSA.
 
@@ -81,7 +81,7 @@ Capture d'écran : la page Configuration des enquêtes FOSA avec Niveau maximal 
 
 <h2 class="step-h"><span class="step-n">4</span><span>Savoir d'où viennent les établissements FOSA</span></h2>
 
-Il n'y a pas de téléversement séparé des établissements pour les enquêtes FOSA. L'importation des données de chaque vague crée et met à jour les établissements FOSA à partir du fichier de données lui-même. Vous n'avez besoin ni d'un fichier d'échantillon ni d'une liste rapprochée de celle du SNIS.
+Il n'y a pas de téléversement séparé des établissements pour les enquêtes FOSA. L'importation des données de chaque vague crée et met à jour les établissements FOSA à partir du fichier de données lui-même. Vous n'avez besoin ni d'un fichier d'échantillon ni d'une liste appariée à celle du SNIS.
 
 Sous **Enquêtes FOSA**, cliquez sur **Établissements** pour voir la liste une fois une vague importée : une ligne par établissement, avec ses unités administratives et ses colonnes. **Télécharger** l'enregistre au format CSV.
 
@@ -91,7 +91,7 @@ Capture d'écran : la page Établissements des enquêtes FOSA avec le tableau de
 
 <h2 class="step-h"><span class="step-n">5</span><span>Corriger ou nettoyer les établissements</span></h2>
 
-- **Corriger un établissement.** Cliquez sur sa ligne. Dans **Modifier l'établissement**, changez ses unités administratives ou ses colonnes et cliquez sur **Sauvegarder**. Une valeur saisie à la main est conservée par les importations suivantes, sauf si vous en décidez autrement.
+- **Corriger un établissement.** Cliquez sur sa ligne. Dans **Modifier l'établissement**, changez ses unités administratives ou ses colonnes et cliquez sur **Sauvegarder**. Une valeur saisie à la main n'est pas écrasée par les importations suivantes, sauf si vous en décidez autrement.
 - **Retirer les établissements sans données.** Sous **Établissements inutilisés**, cliquez sur **Supprimer**. La plateforme compte les établissements qui n'ont ni données ni pondérations d'échantillonnage, puis vous demande de confirmer. Les unités administratives qui se retrouvent sans établissement sont supprimées aussi.
 
 <div class="screenshot-placeholder">

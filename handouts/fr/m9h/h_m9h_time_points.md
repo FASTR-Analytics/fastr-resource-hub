@@ -25,14 +25,14 @@ footer: "FASTR · Les enquêtes FOSA dans la plateforme"
 
 <p class="sb-label">Pourquoi c'est important</p>
 
-Dans la plateforme, une vague d'enquête s'appelle un **point temporel**. Chaque valeur importée, chaque pondération d'échantillonnage et chaque morceau de code d'indicateur appartient à un point temporel. Son nom est celui que tout le monde lira sur chaque graphique et chaque tableau.
+Dans la plateforme, une vague d'enquête s'appelle un **point temporel**. Chaque valeur importée, chaque pondération d'échantillonnage et chaque code d'indicateur appartient à un point temporel. Son nom est celui que tout le monde lira sur chaque graphique et chaque tableau.
 
 </aside>
 <div class="p1-main">
 
 ## Ce que vous allez faire
 
-Créer le point temporel de la vague que vous allez importer, et apprendre à en renommer, réordonner ou supprimer un.
+Créer le point temporel de la vague que vous allez importer, et apprendre à renommer, réordonner ou supprimer un point temporel.
 
 <h2 class="step-h"><span class="step-n">1</span><span>Ouvrir les points temporels</span></h2>
 
@@ -55,7 +55,7 @@ Capture d'écran : la page Points temporels des enquêtes FOSA avec deux vagues,
 
 Cliquez sur **Ajouter un point temporel** et remplissez :
 
-- **Libellé** : le nom de la vague tel que les gens doivent le lire, par exemple « Vague 2 » ou « Évaluation finale juin 2026 »
+- **Libellé** : le nom de la vague tel qu'il apparaîtra dans les résultats, par exemple « Vague 2 » ou « Évaluation finale juin 2026 »
 - **Année** et **Mois** : la période calendaire de la vague
 
 Cliquez sur **Sauvegarder**.
@@ -68,7 +68,7 @@ Capture d'écran : le formulaire Ajouter un point temporel avec Libellé, Année
 
 <h2 class="step-h"><span class="step-n">3</span><span>Choisir le mois d'une vague qui s'étale sur plusieurs mois</span></h2>
 
-Un point temporel correspond à un seul mois. La collecte des données dure souvent deux ou trois mois. La plateforme ne peut pas encore enregistrer un mois de début et un mois de fin : choisissez donc un mois par vague et appliquez la même règle à toutes les vagues. Premier mois, dernier mois ou milieu de la collecte, c'est à l'équipe de choisir ; notez la règle pour que la vague suivante la suive.
+Un point temporel correspond à un seul mois. La collecte des données dure souvent deux ou trois mois. La plateforme ne peut pas encore enregistrer un mois de début et un mois de fin : choisissez donc un mois par vague et appliquez la même règle à toutes les vagues. Premier mois, dernier mois ou milieu de la collecte, c'est à l'équipe de choisir ; notez la règle pour l'appliquer aux vagues suivantes.
 
 <!-- TO CONFIRM: month convention for multi-month rounds -->
 

@@ -35,7 +35,7 @@ No fim, cada mesa deve ter uma ronda importada, um conjunto de indicadores sem e
 | 5 | Adicionar ponderações de amostragem | ~10 min | Mesas |
 | 6 | Construir o conjunto de indicadores | ~30 min | Demonstração, depois mesas |
 | 7 | Escrever e verificar o código dos indicadores | ~40 min | Mesas, pares |
-| 8 | Rever os indicadores com o assistente de IA | ~40 min | Mesas, um condutor |
+| 8 | Rever os indicadores com o assistente de IA | ~40 min | Mesas, um operador |
 | 9 | Gerar os resultados HFA | ~25 min | Demonstração, depois mesas |
 | 10 | Explorar os resultados HFA | ~20 min | Pares |
 | 11 | Criar um gráfico ou uma tabela HFA | ~25 min | Pares |
@@ -50,16 +50,16 @@ Os tempos das fichas são apenas de prática. Acrescente cerca de 10 minutos por
 
 ## Conduzir a sessão
 
-**Decida como as mesas partilham a plataforma.** Quase todo este módulo altera a instância inteira: a configuração, os pontos temporais, os dados importados, o conjunto de indicadores e as opções do módulo são partilhados por todos os que lá trabalham. Quarenta pessoas numa só instância vão sobrepor o trabalho umas das outras. Escolha uma de duas organizações antes da formação:
+**Decida como as mesas partilham a plataforma.** Quase todo este módulo altera a instância inteira: a configuração, os pontos temporais, os dados importados, o conjunto de indicadores e as opções do módulo são partilhados por todos os que lá trabalham. Quarenta pessoas numa só instância vão sobrepor o trabalho umas das outras. Antes da formação, escolha uma destas duas formas de organização:
 
 - **Uma instância de formação por mesa.** Cada mesa faz todos os passos a sério. É a melhor opção, quando é possível.
-- **Uma instância partilhada.** Faz no ecrã os passos que afetam toda a instância (configuração, pontos temporais, importação, ponderações, carregamento do conjunto de indicadores, opções do módulo, geração do pacote). As mesas acompanham nas fichas e depois trabalham em paralelo no conjunto de indicadores, cada mesa nas suas categorias. Só uma pessoa na sala clica em **Pedir à IA para verificar**.
+- **Uma instância partilhada.** Faça no ecrã os passos que afetam toda a instância (configuração, pontos temporais, importação, ponderações, carregamento do conjunto de indicadores, opções do módulo, geração do pacote). As mesas acompanham nas fichas e depois trabalham em paralelo no conjunto de indicadores, cada mesa nas suas categorias. Só uma pessoa na sala clica em **Pedir à IA para verificar**.
 
 <!-- TO CONFIRM: how many training instances can be made for a workshop, and who sets them up -->
 
 **Contas.** Todos os participantes que vão alterar a configuração precisam da permissão para configurar os dados. Verifique-o na véspera, na página **Utilizadores**. Um participante sem essa permissão vê as páginas, mas não os botões.
 
-**Organização da sala.** Mesas de cinco ou seis pessoas, pelo menos um portátil por par, um ecrã por mesa se possível. Nomeie um **condutor** por mesa: a pessoa que tem as mãos no teclado para a revisão pela IA e para a geração do pacote. Os outros leem o questionário e verificam. Ponha em cada mesa um questionário impresso com os códigos das respostas: as atividades 7 e 8 dependem dele.
+**Organização da sala.** Mesas de cinco ou seis pessoas, pelo menos um portátil por par, um ecrã por mesa se possível. Nomeie um **operador** por mesa: a pessoa que tem as mãos no teclado para a revisão pela IA e para a geração do pacote. Os outros leem o questionário e verificam. Ponha em cada mesa um questionário impresso com os códigos das respostas: as atividades 7 e 8 dependem dele.
 
 **Ficheiros a preparar.** Ponha-os numa pasta partilhada e, se puder, carregue-os uma vez em cada instância como ficheiros existentes, para poupar tempo de carregamento:
 
@@ -70,7 +70,7 @@ Os tempos das fichas são apenas de prática. Acrescente cerca de 10 minutos por
 
 Teste toda a cadeia uma vez na instância de formação antes do dia: importação, ponderações, indicadores predefinidos, revisão pela IA em alguns indicadores, geração do pacote. Anote quanto tempo demora o pacote.
 
-**Ritmo.** As atividades 1 a 5 são uma porta de entrada: uma mesa sem dados importados não pode fazer nada a seguir. Confirme que cada mesa tem dados antes de passar ao conjunto de indicadores. A atividade 8 demora num conjunto completo; deixe a IA trabalhar enquanto as mesas continuam a ler código da atividade 7.
+**Ritmo.** As atividades 1 a 5 são um pré-requisito: uma mesa sem dados importados não pode fazer nada a seguir. Confirme que cada mesa tem dados antes de passar ao conjunto de indicadores. A atividade 8 demora bastante num conjunto completo; deixe a IA trabalhar enquanto as mesas continuam a ler código da atividade 7.
 
 **A mensagem a transmitir.** A IA consegue verificar centenas de indicadores depressa. Não conhece o questionário do seu país. É uma pessoa que lê o código ao lado das perguntas e marca cada indicador como verificado.
 
@@ -86,9 +86,9 @@ Teste toda a cadeia uma vez na instância de formação antes do dia: importaç�
 
 **Demonstrar.** Uma importação completa no ecrã, passo a passo, antes de as mesas experimentarem. Pare no passo **Correspondências** (coluna do identificador da unidade, ponto temporal) e em **Rever e iniciar**.
 
-**Diga algo como.** *"Uma importação substitui todos os dados dessa ronda. Se importarem o ficheiro errado, importem de novo o ficheiro certo para a mesma ronda."*
+**Pode dizer, por exemplo:** *"Uma importação substitui todos os dados dessa ronda. Se importarem o ficheiro errado, importem de novo o ficheiro certo para a mesma ronda."*
 
-**Atenção a.**
+**Pontos de atenção:**
 - Ponderações ignoradas: as ponderações foram importadas antes dos dados. Importe primeiro os dados e depois de novo as ponderações.
 - Eliminar um ponto temporal elimina também os seus dados e as suas ponderações.
 - Uma ronda que se estende por vários meses continua a precisar de um só mês. <!-- TO CONFIRM: which month to choose (start or end of fieldwork) until rounds can be date ranges -->
@@ -99,11 +99,11 @@ Teste toda a cadeia uma vez na instância de formação antes do dia: importaç�
 
 **Demonstrar.** **Importar indicadores predefinidos** e depois filtrar **Estado** pelos erros. Abra um indicador que falha em todas as rondas e mostre porquê: a variável não existe neste inquérito.
 
-**Diga algo como.** *"Chegam cerca de 475 indicadores de uma vez. Alguns vão falhar porque o vosso país fez a pergunta de outra forma. É normal. O nosso trabalho é encontrá-los e decidir: corrigir ou eliminar."*
+**Pode dizer, por exemplo:** *"Chegam cerca de 475 indicadores de uma vez. Alguns vão falhar porque o vosso país fez a pergunta de outra forma. É normal. O nosso trabalho é encontrá-los e decidir: corrigir ou eliminar."*
 
-**Como é um bom resultado.** Cada mesa consegue nomear três indicadores que falham em todas as rondas e dizer porquê.
+**Sinais de sucesso:** Cada mesa consegue nomear três indicadores que falham em todas as rondas e dizer porquê.
 
-**Atenção a.**
+**Pontos de atenção:**
 - Botões a cinzento: não existe nenhum ponto temporal.
 - Uma mesa que clica em **Substituir todos os existentes** numa instância partilhada. Combine antes quem pode carregar o conjunto.
 
@@ -115,34 +115,34 @@ Teste toda a cadeia uma vez na instância de formação antes do dia: importaç�
 
 **O que acontece.** Os pares leem indicadores existentes ao lado do questionário e depois escrevem um novo indicador com um filtro e copiam-no para as outras rondas.
 
-**Demonstrar.** Abra "viatura em condições de funcionamento" e leia em voz alta o código (`inf_07d == 1`) e o filtro (`inf_07 == 1`), com o questionário no ecrã.
+**Demonstrar.** Abra "veículo em condições de funcionamento" e leia em voz alta o código (`inf_07d == 1`) e o filtro (`inf_07 == 1`), com o questionário no ecrã.
 
-**Diga algo como.** *"`== 1` quer dizer que o código da resposta é 1, que neste questionário é sim. Testem sempre o sim. Nunca escrevam 'não é não', porque 'não sabe' também não é não."*
+**Pode dizer, por exemplo:** *"`== 1` quer dizer que o código da resposta é 1, que neste questionário é sim. Testem sempre o sim. Nunca escrevam 'não é não', porque 'não sabe' também não é não."*
 
-**Como é um bom resultado.** Cada par consegue explicar por palavras simples um código e um filtro, e escreveu um indicador sem erros.
+**Sinais de sucesso:** Cada par consegue explicar por palavras simples um código e um filtro, e escreveu um indicador sem erros.
 
-**Atenção a.**
+**Pontos de atenção:**
 - `!=` no código escrito pelos participantes.
-- Comparações com os rótulos das respostas (`== "yes"`) em vez dos códigos das respostas.
+- Comparações com as etiquetas das respostas (`== "yes"`) em vez dos códigos das respostas.
 - Condições do tipo "entre" postas no código em vez do filtro.
 
 ---
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-### 8. Rever os indicadores com o assistente de IA · ~40 min · um condutor por mesa
+### 8. Rever os indicadores com o assistente de IA · ~40 min · um operador por mesa
 
-**O que acontece.** O condutor clica em **Pedir à IA para verificar**. Enquanto a IA trabalha, a mesa lê os seus breves relatórios. Depois a mesa percorre em conjunto **Verificar as alterações da IA**, usando **Mostrar alterações**, e marca cada indicador como verificado ou corrige-o.
+**O que acontece.** O operador clica em **Pedir à IA para verificar**. Enquanto a IA trabalha, a mesa lê os seus breves relatórios. Depois a mesa percorre em conjunto **Verificar as alterações da IA**, usando **Mostrar alterações**, e marca cada indicador como verificado ou corrige-o.
 
 **Demonstrar.** Três indicadores em **Verificar as alterações da IA**: um de verificação rápida, um a verificar com atenção e um criado pela IA. Para cada um, leia a nota da IA, abra **Mostrar alterações** e decida em voz alta.
 
-**Diga algo como.** *"A IA diz-vos o que alterou e o que devem ver. É o rascunho de um colega, não uma assinatura. Quando clicam em Marcar como verificado, são vocês que dizem que está certo."*
+**Pode dizer, por exemplo:** *"A IA diz-vos o que alterou e o que devem ver. É o rascunho de um colega, não uma assinatura. Quando clicam em Marcar como verificado, são vocês que dizem que está certo."*
 
-**Como é um bom resultado.** Cada mesa verificou pelo menos 20 indicadores e consegue nomear um que a IA errou ou um que não conseguiu decidir.
+**Sinais de sucesso:** Cada mesa verificou pelo menos 20 indicadores e consegue nomear um em que a IA errou ou um que não conseguiu decidir.
 
-**Atenção a.**
+**Pontos de atenção:**
 - Participantes que clicam em **Marcar como verificado** sem ler. Peça-lhes que expliquem o último que marcaram.
-- A IA que para a meio num conjunto grande: escreva "continua" no chat.
+- A IA que se interrompe a meio num conjunto grande: escreva "continua" no chat.
 - Alguém que guarda uma alteração com **Guardar**: esse indicador volta a **Requer verificação pela IA**. É o esperado.
 
 ---
@@ -155,11 +155,11 @@ Teste toda a cadeia uma vez na instância de formação antes do dia: importaç�
 
 **Demonstrar.** As três opções, e depois **Gerar novo pacote de resultados** com **Dados HFA** marcado. Enquanto corre, explique os valores transportados com o exemplo da página em falta no livro de registo.
 
-**Diga algo como.** *"As ponderações estão desativadas por predefinição. Se importaram ponderações e deixarem isto desativado, os vossos resultados não são ponderados."*
+**Pode dizer, por exemplo:** *"As ponderações estão desativadas por predefinição. Se importaram ponderações e deixarem isto desativado, os vossos resultados não são ponderados."*
 
-**Como é um bom resultado.** Um pacote **Pronto** com um separador HFA, e participantes capazes de explicar **Observados** e **Com valores transportados**.
+**Sinais de sucesso:** Um pacote **Pronto** com um separador HFA, e participantes capazes de explicar **Observados** e **Com valores transportados**.
 
-**Atenção a.**
+**Pontos de atenção:**
 - Resultados não ponderados: a opção das ponderações estava desativada.
 - Um indicador que falta em todas as rondas: tinha um erro e foi ignorado.
 - Fixar: decida quem pode fixar. Fixar muda o pacote com que começam todas as novas apresentações.
@@ -168,7 +168,7 @@ Teste toda a cadeia uma vez na instância de formação antes do dia: importaç�
 
 **O que acontece.** Os pares leem o pacote em Explorar, constroem gráficos e tabelas e depois discutem em mesa o que os resultados podem e não podem sustentar.
 
-**Atenção a.**
+**Pontos de atenção:**
 - Valores transportados apresentados como medidos. Os gráficos ainda não os assinalam; peça uma legenda.
 - Resultados comparados entre rondas quando a pergunta ou o código mudou entre elas. Veja a coluna **Consistente**.
 - Percentagens calculadas sobre poucas unidades numa zona, lidas como resultados sólidos.
@@ -190,7 +190,7 @@ Teste toda a cadeia uma vez na instância de formação antes do dia: importaç�
 | Indicadores de volta a **Requer verificação pela IA** | Uma gravação, uma nova importação dessa ronda ou uma categoria eliminada | Lançar de novo a revisão pela IA e depois verificar |
 | Resultados não ponderados | **Utilizar ponderações da amostra para os cálculos** desativada | Ativá-la e gerar um novo pacote |
 | Falta uma ronda num gráfico | Não há código para essa ronda, ou o indicador foi ignorado | Verificar o código da ronda e a coluna **Estado** |
-| Gráficos do conjunto antigo avariados depois de uma nova importação de indicadores | Os identificadores dos indicadores mudaram com **Substituir todos os existentes** | Usar **Adicionar aos existentes**, ou refazer os gráficos |
+| Gráficos do conjunto antigo que deixam de funcionar depois de uma nova importação de indicadores | Os identificadores dos indicadores mudaram com **Substituir todos os existentes** | Usar **Adicionar aos existentes**, ou refazer os gráficos |
 
 ---
 

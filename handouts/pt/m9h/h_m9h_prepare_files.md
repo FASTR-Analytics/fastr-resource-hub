@@ -58,10 +58,10 @@ Captura de ecrã: um XLSForm aberto no Excel, folha survey com as colunas type, 
 
 A plataforma associa cada coluna do ficheiro de dados a uma pergunta do formulário pelo nome.
 
-- **Maiúsculas e minúsculas não contam.** `SERV_08B` no ficheiro corresponde à pergunta `serv_08b`. Na plataforma, todas as variáveis do inquérito ficam guardadas em minúsculas.
+- **Maiúsculas e minúsculas não fazem diferença.** `SERV_08B` no ficheiro corresponde à pergunta `serv_08b`. Na plataforma, todas as variáveis do inquérito ficam guardadas em minúsculas.
 - **Os caminhos de grupo do ODK são aceites.** Uma coluna chamada `section_a/SERV_08B` é associada pela parte que vem depois da última barra, por isso corresponde a `serv_08b`.
-- **Duas colunas não podem corresponder à mesma pergunta.** Se o ficheiro tiver `serv_08b` e `SERV_08B`, a importação para e indica as duas.
-- **Duas perguntas não podem diferir apenas em maiúsculas e minúsculas**, como `Q1` e `q1`. A importação para.
+- **Duas colunas não podem corresponder à mesma pergunta.** Se o ficheiro tiver `serv_08b` e `SERV_08B`, a importação é interrompida e indica as duas.
+- **Duas perguntas não podem diferir apenas em maiúsculas e minúsculas**, como `Q1` e `q1`. A importação é interrompida.
 
 Alguns nomes estão reservados porque a própria plataforma os usa. Uma pergunta não se pode chamar `and`, `or`, `not`, `in`, `abs`, `coalesce` ou `nullif`, nem ter o nome de uma palavra da linguagem R, como `if`, `else`, `for`, `while` ou `function`, nem `weight`, `time_point` ou `facility_id`. Se o seu formulário tiver um destes nomes, mude o nome da pergunta no formulário e da coluna no ficheiro de dados antes de importar.
 
@@ -72,7 +72,7 @@ Alguns nomes estão reservados porque a própria plataforma os usa. Uma pergunta
 - **As perguntas de texto não são usadas.** As respostas de texto livre, como uma caixa "outro, especifique", não se tornam variáveis. As perguntas de sim/não, de escolha única, de escolha múltipla e numéricas tornam-se variáveis.
 - **Uma pergunta de escolha múltipla dá uma variável por opção.** Cada variável vale 1 se a opção foi assinalada e 0 se não foi. Para a pergunta `sh_03` com as opções `c` e `x`, obtém `sh_03_c` e `sh_03_x`.
 - **Todos os códigos de resposta têm de estar na folha choices.** Numa pergunta de escolha múltipla, um código que falte na lista de opções do formulário é ignorado sem qualquer mensagem. Isto acontece muitas vezes com opções que um país acrescentou ao questionário, mas não ao formulário.
-- **Mantenha as etiquetas das respostas em palavras**, como "Não sabe" ou "Não aplicável". A plataforma usa estas etiquetas para reconhecer as respostas que não são um verdadeiro sim ou não.
+- **Mantenha as etiquetas das respostas em palavras**, como "Não sabe" ou "Não se aplica". A plataforma usa estas etiquetas para reconhecer as respostas que não são um verdadeiro sim ou não.
 
 <!-- TO CONFIRM: are date, calculate and other XLSForm question types also left out, like text? -->
 
@@ -108,8 +108,8 @@ Antes de carregar os ficheiros, pode responder sim a cada um destes pontos:
 
 ## O que pode correr mal
 
-- **O questionário é um ficheiro Word ou uma tabela Excel que não é um XLSForm.** A plataforma ainda não consegue fazer isto. Converta-o primeiro num XLSForm com uma folha **survey** e uma folha **choices**. <!-- TO CONFIRM: who helps countries convert a Word or Excel questionnaire (FASTR team contact)? -->
-- **Nenhuma coluna corresponde ao formulário.** A importação para de imediato. Provavelmente escolheu o formulário de outro inquérito ou de outra ronda.
+- **O questionário é um ficheiro Word ou uma tabela Excel que não é um XLSForm.** A plataforma ainda não aceita este formato. Converta-o primeiro num XLSForm com uma folha **survey** e uma folha **choices**. <!-- TO CONFIRM: who helps countries convert a Word or Excel questionnaire (FASTR team contact)? -->
+- **Nenhuma coluna corresponde ao formulário.** A importação é interrompida de imediato. Provavelmente escolheu o formulário de outro inquérito ou de outra ronda.
 
 ## A seguir
 

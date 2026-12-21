@@ -38,7 +38,7 @@ Definir o número de níveis de zona administrativa e as colunas de unidade sani
 
 Clique em **Dados** na navegação lateral. A página Dados mostra as suas linhas em secções: **HMIS**, **HFA**, **ICEH** e **Definições da instância**. Em **HFA**, clique em **Configuração**.
 
-O HFA tem a sua própria configuração e a sua própria lista de unidades sanitárias, separadas do HMIS. Configurar o HFA não altera nada no HMIS, e a equipa do HMIS não precisa de carregar as unidades sanitárias do HFA.
+O HFA tem a sua própria configuração e a sua própria lista de unidades sanitárias, separadas do sistema de informação sanitária (HMIS). Configurar o HFA não altera nada no HMIS, e a equipa do HMIS não precisa de carregar as unidades sanitárias do HFA.
 
 <div class="screenshot-placeholder">
 Captura de ecrã: a página Dados com a secção HFA (Configuração, Estabelecimentos, Pontos temporais, Pesos de amostragem, Indicadores, Dados, Mapas GeoJSON) e o respetivo estado (PT) → resources/screenshots/hfa_v2_pt/04_data_page_hfa_section.png
@@ -110,7 +110,7 @@ Captura de ecrã: a janela Editar o estabelecimento de uma unidade sanitária HF
 ## O que pode correr mal
 
 - **Precisa de alterar o número de níveis de zona administrativa depois de uma importação.** Está bloqueado enquanto existirem unidades sanitárias HFA. Elimine os dados HFA e depois as unidades sanitárias (**Eliminar estabelecimentos** na página Estabelecimentos), altere o nível e volte a importar. <!-- TO CONFIRM: must HFA data (and weights) be deleted before Delete facilities works on the HFA Facilities page? -->
-- **Não há desagregação por tipo de unidade na página Explorar.** A plataforma ainda não consegue fazer isto. Em vez disso, crie uma figura com uma desagregação por tipo de unidade.
+- **Não há desagregação por tipo de unidade na página Explorar.** A página Explorar ainda não oferece esta desagregação. Em vez disso, crie uma figura com uma desagregação por tipo de unidade.
 
 ## A seguir
 

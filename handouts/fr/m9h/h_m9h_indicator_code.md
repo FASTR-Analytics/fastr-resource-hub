@@ -39,10 +39,10 @@ Cliquez sur n'importe quelle ligne de l'onglet **Indicateurs**. L'éditeur a tro
 
 **Colonne de gauche** : ce qu'est l'indicateur.
 
-- **Libellé court** (facultatif, pour les graphiques chargés) et **Libellé long** (la définition complète). N'écrivez pas « % d'établissements » ni « nombre moyen de » : la plateforme ajoute elle-même cette formule.
+- **Libellé court** (facultatif, pour les graphiques chargés) et **Libellé long** (la définition complète). N'écrivez pas « % d'établissements » ni « nombre moyen de » : la plateforme ajoute elle-même ces mots.
 - **Catégorie**, **Sous-catégorie**, **Catégories de service** et **Groupe de variantes** : sa place dans les listes.
 - **Type** : **Booléen** (oui/non) ou **Numérique** (un nombre).
-- **Agrégation** : la façon de combiner les établissements. Un indicateur oui/non avec une moyenne donne le pourcentage d'établissements. Un nombre avec une moyenne donne la moyenne par établissement ; avec un total, la somme sur tous les établissements.
+- **Agrégation** : la façon de combiner les établissements. Un indicateur oui/non avec une moyenne donne le pourcentage d'établissements. Un indicateur numérique avec une moyenne donne la moyenne par établissement ; avec une somme, le total pour l'ensemble des établissements.
 
 **Au milieu** : un encadré par vague (point temporel), chacun avec **Code de l'indicateur** et **Code filtre**. Une vague sans code n'a pas de résultat pour cet indicateur.
 
@@ -89,7 +89,7 @@ Une variable est une question, ou une option d'une question à choix multiples, 
 
 <h2 class="step-h"><span class="step-n">4</span><span>Mettre les conditions « parmi » dans le filtre</span></h2>
 
-Le filtre décide quels établissements sont comptés. Utilisez-le quand le libellé dit « parmi les établissements qui… ».
+Le filtre détermine quels établissements sont comptés. Utilisez-le quand le libellé dit « parmi les établissements qui… ».
 
 **Exemple.** « Véhicule en état de marche, avec carburant et chauffeur », parmi les établissements qui ont un véhicule :
 
@@ -104,16 +104,16 @@ Le filtre écarte aussi les réponses impossibles. « Nombre de femmes médecins
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-<h2 class="step-h"><span class="step-n">5</span><span>Nombres et indices</span></h2>
+<h2 class="step-h"><span class="step-n">5</span><span>Nombres et indicateurs composites</span></h2>
 
-Pour un indicateur **Numérique**, le code peut faire des calculs avec `+`, `-`, `*` et `/`. Une durée demandée en années et en mois devient des mois : `sh_04a_y * 12 + sh_04a_m`.
+Pour un indicateur **Numérique**, le code peut faire des calculs avec `+`, `-`, `*` et `/`. Une durée demandée en années et en mois se convertit en mois : `sh_04a_y * 12 + sh_04a_m`.
 
-Un **indice** combine d'autres indicateurs. Désignez-les par leur identifiant, affiché sous **Autres indicateurs**, comme `ind118`. Un oui compte pour 1 et un non pour 0.
+Un **indicateur composite** combine d'autres indicateurs. Désignez-les par leur identifiant, affiché sous **Autres indicateurs**, comme `ind118`. Un oui compte pour 1 et un non pour 0.
 
 - Tous les éléments présents (oui/non) : `ind118 == 1 AND ind124 == 1 AND ind130 == 1`
 - Part des éléments présents (nombre, moyenne) : `(ind118 + ind124 + ind130) / 3`
 
-Construire à partir d'indicateurs plutôt que de variables brutes fait qu'une correction sur un élément se répercute dans l'indice. Un indicateur ne doit jamais se citer lui-même, directement ou à travers un autre indicateur.
+Si vous partez d'indicateurs plutôt que de variables brutes, une correction apportée à un élément se répercute automatiquement dans l'indicateur composite. Un indicateur ne doit jamais faire appel à lui-même, directement ou par l'intermédiaire d'un autre indicateur.
 
 <h2 class="step-h"><span class="step-n">6</span><span>En écrire un, l'enregistrer, le copier</span></h2>
 
@@ -123,7 +123,7 @@ Construire à partir d'indicateurs plutôt que de variables brutes fait qu'une c
 4. Avec plusieurs vagues, cliquez sur **Copier vers les autres points temporels** dans l'encadré que vous avez rempli. Vérifiez ensuite chaque vague : si la question a changé, adaptez le code de cette vague ; si elle n'a pas été posée, laissez cette vague vide.
 5. Cliquez sur **Sauvegarder** ou **Sauvegarder et quitter**. **Annuler** abandonne vos modifications.
 
-Tout enregistrement renvoie l'indicateur à **Vérification par l'IA requise** (fiche suivante). **Marquer comme vérifié** enregistre et le marque comme vérifié par vous. **Supprimer** le retire.
+Tout enregistrement remet l'indicateur à l'état **Vérification par l'IA requise** (fiche suivante). **Marquer comme vérifié** enregistre et le marque comme vérifié par vous. **Supprimer** le retire.
 
 <div class="screenshot-placeholder">
 Capture d'écran : éditeur avec le code et le filtre remplis pour la vague 1, Copier vers les autres points temporels sur l'encadré, Sauvegarder et Sauvegarder et quitter dans la barre du haut (FR) → resources/screenshots/hfa_v2_fr/37_code_filter_copy.png
@@ -135,11 +135,11 @@ Capture d'écran : éditeur avec le code et le filtre remplis pour la vague 1, C
 
 ## Questions fréquentes
 
-**Pourquoi certains indicateurs par défaut citent-ils deux variables pour une seule question ?** Par exemple `chal_02_a == 1 & chal_01_a == 1`. En général, la seconde question n'est posée que si la première vaut oui : le code ne compte donc un établissement que si les deux valent oui. Quand la première question est une condition (« parmi les établissements touchés »), elle a plutôt sa place dans le filtre. <!-- TO CONFIRM (analysis team): the intent of chal_01/chal_02 pairs in the default set, and whether they should move to code + filter -->
+**Pourquoi certains indicateurs par défaut utilisent-ils deux variables pour une seule question ?** Par exemple `chal_02_a == 1 & chal_01_a == 1`. En général, la seconde question n'est posée que si la première vaut oui : le code ne compte donc un établissement que si les deux valent oui. Quand la première question est une condition (« parmi les établissements touchés »), elle a plutôt sa place dans le filtre. <!-- TO CONFIRM (analysis team): the intent of chal_01/chal_02 pairs in the default set, and whether they should move to code + filter -->
 
 **Comment créer des indicateurs à partir du type d'établissement ou de la région ?** Créez un indicateur oui/non par valeur, par exemple « type d'établissement : centre de santé » avec `id_fac_type == 2`. Utilisez le code du questionnaire. Pour des résultats *ventilés* par type d'établissement ou par région, vous n'avez pas besoin d'indicateurs : activez **Types d'établissements** dans la **Configuration** des enquêtes FOSA et générez un nouveau paquet de résultats. <!-- TO CONFIRM: whether one indicator per value is the standard, and whether these belong in an "ID" category -->
 
-**Et les fonctions signal SONU ?** Un indicateur oui/non par fonction signal, dans une même famille avec le même début de libellé, par exemple « Fonction signal SONU réalisée au cours des 3 derniers mois : accouchement vaginal assisté ». Un indice peut ensuite compter les établissements qui les ont toutes réalisées. <!-- TO CONFIRM: one indicator per signal function is the standard; label wording and the 3-month period -->
+**Et les fonctions signal SONU ?** Un indicateur oui/non par fonction signal, dans une même famille avec le même début de libellé, par exemple « Fonction signal SONU réalisée au cours des 3 derniers mois : accouchement vaginal assisté ». Un indicateur composite peut ensuite compter les établissements qui les ont toutes réalisées. <!-- TO CONFIRM: one indicator per signal function is the standard; label wording and the 3-month period -->
 
 **Un indicateur peut-il n'avoir aucun code dans certaines vagues ?** Oui. Cette vague n'a alors pas de valeur observée ; la fiche sur les résultats explique comment elle peut quand même apparaître.
 

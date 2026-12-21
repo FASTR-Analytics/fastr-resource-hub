@@ -42,7 +42,7 @@ Click any row on the **Indicators** tab. The editor has three parts.
 - **Short label** (optional, for crowded charts) and **Long label** (the full definition). Do not write "% of facilities" or "average number of": the platform adds that wording.
 - **Category**, **Sub-category**, **Service categories** and **Variant group**: where it sits in the lists.
 - **Type**: **Boolean** (yes/no) or **Numeric** (a number).
-- **Aggregation**: how facilities are combined. A yes/no indicator with an average gives the percentage of facilities. A number with an average gives the average per facility; with a total, the sum over all facilities.
+- **Aggregation**: how facilities are combined. A yes/no indicator with an average gives the percentage of facilities. A number with an average gives the average per facility; with a sum, the total over all facilities.
 
 **Middle**: one box per round (time point), each with **Indicator code** and **Filter code**. A round with no code has no result for this indicator.
 

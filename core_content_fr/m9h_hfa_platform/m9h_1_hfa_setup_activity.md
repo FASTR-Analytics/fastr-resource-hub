@@ -10,7 +10,7 @@ paginate: true
 
 - Vérifier les fichiers d'enquête, paramétrer la configuration FOSA et ajouter la vague comme point temporel
 - Importer les données de la vague, puis ses pondérations d'échantillonnage
-- Constituer le jeu d'indicateurs, écrire et vérifier leur code, et le faire vérifier par l'assistant IA
+- Constituer le jeu d'indicateurs, écrire et vérifier le code des indicateurs, et faire vérifier le jeu par l'assistant IA
 - Générer un paquet de résultats avec le module FOSA
 
 *Fiches 1 à 9 de « Les enquêtes FOSA dans la plateforme », une par étape, et la FAQ.*

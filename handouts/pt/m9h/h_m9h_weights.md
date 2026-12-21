@@ -25,7 +25,7 @@ footer: "FASTR · HFA na plataforma"
 
 <p class="sb-label">Porque é importante</p>
 
-Uma ponderação de amostragem indica quantas unidades sanitárias do país cada unidade inquirida representa. Sem ponderações, um inquérito que sobre-amostrou hospitais dá números nacionais que parecem melhores do que são. Com elas, cada unidade sanitária conta na proporção das unidades que representa.
+Uma ponderação de amostragem indica quantas unidades sanitárias do país cada unidade inquirida representa. Sem ponderações, um inquérito que incluiu proporcionalmente mais hospitais dá números nacionais que parecem melhores do que são. Com elas, cada unidade sanitária conta na proporção das unidades que representa.
 
 </aside>
 <div class="p1-main">
@@ -58,7 +58,7 @@ Captura de ecrã: um CSV de ponderações aberto no Excel com as colunas de ID d
 Clique em **Dados** e depois em **Pesos de amostragem**, em **HFA**.
 
 1. Clique em **Importar ponderações**.
-2. **Carregar um CSV**, ou escolha o ficheiro em **Ficheiro CSV existente**. Clique em **Seguinte**.
+2. Clique em **Carregar um CSV** ou escolha o ficheiro em **Ficheiro CSV existente**. Clique em **Seguinte**.
 3. Em **Associar as colunas**, escolha a **Coluna do ID do estabelecimento** e a **Coluna de ponderação**. Se tiver estratos, assinale **Coluna de estrato** e escolha-a. Escolha o **Ponto temporal**: uma importação cobre uma ronda. Clique em **Importar**.
 
 <div class="screenshot-placeholder">

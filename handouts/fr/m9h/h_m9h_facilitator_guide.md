@@ -16,7 +16,7 @@ footer: "FASTR · Les enquêtes FOSA dans la plateforme · Facilitateur"
 
 Ce module accompagne les analystes FOSA d'un fichier d'enquête jusqu'à des résultats fiables dans la plateforme FASTR. FOSA désigne ici l'évaluation des formations sanitaires : une enquête menée auprès des établissements de santé, par vagues. La plateforme appelle une vague un **point temporel**.
 
-Le module a deux moitiés. Le **paramétrage** (activités 1 à 9) fait entrer l'enquête, constitue le jeu d'indicateurs, le fait vérifier par l'assistant IA et génère les résultats. Les **résultats** (activités 10 à 12) servent à les lire et à les présenter. La partie la plus difficile n'est pas dans les clics : c'est la lecture du code des indicateurs en regard du questionnaire. Donnez le plus de temps aux activités 7 et 8.
+Le module a deux parties. Le **paramétrage** (activités 1 à 9) importe l'enquête, constitue le jeu d'indicateurs, le fait vérifier par l'assistant IA et génère les résultats. Les **résultats** (activités 10 à 12) servent à les lire et à les présenter. La partie la plus difficile n'est pas dans les clics : c'est la lecture du code des indicateurs en regard du questionnaire. Donnez le plus de temps aux activités 7 et 8.
 
 À la fin, chaque table doit avoir une vague importée, un jeu d'indicateurs sans erreur, un ensemble d'indicateurs vérifiés par une personne, et un paquet de résultats qu'elle sait expliquer, y compris pourquoi une vague peut manquer dans un graphique.
 
@@ -42,7 +42,7 @@ Le module a deux moitiés. Le **paramétrage** (activités 1 à 9) fait entrer l
 | 12 | Lire les résultats FOSA avec prudence | ~20 min | Tables, discussion |
 | — | FAQ | selon les besoins | Référence |
 
-Les durées des fiches ne comptent que la pratique. Ajoutez environ 10 minutes par démo et le temps que toute la salle rattrape : prévoyez environ une journée et demie.
+Les durées des fiches ne comptent que la pratique. Ajoutez environ 10 minutes par démo et le temps nécessaire pour que toute la salle suive : prévoyez environ une journée et demie.
 
 ---
 
@@ -52,12 +52,12 @@ Les durées des fiches ne comptent que la pratique. Ajoutez environ 10 minutes p
 
 **Décidez comment les tables se partagent la plateforme.** La plus grande partie de ce module modifie toute l'instance : la configuration, les points temporels, les données importées, le jeu d'indicateurs et les paramètres du module sont partagés par tous ceux qui l'utilisent. Quarante personnes sur une seule instance vont écraser le travail les unes des autres. Choisissez l'une de ces deux organisations avant l'atelier :
 
-- **Une instance de formation par table.** Chaque table fait toutes les étapes pour de vrai. C'est la meilleure option quand elle est possible.
+- **Une instance de formation par table.** Chaque table fait toutes les étapes réellement. C'est la meilleure option quand elle est possible.
 - **Une instance partagée.** Vous faites à l'écran les étapes qui touchent toute l'instance (configuration, points temporels, importation, pondérations, chargement du jeu d'indicateurs, paramètres du module, génération du paquet). Les tables suivent dans les fiches, puis travaillent en parallèle sur le jeu d'indicateurs, chaque table sur ses propres catégories. Une seule personne dans la salle clique sur **Demander à l'IA de vérifier**.
 
 <!-- TO CONFIRM: how many training instances can be made for a workshop, and who sets them up -->
 
-**Comptes.** Chaque participant qui va modifier le paramétrage a besoin de l'autorisation de configurer les données. Vérifiez-le la veille sur la page **Utilisateurs**. Un participant qui ne l'a pas voit les pages mais pas les boutons.
+**Comptes.** Chaque participant qui va modifier le paramétrage a besoin de la permission **Configurer les données**. Vérifiez-le la veille sur la page **Utilisateurs**. Un participant qui ne l'a pas voit les pages mais pas les boutons.
 
 **Organisation de la salle.** Des tables de cinq ou six, au moins un ordinateur pour deux, un écran par table si possible. Désignez un **pilote** par table : la personne qui a les mains sur le clavier pendant la revue par l'IA et la génération du paquet. Les autres lisent le questionnaire et vérifient. Posez sur chaque table un questionnaire imprimé avec les codes de réponse : les activités 7 et 8 en dépendent.
 
@@ -117,7 +117,7 @@ Testez une fois toute la chaîne sur l'instance de formation avant le jour J : i
 
 **Démontrer.** Ouvrez « véhicule en état de marche » et lisez à voix haute son code (`inf_07d == 1`) et son filtre (`inf_07 == 1`), avec le questionnaire à l'écran.
 
-**Formulez-le ainsi.** *« `== 1` veut dire que le code de la réponse est 1, ce qui correspond à oui dans ce questionnaire. Testez toujours le oui. N'écrivez jamais "n'est pas non", parce que "ne sait pas" n'est pas non plus un non. »*
+**Formulez-le ainsi.** *« `== 1` veut dire que le code de la réponse est 1, ce qui correspond à oui dans ce questionnaire. Testez toujours le oui. N'écrivez jamais “n'est pas non”, parce qu'un “ne sait pas” n'est pas un non : il serait compté comme un oui. »*
 
 **À quoi ressemble un bon résultat.** Chaque binôme sait expliquer un code et un filtre avec des mots simples, et a écrit un indicateur sans erreur.
 
@@ -138,7 +138,7 @@ Testez une fois toute la chaîne sur l'instance de formation avant le jour J : i
 
 **Formulez-le ainsi.** *« L'IA vous dit ce qu'elle a modifié et ce qu'il faut regarder. C'est le brouillon d'un collègue, pas une signature. Quand vous cliquez sur Marquer comme vérifié, c'est vous qui dites que c'est juste. »*
 
-**À quoi ressemble un bon résultat.** Chaque table a vérifié au moins 20 indicateurs et sait en nommer un que l'IA s'est trompée ou un qu'elle n'a pas pu trancher.
+**À quoi ressemble un bon résultat.** Chaque table a vérifié au moins 20 indicateurs et sait citer un indicateur sur lequel l'IA s'est trompée, ou un qu'elle n'a pas su trancher.
 
 **À surveiller.**
 - Des participants qui cliquent sur **Marquer comme vérifié** sans lire. Demandez-leur d'expliquer le dernier qu'ils ont marqué.
@@ -171,7 +171,7 @@ Testez une fois toute la chaîne sur l'instance de formation avant le jour J : i
 **À surveiller.**
 - Des valeurs reportées présentées comme mesurées. Les graphiques ne les signalent pas encore ; demandez une légende.
 - Des résultats comparés d'une vague à l'autre alors que la question ou le code a changé entre les deux. Vérifiez la colonne **Cohérent**.
-- Des pourcentages calculés sur quelques établissements d'une zone lus comme des résultats solides.
+- Des pourcentages calculés sur quelques établissements seulement, et présentés comme des résultats solides.
 
 ---
 

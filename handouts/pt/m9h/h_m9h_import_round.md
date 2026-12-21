@@ -56,7 +56,7 @@ Captura de ecrã: Nova importação HFA, passo Carregamento, com um ficheiro de 
 
 - **Coluna do ID do estabelecimento**: a coluna com o ID da unidade sanitária. Muitas vezes já vem preenchida; verifique-a.
 - **Ponto temporal**: a ronda a que pertence este ficheiro, ou **Adicionar ponto temporal**.
-- **Filtro de linhas (opcional)**: use-o para deixar de fora as linhas que não quer, como entrevistas de teste ou entrevistas marcadas como incompletas. Clique em **Adicionar uma condição**, escolha uma coluna, **igual a** ou **diferente de**, e um valor, por exemplo "consent diferente de 0". Uma linha que não cumpra uma das condições fica de fora. Num ficheiro limpo, sem linhas de teste nem incompletas, não precisa de filtro.
+- **Filtro de linhas (opcional)**: use-o para deixar de fora as linhas que não quer, como entrevistas de teste ou entrevistas marcadas como incompletas. Clique em **Adicionar uma condição**, escolha uma coluna, **igual a** ou **diferente de**, e um valor, por exemplo "consent diferente de 0". Uma linha que não cumpra qualquer uma das condições fica de fora. Num ficheiro limpo, sem linhas de teste nem incompletas, não precisa de filtro.
 
 <div class="screenshot-placeholder">
 Captura de ecrã: passo Correspondências com a coluna do ID da unidade sanitária, um ponto temporal selecionado e uma condição de filtro de linhas (PT) → resources/screenshots/hfa_v2_pt/12_import_mappings.png

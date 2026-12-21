@@ -40,9 +40,9 @@ Each HFA indicator has a **type** and an **aggregation**, and together they deci
 | Type | Aggregation | The value is |
 |---|---|---|
 | Yes/no | Average | % of facilities where the condition holds (the most common) |
-| Yes/no | Total | Number of facilities where it holds |
+| Yes/no | Sum | Number of facilities where it holds |
 | Number | Average | Average per facility, for example average number of nurses |
-| Number | Total | Sum over all facilities |
+| Number | Sum | Sum over all facilities |
 
 A yes/no indicator only counts the facilities its filter keeps. "Vehicle has fuel and driver" may be counted among facilities that have a vehicle, not among all facilities. Read the indicator's long label: it should say so.
 

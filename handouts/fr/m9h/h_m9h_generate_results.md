@@ -25,7 +25,7 @@ footer: "FASTR · Les enquêtes FOSA dans la plateforme"
 
 <p class="sb-label">Pourquoi c'est important</p>
 
-Les indicateurs ne sont que des définitions. La plateforme calcule les résultats quand quelqu'un génère un **paquet de résultats** : un ensemble daté et enregistré de résultats, calculés à partir de toutes les données présentes à ce moment-là. Les graphiques, les présentations et Explorer lisent tous un paquet. Les paramètres choisis avant la génération décident si les résultats sont pondérés et comment les réponses « ne sait pas » sont comptées.
+Les indicateurs ne sont que des définitions. La plateforme calcule les résultats quand quelqu'un génère un **paquet de résultats** : un ensemble daté et enregistré de résultats, calculés à partir de toutes les données présentes à ce moment-là. Les graphiques, les présentations et Explorer lisent tous un paquet. Les paramètres choisis avant la génération déterminent si les résultats sont pondérés et comment les réponses « ne sait pas » sont comptées.
 
 </aside>
 <div class="p1-main">
@@ -48,8 +48,8 @@ Allez dans **Résultats** et cliquez sur **Paramètres par défaut des modules**
 | Paramètre | Par défaut | Ce qu'il fait |
 | --- | --- | --- |
 | **Utiliser les pondérations de l'échantillon pour les calculs** | Désactivé | Désactivé : chaque établissement compte autant, même si vous avez importé des pondérations. Activé : chaque établissement compte selon sa pondération. Un établissement sans pondération compte pour 1. |
-| **Comment traiter les réponses « Ne sait pas » (-99) dans les indicateurs binaires** | Traiter comme manquant | Manquant : un établissement qui répond « ne sait pas » est exclu de cet indicateur oui/non. « Non » : il compte comme ne remplissant pas l'indicateur. |
-| **Arrêter le script si un indicateur échoue** | Désactivé | Désactivé : un indicateur dont le code échoue, par exemple parce qu'il nomme une variable inconnue, est ignoré et les autres sont calculés. Activé : tout le paquet échoue. |
+| **Comment traiter les réponses « Ne sait pas » (-99) dans les indicateurs binaires** | Traiter comme manquant | Manquant : un établissement qui répond « ne sait pas » est exclu de cet indicateur oui/non. « Non » : il est compté comme un « non ». |
+| **Arrêter le script si un indicateur échoue** | Désactivé | Désactivé : un indicateur dont le code échoue, par exemple parce qu'il fait appel à une variable inconnue, est ignoré et les autres sont calculés. Activé : tout le paquet échoue. |
 
 
 <div class="screenshot-placeholder">
@@ -62,7 +62,7 @@ Capture d'écran : page Paramètres par défaut des modules avec Évaluation des
 
 Si vous avez importé des pondérations d'échantillonnage, activez **Utiliser les pondérations de l'échantillon pour les calculs**. S'il reste désactivé, les résultats ne sont pas pondérés. <!-- TO CONFIRM: the setting may be removed, with weights then used whenever a round has them; update this step if so -->
 
-Modifiez une valeur, puis cliquez sur **Appliquer** en haut à gauche. Les nouvelles valeurs servent aux paquets générés à partir de ce moment. Un paquet déjà créé garde les paramètres avec lesquels il a été calculé : ouvrez-le et regardez sous **Paramètres**.
+Modifiez une valeur, puis cliquez sur **Appliquer** en haut à gauche. Les nouvelles valeurs s'appliquent aux paquets générés ensuite. Un paquet déjà créé garde les paramètres avec lesquels il a été calculé : ouvrez-le et regardez sous **Paramètres**.
 
 <h2 class="step-h"><span class="step-n">2</span><span>Générer un paquet de résultats</span></h2>
 
@@ -79,9 +79,9 @@ Capture d'écran : fenêtre Générer le paquet de résultats, étape Données a
 
 <h2 class="step-h"><span class="step-n">3</span><span>L'ouvrir et l'épingler</span></h2>
 
-Quand le statut indique **Prêt**, ouvrez l'onglet **FOSA** du paquet. Les graphiques tout prêts montrent les indicateurs par vague. Cliquez sur une carte pour la regarder de plus près.
+Quand le statut indique **Prêt**, ouvrez l'onglet **FOSA** du paquet. Les graphiques tout prêts montrent les indicateurs par vague. Cliquez sur une vignette pour la regarder de plus près.
 
-**Épingler** fait de ce paquet le paquet principal de l'instance : les nouvelles présentations et les nouveaux rapports partent de lui, et Explorer s'ouvre dessus. N'épinglez qu'un paquet que vous avez vérifié. Demandez à votre facilitateur avant d'épingler pendant l'atelier.
+**Épingler** fait de ce paquet le paquet principal de l'instance : les nouvelles présentations et les nouveaux rapports sont créés à partir de ce paquet, et Explorer s'ouvre dessus. N'épinglez qu'un paquet que vous avez vérifié. Demandez à votre facilitateur avant d'épingler pendant l'atelier.
 
 Si le paquet a échoué, l'erreur s'affiche en haut. Cliquez sur **Journaux** à côté du module pour voir ce qui s'est passé, corrigez la cause et générez un nouveau paquet. Il n'y a pas de bouton pour relancer le même paquet.
 
@@ -105,7 +105,7 @@ Un graphique montre les vagues 1 et 2 mais pas la vague 3. Il y a deux causes ha
 Dans **Explorer**, sur l'onglet **FOSA**, certaines vues proposent un choix **Valeurs** : **Observées** ou **Avec valeurs reportées**.
 
 - **Observées** montre seulement ce que l'enquête a mesuré. Une vague où la question n'a pas été posée reste vide.
-- **Avec valeurs reportées** comble ce manque avec la valeur de la dernière vague qui a mesuré l'indicateur. Si le manque se situe avant la première vague mesurée, elle utilise la suivante. La valeur reportée est une copie, pas une nouvelle mesure.
+- **Avec valeurs reportées** comble ce manque avec la valeur de la vague précédente qui a mesuré l'indicateur. Si le manque se situe avant la première vague mesurée, elle utilise la suivante. La valeur reportée est une copie, pas une nouvelle mesure.
 
 Pensez à un registre de centre de santé où il manque la page d'un mois : vous pourriez recopier le chiffre du mois précédent pour que le tableau reste lisible, mais vous ne le présenteriez pas comme un nouveau chiffre.
 

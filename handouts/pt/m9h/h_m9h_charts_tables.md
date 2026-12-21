@@ -144,7 +144,7 @@ A caixa do tipo de unidade só aparece quando se cumprem duas condições:
 
 As duas exigem a permissão **Configurar os dados**. Se a caixa não aparecer, fale com o seu administrador.
 
-Ainda não é possível mudar o rótulo **Todos os estabelecimentos**. Se o seu público precisar de outra palavra, explique-o na **Nota de rodapé**.
+Ainda não é possível mudar a etiqueta **Todos os estabelecimentos**. Se o seu público precisar de outra palavra, explique-o na **Nota de rodapé**.
 
 <div class="screenshot-placeholder">
 Captura de ecrã: a tabela HFA dividida por tipo de unidade, com a coluna Todos os estabelecimentos (PT) → resources/screenshots/hfa_v2_pt/75_hfa_facility_type.png
@@ -172,9 +172,9 @@ Para pôr a tabela numa apresentação ou num relatório, use aí **Visualizaç�
 
 ## Outras formas a experimentar
 
-- **Indicadores por zona**: em **Apresentação (desagregar)**, ponha o nível de zona em **Linhas** e mantenha uma só ronda em **Filtro (subconjunto)**. Mude o **Tipo de apresentação** para **Mapa** para ter o mapa de um indicador.
+- **Indicadores por área**: em **Apresentação (desagregar)**, ponha o nível de zona em **Linhas** e mantenha uma só ronda em **Filtro (subconjunto)**. Mude o **Tipo de apresentação** para **Mapa** para ter o mapa de um indicador.
 - **Um indicador ao longo das rondas**: **Gráfico de barras** com as rondas em **Barras**. As rondas são fotografias do inquérito, não uma série contínua, por isso as barras são mais honestas do que uma linha.
-- **Taxas de "não sabe" e de valores em falta** ao lado da tabela principal, para mostrar que indicadores assentam em menos respostas.
+- **Taxas de « não sabe » e de valores em falta** ao lado da tabela principal, para mostrar que indicadores assentam em menos respostas.
 
 ## Ponto de verificação
 

@@ -171,7 +171,7 @@ An HFA indicator is defined once and computed for every facility in every round 
 
 - **Indicator code**: a formula over the round's variables that gives each facility's value, either yes/no (a **binary** indicator) or a number (a **numeric** indicator). For example, `inf_19 == 1` is yes when the answer code is 1.
 - **Filter code** (optional): a yes/no formula that decides which facilities are counted. A condition such as "among facilities that have a vehicle" goes in the filter, so it defines the denominator.
-- **Aggregation**: **average** or **total**. A binary indicator with average gives the percentage of facilities where the condition holds. A numeric indicator with average gives the mean per facility, and with total the sum over facilities.
+- **Aggregation**: **Average** or **Sum**. A binary indicator with average gives the percentage of facilities where the condition holds. A numeric indicator with average gives the mean per facility, and with sum the total over facilities.
 - **Category, sub-category and service categories**, which organize the indicator list and the charts.
 - **Variant group** (optional): a breakdown of one indicator by item, each item with its own code, such as a vaccine delivered by fixed or mobile strategy.
 
@@ -184,7 +184,7 @@ A standard set of indicators is available as a starting point. The AI assistant 
 The HFA module computes each indicator for every facility and round, then combines facilities by admin area and nationally:
 
 - an **average** is the weighted sum of facility values divided by the sum of weights of the facilities with a value;
-- a **total** is the weighted sum of facility values.
+- a **sum** is the weighted total of facility values.
 
 **Sampling weights** are uploaded per round, one weight per facility, with an optional sampling stratum. They are used only when the module setting **Use sample weights for calculations** is on; it is off by default. When it is on, a facility without a weight counts with a weight of 1. When it is off, every facility counts equally. The stratum is stored but not yet used, so the platform gives point estimates without confidence intervals or significance tests.
 
@@ -555,7 +555,7 @@ PRESENTER NOTES:
 | **Indicator code** | Gives each facility's value, yes/no or a number | `inf_07d == 1` (vehicle in working order, with fuel and driver) |
 | **Filter code** | Decides which facilities are counted | `inf_07 == 1` (facility has a vehicle) |
 | **Type** | Binary (yes/no) or numeric | Binary |
-| **Aggregation** | Average or total across facilities | Average: % of facilities |
+| **Aggregation** | Average or sum across facilities | Average: % of facilities |
 
 The code is written for each round, because a question can change between rounds. A standard set of indicators is the starting point.
 

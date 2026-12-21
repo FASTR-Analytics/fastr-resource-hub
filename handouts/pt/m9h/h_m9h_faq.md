@@ -63,7 +63,7 @@ Muito pouco. Exporte uma linha por unidade para a ronda, com uma coluna de ident
 Ver: *01 Antes de começar: preparar os ficheiros do inquérito*
 
 **O XLSForm é necessário no passo das unidades?**
-Não. Onde o passo das unidades o pede, é opcional e está indicado como tal. O questionário XLSForm é obrigatório para os dados propriamente ditos, no primeiro passo de cada importação, porque dá à plataforma as perguntas e os rótulos das respostas.
+Não. Onde o passo das unidades o pede, é opcional e está indicado como tal. O questionário XLSForm é obrigatório para os dados propriamente ditos, no primeiro passo de cada importação, porque dá à plataforma as perguntas e as etiquetas das respostas.
 <!-- TO CONFIRM: which screen "the facility step" refers to -->
 Ver: *04 Importar uma ronda do inquérito*
 
@@ -72,7 +72,7 @@ Não há um ficheiro separado de unidades ou da amostra para carregar. Cada impo
 Ver: *04 Importar uma ronda do inquérito*
 
 **O carregamento das unidades HFA é tarefa da equipa do HMIS?**
-Não. A lista de unidades HFA é separada da lista de unidades do HMIS, e as duas não estão ligadas. A equipa HFA constrói e mantém a sua própria lista através das suas importações de dados.
+Não. A lista de unidades HFA é separada da lista de unidades do sistema de informação sanitária (HMIS), e as duas não estão ligadas. A equipa HFA constrói e mantém a sua própria lista através das suas importações de dados.
 Ver: *04 Importar uma ronda do inquérito*
 
 **No separador Dados, cada linha é uma variável numa ronda?**
@@ -93,7 +93,7 @@ No passo **Alterações** da importação, em **Reatribuir valores**, acrescente
 Ver: *04 Importar uma ronda do inquérito*
 
 **Como se acrescentam outros atributos das unidades, como etiquetas de tipo?**
-Associe a coluna como coluna personalizada no passo **Estabelecimentos** da importação e dê-lhe um rótulo. A importação ativa essa coluna na configuração HFA por si.
+Associe a coluna como coluna personalizada no passo **Estabelecimentos** da importação e dê-lhe uma etiqueta. A importação ativa essa coluna na configuração HFA por si.
 Ver: *04 Importar uma ronda do inquérito*
 
 **À medida que se acrescentam rondas, "Adicionar novos estabelecimentos e atualizar os existentes" é o modo de importação habitual?**
@@ -104,7 +104,7 @@ Ver: *04 Importar uma ronda do inquérito*
 ## Rondas e ponderações
 
 **Que mês e ano recebe um ponto temporal quando uma ronda se estende por vários meses?**
-Por agora, uma ronda tem um só mês e ano. Use o mês em que terminou o trabalho de campo e ponha o período completo no rótulo, por exemplo "Ronda 2 (mar.–mai. 2025)". Ainda não é possível dar a uma ronda um mês de início e um mês de fim.
+Por agora, uma ronda tem um só mês e ano. Use o mês em que terminou o trabalho de campo e ponha o período completo na etiqueta, por exemplo "Ronda 2 (mar.–mai. 2025)". Ainda não é possível dar a uma ronda um mês de início e um mês de fim.
 <!-- TO CONFIRM: end month as the team's convention -->
 Ver: *03 Adicionar uma ronda do inquérito*
 

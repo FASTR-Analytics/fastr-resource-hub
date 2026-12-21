@@ -79,7 +79,7 @@ Uma variável é uma pergunta, ou uma opção de uma pergunta de escolha múltip
 | Comparar com códigos | `inf_19 == 1` | E não `inf_19 == "yes"`: a plataforma lê os códigos de resposta, não as etiquetas das respostas. |
 | Uma opção de escolha múltipla | `fin_01a_b == 1` | Cada opção é uma variável própria: 1 se assinalada, 0 se não. |
 
-**Códigos especiais** como "não sabe", "recusou", "não aplicável" ou "outro" nunca são um sim. Procure os seus códigos no questionário; muitas vezes são números negativos, como -99. Testar o sim diretamente deixa-os de fora.
+**Códigos especiais** como "não sabe", "recusou", "não se aplica" ou "outro" nunca são um sim. Procure os seus códigos no questionário; muitas vezes são números negativos, como -99. Testar o sim diretamente deixa-os de fora.
 
 **Respostas em branco.** Uma unidade sanitária sem resposta a uma pergunta usada no código fica fora desse indicador, a não ser que o resultado seja claro sem ela. `a == 1 OR b == 1` dá sim quando `a` é 1, mesmo que `b` esteja em branco.
 
@@ -108,14 +108,14 @@ O filtro também elimina respostas impossíveis. "Número de médicas": código 
 
 Num indicador **Numérico**, o código pode fazer contas com `+`, `-`, `*` e `/`. Uma duração perguntada em anos e meses passa a meses: `sh_04a_y * 12 + sh_04a_m`.
 
-Um **índice** combina outros indicadores. Refira-os pelo seu identificador, que aparece em **Outros indicadores**, como `ind118`. Um sim conta como 1 e um não como 0.
+Um **índice** combina outros indicadores. Indique-os pelo seu identificador, que aparece em **Outros indicadores**, como `ind118`. Um sim conta como 1 e um não como 0.
 
 - Todos os itens presentes (sim/não): `ind118 == 1 AND ind124 == 1 AND ind130 == 1`
 - Proporção de itens presentes (número, média): `(ind118 + ind124 + ind130) / 3`
 
 Construir a partir de indicadores, e não de variáveis brutas, faz com que uma correção num item passe para o índice. Um indicador nunca se pode referir a si próprio, nem diretamente nem através de outro indicador.
 
-<h2 class="step-h"><span class="step-n">6</span><span>Escrever um, guardá-lo, copiá-lo</span></h2>
+<h2 class="step-h"><span class="step-n">6</span><span>Escrever, guardar e copiar um indicador</span></h2>
 
 1. Clique em **Adicionar** no separador **Indicadores**, preencha as etiquetas, a categoria, o tipo e a agregação, e guarde. Clique na sua linha para abrir o editor.
 2. Clique em **Código do indicador** da primeira ronda. Insira a variável a partir do painel e escreva `== 1`. Acrescente um filtro se a etiqueta disser "entre".
@@ -123,7 +123,7 @@ Construir a partir de indicadores, e não de variáveis brutas, faz com que uma 
 4. Se houver várias rondas, clique em **Copiar para os outros pontos temporais** na caixa que escreveu. Depois verifique cada ronda: se a pergunta mudou, ajuste o código dessa ronda; se não foi feita, deixe essa ronda vazia.
 5. Clique em **Guardar** ou **Guardar e fechar**. **Cancelar** descarta as suas alterações.
 
-Qualquer gravação devolve o indicador ao estado **Requer verificação pela IA** (folheto seguinte). **Marcar como verificado** guarda e marca o indicador como verificado por si. **Eliminar** retira-o.
+Qualquer gravação devolve o indicador ao estado **Requer verificação pela IA** (ficha seguinte). **Marcar como verificado** guarda e marca o indicador como verificado por si. **Eliminar** retira-o.
 
 <div class="screenshot-placeholder">
 Captura de ecrã: editor com código e filtro preenchidos para a ronda 1, Copiar para os outros pontos temporais na caixa, Guardar e Guardar e fechar na barra de cima (PT) → resources/screenshots/hfa_v2_pt/37_code_filter_copy.png
@@ -135,13 +135,13 @@ Captura de ecrã: editor com código e filtro preenchidos para a ronda 1, Copiar
 
 ## Perguntas frequentes
 
-**Porque é que alguns indicadores predefinidos referem duas variáveis para uma só pergunta?** Por exemplo, `chal_02_a == 1 & chal_01_a == 1`. Normalmente, a segunda pergunta só é feita quando a primeira tem resposta sim, por isso o código só conta uma unidade sanitária quando as duas são sim. Quando a primeira pergunta é uma condição ("entre as unidades sanitárias afetadas"), deve antes ir para o filtro. <!-- TO CONFIRM (analysis team): the intent of chal_01/chal_02 pairs in the default set, and whether they should move to code + filter -->
+**Porque é que alguns indicadores predefinidos referem duas variáveis para uma só pergunta?** Por exemplo, `chal_02_a == 1 & chal_01_a == 1`. Normalmente, a segunda pergunta só é feita quando a primeira tem resposta sim, por isso o código só conta uma unidade sanitária quando as duas são sim. Quando a primeira pergunta é uma condição ("entre as unidades sanitárias afetadas"), deve ir para o filtro. <!-- TO CONFIRM (analysis team): the intent of chal_01/chal_02 pairs in the default set, and whether they should move to code + filter -->
 
 **Como faço indicadores a partir do tipo de unidade ou da região?** Faça um indicador de sim/não por valor, por exemplo "tipo de unidade sanitária: centro de saúde" com `id_fac_type == 2`. Use o código do questionário. Para resultados *desagregados* por tipo de unidade ou por região, não precisa de indicadores: ative **Tipos de estabelecimentos de saúde** na **Configuração** do HFA e gere um novo pacote de resultados. <!-- TO CONFIRM: whether one indicator per value is the standard, and whether these belong in an "ID" category -->
 
-**E as funções obstétricas e neonatais de urgência (EmONC)?** Um indicador de sim/não por função, numa mesma família com o mesmo início de etiqueta, por exemplo "Função EmONC realizada nos últimos 3 meses: parto vaginal assistido". Um índice pode depois contar as unidades sanitárias que realizaram todas as funções. <!-- TO CONFIRM: one indicator per signal function is the standard; label wording and the 3-month period -->
+**E as funções sinalizadoras dos cuidados obstétricos e neonatais de emergência (EmONC)?** Um indicador de sim/não por função, numa mesma família com o mesmo início de etiqueta, por exemplo "Função sinalizadora EmONC realizada nos últimos 3 meses: parto vaginal assistido". Um índice pode depois contar as unidades sanitárias que realizaram todas as funções. <!-- TO CONFIRM: one indicator per signal function is the standard; label wording and the 3-month period -->
 
-**Um indicador pode não ter código em algumas rondas?** Sim. Essa ronda fica sem valor observado; o folheto sobre os resultados explica como ele pode, ainda assim, aparecer.
+**Um indicador pode não ter código em algumas rondas?** Sim. Essa ronda fica sem valor observado; a ficha sobre os resultados explica como ele pode, ainda assim, aparecer.
 
 ## O que pode correr mal
 

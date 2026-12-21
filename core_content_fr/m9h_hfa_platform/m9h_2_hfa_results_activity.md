@@ -9,7 +9,7 @@ paginate: true
 **Dans cette session pratique, vous allez :**
 
 - Ouvrir l'onglet **FOSA** dans **Explorer** et comparer les vagues et les zones
-- Passer des valeurs **Observées** aux valeurs **Avec valeurs reportées**
+- Passer de **Observées** à **Avec valeurs reportées**, et inversement
 - Créer un graphique ou un tableau FOSA avec la taille de l'échantillon dans les en-têtes de colonnes
 - Vérifier les taux de « ne sait pas » et de valeurs manquantes avant de citer un chiffre
 
