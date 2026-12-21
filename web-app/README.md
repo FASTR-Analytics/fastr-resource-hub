@@ -10,6 +10,7 @@ Render deploys it from `main`.
 > - **[ABOUT.md](ABOUT.md)**: what the app does and how to use it.
 > - **[ARCHITECTURE.md](ARCHITECTURE.md)**: tech stack, data flow, routes, AI tools.
 > - **[REDESIGN_PLAN.md](REDESIGN_PLAN.md)**: the December 2026 redesign, what was decided and what is left.
+> - **[DEPLOY.md](DEPLOY.md)**: running it on your own server with Docker (`Dockerfile` and `docker-compose.yml` at the repo root).
 
 ## Quickstart
 

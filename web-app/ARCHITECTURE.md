@@ -808,6 +808,8 @@ Simple password-based session auth:
 
 ## Deployment
 
+To run it elsewhere, use the Docker image (`Dockerfile`, `docker-compose.yml` at the repo root); see [DEPLOY.md](DEPLOY.md). With `STORAGE_DIR` set, every file the server writes (uploaded pictures, imported slides, exports) goes under that folder (`server/services/storagePaths.ts`).
+
 **Hosted on Render.com:**
 - Auto-deploys when you push to main branch
 - Database: Turso (Tokyo region, closest to Australia)
