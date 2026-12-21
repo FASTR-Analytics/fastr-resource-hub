@@ -221,13 +221,6 @@ export const workshopAPI = {
   },
 
   /**
-   * Get a specific workshop configuration
-   */
-  async get(id: string): Promise<WorkshopConfig> {
-    return fetchJSON(`/workshops/${id}`)
-  },
-
-  /**
    * Get a workshop configuration plus its version stamp (from the
    * X-Workshop-Updated-At response header). Pass `updatedAt` back to
    * `update()` so the server can detect edits made elsewhere.
@@ -387,29 +380,6 @@ export const contentAPI = {
     return fetchJSON(`/content/templates?language=${language}`)
   },
 
-  /**
-   * Get a specific topic's slide content
-   */
-  async getTopic(topicId: string): Promise<{ id: string; title: string; content: string; slides: string[] }> {
-    return fetchJSON(`/content/topic/${topicId}`)
-  },
-
-  /**
-   * Get a specific template's content
-   */
-  async getTemplate(templateId: string): Promise<{ id: string; name: string; content: string }> {
-    return fetchJSON(`/content/templates/${templateId}`)
-  },
-
-  /**
-   * Rebuild content from methodology files
-   */
-  async rebuild(): Promise<{ success: boolean; message: string; duration: number; output?: string }> {
-    return fetchJSON('/content/rebuild', {
-      method: 'POST',
-      timeout: 180000,  // 3 minute timeout for rebuild
-    })
-  },
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -442,45 +412,6 @@ export const aiAPI = {
     })
   },
 
-  /**
-   * Simple text generation (no tools)
-   */
-  async generate(prompt: string, systemPrompt?: string): Promise<{ text: string }> {
-    return fetchJSON('/ai/generate', {
-      method: 'POST',
-      body: JSON.stringify({
-        prompt,
-        systemPrompt,
-      }),
-    })
-  },
-
-  /**
-   * Generate workshop objectives
-   */
-  async generateObjectives(context: {
-    country: string
-    modules: string[]
-    duration: number
-  }): Promise<{ objectives: string[] }> {
-    return fetchJSON('/ai/objectives', {
-      method: 'POST',
-      body: JSON.stringify(context),
-    })
-  },
-
-  /**
-   * Generate suggested schedule
-   */
-  async generateSchedule(context: {
-    workshopConfig: WorkshopConfig
-    modules: string[]
-  }): Promise<{ days: DaySchedule[] }> {
-    return fetchJSON('/ai/schedule', {
-      method: 'POST',
-      body: JSON.stringify(context),
-    })
-  },
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -516,70 +447,6 @@ export const exportAPI = {
     })
   },
 
-  /**
-   * Build markdown deck
-   * @param language - Optional language override
-   */
-  async buildMarkdown(workshopId: string, language?: Language): Promise<{ markdown: string; path: string }> {
-    const langParam = language ? `?language=${language}` : ''
-    return fetchJSON(`/export/${workshopId}/markdown${langParam}`, {
-      method: 'POST',
-    })
-  },
-
-  /**
-   * Build HTML preview
-   * @param language - Optional language override
-   */
-  async buildHTML(workshopId: string, language?: Language): Promise<{ html: string; path: string }> {
-    const langParam = language ? `?language=${language}` : ''
-    return fetchJSON(`/export/${workshopId}/html${langParam}`, {
-      method: 'POST',
-    })
-  },
-
-  /**
-   * Build PDF
-   * @param language - Optional language override
-   */
-  async buildPDF(workshopId: string, language?: Language): Promise<{ path: string }> {
-    const langParam = language ? `?language=${language}` : ''
-    return fetchJSON(`/export/${workshopId}/pdf${langParam}`, {
-      method: 'POST',
-    })
-  },
-
-  /**
-   * Build PowerPoint
-   * @param language - Optional language override
-   */
-  async buildPPTX(workshopId: string, language?: Language): Promise<{ path: string }> {
-    const langParam = language ? `?language=${language}` : ''
-    return fetchJSON(`/export/${workshopId}/pptx${langParam}`, {
-      method: 'POST',
-    })
-  },
-
-  /**
-   * Get download URL for a generated file
-   */
-  getDownloadURL(workshopId: string, format: 'md' | 'html' | 'pdf' | 'pptx'): string {
-    return `${API_BASE}/export/${workshopId}/download/${format}`
-  },
-
-  /**
-   * List generated outputs for a workshop
-   */
-  async listOutputs(workshopId: string): Promise<
-    Array<{
-      name: string
-      format: string
-      size: number
-      modified: string
-    }>
-  > {
-    return fetchJSON(`/export/${workshopId}/outputs`)
-  },
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -626,21 +493,6 @@ export const assetsAPI = {
     return result.asset
   },
 
-  /**
-   * Delete an asset
-   */
-  async delete(workshopId: string, filename: string): Promise<void> {
-    await fetchJSON(`/assets/${workshopId}/${filename}`, {
-      method: 'DELETE',
-    })
-  },
-
-  /**
-   * Get the full URL for an asset
-   */
-  getURL(workshopId: string, filename: string): string {
-    return `${API_BASE}/assets/${workshopId}/file/${filename}`
-  },
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -734,25 +586,6 @@ export const importAPI = {
     })
   },
 
-  async listModules(): Promise<ImportedModule[]> {
-    return fetchJSON('/import/modules')
-  },
-
-  async getModule(id: string): Promise<ImportedModule & { slides: any[] }> {
-    return fetchJSON(`/import/modules/${id}`)
-  },
-
-  async deleteModule(id: string): Promise<void> {
-    await fetchJSON(`/import/modules/${id}`, { method: 'DELETE' })
-  },
-
-  async updateSlide(moduleId: string, slideId: number, markdown: string): Promise<void> {
-    await fetchJSON(`/import/modules/${moduleId}/slides/${slideId}`, {
-      method: 'PUT',
-      body: JSON.stringify({ markdown }),
-    })
-  },
-
   // Export converted slides as PPTX
   async exportPPTX(slides: Array<{ markdown: string; title?: string }>, moduleName: string): Promise<{ downloadUrl: string; filename: string }> {
     return fetchJSON('/import/export-pptx', {
@@ -782,86 +615,6 @@ export const importAPI = {
     return response.json()
   },
 
-  async listExternalDecks(): Promise<ExternalDeck[]> {
-    return fetchJSON('/import/external')
-  },
-
-  async getExternalDeck(id: string): Promise<ExternalDeck & { pages: ExternalPage[] }> {
-    return fetchJSON(`/import/external/${id}`)
-  },
-
-  async deleteExternalDeck(id: string): Promise<void> {
-    await fetchJSON(`/import/external/${id}`, { method: 'DELETE' })
-  },
-
-  getExternalPageURL(deckId: string, pageNum: number): string {
-    return `${API_BASE}/import/external/${deckId}/pages/${pageNum}`
-  },
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Storage API (cross-category storage management)
-// ─────────────────────────────────────────────────────────────────────────────
-
-export const storageAPI = {
-  async listOutputs(): Promise<{ files: Array<{ name: string; format: string; size: number; modified: string }>; totalSize: number }> {
-    return fetchJSON('/export/storage')
-  },
-
-  async deleteOutput(filename: string): Promise<{ success: boolean }> {
-    return fetchJSON(`/export/outputs/${encodeURIComponent(filename)}`, { method: 'DELETE' })
-  },
-
-  async clearOutputs(): Promise<{ success: boolean; deleted: number }> {
-    return fetchJSON('/export/outputs', { method: 'DELETE' })
-  },
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Preview API (browser-based Marp rendering)
-// ─────────────────────────────────────────────────────────────────────────────
-
-let marpInstance: any = null
-
-export const previewAPI = {
-  /**
-   * Initialize Marp for browser-based rendering
-   */
-  async initMarp(): Promise<void> {
-    if (marpInstance) return
-
-    // Dynamic import of Marp for browser
-    const MarpModule = await import('@marp-team/marp-core/browser')
-    const Marp = (MarpModule as any).Marp || (MarpModule as any).default
-    marpInstance = new Marp({ html: true })
-
-    // Load FASTR theme
-    try {
-      const themeResponse = await fetch('/fastr-theme.css')
-      if (themeResponse.ok) {
-        const themeCSS = await themeResponse.text()
-        marpInstance.themeSet.add(themeCSS)
-      }
-    } catch (e) {
-      console.warn('Could not load FASTR theme:', e)
-    }
-  },
-
-  /**
-   * Render markdown to HTML for preview
-   */
-  async renderMarkdown(markdown: string): Promise<{ html: string; css: string }> {
-    await this.initMarp()
-    return marpInstance.render(markdown)
-  },
-
-  /**
-   * Render a single slide
-   */
-  async renderSlide(slideMarkdown: string): Promise<string> {
-    const { html, css } = await this.renderMarkdown(slideMarkdown)
-    return `<style>${css}</style>${html}`
-  },
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -874,7 +627,6 @@ const api = {
   listCountries: workshopAPI.countries,
   listDeckTemplates: workshopAPI.templates,
   createFromTemplate: workshopAPI.fromTemplate,
-  getWorkshop: workshopAPI.get,
   getWorkshopWithMeta: workshopAPI.getWithMeta,
   createWorkshop: workshopAPI.create,
   updateWorkshop: workshopAPI.update,
@@ -887,36 +639,13 @@ const api = {
   // Content library (with language support)
   getModules: contentAPI.getModules,
   getTemplates: contentAPI.getTemplates,
-  getTopicContent: contentAPI.getTopic,
-  getTemplateContent: contentAPI.getTemplate,
 
   // AI
   aiChat: aiAPI.chat,
-  aiGenerate: aiAPI.generate,
-  generateObjectives: aiAPI.generateObjectives,
-  generateSchedule: aiAPI.generateSchedule,
-
-  // Export (with language support)
-  buildMarkdown: exportAPI.buildMarkdown,
-  buildHTML: exportAPI.buildHTML,
-  buildPDF: exportAPI.buildPDF,
-  buildPPTX: exportAPI.buildPPTX,
-  getDownloadURL: exportAPI.getDownloadURL,
-  listOutputs: exportAPI.listOutputs,
-
-  // Preview
-  initMarp: previewAPI.initMarp,
-  renderMarkdown: previewAPI.renderMarkdown,
-  renderSlide: previewAPI.renderSlide,
-
-  // Content rebuild
-  rebuildContent: contentAPI.rebuild,
 
   // Assets
   listAssets: assetsAPI.list,
   uploadAsset: assetsAPI.upload,
-  deleteAsset: assetsAPI.delete,
-  getAssetURL: assetsAPI.getURL,
 }
 
 export default api
