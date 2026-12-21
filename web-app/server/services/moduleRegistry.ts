@@ -231,15 +231,6 @@ export function getModuleNamesDict(language: Language = 'en'): Record<number | s
 }
 
 /**
- * Get AI context info for a module (by number key like 0, 1, 2, etc.)
- */
-export function getModuleAIContext(id: number): AIContext | null {
-  const modules = loadModulesRegistry()
-  const mod = modules.find(m => m.number === String(id))
-  return mod?.ai_context || null
-}
-
-/**
  * Load imported modules from database.
  * Returns them formatted for the content API with isImported flag.
  */
@@ -258,13 +249,4 @@ export async function loadImportedModules(): Promise<Array<{
     slideCount: row.slide_count,
     isImported: true as const,
   }))
-}
-
-/**
- * Invalidate all caches (call after content rebuild)
- */
-export function invalidateRegistryCache(): void {
-  modulesCache = null
-  sessionsCache = null
-  metaCache.clear()
 }

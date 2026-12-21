@@ -140,40 +140,6 @@ interface PersistedExtractedSlide {
 // PPTX text + image extraction
 // ─────────────────────────────────────────────────────────────────────────────
 
-async function extractPPTXSlides(buffer: Buffer): Promise<ExtractedSlide[]> {
-  const zip = await JSZip.loadAsync(buffer)
-  const slides: ExtractedSlide[] = []
-
-  // Find all slide XML files (ppt/slides/slide1.xml, slide2.xml, etc.)
-  const slideFiles = Object.keys(zip.files)
-    .filter(name => /^ppt\/slides\/slide\d+\.xml$/.test(name))
-    .sort((a, b) => {
-      const numA = parseInt(a.match(/slide(\d+)/)?.[1] || '0')
-      const numB = parseInt(b.match(/slide(\d+)/)?.[1] || '0')
-      return numA - numB
-    })
-
-  for (let i = 0; i < slideFiles.length; i++) {
-    const slideFile = slideFiles[i]
-    const xml = await zip.files[slideFile].async('string')
-    const text = extractTextFromSlideXML(xml)
-
-    // Extract images from slide relationships
-    const slideNum = slideFile.match(/slide(\d+)/)?.[1] || ''
-    const relsPath = `ppt/slides/_rels/slide${slideNum}.xml.rels`
-    const images = await extractSlideImages(zip, relsPath)
-
-    slides.push({
-      index: i,
-      text: text.trim(),
-      wordCount: text.trim().split(/\s+/).filter(Boolean).length,
-      images: images.length > 0 ? images : undefined,
-    })
-  }
-
-  return slides
-}
-
 /**
  * Extract PPTX slides with images persisted to disk instead of base64.
  */
@@ -233,68 +199,6 @@ function extractTextFromSlideXML(xml: string): string {
     }
   }
   return paragraphs.join('\n')
-}
-
-/**
- * Extract images referenced by a slide from its .rels file
- */
-async function extractSlideImages(zip: JSZip, relsPath: string): Promise<SlideImage[]> {
-  const relsFile = zip.files[relsPath]
-  if (!relsFile) return []
-
-  const relsXml = await relsFile.async('string')
-  const images: SlideImage[] = []
-
-  // Find <Relationship Type="...image" Target="../media/imageN.xxx" />
-  const relRegex = /<Relationship[^>]*Type="[^"]*\/image"[^>]*Target="([^"]+)"/g
-  let match
-  while ((match = relRegex.exec(relsXml)) !== null) {
-    let target = match[1]
-    // Resolve relative path (../media/image1.png -> ppt/media/image1.png)
-    if (target.startsWith('../')) {
-      target = 'ppt/' + target.slice(3)
-    } else if (!target.startsWith('ppt/')) {
-      target = 'ppt/slides/' + target
-    }
-
-    const mediaFile = zip.files[target]
-    if (!mediaFile) continue
-
-    // Determine content type from extension
-    const ext = path.extname(target).toLowerCase()
-    const contentTypeMap: Record<string, string> = {
-      '.png': 'image/png',
-      '.jpg': 'image/jpeg',
-      '.jpeg': 'image/jpeg',
-      '.gif': 'image/gif',
-      '.bmp': 'image/bmp',
-      '.svg': 'image/svg+xml',
-      '.tiff': 'image/tiff',
-      '.tif': 'image/tiff',
-      '.emf': 'image/x-emf',
-      '.wmf': 'image/x-wmf',
-    }
-
-    const contentType = contentTypeMap[ext]
-    // Skip non-standard image formats that Claude can't process
-    if (!contentType || contentType === 'image/x-emf' || contentType === 'image/x-wmf') continue
-
-    try {
-      const base64 = await mediaFile.async('base64')
-      // Skip very small images (likely 1x1 placeholders) and very large ones
-      if (base64.length < 100 || base64.length > 10_000_000) continue
-
-      images.push({
-        filename: path.basename(target),
-        base64,
-        contentType,
-      })
-    } catch {
-      // Skip images that fail to extract
-    }
-  }
-
-  return images
 }
 
 /**

@@ -64,7 +64,7 @@ The mock-up (phase M) is the reference. Where the mock-up and this text disagree
 
 Changed 21 December 2026: every slide with a title opens in fields, in its own order. Title, paragraphs, subheads and lists (bullets or numbered, one level, one line per item) are fields. Pictures, tables, layouts (`<div>`), quotes, nested lists, code and text with `{{PLACEHOLDERS}}` are fixed blocks: shown in place by name ("Picture: …", "Table"), kept exactly as written. A placeholder that Deck details fills (objectives, expected outputs, dates and so on) shows a **Deck details** button. Presenter notes have their own field. Only a file holding several slides still opens in the Markdown editor; **Edit as Markdown** stays under the fields.
 
-Result: 625 of the 643 library and template slides (EN and FR) open in fields, and all come back unchanged (`slideShape.test.ts`). Before: 134 of 586. Still to do: inline bold (`**Lead:**`) shows its asterisks in the text fields.
+Result: 625 of the 643 library and template slides (EN and FR) open in fields, and all come back unchanged (`slideShape.test.ts`). Before: 134 of 586. Text and point fields show **bold** and *italic* as formatting (`InlineField.tsx`, `lib/inlineMarkdown.ts`; Ctrl/Cmd+B and +I); all 2,701 texts and points in the library come back unchanged.
 
 The rule lives in one tested function, `client/src/lib/slideShape.ts`, with `parse()` and `serialize()`. A round-trip test runs it over every file in `core_content/` and `core_content_fr/`: any slide that qualifies must come back unchanged after parse and serialize.
 
@@ -466,8 +466,8 @@ Claire, 18 December 2026: plan a clean of the older code that is still in the ap
 - Server: every route in the list above is removed, plus `/content/topic/:id`, `/content/templates/:id` and `/content/slide/*`, which no screen, script or saved deck calls. `/content/slide/*` returned slide text, not pictures, so the "Keep" note above was wrong. About 1,860 lines.
 - Kept: picture routes that saved slides link to (`/import/modules/:id/images/...`, `/import/external/:id/pages/...`, `/assets/:workshopId/file/...`, `/assets/library/:category/:filename`).
 - Checks: type check, 267 tests, build; every screen in EN and FR with no console errors; PowerPoint and PDF export of three real decks (copies of Mauritanie, Senegal, Sierra Leone onboarding).
-- Skipped: the two-week log on the live site (step 2). All these routes need a sign-in, and no caller was found outside the app except `scripts/ai_stress_test.py` and `scripts/ai_pressure_test.py`, whose parse-agenda and webinar phases will now fail.
-- Still to look at: services left with no caller (`pdfGenerator`, `marpService` exports, webinar code in `deckBuilder.ts`).
+- Skipped: the two-week log on the live site (step 2). All these routes need a sign-in, and no caller was found outside the app except `scripts/ai_stress_test.py` and `scripts/ai_pressure_test.py`; their parse-agenda and webinar parts were removed on 21 December.
+- Also removed 21 December: server functions left with no caller (`generateHTML`, `getThemeCSS`, `getMarpCSS`, `getRepoRoot`, `getModuleAIContext`, `invalidateRegistryCache`, three database delete/update helpers, the old PowerPoint text extractor). `deckBuilder.ts` holds no webinar-only code; webinar decks build like workshops.
 
 ## Existing decks and the live site
 

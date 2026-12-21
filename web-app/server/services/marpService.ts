@@ -14,7 +14,6 @@ const REPO_ROOT = process.env.NODE_ENV === 'production'
 // Singleton Marp instance and theme cache
 let marpInstance: any = null
 let fastrThemeCSS: string = ''
-let marpCSS: string = ''  // Cached CSS from last render
 
 // All loaded theme CSS keyed by Marp theme name (e.g. 'fastr', 'fastr-2026')
 const themeCSS: Record<string, string> = {}
@@ -77,15 +76,7 @@ export function renderMarkdown(markdown: string): { html: string; css: string } 
   }
 
   const result = marpInstance.render(markdown)
-  marpCSS = result.css  // Cache for later use
   return result
-}
-
-/**
- * Get the cached FASTR theme CSS (classic theme for backward compatibility)
- */
-export function getThemeCSS(): string {
-  return fastrThemeCSS
 }
 
 /**
@@ -96,18 +87,4 @@ export function getThemeCSS(): string {
 export function getThemeCSSByName(theme?: string): string {
   const spec = getThemeSpec(theme)
   return themeCSS[spec.marpTheme] || fastrThemeCSS
-}
-
-/**
- * Get the Marp CSS from the last render
- */
-export function getMarpCSS(): string {
-  return marpCSS
-}
-
-/**
- * Get the repo root path
- */
-export function getRepoRoot(): string {
-  return REPO_ROOT
 }

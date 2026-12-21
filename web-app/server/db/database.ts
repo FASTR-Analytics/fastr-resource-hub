@@ -487,12 +487,6 @@ export async function createImportedModule(id: string, name: string, sourceFilen
   })
 }
 
-export async function deleteImportedModule(id: string) {
-  // Delete slides first (cascade may not work in all SQLite modes)
-  await db.execute({ sql: 'DELETE FROM imported_slides WHERE module_id = ?', args: [id] })
-  await db.execute({ sql: 'DELETE FROM imported_modules WHERE id = ?', args: [id] })
-}
-
 export async function getImportedSlides(moduleId: string): Promise<ImportedSlideRow[]> {
   const result = await db.execute({
     sql: 'SELECT * FROM imported_slides WHERE module_id = ? ORDER BY slide_order',
@@ -511,13 +505,6 @@ export async function saveImportedSlides(moduleId: string, slides: Array<{ order
       args: [moduleId, slide.order, slide.originalText, slide.markdown, slide.title]
     })
   }
-}
-
-export async function updateImportedSlide(id: number, markdown: string) {
-  await db.execute({
-    sql: 'UPDATE imported_slides SET markdown = ? WHERE id = ?',
-    args: [markdown, id]
-  })
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -579,11 +566,6 @@ export async function getExternalPages(deckId: string): Promise<ExternalPageRow[
     args: [deckId]
   })
   return result.rows as unknown as ExternalPageRow[]
-}
-
-export async function deleteExternalDeck(id: string) {
-  await db.execute({ sql: 'DELETE FROM external_pages WHERE deck_id = ?', args: [id] })
-  await db.execute({ sql: 'DELETE FROM external_decks WHERE id = ?', args: [id] })
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

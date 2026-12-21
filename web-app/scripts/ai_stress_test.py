@@ -3,10 +3,8 @@
 Stress-test the FASTR AI endpoints. Companion to ai_pressure_test.py.
 
 What this hits, hard:
-- /api/ai/generate-webinar  (paused — must always return 503 cleanly)
 - /api/ai/generate-workshop (the one that's actually wired up)
 - /api/ai/chat              (workshop-builder tool calls)
-- /api/ai/parse-agenda      (text path)
 
 For each endpoint we fire concurrent requests, watch the latency distribution,
 and confirm error codes match expectations. The point isn't to load-test prod —
@@ -92,15 +90,6 @@ def show_failures(label, results, expected_status):
 # Test bodies
 # ─────────────────────────────────────────────────────────────────────────────
 
-def req_webinar_paused(s, i):
-    return s.post(f"{BASE}/api/ai/generate-webinar", json={"prompt": f"stress {i}"})
-
-
-def req_parse_agenda_tiny(s, i):
-    text = f"FASTR Workshop — Test {i}\nDay 1\n  09:00-10:00 Introduction to FASTR\n  10:00-10:15 Tea Break\n"
-    return s.post(f"{BASE}/api/ai/parse-agenda", json={"text": text})
-
-
 def req_chat_simple(s, i):
     return s.post(
         f"{BASE}/api/ai/chat",
@@ -141,36 +130,6 @@ def req_generate_workshop(s, i):
 # ─────────────────────────────────────────────────────────────────────────────
 # Test suites
 # ─────────────────────────────────────────────────────────────────────────────
-
-def stress_webinar_503(n=40):
-    print("=" * 70)
-    print(f"S1 — webinar 503 hammer (n={n}, concurrent)")
-    print("=" * 70)
-    results = fire(make_session, req_webinar_paused, n, max_workers=10)
-    summarize("webinar-503", results)
-    ok = show_failures("webinar-503", results, 503)
-    body_ok = True
-    for r in results:
-        if r["status"] == 503 and "webinar_generator_paused" not in r["body"]:
-            print(f"  ✗ 503 body missing 'webinar_generator_paused': {r['body'][:200]}")
-            body_ok = False
-            break
-    if ok and body_ok:
-        print("  ✓ every request returned 503 with the right error code")
-    return ok and body_ok
-
-
-def stress_parse_agenda(n=10):
-    print("\n" + "=" * 70)
-    print(f"S2 — parse-agenda (n={n}, lighter load — touches Anthropic API)")
-    print("=" * 70)
-    results = fire(make_session, req_parse_agenda_tiny, n, max_workers=4)
-    summarize("parse-agenda", results)
-    ok = show_failures("parse-agenda", results, 200)
-    if ok:
-        print("  ✓ every parse-agenda returned 200")
-    return ok
-
 
 def stress_chat_bad(n=8):
     print("\n" + "=" * 70)
@@ -231,17 +190,13 @@ if __name__ == "__main__":
         print(f"✗ server not ready at {BASE} ({e})")
         sys.exit(1)
 
-    s1 = stress_webinar_503(40)
-    s2 = stress_parse_agenda(10)
     s3 = stress_chat_bad(8)
     s4 = stress_generate_workshop(4)
 
     print("\n" + "=" * 70)
     print(
-        f"SUMMARY: S1 {'PASS' if s1 else 'FAIL'} (webinar 503) · "
-        f"S2 {'PASS' if s2 else 'FAIL'} (parse-agenda) · "
-        f"S3 {'PASS' if s3 else 'FAIL'} (chat bad refs) · "
+        f"SUMMARY: S3 {'PASS' if s3 else 'FAIL'} (chat bad refs) · "
         f"S4 {'PASS' if s4 else 'FAIL'} (generate-workshop)"
     )
     print("=" * 70)
-    sys.exit(0 if all([s1, s2, s3, s4]) else 1)
+    sys.exit(0 if all([s3, s4]) else 1)
