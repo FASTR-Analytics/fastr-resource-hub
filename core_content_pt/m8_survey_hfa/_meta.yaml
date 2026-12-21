@@ -2,7 +2,7 @@ slides:
 - file: m8_0_fastr_hfa_approach.md
   order: 0.0
   variant: full
-  title: A abordagem FASTR para a avaliação rápida de unidades de saúde
+  title: A abordagem FASTR para a avaliação rápida das unidades sanitárias
 - file: m8_0a_hfa_implementation_status.md
   order: 0.01
   variant: full
@@ -10,7 +10,7 @@ slides:
 - file: m8_1_rapid_cycle_facility_survey.md
   order: 1.0
   variant: full
-  title: Porquê inquéritos de ciclo rápido às unidades sanitárias
+  title: Para que servem os inquéritos de ciclo rápido às unidades sanitárias
 - file: m8_1a_hfa_survey_design.md
   order: 1.01
   variant: full
@@ -23,6 +23,10 @@ slides:
   order: 1.03
   variant: full
   title: Estrutura do inquérito — 10 módulos
+- file: m8_2_validity_phone_surveys.md
+  order: 2.0
+  variant: full
+  title: Um inquérito feito por telefone é fiável?
 - file: m8_3_snis_hfa_integration.md
   order: 3.0
   variant: full
@@ -30,15 +34,15 @@ slides:
 - file: m8_3a_triangulation_example.md
   order: 3.01
   variant: full
-  title: Um exemplo de triangulação - mortalidade materna institucional
+  title: Um exemplo de triangulação — mortalidade materna institucional
 - file: m8_3b_dhis2_chain.md
   order: 3.02
   variant: full
-  title: O que o DHIS2 por si só já permite medir
+  title: O que o DHIS2, sozinho, permite medir
 - file: m8_3c_complete_results_chain.md
   order: 3.03
   variant: full
-  title: A cadeia de resultados completa com HFA
+  title: A cadeia de resultados completa com o HFA
 - file: m8_4_topic_4.md
   order: 4.0
   variant: full
@@ -58,7 +62,7 @@ slides:
 - file: m8_4d_topic_4d.md
   order: 4.04
   variant: full
-  title: O assistente de IA verifica o conjunto de indicadores, e você valida-o
+  title: O assistente de IA verifica o conjunto de indicadores; uma pessoa valida-o
 - file: m8_4e_topic_4e.md
   order: 4.05
   variant: full

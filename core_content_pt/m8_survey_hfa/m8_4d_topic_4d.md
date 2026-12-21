@@ -4,9 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## O assistente de IA verifica o conjunto de indicadores, e você valida-o
+## O assistente de IA verifica o conjunto de indicadores; uma pessoa valida-o
 
-Cada indicador mostra em que ponto está na coluna **Verificação**:
+Na coluna **Verificação**, cada indicador mostra em que fase está:
 
 1. **Requer verificação pela IA**: novo ou alterado desde a última verificação.
 2. **Requer verificação humana**: a IA verificou-o e indica se deve **verificar com atenção** ou fazer uma **verificação rápida**, com uma nota sobre o que alterou.

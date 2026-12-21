@@ -8,7 +8,7 @@ paginate: true
 
 ## Les enquêtes FOSA dans les pays du GFF
 
-Des enquêtes téléphoniques rapides auprès des formations sanitaires sont menées dans **20 pays partenaires du GFF**. Chaque pays fixe leur durée, leur fréquence et leur contenu.
+Des enquêtes téléphoniques rapides auprès des formations sanitaires sont menées dans **20 pays partenaires du GFF**. Chaque pays en fixe la durée, la fréquence et le contenu.
 
 <div class="columns-3">
 
@@ -24,7 +24,7 @@ Afghanistan, Cameroun, Éthiopie, Ghana, Mauritanie, RCA, RDC, Tchad, Zambie, Zi
 <div>
 
 ### En cours
-*Cycles 1–4 · 9 pays*
+*Vagues 1–4 · 9 pays*
 
 Bangladesh, Guinée, Madagascar, Mali, Nigéria, Sénégal, Sierra Leone, Somalie, Tadjikistan
 

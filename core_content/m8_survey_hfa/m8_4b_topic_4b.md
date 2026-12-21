@@ -11,7 +11,7 @@ paginate: true
 | **Indicator code** | Gives each facility's value, yes/no or a number | `inf_07d == 1` (vehicle in working order, with fuel and driver) |
 | **Filter code** | Decides which facilities are counted | `inf_07 == 1` (facility has a vehicle) |
 | **Type** | Binary (yes/no) or numeric | Binary |
-| **Aggregation** | Average or total across facilities | Average: % of facilities |
+| **Aggregation** | Average or sum across facilities | Average: % of facilities |
 
 The code is written for each round, because a question can change between rounds. A standard set of indicators is the starting point.
 

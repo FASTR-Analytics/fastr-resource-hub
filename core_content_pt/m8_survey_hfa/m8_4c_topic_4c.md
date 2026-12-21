@@ -6,9 +6,9 @@ paginate: true
 
 ## Respostas que não são respostas reais
 
-Alguns códigos de resposta não significam sim nem não: **não sabe**, **recusou**, **não se aplica**, **outro**. A plataforma reconhece-os a partir dos rótulos das respostas no questionário.
+Alguns códigos de resposta não significam sim nem não: **não sabe**, **recusou**, **não se aplica**, **outro**. A plataforma reconhece-os a partir das etiquetas das respostas no questionário.
 
-- Teste diretamente o sim: `x == 1`. Nunca `x != 2` ("diferente de não"), que faz contar "não sabe" como sim.
+- Teste diretamente a resposta "sim": `x == 1`. Nunca `x != 2` ("diferente de não"), que faz contar "não sabe" como sim.
 - Por predefinição, um **não sabe** num indicador sim/não fica excluído: a unidade sai desse indicador. Uma definição do módulo permite, em vez disso, contá-lo como "não".
 - Um **não se aplica** é atualmente contado como uma resposta, pelo que `x == 1` o conta como "não". Utilize um filtro para excluir essas unidades.
 

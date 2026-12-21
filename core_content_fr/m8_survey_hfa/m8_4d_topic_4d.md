@@ -19,5 +19,5 @@ PRESENTER NOTES:
 - L'IA travaille à partir d'une norme écrite pour les indicateurs FOSA : justes, complets, cohérents et rigoureux avec les codes spéciaux.
 - Tout enregistrement manuel, ou une nouvelle importation pour la vague concernée, ramène l'indicateur à l'état « Vérification par l'IA requise ».
 - L'IA demande avant de supprimer quoi que ce soit. La personne qui marque un indicateur comme vérifié en est responsable.
-- Fiche : 08 Revoir les indicateurs avec l'assistant IA.
+- Fiche : 08 Vérifier les indicateurs avec l'assistant IA.
 -->

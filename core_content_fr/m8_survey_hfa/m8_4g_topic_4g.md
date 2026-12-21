@@ -21,5 +21,5 @@ Les mêmes résultats servent à faire des graphiques, des tableaux avec le nomb
 PRESENTER NOTES:
 - Pour ventiler par type d'établissement, il faut activer **Types d'établissements** dans la configuration FOSA, puis générer un nouveau paquet.
 - Avant de présenter une figure : pondérations activées ou non, nombre d'établissements par valeur, valeurs reportées, taux de « ne sait pas ».
-- Fiches : 10 Explorer les résultats FOSA, 11 Faire un graphique ou un tableau FOSA, 12 Lire les résultats FOSA avec prudence.
+- Fiches : 10 Explorer les résultats FOSA, 11 Créer un graphique ou un tableau FOSA, 12 Lire les résultats FOSA avec prudence.
 -->

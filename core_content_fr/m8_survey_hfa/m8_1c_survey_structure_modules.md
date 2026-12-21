@@ -8,7 +8,7 @@ paginate: true
 
 ## Structure de l'enquête — 10 modules
 
-Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outils HHFA, SARA, SPA et SDI d'évaluation des formations. Le résultat est un instrument modulaire que les pays adaptent à leur contexte.
+Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outils HHFA, SARA, SPA et SDI d'évaluation des formations sanitaires. Le résultat est un instrument modulaire que les pays adaptent à leur contexte.
 
 <div class="panel-layout">
 
@@ -27,7 +27,7 @@ Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outi
 - Personnel et effectifs
 - Leadership et coordination
 
-*Les modules sans mention passent une fois par an.*
+*Les autres modules sont posés une fois par an.*
 
 </div>
 
@@ -36,15 +36,15 @@ Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outi
 ### Ce que l'outil apporte
 
 - Aperçu actualisé des performances des soins de santé primaires
-- Capacité opérationnelle des formations primaires
+- Capacité opérationnelle des formations sanitaires de soins primaires
 - Lacunes principales dans la prestation des services
 - Effet des chocs externes ou des réformes sur les services
-- Fréquence et pertinence supérieures aux enquêtes traditionnelles en établissement
+- Plus fréquent et plus utile aux décideurs que les enquêtes classiques en formation sanitaire
 
-*Modules optionnels disponibles : préparation et réponse aux urgences, vaccination (avec Gavi), capacité opérationnelle CPN, capacité opérationnelle accouchements/SONUB.*
-
-</div>
+*Modules optionnels disponibles : préparation et réponse aux urgences, vaccination (avec Gavi), capacité opérationnelle CPN, capacité opérationnelle accouchements/SONU.*
 
 </div>
 
-> L'instrument est **100 % adaptable** par les pays — les modules peuvent être ajoutés, retirés ou séquencés selon les priorités locales.
+</div>
+
+> L'instrument est **100 % adaptable** par les pays — les modules peuvent être ajoutés, retirés ou programmés à d'autres trimestres selon les priorités locales.
