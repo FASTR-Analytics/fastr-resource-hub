@@ -57,8 +57,10 @@ export async function generatePDF(mdPath: string, pdfPath: string): Promise<void
       '--pdf',
       '--allow-local-files',
       ...(themePaths.length > 0 ? ['--theme-set', ...themePaths] : []),
-      '--', mdPath,
+      // -o goes before '--': anything after '--' is read as an input file,
+      // so an earlier PDF of the same deck would be read as Markdown.
       '-o', pdfPath,
+      '--', mdPath,
     ]
 
     const marpProcess = spawn(marpPath, args, {
@@ -90,81 +92,6 @@ export async function generatePDF(mdPath: string, pdfPath: string): Promise<void
       } else {
         console.error('PDF generation failed:', stderr || stdout)
         reject(new Error(`Marp exited with code ${code}: ${stderr || stdout}`))
-      }
-    })
-
-    marpProcess.on('error', (error) => {
-      clearTimeout(timeout)
-      reject(error)
-    })
-  })
-}
-
-/**
- * Generate HTML from markdown using Marp CLI
- */
-export async function generateHTML(mdPath: string, htmlPath: string): Promise<void> {
-  return new Promise((resolve, reject) => {
-    // Find marp executable - check web-app's node_modules first
-    const WEB_APP_ROOT = process.env.NODE_ENV === 'production'
-      ? path.resolve(__dirname, '../../..')
-      : path.resolve(__dirname, '../..')
-
-    const marpPaths = [
-      path.join(WEB_APP_ROOT, 'node_modules/.bin/marp'),
-      path.join(REPO_ROOT, 'node_modules/.bin/marp'),
-      '/opt/homebrew/bin/marp',
-      '/usr/local/bin/marp',
-    ]
-
-    let marpPath = ''
-    for (const p of marpPaths) {
-      if (fs.existsSync(p)) {
-        marpPath = p
-        break
-      }
-    }
-
-    if (!marpPath) {
-      throw new Error('Marp CLI not found. Install with: npm install @marp-team/marp-cli')
-    }
-
-    // All deck themes — frontmatter in the markdown selects the active one
-    const htmlThemePaths = ALL_THEME_FILES
-      .map(tf => path.join(REPO_ROOT, tf))
-      .filter(tp => fs.existsSync(tp))
-
-    const args = [
-      '--no-config',
-      '--html',
-      '--allow-local-files',
-      ...(htmlThemePaths.length > 0 ? ['--theme-set', ...htmlThemePaths] : []),
-      '--', mdPath,
-      '-o', htmlPath,
-    ]
-
-    const marpProcess = spawn(marpPath, args, {
-      cwd: REPO_ROOT,
-      stdio: ['ignore', 'pipe', 'pipe'],
-    })
-
-    let stderr = ''
-
-    marpProcess.stderr.on('data', (data) => {
-      stderr += data.toString()
-    })
-
-    const timeout = setTimeout(() => {
-      marpProcess.kill('SIGTERM')
-      reject(new Error('HTML generation timed out'))
-    }, 60000)
-
-    marpProcess.on('close', (code) => {
-      clearTimeout(timeout)
-      if (code === 0) {
-        resolve()
-      } else {
-        reject(new Error(`Marp exited with code ${code}: ${stderr}`))
       }
     })
 
