@@ -58,7 +58,7 @@ Os meses que passaram nas verificações de qualidade ficam exatamente como fora
 
 ## Um pico, substituído — a tendência mantida
 
-![Antes e depois: um único pico atípico é substituído pela média dos meses próximos, e a tendência subjacente é preservada w:100%](../../../resources/diagrams/why_adjust_outliers.svg)
+![Antes e depois: um único pico atípico é substituído pela média dos meses próximos, e a tendência subjacente é preservada w:100%](../../../resources/diagrams_pt/why_adjust_outliers.svg)
 
 Cada valor sinalizado é trocado pelo próprio nível normal da unidade, por isso o pico desaparece mas a forma real da atividade mantém-se intacta.
 

@@ -589,6 +589,84 @@ def scorecard_warehouse_shelf(t):
     s.block(W / 2, y + h + 18, t["note"], W - 40, size=13, fill=GREY, anchor="middle")
     return s.render()
 
+
+# ---------------------------------------------------------------------------
+# why_adjust_outliers: one clinic, one spike replaced (m002 adjust_outliers_step:
+# centred 7-month rolling mean of valid months, i.e. 3 before and 3 after)
+# ---------------------------------------------------------------------------
+SPIKE_VALUES = [42, 45, 40, 47, 44, 48, 312, 46, 43, 49, 45, 47]
+SPIKE_AT = 6
+SPIKE_FIX = round(sum(SPIKE_VALUES[3:6] + SPIKE_VALUES[7:10]) / 6)   # 46
+
+WHY_ADJUST = {
+    "en": dict(title="One clinic, first antenatal visits per month",
+               months="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
+               before="Before: July reports 312 visits",
+               after=f"After: July becomes {SPIKE_FIX}",
+               before_note="The spike squeezes every other month flat",
+               bracket=f"Average of the 3 months before and the 3 after = {SPIKE_FIX}",
+               y="Visits"),
+    "fr": dict(title="Une formation sanitaire, premières visites prénatales par mois",
+               months="jan fév mar avr mai juin juil août sep oct nov déc".split(),
+               before="Avant : juillet déclare 312 visites",
+               after=f"Après : juillet devient {SPIKE_FIX}",
+               before_note="Le pic écrase tous les autres mois",
+               bracket=f"Moyenne des 3 mois avant et des 3 mois après = {SPIKE_FIX}",
+               y="Visites"),
+    "pt": dict(title="Uma unidade sanitária, primeiras consultas pré-natais por mês",
+               months="jan fev mar abr mai jun jul ago set out nov dez".split(),
+               before="Antes: julho regista 312 consultas",
+               after=f"Depois: julho passa a {SPIKE_FIX}",
+               before_note="O pico achata todos os outros meses",
+               bracket=f"Média dos 3 meses antes e dos 3 meses depois = {SPIKE_FIX}",
+               y="Consultas"),
+}
+
+
+def _bars(s, x0, t, vals, ymax, ticks, heading, fixed):
+    pl, pt_, pw, ph = x0 + 52, 92, 400, 200
+    s.text(x0, 64, heading, 16, "600", DEEP)
+    Y = lambda v: pt_ + ph - v / ymax * ph
+    for v in ticks:
+        s.line(pl, Y(v), pl + pw, Y(v), GRID if v else RULE, 1)
+        s.text(pl - 8, Y(v), str(v), 13, fill=GREY, anchor="end")
+    s.text(x0 + 4, pt_ + ph / 2, t["y"], 13, fill=GREY, anchor="middle", rotate=-90)
+    step = pw / 12
+    bw = step * 0.62
+    for i, v in enumerate(vals):
+        cx = pl + step * (i + 0.5)
+        if i == SPIKE_AT:
+            fill = MID if fixed else RED
+        elif fixed and (3 <= i <= 9):
+            fill = TEAL
+        else:
+            fill = TEAL if not fixed else TINT2
+        s.rect(cx - bw / 2, Y(v), bw, Y(0) - Y(v), fill)
+        s.text(cx, Y(0) + 15, t["months"][i], 13, fill=GREY, anchor="middle")
+        if i == SPIKE_AT:
+            s.text(cx, Y(v) - 12, str(v), 14, "600", MID if fixed else RED, anchor="middle")
+    return pl, pt_, pw, ph, step, Y
+
+
+@diagram
+def why_adjust_outliers(t):
+    W = 1000
+    s = Svg(W, 372, t["title"])
+    s.block(30, 18, t["title"], 940, size=17, weight="600", fill=DEEP)
+    pl, pt_, pw, ph, _, _ = _bars(s, 30, t, SPIKE_VALUES, 320, [0, 100, 200, 300],
+                                  t["before"], False)
+    s.block(pl, pt_ + ph + 36, t["before_note"], pw, size=14, weight="500")
+    vals = list(SPIKE_VALUES)
+    vals[SPIKE_AT] = SPIKE_FIX
+    pl, pt_, pw, ph, step, Y = _bars(s, 530, t, vals, 60, [0, 20, 40, 60], t["after"], True)
+    # bracket under the six neighbouring months
+    by = pt_ + ph + 34
+    x1, x2 = pl + step * 3.2, pl + step * 9.8
+    s.polyline([(x1, by - 6), (x1, by), (x2, by), (x2, by - 6)], GREEN, 2)
+    s.block(pl, by + 10, t["bracket"], pw, size=14, weight="500")
+    return s.render()
+
+
 STRINGS = {
     "coverage_equation": COVERAGE_EQUATION,
     "analytical_pipeline": ANALYTICAL_PIPELINE,
@@ -600,6 +678,7 @@ STRINGS = {
     "workflow_manual_vs_fastr": _wf_strings(),
     "scorecard_indicator_chain": SCORECARD_CHAIN,
     "scorecard_warehouse_shelf": SCORECARD_SHELF,
+    "why_adjust_outliers": WHY_ADJUST,
 }
 
 
