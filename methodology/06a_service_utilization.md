@@ -70,6 +70,8 @@ A line chart of monthly values, with one panel per indicator. Use it to see the 
 
 A bar chart of quarterly totals over the latest 12 months, with one row per indicator. Each bar is labeled with the percent change from the previous quarter.
 
+![Quarterly change, one row per indicator.](resources/default_outputs/Module3_QoQ_change.png)
+
 **4. Annual change**
 
 A bar chart of yearly totals, with one row per indicator. Each bar is labeled with the percent change from the previous year.

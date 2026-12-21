@@ -73,6 +73,8 @@ Um gráfico de linhas dos valores mensais, com um painel por indicador. Serve pa
 
 Um gráfico de barras dos totais trimestrais dos últimos 12 meses, com uma linha por indicador. Cada barra indica a variação percentual em relação ao trimestre anterior.
 
+![Variação trimestral, uma linha por indicador.](../resources/default_outputs/Module3_QoQ_change.png)
+
 **4. Variação anual**
 
 Um gráfico de barras dos totais anuais, com uma linha por indicador. Cada barra indica a variação percentual em relação ao ano anterior.
