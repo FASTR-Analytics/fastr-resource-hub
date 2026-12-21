@@ -1,8 +1,4 @@
 import { Router } from 'express'
-import fs from 'fs'
-import path from 'path'
-import { fileURLToPath } from 'url'
-import yaml from 'js-yaml'
 import {
   getAllWorkshops,
   getWorkshop,
@@ -46,64 +42,10 @@ const CONFLICT_MESSAGE = 'This workshop was changed elsewhere. Reload to see the
 
 const router = Router()
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-// In dev: __dirname is web-app/server/routes, go up 3 levels
-// In prod: __dirname is web-app/dist/server/routes, go up 4 levels
-const REPO_ROOT = process.env.NODE_ENV === 'production'
-  ? path.resolve(__dirname, '../../../..')
-  : path.resolve(__dirname, '../../..')
-const WORKSHOPS_PATH = path.join(REPO_ROOT, 'workshops')
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Import from file system
 // ─────────────────────────────────────────────────────────────────────────────
-
-// POST /api/workshops/import - Import workshops from file system
-router.post('/import', async (_req, res) => {
-  try {
-    if (!fs.existsSync(WORKSHOPS_PATH)) {
-      return res.status(404).json({ error: 'Workshops folder not found' })
-    }
-
-    const imported: string[] = []
-    const skipped: string[] = []
-
-    const folders = fs.readdirSync(WORKSHOPS_PATH)
-    for (const folder of folders) {
-      const workshopPath = path.join(WORKSHOPS_PATH, folder)
-      const yamlPath = path.join(workshopPath, 'workshop.yaml')
-
-      if (!fs.statSync(workshopPath).isDirectory()) continue
-      if (!fs.existsSync(yamlPath)) continue
-
-      // Check if already exists
-      const existing = await getWorkshop(folder)
-      if (existing) {
-        skipped.push(folder)
-        continue
-      }
-
-      // Read and parse YAML
-      const yamlContent = fs.readFileSync(yamlPath, 'utf-8')
-      const config = yaml.load(yamlContent) as WorkshopConfig
-
-      // Import into database
-      await createWorkshop(folder, config)
-      imported.push(folder)
-    }
-
-    res.json({
-      success: true,
-      imported,
-      skipped,
-      message: `Imported ${imported.length} workshop(s), skipped ${skipped.length} existing`
-    })
-  } catch (error: any) {
-    console.error('Error importing workshops:', error)
-    res.status(500).json({ error: error.message })
-  }
-})
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Workshop CRUD

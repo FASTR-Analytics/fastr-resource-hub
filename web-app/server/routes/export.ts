@@ -3,11 +3,11 @@ import fs from 'fs'
 import path from 'path'
 import crypto from 'crypto'
 import { fileURLToPath } from 'url'
-import { getWorkshop, getCustomSlides, WorkshopConfig } from '../db/database.js'
+import { getWorkshop, getCustomSlides } from '../db/database.js'
 import { buildMarkdown, materializeExternalImages, countRenderedSlides, hashLibrarySource, SlideChunkSource } from '../services/deckBuilder.js'
 import { generatePDF } from '../services/pdfGenerator.js'
 import { generatePPTX } from '../services/pptxGenerator.js'
-import { renderMarkdown, getThemeCSS, getThemeCSSByName, getRepoRoot } from '../services/marpService.js'
+import { renderMarkdown, getThemeCSSByName } from '../services/marpService.js'
 import { getThemeSpec } from '../services/themeTokens.js'
 
 const router = Router()
@@ -66,11 +66,6 @@ const UNKNOWN_SOURCE: SlideChunkSource = { ref: null, kind: 'generated', editabl
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-// Repo root path (different in dev vs prod due to TypeScript compilation)
-const REPO_ROOT = process.env.NODE_ENV === 'production'
-  ? path.resolve(__dirname, '../../../..')
-  : path.resolve(__dirname, '../../..')
-
 // Output directory for generated files
 const OUTPUT_DIR = path.resolve(__dirname, '../../outputs')
 
@@ -98,34 +93,6 @@ router.post('/:id/preflight', async (req, res) => {
     res.json(result)
   } catch (error: any) {
     console.error('Error running preflight:', error)
-    res.status(500).json({ error: error.message })
-  }
-})
-
-// POST /api/export/:id/markdown - Build markdown deck
-// Query params: ?language=fr (default: from workshop config or 'en')
-router.post('/:id/markdown', async (req, res) => {
-  try {
-    const workshopId = req.params.id
-    const language = (req.query.language as Language) || undefined
-    const config = await getWorkshop(workshopId)
-
-    if (!config) {
-      return res.status(404).json({ error: 'Workshop not found' })
-    }
-
-    const markdown = await buildMarkdown(workshopId, config, language)
-    const langSuffix = language && language !== 'en' ? `_${language}` : ''
-    const outputPath = path.join(OUTPUT_DIR, `${workshopId}_deck${langSuffix}.md`)
-    fs.writeFileSync(outputPath, markdown, 'utf-8')
-
-    res.json({
-      success: true,
-      markdown: markdown,
-      path: outputPath,
-    })
-  } catch (error: any) {
-    console.error('Error building markdown:', error)
     res.status(500).json({ error: error.message })
   }
 })
@@ -335,59 +302,6 @@ ${sessionMarkdown}`
   }
 })
 
-// POST /api/export/:id/html - Build HTML preview
-// Query params: ?language=fr (default: from workshop config or 'en')
-router.post('/:id/html', async (req, res) => {
-  try {
-    const workshopId = req.params.id
-    const language = (req.query.language as Language) || undefined
-    const config = await getWorkshop(workshopId)
-
-    if (!config) {
-      return res.status(404).json({ error: 'Workshop not found' })
-    }
-
-    // Build markdown first
-    const markdown = await buildMarkdown(workshopId, config, language)
-
-    // Convert to HTML using shared Marp service
-    const { html, css } = renderMarkdown(markdown)
-
-    // Fix resource paths in the rendered HTML
-    let fixedHtml = html
-    fixedHtml = fixedHtml.replace(/\.\.\/\.\.\/resources\//g, '/resources/')
-    fixedHtml = fixedHtml.replace(/\.\.\/resources\//g, '/resources/')
-    fixedHtml = fixedHtml.replace(/&quot;\.\.\/\.\.\/resources\//g, '&quot;/resources/')
-    fixedHtml = fixedHtml.replace(/&quot;\.\.\/resources\//g, '&quot;/resources/')
-
-    // Create full HTML document with base tag for resource paths
-    const fullHtml = `<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <base href="/">
-  <title>${config.workshop.name}</title>
-  <style>${css}</style>
-</head>
-<body>
-${fixedHtml}
-</body>
-</html>`
-
-    const outputPath = path.join(OUTPUT_DIR, `${workshopId}_deck.html`)
-    fs.writeFileSync(outputPath, fullHtml, 'utf-8')
-
-    res.json({
-      success: true,
-      html: fullHtml,
-      path: outputPath,
-    })
-  } catch (error: any) {
-    console.error('Error building HTML:', error)
-    res.status(500).json({ error: error.message })
-  }
-})
-
 // POST /api/export/:id/pdf - Build PDF
 // Query params: ?language=fr (default: from workshop config or 'en')
 router.post('/:id/pdf', async (req, res) => {
@@ -498,116 +412,5 @@ router.get('/:id/download/:format', (req, res) => {
 // ─────────────────────────────────────────────────────────────────────────────
 // Storage Management Endpoints
 // ─────────────────────────────────────────────────────────────────────────────
-
-// GET /api/export/storage - List ALL output files with sizes
-router.get('/storage', (_req, res) => {
-  try {
-    const outputs: Array<{ name: string; format: string; size: number; modified: string }> = []
-
-    if (!fs.existsSync(OUTPUT_DIR)) {
-      return res.json({ files: outputs, totalSize: 0 })
-    }
-
-    const files = fs.readdirSync(OUTPUT_DIR)
-    let totalSize = 0
-
-    for (const file of files) {
-      const filePath = path.join(OUTPUT_DIR, file)
-      const stats = fs.statSync(filePath)
-      if (!stats.isFile()) continue
-      totalSize += stats.size
-      outputs.push({
-        name: file,
-        format: path.extname(file).replace('.', ''),
-        size: stats.size,
-        modified: stats.mtime.toISOString(),
-      })
-    }
-
-    outputs.sort((a, b) => new Date(b.modified).getTime() - new Date(a.modified).getTime())
-    res.json({ files: outputs, totalSize })
-  } catch (error: any) {
-    console.error('Error listing storage:', error)
-    res.status(500).json({ error: error.message })
-  }
-})
-
-// DELETE /api/export/outputs/:filename - Delete a single output file
-router.delete('/outputs/:filename', (req, res) => {
-  try {
-    const filename = req.params.filename
-    // Prevent path traversal
-    if (filename.includes('/') || filename.includes('..')) {
-      return res.status(400).json({ error: 'Invalid filename' })
-    }
-    const filePath = path.join(OUTPUT_DIR, filename)
-
-    if (!fs.existsSync(filePath)) {
-      return res.status(404).json({ error: 'File not found' })
-    }
-
-    fs.unlinkSync(filePath)
-    res.json({ success: true })
-  } catch (error: any) {
-    console.error('Error deleting output:', error)
-    res.status(500).json({ error: error.message })
-  }
-})
-
-// DELETE /api/export/outputs - Delete all output files
-router.delete('/outputs', (_req, res) => {
-  try {
-    if (!fs.existsSync(OUTPUT_DIR)) {
-      return res.json({ success: true, deleted: 0 })
-    }
-
-    const files = fs.readdirSync(OUTPUT_DIR)
-    let deleted = 0
-    for (const file of files) {
-      const filePath = path.join(OUTPUT_DIR, file)
-      const stats = fs.statSync(filePath)
-      if (stats.isFile()) {
-        fs.unlinkSync(filePath)
-        deleted++
-      }
-    }
-
-    res.json({ success: true, deleted })
-  } catch (error: any) {
-    console.error('Error clearing outputs:', error)
-    res.status(500).json({ error: error.message })
-  }
-})
-
-// GET /api/export/:id/outputs - List all generated files for a workshop
-router.get('/:id/outputs', (req, res) => {
-  try {
-    const workshopId = req.params.id
-    const outputs: any[] = []
-
-    if (!fs.existsSync(OUTPUT_DIR)) {
-      return res.json(outputs)
-    }
-
-    const files = fs.readdirSync(OUTPUT_DIR)
-    for (const file of files) {
-      if (file.startsWith(workshopId)) {
-        const filePath = path.join(OUTPUT_DIR, file)
-        const stats = fs.statSync(filePath)
-        outputs.push({
-          name: file,
-          format: path.extname(file).replace('.', ''),
-          size: stats.size,
-          modified: stats.mtime,
-        })
-      }
-    }
-
-    res.json(outputs.sort((a, b) => b.modified.getTime() - a.modified.getTime()))
-  } catch (error: any) {
-    console.error('Error listing outputs:', error)
-    res.status(500).json({ error: error.message })
-  }
-})
 
 export default router

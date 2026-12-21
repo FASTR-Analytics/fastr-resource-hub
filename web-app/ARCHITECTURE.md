@@ -706,8 +706,7 @@ GET|POST|DELETE /api/workshops/:id/custom-slides[/:filename]
 ### Content (`routes/content.ts`, `routes/library.ts`)
 ```
 GET    /api/content/modules[/:id]         # Modules and their topics
-GET    /api/content/topic/:id             # Slides of one topic
-GET    /api/content/templates[/:id]       # Breaks, dividers and other building blocks
+GET    /api/content/templates            # Breaks, dividers and other building blocks
 GET    /api/content/handouts?language=    # Handouts by module, with PDF and thumbnail URLs
 POST   /api/content/render                # Render Markdown to slide HTML
 GET    /api/library/:moduleId/slides      # Library page: a module's slides
@@ -726,8 +725,9 @@ GET    /api/export/:id/download/:format   # Download the built file
 ### Import (`routes/import.ts`)
 ```
 POST   /api/import/parse | convert | save # Import slides from PPTX, PDF or Word
-GET    /api/import/modules[/:id]          # Imported slide sets
+GET    /api/import/modules/:id/images/:f  # Pictures of imported slides
 POST   /api/import/external               # Keep a file as page images
+GET    /api/import/external/:id/pages/:n  # One page image (linked from saved slides)
 ```
 
 ### AI (`routes/ai.ts`)
@@ -736,10 +736,9 @@ POST   /api/ai/chat                       # Workspace AI assistant (uses tools)
 POST   /api/ai/generate-workshop          # Draft a new deck from a description
 ```
 
-Some older routes are still on the server (for example `/api/ai/objectives`,
-`/api/ai/schedule`, `/api/ai/parse-agenda`, `/api/ai/generate-webinar`,
-`/api/content/export/*`, `/api/content/cache/*`, `/api/export/:id/markdown`
-and `/html`). Check whether the app still calls them before relying on one.
+Routes that no screen called were removed in December 2026 (phase 5b of
+`REDESIGN_PLAN.md`). Routes that serve pictures stay, because saved slides
+link to them.
 
 ---
 

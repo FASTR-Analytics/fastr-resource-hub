@@ -9,17 +9,10 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { generatePPTX } from '../services/pptxGenerator.js'
 import {
-  getAllImportedModules,
   getImportedModule,
   createImportedModule,
-  deleteImportedModule,
-  getImportedSlides,
   saveImportedSlides,
-  updateImportedSlide,
   createExternalDeck,
-  getAllExternalDecks,
-  getExternalDeck,
-  deleteExternalDeck,
   getExternalPages,
 } from '../db/database.js'
 
@@ -697,76 +690,17 @@ router.post('/save', async (req, res) => {
 // GET /api/import/modules — List all imported modules
 // ─────────────────────────────────────────────────────────────────────────────
 
-router.get('/modules', async (_req, res) => {
-  try {
-    const modules = await getAllImportedModules()
-    res.json(modules)
-  } catch (error: any) {
-    console.error('Error listing imported modules:', error)
-    res.status(500).json({ error: 'Failed to list modules' })
-  }
-})
-
 // ─────────────────────────────────────────────────────────────────────────────
 // GET /api/import/modules/:id — Get module + slides
 // ─────────────────────────────────────────────────────────────────────────────
-
-router.get('/modules/:id', async (req, res) => {
-  try {
-    const mod = await getImportedModule(req.params.id)
-    if (!mod) {
-      return res.status(404).json({ error: 'Module not found' })
-    }
-    const slides = await getImportedSlides(req.params.id)
-    res.json({ ...mod, slides })
-  } catch (error: any) {
-    console.error('Error getting imported module:', error)
-    res.status(500).json({ error: 'Failed to get module' })
-  }
-})
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DELETE /api/import/modules/:id — Delete module (cascade)
 // ─────────────────────────────────────────────────────────────────────────────
 
-router.delete('/modules/:id', async (req, res) => {
-  try {
-    const mod = await getImportedModule(req.params.id)
-    if (!mod) {
-      return res.status(404).json({ error: 'Module not found' })
-    }
-    await deleteImportedModule(req.params.id)
-
-    // Clean up persisted images
-    const imagesDir = path.join(IMPORTS_DIR, path.basename(req.params.id))
-    if (fs.existsSync(imagesDir)) {
-      fs.rmSync(imagesDir, { recursive: true })
-    }
-
-    res.json({ success: true })
-  } catch (error: any) {
-    console.error('Error deleting imported module:', error)
-    res.status(500).json({ error: 'Failed to delete module' })
-  }
-})
-
 // ─────────────────────────────────────────────────────────────────────────────
 // PUT /api/import/modules/:id/slides/:slideId — Update single slide markdown
 // ─────────────────────────────────────────────────────────────────────────────
-
-router.put('/modules/:id/slides/:slideId', async (req, res) => {
-  try {
-    const { markdown } = req.body
-    if (!markdown) {
-      return res.status(400).json({ error: 'Markdown content required' })
-    }
-    await updateImportedSlide(parseInt(req.params.slideId), markdown)
-    res.json({ success: true })
-  } catch (error: any) {
-    console.error('Error updating slide:', error)
-    res.status(500).json({ error: 'Failed to update slide' })
-  }
-})
 
 // ─────────────────────────────────────────────────────────────────────────────
 // GET /api/import/pending/:sessionId/images/:filename — Serve pending image
@@ -962,33 +896,9 @@ router.post('/external', uploadExternal.single('file'), async (req, res) => {
 // GET /api/import/external — List all external decks
 // ─────────────────────────────────────────────────────────────────────────────
 
-router.get('/external', async (_req, res) => {
-  try {
-    const decks = await getAllExternalDecks()
-    res.json(decks)
-  } catch (error: any) {
-    console.error('Error listing external decks:', error)
-    res.status(500).json({ error: 'Failed to list external decks' })
-  }
-})
-
 // ─────────────────────────────────────────────────────────────────────────────
 // GET /api/import/external/:id — Get deck metadata + page list
 // ─────────────────────────────────────────────────────────────────────────────
-
-router.get('/external/:id', async (req, res) => {
-  try {
-    const deck = await getExternalDeck(req.params.id)
-    if (!deck) {
-      return res.status(404).json({ error: 'External deck not found' })
-    }
-    const pages = await getExternalPages(req.params.id)
-    res.json({ ...deck, pages })
-  } catch (error: any) {
-    console.error('Error getting external deck:', error)
-    res.status(500).json({ error: 'Failed to get external deck' })
-  }
-})
 
 // ─────────────────────────────────────────────────────────────────────────────
 // GET /api/import/external/:deckId/pages/:pageNum — Serve page image (PNG)
@@ -1023,31 +933,5 @@ router.get('/external/:deckId/pages/:pageNum', async (req, res) => {
 // ─────────────────────────────────────────────────────────────────────────────
 // DELETE /api/import/external/:id — Delete deck + images from disk
 // ─────────────────────────────────────────────────────────────────────────────
-
-router.delete('/external/:id', async (req, res) => {
-  try {
-    const deck = await getExternalDeck(req.params.id)
-    if (!deck) {
-      return res.status(404).json({ error: 'External deck not found' })
-    }
-
-    // Delete image files from disk
-    const pages = await getExternalPages(req.params.id)
-    for (const page of pages) {
-      const imagePath = path.join(EXTERNAL_DIR, page.image_filename)
-      if (fs.existsSync(imagePath)) {
-        fs.unlinkSync(imagePath)
-      }
-    }
-
-    // Delete from database
-    await deleteExternalDeck(req.params.id)
-
-    res.json({ success: true })
-  } catch (error: any) {
-    console.error('Error deleting external deck:', error)
-    res.status(500).json({ error: 'Failed to delete external deck' })
-  }
-})
 
 export default router

@@ -452,7 +452,7 @@ Claire, 18 December 2026: plan a clean of the older code that is still in the ap
   - `routes/workshops.ts`: `POST /import`.
 - **Then:** server services and helpers left with no caller (check `pdfGenerator`, `marpService` exports and the webinar code in `deckBuilder.ts`), and the webinar deck type (4 live decks are webinars: they must still open and export).
 
-**Keep:** `/content/handouts/source/...` (the handouts list links to it), `/content/render`, `/content/slide/*` (slide pictures), `/api/export/:id/slides`, `preflight`, `pdf`, `pptx`, `download`, the import wizard routes (`parse`, `convert`, `save`, `export-pptx`, `POST /external`), `/api/library/*`, and everything the workspace, home, library and new deck screens call.
+**Keep:** `/content/handouts/source/...` (the handouts list links to it), `/content/render`, `/api/export/:id/slides`, `preflight`, `pdf`, `pptx`, `download`, the import wizard routes (`parse`, `convert`, `save`, `export-pptx`, `POST /external`), `/api/library/*`, and everything the workspace, home, library and new deck screens call.
 
 **How:**
 1. For each candidate, search the client, the server, the slide HTML and the scripts in `web-app/scripts/` and `tools/` for a caller.
@@ -460,6 +460,14 @@ Claire, 18 December 2026: plan a clean of the older code that is still in the ap
 3. Remove in small commits by area (client, then each route file), running the type check, tests and build after each, and a walk-through of every screen in EN and FR, plus a PowerPoint and PDF export of a workshop deck and of a webinar deck.
 
 **Done when:** every candidate is removed or kept with a reason written here, and the checks above pass.
+
+**Done 21 December 2026 (not yet on the live site):**
+- Client: `LibraryMode`, `SlidePreview`, `TopicThumb`, the unused `api.ts` functions, the dead `client/lib/hooks.ts` and the client's Marp package are removed (about 1,460 lines).
+- Server: every route in the list above is removed, plus `/content/topic/:id`, `/content/templates/:id` and `/content/slide/*`, which no screen, script or saved deck calls. `/content/slide/*` returned slide text, not pictures, so the "Keep" note above was wrong. About 1,860 lines.
+- Kept: picture routes that saved slides link to (`/import/modules/:id/images/...`, `/import/external/:id/pages/...`, `/assets/:workshopId/file/...`, `/assets/library/:category/:filename`).
+- Checks: type check, 267 tests, build; every screen in EN and FR with no console errors; PowerPoint and PDF export of three real decks (copies of Mauritanie, Senegal, Sierra Leone onboarding).
+- Skipped: the two-week log on the live site (step 2). All these routes need a sign-in, and no caller was found outside the app except `scripts/ai_stress_test.py` and `scripts/ai_pressure_test.py`, whose parse-agenda and webinar phases will now fail.
+- Still to look at: services left with no caller (`pdfGenerator`, `marpService` exports, webinar code in `deckBuilder.ts`).
 
 ## Existing decks and the live site
 
