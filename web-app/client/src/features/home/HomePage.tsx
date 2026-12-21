@@ -5,6 +5,7 @@ import { t, type TranslationKey } from '../../i18n/translations'
 import { useCountries, countryLabel } from '../../lib/useCountries'
 import { formatEdited } from '../../lib/formatEdited'
 import type { StartFrom } from '../new-deck/NewDeckDialog'
+import { HandoutViewer } from '../library/HandoutViewer'
 
 interface HomePageProps {
   decks: WorkshopInfo[]
@@ -31,6 +32,7 @@ export function HomePage({ decks, language, onOpen, onStart, onCopy, onDelete, o
   const [menuFor, setMenuFor] = useState<string | null>(null)
   const [templates, setTemplates] = useState<DeckTemplateInfo[]>([])
   const [handouts, setHandouts] = useState<HandoutThumb[]>([])
+  const [reading, setReading] = useState<HandoutThumb | null>(null)
 
   useEffect(() => { api.listDeckTemplates().then(setTemplates).catch(() => setTemplates([])) }, [])
   useEffect(() => {
@@ -138,13 +140,14 @@ export function HomePage({ decks, language, onOpen, onStart, onCopy, onDelete, o
                   <ul className="list-none m-0 p-0 grid grid-cols-6 gap-3">
                     {handouts.map(h => (
                       <li key={h.id}>
-                        <a href={h.pdfUrl!} target="_blank" rel="noopener noreferrer" title={h.title} className="block focus-ring rounded-sm">
+                        <button type="button" onClick={() => setReading(h)} title={h.title} className="block w-full p-0 border-0 bg-transparent cursor-pointer focus-ring rounded-sm hover:opacity-90">
                           <img src={h.thumbUrl!} alt={h.title} loading="lazy" className="block w-full border border-fastr-rule bg-white rounded-sm" />
-                        </a>
+                        </button>
                       </li>
                     ))}
                   </ul>
                 )}
+                <HandoutViewer handout={reading && { title: reading.title, pdfUrl: reading.pdfUrl! }} onClose={() => setReading(null)} />
               </section>
             </div>
           )}

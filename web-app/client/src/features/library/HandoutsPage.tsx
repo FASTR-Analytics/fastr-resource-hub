@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useWorkshopStore } from '../../stores/workshop'
 import { t, type TranslationKey } from '../../i18n/translations'
+import { HandoutViewer } from './HandoutViewer'
 
 type Lang = 'en' | 'fr'
 
@@ -26,6 +27,7 @@ export function HandoutsPage() {
   const [groups, setGroups] = useState<Group[] | null>(null)
   const [failed, setFailed] = useState(false)
   const [currentId, setCurrentId] = useState<string | null>(null)
+  const [reading, setReading] = useState<{ title: string; pdfUrl: string } | null>(null)
 
   useEffect(() => {
     let live = true
@@ -85,18 +87,19 @@ export function HandoutsPage() {
               <section key={label} aria-labelledby={`ho-${label}`}>
                 <h2 id={`ho-${label}`} className="m-0 mb-4 text-body font-semibold text-fastr-ink">{L(label)}</h2>
                 <ul className="list-none m-0 p-0 grid grid-cols-[repeat(auto-fill,minmax(176px,1fr))] gap-x-6 gap-y-8">
-                  {hs.map(h => <HandoutItem key={h.id} h={h} L={L} />)}
+                  {hs.map(h => <HandoutItem key={h.id} h={h} L={L} onRead={setReading} />)}
                 </ul>
               </section>
             ))}
           </div>
         )}
       </main>
+      <HandoutViewer handout={reading} onClose={() => setReading(null)} />
     </div>
   )
 }
 
-function HandoutItem({ h, L }: { h: Handout; L: (k: TranslationKey) => string }) {
+function HandoutItem({ h, L, onRead }: { h: Handout; L: (k: TranslationKey) => string; onRead: (h: { title: string; pdfUrl: string }) => void }) {
   const page = (
     <span className="block aspect-[240/340] bg-white border border-[#C9BFB4] overflow-hidden">
       {h.thumbUrl && <img src={h.thumbUrl} alt="" loading="lazy" className="block w-full h-full object-cover" />}
@@ -105,14 +108,14 @@ function HandoutItem({ h, L }: { h: Handout; L: (k: TranslationKey) => string })
   return (
     <li className="grid gap-2 content-start">
       {h.pdfUrl ? (
-        <a href={h.pdfUrl} target="_blank" rel="noopener" tabIndex={-1} aria-hidden className="block hover:opacity-90">{page}</a>
+        <button type="button" onClick={() => onRead({ title: h.title, pdfUrl: h.pdfUrl! })} tabIndex={-1} aria-hidden className="block w-full p-0 border-0 bg-transparent cursor-pointer text-left hover:opacity-90">{page}</button>
       ) : page}
       <span className="text-body-sm font-semibold text-fastr-ink leading-snug">{h.title}</span>
       {h.duration && <span className="text-[13px] text-slate-600 -mt-1">{h.duration}</span>}
       {h.pdfUrl ? (
-        <a href={h.pdfUrl} target="_blank" rel="noopener" className={`w-max text-body-sm font-semibold text-fastr-primary underline underline-offset-2 hover:text-fastr-primary-dark ${FOCUS}`}>
+        <button type="button" onClick={() => onRead({ title: h.title, pdfUrl: h.pdfUrl! })} className={`w-max p-0 border-0 bg-transparent cursor-pointer text-body-sm font-semibold text-fastr-primary underline underline-offset-2 hover:text-fastr-primary-dark ${FOCUS}`}>
           {L('hoOpenPdf')}<span className="sr-only">: {h.title}</span>
-        </a>
+        </button>
       ) : <span className="text-[13px] text-slate-600">{L('wsHandoutNoPdf')}</span>}
     </li>
   )
