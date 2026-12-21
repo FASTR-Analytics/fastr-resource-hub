@@ -82,7 +82,7 @@ Por isso toda a tarefa destes módulos se resume a uma pergunta — **onde obtem
 
 ![A cadeia da vida: gravidezes, menos perdas em cada etapa, tornam-se partos, nascimentos, nados-vivos e finalmente bebés elegíveis para vacinas w:100%](../../../resources/diagrams/denominator_cascade.svg)
 
-As **setas verdes** avançam — cada uma aplica uma taxa demográfica padrão (subtraindo as perdas dessa etapa). As **setas vermelhas correm para trás**: as mesmas taxas permitem **retrocalcular** a cadeia a partir de qualquer ponto, por isso o FASTR pode começar pelo indicador que tiver um inquérito (CPN1, parto, Penta1…) e ainda assim chegar a todas as outras populações-alvo.
+Cada passo **para a frente** aplica uma taxa demográfica padrão (subtraindo as perdas dessa etapa). As mesmas taxas funcionam também **para trás**: o FASTR pode **retrocalcular** a cadeia a partir de qualquer ponto, por isso pode começar pelo indicador que tiver um inquérito (CPN1, parto, Penta1…) e ainda assim chegar a todas as outras populações-alvo.
 
 ---
 

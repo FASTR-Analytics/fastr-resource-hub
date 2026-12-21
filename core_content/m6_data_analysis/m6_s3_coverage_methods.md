@@ -48,4 +48,4 @@ FASTR works back up the chain to estimate the target population from what facili
 
 From the pregnancy count, the demographic cascade gives deliveries, live births, and surviving infants — using country-specific rates for pregnancy losses, stillbirths, twins and infant mortality.
 
-![The denominator calculation chain h:220](../../resources/diagrams/denominator_cascade_example.svg)
+![The denominator calculation chain h:320](../../resources/diagrams/denominator_cascade_example.svg)

@@ -821,7 +821,7 @@ O FASTR percorre a cadeia em sentido inverso para estimar a população-alvo a p
 
 A partir do número de gravidezes, a cascata demográfica dá os partos, os nados-vivos e os lactentes sobreviventes — usando taxas específicas do país para as perdas de gravidez, os nados-mortos, os gémeos e a mortalidade infantil.
 
-![A cadeia de cálculo do denominador h:220](../resources/diagrams_pt/denominator_cascade_example.svg)
+![A cadeia de cálculo do denominador h:320](../resources/diagrams_pt/denominator_cascade_example.svg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3c -->

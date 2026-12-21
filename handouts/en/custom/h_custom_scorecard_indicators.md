@@ -41,7 +41,7 @@ All indicators live in **one list**: **Data → HMIS → Indicators**. Each row 
 
 > **A real example from the Nigeria platform.** `sba` is a data element: deliveries by a skilled birth attendant each month, copied from DHIS2. `delivery` is another: all reported deliveries. `skilled_birth_attendance` is a calculated indicator with the formula `sba / delivery`, shown as a percent, green from 100 %, yellow from 95 %, red below. The scorecard shows it as one colored cell per state.
 
-![h:135](../../../resources/diagrams/scorecard_indicator_chain.svg)
+![h:159](../../../resources/diagrams/scorecard_indicator_chain.svg)
 
 ---
 
@@ -211,7 +211,7 @@ The scorecard shows columns in the order of the indicator list. Click **Sort** o
 
 The indicator and its rule are saved, but no number has been computed. Scorecards do not read the indicator list directly. They read a **results package**: a prepared set of results, generated from the data and the rules as they stand at that moment.
 
-![h:150](../../../resources/diagrams/scorecard_warehouse_shelf.svg)
+![h:170](../../../resources/diagrams/scorecard_warehouse_shelf.svg)
 
 1. Click **Results** in the side navigation. The **Results packages** page lists the existing packages, each with its date and the number of products using it.
 2. Click **Generate new results package**. Three steps.

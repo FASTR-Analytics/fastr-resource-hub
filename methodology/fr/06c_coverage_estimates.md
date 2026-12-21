@@ -820,7 +820,7 @@ FASTR remonte la chaîne pour estimer la population cible à partir de ce que le
 
 À partir du nombre de grossesses, la cascade démographique donne les accouchements, naissances vivantes et nourrissons survivants — en utilisant des taux propres au pays pour pertes de grossesse, mort-nés, jumeaux et mortalité infantile.
 
-![La chaîne de calcul des dénominateurs h:220](../resources/diagrams_fr/denominator_cascade_example.svg)
+![La chaîne de calcul des dénominateurs h:320](../resources/diagrams_fr/denominator_cascade_example.svg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3c -->

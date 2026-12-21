@@ -82,7 +82,7 @@ So the whole job of these modules comes down to one question — **where do we g
 
 ![The chain of life: pregnancies, minus losses at each stage, become deliveries, births, live births, and finally infants eligible for vaccines w:100%](../../../resources/diagrams/denominator_cascade.svg)
 
-The **teal arrows** step *forward* — each applies one standard demographic rate (subtracting losses at that stage). The **red arrows run backward**: the same rates let you **back-calculate** the chain from any point, so FASTR can start from whichever indicator has a survey (ANC1, delivery, Penta1…) and still reach every other target population.
+Each step **forward** applies one standard demographic rate (subtracting the losses at that stage). The same rates also work **backward**: FASTR can **back-calculate** the chain from any point, so it can start from whichever indicator has a survey (ANC1, delivery, Penta1…) and still reach every other target population.
 
 ---
 

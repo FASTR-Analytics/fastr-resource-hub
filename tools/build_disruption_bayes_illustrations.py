@@ -18,7 +18,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'resources'
 DG, G, LG, TINT = '#0A544F', '#0C716B', '#1FA29C', '#E8F4F3'
 NAVY, PLUM = '#21568C', '#501E50'
-RED, REDBG, GREEN, GREENBG = '#C53030', '#FDE8E8', '#1E7B34', '#E3F3E6'
+RED, REDBG, GREEN, GREENBG = '#C53030', '#FDE8E8', '#0C716B', '#E8F4F3'
 INK, MUTED, GREY = '#1F2A2E', '#5B6B70', '#C9D1D4'
 BAND, BLACK = '#e2e2e2', '#000000'
 FONT = "font-family=\"Poppins, Arial, sans-serif\""

@@ -108,5 +108,6 @@ def build(lang):
 
 
 if __name__ == "__main__":
-    for lang in T:
-        build(lang)
+    # The drawing moved to build_brand_diagrams.py (GFF 2026 style); this file keeps the text.
+    import subprocess, sys
+    subprocess.run([sys.executable, str(Path(__file__).with_name("build_brand_diagrams.py")), "workflow_manual_vs_fastr"], check=True)

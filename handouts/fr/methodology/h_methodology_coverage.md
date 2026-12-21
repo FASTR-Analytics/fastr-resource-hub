@@ -82,7 +82,7 @@ Tout le travail de ces modules se ramène donc à une question — **où trouver
 
 ![La chaîne de la vie : les grossesses, moins les pertes à chaque étape, deviennent accouchements, naissances, naissances vivantes, puis nourrissons éligibles aux vaccins w:100%](../../../resources/diagrams_fr/denominator_cascade.svg)
 
-Les **flèches turquoise** vont vers l'*avant* — chacune applique un taux démographique standard (en retranchant les pertes de cette étape). Les **flèches rouges vont en arrière** : les mêmes taux permettent de **recalculer en sens inverse** la chaîne depuis n'importe quel point, donc FASTR peut partir de l'indicateur qui dispose d'une enquête (ANC1, accouchement, Penta1…) et atteindre quand même toutes les autres populations cibles.
+Chaque étape vers l'**avant** applique un taux démographique standard (en retranchant les pertes de cette étape). Les mêmes taux marchent aussi **en arrière** : FASTR peut **recalculer en sens inverse** la chaîne depuis n'importe quel point, donc partir de l'indicateur qui dispose d'une enquête (ANC1, accouchement, Penta1…) et atteindre quand même toutes les autres populations cibles.
 
 ---
 
