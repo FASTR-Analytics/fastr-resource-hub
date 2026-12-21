@@ -1,66 +1,57 @@
-# Running the Deck Builder on your own server
+# Self-hosting with Docker
 
-The Deck Builder runs as one Docker container. The image holds the app, the
-slide library, Chromium (for PDF export), LibreOffice (so PowerPoint opens
-exported files without a repair prompt) and the Poppins and Inter fonts.
-Everything the app writes goes to one folder, `/data`, which must be kept
-between restarts.
+Single container: Node 20 (Express API + built React client), Chromium for
+Marp PDF export, LibreOffice for the PPTX round trip, Poppins/Inter installed
+system-wide. All writable state is under `/data`.
 
-## What the server needs
+## Requirements
 
-- Docker with the Compose plugin.
-- 2 GB of memory and 1 CPU. Exports start a browser; 1 GB is too tight.
-- About 3 GB of disk for the image, plus room for `/data` (uploaded pictures,
-  imported slides, built exports; a few hundred MB is plenty to start).
-- A web address with HTTPS in front of the container (a reverse proxy such as
-  Caddy or nginx, or a DigitalOcean load balancer), forwarding to port 3001.
-  Sign-in only works over HTTPS: the proxy must pass `X-Forwarded-Proto`.
+- Docker + Compose plugin
+- 2 GB RAM, 1 vCPU (exports peak ~500 MB; Chromium makes 1 GB tight)
+- ~3 GB disk for the image (2.6 GB, arm64/amd64), plus `/data`
+- TLS-terminating reverse proxy to `:3001`. Session cookies are `secure` in
+  production and the app sets `trust proxy 1`, so the proxy must send
+  `X-Forwarded-Proto: https`.
 
-## First start
+## Run
 
 ```bash
-git clone https://github.com/FASTR-Analytics/fastr-resource-hub.git
-cd fastr-resource-hub
-cp deploy.env.example .env      # fill in the settings (below)
+cp deploy.env.example .env
 docker compose up -d --build
 ```
 
-The app answers on port 3001; `/api/health` returns 200 when it is up.
+Health check: `GET /api/health`.
 
-## Settings (`.env`)
+## Environment
 
-| Setting | |
+| Variable | |
 |---|---|
-| `TEAM_PASSWORD` | The shared sign-in password. Required. |
-| `SESSION_SECRET` | A long random string (`openssl rand -hex 32`). Required. |
-| `ANTHROPIC_API_KEY` | Turns on the AI assistant. Optional. |
-| `ALLOWED_ORIGINS` | The site's web address, for example `https://decks.example.org`. |
-| `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | Leave empty to keep the database as a file in `/data` (fastest). Fill both to use the Turso database the current site uses. |
+| `TEAM_PASSWORD` | Required |
+| `SESSION_SECRET` | Required |
+| `ALLOWED_ORIGINS` | Public origin(s), comma-separated (CORS) |
+| `ANTHROPIC_API_KEY` | Optional; AI features off without it |
+| `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | Optional; unset = libsql file at `DATABASE_PATH` |
 
-The image already sets `STORAGE_DIR=/data` and `DATABASE_PATH=/data/workshops.db`.
+Set in the image: `NODE_ENV=production`, `PORT=3001`, `STORAGE_DIR=/data`,
+`DATABASE_PATH=/data/workshops.db`.
 
-## Updating
+`/data` layout: `workshops.db`, `workshops/<id>/assets/` (uploads),
+`external/` and `imports/` (imported PDFs/PPTX), `outputs/` (build artifacts,
+disposable). Paths are defined in `server/services/storagePaths.ts`.
 
-```bash
-git pull
-docker compose up -d --build
-```
-
-Decks, pictures and exports stay in the `deck-data` volume.
-
-## Backups
-
-Back up the `deck-data` volume (it holds the database file when Turso is not
-used, and every uploaded picture and imported slide). For example, nightly:
+## Update
 
 ```bash
-docker run --rm -v fastr-resource-hub_deck-data:/data -v "$PWD":/backup \
-  debian tar czf /backup/deck-data-$(date +%F).tgz -C /data .
+git pull && docker compose up -d --build
 ```
 
-## Moving from the Render site
+## Backup
 
-The Render site keeps decks in Turso. Either point the new server at the same
-Turso database (fill the two Turso settings), or copy the decks into a database
-file once and leave Turso empty. Pictures uploaded on Render are not kept there
-between restarts, so there is nothing else to copy.
+Snapshot the `deck-data` volume. With Turso, only the uploads/imports in it
+matter; without Turso it also holds the SQLite file.
+
+## Migrating from Render
+
+Production currently uses Turso (Tokyo) with no persistent disk, so there are
+no uploads to carry over. Either reuse the Turso credentials or dump to a local
+SQLite file and leave them unset.
