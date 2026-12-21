@@ -35,7 +35,7 @@ T = {
             g1='Reporting gap', g1b='missing reports', g2='Service gap', g2b='real change in delivery', note='Check the reporting gap first: a large one is a data problem, not a service problem.'),
  'fr': dict(q1='Question 1 · L’établissement a-t-il rapporté ce mois-ci ?', q1b='Posée pour chaque établissement et chaque mois. Donne la chance qu’un établissement rapporte, d’après son historique, la saison et la tendance.',
             q2='Question 2 · Quand il rapporte, combien délivre-t-il ?', q2b='Posée seulement pour les mois avec un rapport. Donne à chaque établissement son propre volume attendu, avec la saison et la tendance.',
-            why='Pourquoi deux questions ? Un total bas peut venir d’établissements silencieux, d’établissements qui délivrent moins, ou des deux. Seul le second cas est une perturbation de service.',
+            why='Pourquoi deux questions ? Un total bas peut venir d’établissements silencieux ou d’établissements qui délivrent moins. Seul le second cas est une perturbation.',
             fac='établissement', month='mois', rep='a rapporté', norep='pas de rapport',
             obs='Observé', exp='Attendu', band='bande à 95 %', below='sous la bande : déficit', above='au-dessus de la bande : excédent', inside='dans la bande : variation normale',
             cap='Services observés vs attendus, intervalle de crédibilité à 95 %', vol='services par mois',
@@ -73,7 +73,7 @@ def two_questions(L):
     b = ''
     # left: grid of facilities x months, some cells empty
     cols, rows = 6, 3
-    x0, y0, cw, ch = 60, 90, 90, 80
+    x0, y0, cw, ch = 130, 90, 84, 80
     pattern = [[1, 1, 0, 1, 1, 1], [1, 0, 0, 1, 1, 0], [1, 1, 1, 1, 0, 1]]
     for r in range(rows):
         b += t(x0 - 12, y0 + r * ch + 50, f'{L["fac"]} {r+1}', 12, MUTED, anchor='end')
@@ -96,9 +96,15 @@ def two_questions(L):
             else: cur = (cur + ' ' + w_).strip()
         lines.append(cur)
         for k, ln in enumerate(lines[:3]): b += t(890, y + 64 + k * 20, ln, 13, INK)
-    b += f'<rect x="60" y="390" width="1080" height="48" fill="{TINT}"/>'
-    b += t(600, 419, L['why'], 14, DG, weight=600)
-    return b, 460
+    # the 'why' line wraps onto two lines so longer translations stay inside the band
+    words, lines, cur = L['why'].split(), [], ''
+    for w_ in words:
+        if cur and len(cur + ' ' + w_) > 96: lines.append(cur); cur = w_
+        else: cur = (cur + ' ' + w_).strip()
+    lines.append(cur)
+    b += f'<rect x="60" y="384" width="1080" height="{28 + 22 * len(lines)}" fill="{TINT}"/>'
+    for k, ln in enumerate(lines): b += t(600, 408 + k * 22, ln, 14, DG, weight=600)
+    return b, 400 + 28 + 22 * len(lines)
 
 
 def chart(L):

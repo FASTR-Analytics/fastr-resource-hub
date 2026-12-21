@@ -74,8 +74,9 @@ m9g:
 methodology:
 - h_methodology_dqa.md          # 1. Data quality assessment (M1)
 - h_methodology_adjustment.md   # 2. Data quality adjustment (M2)
-- h_methodology_service_use.md  # 3. Service utilization (M3)
-- h_methodology_coverage.md     # 4. Coverage estimates (M5 + M6)
+- h_methodology_service_use.md  # 3. Service utilization
+- h_methodology_disruption.md   # 4. Disruption detection (Bayesian)
+- h_methodology_coverage.md     # 5. Coverage estimates
 
 m9h:
 - h_m9h_facilitator_guide.md   # Facilitator guide

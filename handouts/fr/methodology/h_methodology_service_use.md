@@ -8,7 +8,7 @@ footer: "FASTR · Récapitulatif méthodologique · Utilisation des services"
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-<span class="eyebrow">Récapitulatif méthodologique · Utilisation des services (ancien module de la plateforme)</span>
+<span class="eyebrow">Récapitulatif méthodologique · Utilisation des services</span>
 
 # Utilisation des services
 
@@ -19,32 +19,33 @@ footer: "FASTR · Récapitulatif méthodologique · Utilisation des services"
 
 <p class="sb-label">Ce qu'il fait</p>
 
-Ce module regarde si les services de santé **augmentent, baissent ou se maintiennent** — et surtout, si un changement est une **vraie perturbation** ou seulement le bruit mensuel habituel.
+Ce module montre **combien de services** sont délivrés chaque mois (consultations prénatales, accouchements, vaccinations, consultations) et comment ces chiffres évoluent d'un trimestre ou d'une année à l'autre.
 
 <p class="sb-label">La question à laquelle il répond</p>
 
-*« Quelque chose a-t-il réellement perturbé les services ici, ou est-ce juste les hauts et bas habituels ? »*
+*« Ce service est-il plus ou moins utilisé qu'avant, et où ? »*
 
 <p class="sb-label">Bâti sur des données propres</p>
 
-Il s'appuie sur les données **ajustées** du module précédent, pour que les aberrances et les mois manquants ne créent pas de fausses alertes.
+Il utilise les données **ajustées** du module Ajustements de la qualité des données : un mois manquant ou une saisie erronée ne fausse pas les totaux.
 
 </aside>
 <div class="p1-main">
 
-## Comment ça marche
+## Comment il fonctionne
 
-On ne peut pas juger une perturbation en comparant un mois au précédent — les services montent et descendent naturellement avec les saisons et dérivent au fil des ans. Donc, pour chaque formation (ou zone) et indicateur, FASTR construit d'abord un niveau **attendu** : une ligne qui tient déjà compte de la tendance de fond **et** du motif saisonnier.
+Le module additionne les chiffres mensuels de chaque établissement, zone par zone. Un graphique peut ensuite montrer n'importe quel niveau (national, région, district) et n'importe quelle période (mois, trimestre ou année).
 
-Il compare ensuite la valeur **réelle** déclarée à cette ligne attendue. Un mois est signalé comme perturbation quand le réel s'écarte trop de l'attendu :
+Il propose des vues prêtes à l'emploi :
 
-- une **chute ou un pic brusque** sur un seul mois
-- un **creux ou un sursaut soutenu** sur plusieurs mois
-- une **série de rapports manquants**
+- **Valeurs des indicateurs dans le temps** : une ligne par indicateur, mois par mois
+- **Variation trimestrielle** et **Variation annuelle** : une barre par trimestre ou par année, avec la variation en pourcentage par rapport à la barre précédente
+- **Variation annuelle par région** : la même chose, région par région, côte à côte
+- **Tableau de bord** : les 12 derniers mois pour chaque indicateur et chaque région, en vert, jaune ou rouge selon les cibles fixées pour cet indicateur
 
-Enfin, une régression mesure **l'ampleur** de la perturbation — le % moyen en dessous ou au-dessus de l'attendu — et si elle est statistiquement réelle plutôt que due au hasard. C'est ce qui permet de dire *« l'ANC1 est resté environ 15 % sous l'attendu de mars à juillet. »*
+Pour les indicateurs calculés, comme un taux par habitant, les éléments de la formule sont d'abord additionnés, puis la formule est appliquée une seule fois aux totaux. Une valeur régionale n'est jamais une moyenne de pourcentages de districts.
 
-<div class="callout-footer">L'essentiel est la comparaison : non pas « ce chiffre est-il élevé ? » mais « est-il plus haut ou plus bas que prévu pour ce lieu, ce service, cette période de l'année ? »</div>
+<div class="callout-footer">Ce module décrit ce qui a été enregistré. Pour savoir si une variation est inhabituelle une fois la saison et la tendance prises en compte, utilisez le module Détection des perturbations.</div>
 
 </div>
 </div>
@@ -53,49 +54,30 @@ Enfin, une régression mesure **l'ampleur** de la perturbation — le % moyen en
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-<span class="eyebrow">Comment ça marche · en image</span>
+<span class="eyebrow">Résultat 1 · mois par mois</span>
 
-## Repérer une perturbation
+## Valeurs des indicateurs dans le temps
 
-![La ligne observée face à la ligne attendue : au-dessus c'est un surplus, en dessous une perturbation w:100%](../../../resources/diagrams_fr/disruption_chart_annotated.svg)
+![Volumes mensuels de services, un panneau par indicateur w:100%](../../../resources/default_outputs/Module3_5_Number_of_services_reported.png)
 
-L'écart coloré est la distance entre ce qui s'est réellement passé et ce que FASTR attendait — vert au-dessus de la ligne, rouge en dessous.
+- **Ce qu'il montre** : un panneau par indicateur, avec le nombre de services enregistrés chaque mois
+- **Comment le lire** : suivez chaque ligne pour la direction générale (hausse, stable ou baisse), puis cherchez les marches ou les creux soudains. Comparez les panneaux : un creux aux mêmes mois sur plusieurs indicateurs indique un événement qui a touché tout le système, comme une grève ou une rupture de stock
+- **Points d'attention** : les derniers mois peuvent encore augmenter, car des rapports arrivent en retard après la génération des résultats
 
----
-
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
-
-<span class="eyebrow">Résultat 1 · la tendance</span>
-
-## Réel vs attendu — repérer les perturbations
-
-![Comparaison de l'utilisation des services au niveau attendu : un graphique par indicateur, avec zones colorées là où le réel s'écarte de l'attendu w:100%](../../../resources/default_outputs/Module3_2_Actual_vs_expected_national.png)
-
-- **Ce qu'il montre** — un panneau par indicateur. La **ligne noire** est le volume réellement déclaré chaque mois. Derrière, le niveau **attendu** calculé par FASTR pour cette zone — un tracé qui intègre déjà la tendance de fond *et* le motif saisonnier, donc « attendu » veut dire *normal pour ce lieu, ce service, cette période*. Là où réel et attendu s'écartent, l'écart est coloré : **vert** quand le réel dépasse l'attendu (surplus), **rouge** quand il est en dessous (perturbation)
-- **Comment le lire** — en trois passes. **(1) Forme :** suivez la ligne noire pour la trajectoire générale — montante, plate, descendante. **(2) Ruptures :** repérez les zones colorées ; chacune est une période où le réel a quitté le tracé attendu, et **plus la zone est grande et longue**, plus c'est sérieux — un bloc rouge épais sur plusieurs mois est une perturbation soutenue, un fin liseré est mineur. **(3) Entre indicateurs :** si du rouge apparaît aux *mêmes* mois sur plusieurs panneaux, c'est tout le système qui a été touché (grève, rupture de stock, choc) ; du rouge sur un seul panneau pointe une cause propre à ce service
+<div class="callout-footer">Exemple : dans ce graphique, la 1re consultation prénatale passe lentement d'environ 23 000 par mois en 2019 à plus de 30 000 en 2025.</div>
 
 ---
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-<span class="eyebrow">Résultat 1 · la tendance (suite)</span>
+<span class="eyebrow">Résultat 2 · de combien cela a bougé</span>
 
-- **À surveiller** — un seul mois étrange est généralement du bruit ; attendez une série soutenue avant d'agir. Le vert n'est pas automatiquement bon (campagne de rattrapage ou double comptage) et le rouge pas automatiquement mauvais — les deux méritent un « pourquoi ? ». Rapprochez les zones rouges d'événements connus (coupes de financement, élections, vagues épidémiques) pour passer de « quelque chose a changé » à « voici ce qui l'a changé »
+## Variation annuelle et trimestrielle
 
-<div class="callout-footer">Exemple — sur le panneau <strong>Antenatal client 4th visit</strong>, le bloc vert en 2020–2021 est une longue période où les visites ont dépassé la ligne attendue. Les petites marques rouges vers 2019 sont des creux ponctuels — pas une perturbation soutenue.</div>
+![Volume de services par année, avec la variation en pourcentage par rapport à l'année précédente w:100%](../../../resources/default_outputs/Module3_1_Change_in_service_volume.png)
 
----
+- **Ce qu'il montre** : le total de chaque année (ou trimestre), une ligne par indicateur. L'étiquette d'une barre est la variation en pourcentage par rapport à la barre précédente. Une barre est **verte** quand elle a augmenté de plus de 10 %, **rouge** quand elle a baissé de plus de 10 %, et grise sinon. Le seuil de 10 % peut être modifié dans les réglages du graphique
+- **Comment le lire** : lisez une ligne pour voir si un service augmente, diminue ou reste stable, puis lisez l'étiquette d'une barre colorée pour voir de combien
+- **Points d'attention** : une dernière période incomplète. Une année qui s'arrête en septembre est comparée à une année précédente complète, elle paraîtra donc en baisse. Vérifiez toujours les dates sous le titre du graphique avant de lire la dernière barre
 
-<div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
-
-<span class="eyebrow">Résultat 2 · l'ampleur</span>
-
-## Variation annuelle — de combien ça a bougé
-
-![Volume des services par an et variation d'une année sur l'autre : des barres par indicateur et par an, colorées pour les hausses ou baisses importantes w:100%](../../../resources/default_outputs/Module3_1_Change_in_service_volume.png)
-
-- **Ce qu'il montre** — le **volume annuel total** de chaque indicateur en barres au fil des ans, avec la variation d'une année sur l'autre indiquée. Une barre devient **verte** quand le volume a augmenté de plus de 10 % par rapport à l'année précédente, **rouge** quand il a baissé de plus de 10 %, et reste grise s'il est resté à peu près stable
-- **Comment le lire** — c'est la vue d'ensemble complémentaire du graphique de tendance : celui-ci montre le calendrier *intra-annuel*, celui-là l'ampleur *interannuelle*. Lisez une ligne pour voir si un service croît, décroît ou est stable, et lisez le % indiqué sur une barre colorée pour mesurer le mouvement. Une **barre rouge sur l'année la plus récente** est celle sur laquelle agir — le service a fini la période nettement plus bas qu'il n'avait commencé
-- **Pourquoi vous pouvez vous y fier** — c'est bâti sur les données ajustées, donc une barre rouge est une vraie baisse de services, pas un artefact d'un mois manquant ou d'un pic retiré
-
-<div class="callout-footer">Exemple — <strong>Antenatal client 1st visit finit 2025 à −13,6 %</strong> (rouge) : il a terminé la période bien en dessous de l'année précédente. Une barre verte antérieure (+19,5 %) était un rebond ; c'est le rouge récent sur lequel agir. Ensemble, le graphique de tendance montre <em>quand et où</em> les services ont rompu avec l'attendu, et celui-ci montre <em>de combien</em> ils ont bougé.</div>
+<div class="callout-footer">Exemple : tous les indicateurs ont une barre rouge pour 2025, entre −13 % et −19 % environ. Mais le graphique s'arrête en septembre 2025 : 2025 ne compte que 9 mois contre 12 en 2024. Le graphique mensuel montre que ces mêmes services continuent d'augmenter. Ces barres rouges ne sont pas une vraie baisse.</div>

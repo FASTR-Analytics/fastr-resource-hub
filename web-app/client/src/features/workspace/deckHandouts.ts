@@ -6,7 +6,7 @@ export interface HandoutGroupLite { moduleId: string; moduleName: string; handou
 const METHODS: Record<string, string[]> = {
   m4: ['h_methodology_dqa'],
   m5: ['h_methodology_adjustment'],
-  m6: ['h_methodology_service_use', 'h_methodology_coverage'],
+  m6: ['h_methodology_service_use', 'h_methodology_disruption', 'h_methodology_coverage'],
 }
 
 /** The deck's modules, from its schedule. */
