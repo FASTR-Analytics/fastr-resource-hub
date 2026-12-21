@@ -5,15 +5,13 @@
 import { Router } from 'express'
 import fs from 'fs'
 import path from 'path'
-import { fileURLToPath } from 'url'
 import { buildSessionMarkdownWithSources, materializeExternalImages, getModuleSlideFiles, type Language } from '../services/deckBuilder.js'
 import { renderMarkdown, getThemeCSSByName } from '../services/marpService.js'
 import { getThemeSpec } from '../services/themeTokens.js'
 import { getModuleFolder, getModuleName } from '../services/moduleRegistry.js'
 import { generatePDF } from '../services/pdfGenerator.js'
+import { OUTPUT_DIR } from '../services/storagePaths.js'
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const OUTPUT_DIR = path.resolve(__dirname, '../../outputs')
 const router = Router()
 
 const LANGS = new Set(['en', 'fr', 'pt'])

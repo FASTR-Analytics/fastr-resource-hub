@@ -3,6 +3,7 @@ import multer from 'multer'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { workshopAssetsDir } from '../services/storagePaths.js'
 
 const router = Router()
 
@@ -13,9 +14,6 @@ const __dirname = path.dirname(__filename)
 const REPO_ROOT = process.env.NODE_ENV === 'production'
   ? path.resolve(__dirname, '../../../..')
   : path.resolve(__dirname, '../../..')
-
-// Workshops directory (where assets are stored per workshop)
-const WORKSHOPS_DIR = path.join(REPO_ROOT, 'workshops')
 
 // Resources directory (built-in FASTR assets)
 const RESOURCES_DIR = path.join(REPO_ROOT, 'resources')
@@ -44,7 +42,7 @@ const upload = multer({
 
 // Helper to get assets directory for a workshop
 function getAssetsDir(workshopId: string): string {
-  return path.join(WORKSHOPS_DIR, workshopId, 'assets')
+  return workshopAssetsDir(workshopId)
 }
 
 // Helper to ensure assets directory exists

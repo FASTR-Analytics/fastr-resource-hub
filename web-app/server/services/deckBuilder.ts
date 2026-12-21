@@ -11,6 +11,7 @@ import {
 import { getImportedSlides, getImportedModule, getExternalDeck, getExternalPages, getCustomSlides } from '../db/database.js'
 import { getThemeSpec, type ThemeSpec } from './themeTokens.js'
 import { expandDiagrams } from '../shared/diagram.js'
+import { DATA_DIR, EXTERNAL_DIR, IMPORTS_DIR, workshopAssetsDir } from './storagePaths.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -838,9 +839,6 @@ async function buildExternalDeckSlides(
  * Returns the rewritten markdown and a cleanup function.
  */
 export function materializeExternalImages(markdown: string): { markdown: string; tempDir: string | null } {
-  const DATA_DIR = path.resolve(__dirname, '../../data')
-  const EXTERNAL_DIR = path.join(DATA_DIR, 'external')
-  const IMPORTS_DIR = path.join(DATA_DIR, 'imports')
 
   let hasMatches = false
 
@@ -875,8 +873,7 @@ export function materializeExternalImages(markdown: string): { markdown: string;
   const assetRegex = /!\[([^\]]*)\]\(\/api\/assets\/([^/)]+)\/file\/([^)]+)\)/g
   rewritten = rewritten.replace(assetRegex, (_match, alt, workshopId, filename) => {
     const imagePath = path.join(
-      REPO_ROOT, 'workshops',
-      path.basename(decodeURIComponent(workshopId)), 'assets',
+      workshopAssetsDir(decodeURIComponent(workshopId)),
       path.basename(decodeURIComponent(filename)),
     )
     if (fs.existsSync(imagePath)) {
@@ -929,7 +926,6 @@ export function getOverflowFlags(language: Language): { flag: Set<string>; split
  * ../resources paths; skips http(s)/data URIs (external, assumed reachable).
  */
 export function findMissingImages(markdown: string): string[] {
-  const DATA_DIR = path.resolve(__dirname, '../../data')
   const missing: string[] = []
   const seen = new Set<string>()
 
@@ -942,11 +938,11 @@ export function findMissingImages(markdown: string): string[] {
     let filePath: string | null = null
     let mm: RegExpMatchArray | null
     if ((mm = url.match(/^\/api\/import\/external\/([^/]+)\/pages\/(\d+)/))) {
-      filePath = path.join(DATA_DIR, 'external', `${mm[1]}_page_${mm[2]}.png`)
+      filePath = path.join(EXTERNAL_DIR, `${mm[1]}_page_${mm[2]}.png`)
     } else if ((mm = url.match(/^\/api\/import\/modules\/([^/]+)\/images\/(.+)$/))) {
-      filePath = path.join(DATA_DIR, 'imports', path.basename(mm[1]), path.basename(decodeURIComponent(mm[2])))
+      filePath = path.join(IMPORTS_DIR, path.basename(mm[1]), path.basename(decodeURIComponent(mm[2])))
     } else if ((mm = url.match(/^\/api\/assets\/([^/]+)\/file\/(.+)$/))) {
-      filePath = path.join(REPO_ROOT, 'workshops', path.basename(decodeURIComponent(mm[1])), 'assets', path.basename(decodeURIComponent(mm[2])))
+      filePath = path.join(workshopAssetsDir(decodeURIComponent(mm[1])), path.basename(decodeURIComponent(mm[2])))
     } else if (url.startsWith('/resources/')) {
       filePath = path.join(REPO_ROOT, decodeURIComponent(url))
     } else if (url.startsWith('/')) {

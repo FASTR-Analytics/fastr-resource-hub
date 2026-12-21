@@ -15,6 +15,7 @@ import {
   loadImportedModules,
 } from '../services/moduleRegistry.js'
 import { getAllExternalDecks } from '../db/database.js'
+import { OUTPUT_DIR } from '../services/storagePaths.js'
 
 const router = Router()
 
@@ -82,7 +83,6 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 // Output directory for generated files
-const OUTPUT_DIR = path.resolve(__dirname, '../../outputs')
 
 // Ensure output directory exists
 if (!fs.existsSync(OUTPUT_DIR)) {

@@ -2,13 +2,13 @@ import { Router } from 'express'
 import fs from 'fs'
 import path from 'path'
 import crypto from 'crypto'
-import { fileURLToPath } from 'url'
 import { getWorkshop, getCustomSlides } from '../db/database.js'
 import { buildMarkdown, materializeExternalImages, countRenderedSlides, hashLibrarySource, SlideChunkSource } from '../services/deckBuilder.js'
 import { generatePDF } from '../services/pdfGenerator.js'
 import { generatePPTX } from '../services/pptxGenerator.js'
 import { renderMarkdown, getThemeCSSByName } from '../services/marpService.js'
 import { getThemeSpec } from '../services/themeTokens.js'
+import { OUTPUT_DIR } from '../services/storagePaths.js'
 
 const router = Router()
 
@@ -63,11 +63,8 @@ setInterval(cleanupSessionCache, 5 * 60 * 1000)
 
 const UNKNOWN_SOURCE: SlideChunkSource = { ref: null, kind: 'generated', editable: false, overridden: false }
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
 
 // Output directory for generated files
-const OUTPUT_DIR = path.resolve(__dirname, '../../outputs')
 
 // Ensure output directory exists
 if (!fs.existsSync(OUTPUT_DIR)) {

@@ -6,7 +6,6 @@ import JSZip from 'jszip'
 import mammoth from 'mammoth'
 import fs from 'fs'
 import path from 'path'
-import { fileURLToPath } from 'url'
 import { generatePPTX } from '../services/pptxGenerator.js'
 import {
   getImportedModule,
@@ -15,9 +14,8 @@ import {
   createExternalDeck,
   getExternalPages,
 } from '../db/database.js'
+import { EXTERNAL_DIR, IMPORTS_DIR, PENDING_DIR, OUTPUT_DIR } from '../services/storagePaths.js'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
 
 const router = Router()
 
@@ -31,10 +29,6 @@ const getClient = () => {
 }
 
 // External images directory
-const DATA_DIR = path.resolve(__dirname, '../../data')
-const EXTERNAL_DIR = path.join(DATA_DIR, 'external')
-const IMPORTS_DIR = path.join(DATA_DIR, 'imports')
-const PENDING_DIR = path.join(IMPORTS_DIR, '_pending')
 
 // Ensure directories exist
 for (const dir of [EXTERNAL_DIR, IMPORTS_DIR, PENDING_DIR]) {
@@ -662,7 +656,6 @@ router.get('/modules/:id/images/:filename', (req, res) => {
 // POST /api/import/export-pptx — Download converted slides as FASTR-styled PPTX
 // ─────────────────────────────────────────────────────────────────────────────
 
-const OUTPUT_DIR = path.resolve(__dirname, '../../outputs')
 if (!fs.existsSync(OUTPUT_DIR)) {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true })
 }

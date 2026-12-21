@@ -10,6 +10,7 @@ import { readDiagramBlock, DRAWN_RE, type Diagram } from '../shared/diagram.js'
 import { addDiagram } from './pptxDiagram.js'
 import { COLORS, getThemeSpec, mapFontForPptx, type ThemeSpec } from './themeTokens.js'
 import { ACCENT_BAR, BULLET_INDENT_PT, CELL_PAD, COL_GAP, COLS, ROWS, SLIDE_H, FOOT, HEAD, MODULE, TITLE_LINE, LINE, ROW_GAP, ROW_H, colX, flow, setTitleRows, type FlowItem, type FlowSegment, FOOTER_RULE_Y, M, SLIDE_W, SPACE, TYPE, TYPE_STEP_COUNT, setTypeStep, ZONE, bodySizeFor, cell, lineCount, pictureInColumns, planTextPicture, rowY, rowsFor, spanH, spanW, splitBlocks, textCols, textHeight, type Box, type TextBlock } from './pptxGrid.js'
+import { EXTERNAL_DIR } from './storagePaths.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Slide geometry unit helpers (from the FASTR platform's PPTX renderer,
@@ -461,7 +462,7 @@ function resolveImagePath(imgPath: string): string | null {
     path.join(REPO_ROOT, 'resources', 'icons', path.basename(imgPath)),
     path.join(REPO_ROOT, 'resources', 'default_outputs', path.basename(imgPath)),
     // External slides data directory
-    path.join(REPO_ROOT, 'web-app', 'data', 'external', path.basename(imgPath)),
+    path.join(EXTERNAL_DIR, path.basename(imgPath)),
   ]
 
   for (const p of pathsToTry) {
