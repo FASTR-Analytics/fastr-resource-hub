@@ -571,7 +571,7 @@ const TEMPLATE_CATEGORIES_BASE: Partial<Record<Language, any[]>> = {
       templates: [
         { id: 'title', file: 'title_slide.md', name: 'Page de titre', icon: 'cover', preview: 'Couverture avec titre, pays, dates' },
         { id: 'welcome', file: 'welcome_slide.md', name: 'Bienvenue & Ouverture', icon: 'welcome', preview: 'Bienvenue et remarques d\'ouverture' },
-        { id: 'introductions', file: 'introductions_slide.md', name: 'Présentations', icon: 'people', preview: 'Présentations des participants' },
+        { id: 'introductions', file: 'introductions_slide.md', name: 'Tour de table', icon: 'people', preview: 'Tour de table des participants' },
         { id: 'objectives', file: 'objectives_slide.md', name: 'Objectifs de l\'atelier', icon: 'target', preview: 'Objectifs d\'apprentissage (depuis Paramètres)' },
         { id: 'expected_outputs', file: 'expected_outputs_slide.md', name: 'Résultats attendus', icon: 'output', preview: 'Livrables de l\'atelier (depuis Paramètres)' },
         { id: 'meeting_norms', file: 'meeting_norms.md', name: 'Normes de la rencontre', icon: 'people', preview: 'Règles et espace sûr' },

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'fs'
 import path from 'path'
-import { fieldsFit, parse, serialize } from './slideShape'
+import { fieldsFit, parse, serialize, titleOf } from './slideShape'
 
 const REPO = path.resolve(__dirname, '../../../..')
 
@@ -23,39 +23,65 @@ function libraryFiles(): string[] {
 }
 
 describe('slideShape', () => {
-  it('reads a simple slide into fields', () => {
-    const f = parse('<!-- _class: compact -->\n\n## Why it matters\n\nOne line of **text**.\n\n- First\n- Second\n\n<!--\nSay this.\n-->\n')
-    expect(f).toMatchObject({ title: 'Why it matters', level: 2, text: 'One line of **text**.', points: ['First', 'Second'], notes: 'Say this.', directives: ['<!-- _class: compact -->'] })
+  it('reads a simple slide into blocks', () => {
+    const f = parse('<!-- _class: compact -->\n\n## Why it matters\n\nOne line of **text**.\n\n- First\n- Second\n\n<!--\nSay this.\n-->\n')!
+    expect(f.directives).toEqual(['<!-- _class: compact -->'])
+    expect(f.blocks).toEqual([
+      { kind: 'title', level: 2, text: 'Why it matters' },
+      { kind: 'text', text: 'One line of **text**.' },
+      { kind: 'points', marker: '-', start: 1, items: ['First', 'Second'], glued: false },
+    ])
+    expect(f.notes).toBe('Say this.')
+    expect(titleOf(f)).toBe('Why it matters')
   })
 
-  it('keeps text below the points apart from text above', () => {
-    const f = parse('# T\n\nAbove.\n\n- a\n\nBelow.')!
-    expect(f.text).toBe('Above.')
-    expect(f.after).toBe('Below.')
+  it('splits a list written straight under its paragraph', () => {
+    const f = parse('## T\n\n**Challenge:** limits:\n- a\n- b')!
+    expect(f.blocks.slice(1)).toEqual([
+      { kind: 'text', text: '**Challenge:** limits:' },
+      { kind: 'points', marker: '-', start: 1, items: ['a', 'b'], glued: true },
+    ])
+    expect(serialize(f)).toBe('## T\n\n**Challenge:** limits:\n- a\n- b\n')
+  })
+
+  it('reads numbered lists and subheads', () => {
+    const f = parse('## T\n\n### Steps\n\n1. one\n2. two')!
+    expect(f.blocks.slice(1)).toEqual([
+      { kind: 'heading', level: 3, text: 'Steps' },
+      { kind: 'points', marker: '.', start: 1, items: ['one', 'two'], glued: false },
+    ])
   })
 
   it.each([
-    ['a picture', '## T\n\n![x](a.png)'],
-    ['a table', '## T\n\n| a | b |\n|---|---|'],
-    ['HTML', '## T\n\n<div class="columns">x</div>'],
-    ['a subhead', '## T\n\n### Sub\n\ntext'],
-    ['a numbered list', '## T\n\n1. one\n2. two'],
-    ['nested points', '## T\n\n- a\n  - b'],
-    ['two lists', '## T\n\n- a\n\ntext\n\n- b'],
-    ['nine points', '## T\n\n' + Array.from({ length: 9 }, (_, i) => `- ${i}`).join('\n')],
-    ['five paragraphs', '## T\n\n' + 'p\n\n'.repeat(5)],
+    ['a picture', '![x](a.png)', 'picture'],
+    ['a table', '| a | b |\n|---|---|', 'table'],
+    ['HTML', '<div class="columns">x</div>', 'layout'],
+    ['a placeholder', '{{OBJECTIVES}}', 'auto'],
+    ['a quote', '> said', 'other'],
+    ['nested points', '- a\n  - b', 'other'],
+  ])('keeps %s as a fixed block', (_, body, what) => {
+    const f = parse(`## T\n\n${body}\n\nAfter.`)!
+    expect(f.blocks[1]).toEqual({ kind: 'fixed', what, md: body, glued: false })
+    expect(f.blocks[2]).toEqual({ kind: 'text', text: 'After.' })
+    expect(serialize(f)).toBe(`## T\n\n${body}\n\nAfter.\n`)
+  })
+
+  it.each([
     ['no title', 'Just text.'],
     ['two slides', '## A\n\ntext\n\n---\n\n## B'],
-    ['a quote', '## T\n\n> said'],
   ])('sends a slide with %s to the Markdown editor', (_, src) => {
     expect(parse(src)).toBeNull()
   })
 
-  it('checks edited fields against the limits', () => {
+  it('keeps front matter and a directive written above the title', () => {
+    const src = '---\nmarp: true\n---\n<!-- _class: output -->\n## T\n\nText.\n'
+    expect(serialize(parse(src)!)).toBe(src)
+  })
+
+  it('needs a title to save', () => {
     const f = parse('## T\n\n- a')!
     expect(fieldsFit(f)).toBe(true)
-    expect(fieldsFit({ ...f, title: ' ' })).toBe(false)
-    expect(fieldsFit({ ...f, points: Array(9).fill('x') })).toBe(false)
+    expect(fieldsFit({ ...f, blocks: f.blocks.map(b => (b.kind === 'title' ? { ...b, text: ' ' } : b)) })).toBe(false)
   })
 
   it('gives back every qualifying library slide unchanged', () => {
@@ -72,6 +98,6 @@ describe('slideShape', () => {
     }
     expect(changed).toEqual([])
     expect(files.length).toBeGreaterThan(500)
-    expect(qualifying).toBeGreaterThan(20)
+    expect(qualifying).toBeGreaterThan(450)
   })
 })

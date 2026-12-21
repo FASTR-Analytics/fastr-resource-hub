@@ -34,7 +34,7 @@
           "duration": 10
         },
         {
-          "session": "Présentations",
+          "session": "Tour de table",
           "slides": [
             "introductions_slide.md"
           ],

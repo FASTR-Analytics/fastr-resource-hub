@@ -49,7 +49,8 @@ day** sits at the bottom of the outline.
 
 **In the middle, the slide.** **Previous** and **Next** step through the
 slides. **Edit slide** under the slide changes its title, text, points and
-presenter notes, or the whole slide as Markdown. An edit applies to this
+presenter notes; pictures and tables stay as they are. A slide's objectives,
+dates and other deck details are changed in **Deck details**. An edit applies to this
 deck only: the library slide stays the same for everyone else, and **Reset
 to library version** undoes the edit.
 

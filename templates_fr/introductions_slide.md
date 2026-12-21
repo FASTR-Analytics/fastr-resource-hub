@@ -6,7 +6,7 @@ paginate: true
 
 <!-- _class: centered -->
 
-# Présentations
+# Tour de table
 
 ![w:120](../../resources/icons/people_group.svg)
 

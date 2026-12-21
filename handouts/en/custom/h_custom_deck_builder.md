@@ -109,7 +109,7 @@ To change the text of a slide, open the slide and click **Edit slide** under it.
 </aside>
 </div>
 
-![h:250](../../../resources/screenshots/deck_builder_en/05_edit_slide.png)
+![h:300](../../../resources/screenshots/deck_builder_en/05_edit_slide.png)
 
 ---
 

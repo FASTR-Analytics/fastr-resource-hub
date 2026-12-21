@@ -62,13 +62,9 @@ The mock-up (phase M) is the reference. Where the mock-up and this text disagree
 
 ### Which slides open in fields
 
-A slide opens in the field editor only if, after removing the front matter and the `<!-- _class: … -->` directive, it holds just:
-- one `#` or `##` title;
-- optionally up to four paragraphs of text;
-- optionally one bullet list, one level deep, with up to 8 items;
-- optionally presenter notes, written as an HTML comment.
+Changed 21 December 2026: every slide with a title opens in fields, in its own order. Title, paragraphs, subheads and lists (bullets or numbered, one level, one line per item) are fields. Pictures, tables, layouts (`<div>`), quotes, nested lists, code and text with `{{PLACEHOLDERS}}` are fixed blocks: shown in place by name ("Picture: …", "Table"), kept exactly as written. A placeholder that Deck details fills (objectives, expected outputs, dates and so on) shows a **Deck details** button. Presenter notes have their own field. Only a file holding several slides still opens in the Markdown editor; **Edit as Markdown** stays under the fields.
 
-Anything else opens in the Markdown editor: images, tables, columns (`<div>`), other HTML, nested bullets, numbered lists with sub-items, or code. The fields are: title, text, points (add, remove, reorder) and presenter notes.
+Result: 625 of the 643 library and template slides (EN and FR) open in fields, and all come back unchanged (`slideShape.test.ts`). Before: 134 of 586. Still to do: inline bold (`**Lead:**`) shows its asterisks in the text fields.
 
 The rule lives in one tested function, `client/src/lib/slideShape.ts`, with `parse()` and `serialize()`. A round-trip test runs it over every file in `core_content/` and `core_content_fr/`: any slide that qualifies must come back unchanged after parse and serialize.
 

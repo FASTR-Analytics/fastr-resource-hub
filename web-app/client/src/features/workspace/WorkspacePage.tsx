@@ -72,7 +72,6 @@ export function WorkspacePage({ onBack, onExport, onCheckDeck, isBuilding, jumpT
   diagramOpen.current = !!diagramEdit
   // The deck version the slides were built from: the panel trusts slide
   // counts only while they match the deck as it is now.
-  const [builtFrom, setBuiltFrom] = useState<unknown>(null)
 
   // Build the slides on open, and again shortly after each change to the deck.
   // The deck the last build was for: a different deck builds at once.
@@ -80,7 +79,6 @@ export function WorkspacePage({ onBack, onExport, onCheckDeck, isBuilding, jumpT
   useEffect(() => {
     if (!id) return
     let cancelled = false
-    const requested = config
     const firstBuild = builtDeck.current !== id
     builtDeck.current = id
     if (firstBuild) { setLoading(true); setPos(null) }
@@ -95,7 +93,6 @@ export function WorkspacePage({ onBack, onExport, onCheckDeck, isBuilding, jumpT
         if (cancelled) return
         setFrameCss(data.frameCss || '')
         setSlides(data.slides || [])
-        setBuiltFrom(requested)
         setFailed(false)
       } catch {
         if (!cancelled) setFailed(true)
@@ -424,6 +421,7 @@ export function WorkspacePage({ onBack, onExport, onCheckDeck, isBuilding, jumpT
                 autoOpen={editNew === slide.sessionId}
                 onOpened={() => setEditNew(null)}
                 onSaved={() => setRetry(r => r + 1)}
+                onOpenDetails={() => setDetailsOpen(true)}
                 onEditDiagram={md => {
                   const parts = diagramSlideParts(md)
                   if (parts) setDiagramEdit({ slide: slide as unknown as EditableSlide, ...parts })
@@ -446,7 +444,7 @@ export function WorkspacePage({ onBack, onExport, onCheckDeck, isBuilding, jumpT
             <AddContentPanel day={addingTo} locked={locked} onClose={() => setAddingTo(null)} onAdd={s => addToDay(addingTo, s)}
               onNewTextSlide={() => addTextSlide(addingTo)} onNewDiagram={() => addDiagramSlide(addingTo)} onImport={onImportSlides} />
           ) : session && currentDay && (
-            <SessionPanel session={session} day={currentDay} slidesCurrent={builtFrom === config} locked={locked} onRemove={locked ? null : removeSession} onCollapse={() => hidePanel(true)}
+            <SessionPanel session={session} day={currentDay} locked={locked} onRemove={locked ? null : removeSession} onCollapse={() => hidePanel(true)}
               onDeleteDay={locked || outline.length <= 1 ? null : deleteDay} />
           )}
         </aside>

@@ -102,8 +102,6 @@ const clock = (n: number) => `${String(Math.floor(n / 60) % 24).padStart(2, '0')
 interface Props {
   session: OutlineSession
   day: OutlineDay
-  /** True when session.slides was built from the deck as it is now. */
-  slidesCurrent: boolean
   locked: boolean
   onRemove: ((s: OutlineSession) => void) | null
   onCollapse: () => void
@@ -111,7 +109,7 @@ interface Props {
   onDeleteDay: ((day: number) => void) | null
 }
 
-export function SessionPanel({ session, day, slidesCurrent, locked, onRemove, onCollapse, onDeleteDay }: Props) {
+export function SessionPanel({ session, day, locked, onRemove, onCollapse, onDeleteDay }: Props) {
   const ui = useWorkshopStore(s => s.contentLanguage)
   const raw: any = useWorkshopStore(s => (s.currentConfig?.schedule as any)?.[`day${session.day}`]?.[session.index])
   const dayEnd: string = useWorkshopStore(s => {
@@ -160,12 +158,9 @@ export function SessionPanel({ session, day, slidesCurrent, locked, onRemove, on
     update({ topics: p.topics, version: p.version, duration: p.duration })
   }
 
-  // The deck adds its own slides around the module's (an opening slide,
-  // extra slides): remember that difference so both counts match the deck.
+  // The module's own slides, as Add content and the library count them
+  // (the deck's session title slide is not included).
   const sum = (ts: { slideCount: number }[]) => ts.reduce((n, tp) => n + (tp.slideCount || 0), 0)
-  const extra = useRef(new Map<string, number>())
-  if (module && slidesCurrent) extra.current.set(key, session.slides.length - sum(partList.filter(tp => shown.has(tp.id))))
-  const add = Math.max(0, extra.current.get(key) ?? 0)
 
   const end = clock(toMin(session.start) + session.minutes)
   const dayHeading = `${L('wsDay')} ${day.day}`
@@ -227,7 +222,7 @@ export function SessionPanel({ session, day, slidesCurrent, locked, onRemove, on
                 <label key={v} className="flex items-center gap-2 py-1.5 text-body-sm text-slate-900 cursor-pointer">
                   <input type="radio" name={`sp-version-${key}`} className="accent-fastr-primary w-4 h-4" checked={!!variant && version === v} onChange={() => setVersion(v)} />
                   <span className="flex-1">{L(v === 'full' ? 'wsFull' : 'wsShort')}</span>
-                  <span className="text-caption text-slate-600 tabular-nums">{sum(v === 'full' ? fullT : shortT) + add} {L('wsSlidesLower')}</span>
+                  <span className="text-caption text-slate-600 tabular-nums">{sum(v === 'full' ? fullT : shortT)} {L('wsSlidesLower')}</span>
                 </label>
               ))}
             </fieldset>

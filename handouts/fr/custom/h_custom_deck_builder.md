@@ -109,7 +109,7 @@ Pour changer le texte d’une diapositive, ouvrez-la et cliquez sur **Modifier l
 </aside>
 </div>
 
-![h:250](../../../resources/screenshots/deck_builder_fr/05_edit_slide.png)
+![h:270](../../../resources/screenshots/deck_builder_fr/05_edit_slide.png)
 
 ---
 
