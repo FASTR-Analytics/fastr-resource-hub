@@ -120,7 +120,7 @@ Só os indicadores com média superior a 100 por mês são verificados, para que
 
 ## Consistência — «os números relacionados fazem sentido em conjunto?»
 
-**Como a verificamos.** Os indicadores relacionados devem manter uma ordem sensata: mais crianças recebem a 1.ª dose da vacina do que a 3.ª (**Penta1 ≥ Penta3**), mais mulheres uma 1.ª visita pré-natal do que uma 4.ª (**CPN1 ≥ CPN4**), e os partos correspondem aproximadamente às doses de BCG (a injeção dada à nascença).
+**Como a verificamos.** Os indicadores relacionados devem manter uma ordem sensata: mais crianças recebem a 1.ª dose da vacina do que a 3.ª (**Penta1 ≥ Penta3**), mais mulheres uma 1.ª visita pré-natal do que uma 4.ª (**CPN1 ≥ CPN4**), e os partos correspondem aproximadamente às doses de BCG (a injeção dada à nascença). As duas primeiras regras toleram uma margem de 5%: um distrito passa se Penta1 for pelo menos 95% de Penta3.
 
 Numa **única unidade** estes podem quebrar por razões inocentes — os números são pequenos, e uma criança pode receber uma dose numa sessão de extensão e a seguinte numa unidade. Por isso o FASTR soma o **distrito inteiro** antes de verificar; aí, as entradas e saídas equilibram-se e a relação deve manter-se.
 

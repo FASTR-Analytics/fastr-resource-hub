@@ -17,7 +17,7 @@ li { margin-bottom: 4px; }
 - Interactive visualizations — Charts that update as you explore
 - Slide decks — Presentation-ready reports generated from your data
 - AI assistant — Ask questions about your data in plain language
-- Multi-country — Subnational and cross-country analysis from one platform
+- Subnational — National, regional and district results in one place
 - Secure & collaborative — Role-based access, work together with your team
 One platform for the full analytical workflow.
 -->

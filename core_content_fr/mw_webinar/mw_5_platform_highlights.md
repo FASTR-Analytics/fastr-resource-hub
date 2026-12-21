@@ -17,7 +17,7 @@ li { margin-bottom: 4px; }
 - Visualisations interactives — Graphiques qui se mettent à jour
 - Présentations — Rapports prêts à présenter générés à partir de vos données
 - Assistant IA — Posez des questions sur vos données en langage courant
-- Multi-pays — Analyse infranationale et inter-pays depuis une seule plateforme
+- Infranational — Résultats nationaux, régionaux et par district au même endroit
 - Sécurisé et collaboratif — Accès par rôle, travaillez avec votre équipe
 Une seule plateforme pour l'ensemble du flux analytique.
 -->

@@ -120,7 +120,7 @@ Only indicators averaging more than 100 a month are checked, so small clinics ar
 
 ## Consistency — "do related numbers make sense together?"
 
-**How we check it.** Related indicators must keep a sensible order: more children get the 1st vaccine dose than the 3rd (**Penta1 ≥ Penta3**), more women a 1st antenatal visit than a 4th (**ANC1 ≥ ANC4**), and deliveries roughly match BCG doses (the jab given at birth).
+**How we check it.** Related indicators must keep a sensible order: more children get the 1st vaccine dose than the 3rd (**Penta1 ≥ Penta3**), more women a 1st antenatal visit than a 4th (**ANC1 ≥ ANC4**), and deliveries roughly match BCG doses (the jab given at birth). The first two allow a 5% margin: a district passes if Penta1 is at least 95% of Penta3.
 
 At a **single clinic** these can break for innocent reasons — the numbers are small, and a child may get one dose at an outreach session and the next at a clinic. So FASTR adds up the **whole district** before checking; there, the comings and goings even out and the relationship should hold.
 

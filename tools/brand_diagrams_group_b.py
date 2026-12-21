@@ -116,7 +116,7 @@ def ai_accelerator(t):
 PLATFORM_CAPABILITIES = {
     "en": dict(
         caps=[("Data management", "Import facility lists and indicator data from DHIS2 or files"),
-              ("Data analysis", "Run statistical modules for quality assessment and adjustment"),
+              ("Data analysis", "Data quality, service use, disruptions and coverage, computed for you"),
               ("Visualization", "Explore results with interactive charts and tables"),
               ("Reporting", "Write a report and export findings to PowerPoint or PDF"),
               ("Collaboration", "Work together with your team on shared visualizations, reports and slide decks")],
@@ -124,7 +124,7 @@ PLATFORM_CAPABILITIES = {
         where="Available inside visualizations, reports and slide decks"),
     "fr": dict(
         caps=[("Gestion des données", "Importer les listes d'établissements et les données depuis DHIS2"),
-              ("Analyse des données", "Exécuter des modules statistiques pour l'évaluation de la qualité"),
+              ("Analyse des données", "Qualité des données, utilisation des services, perturbations et couverture, calculées pour vous"),
               ("Visualisation", "Explorer les résultats avec des graphiques et tableaux interactifs"),
               ("Rapports", "Rédiger un rapport et exporter en PowerPoint ou PDF"),
               ("Collaboration", "Travailler ensemble avec votre équipe sur des visualisations, rapports et présentations partagés")],
@@ -132,7 +132,7 @@ PLATFORM_CAPABILITIES = {
         where="Disponible dans les visualisations, les rapports et les présentations"),
     "pt": dict(
         caps=[("Gestão de dados", "Importar listas de instalações e dados de indicadores do DHIS2 ou ficheiros"),
-              ("Análise de dados", "Executar módulos estatísticos para avaliação da qualidade e ajustamento"),
+              ("Análise de dados", "Qualidade dos dados, utilização dos serviços, perturbações e cobertura, calculadas por si"),
               ("Visualização", "Explorar resultados com gráficos interativos e tabelas"),
               ("Relatórios", "Redigir um relatório e exportar os resultados para PowerPoint ou PDF"),
               ("Colaboração", "Trabalhar em conjunto com a sua equipa em visualizações, relatórios e apresentações partilhados")],
@@ -188,17 +188,17 @@ HFA_PLATFORM_FLOW = {
     "en": [("Survey files", "Data file and XLSForm questionnaire"),
            ("Survey round", "One time point per survey wave"),
            ("Indicators", "Code for each round, checked by AI and you"),
-           ("Results package", "HFA module: weights, don't know, carry-forward"),
+           ("Results package", "Health facility assessment module: weights, don't know, carry-forward"),
            ("Results", "Explore, charts, tables, maps, reports")],
     "fr": [("Fichiers d'enquête", "Fichier de données et questionnaire XLSForm"),
            ("Vague d'enquête", "Un point temporel par vague"),
            ("Indicateurs", "Un code par vague, vérifié par l'IA et vous"),
-           ("Paquet de résultats", "Module FOSA : pondérations, ne sait pas, valeurs reportées"),
+           ("Paquet de résultats", "Module Évaluation des établissements de santé : pondérations, ne sait pas, valeurs reportées"),
            ("Résultats", "Explorer, graphiques, tableaux, cartes, rapports")],
     "pt": [("Ficheiros do inquérito", "Ficheiro de dados e questionário XLSForm"),
            ("Ronda do inquérito", "Um ponto temporal por ronda"),
            ("Indicadores", "Código por ronda, verificado pela IA e por si"),
-           ("Pacote de resultados", "Módulo HFA: ponderações, não sabe, valores transportados"),
+           ("Pacote de resultados", "Módulo Avaliação de unidades sanitárias: ponderações, não sabe, valores transportados"),
            ("Resultados", "Explorar, gráficos, tabelas, mapas, relatórios")],
 }
 
@@ -268,11 +268,10 @@ def hfa_survey_cycle(t):
 # ---------------------------------------------------------------------------
 # steps_to_implement_rmncahn_service_chart
 # ---------------------------------------------------------------------------
+# EN and FR keep the original round PowerPoint figures (Ashley wants the OG
+# intro visuals; decided May and Oct 2026, confirmed 2026-12-21). Only PT,
+# which had no figure, is drawn here. Do not add "en" or "fr".
 RMNCAHN_STEPS = {
-    "en": dict(center="RMNCAH-N service use monitoring process",
-               steps=["1. Identify priority questions and indicators", "2. Data extraction",
-                      "3. Data quality assessment", "4. Data quality adjustment",
-                      "5. Data analysis", "6. Results communication and data use"]),
     "pt": dict(center="Processo de monitorização da utilização dos serviços SRMNIA-N",
                steps=["1. Identificar questões e indicadores", "2. Extração de dados",
                       "3. Avaliação da qualidade dos dados",

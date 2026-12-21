@@ -120,7 +120,7 @@ Seuls les indicateurs dont la moyenne dépasse 100 par mois sont vérifiés, pou
 
 ## Cohérence — « les chiffres liés sont-ils plausibles ensemble ? »
 
-**Comment on la vérifie.** Des indicateurs liés doivent garder un ordre logique : plus d'enfants reçoivent la 1re dose de vaccin que la 3e (**Penta1 ≥ Penta3**), plus de femmes une 1re visite prénatale qu'une 4e (**ANC1 ≥ ANC4**), et les accouchements correspondent à peu près aux doses de BCG (le vaccin administré à la naissance).
+**Comment on la vérifie.** Des indicateurs liés doivent garder un ordre logique : plus d'enfants reçoivent la 1re dose de vaccin que la 3e (**Penta1 ≥ Penta3**), plus de femmes une 1re visite prénatale qu'une 4e (**ANC1 ≥ ANC4**), et les accouchements correspondent à peu près aux doses de BCG (le vaccin administré à la naissance). Les deux premières règles tolèrent une marge de 5 % : un district réussit si Penta1 atteint au moins 95 % de Penta3.
 
 Dans une **seule formation**, cela peut être rompu pour des raisons anodines — les chiffres sont petits, et un enfant peut recevoir une dose en stratégie avancée et la suivante dans une formation. FASTR additionne donc tout le **district** avant de vérifier ; là, les allées et venues se compensent et la relation devrait tenir.
 

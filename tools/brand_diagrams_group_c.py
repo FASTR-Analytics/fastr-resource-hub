@@ -112,19 +112,19 @@ MW_5 = {
            ("Visualizations", "Interactive charts that update as you explore"),
            ("Slide decks", "Presentation-ready reports generated from your data"),
            ("AI assistant", "Ask questions about your data in plain language"),
-           ("Multi-country", "Subnational and cross-country analysis from one platform"),
+           ("Subnational", "National, regional and district results in one place"),
            ("Collaboration", "Role-based access, work together with your team")],
     "fr": [("Analyse automatisée", "Qualité, tendances et couverture en quelques minutes"),
            ("Visualisations", "Graphiques interactifs qui se mettent à jour"),
            ("Présentations", "Rapports prêts à présenter depuis vos données"),
            ("Assistant IA", "Posez des questions en langage courant"),
-           ("Multi-pays", "Analyse infranationale et inter-pays"),
+           ("Infranational", "Résultats nationaux, régionaux et par district au même endroit"),
            ("Collaboration", "Accès par rôle, travail en équipe")],
     "pt": [("Análise automatizada", "Qualidade, tendências e cobertura dos dados em minutos"),
            ("Visualizações", "Gráficos interativos que se atualizam à medida que explora"),
            ("Apresentações de diapositivos", "Relatórios prontos para apresentação gerados a partir dos seus dados"),
            ("Assistente de IA", "Faça perguntas sobre os seus dados em linguagem simples"),
-           ("Multi-países", "Análise subnacional e transnacional a partir de uma plataforma"),
+           ("Subnacional", "Resultados nacionais, regionais e por distrito no mesmo lugar"),
            ("Colaboração", "Acesso baseado em funções, trabalhe em conjunto com a sua equipa")],
 }
 
@@ -485,11 +485,11 @@ def gov_ai_boundary(t):
 # gov_cost_structure
 # ---------------------------------------------------------------------------
 GOV_COST = {
-    "en": dict(cols=[("Hosting", "Fixed annual fee", "A fixed monthly amount for the country's server", "≈ USD 500–800 / year"),
+    "en": dict(cols=[("Hosting", "Fixed annual fee", "A fixed yearly amount for the country's server", "≈ USD 500–800 / year"),
                      ("AI assistant", "Metered by use", "You pay only for what people use", "≈ USD 350 / month"),
                      ("People", "Shared across countries", "Updates, monitoring, backups, user support", "≈ USD 7–10k / year, shared")],
                note="Planning estimates at 2026 prices. No license fees, no per-user charges."),
-    "fr": dict(cols=[("Hébergement", "Montant annuel fixe", "Un montant mensuel fixe pour le serveur du pays", "≈ 500–800 USD / an"),
+    "fr": dict(cols=[("Hébergement", "Montant annuel fixe", "Un montant annuel fixe pour le serveur du pays", "≈ 500–800 USD / an"),
                      ("Assistant IA", "Facturé à l'usage", "Vous ne payez que ce qui est utilisé", "≈ 350 USD / mois"),
                      ("Personnes", "Coût partagé entre pays", "Mises à jour, supervision, sauvegardes, appui aux utilisateurs", "≈ 7–10 k USD / an, partagé")],
                note="Estimations de planification, prix 2026. Ni licences ni frais par utilisateur."),

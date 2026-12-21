@@ -17,7 +17,7 @@ O GFF colabora com os Ministérios da Saúde para efetuar análises de ciclo rá
 
 Estas análises centram-se em indicadores prioritários ligados às reformas nacionais da saúde e aos investimentos do Banco Mundial, com resultados que informam os processos de planeamento nacional e os ciclos de implementação de projectos. Durante a pandemia da COVID-19, o GFF apoiou os Ministérios da Saúde em mais de 20 países para monitorizar o impacto da pandemia nos serviços de saúde essenciais utilizando esta abordagem.
 
-passos para implementar a monitorização da utilização dos serviços RMNCAH-N (resources/diagrams_pt/steps_to_implement_rmncahn_service_chart.svg)
+![Passos para implementar a monitorização da utilização dos serviços da RMNCAH-N](resources/diagrams_pt/steps_to_implement_rmncahn_service_chart.svg)
 
 *Figura 1. Passos para implementar a monitorização da utilização dos serviços da RMNCAH-N*
 

@@ -20,7 +20,7 @@ li { margin-bottom: 4px; }
 - Visualizações interactivas - Gráficos que se actualizam à medida que explora
 - Diapositivos - Relatórios prontos para apresentação gerados a partir dos seus dados
 - Assistente de IA - Faça perguntas sobre seus dados em linguagem simples
-- Multi-países - Análises subnacionais e entre países a partir de uma única plataforma
+- Subnacional - Resultados nacionais, regionais e por distrito no mesmo lugar
 - Seguro e colaborativo - Acesso baseado em funções, trabalhe em conjunto com a sua equipa
 Uma plataforma para todo o fluxo de trabalho analítico.
 -->
