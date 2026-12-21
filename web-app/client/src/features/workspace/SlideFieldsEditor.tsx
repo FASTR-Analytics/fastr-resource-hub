@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, Image, LayoutTemplate, Plus, Table, X } from 'lucide-react'
 import { MAX_POINTS, type Block, type FixedKind, type SlideFields } from '../../lib/slideShape'
+import { InlineField } from './InlineField'
 
 const LABEL = 'block text-caption font-semibold text-slate-800 mb-1.5'
 const INPUT = 'w-full bg-white border border-[#C9BFB4] rounded-md px-3 text-body-sm text-slate-900 focus:outline-none focus:border-fastr-secondary focus:ring-2 focus:ring-fastr-secondary/30 disabled:bg-slate-100 disabled:text-slate-500'
@@ -80,9 +81,9 @@ export function SlideFieldsEditor({ fields, onChange, labels, disabled, placehol
         if (b.kind === 'text') {
           return (
             <div key={i}>
-              <label htmlFor={id} className={LABEL}>{labels.text}</label>
-              <textarea id={id} className={`${INPUT} py-2 leading-relaxed`} rows={rows(b.text)} value={b.text} disabled={disabled}
-                onChange={e => setBlock(i, { ...b, text: e.target.value })} />
+              <span id={`${id}-l`} className={LABEL}>{labels.text}</span>
+              <InlineField id={id} labelledBy={`${id}-l`} multiline className={`${INPUT} py-2 leading-relaxed min-h-[64px]`} value={b.text} disabled={disabled}
+                onChange={text => setBlock(i, { ...b, text })} />
             </div>
           )
         }
@@ -102,8 +103,8 @@ export function SlideFieldsEditor({ fields, onChange, labels, disabled, placehol
               {b.items.map((p, k) => (
                 <li key={k} className="flex items-center gap-1">
                   <span aria-hidden className="w-5 text-fastr-primary tabular-nums text-body-sm">{numbered ? `${b.start + k}.` : '•'}</span>
-                  <input aria-label={`${labels.point} ${k + 1}`} className={`${INPUT} min-h-[36px] flex-1`} value={p} disabled={disabled}
-                    onChange={e => setItem(k, e.target.value)} />
+                  <InlineField ariaLabel={`${labels.point} ${k + 1}`} className={`${INPUT} min-h-[36px] py-1.5 flex-1 min-w-0`} value={p} disabled={disabled}
+                    onChange={v => setItem(k, v)} />
                   <button type="button" className={ICON_BTN} aria-label={`${labels.moveUp}: ${k + 1}`} disabled={disabled || k === 0}
                     onClick={() => move(k, -1)}><ArrowUp className="w-4 h-4" aria-hidden /></button>
                   <button type="button" className={ICON_BTN} aria-label={`${labels.moveDown}: ${k + 1}`} disabled={disabled || k === b.items.length - 1}
