@@ -169,8 +169,10 @@ app.use(authMiddleware)
 const REPO_ROOT = process.env.NODE_ENV === 'production'
   ? path.resolve(__dirname, '../../..')
   : path.resolve(__dirname, '../..')
-app.use('/resources', express.static(path.join(REPO_ROOT, 'resources')))
-app.use('/handouts-pdf', express.static(path.join(REPO_ROOT, 'handouts', '_out')))
+// Pictures and handout PDFs keep their names when rebuilt: browsers may reuse
+// them for an hour before checking again.
+app.use('/resources', express.static(path.join(REPO_ROOT, 'resources'), { maxAge: '1h' }))
+app.use('/handouts-pdf', express.static(path.join(REPO_ROOT, 'handouts', '_out'), { maxAge: '1h' }))
 app.use('/fastr-theme.css', (_req, res) => {
   res.sendFile(path.join(REPO_ROOT, 'fastr-theme.css'))
 })
@@ -197,10 +199,18 @@ app.get('/api/health', (_req, res) => {
 if (process.env.NODE_ENV === 'production') {
   // In production, server runs from dist/server, client build is in dist/client
   const clientPath = path.join(__dirname, '../client')
-  app.use(express.static(clientPath))
+  // Built files under /assets carry a hash in their name, so they never change:
+  // browsers keep them for a year. index.html is always checked again.
+  app.use(express.static(clientPath, {
+    setHeaders: (res, filePath) => {
+      if (filePath.includes(`${path.sep}assets${path.sep}`)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+      else res.setHeader('Cache-Control', 'no-cache')
+    },
+  }))
 
   // SPA fallback
   app.get('*', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-cache')
     res.sendFile(path.join(clientPath, 'index.html'))
   })
 }
