@@ -4,11 +4,11 @@ theme: fastr
 paginate: true
 ---
 
-<!-- _classe: compacto -->
+<!-- _class: compact -->
 
 ## Inquéritos HFA nos países parceiros do GFF
 
-Os inquéritos telefónicos de ciclo rápido a instalações de saúde estão atualmente implementados em **20 países parceiros do GFF**.
+Os inquéritos telefónicos de ciclo rápido às unidades sanitárias decorrem em **20 países parceiros do GFF**. Cada país define a duração, a frequência e o conteúdo do seu inquérito.
 
 <div class="columns-3">
 
@@ -24,7 +24,7 @@ Afeganistão, Camarões, Etiópia, Gana, Mauritânia, RCA, RDC, Chade, Zâmbia, 
 <div>
 
 ### Em curso
-*Ciclos 1-4 - 9 países*
+*Ciclos 1–4 · 9 países*
 
 Bangladesh, Guiné, Madagáscar, Mali, Nigéria, Senegal, Serra Leoa, Somália, Tajiquistão
 
@@ -40,5 +40,3 @@ Burkina Faso
 </div>
 
 </div>
-
-> A abordagem foi concebida para se adaptar ao contexto de cada país - a duração, a frequência e o conteúdo do inquérito são definidos localmente.

@@ -6,7 +6,7 @@ paginate: true
 
 ## Un exemple de triangulation — mortalité maternelle institutionnelle
 
-Pour répondre à *« la mortalité maternelle est-elle susceptible de s'améliorer ? »*, les données du SNIS et des FOSA doivent être triangulées avec d'autres sources. Aucune source seule ne suffit.
+Pour répondre à *« la mortalité maternelle est-elle susceptible de s'améliorer ? »*, les données du SNIS et des enquêtes FOSA doivent être triangulées avec d'autres sources. Aucune source seule ne suffit.
 
 <div class="columns">
 
@@ -22,7 +22,7 @@ Pour répondre à *« la mortalité maternelle est-elle susceptible de s'amélio
 
 ### Sources de triangulation
 
-- **SRDMP** — surveillance et réponse aux décès maternels
+- **SDMPR** — surveillance des décès maternels et périnatals et riposte
 - **DHIS2** — données SNIS de routine
 - **Enquêtes ménages** — EDS ou équivalent
 

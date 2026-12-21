@@ -15,7 +15,7 @@ Em **Explorar**, o separador **HFA** tem quatro vistas:
 
 Os mesmos resultados servem para gráficos, para tabelas com o número de unidades nos cabeçalhos das colunas e para diapositivos nos relatórios.
 
-> Os resultados HFA são estimativas pontuais a partir de uma amostra: pequenas diferenças entre áreas ou entre rondas podem não ser reais.
+> Os resultados HFA são estimativas pontuais a partir de uma amostra: pequenas diferenças entre zonas ou entre rondas podem não ser reais.
 
 <!--
 PRESENTER NOTES:

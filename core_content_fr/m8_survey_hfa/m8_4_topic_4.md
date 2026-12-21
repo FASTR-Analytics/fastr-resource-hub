@@ -8,7 +8,7 @@ paginate: true
 
 ![Des fichiers d'enquête aux résultats w:1180](../../resources/diagrams_fr/hfa_platform_flow.svg)
 
-Chaque vague d'enquête passe par les mêmes cinq étapes. Les étapes de paramétrage demandent l'autorisation **Configurer les données** ; toute personne qui a accès à la plateforme peut explorer les résultats.
+Chaque vague d'enquête passe par les mêmes cinq étapes. Les étapes de paramétrage demandent la permission **Configurer les données** ; toute personne qui a accès à la plateforme peut explorer les résultats.
 
 <!--
 PRESENTER NOTES:

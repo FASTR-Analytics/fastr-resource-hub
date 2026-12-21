@@ -10,7 +10,7 @@ Le module FOSA s'exécute lorsqu'un paquet de résultats est généré avec des 
 
 | Paramètre | Par défaut | Effet |
 |---|---|---|
-| **Utiliser les pondérations de l'échantillon pour les calculs** | Désactivé | Désactivé, tous les établissements comptent de la même façon, même si des pondérations ont été téléversées |
+| **Utiliser les pondérations de l'échantillon pour les calculs** | Désactivé | S'il est désactivé, tous les établissements comptent de la même façon, même si des pondérations ont été téléversées |
 | **Comment traiter les réponses « Ne sait pas » (-99) dans les indicateurs binaires** | Traitées comme manquantes | L'établissement est exclu de l'indicateur |
 | **Arrêter le script si un indicateur échoue** | Désactivé | Les indicateurs dont le code ne peut pas s'exécuter sont ignorés ; les autres sont calculés |
 

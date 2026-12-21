@@ -6,14 +6,14 @@ paginate: true
 
 <!-- _class: dense-table -->
 
-## A cadeia de resultados completa com HFA
+## A cadeia de resultados completa com o HFA
 
-A adição de dados HFA fecha o ciclo - agora é possível responder *por que* um número de prestação de serviços foi movido.
+Com os dados HFA, o quadro fica completo: passa a ser possível responder *porque é que* um número da prestação de serviços mudou.
 
-| ENTRADA | SAÍDA | RESULTADO | IMPACTO |
+| | INSUMOS | PRODUTO | RESULTADO | IMPACTO |
 |---|-------|--------|---------|--------|
-| Indicador** | **Capacidade operacional do EMONC** | **Número de partos institucionais** | **Cobertura de partos institucionais** | **Mortalidade materna institucional** |
-| Medicamentos, pessoal qualificado, equipamento Análise de utilização de serviços Estimativa de cobertura Triangulação de múltiplas fontes
-| Fonte** | *Inquérito telefónico rápido (trimestral)* | *DHIS2 (trimestral)* | *DHIS2 + inquéritos aos agregados familiares (DHS)* | *MPDSR - DHIS2 - DHS* |
+| **Indicador** | **Capacidade operacional em CONEm (EmONC)** | **Número de partos institucionais** | **Cobertura dos partos institucionais** | **Mortalidade materna institucional** |
+| **O que mede** | Medicamentos, pessoal qualificado, equipamento | Análise da utilização dos serviços | Estimativa da cobertura | Triangulação de várias fontes |
+| **Fonte** | *Inquérito telefónico rápido (trimestral)* | *DHIS2 (trimestral)* | *DHIS2 + inquéritos aos agregados familiares (IDS)* | *MPDSR · DHIS2 · IDS* |
 
-> As instalações estão **"prontas "** para prestar cuidados EmONC de qualidade? Esta pergunta está agora no início da cadeia e não no fim.
+> As unidades sanitárias estão **"prontas"** para prestar cuidados obstétricos e neonatais de emergência de qualidade? Esta pergunta passa a estar no início da cadeia, e não no fim.

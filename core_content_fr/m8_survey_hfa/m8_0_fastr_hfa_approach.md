@@ -12,11 +12,11 @@ paginate: true
 
 <div>
 
-Nous concevons et mettons en œuvre des **enquêtes téléphoniques trimestrielles** auprès des formations sanitaires primaires.
+Nous concevons et mettons en œuvre des **enquêtes téléphoniques trimestrielles** auprès des formations sanitaires de soins primaires.
 
 Ces enquêtes produisent des analyses régulières de la performance, de la disponibilité et de la capacité opérationnelle des services — centrées sur les indicateurs prioritaires liés au plan stratégique SRMNIA-N.
 
-Les résultats informent la prise de décisions et les actions concrètes pour renforcer le système de santé.
+Les résultats éclairent les décisions et orientent les actions concrètes pour renforcer le système de santé.
 
 </div>
 

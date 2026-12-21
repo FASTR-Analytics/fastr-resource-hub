@@ -10,9 +10,9 @@ paginate: true
 
 | Componente | Detalhes |
 |-----------|---------|
-| Modo e duração** | Inquérito telefónico de 30 a 45 minutos
-| Frequência** | Conclusão da ferramenta em 4 contactos trimestrais por ano
-| Painel representativo de 350 CSP com substituição parcial anual
-| Amostragem** | Representatividade a nível nacional
-| Implementador** | Governo, parceiro académico/técnico ou empresa de inquéritos, dependendo do contexto e da fonte de financiamento
-| Adaptação rápida** | A revisão trimestral dos tópicos prioritários e das questões emergentes dos sistemas de saúde informa a adaptação de uma ronda para outra
+| **Modo e duração** | Inquérito telefónico de 30 a 45 minutos |
+| **Frequência** | Questionário completo ao longo de 4 contactos trimestrais por ano |
+| **Amostra** | Painel representativo de 350 unidades de cuidados de saúde primários, com substituição parcial todos os anos |
+| **Amostragem** | Representativa a nível nacional |
+| **Entidade executora** | Governo, parceiro académico ou técnico, ou empresa de inquéritos, conforme o contexto e a fonte de financiamento |
+| **Adaptação rápida** | Uma revisão trimestral dos temas prioritários e das novas questões do sistema de saúde orienta a adaptação de uma ronda para a outra |
