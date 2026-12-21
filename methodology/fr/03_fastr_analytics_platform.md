@@ -13,7 +13,7 @@ La plateforme d'analyse FASTR est un outil en ligne conçu pour faciliter l'éva
 
 ### Gestion des données
 
-La plateforme offre des fonctionnalités complètes de gestion des données. Les utilisateurs peuvent importer et gérer les structures des établissements de santé, y compris les zones administratives et les établissements individuels. Le système prend en charge l’importation de données provenant du système national d'information sanitaire (SNIS) et des évaluations des établissements de santé (EES), permettant ainsi aux utilisateurs de gérer des indicateurs provenant de multiples sources tout en assurant le suivi des versions des ensembles de données au fil du temps.
+La plateforme offre des fonctionnalités complètes de gestion des données. Les utilisateurs peuvent importer et gérer les structures des établissements de santé, y compris les zones administratives et les établissements individuels. Le système prend en charge l’importation de données provenant du système national d'information sanitaire (SNIS) et des enquêtes auprès des formations sanitaires (FOSA), permettant ainsi aux utilisateurs de gérer des indicateurs provenant de multiples sources tout en assurant le suivi des versions des ensembles de données au fil du temps.
 
 ### Analyse des données
 

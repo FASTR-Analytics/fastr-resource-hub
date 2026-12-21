@@ -32,7 +32,7 @@ sessions:
 - id: hfa
   name:
     en: HFA Surveys
-    fr: Enquêtes EFS
+    fr: Enquêtes FOSA
     pt: Inquéritos HFA
 - id: viz
   name:
@@ -304,7 +304,7 @@ modules:
   session: hfa
   name:
     en: Survey & HFA
-    fr: Enquêtes et EFS
+    fr: Enquêtes et FOSA
     pt: Inquérito e EES
   ai_context:
     description: Integration of survey data and health facility assessments with routine

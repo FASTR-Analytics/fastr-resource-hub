@@ -1,15 +1,15 @@
 <!-- AUTO-TRANSLATED from 08_survey_hfa.md -->
 <!-- Add REVIEWED marker after human review to protect from overwrite -->
 
-# Enquête téléphonique d'évaluation des établissements de santé (EES)
+# Enquête téléphonique auprès des formations sanitaires (FOSA)
 
 ## Contexte et objectif
 
 ### Objectif du module
 
-Le module d'analyse de l'enquête d'évaluation des établissements de santé (EES) complète les données de routine du SNIS en recueillant des informations directement auprès des établissements de santé par des enquêtes téléphoniques. Les données de routine assurent un suivi continu des volumes de services fournis ; les enquêtes téléphoniques évaluent les lacunes de la prestation de soins primaires et saisissent des dimensions absentes des systèmes administratifs : disponibilité des services, capacité opérationnelle des établissements, effet des chocs sur la performance des soins de santé primaires, difficultés de prestation et autres caractéristiques des établissements.
+Le module d'analyse de l'enquête auprès des formations sanitaires (FOSA) complète les données de routine du SNIS en recueillant des informations directement auprès des établissements de santé par des enquêtes téléphoniques. Les données de routine assurent un suivi continu des volumes de services fournis ; les enquêtes téléphoniques évaluent les lacunes de la prestation de soins primaires et saisissent des dimensions absentes des systèmes administratifs : disponibilité des services, capacité opérationnelle des établissements, effet des chocs sur la performance des soins de santé primaires, difficultés de prestation et autres caractéristiques des établissements.
 
-L'enquête téléphonique EES à cycle rapide de FASTR est conçue pour être peu coûteuse et souple, et pour appuyer le suivi du système de soins primaires en renforçant l'utilisation systématique et rapide des données des établissements pour la décision. En contactant directement les établissements de soins primaires, l'enquête recueille en temps réel des informations sur l'état opérationnel, le personnel, la disponibilité des intrants et la prestation de services, qui peuvent être triangulées avec les données de routine du SNIS pour produire une information exploitable sur la prestation des services de santé.
+L'enquête téléphonique FOSA à cycle rapide de FASTR est conçue pour être peu coûteuse et souple, et pour appuyer le suivi du système de soins primaires en renforçant l'utilisation systématique et rapide des données des établissements pour la décision. En contactant directement les établissements de soins primaires, l'enquête recueille en temps réel des informations sur l'état opérationnel, le personnel, la disponibilité des intrants et la prestation de services, qui peuvent être triangulées avec les données de routine du SNIS pour produire une information exploitable sur la prestation des services de santé.
 
 ### Que sont les enquêtes téléphoniques à cycle rapide auprès des établissements de santé ?
 
@@ -46,7 +46,7 @@ En reliant les réponses à l'enquête aux schémas des données de routine, l'a
 
 ### Approche d'échantillonnage
 
-L'EES FASTR repose sur un échantillon aléatoire stratifié d'établissements de soins primaires suivis de façon longitudinale dans le temps, avec une stratification généralement fondée sur :
+L'enquête FOSA de FASTR repose sur un échantillon aléatoire stratifié d'établissements de soins primaires suivis de façon longitudinale dans le temps, avec une stratification généralement fondée sur :
 
 1. **La région géographique** - Assurer la représentation des provinces/districts, dans la mesure du possible
 2. **Le type d'établissement** - Hôpitaux de district, centres de santé, postes de santé
@@ -70,7 +70,7 @@ Les enquêtes téléphoniques ont été validées par rapport aux enquêtes en p
 
 ### Structure du questionnaire
 
-Le questionnaire EES standard de FASTR est administré au fil de quatre contacts trimestriels avec un panel d'établissements de santé. Il compte dix modules de base : trois sont collectés chaque trimestre, les sept autres une fois par an, lors d'un seul passage. Les questions sont tirées du cadre de mesure des soins de santé primaires de l'OMS (PHCMFI) et harmonisées avec les outils d'évaluation des établissements HHFA, SARA, SPA et SDI. La structure finale du questionnaire et la conception des modules sont adaptées par chaque pays et peuvent différer d'un pays à l'autre.
+Le questionnaire FOSA standard de FASTR est administré au fil de quatre contacts trimestriels avec un panel d'établissements de santé. Il compte dix modules de base : trois sont collectés chaque trimestre, les sept autres une fois par an, lors d'un seul passage. Les questions sont tirées du cadre de mesure des soins de santé primaires de l'OMS (PHCMFI) et harmonisées avec les outils d'évaluation des établissements HHFA, SARA, SPA et SDI. La structure finale du questionnaire et la conception des modules sont adaptées par chaque pays et peuvent différer d'un pays à l'autre.
 
 | Passage 1 | Passage 2 | Passage 3 | Passage 4 |
 |-----------|-----------|-----------|-----------|
@@ -107,7 +107,7 @@ Des modules optionnels couvrent la préparation aux urgences, la vaccination (av
 
 ### Principes d'adaptation
 
-Le questionnaire EES standard de FASTR est un point de départ à adapter au contexte de chaque pays. Principaux points d'adaptation :
+Le questionnaire FOSA standard de FASTR est un point de départ à adapter au contexte de chaque pays. Principaux points d'adaptation :
 
 1. **Langue** - Traduction et rétrotraduction
 2. **Terminologie du système de santé** - S'aligner sur les appellations locales
@@ -226,7 +226,7 @@ Les taux de « ne sait pas » et de données manquantes servent à contrôler la
 
 ## Utilisation des données et prise de décision
 
-### Utiliser les résultats de l'EES
+### Utiliser les résultats de l'enquête FOSA
 
 Les résultats de l'enquête doivent servir à :
 

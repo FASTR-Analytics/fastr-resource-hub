@@ -58,7 +58,7 @@ MODULE_NAMES_FR = {
     '5': 'Ajustement de la qualité des données',
     '6': 'Analyse des données',
     '7': 'Communication des résultats',
-    '8': 'Enquêtes et EFS',
+    '8': 'Enquêtes et FOSA',
     '9a': 'Configuration de l\'instance',
     '9b': 'Prise en main',
     '9c': 'Visualisations & Interprétation',
