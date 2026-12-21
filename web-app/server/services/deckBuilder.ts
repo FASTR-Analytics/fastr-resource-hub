@@ -11,7 +11,7 @@ import {
 import { getImportedSlides, getImportedModule, getExternalDeck, getExternalPages, getCustomSlides } from '../db/database.js'
 import { getThemeSpec, type ThemeSpec } from './themeTokens.js'
 import { expandDiagrams } from '../shared/diagram.js'
-import { DATA_DIR, EXTERNAL_DIR, IMPORTS_DIR, workshopAssetsDir } from './storagePaths.js'
+import { DATA_DIR, EXTERNAL_DIR, IMPORTS_DIR, findWorkshopAsset } from './storagePaths.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -872,11 +872,8 @@ export function materializeExternalImages(markdown: string): { markdown: string;
   // disk and can't fetch server routes.
   const assetRegex = /!\[([^\]]*)\]\(\/api\/assets\/([^/)]+)\/file\/([^)]+)\)/g
   rewritten = rewritten.replace(assetRegex, (_match, alt, workshopId, filename) => {
-    const imagePath = path.join(
-      workshopAssetsDir(decodeURIComponent(workshopId)),
-      path.basename(decodeURIComponent(filename)),
-    )
-    if (fs.existsSync(imagePath)) {
+    const imagePath = findWorkshopAsset(decodeURIComponent(workshopId), decodeURIComponent(filename))
+    if (imagePath) {
       hasMatches = true
       return `![${alt}](${imagePath})`
     }
@@ -942,7 +939,7 @@ export function findMissingImages(markdown: string): string[] {
     } else if ((mm = url.match(/^\/api\/import\/modules\/([^/]+)\/images\/(.+)$/))) {
       filePath = path.join(IMPORTS_DIR, path.basename(mm[1]), path.basename(decodeURIComponent(mm[2])))
     } else if ((mm = url.match(/^\/api\/assets\/([^/]+)\/file\/(.+)$/))) {
-      filePath = path.join(workshopAssetsDir(decodeURIComponent(mm[1])), path.basename(decodeURIComponent(mm[2])))
+      filePath = findWorkshopAsset(decodeURIComponent(mm[1]), decodeURIComponent(mm[2]))
     } else if (url.startsWith('/resources/')) {
       filePath = path.join(REPO_ROOT, decodeURIComponent(url))
     } else if (url.startsWith('/')) {

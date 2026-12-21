@@ -30,9 +30,27 @@ export const OUTPUT_DIR = STORAGE ? path.join(STORAGE, 'outputs') : path.join(AP
 /** One folder per deck, each with an assets/ folder of uploaded pictures. */
 export const WORKSHOPS_DIR = STORAGE ? path.join(STORAGE, 'workshops') : path.join(REPO_ROOT, 'workshops')
 
-/** A deck's uploaded pictures. The id is reduced to its last path part. */
+/** A deck's uploaded pictures (where new uploads go). The id is reduced to
+ *  its last path part. */
 export function workshopAssetsDir(workshopId: string): string {
   return path.join(WORKSHOPS_DIR, path.basename(workshopId), 'assets')
+}
+
+/** Folders to read a deck's pictures from: the upload folder first, then the
+ *  repository's workshops/ folder (some decks have pictures kept in git). */
+export function workshopAssetDirs(workshopId: string): string[] {
+  const repo = path.join(REPO_ROOT, 'workshops', path.basename(workshopId), 'assets')
+  const own = workshopAssetsDir(workshopId)
+  return own === repo ? [own] : [own, repo]
+}
+
+/** Path of one of a deck's pictures, or null when it is in neither folder. */
+export function findWorkshopAsset(workshopId: string, filename: string): string | null {
+  for (const dir of workshopAssetDirs(workshopId)) {
+    const p = path.join(dir, path.basename(filename))
+    if (fs.existsSync(p)) return p
+  }
+  return null
 }
 
 /** Create the folder if needed and return it. */

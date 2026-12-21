@@ -1,0 +1,29 @@
+# Only what the Deck Builder reads goes into the image; everything else is left out.
+*
+!web-app
+!core_content
+!core_content_fr
+!core_content_pt
+!templates
+!templates_fr
+!templates_pt
+!resources
+!handouts
+!workshops
+!modules.yaml
+!fastr-theme*.css
+!tools/overflow_map.json
+
+# Inside those: installed packages and files the app writes at run time
+# (those live on the /data volume).
+**/node_modules
+**/.DS_Store
+**/*.mp4
+**/*.mov
+**/*.webm
+**/.env
+web-app/outputs
+web-app/data
+web-app/dist
+web-app/.logs
+web-app/client/dist

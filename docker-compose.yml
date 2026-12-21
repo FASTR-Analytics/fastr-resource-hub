@@ -1,0 +1,16 @@
+# FASTR Deck Builder on one server.
+#   cp deploy.env.example .env   (then fill it in)
+#   docker compose up -d --build
+services:
+  deck-builder:
+    build: .
+    image: fastr-deck-builder
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "3001:3001"
+    volumes:
+      - deck-data:/data
+
+volumes:
+  deck-data:

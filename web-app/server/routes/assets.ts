@@ -3,7 +3,7 @@ import multer from 'multer'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { workshopAssetsDir } from '../services/storagePaths.js'
+import { workshopAssetsDir, workshopAssetDirs, findWorkshopAsset } from '../services/storagePaths.js'
 
 const router = Router()
 
@@ -100,20 +100,22 @@ router.get('/library/:category/:filename', (req, res) => {
 router.get('/:workshopId', (req, res) => {
   try {
     const { workshopId } = req.params
-    const assetsDir = getAssetsDir(workshopId)
-
-    if (!fs.existsSync(assetsDir)) {
-      return res.json({ assets: [] })
+    // Uploads first, then pictures kept in the repository; a name seen once wins.
+    const seen = new Set<string>()
+    const files: { file: string; dir: string }[] = []
+    for (const dir of workshopAssetDirs(workshopId)) {
+      if (!fs.existsSync(dir)) continue
+      for (const file of fs.readdirSync(dir)) {
+        if (!seen.has(file)) { seen.add(file); files.push({ file, dir }) }
+      }
     }
-
-    const files = fs.readdirSync(assetsDir)
     const assets = files
-      .filter(file => {
+      .filter(({ file }) => {
         const ext = path.extname(file).toLowerCase()
         return ['.jpg', '.jpeg', '.png', '.gif', '.svg', '.webp'].includes(ext)
       })
-      .map(file => {
-        const filePath = path.join(assetsDir, file)
+      .map(({ file, dir }) => {
+        const filePath = path.join(dir, file)
         const stats = fs.statSync(filePath)
         return {
           filename: file,
@@ -137,9 +139,9 @@ router.get('/:workshopId', (req, res) => {
 router.get('/:workshopId/file/:filename', (req, res) => {
   try {
     const { workshopId, filename } = req.params
-    const filePath = path.join(getAssetsDir(workshopId), filename)
+    const filePath = findWorkshopAsset(workshopId, filename)
 
-    if (!fs.existsSync(filePath)) {
+    if (!filePath) {
       return res.status(404).json({ error: 'Asset not found' })
     }
 
