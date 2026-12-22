@@ -891,6 +891,13 @@ export function materializeExternalImages(markdown: string): { markdown: string;
     return _match
   })
 
+  // Slides link shared pictures as ../../resources/… (relative to a deck
+  // file two folders below the repo). The PDF is rendered from a file in the
+  // outputs folder, which with STORAGE_DIR is not under the repo (/data/outputs
+  // in Docker), so those links would point nowhere. Make them absolute.
+  const resourcesAbs = encodeURI(path.join(REPO_ROOT, 'resources')) + '/'
+  rewritten = rewritten.replace(/(\]\(|src=["']|url\(["']?)(?:\.\.\/)+resources\//g, (_m, lead) => lead + resourcesAbs)
+
   return { markdown: rewritten, tempDir: hasMatches ? DATA_DIR : null }
 }
 

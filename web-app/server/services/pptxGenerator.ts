@@ -6,6 +6,7 @@ import zlib from 'zlib'
 import { fileURLToPath } from 'url'
 import imageSize from 'image-size'
 import JSZip from 'jszip'
+import { Resvg } from '@resvg/resvg-js'
 import { readDiagramBlock, DRAWN_RE, type Diagram } from '../shared/diagram.js'
 import { addDiagram } from './pptxDiagram.js'
 import { COLORS, getThemeSpec, mapFontForPptx, type ThemeSpec } from './themeTokens.js'
@@ -1634,6 +1635,10 @@ export async function generatePPTX(
   //      these as zero-length directory entries — we drop them.
   await sanitizePptx(outputPath)
 
+  // Give every SVG picture a real PNG twin (see fillSvgFallbacks). Must run
+  // before the LibreOffice round trip, which keeps only the PNG.
+  await fillSvgFallbacks(outputPath)
+
   // Final pass: LibreOffice round-trip. pptxgenjs occasionally produces XML
   // that PowerPoint flags with "found a problem with content … attempt to
   // repair" — we have not isolated the exact element after deep bisection, but
@@ -1678,6 +1683,52 @@ async function libreofficeRoundTrip(pptxPath: string): Promise<void> {
     // Don't fail the export over this — the deck still works, user just
     // sees the repair prompt and clicks through.
     console.warn('pptx post-process (libreofficeRoundTrip) skipped:', e?.message || e)
+  }
+}
+
+/**
+ * pptxgenjs stores an SVG picture twice: the SVG (svgBlip, shown by PowerPoint)
+ * and a PNG fallback that is only a small placeholder. Keynote, Google Slides
+ * and LibreOffice show the fallback, and the LibreOffice round trip keeps only
+ * the fallback, so drawings came out as broken-picture boxes. Render each SVG
+ * to a real PNG (system fonts, so Poppins where installed) and put it in the
+ * fallback's place. Best-effort: on any error the file is left as it was.
+ */
+export async function fillSvgFallbacks(pptxPath: string): Promise<number> {
+  try {
+    const zip = await JSZip.loadAsync(await fs.promises.readFile(pptxPath))
+    const slideXml = Object.keys(zip.files).filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n))
+    const pairs = new Map<string, string>() // png media path -> svg media path
+    for (const name of slideXml) {
+      const relsName = name.replace('slides/', 'slides/_rels/') + '.rels'
+      const rels = await zip.file(relsName)?.async('string')
+      const xml = await zip.file(name)?.async('string')
+      if (!rels || !xml) continue
+      const target = (id: string) => {
+        const m = rels.match(new RegExp(`Id="${id}"[^>]*Target="([^"]+)"`)) || rels.match(new RegExp(`Target="([^"]+)"[^>]*Id="${id}"`))
+        return m ? path.posix.normalize(path.posix.join('ppt/slides', m[1])) : null
+      }
+      for (const m of xml.matchAll(/<a:blip r:embed="([^"]+)"[^>]*>(?:(?!<\/a:blip>)[\s\S])*?<asvg:svgBlip[^>]*r:embed="([^"]+)"/g)) {
+        const png = target(m[1]); const svg = target(m[2])
+        if (png && svg && /\.png$/i.test(png) && /\.svg$/i.test(svg)) pairs.set(png, svg)
+      }
+    }
+    let done = 0
+    for (const [png, svg] of pairs) {
+      const svgText = await zip.file(svg)?.async('string')
+      if (!svgText) continue
+      const resvg = new Resvg(svgText, { fitTo: { mode: 'width', value: 2400 }, font: { loadSystemFonts: true, defaultFontFamily: 'Poppins' } })
+      zip.file(png, resvg.render().asPng())
+      done++
+    }
+    if (done) {
+      await fs.promises.writeFile(pptxPath, await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }))
+      console.log(`pptx post-process: ${done} svg fallback png(s) rendered`)
+    }
+    return done
+  } catch (e: any) {
+    console.warn('pptx post-process (fillSvgFallbacks) skipped:', e?.message || e)
+    return 0
   }
 }
 
