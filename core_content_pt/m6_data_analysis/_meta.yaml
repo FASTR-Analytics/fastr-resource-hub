@@ -42,7 +42,7 @@ slides:
 - file: m6_2i_disruption_detection_configuration_parameters.md
   order: 2.09
   variant: full
-  title: 'Módulo Detecção de perturbações: parâmetros de configuração'
+  title: 'Detecção de perturbações: parâmetros'
 - file: m6_5b_coverage_section_opener.md
   order: 5.02
   variant: full
@@ -82,7 +82,7 @@ slides:
 - file: m6_13_denominator_selection_methodology.md
   order: 13.0
   variant: full
-  title: Metodologia de seleção do denominador
+  title: Seleção do denominador
 - file: m6_14_coverage_output_national.md
   order: 14.0
   variant: full
@@ -94,7 +94,7 @@ slides:
 - file: m6_19_coverage_configuration_parameters.md
   order: 19.0
   variant: full
-  title: 'Módulo de cobertura: parâmetros de configuração'
+  title: 'Cobertura: parâmetros de configuração'
 - file: m6_20_fastr_pipeline_adds_on_top_of_dhis2.md
   order: 20.0
   variant: full
@@ -142,7 +142,7 @@ slides:
 - file: m6_s3c_coverage_example.md
   order: 3.03
   variant: condensed
-  title: 'Exemplo de cobertura dos serviços: ANC4+'
+  title: 'Exemplo de cobertura: ANC4+'
 - file: m6_s3f_five_denominator_options.md
   order: 3.06
   variant: condensed

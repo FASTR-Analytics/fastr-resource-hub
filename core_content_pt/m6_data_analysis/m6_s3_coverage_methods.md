@@ -42,10 +42,13 @@ O denominador não é um número único — é um grupo diferente para cada serv
 
 ## Como o FASTR deduz o denominador
 
-O FASTR percorre a cadeia em sentido inverso para estimar a população-alvo a partir do que as unidades sanitárias já reportam.
-
 **Exemplo.** Um inquérito indica que 80% das mulheres grávidas recebem ANC1. O HMIS reporta 10.000 consultas ANC1. Há, portanto, cerca de **10.000 ÷ 0,80 = 12.500 gravidezes** nesse período.
 
-A partir do número de gravidezes, a cascata demográfica dá os partos, os nados-vivos e os lactentes sobreviventes — usando taxas específicas do país para as perdas de gravidez, os nados-mortos, os gémeos e a mortalidade infantil.
+A cascata demográfica dá depois os partos, os nados-vivos e os lactentes sobreviventes, com as taxas do país (perdas de gravidez, nados-mortos, gémeos, mortalidade infantil).
 
 ![A cadeia de cálculo do denominador h:320](../../resources/diagrams_pt/denominator_cascade_example.svg)
+
+<!--
+NOTAS DO APRESENTADOR:
+- O FASTR percorre a cadeia em sentido inverso para estimar a população-alvo a partir do que as unidades sanitárias já reportam.
+-->

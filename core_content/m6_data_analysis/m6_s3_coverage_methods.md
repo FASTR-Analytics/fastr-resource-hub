@@ -42,10 +42,13 @@ The denominator is not one number: it is a different group for every service.
 
 ## How FASTR deduces the denominator
 
-FASTR works back up the chain to estimate the target population from what facilities already report.
-
 **Example.** A survey says 80% of pregnant women receive ANC1. The HMIS reports 10,000 ANC1 visits. So there are roughly **10,000 ÷ 0.80 = 12,500 pregnancies** in that period.
 
-From the pregnancy count, the demographic cascade gives deliveries, live births, and surviving infants — using country-specific rates for pregnancy losses, stillbirths, twins and infant mortality.
+The demographic cascade then gives deliveries, live births and surviving infants, using country rates for pregnancy loss, stillbirths, twins and infant mortality.
 
 ![The denominator calculation chain h:320](../../resources/diagrams/denominator_cascade_example.svg)
+
+<!--
+PRESENTER NOTES:
+- FASTR works back up the chain to estimate the target population from what facilities already report.
+-->

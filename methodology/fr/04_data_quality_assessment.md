@@ -1159,7 +1159,10 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
 FASTR comprend six modules : **Évaluation de la qualité des données**, **Ajustements de la qualité des données**, **Utilisation des services**, **Détection des perturbations**, **Dénominateurs de couverture** et **Estimations de couverture**. Ils évaluent la qualité des données, ajustent les problèmes détectés, analysent les volumes de services, détectent les perturbations, construisent les dénominateurs de population cible, puis estiment la couverture.
 
-Nous allons regarder comment chaque étape fonctionne.
+<!--
+NOTES DU PRÉSENTATEUR :
+- Nous allons regarder comment chaque étape fonctionne.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_1 -->
@@ -1205,30 +1208,36 @@ FASTR adopte une approche multidimensionnelle, fondée sur le principe que **la 
 <!-- SLIDE:m4_1e -->
 <!-- _class: compact -->
 
-## En quoi l'analyse de la qualité des données FASTR diffère-t-elle de l'analyse AQD effectuée dans DHIS2 ?
+## Analyse de la qualité : FASTR vs DHIS2
 
-**Objectif de l'évaluation de la qualité des données**
+**Objectif de l'évaluation**
 
-- **DHIS2 :** se concentre sur l'évaluation de la qualité des données pour renforcer systématiquement la qualité des données au fil du temps
-- **FASTR :** se concentre sur l'évaluation de la qualité des données pour informer une analyse qui répond à une question politique urgente
+- **DHIS2 :** évaluation de routine pour renforcer la qualité des données dans le temps
+- **FASTR :** évaluation pour éclairer une analyse qui répond à une question politique urgente
 
 **Ajustement de la qualité des données**
 
-- **DHIS2 :** l'accent est mis sur l'identification des problèmes de qualité des données et le travail avec les établissements pour améliorer les pratiques de rapportage
-- **FASTR :** l'accent est mis sur l'application de techniques d'ajustement analytique pour tenir compte des problèmes de qualité des données dans l'analyse ; l'objectif est de générer les estimations les plus robustes malgré les défis de qualité des données
+- **DHIS2 :** repérer les problèmes de qualité des données et travailler avec les formations sanitaires pour améliorer le rapportage
+- **FASTR :** appliquer des ajustements analytiques pour tenir compte des problèmes de qualité et obtenir les estimations les plus robustes possibles
 
-**Sélection des indicateurs, mesures et seuils** - FASTR se concentre sur les éléments de l'AQD les plus pertinents pour l'analyse
+**Sélection des indicateurs, mesures et seuils** : FASTR retient les éléments de l'AQD les plus utiles pour l'analyse
 
-- L'objectif de l'évaluation de la qualité des données guide la sélection des indicateurs, mesures et seuils
-- DHIS2 permet la configuration d'un tableau de bord AQD pour toute sélection d'indicateurs dans DHIS2 ; FASTR sélectionne les indicateurs qui seront utilisés dans une analyse spécifique
-- L'AQD de DHIS2 inclut la ponctualité comme mesure de la qualité des données. FASTR n'inclut pas la ponctualité. La ponctualité est une considération importante pour renforcer le rapportage de routine mais elle est moins importante pour faire une analyse avec les données dont nous disposons aujourd'hui
-- L'AQD de DHIS2 inclut la complétude du rapportage (ex. un rapport a-t-il été soumis) et la complétude de l'indicateur (ex. une valeur a-t-elle été enregistrée pour un élément de données individuel) tandis que FASTR se concentre uniquement sur la complétude de l'indicateur
+- L'objectif de l'évaluation guide ces choix
+- DHIS2 permet un tableau de bord AQD pour n'importe quelle sélection d'indicateurs ; FASTR retient les indicateurs utilisés dans une analyse précise
+- L'AQD de DHIS2 inclut la ponctualité ; FASTR non. La ponctualité compte pour renforcer le rapportage de routine, moins pour analyser les données disponibles aujourd'hui
+- L'AQD de DHIS2 inclut la complétude du rapportage (un rapport a-t-il été soumis ?) et la complétude de l'indicateur (une valeur a-t-elle été saisie pour un élément de données ?) ; FASTR ne retient que la complétude de l'indicateur
+
+<!--
+NOTES DU PRÉSENTATEUR :
+- Question complète : en quoi l'analyse de la qualité des données FASTR diffère-t-elle de l'analyse AQD effectuée dans DHIS2 ?
+- L'AQD de DHIS2 vise à renforcer la qualité des données de routine dans le temps ; FASTR évalue la qualité pour répondre à une question politique urgente, et ajuste les problèmes pour obtenir les estimations les plus robustes malgré les défis de qualité des données.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_1f -->
 <!-- _class: compact -->
 
-## En quoi l'analyse de la qualité des données FASTR diffère-t-elle de l'analyse AQD effectuée dans DHIS2 ?
+## Analyse de la qualité : FASTR vs DHIS2
 
 **Sélection des indicateurs, mesures et seuils (suite)**
 
@@ -1476,16 +1485,16 @@ La vérification de la cohérence au niveau de l'établissement ne tiendrait pas
 <!-- SLIDE:m4_5 -->
 ## Score résumé de la qualité des données
 
-Les résultats des contrôles de valeurs aberrantes, de complétude et de cohérence sont combinés en un score AQD global pour un ensemble d'indicateurs clés (Penta1, CPN1, OPD).
+Les contrôles de valeurs aberrantes, de complétude et de cohérence sont combinés en un score AQD global pour des indicateurs clés (Penta1, CPN1, OPD).
 
 **Deux mesures complémentaires :**
 
-- **Score AQD global :** Pourcentage d'établissements-mois passant **tous** les contrôles de qualité. Un établissement-mois obtient 100% uniquement si tous les indicateurs clés sont complets, sans valeurs aberrantes et cohérents
-- **Score AQD moyen :** Moyenne du score complétude-valeurs aberrantes et du score de cohérence. Capture les progrès partiels même lorsque tous les contrôles ne sont pas réussis
+- **Score AQD global :** Pourcentage d'établissements-mois passant **tous** les contrôles. Un établissement-mois obtient 100 % seulement si tous les indicateurs clés sont complets, sans valeurs aberrantes et cohérents
+- **Score AQD moyen :** Moyenne du score complétude-valeurs aberrantes et du score de cohérence. Rend compte des progrès partiels
 
 **Un établissement-mois a une qualité de données adéquate lorsque :**
 
-- Toutes les données des indicateurs clés sont rapportées (complets)
+- Les indicateurs clés sont tous rapportés (complets)
 - Aucune valeur n'est signalée comme aberrante
 - Les seuils de cohérence sont atteints pour les paires d'indicateurs disponibles (ex. Penta1/Penta3, CPN1/CPN4 ; la paire BCG/accouchements n'est pas comptée)
 <!-- /SLIDE -->
@@ -1579,7 +1588,10 @@ PRESENTER NOTES:
 
 FASTR comprend six modules : **Évaluation de la qualité des données**, **Ajustements de la qualité des données**, **Utilisation des services**, **Détection des perturbations**, **Dénominateurs de couverture** et **Estimations de couverture**. Ils évaluent la qualité des données, ajustent les problèmes détectés, analysent les volumes de services, détectent les perturbations, construisent les dénominateurs de population cible, puis estiment la couverture.
 
-Nous allons regarder comment chaque étape fonctionne.
+<!--
+NOTES DU PRÉSENTATEUR :
+- Nous allons regarder comment chaque étape fonctionne.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_s1b -->
@@ -1628,11 +1640,11 @@ L'évaluation systématique permet des ajustements ciblés, améliorant l'utilit
 
 ## Complétude de l'indicateur
 
-La complétude de l'indicateur mesure si les établissements qui devraient déclarer des données sur des indicateurs spécifiques le font effectivement. Ceci est différent de la complétude globale du rapportage - nous examinons des éléments de données spécifiques, pas seulement si le formulaire mensuel a été soumis.
+La complétude de l'indicateur vérifie si les formations sanitaires censées déclarer un indicateur le font effectivement. Elle porte sur des éléments de données précis, pas seulement sur la soumission du formulaire mensuel.
 
-**Définition :** Pourcentage d'établissements déclarants chaque mois par rapport aux établissements censés déclarer.
-- Un établissement est "déclarant" s'il y a une valeur non manquante pour l'indicateur ce mois-là
-- Un établissement est "censé déclarer" s'il a déclaré un volume quelconque pour cet indicateur au moins une fois au cours de la période analysée
+**Définition :** Pourcentage de formations sanitaires déclarantes chaque mois par rapport à celles censées déclarer.
+- Une formation sanitaire est « déclarante » s'il y a une valeur non manquante pour l'indicateur ce mois-là
+- Une formation sanitaire est « censée déclarer » si elle a déclaré un volume quelconque pour cet indicateur au moins une fois au cours de la période analysée
 
 Une complétude plus élevée et stable améliore la fiabilité des données.
 
@@ -1640,8 +1652,8 @@ Une complétude plus élevée et stable améliore la fiabilité des données.
 
 **Notes sur la complétude :**
 
-- Un niveau élevé de complétude n'indique pas nécessairement que le SNIS est représentatif de toute la prestation de services dans le pays car certains services peuvent ne pas être fournis dans les établissements, ou certains établissements peuvent ne pas déclarer.
-- Pour les pays où le système DHIS2 ne stocke pas les 0, la complétude des indicateurs peut être sous-estimée s'il y a beaucoup d'établissements à faible volume pour un indicateur donné.
+- Une complétude élevée ne signifie pas que le SNIS couvre toute la prestation de services du pays : certains services sont fournis hors des formations sanitaires, et certaines formations sanitaires peuvent ne pas déclarer.
+- Là où DHIS2 ne stocke pas les zéros, la complétude de l'indicateur peut être sous-estimée si beaucoup de formations sanitaires ont de faibles volumes pour cet indicateur.
 
 </div>
 <!-- /SLIDE -->
@@ -1739,7 +1751,7 @@ PRESENTER NOTES:
 <!-- _class: compact -->
 ## Cohérence interne
 
-La cohérence interne vérifie si les indicateurs connexes maintiennent les relations logiques attendues. FASTR évalue les paires d'indicateurs suivantes pour mesurer la cohérence interne :
+Les indicateurs liés doivent respecter les relations logiques attendues. FASTR vérifie ces paires :
 
 | Paire d'indicateurs | Relation attendue |
 |----------------|----------------------|
@@ -1747,11 +1759,16 @@ La cohérence interne vérifie si les indicateurs connexes maintiennent les rela
 | Penta1/Penta3 | Le rapport doit être au moins égal à 0,95 |
 | BCG/Accouchement en établissement | Le rapport doit être dans les 30% (c.-à-d. >=0,7 et <=1,3) |
 
-Nous nous attendons à ce que le nombre de femmes enceintes recevant une première visite CPN soit toujours supérieur au nombre de femmes enceintes recevant une quatrième visite CPN.
+Les premières visites CPN doivent toujours dépasser les quatrièmes visites CPN.
 
-Le BCG est un vaccin administré à la naissance, nous nous attendons donc à ce que le BCG et les accouchements en établissement soient égaux. Cependant, nous reconnaissons qu'il peut y avoir plus de variabilité dans cette relation prédite, nous définissons donc une fourchette de 30%.
+Le BCG est un vaccin administré à la naissance : BCG et accouchements en établissement doivent donc être égaux. Cette relation varie davantage, d'où une fourchette de 30 %.
 
-FASTR évalue la cohérence au **niveau du district** plutôt qu'au niveau de l'établissement. C'est parce que les patients cherchent fréquemment des soins dans différents établissements au sein du même district - une femme peut avoir sa visite CPN1 au poste de santé mais se rendre à l'hôpital de district pour CPN4. L'évaluation au niveau du district tient compte de ce mouvement des patients.
+FASTR évalue la cohérence au **niveau du district**, pas de la formation sanitaire : une femme peut faire sa visite CPN1 au poste de santé mais aller à l'hôpital de district pour la CPN4.
+
+<!--
+NOTES DU PRÉSENTATEUR :
+- Les patients consultent souvent différentes formations sanitaires d'un même district ; l'évaluation au niveau du district tient compte de ces déplacements.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_s4b -->
@@ -1781,16 +1798,16 @@ FASTR évalue la cohérence au **niveau du district** plutôt qu'au niveau de l'
 
 ## Score résumé de la qualité des données
 
-Les résultats des contrôles de valeurs aberrantes, de complétude et de cohérence sont combinés en un score AQD global pour un ensemble d'indicateurs clés (Penta1, CPN1, OPD).
+Les contrôles de valeurs aberrantes, de complétude et de cohérence sont combinés en un score AQD global pour des indicateurs clés (Penta1, CPN1, OPD).
 
 **Deux mesures complémentaires :**
 
-- **Score AQD global :** Pourcentage d'établissements-mois passant **tous** les contrôles de qualité. Un établissement-mois obtient 100% uniquement si tous les indicateurs clés sont complets, sans valeurs aberrantes et cohérents
-- **Score AQD moyen :** Moyenne du score complétude-valeurs aberrantes et du score de cohérence. Capture les progrès partiels même lorsque tous les contrôles ne sont pas réussis
+- **Score AQD global :** Pourcentage d'établissements-mois passant **tous** les contrôles. Un établissement-mois obtient 100 % seulement si tous les indicateurs clés sont complets, sans valeurs aberrantes et cohérents
+- **Score AQD moyen :** Moyenne du score complétude-valeurs aberrantes et du score de cohérence. Rend compte des progrès partiels
 
 **Un établissement-mois a une qualité de données adéquate lorsque :**
 
-- Toutes les données des indicateurs clés sont rapportées (complets)
+- Les indicateurs clés sont tous rapportés (complets)
 - Aucune valeur n'est signalée comme aberrante
 - Les seuils de cohérence sont atteints pour les paires d'indicateurs disponibles (ex. Penta1/Penta3, CPN1/CPN4 ; la paire BCG/accouchements n'est pas comptée)
 

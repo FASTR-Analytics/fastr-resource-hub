@@ -632,14 +632,16 @@ A nível provincial, usamos todos os valores predefinidos!
 <!-- SLIDE:m6_10 -->
 ## Estimar os denominadores a partir da ANC-1
 
-Exemplo prático. O inquérito indica que 80% das mulheres grávidas recebem ANC1. O HMIS reporta 10.000 consultas ANC1 no período, portanto 10.000 ÷ 0,80 ≈ 12.500 gravidezes. A partir das gravidezes, o FASTR percorre a cascata: gravidezes → partos (aplicar a taxa de perda de gravidez) → nascimentos (somar os gémeos) → nados-vivos (aplicar a taxa de nados-mortos) → lactentes elegíveis para a DPT e o sarampo (aplicar a mortalidade neonatal e pós-neonatal). Cada taxa é um parâmetro do módulo com um valor predefinido que pode ser substituído pelos números do próprio país. A cadeia termina com a população elegível para cada serviço a jusante (DPT, sarampo, vitamina A, vacinação completa), sem ser necessário pedir ao inquérito o valor de cada um.
+O inquérito indica que 80% das grávidas recebem ANC1 e o HMIS reporta 10.000 consultas ANC1, portanto 10.000 ÷ 0,80 ≈ 12.500 gravidezes. O FASTR percorre depois a cascata, com uma taxa por etapa. Cada taxa é um parâmetro do módulo com um valor predefinido que o país pode substituir.
 
-![Exemplo da cascata de denominadores h:340](../resources/diagrams_pt/denominator_cascade_example.svg)
+![Exemplo da cascata de denominadores h:320](../resources/diagrams_pt/denominator_cascade_example.svg)
 
 <!--
 NOTAS DO APRESENTADOR:
 - Percorrer o exemplo devagar: consultas ANC1 → taxa de cobertura → gravidezes → etapas da cascata
 - Os 80% vêm do inquérito, os 10.000 vêm do HMIS - é a união das duas fontes de dados
+- As etapas da cascata: gravidezes → partos (aplicar a taxa de perda de gravidez) → nascimentos (somar os gémeos) → nados-vivos (aplicar a taxa de nados-mortos) → lactentes elegíveis para a DPT e o sarampo (aplicar a mortalidade neonatal e pós-neonatal)
+- A cadeia termina com a população elegível para cada serviço a jusante (DPT, sarampo, vitamina A, vacinação completa), sem ser necessário pedir ao inquérito o valor de cada um
 - A taxa de cada etapa é específica do país; os números acima das setas no diagrama são ilustrativos
 - Ponto final com as taxas predefinidas: ~11.613 crianças elegíveis para a vacinação DPT (a partir de 12.500 gravidezes)
 - Os números são ilustrativos - as taxas reais variam de país para país
@@ -671,18 +673,18 @@ NOTAS DO APRESENTADOR:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_13 -->
-## Metodologia de seleção do denominador
+## Seleção do denominador
 
-O FASTR constrói **quatro cadeias de denominadores candidatas**, cada uma ancorada num serviço HMIS de ponto de entrada diferente (ANC1, partos, BCG, Penta1). Para cada cadeia, a plataforma:
+O FASTR constrói **quatro cadeias de denominadores candidatas**, uma por ponto de entrada HMIS (ANC1, partos, BCG, Penta1). Para cada cadeia, a plataforma:
 
-1. **Calcula retroativamente a população do ponto de entrada**, combinando o volume do serviço HMIS com a cobertura do inquérito mais recente para esse serviço. (Exemplo: volume de ANC1 ÷ cobertura de ANC1 no inquérito → gravidezes estimadas.)
-2. **Prolonga-a através da cascata demográfica**, usando parâmetros específicos do país — perda de gravidez, nados-mortos, mortalidade neonatal e pós-neonatal — para derivar as outras populações-alvo de que a cadeia precisa (nados-vivos, lactentes sobreviventes, etc.).
+1. **Calcula retroativamente a população do ponto de entrada**: volume HMIS ÷ cobertura do inquérito mais recente para o serviço (ex.: volume de ANC1 ÷ cobertura de ANC1 → gravidezes)
+2. **Prolonga-a pela cascata demográfica** com os parâmetros do país (perda de gravidez, nados-mortos, mortalidade neonatal e pós-neonatal) para obter as outras populações-alvo
 
-Para escolher entre as cadeias ANC1, parto e Penta1, a plataforma compara cada uma com as **Perspectivas da População Mundial das Nações Unidas (WPP da ONU)** a nível nacional, em todos os anos em que ambos existem, e seleciona a cadeia cujo rácio mediano face ao WPP da ONU está mais próximo de 1,0. A cadeia BCG é apenas nacional, pelo que fica fora da escolha automática e só pode ser escolhida manualmente.
+Compara as cadeias ANC1, parto e Penta1 com as **Perspectivas da População Mundial das Nações Unidas (WPP da ONU)** a nível nacional, em todos os anos em que ambos existem, e mantém a cadeia cujo rácio mediano face ao WPP da ONU está mais próximo de 1,0. A cadeia BCG, apenas nacional, só pode ser escolhida manualmente.
 
-**Uma cadeia, aplicada de forma uniforme.** A cadeia escolhida é depois usada para todos os indicadores e todos os níveis geográficos.
+**Uma cadeia, aplicada de forma uniforme** a todos os indicadores e níveis geográficos.
 
-**Substituição pelo utilizador.** No módulo Estimativas de cobertura, um analista pode substituir a seleção automática com o parâmetro **Denominador a utilizar em todos os cálculos de cobertura** (`anc1`, `delivery`, `bcg` ou `penta1`) se considerações programáticas justificarem uma escolha diferente.
+**Substituição pelo utilizador.** No módulo Estimativas de cobertura, o parâmetro **Denominador a utilizar em todos os cálculos de cobertura** (`anc1`, `delivery`, `bcg` ou `penta1`) substitui a escolha automática.
 
 <!--
 NOTAS DO APRESENTADOR:
@@ -690,9 +692,10 @@ NOTAS DO APRESENTADOR:
 - O WPP da ONU é a *âncora* usada para comparar as cadeias; os inquéritos NÃO são o critério de seleção.
 - Rácio mediano mais próximo de 1,0 = cadeia cuja população calculada corresponde, em média, mais de perto ao WPP da ONU.
 - Os rácios agrupam todos os anos em que existem tanto o valor da cadeia como o do WPP da ONU, para as gravidezes, os nados-vivos e os lactentes elegíveis para a DPT. A BCG não faz parte da escolha automática.
+- A cascata dá as outras populações de que a cadeia precisa: nados-vivos, lactentes sobreviventes, etc.
 - Uma cadeia aplica-se a TODOS os indicadores da análise - não há cadeias diferentes por indicador.
 - A mesma cadeia aplica-se a TODOS os níveis geográficos (nacional, admin2, admin3).
-- Os utilizadores podem substituí-la manualmente através do parâmetro DENOMINATOR_CHAIN no m006.
+- Um analista substitui a escolha automática quando considerações programáticas justificam outra cadeia (parâmetro DENOMINATOR_CHAIN no m006).
 -->
 <!-- /SLIDE -->
 
@@ -740,33 +743,31 @@ NOTAS DO APRESENTADOR:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_19 -->
-## Módulo de cobertura: parâmetros de configuração
+## Cobertura: parâmetros de configuração
 
 <div style="font-size: 0.8em;">
 
 | Parâmetro | Descrição |
 |-----------|-------------|
-| **Valor de contagem a utilizar** | Que contagem ajustada usar no cálculo da cobertura |
-| **Nível para o qual calcular a cobertura** | Níveis geográficos da estimativa da cobertura: nacional, provincial (área administrativa 2) ou distrital (área administrativa 3) |
-| **Taxa de perda de gravidez** | Proporção de gravidezes que terminam em perda antes do parto |
-| **Taxa de gémeos** | Proporção de partos que resultam em gémeos |
-| **Taxa de nados-mortos** | Proporção de nascimentos que são nados-mortos |
+| **Valor de contagem a utilizar** | Que contagem ajustada usar |
+| **Nível para o qual calcular a cobertura** | Nacional, provincial (área admin. 2) ou distrital (área admin. 3) |
+| **Taxa de perda de gravidez** | Parte das gravidezes perdidas antes do parto |
+| **Taxa de gémeos** | Parte dos partos que resultam em gémeos |
+| **Taxa de nados-mortos** | Parte dos nascimentos que são nados-mortos |
 | **Taxa de mortalidade neonatal** | Mortes nos primeiros 28 dias por nado-vivo |
 | **Taxa de mortalidade pós-neonatal** | Mortes entre os 28 dias e 1 ano por nado-vivo |
-| **Taxa de mortalidade infantil** | Mortes antes de 1 ano de idade por nado-vivo |
+| **Taxa de mortalidade infantil** | Mortes antes de 1 ano por nado-vivo |
 | **Taxa de mortalidade de menores de 5 anos** | Mortes antes dos 5 anos por nado-vivo |
 
 </div>
 
-As taxas de mortalidade específicas do país podem ser obtidas nos relatórios DHS, no UN IGME ou nas estatísticas vitais nacionais.
-
 <!--
 NOTAS DO APRESENTADOR:
 - Os parâmetros de configuração controlam o cálculo dos denominadores
-- Variável de contagem: que dados ajustados usar (predefinição: ajustada para valores atípicos)
+- Variável de contagem: que dados ajustados usar no cálculo da cobertura (predefinição: ajustada para valores atípicos)
 - Níveis de análise: nacional, provincial, distrital - escolher com base na qualidade dos dados
 - Taxas demográficas: são fornecidos valores predefinidos (por ex. neonatal 0.03, pós-neonatal 0.02, infantil 0.05, menores de 5 anos 0.07), mas devem ser usados valores específicos do país
-- Fontes das taxas: relatórios DHS, estimativas do UN IGME, estatísticas vitais nacionais
+- Fontes das taxas do país: relatórios DHS, estimativas do UN IGME, estatísticas vitais nacionais
 - As taxas de mortalidade afetam significativamente o cálculo dos denominadores
 - Maior mortalidade = denominadores de população sobrevivente mais pequenos
 -->
@@ -815,25 +816,32 @@ O denominador não é um número único — é um grupo diferente para cada serv
 
 ## Como o FASTR deduz o denominador
 
-O FASTR percorre a cadeia em sentido inverso para estimar a população-alvo a partir do que as unidades sanitárias já reportam.
-
 **Exemplo.** Um inquérito indica que 80% das mulheres grávidas recebem ANC1. O HMIS reporta 10.000 consultas ANC1. Há, portanto, cerca de **10.000 ÷ 0,80 = 12.500 gravidezes** nesse período.
 
-A partir do número de gravidezes, a cascata demográfica dá os partos, os nados-vivos e os lactentes sobreviventes — usando taxas específicas do país para as perdas de gravidez, os nados-mortos, os gémeos e a mortalidade infantil.
+A cascata demográfica dá depois os partos, os nados-vivos e os lactentes sobreviventes, com as taxas do país (perdas de gravidez, nados-mortos, gémeos, mortalidade infantil).
 
 ![A cadeia de cálculo do denominador h:320](../resources/diagrams_pt/denominator_cascade_example.svg)
+
+<!--
+NOTAS DO APRESENTADOR:
+- O FASTR percorre a cadeia em sentido inverso para estimar a população-alvo a partir do que as unidades sanitárias já reportam.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3c -->
-## Exemplo de cobertura dos serviços: ANC4+
+## Exemplo de cobertura: ANC4+
 
-O que entra na taxa de cobertura de um indicador. **Numerador** = o número de mulheres grávidas com quatro ou mais consultas pré-natais, retirado diretamente do DHIS2. **Denominador** = o número total de gravidezes na população durante o mesmo período.
+**Numerador** = mulheres grávidas com quatro ou mais consultas pré-natais, retirado diretamente do DHIS2. **Denominador** = número total de gravidezes na população no mesmo período.
 
-O numerador é fácil: as unidades sanitárias reportam-no todos os meses. O denominador é a parte difícil: o DHIS2 não contém uma contagem de gravidezes. Sem um denominador defensável, a percentagem de cobertura não tem significado.
-
-Os próximos diapositivos explicam como o FASTR constrói esse denominador a partir dos dados de que dispõe.
+O numerador é fácil: as unidades sanitárias reportam-no todos os meses. O denominador é a parte difícil: o DHIS2 não contém uma contagem de gravidezes, e sem um denominador defensável a percentagem de cobertura não tem significado.
 
 ![Fórmula da cobertura para ANC4+ h:280](../resources/diagrams_pt/coverage_example_anc4.svg)
+
+<!--
+NOTAS DO APRESENTADOR:
+- É isto que entra na taxa de cobertura de um indicador.
+- Os próximos diapositivos explicam como o FASTR constrói esse denominador a partir dos dados de que dispõe.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3f -->
@@ -884,15 +892,13 @@ Cada ponto de entrada produz uma cascata completa. O FASTR compara depois as cad
 <!-- SLIDE:m6_s3g -->
 ## Como o FASTR estima a cobertura
 
-Juntando as peças, o FASTR estima a cobertura em três passos:
+1. **Construir os denominadores de várias formas.** Calcular retroativamente as populações-alvo a partir de cada ponto de entrada HMIS (ANC1, parto institucional, BCG, Penta1) com a cobertura dos inquéritos. *Exemplo: 10.000 consultas ANC1 com 80% de cobertura no inquérito implicam ~12.500 gravidezes.* Em paralelo, derivar denominadores das projeções demográficas da ONU.
 
-1. **Construir os denominadores de várias formas.** Calcular retroativamente as populações-alvo a partir de cada ponto de entrada HMIS de rotina (ANC1, parto institucional, BCG, Penta1), combinando os volumes de serviços com os valores de cobertura dos inquéritos. *Exemplo: 10.000 consultas ANC1 com uma cobertura de 80% no inquérito implicam ~12.500 gravidezes.* Em paralelo, derivar denominadores a partir das projeções demográficas da ONU.
+2. **Selecionar a melhor cadeia.** Comparar, ano a ano, as cadeias ANC1, parto e Penta1 com os denominadores projetados pela ONU. A cadeia cujo rácio mediano está mais próximo de 1,0 é mantida para todos os indicadores.
 
-2. **Selecionar a melhor cadeia.** Comparar, ano a ano, os denominadores das cadeias ANC1, parto e Penta1 com os projetados pela ONU. A cadeia cujo rácio mediano está mais próximo de 1,0 é mantida e aplicada de forma uniforme a todos os indicadores.
+3. **Projetar a cobertura.** A partir do último valor de inquérito, aplicar as tendências anuais do HMIS aos anos posteriores ao inquérito.
 
-3. **Projetar a cobertura para a frente.** Ancorar no último valor de inquérito disponível e aplicar as tendências anuais do HMIS para prolongar as estimativas de cobertura pelos anos posteriores ao inquérito.
-
-> Os inquéritos ancoram o cálculo retroativo; o WPP da ONU arbitra entre as cadeias; as tendências do HMIS levam a estimativa para a frente.
+> Os inquéritos ancoram o cálculo retroativo; o WPP da ONU arbitra entre as cadeias; as tendências do HMIS prolongam a estimativa.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s4 -->
@@ -968,16 +974,16 @@ O mesmo processo corre todos os trimestres, pelo que os países obtêm resultado
 
 **O que o FASTR pode fazer:**
 
-- Analisar a utilização dos serviços e as tendências de cobertura nas áreas subnacionais e ao longo do tempo
-- Avaliar a prontidão dos serviços das unidades de cuidados de saúde primários e obter retorno atempado dos gestores das unidades sanitárias
-- Identificar "sinais de alerta" que precisam de acompanhamento imediato
+- Analisar a utilização dos serviços e a cobertura por área subnacional e ao longo do tempo
+- Avaliar a prontidão dos serviços de cuidados primários e obter retorno rápido dos gestores das unidades sanitárias
+- Identificar "sinais de alerta" que pedem acompanhamento imediato
 
 **Estes dados permitem-lhe:**
 
-- **Orientar recursos** para programas, serviços ou distritos que estão a ficar para trás
-- **Corrigir o rumo** quando os programas não estão a atingir os resultados pretendidos
+- **Orientar recursos** para programas, serviços ou distritos que ficam para trás
+- **Corrigir o rumo** quando os programas não atingem os resultados pretendidos
 - **Identificar desvios positivos** com que aprender
-- **Compreender as causas profundas** através da triangulação com outras fontes de dados
+- **Compreender as causas profundas** cruzando com outras fontes de dados
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_20 -->
@@ -999,14 +1005,14 @@ O mesmo processo corre todos os trimestres, pelo que os países obtêm resultado
 
 **O que o FASTR pode fazer:**
 
-- Analisar a utilização dos serviços e as tendências de cobertura nas áreas subnacionais e ao longo do tempo
-- Avaliar a prontidão dos serviços das unidades de cuidados de saúde primários e obter retorno atempado dos gestores das unidades sanitárias
-- Identificar "sinais de alerta" que precisam de acompanhamento imediato
+- Analisar a utilização dos serviços e a cobertura por área subnacional e ao longo do tempo
+- Avaliar a prontidão dos serviços de cuidados primários e obter retorno rápido dos gestores das unidades sanitárias
+- Identificar "sinais de alerta" que pedem acompanhamento imediato
 
 **Estes dados permitem-lhe:**
 
-- **Orientar recursos** para programas, serviços ou distritos que estão a ficar para trás
-- **Corrigir o rumo** quando os programas não estão a atingir os resultados pretendidos
+- **Orientar recursos** para programas, serviços ou distritos que ficam para trás
+- **Corrigir o rumo** quando os programas não atingem os resultados pretendidos
 - **Identificar desvios positivos** com que aprender
-- **Compreender as causas profundas** através da triangulação com outras fontes de dados
+- **Compreender as causas profundas** cruzando com outras fontes de dados
 <!-- /SLIDE -->

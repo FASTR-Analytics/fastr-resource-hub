@@ -42,10 +42,13 @@ Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour chaq
 
 ## Comment FASTR déduit le dénominateur
 
-FASTR remonte la chaîne pour estimer la population cible à partir de ce que les formations sanitaires rapportent déjà.
+**Exemple.** Une enquête dit que 80% des femmes enceintes reçoivent la CPN1. Le SNIS rapporte 10 000 visites CPN1. Il y a donc environ **10 000 ÷ 0,80 = 12 500 grossesses** sur la période.
 
-**Exemple.** Une enquête dit que 80% des femmes enceintes reçoivent une visite CPN1. Le SNIS rapporte 10 000 visites CPN1. Donc il y a approximativement **10 000 ÷ 0,80 = 12 500 grossesses** sur cette période.
-
-À partir du nombre de grossesses, la cascade démographique donne les accouchements, naissances vivantes et nourrissons survivants — en utilisant des taux propres au pays pour pertes de grossesse, mort-nés, jumeaux et mortalité infantile.
+La cascade démographique donne ensuite les accouchements, naissances vivantes et nourrissons survivants, avec les taux du pays (pertes de grossesse, mort-nés, jumeaux, mortalité infantile).
 
 ![La chaîne de calcul des dénominateurs h:320](../../resources/diagrams_fr/denominator_cascade_example.svg)
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- FASTR remonte la chaîne pour estimer la population cible à partir de ce que les formations sanitaires rapportent déjà.
+-->

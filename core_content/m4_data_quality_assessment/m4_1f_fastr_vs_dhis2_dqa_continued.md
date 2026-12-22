@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## How does the FASTR data quality analysis differ from the DQA analysis done in DHIS2?
+## Data quality analysis: FASTR vs DHIS2
 
 <div style="font-size: 0.8em;">
 

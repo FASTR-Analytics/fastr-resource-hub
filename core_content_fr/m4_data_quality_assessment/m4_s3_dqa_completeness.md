@@ -8,11 +8,11 @@ paginate: true
 
 ## Complétude de l'indicateur
 
-La complétude de l'indicateur mesure si les établissements qui devraient déclarer des données sur des indicateurs spécifiques le font effectivement. Ceci est différent de la complétude globale du rapportage - nous examinons des éléments de données spécifiques, pas seulement si le formulaire mensuel a été soumis.
+La complétude de l'indicateur vérifie si les formations sanitaires censées déclarer un indicateur le font effectivement. Elle porte sur des éléments de données précis, pas seulement sur la soumission du formulaire mensuel.
 
-**Définition :** Pourcentage d'établissements déclarants chaque mois par rapport aux établissements censés déclarer.
-- Un établissement est "déclarant" s'il y a une valeur non manquante pour l'indicateur ce mois-là
-- Un établissement est "censé déclarer" s'il a déclaré un volume quelconque pour cet indicateur au moins une fois au cours de la période analysée
+**Définition :** Pourcentage de formations sanitaires déclarantes chaque mois par rapport à celles censées déclarer.
+- Une formation sanitaire est « déclarante » s'il y a une valeur non manquante pour l'indicateur ce mois-là
+- Une formation sanitaire est « censée déclarer » si elle a déclaré un volume quelconque pour cet indicateur au moins une fois au cours de la période analysée
 
 Une complétude plus élevée et stable améliore la fiabilité des données.
 
@@ -20,7 +20,7 @@ Une complétude plus élevée et stable améliore la fiabilité des données.
 
 **Notes sur la complétude :**
 
-- Un niveau élevé de complétude n'indique pas nécessairement que le SNIS est représentatif de toute la prestation de services dans le pays car certains services peuvent ne pas être fournis dans les établissements, ou certains établissements peuvent ne pas déclarer.
-- Pour les pays où le système DHIS2 ne stocke pas les 0, la complétude des indicateurs peut être sous-estimée s'il y a beaucoup d'établissements à faible volume pour un indicateur donné.
+- Une complétude élevée ne signifie pas que le SNIS couvre toute la prestation de services du pays : certains services sont fournis hors des formations sanitaires, et certaines formations sanitaires peuvent ne pas déclarer.
+- Là où DHIS2 ne stocke pas les zéros, la complétude de l'indicateur peut être sous-estimée si beaucoup de formations sanitaires ont de faibles volumes pour cet indicateur.
 
 </div>

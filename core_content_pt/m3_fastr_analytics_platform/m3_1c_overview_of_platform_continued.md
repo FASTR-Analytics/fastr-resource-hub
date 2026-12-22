@@ -8,7 +8,7 @@ paginate: true
 
 ![O relatório mensal à mão e com o FASTR w:580](../../resources/diagrams_pt/workflow_manual_vs_fastr.svg)
 
-À mão, cada relatório mensal é reconstruído a partir de uma exportação do DHIS2. Com o FASTR, um relatório está **ligado a um pacote de resultados**: um mês novo é passá-lo para o novo pacote, e todos os gráficos se atualizam.
+À mão, cada relatório é refeito a partir de uma exportação do DHIS2. Com o FASTR, o relatório está **ligado a um pacote de resultados**: basta passá-lo para o pacote do novo mês e todos os gráficos se atualizam.
 
 <!--
 PRESENTER NOTES:

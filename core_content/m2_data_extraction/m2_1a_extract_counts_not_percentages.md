@@ -6,8 +6,6 @@ paginate: true
 
 ## Extract counts, not percentages
 
-FASTR analyses **raw service counts**, not percentages, proportions, or pre-calculated coverage figures.
-
 <div class="columns">
 <div>
 
@@ -20,18 +18,19 @@ FASTR analyses **raw service counts**, not percentages, proportions, or pre-calc
 </div>
 <div>
 
-**Why counts, not percentages?**
+**Why counts?**
 
-- Outliers cannot be detected on a percentage: it caps at 100 and hides the underlying volume.
-- Percentages cannot be summed across facilities of different sizes to produce a regional total.
-- The platform builds coverage itself from counts and population denominators (the **Coverage denominators** and **Coverage estimates** modules).
-- Outlier and completeness adjustments (the **Data quality assessment** and **Data quality adjustments** modules) require raw counts to run.
+- Outliers cannot be detected on a percentage: it caps at 100 and hides the volume.
+- Percentages cannot be summed across facilities of different sizes into a regional total.
+- The platform builds coverage from counts and population denominators (**Coverage denominators** and **Coverage estimates** modules).
+- Outlier and completeness adjustments (**Data quality assessment** and **Data quality adjustments** modules) need raw counts.
 
 </div>
 </div>
 
 <!--
 PRESENTER NOTES:
+- FASTR analyzes raw service counts, not percentages, proportions, or pre-calculated coverage figures.
 - This is the most important rule for data extraction.
 - Common mistake: pulling DHIS2 "data elements" that already store coverage %.
 - Always extract the numerator (count of services); the platform handles the rest.

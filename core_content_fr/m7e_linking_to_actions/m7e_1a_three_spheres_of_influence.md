@@ -4,7 +4,6 @@ theme: fastr
 paginate: true
 ---
 
-<!-- _class: compact -->
 ## Les trois sphères d'influence
 
 Le cadre des trois sphères montre les actions que vous pouvez tirer de vos données.

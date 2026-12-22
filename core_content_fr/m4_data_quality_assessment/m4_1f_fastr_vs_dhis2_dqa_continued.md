@@ -6,7 +6,7 @@ paginate: true
 
 <!-- _class: compact -->
 
-## En quoi l'analyse de la qualité des données FASTR diffère-t-elle de l'analyse AQD effectuée dans DHIS2 ?
+## Analyse de la qualité : FASTR vs DHIS2
 
 **Sélection des indicateurs, mesures et seuils (suite)**
 

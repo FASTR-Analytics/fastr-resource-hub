@@ -30,7 +30,7 @@ slides:
 - file: m9a_1f_phase4_import_dhis2_indicator.md
   order: 1.06
   variant: full
-  title: 'Indicadores calculados: uma fórmula com regras próprias'
+  title: 'Indicadores calculados: fórmula e regras'
 - file: m9a_1g_phase5_map_indicator.md
   order: 1.07
   variant: full

@@ -6,12 +6,15 @@ paginate: true
 
 ## Pontuação resumida da qualidade dos dados
 
-Uma medida composta de qualidade de dados fornece uma visão geral de como um conjunto de dados atende aos padrões de qualidade.
+Valores atípicos, completude e consistência combinam-se numa pontuação global de AQD (Penta1, CPN1, consultas externas).
 
-Ao integrar várias dimensões da qualidade dos dados numa única pontuação, simplifica a interpretação de informações detalhadas de várias medidas. Isto permite que os sistemas de saúde avaliem rapidamente a fiabilidade dos dados, facilitando a identificação de tendências e problemas num relance.
+**Duas medidas complementares:**
 
-**Definição de qualidade de dados adequada:**
+- **Pontuação global de AQD:** percentagem de unidade-meses que passam **todas** as verificações. Uma unidade-mês só tem 100% se todos os indicadores principais estiverem completos, sem valores atípicos e consistentes
+- **Pontuação média de AQD:** média das pontuações de completude-valores atípicos e de consistência; mostra o progresso parcial
 
-- Não há dados de indicadores em falta para OPD, Penta1 e ANC1, quando disponíveis
-- Ausência de valores anómalos para OPD, Penta1 e ANC1, quando disponíveis
-- Relatórios consistentes entre Penta1/Penta3 e ANC1/ANC4 (o par BCG/partos não é contado)
+**Qualidade de dados adequada numa unidade-mês:**
+
+- Todos os indicadores principais estão notificados
+- Nenhum valor é assinalado como atípico
+- Os pares disponíveis são consistentes (Penta1/Penta3, CPN1/CPN4; sem o par BCG/partos)

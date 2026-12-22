@@ -6,8 +6,8 @@ paginate: true
 
 ## Extraction des données
 
-La **plateforme analytique FASTR** contient une fonction d'importation directe pour importer automatiquement les données du DHIS2. C'est souvent l'approche la plus simple une fois que les indicateurs ont été identifiés pour inclusion dans la plateforme.
+La **plateforme analytique FASTR** peut importer les données directement depuis le DHIS2. C'est souvent l'approche la plus simple une fois les indicateurs choisis.
 
-![h:200 Direct import feature](../../resources/screenshots/platform/direct_import_1.png)
+![h:185 Direct import feature](../../resources/screenshots/platform/direct_import_1.png)
 
-![h:200 Direct import interface](../../resources/screenshots/platform/direct_import_2.png)
+![h:185 Direct import interface](../../resources/screenshots/platform/direct_import_2.png)

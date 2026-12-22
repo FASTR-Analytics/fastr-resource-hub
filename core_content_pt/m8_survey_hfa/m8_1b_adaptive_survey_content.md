@@ -4,9 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## Conteúdo adaptável do inquérito com foco na SRMNIA-N
+## Conteúdo adaptável com foco na SRMNIA-N
 
-O questionário padrão é preenchido ao longo de quatro contactos trimestrais com o painel: três módulos são aplicados todos os trimestres, os outros sete uma vez por ano.
+Quatro contactos trimestrais com o painel: três módulos em cada um, os outros sete uma vez por ano.
 
 <div style="font-size: 0.8em;">
 
@@ -21,4 +21,9 @@ O questionário padrão é preenchido ao longo de quatro contactos trimestrais c
 
 </div>
 
-<p style="font-size: 0.7em;">* Perguntado apenas às unidades de substituição. Perguntas relevantes para o contexto local são acrescentadas durante a adaptação.</p>
+<p style="font-size: 0.7em;">* Só para as unidades de substituição. Na adaptação, acrescentam-se perguntas próprias do contexto local.</p>
+
+<!--
+NOTAS DO APRESENTADOR:
+- O questionário padrão é preenchido ao longo de quatro contactos trimestrais com o painel.
+-->

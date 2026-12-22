@@ -4,7 +4,6 @@ theme: fastr
 paginate: true
 ---
 
-<!-- _class: compact -->
 ## Six questions pour passer à l'action
 
 1. **Quel problème vos résultats ont-ils mis en évidence ?**

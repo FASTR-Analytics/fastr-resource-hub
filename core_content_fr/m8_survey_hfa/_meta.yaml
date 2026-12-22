@@ -10,7 +10,7 @@ slides:
 - file: m8_1_rapid_cycle_facility_survey.md
   order: 1.0
   variant: full
-  title: Pourquoi des enquêtes rapides auprès des formations sanitaires ?
+  title: Pourquoi des enquêtes FOSA rapides ?
 - file: m8_1a_hfa_survey_design.md
   order: 1.01
   variant: full

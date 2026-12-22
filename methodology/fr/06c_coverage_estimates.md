@@ -635,16 +635,18 @@ Au niveau provincial, nous utilisons toutes les valeurs par défaut !
 
 
 <!-- SLIDE:m6_10 -->
-## Estimation des dénominateurs à partir de CPN1
+## Estimer les dénominateurs à partir de CPN1
 
-Exemple travaillé. L'enquête dit que 80% des femmes enceintes reçoivent une visite CPN1. Le SNIS rapporte 10 000 visites CPN1 sur la période, donc 10 000 ÷ 0,80 ≈ 12 500 grossesses. À partir des grossesses, FASTR parcourt la cascade : grossesses → accouchements (appliquer le taux de perte de grossesse) → naissances (ajouter les jumeaux) → naissances vivantes (appliquer le taux de mortinatalité) → nourrissons éligibles au DTC et à la rougeole (appliquer la mortalité néonatale et post-néonatale). Chaque taux est un paramètre du module, avec une valeur par défaut que le pays peut remplacer par ses propres chiffres. La chaîne se termine par la population éligible pour chaque service en aval (DTC, rougeole, vitamine A, vaccination complète) sans avoir à interroger l'enquête pour chacun.
+L'enquête dit que 80% des femmes enceintes reçoivent la CPN1 et le SNIS rapporte 10 000 visites CPN1, donc 10 000 ÷ 0,80 ≈ 12 500 grossesses. FASTR parcourt ensuite la cascade, avec un taux par étape. Chaque taux est un paramètre du module, avec une valeur par défaut que le pays peut remplacer.
 
-![Exemple de cascade de dénominateurs h:340](../resources/diagrams_fr/denominator_cascade_example.svg)
+![Exemple de cascade de dénominateurs h:320](../resources/diagrams_fr/denominator_cascade_example.svg)
 
 <!--
 PRESENTER NOTES:
 - Parcourir l'exemple lentement : visites CPN1 → taux de couverture → grossesses → étapes de la cascade
 - Les 80% viennent de l'enquête, les 10 000 du SNIS : c'est la rencontre des deux sources de données
+- Les étapes de la cascade : grossesses → accouchements (appliquer le taux de perte de grossesse) → naissances (ajouter les jumeaux) → naissances vivantes (appliquer le taux de mortinatalité) → nourrissons éligibles au DTC et à la rougeole (appliquer la mortalité néonatale et post-néonatale)
+- La chaîne se termine par la population éligible pour chaque service en aval (DTC, rougeole, vitamine A, vaccination complète) sans avoir à interroger l'enquête pour chacun
 - Le taux de chaque étape est propre au pays ; les chiffres au-dessus des flèches du diagramme sont illustratifs
 - Point d'arrivée avec les taux par défaut : ~11 613 enfants éligibles à la vaccination DTC (à partir de 12 500 grossesses)
 - Les chiffres sont illustratifs ; les taux réels varient selon les pays
@@ -676,18 +678,18 @@ PRESENTER NOTES:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_13 -->
-## Méthodologie de sélection du dénominateur
+## Sélection du dénominateur
 
-FASTR construit **quatre chaînes de dénominateurs candidates**, chacune ancrée sur un service d'entrée SNIS différent (CPN1, accouchements, BCG, Penta1). Pour chaque chaîne, la plateforme :
+FASTR construit **quatre chaînes de dénominateurs candidates**, une par point d'entrée SNIS (CPN1, accouchements, BCG, Penta1). Pour chaque chaîne, la plateforme :
 
-1. **Rétro-calcule la population du point d'entrée** en combinant le volume de service SNIS avec la couverture d'enquête la plus récente pour ce service. (Exemple : volume CPN1 ÷ couverture CPN1 d'enquête → estimation des grossesses.)
-2. **Étend la chaîne via la cascade démographique** en appliquant des paramètres propres au pays — perte de grossesse, mortinatalité, mortalité néonatale et post-néonatale — pour dériver les autres populations cibles dont la chaîne a besoin (naissances vivantes, nourrissons survivants, etc.).
+1. **Rétro-calcule la population du point d'entrée** : volume SNIS ÷ dernière couverture d'enquête du service (ex. volume CPN1 ÷ couverture CPN1 → grossesses)
+2. **Étend la chaîne via la cascade démographique** avec les paramètres du pays (perte de grossesse, mortinatalité, mortalité néonatale et post-néonatale) pour obtenir les autres populations cibles
 
-Pour choisir entre les chaînes CPN1, accouchements et Penta1, la plateforme compare chacune aux estimations de **UN World Population Prospects (UN WPP)** au niveau national, sur toutes les années où les deux existent, et retient celle dont le ratio médian à UN WPP est le plus proche de 1,0. La chaîne BCG est nationale uniquement : elle est exclue du choix automatique et ne peut être choisie que manuellement.
+Elle compare les chaînes CPN1, accouchements et Penta1 à **UN World Population Prospects (UN WPP)** au niveau national, sur toutes les années où les deux existent, et retient celle dont le ratio médian à UN WPP est le plus proche de 1,0. La chaîne BCG, nationale uniquement, ne peut être choisie que manuellement.
 
-**Une seule chaîne, appliquée uniformément.** La chaîne retenue est ensuite utilisée pour tous les indicateurs et tous les niveaux géographiques de l'analyse.
+**Une seule chaîne, appliquée uniformément** à tous les indicateurs et tous les niveaux géographiques.
 
-**Surcharge utilisateur.** Dans le module Estimations de couverture, un analyste peut surcharger la sélection automatique avec le paramètre **Dénominateur à utiliser pour tous les calculs de couverture** (`anc1`, `delivery`, `bcg` ou `penta1`) si des considérations programmatiques justifient un autre choix.
+**Surcharge utilisateur.** Dans le module Estimations de couverture, le paramètre **Dénominateur à utiliser pour tous les calculs de couverture** (`anc1`, `delivery`, `bcg` ou `penta1`) remplace le choix automatique.
 
 <!--
 PRESENTER NOTES:
@@ -695,9 +697,10 @@ PRESENTER NOTES:
 - UN WPP est l'*ancre* utilisée pour comparer les chaînes ; les enquêtes ne sont PAS le critère de sélection.
 - Ratio médian le plus proche de 1,0 = chaîne dont la population calculée correspond le mieux, en moyenne, à UN WPP.
 - Les ratios regroupent toutes les années où les valeurs de la chaîne et de UN WPP existent, pour les grossesses, les naissances vivantes et les nourrissons éligibles au DTC. Le BCG ne fait pas partie du choix automatique.
+- La cascade donne les autres populations dont la chaîne a besoin : naissances vivantes, nourrissons survivants, etc.
 - Une seule chaîne s'applique à TOUS les indicateurs de l'analyse, et non une chaîne différente par indicateur.
 - La même chaîne s'applique à TOUS les niveaux géographiques (national, admin2, admin3).
-- Les utilisateurs peuvent la remplacer manuellement via le paramètre DENOMINATOR_CHAIN dans m006.
+- Un analyste remplace le choix automatique quand des considérations programmatiques justifient une autre chaîne (paramètre DENOMINATOR_CHAIN dans m006).
 -->
 <!-- /SLIDE -->
 
@@ -750,25 +753,23 @@ PRESENTER NOTES:
 
 | Paramètre | Description |
 |-----------|-------------|
-| **Valeur de comptage à utiliser** | Valeur de comptage ajustée à utiliser pour le calcul de la couverture |
-| **Niveau pour calculer la couverture** | Niveaux géographiques pour l'estimation de la couverture : national, provincial (zone administrative 2) ou district (zone administrative 3) |
-| **Taux de perte de grossesse** | Proportion de grossesses se terminant par une perte avant l'accouchement |
-| **Taux de jumeaux** | Proportion d'accouchements donnant lieu à la naissance de jumeaux |
-| **Taux de mortinatalité** | Proportion de naissances mort-nées |
+| **Valeur de comptage à utiliser** | Valeur de comptage ajustée à utiliser |
+| **Niveau pour calculer la couverture** | National, provincial (zone administrative 2) ou district (zone administrative 3) |
+| **Taux de perte de grossesse** | Part des grossesses perdues avant l'accouchement |
+| **Taux de jumeaux** | Part des accouchements donnant des jumeaux |
+| **Taux de mortinatalité** | Part des naissances mort-nées |
 | **Taux de mortalité néonatale** | Décès au cours des 28 premiers jours par naissance vivante |
 | **Taux de mortalité postnéonatale** | Décès entre 28 jours et 1 an par naissance vivante |
 | **Taux de mortalité infantile** | Décès avant l'âge de 1 an par naissance vivante |
 | **Taux de mortalité des moins de 5 ans** | Décès avant l'âge de 5 ans par naissance vivante |
 
-Les taux de mortalité spécifiques à un pays peuvent être obtenus à partir des rapports des EDS, de l'IGME des Nations unies ou des statistiques nationales de l'état civil.
-
 <!--
 PRESENTER NOTES:
 - Les paramètres de configuration contrôlent les calculs des dénominateurs
-- Variable de comptage : quelles données ajustées utiliser (par défaut : ajustées pour les valeurs aberrantes)
+- Variable de comptage : quelles données ajustées utiliser pour le calcul de la couverture (par défaut : ajustées pour les valeurs aberrantes)
 - Niveaux d'analyse : national, provincial, district - choisir en fonction de la qualité des données
 - Taux démographiques : valeurs par défaut fournies (p. ex. néonatale 0,03, post-néonatale 0,02, infantile 0,05, moins de 5 ans 0,07) mais utiliser les valeurs spécifiques au pays
-- Sources pour les taux : rapports EDS, estimations IGME de l'ONU, statistiques nationales de l'état civil
+- Sources pour les taux propres au pays : rapports EDS, estimations IGME de l'ONU, statistiques nationales de l'état civil
 - Les taux de mortalité affectent significativement les calculs des dénominateurs
 - Mortalité plus élevée = dénominateurs de population survivante plus petits
 -->
@@ -813,25 +814,32 @@ Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour chaq
 
 ## Comment FASTR déduit le dénominateur
 
-FASTR remonte la chaîne pour estimer la population cible à partir de ce que les formations sanitaires rapportent déjà.
+**Exemple.** Une enquête dit que 80% des femmes enceintes reçoivent la CPN1. Le SNIS rapporte 10 000 visites CPN1. Il y a donc environ **10 000 ÷ 0,80 = 12 500 grossesses** sur la période.
 
-**Exemple.** Une enquête dit que 80% des femmes enceintes reçoivent une visite CPN1. Le SNIS rapporte 10 000 visites CPN1. Donc il y a approximativement **10 000 ÷ 0,80 = 12 500 grossesses** sur cette période.
-
-À partir du nombre de grossesses, la cascade démographique donne les accouchements, naissances vivantes et nourrissons survivants — en utilisant des taux propres au pays pour pertes de grossesse, mort-nés, jumeaux et mortalité infantile.
+La cascade démographique donne ensuite les accouchements, naissances vivantes et nourrissons survivants, avec les taux du pays (pertes de grossesse, mort-nés, jumeaux, mortalité infantile).
 
 ![La chaîne de calcul des dénominateurs h:320](../resources/diagrams_fr/denominator_cascade_example.svg)
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- FASTR remonte la chaîne pour estimer la population cible à partir de ce que les formations sanitaires rapportent déjà.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3c -->
 ## Exemple de couverture : CPN4+
 
-Ce qui entre dans le taux de couverture d'un indicateur. **Numérateur** = le nombre de femmes enceintes ayant fait quatre visites prénatales ou plus, pris directement dans DHIS2. **Dénominateur** = le nombre total de grossesses dans la population sur la même période.
+**Numérateur** = femmes enceintes ayant fait au moins quatre visites prénatales, pris directement dans DHIS2. **Dénominateur** = nombre total de grossesses dans la population sur la même période.
 
-Le numérateur est facile : les formations sanitaires le rapportent chaque mois. Le dénominateur est la partie difficile : DHIS2 ne contient pas de comptage des grossesses. Sans un dénominateur défendable, le pourcentage de couverture n'a pas de sens.
-
-Les diapositives suivantes expliquent comment FASTR construit ce dénominateur à partir des données dont il dispose.
+Le numérateur est facile : les formations sanitaires le rapportent chaque mois. Le dénominateur est la partie difficile : DHIS2 ne compte pas les grossesses, et sans dénominateur défendable le pourcentage de couverture n'a pas de sens.
 
 ![Formule de couverture pour CPN4+ h:280](../resources/diagrams_fr/coverage_example_anc4.svg)
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Voici ce qui entre dans le taux de couverture d'un indicateur.
+- Les diapositives suivantes expliquent comment FASTR construit ce dénominateur à partir des données dont il dispose.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3f -->
@@ -882,15 +890,13 @@ Chaque point d'entrée produit une cascade complète. FASTR compare ensuite les 
 <!-- SLIDE:m6_s3g -->
 ## Comment FASTR estime la couverture
 
-En assemblant les pièces, FASTR estime la couverture en trois étapes :
+1. **Construire les dénominateurs de plusieurs façons.** Rétro-calculer les populations cibles à partir de chaque point d'entrée SNIS (CPN1, accouchement en établissement, BCG, Penta1) avec la couverture des enquêtes. *Exemple : 10 000 visites CPN1 pour une couverture d'enquête de 80% donnent ~12 500 grossesses.* En parallèle, dériver des dénominateurs des projections démographiques de l'ONU.
 
-1. **Construire les dénominateurs de plusieurs façons.** Recalculer rétrospectivement les populations cibles à partir de chaque point d'entrée SNIS (CPN1, accouchement en établissement, BCG, Penta1) en combinant les volumes de services avec les valeurs de couverture issues d'enquêtes. *Exemple : 10 000 visites CPN1 à une couverture mesurée de 80% impliquent ~12 500 grossesses.* En parallèle, dériver des dénominateurs à partir des projections démographiques de l'ONU.
+2. **Sélectionner la meilleure chaîne.** Comparer, année par année, les chaînes CPN1, accouchements et Penta1 aux dénominateurs projetés par l'ONU. La chaîne dont le ratio médian est le plus proche de 1,0 est retenue pour tous les indicateurs.
 
-2. **Sélectionner la meilleure chaîne.** Comparer, année par année, les dénominateurs des chaînes CPN1, accouchements et Penta1 aux dénominateurs projetés par l'ONU. La chaîne dont le ratio médian est le plus proche de 1,0 est retenue et appliquée uniformément à tous les indicateurs.
+3. **Projeter la couverture.** À partir de la dernière valeur d'enquête, appliquer les tendances annuelles du SNIS aux années post-enquête.
 
-3. **Projeter la couverture en avant.** S'ancrer à la dernière valeur d'enquête disponible et appliquer les tendances interannuelles SNIS pour prolonger les estimations de couverture dans les années post-enquête.
-
-> Les enquêtes ancrent le calcul rétrospectif ; UN WPP arbitre entre les chaînes ; les tendances SNIS portent l'estimation vers l'avant.
+> Les enquêtes ancrent le rétro-calcul ; UN WPP arbitre entre les chaînes ; les tendances SNIS prolongent l'estimation.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s4 -->
@@ -965,16 +971,16 @@ DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que v
 
 **Ce que FASTR peut faire :**
 
-- Analyser l'utilisation des services et les tendances de couverture entre les zones infranationales et dans le temps
-- Évaluer la préparation des services des CSP et obtenir des retours rapides des gestionnaires d'établissements
-- Identifier les "signaux d'alerte" qui nécessitent un suivi rapide
+- Analyser l'utilisation des services et la couverture par zone infranationale et dans le temps
+- Évaluer la préparation des services des CSP et recueillir vite l'avis des responsables de formations sanitaires
+- Repérer les "signaux d'alerte" à suivre rapidement
 
 **Ces données vous permettent de :**
 
 - **Orienter les ressources** vers les programmes, services ou districts en retard
-- **Effectuer des corrections de cap** quand les programmes n'atteignent pas les résultats prévus
+- **Corriger le cap** quand les programmes n'atteignent pas les résultats prévus
 - **Identifier les déviants positifs** pour en tirer des leçons
-- **Comprendre les causes profondes** en triangulant avec d'autres sources de données
+- **Comprendre les causes profondes** en croisant avec d'autres sources de données
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_20 -->
@@ -994,14 +1000,14 @@ DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que v
 
 **Ce que FASTR peut faire :**
 
-- Analyser l'utilisation des services et les tendances de couverture entre les zones infranationales et dans le temps
-- Évaluer la préparation des services des CSP et obtenir des retours rapides des gestionnaires d'établissements
-- Identifier les "signaux d'alerte" qui nécessitent un suivi rapide
+- Analyser l'utilisation des services et la couverture par zone infranationale et dans le temps
+- Évaluer la préparation des services des CSP et recueillir vite l'avis des responsables de formations sanitaires
+- Repérer les "signaux d'alerte" à suivre rapidement
 
 **Ces données vous permettent de :**
 
 - **Orienter les ressources** vers les programmes, services ou districts en retard
-- **Effectuer des corrections de cap** quand les programmes n'atteignent pas les résultats prévus
+- **Corriger le cap** quand les programmes n'atteignent pas les résultats prévus
 - **Identifier les déviants positifs** pour en tirer des leçons
-- **Comprendre les causes profondes** en triangulant avec d'autres sources de données
+- **Comprendre les causes profondes** en croisant avec d'autres sources de données
 <!-- /SLIDE -->

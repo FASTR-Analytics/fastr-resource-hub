@@ -12,8 +12,8 @@ paginate: true
 |---|---|---|
 | **1. Define** | Data → HMIS → Indicators | **Add indicator** → type **Calculated** → formula, e.g. `anc4 / anc1` |
 | **2. Set the rule** | Same form, **Analysis and display** | **Format**, **Direction**, **Target**, **Conditional formatting rule** (thresholds, e.g. 70 and 80) |
-| **3. Generate** | Results → Generate new results package | Tick **Indicator values**; pin it, and move products to it (**⋮ → Results package and scope…**) |
-| **4. Build the table** | Products → **New → New visualization** | Module **Indicator values** → metric **Indicator value** → preset **Scorecard table** → **Presentation → Conditional formatting: Indicator** |
+| **3. Generate** | Results → Generate new results package | Tick **Service utilization**; pin it, and move products to it (**⋮ → Results package and scope…**) |
+| **4. Build the table** | Products → **New → New visualization** | Module **Service utilization** → metric **Indicator value** → preset **Scorecard table** → **Presentation → Conditional formatting: Indicator** |
 
 </div>
 

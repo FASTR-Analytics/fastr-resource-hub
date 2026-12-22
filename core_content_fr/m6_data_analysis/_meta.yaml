@@ -42,7 +42,7 @@ slides:
 - file: m6_2i_disruption_detection_configuration_parameters.md
   order: 2.09
   variant: full
-  title: 'Module de détection des perturbations : paramètres de configuration'
+  title: 'Détection des perturbations : paramètres'
 - file: m6_5b_coverage_section_opener.md
   order: 5.02
   variant: full
@@ -74,7 +74,7 @@ slides:
 - file: m6_10_denominator_cascade_illustration.md
   order: 10.0
   variant: full
-  title: Estimation des dénominateurs à partir de CPN1
+  title: Estimer les dénominateurs à partir de CPN1
 - file: m6_11_deriving_denominators_from_entry_points.md
   order: 11.0
   variant: full
@@ -82,7 +82,7 @@ slides:
 - file: m6_13_denominator_selection_methodology.md
   order: 13.0
   variant: full
-  title: Méthodologie de sélection du dénominateur
+  title: Sélection du dénominateur
 - file: m6_14_coverage_output_national.md
   order: 14.0
   variant: full

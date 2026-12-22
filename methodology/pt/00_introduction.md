@@ -249,12 +249,13 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m0_4 -->
 ## Quatro pilares complementares
 
-O FASTR é uma abordagem integrada baseada em quatro métodos rigorosos, rápidos e de baixo custo para monitorizar os sistemas de cuidados de saúde primários, sustentados pelo reforço de capacidades e apoio à utilização de dados adaptados às necessidades do país.
+O FASTR combina quatro métodos rigorosos, rápidos e de baixo custo para monitorizar os cuidados de saúde primários, com reforço de capacidades e apoio à utilização de dados.
 
 ![Quatro abordagens técnicas FASTR w:800](../resources/diagrams/Technical-Rapid-cycle-analytics--V3.svg)
 
 <!--
 NOTAS DO APRESENTADOR:
+- O FASTR é uma abordagem integrada: os quatro métodos funcionam em conjunto, e o reforço de capacidades e o apoio à utilização de dados são adaptados às necessidades do país.
 - Cada pilar é um método. Foram concebidos para se complementarem uns aos outros, não para se duplicarem.
 - A monitorização da utilização de serviços do HMIS é o cavalo de batalha. Funciona de forma rotineira e abrange todos os locais com instalações de informação. Este é o pilar em que o workshop se concentra.
 - Os outros três acrescentam profundidade onde o HMIS não consegue chegar: inquéritos telefónicos aos estabelecimentos para acompanhamento da preparação e da reforma, inquéritos aos agregados familiares e aos clientes para o lado da procura (procura de cuidados, cuidados abandonados, experiência) e análises de acompanhamento para as causas profundas.

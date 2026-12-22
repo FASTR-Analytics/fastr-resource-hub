@@ -242,7 +242,7 @@ The platform provides a user-friendly interface for running analyses and offers 
 
 ![Monthly reporting by hand and with FASTR w:580](../resources/diagrams/workflow_manual_vs_fastr.svg)
 
-By hand, every monthly report is rebuilt from a DHIS2 export. With FASTR, a report is **linked to a results package**: a new month means switching it to the new package, and every chart refreshes.
+By hand, each report is rebuilt from a DHIS2 export. With FASTR, a report is **linked to a results package**: switch it to the new month's package and every chart refreshes.
 
 <!--
 PRESENTER NOTES:

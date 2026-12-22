@@ -409,22 +409,21 @@ Uma história de dados insere gráficos e números numa narrativa que ajuda as p
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7d_1a -->
-<!-- _class: compact -->
 ## Dos dados à história: exemplo
 
 **Os dados**
 
-No 1.º trimestre de 2026, as CPN1 na Região Norte desceram 18%, a maior queda em três anos. A Penta1 e a BCG desceram 10–12% no mesmo período.
+No 1.º trimestre de 2026, as CPN1 na Região Norte desceram 18%, a maior queda em três anos; a Penta1 e a BCG, 10–12%.
 
 **Apenas o resultado** *(fica pela descrição)*
 
 > As CPN1 na Região Norte desceram 18% no 1.º trimestre de 2026; a Penta1 e a BCG também desceram.
 
-**A história** *(público: diretor dos CSP, decisão: para onde enviar as equipas de supervisão)*
+**A história** *(público: diretor dos CSP, decisão: onde enviar as equipas de supervisão)*
 
-> Os serviços materno-infantis da Região Norte desceram em conjunto neste trimestre. Quando três indicadores descem juntos, é mais provável uma perturbação dos serviços do que um problema de dados. Os três distritos que explicam a queda devem receber supervisão antes do fim do 2.º trimestre.
+> Os serviços materno-infantis da Região Norte desceram em conjunto neste trimestre. Quando três indicadores descem juntos, uma perturbação dos serviços é mais provável do que um problema de dados. Os três distritos que explicam a queda devem receber supervisão antes do fim do 2.º trimestre.
 
-A história nomeia o público, diz porque é que a queda é provavelmente real e termina com uma ação e um prazo.
+A história nomeia o público, diz porque a queda é provavelmente real e acaba com uma ação e um prazo.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1 -->
@@ -444,7 +443,6 @@ Os dados só são úteis quando conduzem a decisões e ações. Muitos relatóri
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1a -->
-<!-- _class: compact -->
 ## Três esferas de influência
 
 O quadro das três esferas aponta para as ações que a equipa pode tomar a partir dos seus dados.
@@ -473,8 +471,7 @@ O quadro das três esferas aponta para as ações que a equipa pode tomar a part
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1b -->
-<!-- _class: compact -->
-## Seis perguntas para transformar resultados em ações
+## Seis perguntas para passar à ação
 
 1. **Que problema mostram os nossos resultados?**
    *p. ex., baixa cobertura de CPN1, muita anemia na primeira CPN, poucos testes de hemoglobina.*
@@ -483,10 +480,10 @@ O quadro das três esferas aponta para as ações que a equipa pode tomar a part
    *p. ex., testes de hemoglobina muitas vezes em rutura; as grávidas não voltam às consultas.*
 
 3. **Que decisões se podem tomar?**
-   *p. ex., reforçar a educação comunitária sobre o teste de hemoglobina; formar o pessoal sobre o calendário dos testes.*
+   *p. ex., reforçar a sensibilização sobre o teste de hemoglobina; formar o pessoal no calendário dos testes.*
 
 4. **Que constrangimentos podem bloquear os nossos esforços?**
-   *p. ex., poucos hemoglobinómetros e registos de CPN nas unidades periféricas; pouca confiança das grávidas.*
+   *p. ex., poucos hemoglobinómetros e registos de CPN na periferia; pouca confiança das grávidas.*
 
 5. **O que podemos resolver sozinhos, sem aprovação externa?**
    *p. ex., supervisionar as unidades periféricas para verificar se o teste é feito.*

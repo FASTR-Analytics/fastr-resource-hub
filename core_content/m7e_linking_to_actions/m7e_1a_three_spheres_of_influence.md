@@ -4,7 +4,6 @@ theme: fastr
 paginate: true
 ---
 
-<!-- _class: compact -->
 ## Three spheres of influence
 
 The three spheres framework points to the actions you can take from your data.

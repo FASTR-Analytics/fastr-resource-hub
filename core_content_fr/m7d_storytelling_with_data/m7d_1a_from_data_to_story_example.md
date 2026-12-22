@@ -4,12 +4,11 @@ theme: fastr
 paginate: true
 ---
 
-<!-- _class: compact -->
 ## Des données au récit : exemple
 
 **Les données**
 
-Au T1 2026, les CPN1 de la région du Nord ont chuté de 18 %, la plus forte baisse en trois ans. Penta1 et BCG ont baissé de 10 à 12 % sur la même période.
+Au T1 2026, les CPN1 de la région du Nord ont chuté de 18 %, la plus forte baisse en trois ans ; Penta1 et BCG, de 10 à 12 %.
 
 **Le résultat seul** *(s'arrête à la description)*
 
@@ -17,6 +16,6 @@ Au T1 2026, les CPN1 de la région du Nord ont chuté de 18 %, la plus forte bai
 
 **Le récit** *(public : directeur des SSP ; décision : où envoyer les équipes de supervision)*
 
-> Les services de santé maternelle et infantile de la région du Nord ont baissé ensemble ce trimestre. Quand trois indicateurs chutent ensemble, il s'agit plus probablement d'une perturbation des services que d'un problème de données. Les trois districts à l'origine de la baisse devraient recevoir une supervision avant la fin du T2.
+> Les services de santé maternelle et infantile du Nord ont baissé ensemble ce trimestre. Quand trois indicateurs chutent à la fois, une perturbation des services est plus probable qu'un problème de données. Les trois districts à l'origine de la baisse devraient être supervisés avant la fin du T2.
 
-Le récit nomme le public, dit pourquoi la baisse est probablement réelle et se termine par une action et une échéance.
+Le récit nomme le public, dit pourquoi la baisse est sans doute réelle et finit par une action et une échéance.

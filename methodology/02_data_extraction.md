@@ -220,8 +220,6 @@ Choose DHIS2 or the FASTR approach based on the purpose of your analysis.
 <!-- SLIDE:m2_1a -->
 ## Extract counts, not percentages
 
-FASTR analyses **raw service counts**, not percentages, proportions, or pre-calculated coverage figures.
-
 <div class="columns">
 <div>
 
@@ -234,18 +232,19 @@ FASTR analyses **raw service counts**, not percentages, proportions, or pre-calc
 </div>
 <div>
 
-**Why counts, not percentages?**
+**Why counts?**
 
-- Outliers cannot be detected on a percentage: it caps at 100 and hides the underlying volume.
-- Percentages cannot be summed across facilities of different sizes to produce a regional total.
-- The platform builds coverage itself from counts and population denominators (the **Coverage denominators** and **Coverage estimates** modules).
-- Outlier and completeness adjustments (the **Data quality assessment** and **Data quality adjustments** modules) require raw counts to run.
+- Outliers cannot be detected on a percentage: it caps at 100 and hides the volume.
+- Percentages cannot be summed across facilities of different sizes into a regional total.
+- The platform builds coverage from counts and population denominators (**Coverage denominators** and **Coverage estimates** modules).
+- Outlier and completeness adjustments (**Data quality assessment** and **Data quality adjustments** modules) need raw counts.
 
 </div>
 </div>
 
 <!--
 PRESENTER NOTES:
+- FASTR analyzes raw service counts, not percentages, proportions, or pre-calculated coverage figures.
 - This is the most important rule for data extraction.
 - Common mistake: pulling DHIS2 "data elements" that already store coverage %.
 - Always extract the numerator (count of services); the platform handles the rest.
@@ -312,11 +311,11 @@ The Data Downloader is available at: https://github.com/worldbank/DHIS2-Download
 <!-- SLIDE:m2_2a -->
 ## Data extraction
 
-The **FASTR analytics platform** contains a direct import feature to automatically import data from DHIS2. This is often the easiest approach once indicators have been identified for inclusion in the platform.
+The **FASTR analytics platform** can import data directly from DHIS2. This is often the easiest approach once the indicators have been chosen.
 
-![h:200 Direct import feature](resources/screenshots/platform/direct_import_1.png)
+![h:185 Direct import feature](resources/screenshots/platform/direct_import_1.png)
 
-![h:200 Direct import interface](resources/screenshots/platform/direct_import_2.png)
+![h:185 Direct import interface](resources/screenshots/platform/direct_import_2.png)
 
 <!-- /SLIDE -->
 

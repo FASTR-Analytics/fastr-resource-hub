@@ -4,7 +4,6 @@ theme: fastr
 paginate: true
 ---
 
-<!-- _class: compact -->
 ## Six questions to turn results into actions
 
 1. **What is the problem you identified from your findings?**

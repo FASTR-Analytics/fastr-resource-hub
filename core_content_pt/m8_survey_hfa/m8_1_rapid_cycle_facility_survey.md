@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Para que servem os inquéritos de ciclo rápido às unidades sanitárias
+## Porquê inquéritos HFA de ciclo rápido
 
 Os dados de rotina do HMIS captam o *volume* de serviços prestados, mas não explicam *porque é que* um número mudou. Os inquéritos telefónicos de ciclo rápido de **avaliação das unidades sanitárias (HFA)**, feitos a um painel de unidades de cuidados primários, colmatam essa lacuna. Permitem aos países:
 

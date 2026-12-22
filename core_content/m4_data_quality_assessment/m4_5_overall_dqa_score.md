@@ -6,12 +6,15 @@ paginate: true
 
 ## Data quality summary score
 
-A composite measure of data quality provides an overall view of how well a dataset meets quality standards.
+The outlier, completeness and consistency checks are combined into an overall DQA score for key indicators (Penta1, ANC1, OPD).
 
-By integrating multiple dimensions of data quality into a single score, it simplifies the interpretation of detailed information from several measures. This allows health systems to quickly assess the reliability of data, making it easier to identify trends and issues at a glance.
+**Two complementary measures:**
 
-**Definition of adequate data quality:**
+- **Overall DQA score:** percentage of facility-months that pass **all** checks. A facility-month scores 100% only if every key indicator is complete, free of outliers and consistent
+- **Mean DQA score:** average of the completeness-outlier score and the consistency score. Shows partial progress
 
-- No missing indicator data for OPD, Penta1, and ANC1, where available
-- No outliers for OPD, Penta1, and ANC1, where available
-- Consistent reporting between Penta1/Penta3 and ANC1/ANC4 (the BCG/delivery pair is not counted)
+**A facility-month has adequate data quality when:**
+
+- All key indicators are reported (complete)
+- No value is flagged as an outlier
+- Consistency thresholds are met for the available indicator pairs (e.g., Penta1/Penta3, ANC1/ANC4; the BCG/delivery pair is not counted)

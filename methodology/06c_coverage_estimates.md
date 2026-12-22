@@ -629,14 +629,16 @@ At provincial level, we use all default values!
 <!-- SLIDE:m6_10 -->
 ## Estimating denominators from ANC-1
 
-Worked example. The survey says 80% of pregnant women receive ANC1. The HMIS reports 10,000 ANC1 visits in the period, so 10,000 ÷ 0.80 ≈ 12,500 pregnancies. From pregnancies, FASTR walks the cascade: pregnancies → deliveries (apply pregnancy-loss rate) → births (add twins) → live births (apply stillbirth rate) → infants eligible for DPT and measles (apply neonatal and post-neonatal mortality). Each rate is a module setting with a default value that can be replaced with the country's own figures. The chain ends with the population eligible for each downstream service (DPT, measles, vitamin A, full immunization) without needing to ask the survey for each one.
+The survey says 80% of pregnant women receive ANC1 and the HMIS reports 10,000 ANC1 visits, so 10,000 ÷ 0.80 ≈ 12,500 pregnancies. FASTR then walks the cascade, applying one rate per step. Each rate is a module setting with a default the country can replace.
 
-![Denominator cascade example h:340](../resources/diagrams/denominator_cascade_example.svg)
+![Denominator cascade example h:320](../resources/diagrams/denominator_cascade_example.svg)
 
 <!--
 PRESENTER NOTES:
 - Walk the example slowly: ANC1 visits → coverage rate → pregnancies → cascade steps
 - The 80% is from the survey, the 10,000 is from HMIS — that's the marriage of the two data sources
+- The cascade steps: pregnancies → deliveries (apply pregnancy-loss rate) → births (add twins) → live births (apply stillbirth rate) → infants eligible for DPT and measles (apply neonatal and post-neonatal mortality)
+- The chain ends with the population eligible for each downstream service (DPT, measles, vitamin A, full immunization) without needing to ask the survey for each one
 - Each step's rate is country-specific; the numbers above the arrows in the diagram are illustrative
 - End point with the default rates: ~11,613 children eligible for DPT vaccination (from 12,500 pregnancies)
 - Numbers are illustrative — actual rates vary by country
@@ -670,16 +672,16 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_13 -->
 ## Denominator selection methodology
 
-FASTR builds **four candidate denominator chains**, each anchored on a different HMIS entry-point service (ANC1, deliveries, BCG, Penta1). For each chain, the platform:
+FASTR builds **four candidate denominator chains**, one per HMIS entry point (ANC1, deliveries, BCG, Penta1). For each chain, the platform:
 
-1. **Back-calculates the entry-point population** by combining the HMIS service volume with the most recent survey coverage for that service. (Example: ANC1 volume ÷ ANC1 survey coverage → estimated pregnancies.)
-2. **Extends through the demographic cascade** using country-specific parameters — pregnancy loss, stillbirth, neonatal and post-neonatal mortality — to derive the other target populations a chain needs (live births, surviving infants, etc.).
+1. **Back-calculates the entry-point population**: HMIS volume ÷ latest survey coverage for that service (e.g. ANC1 volume ÷ ANC1 coverage → pregnancies)
+2. **Extends through the demographic cascade** with country parameters (pregnancy loss, stillbirth, neonatal and post-neonatal mortality) to get the other target populations
 
-To pick between the ANC1, delivery and Penta1 chains, the platform compares each to **UN World Population Prospects (UN WPP)** at national level, over every year where both exist, and selects the chain whose median ratio to UN WPP is closest to 1.0. The BCG chain is national-only, so it is left out of the automatic choice and can only be chosen by hand.
+It compares the ANC1, delivery and Penta1 chains with **UN World Population Prospects (UN WPP)** at national level, over every year where both exist, and keeps the chain whose median ratio to UN WPP is closest to 1.0. The BCG chain is national-only, so it can only be chosen by hand.
 
-**One chain, applied uniformly.** The chosen chain is then used for all indicators and all geographic levels.
+**One chain, applied uniformly** to all indicators and all geographic levels.
 
-**User override.** In the Coverage estimates module, an analyst can override the auto-selection with the setting **Denominator to use for all coverage calculations** (`anc1`, `delivery`, `bcg`, or `penta1`) if programmatic considerations argue for a different choice.
+**User override.** In the Coverage estimates module, the setting **Denominator to use for all coverage calculations** (`anc1`, `delivery`, `bcg`, or `penta1`) replaces the automatic choice.
 
 <!--
 PRESENTER NOTES:
@@ -687,9 +689,10 @@ PRESENTER NOTES:
 - UN WPP is the *anchor* used to compare chains; surveys are NOT the selection criterion.
 - Median ratio closest to 1.0 = chain whose calculated population matches UN WPP most closely on average.
 - The ratios pool every year where both the chain and UN WPP values exist, for pregnancies, live births and DPT-eligible infants. BCG is not part of the automatic choice.
+- The cascade derives the other populations a chain needs: live births, surviving infants, etc.
 - One chain applies to ALL indicators in the analysis — not different chains per indicator.
 - Same chain applies to ALL geographic levels (national, admin2, admin3).
-- Users can manually override via the DENOMINATOR_CHAIN parameter in m006.
+- Analysts override the automatic choice when programmatic considerations argue for a different chain (DENOMINATOR_CHAIN parameter in m006).
 -->
 <!-- /SLIDE -->
 
@@ -737,17 +740,17 @@ PRESENTER NOTES:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_19 -->
-## Coverage module: Configuration parameters
+## Coverage: configuration parameters
 
 <div style="font-size: 0.8em;">
 
 | Parameter | Description |
 |-----------|-------------|
-| **Count value to use** | Which adjusted count to use for coverage calculation |
-| **Level to calculate coverage for** | Geographic levels for coverage estimation: national, provincial (admin area 2), or district (admin area 3) |
-| **Pregnancy loss rate** | Proportion of pregnancies ending in loss before delivery |
-| **Twin rate** | Proportion of deliveries resulting in twins |
-| **Stillbirth rate** | Proportion of births that are stillbirths |
+| **Count value to use** | Which adjusted count to use |
+| **Level to calculate coverage for** | National, provincial (admin area 2) or district (admin area 3) |
+| **Pregnancy loss rate** | Share of pregnancies lost before delivery |
+| **Twin rate** | Share of deliveries resulting in twins |
+| **Stillbirth rate** | Share of births that are stillbirths |
 | **Neonatal mortality rate** | Deaths in first 28 days per live birth |
 | **Postneonatal mortality rate** | Deaths from 28 days to 1 year per live birth |
 | **Infant mortality rate** | Deaths before age 1 per live birth |
@@ -755,15 +758,13 @@ PRESENTER NOTES:
 
 </div>
 
-Country-specific mortality rates may be obtained from DHS reports, UN IGME, or national vital statistics.
-
 <!--
 PRESENTER NOTES:
 - Configuration parameters control denominator calculations
-- Count variable: which adjusted data to use (default: adjusted for outliers)
+- Count variable: which adjusted data to use for the coverage calculation (default: adjusted for outliers)
 - Analysis levels: national, provincial, district - choose based on data quality
 - Demographic rates: defaults provided (e.g. neonatal 0.03, post-neonatal 0.02, infant 0.05, under-5 0.07) but should use country-specific values
-- Sources for rates: DHS reports, UN IGME estimates, national vital statistics
+- Sources for country-specific rates: DHS reports, UN IGME estimates, national vital statistics
 - Mortality rates affect denominator calculations significantly
 - Higher mortality = smaller surviving population denominators
 -->
@@ -812,25 +813,32 @@ The denominator is not one number: it is a different group for every service.
 
 ## How FASTR deduces the denominator
 
-FASTR works back up the chain to estimate the target population from what facilities already report.
-
 **Example.** A survey says 80% of pregnant women receive ANC1. The HMIS reports 10,000 ANC1 visits. So there are roughly **10,000 ÷ 0.80 = 12,500 pregnancies** in that period.
 
-From the pregnancy count, the demographic cascade gives deliveries, live births, and surviving infants — using country-specific rates for pregnancy losses, stillbirths, twins and infant mortality.
+The demographic cascade then gives deliveries, live births and surviving infants, using country rates for pregnancy loss, stillbirths, twins and infant mortality.
 
 ![The denominator calculation chain h:320](../resources/diagrams/denominator_cascade_example.svg)
+
+<!--
+PRESENTER NOTES:
+- FASTR works back up the chain to estimate the target population from what facilities already report.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3c -->
 ## Service coverage example: ANC4+
 
-What goes into the coverage rate for one indicator. **Numerator** = the number of pregnant women with four or more antenatal visits, taken directly from DHIS2. **Denominator** = the total number of pregnancies in the population over the same period.
+**Numerator** = pregnant women with four or more antenatal visits, taken directly from DHIS2. **Denominator** = total pregnancies in the population over the same period.
 
-The numerator is easy: facilities report it every month. The denominator is the hard part: DHIS2 does not hold a count of pregnancies. Without a defensible denominator the coverage percentage is meaningless.
-
-The next few slides explain how FASTR builds that denominator from the data it does have.
+The numerator is easy: facilities report it every month. The denominator is the hard part: DHIS2 holds no count of pregnancies, and without a defensible denominator the coverage percentage is meaningless.
 
 ![Coverage formula for ANC4+ h:280](../resources/diagrams/coverage_example_anc4.svg)
+
+<!--
+PRESENTER NOTES:
+- This is what goes into the coverage rate for one indicator.
+- The next few slides explain how FASTR builds the denominator from the data it does have.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3f -->
@@ -881,13 +889,11 @@ Each entry point produces a complete cascade. FASTR then compares the ANC1, deli
 <!-- SLIDE:m6_s3g -->
 ## How FASTR estimates coverage
 
-Putting the pieces together, FASTR estimates coverage in three steps:
+1. **Build denominators multiple ways.** Back-calculate target populations from each HMIS entry point (ANC1, institutional delivery, BCG, Penta1) using survey coverage values. *Example: 10,000 ANC1 visits at 80% surveyed coverage imply ~12,500 pregnancies.* In parallel, derive denominators from UN demographic projections.
 
-1. **Build denominators multiple ways.** Back-calculate target populations from each routine HMIS entry point (ANC1, institutional delivery, BCG, Penta1) by combining service volumes with survey coverage values. *Example: 10,000 ANC1 visits at a surveyed coverage of 80% imply ~12,500 pregnancies.* In parallel, derive denominators from UN demographic projections.
+2. **Select the best chain.** Compare the ANC1, delivery and Penta1 chains with the UN-projected denominators, year by year. The chain whose median ratio is closest to 1.0 is kept for all indicators.
 
-2. **Select the best chain.** Compare the denominators of the ANC1, delivery and Penta1 chains with the UN-projected ones, year by year. The chain whose median ratio sits closest to 1.0 is kept and applied uniformly across all indicators.
-
-3. **Project coverage forward.** Anchor to the last available survey value and apply year-over-year HMIS trends to extend coverage estimates into post-survey years.
+3. **Project coverage forward.** From the last survey value, apply year-over-year HMIS trends to extend coverage into post-survey years.
 
 > Surveys anchor the back-calculation; UN WPP arbitrates between chains; HMIS trends carry the estimate forward.
 <!-- /SLIDE -->

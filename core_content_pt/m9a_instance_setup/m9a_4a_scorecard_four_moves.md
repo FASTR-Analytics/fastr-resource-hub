@@ -12,8 +12,8 @@ paginate: true
 |---|---|---|
 | **1. Definir** | Dados → HMIS → Indicadores | **Adicionar indicador** → tipo **Calculado** → fórmula, p. ex. `anc4 / anc1` |
 | **2. Definir a regra** | Mesmo formulário, **Análise e apresentação** | **Formato**, **Direção**, **Meta**, **Regra de formatação condicional** (limiares, p. ex. 70 e 80) |
-| **3. Gerar** | Resultados → Gerar novo pacote de resultados | Assinalar **Valores dos indicadores**; fixá-lo e mover os produtos para ele (**⋮ → Pacote de resultados e âmbito…**) |
-| **4. Construir a tabela** | Produtos → **Novo → Nova visualização** | Módulo **Valores dos indicadores** → métrica **Valor do indicador** → predefinição **Tabela scorecard** → **Apresentação → Formatação condicional: Indicador** |
+| **3. Gerar** | Resultados → Gerar novo pacote de resultados | Assinalar **Utilização dos serviços**; fixá-lo e mover os produtos para ele (**⋮ → Pacote de resultados e âmbito…**) |
+| **4. Construir a tabela** | Produtos → **Novo → Nova visualização** | Módulo **Utilização dos serviços** → métrica **Valor do indicador** → predefinição **Tabela scorecard** → **Apresentação → Formatação condicional: Indicador** |
 
 </div>
 

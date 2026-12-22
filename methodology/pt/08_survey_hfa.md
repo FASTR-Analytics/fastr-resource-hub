@@ -247,7 +247,7 @@ Os resultados do inquérito devem servir para:
 -->
 
 <!-- SLIDE:m8_1 -->
-## Para que servem os inquéritos de ciclo rápido às unidades sanitárias
+## Porquê inquéritos HFA de ciclo rápido
 
 Os dados de rotina do HMIS captam o *volume* de serviços prestados, mas não explicam *porque é que* um número mudou. Os inquéritos telefónicos de ciclo rápido de **avaliação das unidades sanitárias (HFA)**, feitos a um painel de unidades de cuidados primários, colmatam essa lacuna. Permitem aos países:
 
@@ -275,9 +275,9 @@ Os dados de rotina do HMIS captam o *volume* de serviços prestados, mas não ex
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1b -->
-## Conteúdo adaptável do inquérito com foco na SRMNIA-N
+## Conteúdo adaptável com foco na SRMNIA-N
 
-O questionário padrão é preenchido ao longo de quatro contactos trimestrais com o painel: três módulos são aplicados todos os trimestres, os outros sete uma vez por ano.
+Quatro contactos trimestrais com o painel: três módulos em cada um, os outros sete uma vez por ano.
 
 <div style="font-size: 0.8em;">
 
@@ -292,7 +292,12 @@ O questionário padrão é preenchido ao longo de quatro contactos trimestrais c
 
 </div>
 
-<p style="font-size: 0.7em;">* Perguntado apenas às unidades de substituição. Perguntas relevantes para o contexto local são acrescentadas durante a adaptação.</p>
+<p style="font-size: 0.7em;">* Só para as unidades de substituição. Na adaptação, acrescentam-se perguntas próprias do contexto local.</p>
+
+<!--
+NOTAS DO APRESENTADOR:
+- O questionário padrão é preenchido ao longo de quatro contactos trimestrais com o painel.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1c -->

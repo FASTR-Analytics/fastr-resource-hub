@@ -18,13 +18,11 @@ slides:
 - file: m4_1e_fastr_vs_dhis2_dqa.md
   order: 1.05
   variant: full
-  title: How does the FASTR data quality analysis differ from the DQA analysis done
-    in DHIS2?
+  title: 'Data quality analysis: FASTR vs DHIS2'
 - file: m4_1f_fastr_vs_dhis2_dqa_continued.md
   order: 1.06
   variant: full
-  title: How does the FASTR data quality analysis differ from the DQA analysis done
-    in DHIS2?
+  title: 'Data quality analysis: FASTR vs DHIS2'
 - file: m4_2_indicator_completeness.md
   order: 2.0
   variant: full

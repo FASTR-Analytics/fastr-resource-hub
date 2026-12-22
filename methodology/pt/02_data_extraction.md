@@ -223,32 +223,31 @@ A escolha entre o DHIS2 e a abordagem FASTR deve ser orientada pelo objetivo esp
 <!-- SLIDE:m2_1a -->
 ## Extrair contagens, não percentagens
 
-O FASTR analisa **contagens de serviços em bruto**, não percentagens, proporções ou valores de cobertura pré-calculados.
-
 <div class="columns">
 <div>
 
-| Fazer extração | Não **fazer** extração |
+| Extrair | **Não** extrair |
 |------------|--------------------|
-| Visitas ANC1 por estabelecimento por mês | Taxa de cobertura ANC1 (%) |
+| Visitas ANC1 por unidade sanitária por mês | Taxa de cobertura ANC1 (%) |
 | Doses de Penta1 administradas | Proporção de cobertura de vacinação |
-| Partos nos estabelecimentos de saúde | Indicadores de cobertura pré-calculados |
+| Partos nas unidades sanitárias | Indicadores de cobertura pré-calculados |
 
 </div>
 <div>
 
-**Porquê contagens e não percentagens?**
+**Porquê contagens?**
 
-- Não é possível detetar valores anómalos numa percentagem: esta limita-se a 100 e esconde o volume subjacente.
-- As percentagens não podem ser somadas em instalações de diferentes dimensões para produzir um total regional.
-- A plataforma constrói a própria cobertura a partir de contagens e denominadores populacionais (os módulos **Denominadores de cobertura** e **Estimativas de cobertura**).
-- Os ajustamentos de anomalias e de exaustividade (os módulos **Avaliação** e **Ajustes da qualidade dos dados**) requerem a execução de contagens brutas.
+- Não é possível detetar valores atípicos numa percentagem: limita-se a 100 e esconde o volume.
+- As percentagens não se somam entre unidades sanitárias de dimensões diferentes para um total regional.
+- A plataforma calcula a cobertura a partir das contagens e dos denominadores populacionais (módulos **Denominadores de cobertura** e **Estimativas de cobertura**).
+- Os ajustes de valores atípicos e de completude (módulos **Avaliação** e **Ajustes da qualidade dos dados**) precisam de contagens em bruto.
 
 </div>
 </div>
 
 <!--
 NOTAS DO APRESENTADOR:
+- O FASTR analisa contagens de serviços em bruto, não percentagens, proporções ou valores de cobertura pré-calculados.
 - Esta é a regra mais importante para a extração de dados.
 - Erro comum: extrair "elementos de dados" do DHIS2 que já armazenam a % de cobertura.
 - Extrair sempre o numerador (número de serviços); a plataforma trata do resto.
@@ -281,15 +280,14 @@ NOTAS DO APRESENTADOR:
 
 **Análise inicial FASTR**
 
-- Em geral, recomenda-se o descarregamento de aproximadamente cinco anos de dados históricos
-- No entanto, o período exato deve ser determinado com base na disponibilidade dos dados, na consistência das definições dos indicadores ao longo do tempo e nas especificidades do sistema de dados de rotina de um país
-- Idealmente, a utilização de pelo menos cinco anos de dados históricos permite uma avaliação exaustiva das tendências ao longo do tempo
+- Descarregar cerca de cinco anos de dados históricos, o suficiente para avaliar bem as tendências ao longo do tempo
+- O período exato depende da disponibilidade dos dados, da estabilidade das definições dos indicadores e do sistema de dados de rotina do país
 
 **Atualização de rotina da análise FASTR**
 
-- Começar com a base de dados existente e descarregar novos dados que abranjam os meses mais recentes não incluídos anteriormente - trata-se normalmente de um período de três meses quando a análise FASTR está a ser implementada numa base trimestral
-- Além disso, inclua os três meses seguintes ao novo período de tempo de dados, uma vez que estes dados relativamente recentes estão frequentemente sujeitos a alterações devido a relatórios tardios ou a ajustamentos da qualidade dos dados
-- Se tiver razões para acreditar que houve alterações substanciais nos dados históricos, pode sempre optar por voltar a descarregar um período de tempo mais longo
+- Partir da base de dados existente e descarregar os meses recentes ainda não incluídos (normalmente três meses numa análise trimestral)
+- Incluir também os três meses anteriores, pois os dados recentes mudam muitas vezes com relatórios tardios ou ajustes da qualidade dos dados
+- Se houver razões para crer que os dados históricos mudaram muito, pode voltar a descarregar um período mais longo
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_2 -->
@@ -316,11 +314,11 @@ O descarregador de dados está disponível em: https://github.com/worldbank/DHIS
 <!-- SLIDE:m2_2a -->
 ## Extração de dados
 
-A plataforma de análise **FASTR** contém uma funcionalidade de importação direta para importar automaticamente dados do DHIS2. Esta é frequentemente a abordagem mais fácil, uma vez que os indicadores tenham sido identificados para inclusão na plataforma.
+A **plataforma de análise FASTR** pode importar dados diretamente do DHIS2. É muitas vezes a abordagem mais simples, depois de escolhidos os indicadores.
 
-![h:200 Função de importação direta](resources/screenshots/platform/direct_import_1.png)
+![h:185 Função de importação direta](resources/screenshots/platform/direct_import_1.png)
 
-![h:200 Interface de importação direta](resources/screenshots/platform/direct_import_2.png)
+![h:185 Interface de importação direta](resources/screenshots/platform/direct_import_2.png)
 
 <!-- /SLIDE -->
 

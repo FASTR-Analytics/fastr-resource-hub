@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Como é que a análise da qualidade dos dados FASTR difere da análise AQD feita no DHIS2?
+## Análise da qualidade: FASTR vs DHIS2
 
 <div style="font-size: 0.8em;">
 

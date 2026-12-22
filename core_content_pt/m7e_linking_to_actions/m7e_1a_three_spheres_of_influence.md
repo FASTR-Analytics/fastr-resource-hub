@@ -4,7 +4,6 @@ theme: fastr
 paginate: true
 ---
 
-<!-- _class: compact -->
 ## Três esferas de influência
 
 O quadro das três esferas aponta para as ações que a equipa pode tomar a partir dos seus dados.

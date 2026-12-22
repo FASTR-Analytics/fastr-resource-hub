@@ -1156,7 +1156,10 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
 FASTR runs through six modules: **Data quality assessment**, **Data quality adjustments**, **Service utilization**, **Disruption detection**, **Coverage denominators** and **Coverage estimates**. They assess data quality, adjust for the issues found, analyze service volumes, detect disruptions, build target-population denominators, then estimate coverage.
 
-We'll look at how each step works in turn.
+<!--
+PRESENTER NOTES:
+- We'll look at how each step works in turn.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_1 -->
@@ -1200,32 +1203,38 @@ FASTR takes a multi-pronged approach, based on the belief that **data quality sh
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_1e -->
-## How does the FASTR data quality analysis differ from the DQA analysis done in DHIS2?
+## Data quality analysis: FASTR vs DHIS2
 
 <div style="font-size: 0.8em;">
 
-**Purpose of data quality assessment**
+**Purpose of the assessment**
 
-- **DHIS2:** focuses on data quality assessment to routinely strengthen data quality over time
-- **FASTR:** focuses on assessing data quality to inform an analysis which answers a pressing policy question
+- **DHIS2:** routine assessment to strengthen data quality over time
+- **FASTR:** assessment to inform an analysis that answers a pressing policy question
 
 **Data quality adjustment**
 
-- **DHIS2:** focus is on identifying data quality issues and working with facilities to improve reporting practices
-- **FASTR:** focus on applying analytical adjustment techniques to account for data quality issues in the analysis; goal is to generate the most robust estimates despite data quality challenges
+- **DHIS2:** identify data quality issues and work with facilities to improve reporting practices
+- **FASTR:** apply analytical adjustments to account for data quality issues and get the most robust estimates possible
 
-**Selection of indicators, measures, and thresholds** – FASTR focuses on DQA elements most relevant for analysis
+**Selection of indicators, measures, and thresholds**: FASTR focuses on the DQA elements most relevant for analysis
 
-- The purpose of the data quality assessment guides the selection of indicators, measures, and thresholds
-- DHIS2 allows configuration of a DQA dashboard for any selection of indicators in DHIS2; FASTR selects indicators that will be used in a specific analysis
-- DHIS2 DQA includes timeliness as a measure of data quality. FASTR does not include timeliness. Timeliness is an important consideration for strengthening routine reporting but it is less important to do an analysis with the data we have available today
-- DHIS2 DQA includes reporting completeness (e.g. was a report submitted) and indicator completeness (e.g. was a value recorded for an individual data element) while FASTR focuses only on indicator completeness
+- The purpose of the assessment guides these choices
+- DHIS2 allows a DQA dashboard for any selection of indicators; FASTR selects the indicators used in a specific analysis
+- DHIS2 DQA includes timeliness; FASTR does not. Timeliness matters for strengthening routine reporting, less for analyzing the data available today
+- DHIS2 DQA includes reporting completeness (was a report submitted?) and indicator completeness (was a value recorded for a data element?); FASTR uses indicator completeness only
 
 </div>
+
+<!--
+PRESENTER NOTES:
+- Full question: how does the FASTR data quality analysis differ from the DQA analysis done in DHIS2?
+- DHIS2 DQA aims to strengthen routine data quality over time; FASTR assesses quality to answer a pressing policy question, and adjusts for issues so the analysis gives the most robust estimates despite data quality challenges.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_1f -->
-## How does the FASTR data quality analysis differ from the DQA analysis done in DHIS2?
+## Data quality analysis: FASTR vs DHIS2
 
 <div style="font-size: 0.8em;">
 
@@ -1489,15 +1498,18 @@ Checking consistency at the facility level would miss these patterns. Aggregatin
 <!-- SLIDE:m4_5 -->
 ## Data quality summary score
 
-A composite measure of data quality provides an overall view of how well a dataset meets quality standards.
+The outlier, completeness and consistency checks are combined into an overall DQA score for key indicators (Penta1, ANC1, OPD).
 
-By integrating multiple dimensions of data quality into a single score, it simplifies the interpretation of detailed information from several measures. This allows health systems to quickly assess the reliability of data, making it easier to identify trends and issues at a glance.
+**Two complementary measures:**
 
-**Definition of adequate data quality:**
+- **Overall DQA score:** percentage of facility-months that pass **all** checks. A facility-month scores 100% only if every key indicator is complete, free of outliers and consistent
+- **Mean DQA score:** average of the completeness-outlier score and the consistency score. Shows partial progress
 
-- No missing indicator data for OPD, Penta1, and ANC1, where available
-- No outliers for OPD, Penta1, and ANC1, where available
-- Consistent reporting between Penta1/Penta3 and ANC1/ANC4 (the BCG/delivery pair is not counted)
+**A facility-month has adequate data quality when:**
+
+- All key indicators are reported (complete)
+- No value is flagged as an outlier
+- Consistency thresholds are met for the available indicator pairs (e.g., Penta1/Penta3, ANC1/ANC4; the BCG/delivery pair is not counted)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_5e -->
@@ -1594,7 +1606,10 @@ PRESENTER NOTES:
 
 FASTR runs through six modules: **Data quality assessment**, **Data quality adjustments**, **Service utilization**, **Disruption detection**, **Coverage denominators** and **Coverage estimates**. They assess data quality, adjust for the issues found, analyze service volumes, detect disruptions, build target-population denominators, then estimate coverage.
 
-We'll look at how each step works in turn.
+<!--
+PRESENTER NOTES:
+- We'll look at how each step works in turn.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_s1b -->
@@ -1641,7 +1656,7 @@ Systematic assessment supports targeted adjustments, enhancing the utility of HM
 <!-- SLIDE:m4_s3 -->
 ## Indicator completeness
 
-Indicator completeness measures whether facilities that should be reporting data on specific indicators are actually doing so. This is different from overall reporting completeness - we're looking at specific data elements, not just whether the monthly form was submitted.
+Indicator completeness checks whether facilities that should report an indicator actually do. It looks at specific data elements, not just whether the monthly form was submitted.
 
 **Definition:** Percentage of facilities reporting each month out of facilities expected to report.
 - A facility is "reporting" if there is a non-missing value for the indicator that month
@@ -1653,8 +1668,8 @@ Higher and stable completeness improves data reliability.
 
 **Notes on completeness:**
 
-- A high level of completeness does not necessarily indicate that the HMIS is representative of all service delivery in the country as some services may not be delivered in facilities, or some facilities may not report.
-- For countries where the DHIS2 system does not store 0's, indicator completeness may be underestimated if there are many low-volume facilities for a given indicator.
+- High completeness does not mean the HMIS covers all service delivery in the country: some services are delivered outside facilities, and some facilities may not report.
+- Where DHIS2 does not store zeros, indicator completeness may be underestimated if many facilities have low volumes for an indicator.
 
 </div>
 <!-- /SLIDE -->
@@ -1756,7 +1771,7 @@ PRESENTER NOTES:
 
 <div style="font-size: 0.9em;">
 
-Internal consistency checks whether related indicators maintain expected logical relationships. FASTR assesses the following pairs of indicators to measure internal consistency:
+Related indicators should keep their expected logical relationships. FASTR checks these pairs:
 
 | Indicator pair | Expected relationship |
 |----------------|----------------------|
@@ -1764,13 +1779,18 @@ Internal consistency checks whether related indicators maintain expected logical
 | Penta1/Penta3 | Ratio should be at least 0.95 |
 | BCG/Facility delivery | Ratio should be within 30% (i.e. >=0.7 and <=1.3) |
 
-We expect the number of pregnant women receiving a first ANC visit will always be higher than the number of pregnant women receiving a fourth ANC visit.
+First ANC visits should always outnumber fourth ANC visits.
 
-BCG is a birth dose vaccine so we expect that BCG and facility delivery will be equal. However, we recognize there may be more variability in this predicted relationship thus we set a range of within 30%.
+BCG is a birth-dose vaccine, so BCG and facility deliveries should be equal. This relationship varies more, so the range is within 30%.
 
-FASTR assesses consistency at the **district level** rather than facility level. This is because patients frequently seek care from different facilities within the same district - a woman may have her ANC1 visit at a health post but travel to the district hospital for ANC4. Assessing at district level accounts for this patient movement.
+FASTR assesses consistency at the **district level**, not facility level: a woman may have her ANC1 visit at a health post but go to the district hospital for ANC4.
 
 </div>
+
+<!--
+PRESENTER NOTES:
+- Patients often use different facilities within the same district; assessing at district level accounts for this movement.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_s4b -->
@@ -1798,15 +1818,18 @@ FASTR assesses consistency at the **district level** rather than facility level.
 <!-- SLIDE:m4_s5 -->
 ## Data quality summary score
 
-A composite measure of data quality provides an overall view of how well a dataset meets quality standards.
+The outlier, completeness and consistency checks are combined into an overall DQA score for key indicators (Penta1, ANC1, OPD).
 
-By integrating multiple dimensions of data quality into a single score, it simplifies the interpretation of detailed information from several measures. This allows health systems to quickly assess the reliability of data, making it easier to identify trends and issues at a glance.
+**Two complementary measures:**
 
-**Definition of adequate data quality:**
+- **Overall DQA score:** percentage of facility-months that pass **all** checks. A facility-month scores 100% only if every key indicator is complete, free of outliers and consistent
+- **Mean DQA score:** average of the completeness-outlier score and the consistency score. Shows partial progress
 
-- No missing indicator data for OPD, Penta1, and ANC1, where available
-- No outliers for OPD, Penta1, and ANC1, where available
-- Consistent reporting between Penta1/Penta3 and ANC1/ANC4 (the BCG/delivery pair is not counted)
+**A facility-month has adequate data quality when:**
+
+- All key indicators are reported (complete)
+- No value is flagged as an outlier
+- Consistency thresholds are met for the available indicator pairs (e.g., Penta1/Penta3, ANC1/ANC4; the BCG/delivery pair is not counted)
 
 <!--
 PRESENTER NOTES:
