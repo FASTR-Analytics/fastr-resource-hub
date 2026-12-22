@@ -412,6 +412,12 @@ Claire, December 2026: landing on a table of decks feels like it assumes you alr
 
 **Done December 2026:** Claire picked A. Built, with the login page restyled (deep green, no icon, sentence case); checked in EN at 1440 px and FR at 1280 px. The deck covers use the title-slide background with the deck name, not a picture of the real slide.
 
+**To look at (Claire, 22 December 2026):** the "1-day FASTR introduction" entry on the home page reads "A ready agenda you can adjust after (1 day)", which is very unclear: a reader cannot tell what it is. The line comes from `ndTemplateDesc` in `client/src/i18n/translations.ts` (EN/FR/PT) and the template name from `server/data/deck-templates/intro-1day.*.json`. Say what the user gets (a complete one-day introduction deck, with agenda and slides, ready to edit), and check the same pattern for the other templates now that "What is FASTR" and "The FASTR platform" join the list.
+
+**To review (Claire, 22 December 2026): slides with icons.** The activity pointer slides (small screen/chart icon above "Activity: ..."), the demo slides (eye icon), "Reflections from participants" (speech bubble) and the raised-hand slides look awful: a small line icon floating top-left, a title, then a short list, and the rest of the slide empty. Redesign them with the graphic design rules we have (`layout-grid` and `slide-design` skills, GFF brand, square corners, no lime decoration): decide whether the icon earns its place at all, give the slide one clear focal element, place everything on the 12-column grid, and use the empty space on purpose. Mock up two or three options in Figma for Claire before changing the shared templates and the PowerPoint export.
+
+**Slide layout pass (22 December 2026):** the shared theme now puts columns on one top line, lets a picture fill its column (text 5 of 12 columns, picture 7), uses plain deep-green subheadings and teal bullets, and leaves 24px under titles. Slides found already broken while checking the 1-day deck, still to fix one by one at their methodology source: "Outlier adjustment output" (table runs into the footer), "Service utilization analysis" (last lines under the footer), "Disruption detection (Bayesian): what to look at" (chart runs into the title), and slides with their own built-in layout (health facility survey approach, products/folders/scopes) that ignore the theme.
+
 ### Phase 5: cutover (about 1 week)
 
 - **Parity check:** lock, clone, existing webinar decks, import, diagrams, custom slides, assets, multi-day editing.
