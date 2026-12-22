@@ -574,7 +574,7 @@ Para o gráfico de comparação (resultado 4):
 
     **Cenário**:
 
-    Uma unidade sanitária comunica uma contagem invulgarmente elevada de primeiras consultas pré-natais (ANC1) em abril de 2023.
+    Uma unidade sanitária comunica uma contagem invulgarmente elevada de primeiras consultas pré-natais (CPN1) em abril de 2023.
 
     **Dados**:
 

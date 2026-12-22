@@ -14,7 +14,7 @@ paginate: true
 
 | Continuidade dos cuidados de saúde | Indicadores |
 |---|---|
-| **Saúde materna** | ANC1, ANC4, parto institucional, PNC1 |
+| **Saúde materna** | CPN1, CPN4, parto institucional, PNC1 |
 | **Saúde da criança** | BCG, Penta1, Penta3
 | **Monitorização geral** | Consultas externas
 

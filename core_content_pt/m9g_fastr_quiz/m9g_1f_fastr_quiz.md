@@ -6,7 +6,7 @@ paginate: true
 <!-- AUTO-TRANSLATED from core_content/m9g_fastr_quiz/m9g_1f_fastr_quiz.md -->
 <!-- Add REVIEWED marker after human review to protect from overwrite -->
 
-## 5. Cobertura de ANC1 - qual é a população-alvo?
+## 5. Cobertura de CPN1 - qual é a população-alvo?
 
 **A.** Mulheres grávidas
 

@@ -178,7 +178,7 @@ Para o gráfico da completude dos indicadores ao longo do tempo (saída 3):
 Para o mapa de calor da consistência interna (saída 4):
 
 - **Valores**: percentagem de áreas que cumprem as referências de consistência
-- Mostra se os indicadores relacionados seguem as relações esperadas (por exemplo, ANC1 ≥ ANC4)
+- Mostra se os indicadores relacionados seguem as relações esperadas (por exemplo, CPN1 ≥ CPN4)
 
 Para os mapas de calor da pontuação de AQD (saídas 5–6):
 
@@ -266,7 +266,7 @@ O módulo utiliza vários parâmetros configuráveis que controlam o comportamen
     )
     ```
 
-    Os intervalos refletem as expectativas programáticas. Por exemplo, a ANC1 deve ser sempre pelo menos 95% da ANC4 (há mais mulheres a iniciar os cuidados do que a completar quatro consultas). A tolerância de 5% tem em conta variações na introdução de dados. A BCG, sendo uma vacina administrada à nascença, deve ser aproximadamente igual aos partos nas unidades sanitárias, com uma tolerância de 30% para variações. O lado dos partos deste par utiliza `delivery`, ou `sba` quando `delivery` não está nos dados. Os casos confirmados de malária (`rdt_positive` mais `micro_positive`) devem ser aproximadamente iguais aos casos tratados com ACT (`confirmed_malaria_treated_with_act`), com uma margem de 10%.
+    Os intervalos refletem as expectativas programáticas. Por exemplo, a CPN1 deve ser sempre pelo menos 95% da CPN4 (há mais mulheres a iniciar os cuidados do que a completar quatro consultas). A tolerância de 5% tem em conta variações na introdução de dados. A BCG, sendo uma vacina administrada à nascença, deve ser aproximadamente igual aos partos nas unidades sanitárias, com uma tolerância de 30% para variações. O lado dos partos deste par utiliza `delivery`, ou `sba` quando `delivery` não está nos dados. Os casos confirmados de malária (`rdt_positive` mais `micro_positive`) devem ser aproximadamente iguais aos casos tratados com ACT (`confirmed_malaria_treated_with_act`), com uma margem de 10%.
 
     Os intervalos estão fixados no código do módulo; não são definições em **Predefinições dos módulos**. O par BCG/partos aparece nas saídas de consistência, mas é sempre excluído da pontuação de AQD.
 
@@ -824,7 +824,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     O módulo aplica referências definidas programaticamente aos pares de indicadores:
 
-    **Consistência ANC:**
+    **Consistência CPN:**
 
     $$
     \text{ANC consistency} =
@@ -834,7 +834,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     \end{cases}
     $$
 
-    **Interpretação**: mais mulheres devem iniciar os cuidados pré-natais (ANC1) do que completar quatro consultas (ANC4). Espera-se que o rácio seja ≥ 0,95, o que permite uma tolerância de até 5% para variações nos dados.
+    **Interpretação**: mais mulheres devem iniciar os cuidados pré-natais (CPN1) do que completar quatro consultas (CPN4). Espera-se que o rácio seja ≥ 0,95, o que permite uma tolerância de até 5% para variações nos dados.
 
     **Consistência Penta:**
 
@@ -1055,7 +1055,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     **Soluções:**
 
     1. Se as áreas tiverem muito poucas unidades sanitárias, escolher um nível mais elevado (por exemplo `admin_area_2`) em **Nível administrativo utilizado para associar as unidades sanitárias à coerência geográfica correspondente**, em **Predefinições dos módulos**
-    2. Se os rácios forem geralmente inferiores a 0,95 para os pares ANC ou Penta, isso pode indicar problemas programáticos reais (abandono elevado) e não problemas de qualidade dos dados
+    2. Se os rácios forem geralmente inferiores a 0,95 para os pares CPN ou Penta, isso pode indicar problemas programáticos reais (abandono elevado) e não problemas de qualidade dos dados
     3. Os intervalos de referência estão fixados no código do módulo e não podem ser alterados em **Predefinições dos módulos**
 
 ??? "Problema: as percentagens de completude parecem baixas"
@@ -1100,7 +1100,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     **Para a avaliação inicial**:
 
     - Começar pelos mapas de calor de síntese da AQD para identificar áreas/indicadores com problemas
-    - Concentrar-se nos indicadores de grande volume (ANC1, Penta1, partos), que são mais fiáveis
+    - Concentrar-se nos indicadores de grande volume (CPN1, Penta1, partos), que são mais fiáveis
     - Analisar as tendências de completude ao longo do tempo antes das estimativas pontuais
 
     **Para uma investigação mais aprofundada**:
@@ -1498,7 +1498,7 @@ Ao nível da unidade sanitária, estes percursos passam despercebidos. O distrit
 </div>
 <div class="output-text">
 
-**O que vê:** Mapa de calor que mostra a percentagem de distritos onde os pares de indicadores cumprem as relações esperadas (por exemplo, ANC1 ≥ ANC4).
+**O que vê:** Mapa de calor que mostra a percentagem de distritos onde os pares de indicadores cumprem as relações esperadas (por exemplo, CPN1 ≥ CPN4).
 
 **Fórmula:** % de consistência = (distritos que atendem aos critérios / total de distritos) × 100
 
@@ -1813,7 +1813,7 @@ NOTAS DO APRESENTADOR:
 </div>
 <div class="output-text">
 
-**O que vê:** Mapa de calor que mostra a % de distritos onde os pares de indicadores cumprem as relações esperadas (por exemplo, ANC1 ≥ ANC4).
+**O que vê:** Mapa de calor que mostra a % de distritos onde os pares de indicadores cumprem as relações esperadas (por exemplo, CPN1 ≥ CPN4).
 
 **Fórmula:** % de consistência = (distritos que atendem aos critérios / total de distritos) × 100
 

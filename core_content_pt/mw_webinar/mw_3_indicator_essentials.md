@@ -13,7 +13,7 @@ li { margin-bottom: 4px; }
 </style>
 
 - **Reprodutivo** - Utilizadores de planeamento familiar, prevalência de contraceptivos
-- **Materna** - Visitas de ANC, partos em estabelecimentos de saúde, cuidados pós-natais
+- **Materna** - Visitas de CPN, partos em estabelecimentos de saúde, cuidados pós-natais
 - **Recém-nascido** - Amamentação precoce, cuidados neonatais
 - **Criança** - Penta3, vacinação contra o sarampo, tratamento com SRO
 - **Nutrição** - Controlo do crescimento, suplemento de vitamina A

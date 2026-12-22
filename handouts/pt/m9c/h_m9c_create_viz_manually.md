@@ -27,7 +27,7 @@ footer: "FASTR · Visualizações e interpretação"
 
 ## O que vai fazer
 
-Construir três gráficos de linhas, cada um guardado como visualização na sua pasta: primeiro **ANC1**, depois **BCG**, depois **um indicador à sua escolha**. A próxima atividade faz a mesma tarefa com o assistente de IA.
+Construir três gráficos de linhas, cada um guardado como visualização na sua pasta: primeiro **CPN1**, depois **BCG**, depois **um indicador à sua escolha**. A próxima atividade faz a mesma tarefa com o assistente de IA.
 
 Uma visualização é um produto, como uma apresentação ou um relatório. Tem a sua própria linha na página Produtos, guarda-se sozinha, e pode ser copiada para qualquer apresentação ou relatório mais tarde.
 
@@ -64,11 +64,11 @@ O gráfico abre no editor, com todos os indicadores desenhados ao longo do perí
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-<h2 class="step-h"><span class="step-n">4</span><span>Filtrar para ANC1, últimos 12 meses</span></h2>
+<h2 class="step-h"><span class="step-n">4</span><span>Filtrar para CPN1, últimos 12 meses</span></h2>
 
 O editor tem um separador **Dados** à esquerda e o gráfico à direita. Em **Filtro (subconjunto)**:
 
-- Marque **Indicador**. Abre-se uma lista com pesquisa (ANC1, ANC4, BCG, …). Escolha **ANC1**. Só são desenhados os indicadores que selecionar.
+- Marque **Indicador**. Abre-se uma lista com pesquisa (ANC1, ANC4, BCG, …). Escolha **ANC1** (a CPN1). Só são desenhados os indicadores que selecionar.
 - Marque **Período**. A predefinição é *últimos 12 meses*; ajuste o cursor se quiser outra janela.
 
 O gráfico é redesenhado depois de cada alteração.
@@ -79,11 +79,11 @@ O gráfico é redesenhado depois de cada alteração.
 
 <h2 class="step-h"><span class="step-n">5</span><span>Dar-lhe um nome e verificar a pasta</span></h2>
 
-Não existe botão Guardar: as alterações são guardadas automaticamente e partilhadas em direto (a etiqueta **Em direto** ao lado do nome do pacote). Clique no título no topo do editor para mudar o nome, por exemplo *ANC1, mensal, últimos 12 meses*. Clique na seta de retorno para voltar à página Produtos e verifique que o gráfico está na sua pasta; se não estiver, use **⋮ → Mover para a pasta…** na linha dele.
+Não existe botão Guardar: as alterações são guardadas automaticamente e partilhadas em direto (a etiqueta **Em direto** ao lado do nome do pacote). Clique no título no topo do editor para mudar o nome, por exemplo *CPN1, mensal, últimos 12 meses*. Clique na seta de retorno para voltar à página Produtos e verifique que o gráfico está na sua pasta; se não estiver, use **⋮ → Mover para a pasta…** na linha dele.
 
 ## Agora faça-o mais duas vezes
 
-Repita os cinco passos para **BCG** e depois para **um indicador à sua escolha** (Penta1, ANC4, consultas externas…). Deverá terminar com **três visualizações na sua pasta**.
+Repita os cinco passos para **BCG** e depois para **um indicador à sua escolha** (Penta1, CPN4, consultas externas…). Deverá terminar com **três visualizações na sua pasta**.
 
 ---
 
@@ -93,14 +93,14 @@ Repita os cinco passos para **BCG** e depois para **um indicador à sua escolha*
 
 Estas duas palavras surgem muito. Não são o mesmo:
 
-- **Filtrar = escolher o que mostrar.** Escolha os indicadores, locais ou meses que quer; só esses aparecem. *Mostrar só ANC1*, ou *só a região Norte*. Como um foco de luz: aponta-o para o que quer ver.
+- **Filtrar = escolher o que mostrar.** Escolha os indicadores, locais ou meses que quer; só esses aparecem. *Mostrar só CPN1*, ou *só a região Norte*. Como um foco de luz: aponta-o para o que quer ver.
 - **Desagregar = decompor.** Dividir um total nas suas partes para as poder comparar: *uma linha por indicador*, ou *uma barra por distrito*. Nada é ocultado; o total é mostrado nas suas partes.
 
-![Filtrar = escolher o que mostrar: marque ANC1 e só ANC1 aparece h:140](../../../resources/diagrams/m9c_filter.svg)
+![Filtrar = escolher o que mostrar: marque CPN1 e só CPN1 aparece h:140](../../../resources/diagrams/m9c_filter.svg)
 
-![Desagregar "ANC1 por distrito" mostrado de quatro formas — Lines, Grid, Rows, Columns h:195](../../../resources/diagrams/m9c_disaggregate.svg)
+![Desagregar "CPN1 por distrito" mostrado de quatro formas — Lines, Grid, Rows, Columns h:195](../../../resources/diagrams/m9c_disaggregate.svg)
 
-> **Exemplo.** Comece com *total de visitas ANC1, a nível nacional*. **Filtre** para a «região Norte»: agora vê só o ANC1 do Norte. **Desagregue** «por distrito»: o mesmo total dividido numa linha por distrito.
+> **Exemplo.** Comece com *total de consultas CPN1, a nível nacional*. **Filtre** para a «região Norte»: agora vê só a CPN1 do Norte. **Desagregue** «por distrito»: o mesmo total dividido numa linha por distrito.
 
 ---
 
@@ -121,13 +121,13 @@ Dois outros separadores ficam ao lado de Dados: **Apresentação** (cores, eixos
 
 <div class="brand-line"><span class="rule"></span><img src="../../../resources/logos/FASTR_Primary_01_FullName.png" alt="FASTR" height="28"></div>
 
-## Exercício: dividir o seu gráfico ANC1 por região
+## Exercício: dividir o seu gráfico CPN1 por região
 
-O seu gráfico ANC1 mostra uma linha nacional. Transforme-o em uma linha por região.
+O seu gráfico CPN1 mostra uma linha nacional. Transforme-o em uma linha por região.
 
 <h2 class="step-h"><span class="step-n">1</span><span>Duplicar primeiro</span></h2>
 
-Na página Produtos, abra o menu **⋮** da sua visualização ANC1 e clique em **Duplicar**. Mude o nome da cópia para *ANC1, mensal, por região*. As edições guardam-se sozinhas, por isso duplicar primeiro é a forma de manter o gráfico nacional intacto.
+Na página Produtos, abra o menu **⋮** da sua visualização CPN1 e clique em **Duplicar**. Mude o nome da cópia para *CPN1, mensal, por região*. As edições guardam-se sozinhas, por isso duplicar primeiro é a forma de manter o gráfico nacional intacto.
 
 <h2 class="step-h"><span class="step-n">2</span><span>Desagregar</span></h2>
 
@@ -159,7 +159,7 @@ Depois de guardar os seus gráficos, comece outra **Nova visualização** e veja
 
 Deverá ter agora:
 
-- **Três visualizações na sua pasta**: ANC1, BCG e uma à sua escolha, mais duas cópias regionais.
+- **Três visualizações na sua pasta**: CPN1, BCG e uma à sua escolha, mais duas cópias regionais.
 - O caminho na memória: **Novo → Nova visualização → pacote e âmbito → módulo → métrica → predefinição ou Personalizado → Inserir**, e depois **Filtro** e **Apresentação** no separador Dados.
 - O hábito de **duplicar antes de alterar** um gráfico que quer manter.
 

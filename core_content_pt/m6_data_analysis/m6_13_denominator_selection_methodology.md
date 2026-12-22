@@ -6,12 +6,12 @@ paginate: true
 
 ## Seleção do denominador
 
-O FASTR constrói **quatro cadeias de denominadores candidatas**, uma por ponto de entrada HMIS (ANC1, partos, BCG, Penta1). Para cada cadeia, a plataforma:
+O FASTR constrói **quatro cadeias de denominadores candidatas**, uma por ponto de entrada HMIS (CPN1, partos, BCG, Penta1). Para cada cadeia, a plataforma:
 
-1. **Calcula retroativamente a população do ponto de entrada**: volume HMIS ÷ cobertura do inquérito mais recente (ex.: volume de ANC1 ÷ cobertura de ANC1 → gravidezes)
+1. **Calcula retroativamente a população do ponto de entrada**: volume HMIS ÷ cobertura do inquérito mais recente (ex.: volume de CPN1 ÷ cobertura de CPN1 → gravidezes)
 2. **Prolonga-a pela cascata demográfica** com os parâmetros do país para obter as outras populações-alvo
 
-As cadeias ANC1, parto e Penta1 são comparadas com o **WPP da ONU** a nível nacional. A cadeia cujo rácio mediano face ao WPP da ONU está mais próximo de 1,0 aplica-se a todos os indicadores e níveis. A BCG só se escolhe manualmente.
+As cadeias CPN1, parto e Penta1 são comparadas com o **WPP da ONU** a nível nacional. A cadeia cujo rácio mediano face ao WPP da ONU está mais próximo de 1,0 aplica-se a todos os indicadores e níveis. A BCG só se escolhe manualmente.
 
 **Substituição pelo utilizador:** o parâmetro **Denominador a utilizar em todos os cálculos de cobertura** das Estimativas de cobertura substitui a escolha automática.
 

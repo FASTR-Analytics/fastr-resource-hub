@@ -4,15 +4,15 @@ theme: fastr
 paginate: true
 ---
 
-## Estimar os denominadores a partir da ANC-1
+## Estimar os denominadores a partir da CPN1
 
-O inquérito indica que 80% das grávidas recebem ANC1 e o HMIS reporta 10.000 consultas ANC1, portanto 10.000 ÷ 0,80 ≈ 12.500 gravidezes. O FASTR percorre depois a cascata, com uma taxa por etapa. Cada taxa é um parâmetro do módulo com um valor predefinido que o país pode substituir.
+O inquérito indica que 80% das grávidas recebem CPN1 e o HMIS reporta 10.000 consultas CPN1, portanto 10.000 ÷ 0,80 ≈ 12.500 gravidezes. O FASTR percorre depois a cascata, com uma taxa por etapa. Cada taxa é um parâmetro do módulo com um valor predefinido que o país pode substituir.
 
 ![Exemplo da cascata de denominadores h:320](../../resources/diagrams_pt/denominator_cascade_example.svg)
 
 <!--
 NOTAS DO APRESENTADOR:
-- Percorrer o exemplo devagar: consultas ANC1 → taxa de cobertura → gravidezes → etapas da cascata
+- Percorrer o exemplo devagar: consultas CPN1 → taxa de cobertura → gravidezes → etapas da cascata
 - Os 80% vêm do inquérito, os 10.000 vêm do HMIS - é a união das duas fontes de dados
 - As etapas da cascata: gravidezes → partos (aplicar a taxa de perda de gravidez) → nascimentos (somar os gémeos) → nados-vivos (aplicar a taxa de nados-mortos) → lactentes elegíveis para a DPT e o sarampo (aplicar a mortalidade neonatal e pós-neonatal)
 - A cadeia termina com a população elegível para cada serviço a jusante (DPT, sarampo, vitamina A, vacinação completa), sem ser necessário pedir ao inquérito o valor de cada um

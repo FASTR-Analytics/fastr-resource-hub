@@ -35,7 +35,7 @@ NOTAS DO APRESENTADOR:
   4. Quais são os valores reais?
   5. O que é que se destaca (tendências, picos, lacunas)?
   6. E então - o que é que isto significa para a prestação de serviços?
-- O exemplo trabalhado (tendências ANC1 e ANC4) está no folheto, não num diapositivo.
+- O exemplo trabalhado (tendências CPN1 e CPN4) está no folheto, não num diapositivo.
 - Mensagem-chave: verifique a legenda, os eixos e as notas de rodapé antes de interpretar. Leia primeiro o eixo y em voz alta - a leitura incorrecta é o erro mais comum.
 - Atenção: saltar para "o que significa" antes de estabelecer "o que mostra".
 -->

@@ -8,13 +8,13 @@ paginate: true
 
 Quatro cadeias ancoram-se num serviço HMIS de rotina cuja cobertura é conhecida pelos inquéritos; as projeções da ONU servem de referência.
 
-- **ANC1** → calcula retroativamente as gravidezes
+- **CPN1** → calcula retroativamente as gravidezes
 - **Parto institucional** → calcula retroativamente os nados-vivos
 - **Vacinação BCG** → calcula retroativamente os nados-vivos *(apenas nacional, só escolhida manualmente)*
 - **Vacinação Penta1** → calcula retroativamente os lactentes elegíveis para a DPT
 - **WPP da ONU** → projeções nacionais usadas para comparar as cadeias *(nunca o denominador)*
 
-O FASTR mantém a cadeia ANC1, parto ou Penta1 mais próxima do WPP da ONU (próximos diapositivos).
+O FASTR mantém a cadeia CPN1, parto ou Penta1 mais próxima do WPP da ONU (próximos diapositivos).
 
 <!--
 NOTAS DO APRESENTADOR:

@@ -61,7 +61,7 @@ O gráfico abre com cada indicador-base num pequeno gráfico em grelha. Duas lin
 
 <h2 class="step-h"><span class="step-n">3</span><span>Filtrar a um indicador</span></h2>
 
-No separador **Dados** à esquerda, em **Filtro (subconjunto)**, marque **Indicador**. Abre-se uma lista com pesquisa (ANC1, ANC4, BCG, parto, Penta1…). Escolha um indicador para manter apenas esse; escolha mais para acrescentar outros.
+No separador **Dados** à esquerda, em **Filtro (subconjunto)**, marque **Indicador**. Abre-se uma lista com pesquisa (ANC1, ANC4, BCG, delivery, Penta1…). Escolha um indicador para manter apenas esse; escolha mais para acrescentar outros.
 
 Quando só um indicador está selecionado, a grelha colapsa num gráfico único em tamanho real. Marque **Período** para restringir ainda mais a janela temporal.
 

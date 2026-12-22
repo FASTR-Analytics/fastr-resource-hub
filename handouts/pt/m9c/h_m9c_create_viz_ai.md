@@ -21,7 +21,7 @@ footer: "FASTR · Visualizações e interpretação"
 
 - ☐ Já construiu pelo menos um gráfico manualmente (ficha anterior)
 - ☐ Tem sessão iniciada e está na página **Produtos**
-- ☐ Sabe que indicador quer representar (ANC1, Penta3, …)
+- ☐ Sabe que indicador quer representar (CPN1, Penta3, …)
 
 <p class="sb-label">Uma regra</p>
 
@@ -38,7 +38,7 @@ Pedir ao assistente de IA que construa o mesmo tipo de gráfico que acabou de co
 
 Na página **Produtos**, clique em **Novo → Nova visualização**, mantenha o pacote fixado e **Todos os dados**, e clique em **Seguinte**. Escolha qualquer métrica e predefinição para ter um editor aberto (por exemplo **Utilização dos serviços** **→ Indicator value → Tabela de scorecard → Inserir**). O que escolher não importa: a IA vai alterá-lo.
 
-Mude-lhe o nome logo (clique no título) para a reconhecer na lista: *Teste de IA, ANC1*.
+Mude-lhe o nome logo (clique no título) para a reconhecer na lista: *Teste de IA, CPN1*.
 
 </div>
 </div>
@@ -51,7 +51,7 @@ Mude-lhe o nome logo (clique no título) para a reconhecer na lista: *Teste de I
 
 O painel de IA fica à direita do editor, com a caixa **Pergunte sobre esta visualização…**. Escreva um pedido curto e clique em **Enviar**:
 
-> *«Muda isto para um gráfico de linhas só do ANC1, nacional, para os últimos 12 meses de dados.»*
+> *«Muda isto para um gráfico de linhas só da CPN1, nacional, para os últimos 12 meses de dados.»*
 
 A IA lê o editor da figura, consulta as métricas, recolhe os dados, atualiza a figura, observa o resultado, e responde dizendo o que alterou e o que a linha mostra. O gráfico à esquerda atualiza-se enquanto ela trabalha; os passos que seguiu ficam listados acima da resposta.
 

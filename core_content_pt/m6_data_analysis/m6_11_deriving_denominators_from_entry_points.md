@@ -6,14 +6,14 @@ paginate: true
 
 ## Derivar denominadores a partir dos pontos de entrada
 
-Cada indicador HMIS (ANC1, partos, BCG, Penta1) serve de **ponto de entrada** para calcular denominadores. A partir de qualquer ponto de entrada, a cascata deriva outras populações nos dois sentidos:
+Cada indicador HMIS (CPN1, partos, BCG, Penta1) serve de **ponto de entrada** para calcular denominadores. A partir de qualquer ponto de entrada, a cascata deriva outras populações nos dois sentidos:
 
 - **Para a frente:** aplicar taxas de mortalidade/perda para descer na cascata
   - *Exemplo:* elegíveis para a DPT → elegíveis para Sarampo1 → elegíveis para Sarampo2
 - **Para trás:** inverter as taxas de mortalidade (voltar a somar as mortes) para subir na cascata
   - *Exemplo:* Penta1 → nados-vivos → nascimentos → gravidezes
 
-Isto dá-nos **várias estimativas independentes do denominador** para cada população-alvo. A plataforma mantém depois uma cadeia, comparando as cadeias ANC1, parto e Penta1 com o WPP da ONU.
+Isto dá-nos **várias estimativas independentes do denominador** para cada população-alvo. A plataforma mantém depois uma cadeia, comparando as cadeias CPN1, parto e Penta1 com o WPP da ONU.
 
 <!--
 NOTAS DO APRESENTADOR:

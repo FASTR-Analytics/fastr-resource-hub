@@ -74,7 +74,7 @@ slides:
 - file: m6_10_denominator_cascade_illustration.md
   order: 10.0
   variant: full
-  title: Estimar os denominadores a partir da ANC-1
+  title: Estimar os denominadores a partir da CPN1
 - file: m6_11_deriving_denominators_from_entry_points.md
   order: 11.0
   variant: full
@@ -142,7 +142,7 @@ slides:
 - file: m6_s3c_coverage_example.md
   order: 3.03
   variant: condensed
-  title: 'Exemplo de cobertura: ANC4+'
+  title: 'Exemplo de cobertura: CPN4+'
 - file: m6_s3f_five_denominator_options.md
   order: 3.06
   variant: condensed

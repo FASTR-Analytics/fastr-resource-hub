@@ -18,7 +18,7 @@ paginate: true
 Como solicitar um gráfico à IA. Antes de salvar, você verifica se a IA usou o indicador certo, o período certo e os dados ajustados em vez dos dados brutos.
 
 **O que vai praticar**
-- Pedir à IA uma série temporal ANC1
+- Pedir à IA uma série temporal CPN1
 - Repetir para o BCG
 - Construir um gráfico para um indicador à sua escolha
 - Verificar cada gráfico com os dados antes de o guardar
@@ -30,9 +30,9 @@ NOTAS DO APRESENTADOR:
 - Atividade 4 do guia do facilitador do m9c. Prática, individual. O painel de IA funciona dentro de uma visualização aberta, não a partir da página Produtos.
 - Demonstração em direto primeiro: escrever um pedido de gráfico e indicar onde confirmar que a IA utilizou o indicador correto, o período e (criticamente) os dados ajustados versus os dados brutos.
 - O andaime "Eu faço" / "Nós fazemos" / "Tu fazes" pertence à folha de apoio.
-  - Eu faço: construo uma série temporal dos volumes mensais do ANC1 (últimos 12 meses) com a IA e guardo-a.
+  - Eu faço: construo uma série temporal dos volumes mensais da CPN1 (últimos 12 meses) com a IA e guardo-a.
   - Nós fazemos: construir o mesmo para o BCG (últimos 12 meses) e guardá-lo.
   - Você faz: constrói um gráfico para um indicador à sua escolha e guarda-o.
-- Pedido inicial predefinido: "Mostre-me um gráfico de séries temporais de visitas ANC1 nos últimos 12 meses utilizando os dados ajustados".
+- Pedido inicial predefinido: "Mostre-me um gráfico de séries temporais de consultas CPN1 nos últimos 12 meses utilizando os dados ajustados".
 - Mensagem-chave: antes de guardar, verifique se a IA utilizou dados ajustados (e não em bruto) e o período que efetivamente pediu. A IA adivinha frequentemente.
 -->

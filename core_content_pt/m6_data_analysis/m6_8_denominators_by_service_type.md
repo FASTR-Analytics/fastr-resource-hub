@@ -10,7 +10,7 @@ Cada indicador de saúde corresponde a uma população-alvo específica:
 
 | Serviço | População-alvo (denominador) |
 |---------|--------------------------------|
-| ANC1, ANC4 | Mulheres grávidas |
+| CPN1, CPN4 | Mulheres grávidas |
 | Parto institucional | Nados-vivos |
 | BCG | Nados-vivos |
 | Penta1, Penta3 | Lactentes que sobrevivem ao período neonatal |
@@ -19,7 +19,7 @@ Cada indicador de saúde corresponde a uma população-alvo específica:
 <!--
 NOTAS DO APRESENTADOR:
 - Diferentes serviços têm diferentes populações-alvo
-- ANC: mulheres grávidas (antes do parto)
+- CPN: mulheres grávidas (antes do parto)
 - Parto, BCG: nados-vivos (no momento ou pouco depois do nascimento)
 - Vacinas Penta: lactentes que sobreviveram ao período neonatal (primeiros 28 dias)
 - Vacinas contra o sarampo: esses lactentes, reduzidos ainda pelas mortes pós-neonatais

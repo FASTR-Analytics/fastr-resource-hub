@@ -9,7 +9,7 @@ paginate: true
 **Parte 1: Denominadores de cobertura**
 
 - Construir cadeias candidatas a partir dos volumes do HMIS e da cobertura dos inquéritos em cada ponto de entrada, alargadas com taxas demográficas
-- Manter a cadeia ANC1, parto ou Penta1 cujo rácio mediano face ao WPP da ONU está mais próximo de 1,0 (BCG só manualmente)
+- Manter a cadeia CPN1, parto ou Penta1 cujo rácio mediano face ao WPP da ONU está mais próximo de 1,0 (BCG só manualmente)
 
 **Parte 2: Estimativas de cobertura**
 

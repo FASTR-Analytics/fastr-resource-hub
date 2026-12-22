@@ -34,7 +34,7 @@ Pedir ao assistente de IA que acrescente um gráfico à apresentação aberta, n
 
 No painel de IA à direita (**Pergunte sobre esta apresentação…**), escreva um pedido que nomeie o gráfico e o que quer:
 
-> *«Acrescenta um novo diapositivo de conteúdo com o meu gráfico "ANC1, mensal, últimos 12 meses" e uma conclusão de uma linha ao lado.»*
+> *«Acrescenta um novo diapositivo de conteúdo com o meu gráfico "CPN1, mensal, últimos 12 meses" e uma conclusão de uma linha ao lado.»*
 
 A IA lista os passos que segue (lê a apresentação, encontra a visualização, acrescenta o diapositivo, observa o resultado) e confirma na conversa. O novo diapositivo aparece na lista da esquerda.
 
@@ -73,7 +73,7 @@ A sua apresentação deverá ter agora **dois diapositivos de conteúdo**: um gr
 |----------------|----------------|
 | Adicionar diapositivo → selecionar o bloco → tipo Visualização → Inserir visualização → Existente → Inserir uma cópia | Um pedido: *«Acrescenta [gráfico] como novo diapositivo.»* |
 | Quando sabe exatamente que gráfico quer e clicar é mais rápido do que escrever | Quando não se lembra do nome exato, ou quer um título e uma conclusão redigidos |
-| Um gráfico de cada vez | Vários num só pedido: *«Acrescenta os gráficos mensais de ANC1 e BCG, um diapositivo cada.»* |
+| Um gráfico de cada vez | Vários num só pedido: *«Acrescenta os gráficos mensais de CPN1 e BCG, um diapositivo cada.»* |
 
 Nenhum é melhor. Escolha o que for mais rápido para a tarefa, e verifique o resultado em qualquer dos casos.
 

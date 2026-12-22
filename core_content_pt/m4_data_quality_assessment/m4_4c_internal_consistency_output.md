@@ -15,7 +15,7 @@ paginate: true
 </div>
 <div class="output-text">
 
-**O que vê:** Mapa de calor que mostra a percentagem de distritos onde os pares de indicadores cumprem as relações esperadas (por exemplo, ANC1 ≥ ANC4).
+**O que vê:** Mapa de calor que mostra a percentagem de distritos onde os pares de indicadores cumprem as relações esperadas (por exemplo, CPN1 ≥ CPN4).
 
 **Fórmula:** % de consistência = (distritos que atendem aos critérios / total de distritos) × 100
 

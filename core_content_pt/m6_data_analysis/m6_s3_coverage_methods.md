@@ -28,7 +28,7 @@ O denominador não é um número único: é um grupo diferente para cada serviç
 
 | Serviço | População-alvo (denominador) |
 |---|---|
-| **ANC1, ANC4** | Mulheres grávidas no período |
+| **CPN1, CPN4** | Mulheres grávidas no período |
 | **Parto assistido por pessoal qualificado** | Nados-vivos |
 | **Cuidados pós-natais — mãe** | Nados-vivos |
 | **BCG (ao nascer)** | Nados-vivos |
@@ -42,7 +42,7 @@ O denominador não é um número único: é um grupo diferente para cada serviç
 
 ## Como o FASTR deduz o denominador
 
-**Exemplo.** Um inquérito indica que 80% das mulheres grávidas recebem ANC1. O HMIS reporta 10.000 consultas ANC1. Há, portanto, cerca de **10.000 ÷ 0,80 = 12.500 gravidezes** nesse período.
+**Exemplo.** Um inquérito indica que 80% das mulheres grávidas recebem CPN1. O HMIS reporta 10.000 consultas CPN1. Há, portanto, cerca de **10.000 ÷ 0,80 = 12.500 gravidezes** nesse período.
 
 A cascata demográfica dá depois os partos, os nados-vivos e os lactentes sobreviventes, com as taxas do país (perdas de gravidez, nados-mortos, gémeos, mortalidade infantil).
 
