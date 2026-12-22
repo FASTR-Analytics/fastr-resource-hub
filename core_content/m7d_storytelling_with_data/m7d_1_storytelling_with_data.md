@@ -6,7 +6,7 @@ paginate: true
 
 ## Storytelling with data
 
-Storytelling translates data and visualizations into compelling narratives that guide decision-making.
+A data story puts charts and numbers into a narrative that helps people decide what to do.
 
 **Elements of a data story:**
 
@@ -18,4 +18,4 @@ Storytelling translates data and visualizations into compelling narratives that 
 | **Issue** | What is the main health issue or finding? |
 | **Implication** | What actions or recommendations follow? |
 
-**Remember:** The story is not just *what* the data shows, but *why it matters* and *what to do about it*.
+**Remember:** a story says what the data shows, *why it matters* and *what to do about it*.

@@ -6,19 +6,19 @@ paginate: true
 
 ## Três esferas de influência
 
-A estrutura das Três Esferas dirige a atenção para as acções que pode realmente realizar a partir dos seus dados.
+O quadro das três esferas aponta para as ações que a equipa pode tomar a partir dos seus dados.
 
 <div class="columns">
 <div>
 
-**Esfera de controlo** - áreas em que tem total autoridade sobre as suas decisões.
-*Rastreio de incumpridores, revisão de registos, coordenação de acções de sensibilização
+**Esfera de controlo:** o que a equipa decide por si.
+*Busca ativa de faltosos, revisão dos registos, coordenação das atividades de extensão.*
 
-**Esfera de influência** - acções que não decide sozinho, mas em que pode alterar o resultado.
-*Envolver parceiros, assegurar a logística, defender a política
+**Esfera de influência:** o que a equipa não decide sozinha, mas pode influenciar.
+*Envolver parceiros, garantir a logística, defender políticas.*
 
-**Esfera de preocupação** - actividades fora do seu controlo.
-*Política nacional, financiamento externo, dinâmica populacional. Contexto a ter em conta, mas não acções a realizar
+**Esfera de preocupação:** o que está fora do controlo da equipa.
+*Política nacional, financiamento externo, tendências demográficas. Registar como contexto.*
 
 </div>
 <div>
@@ -28,4 +28,4 @@ A estrutura das Três Esferas dirige a atenção para as acções que pode realm
 </div>
 </div>
 
-*Concentre os seus planos de ação naquilo que controla. Note a influência e a preocupação como contexto.*
+*Construir os planos de ação sobre o que se controla e depois sobre o que se pode influenciar.*

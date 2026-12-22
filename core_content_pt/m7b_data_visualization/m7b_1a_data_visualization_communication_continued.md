@@ -4,16 +4,16 @@ theme: fastr
 paginate: true
 ---
 
-## Exemplo: resultado → conclusão principal
+## Exemplo: resultado → mensagem-chave
 
-Os mesmos dados podem ser apresentados em dois registos - o analítico e o acionável.
+Os mesmos dados podem ser redigidos como resultado, para analistas, ou como mensagem-chave, para decisores.
 
 **Resultado** *(o que a análise mostra)*
 
-> Os valores anómalos foram assinalados em 4,2% dos valores do indicador mês-faculdade a nível nacional no 1.º trimestre de 2026, concentrando-se na Região Norte (8,7%) e na Região Oeste (6,1%), com 11 distritos acima do limiar de 10%.
+> No 1.º trimestre de 2026, 4,2% dos valores por unidade sanitária, mês e indicador foram assinalados como atípicos a nível nacional, sobretudo nas regiões Norte (8,7%) e Oeste (6,1%), com 11 distritos acima do limiar de 10%.
 
-**Principais conclusões** *(o que fazer em relação a isso)*
+**Mensagem-chave** *(o que fazer em relação a isso)*
 
-> As taxas de anomalias duplicaram em duas regiões neste trimestre, e onze distritos precisam de uma revisão do registo antes de podermos confiar nos seus volumes comunicados.
+> As taxas de valores atípicos nas regiões Norte e Oeste estão muito acima da taxa nacional, e onze distritos precisam de rever os registos antes de podermos confiar nos volumes notificados.
 
-O resultado deve constar do relatório. A conclusão pertence ao briefing de três minutos do diretor.
+O resultado pertence ao relatório. A mensagem-chave pertence ao resumo de três minutos para o diretor.

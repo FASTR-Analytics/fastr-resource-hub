@@ -4,18 +4,18 @@ theme: fastr
 paginate: true
 ---
 
-## Du résultat à l'histoire : exemple
+## Des données au récit : exemple
 
 **Les données**
 
-Les volumes CPN1 de la région du Nord ont chuté de 18 % au T1 2026, la plus forte baisse en trois ans. Penta1 et BCG ont également baissé en parallèle de 10 à 12 % sur le même trimestre.
+Les volumes de CPN1 de la région du Nord ont chuté de 18 % au T1 2026, la plus forte baisse en trois ans. Penta1 et BCG ont baissé en parallèle de 10 à 12 % sur le même trimestre.
 
-**Le résultat brut** *(s'arrête à la description)*
+**Le résultat seul** *(s'arrête à la description)*
 
-> Les volumes CPN1 de la région du Nord ont diminué de 18 % au T1 2026, avec Penta1 et BCG affichant des baisses similaires.
+> Les volumes de CPN1 de la région du Nord ont baissé de 18 % au T1 2026, et Penta1 et BCG montrent des baisses similaires.
 
-**L'histoire** *(audience : Directeur des SSP, décision : où envoyer les équipes de supervision)*
+**Le récit** *(public : directeur des SSP ; décision : où envoyer les équipes de supervision)*
 
-> Les services maternels et infantiles de la région du Nord ont subi un coup coordonné ce trimestre. Trois indicateurs ont chuté ensemble, et ce schéma indique une perturbation au niveau du système plutôt qu'un problème de qualité des données. Les trois districts à l'origine de la baisse régionale devraient recevoir une visite de supervision avant la fin du T2.
+> Les services de santé maternelle et infantile de la région du Nord ont baissé ensemble ce trimestre. Quand trois indicateurs chutent en même temps, la cause est plus probablement une perturbation des services qu'un problème de qualité des données. Les trois districts à l'origine de la baisse régionale devraient recevoir une visite de supervision avant la fin du T2.
 
-L'histoire nomme l'audience, cadre le problème comme étant systémique et non lié aux données, et se conclut sur une implication précise assortie d'un calendrier.
+Le récit nomme le public, explique pourquoi la baisse est probablement réelle, et se termine par une action précise assortie d'une échéance.

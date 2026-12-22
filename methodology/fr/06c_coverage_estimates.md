@@ -499,7 +499,6 @@ L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesuré
 
 ---
 
-**Dernière mise à jour** : 06-05-2026
 **Contact** : <fastr@worldbank.org>
 
 ---

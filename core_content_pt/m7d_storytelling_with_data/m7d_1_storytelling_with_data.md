@@ -6,16 +6,16 @@ paginate: true
 
 ## Contar histórias com dados
 
-A narração de histórias traduz dados e visualizações em narrativas convincentes que orientam a tomada de decisões.
+Uma história de dados insere gráficos e números numa narrativa que ajuda as pessoas a decidir o que fazer.
 
 **Elementos de uma história de dados:**
 
 | Elemento | Descrição |
-|---------|-------------|
-| **Plot** | Que perguntas serão respondidas com os dados? |
-| **Setting** | Qual é o contexto? |
-| A quem está a contar esta história? |
-| Qual é o principal problema de saúde ou descoberta? |
-| Que acções ou recomendações se seguem? |
+|----------|-----------|
+| **Enredo** | A que perguntas vão os dados responder? |
+| **Cenário** | Qual é o contexto? |
+| **Público** | A quem se destina esta história? |
+| **Problema** | Qual é o principal problema de saúde ou constatação? |
+| **Implicação** | Que ações ou recomendações decorrem daí? |
 
-**Lembre-se: A história não é apenas *o que* os dados mostram, mas *por que é importante* e *o que fazer sobre isso*.
+**Lembrar:** uma história diz o que os dados mostram, *porque é importante* e *o que fazer em relação a isso*.

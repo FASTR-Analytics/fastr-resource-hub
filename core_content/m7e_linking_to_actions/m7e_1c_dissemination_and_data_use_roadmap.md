@@ -6,10 +6,10 @@ paginate: true
 
 ## Dissemination and data use roadmap
 
-A data use roadmap is a strategic plan that outlines how data will be utilized, shared, and disseminated effectively.
+A data use roadmap is a plan for how results will be shared and used.
 
-### Why is it important?
-- Establishes metrics to evaluate the success of data use
-- Identifies key stakeholders, target audiences, and dissemination platforms
-- Outlines steps needed to achieve data dissemination goals
-- Anticipates potential challenges and develops strategies to solve for them
+### Why make one?
+- Names the stakeholders, audiences and meetings where results will be shared
+- Sets out the steps needed to share the results
+- Anticipates what could get in the way, and plans for it
+- Sets measures to check whether the data is used

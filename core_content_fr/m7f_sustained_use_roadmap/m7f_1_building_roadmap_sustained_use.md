@@ -6,16 +6,16 @@ paginate: true
 
 ## Construire une feuille de route pour une utilisation durable
 
-Relier des résultats individuels à des actions, c'est la première étape. Une feuille de route transforme ce réflexe en habitude — passer d'une analyse ponctuelle à une **utilisation routinière des données**.
+Relier les résultats aux actions est une première étape. Une feuille de route en fait une habitude, pour que l'analyse ponctuelle devienne une **utilisation régulière des données**.
 
-**Composantes clés d'une feuille de route de durabilité :**
+**Composantes clés d'une feuille de route pour une utilisation durable :**
 
-| Composante | Questions à résoudre |
-|------------|---------------------|
-| **Fréquence** | À quelle fréquence allez-vous mettre à jour et diffuser les analyses ? (Trimestrielle ?) |
-| **Responsabilité** | Qui télécharge les données ? Qui crée les rapports ? Qui présente ? |
-| **Intégration aux plateformes** | Quelles réunions/forums existants allez-vous utiliser ? (GTT SRMNIA-N, revues SSP ?) |
-| **Assurance qualité** | Qui examine les produits avant diffusion ? |
-| **Boucle de rétroaction** | Comment allez-vous suivre si les données sont utilisées pour les décisions ? |
+| Composante | Questions à se poser |
+|------------|----------------------|
+| **Fréquence** | À quel rythme allez-vous mettre à jour et diffuser les analyses ? (Chaque trimestre ?) |
+| **Responsabilités** | Qui importe les données ? Qui prépare les rapports ? Qui présente ? |
+| **Réunions** | Quelles réunions existantes allez-vous utiliser ? (Groupe de travail technique SRMNIA-N, revues SSP ?) |
+| **Assurance qualité** | Qui relit les produits avant diffusion ? |
+| **Boucle de rétroaction** | Comment allez-vous vérifier que les données servent aux décisions ? |
 
-**Objectif :** FASTR devient partie intégrante du suivi-évaluation de routine, pas un projet spécial.
+**Objectif :** FASTR devient partie intégrante du suivi-évaluation de routine.

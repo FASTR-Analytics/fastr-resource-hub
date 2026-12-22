@@ -4,31 +4,31 @@ theme: fastr
 paginate: true
 ---
 
-## Interprétation des sorties du module FASTR
+## Interpréter les résultats des modules FASTR
 
-Chaque module FASTR a son propre réflexe d'interprétation. Connaître celui qui s'applique vous évite de tirer la mauvaise conclusion d'un bon graphique.
+Chaque module FASTR demande ses propres vérifications avant de tirer une conclusion de ses graphiques.
 
 <div style="display: flex; gap: 2em;">
 <div style="flex: 1;">
 
 **Évaluation de la qualité des données**
-Les scores faibles d'EQD peuvent refléter les pratiques de saisie des données plutôt que la qualité du service. Concentrez-vous sur l'identification de la dimension spécifique (complétude, valeurs aberrantes, cohérence) à l'origine des problèmes.
+Un score faible peut refléter la façon dont les données sont saisies, pas la qualité des services. Repérez la composante (complétude, valeurs aberrantes, cohérence) qui explique le score.
 
 <br/>
 
 **Utilisation des services**
-Distinguer les tendances saisonnières des perturbations réelles. Les comparaisons d'une année sur l'autre permettent d'isoler les changements programmatiques des fluctuations normales.
+Distinguez les variations saisonnières des vraies perturbations. La comparaison avec la même période de l'année précédente sépare les changements du programme des variations normales.
 
 </div>
 <div style="flex: 1;">
 
 **Estimations de la couverture**
-Une couverture >100% indique qu'un rapprochement est nécessaire entre les données du SIGS et celles de l'enquête. Vérifier si la source du dénominateur correspond au contexte de la prestation de services.
+Une couverture supérieure à 100 % signifie que les chiffres du SNIS et l'estimation de population ne concordent pas. Vérifiez que le dénominateur correspond à la population desservie par les formations sanitaires.
 
 <br/>
 
 **Tous modules confondus**
-Examiner les tendances à plusieurs niveaux géographiques — la désagrégation infranationale révèle souvent la réalité.
+Examinez les tendances à plusieurs niveaux géographiques. La ventilation infranationale montre souvent ce que les chiffres nationaux masquent.
 
 </div>
 </div>

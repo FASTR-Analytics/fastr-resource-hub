@@ -6,7 +6,7 @@ paginate: true
 
 ## Moving from data to key messages
 
-A FASTR analysis produces dozens of **results** — DQA scores, outlier rates by district, coverage estimates by indicator, disruption flags. None of those is yet a message.
+A FASTR analysis produces dozens of **results**: data quality scores, outlier rates by district, coverage estimates, disruption flags. None of them is yet a message.
 
 A **key takeaway** is what someone should decide, act on, or remember after seeing them: the "so what" in one or two sentences.
 

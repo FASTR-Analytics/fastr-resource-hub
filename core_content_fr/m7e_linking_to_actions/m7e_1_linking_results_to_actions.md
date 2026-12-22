@@ -6,16 +6,14 @@ paginate: true
 
 ## Relier les résultats aux actions
 
-Les données n'ont de valeur que si elles conduisent à des décisions et des actions.
+Les données ne sont utiles que si elles mènent à des décisions et à des actions. Beaucoup de rapports sont produits mais jamais utilisés, et leurs constats ne changent rien au programme.
 
-**Le problème :** De nombreux rapports sont produits mais jamais utilisés. Les résultats ne se traduisent pas en changements programmatiques.
+**Des constats aux actions :**
 
-**Combler le fossé :**
+| Constat | Actions possibles |
+|---------|-------------------|
+| « Le Penta3 a chuté de 15 % dans la région du Nord » | Rechercher la cause profonde, réaffecter des vaccins, renforcer les activités avancées |
+| « Couverture CPN4 inférieure à la cible dans 3 districts » | Cibler la supervision formative, revoir le circuit de référence |
+| « Mauvaise qualité des données dans 2 formations sanitaires » | Former à la qualité des données, chercher ce qui freine le rapportage |
 
-| Des résultats | Aux actions |
-|---------------|-------------|
-| "Penta3 a chuté de 15 % dans la région Nord" | Enquêter sur la cause profonde, réallouer les vaccins, renforcer les services de proximité |
-| "La couverture CPN4 est inférieure à l'objectif dans 3 districts" | Cibler la supervision formative, revoir les filières de référence |
-| "Mauvaise qualité des données dans 2 établissements" | Former à la qualité des données, enquêter sur les obstacles au rapportage |
-
-**Question clé :** Pour chaque résultat, demandez "Quelle décision ou action cela éclaire-t-il ?"
+**Question clé :** pour chaque constat, demandez-vous : « Quelle décision ou quelle action cela éclaire-t-il ? »

@@ -6,10 +6,10 @@ paginate: true
 
 ## Feuille de route pour la diffusion et l'utilisation des données
 
-Une feuille de route pour l'utilisation des données est un plan stratégique qui décrit comment les données seront utilisées, partagées et diffusées de manière efficace.
+Une feuille de route pour l'utilisation des données est un plan qui décrit comment les résultats seront partagés et utilisés.
 
-### Pourquoi est-ce important ?
-- Établir des mesures pour évaluer le succès de l'utilisation des données
-- Identifier les principales parties prenantes, les publics cibles et les plateformes de diffusion
-- Décrire les étapes nécessaires pour atteindre les objectifs de diffusion des données
-- Anticiper les défis potentiels et élaborer des stratégies pour les résoudre
+### Pourquoi en élaborer une ?
+- Désigner les parties prenantes, les publics et les réunions où partager les résultats
+- Décrire les étapes nécessaires pour partager les résultats
+- Anticiper ce qui pourrait bloquer, et prévoir comment y faire face
+- Fixer des mesures pour vérifier que les données sont utilisées

@@ -4,15 +4,15 @@ theme: fastr
 paginate: true
 ---
 
-## Passando dos dados para as mensagens-chave
+## Passar dos dados às mensagens-chave
 
-Uma análise FASTR produz dezenas de **resultados** - pontuações DQA, taxas de outlier por distrito, estimativas de cobertura por indicador, sinalizadores de perturbação. Nenhum destes resultados é ainda uma mensagem.
+Uma análise FASTR produz dezenas de **resultados**: pontuações de qualidade dos dados, taxas de valores atípicos por distrito, estimativas de cobertura, sinais de perturbação. Nenhum deles é ainda uma mensagem.
 
-Um **resultado-chave** é o que alguém deve decidir, atuar ou recordar depois de ver esses resultados. É o "e depois?" condensado numa ou duas frases.
+Uma **mensagem-chave** é o que alguém deve decidir, fazer ou recordar depois de os ver: o "e então?" numa ou duas frases.
 
-| Resultado | Key takeaway |
+| | Resultado | Mensagem-chave |
 |---|---|---|
-| Fonte** | O que a análise encontrou | O que o resultado significa para o programa
-| Quantidade** | Dezenas por relatório | Dois ou três por público
-| Forma** | Um gráfico ou uma tabela | Uma frase em linguagem simples |
-| Usado por** | O analista | O tomador de decisões |
+| **Origem** | O que a análise encontrou | O que o resultado significa para o programa |
+| **Quantidade** | Dezenas por relatório | Duas ou três por público |
+| **Forma** | Um gráfico ou uma tabela | Uma frase em linguagem simples |
+| **Utilizado por** | O analista | O decisor |

@@ -6,13 +6,11 @@ paginate: true
 
 ## Linking results to actions
 
-Data is only valuable if it leads to decisions and actions.
+Data is useful only when it leads to decisions and actions. Many reports are produced but never used, and their findings never change the program.
 
-**The gap:** Many reports are produced but never used. Findings don't translate into program changes.
+**From findings to actions:**
 
-**Bridging the gap:**
-
-| From Results | To Actions |
+| Finding | Possible actions |
 |--------------|------------|
 | "Penta3 dropped 15% in Northern Region" | Investigate root cause, reallocate vaccines, strengthen outreach |
 | "ANC4 coverage below target in 3 districts" | Target supportive supervision, review referral pathways |

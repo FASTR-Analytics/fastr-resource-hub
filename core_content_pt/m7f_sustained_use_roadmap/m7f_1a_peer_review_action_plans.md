@@ -6,18 +6,18 @@ paginate: true
 
 ## Revisão pelos pares dos planos de ação
 
-**Emparelhar** com outra equipa do país.
+**Formar pares** com a equipa de outro país.
 
-**Trocar planos de ação** - ler o plano da outra equipa como alguém a quem poderia ser pedido que o executasse.
+**Trocar os planos de ação.** Ler o plano da outra equipa como se tivéssemos de o executar.
 
-**Utilize esta lista de verificação enquanto lê
+**Usar esta lista de verificação durante a leitura:**
 
-- [A ação é **específica** - é claro o que é feito, por quem, quando?
-- [Está na **esfera de controlo ou influência** da equipa, e não apenas nas suas preocupações?
-- [Tem uma **medida de sucesso** que alguém possa verificar no próximo trimestre?
-- [ ] O **proprietário** é nomeado - uma pessoa ou função, não apenas um departamento?
-- [As **constrições são reconhecidas** - o que poderia bloquear a realização?
+- [ ] A ação é **específica**: é claro o que é feito, por quem e até quando?
+- [ ] Está na **esfera de controlo ou de influência** da equipa, e não apenas na de preocupação?
+- [ ] Tem uma **medida de sucesso** verificável no próximo trimestre?
+- [ ] O **responsável está identificado**: uma pessoa ou função, e não apenas um departamento?
+- [ ] Os **constrangimentos estão reconhecidos**: o que pode impedir a execução?
 
-**Preparar o feedback:** 2 coisas que sejam claras e acionáveis, 2 sugestões para reforçar.
+**Preparar comentários:** duas coisas claras e acionáveis, e duas sugestões para melhorar o plano.
 
-**Relatório: Cada par partilha a sua ação mais forte e uma sugestão que recebeu.
+**Partilhar:** cada par apresenta a sua ação mais forte e uma sugestão que recebeu.

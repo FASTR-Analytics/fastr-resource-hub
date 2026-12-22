@@ -4,12 +4,12 @@ theme: fastr
 paginate: true
 ---
 
-## Roteiro de divulgação e utilização de dados
+## Roteiro de divulgação e utilização dos dados
 
-Um roteiro de utilização de dados é um plano estratégico que descreve como os dados serão utilizados, partilhados e divulgados eficazmente.
+Um roteiro de utilização dos dados é um plano sobre a forma como os resultados serão partilhados e utilizados.
 
-### Porque é que é importante?
-- Estabelece métricas para avaliar o sucesso da utilização de dados
-- Identifica as principais partes interessadas, os públicos-alvo e as plataformas de divulgação
-- Descreve os passos necessários para atingir os objectivos de divulgação dos dados
-- Antecipa potenciais desafios e desenvolve estratégias para os resolver
+### Porquê elaborar um?
+- Identifica as partes interessadas, os públicos e as reuniões onde os resultados serão partilhados
+- Define os passos necessários para partilhar os resultados
+- Antecipa o que pode dificultar o processo e prepara respostas
+- Define formas de verificar se os dados são utilizados

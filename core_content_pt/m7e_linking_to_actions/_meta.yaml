@@ -2,7 +2,7 @@ slides:
 - file: m7e_1_linking_results_to_actions.md
   order: 1.0
   variant: full
-  title: Ligar resultados a acções
+  title: Ligar os resultados a ações
 - file: m7e_1a_three_spheres_of_influence.md
   order: 1.01
   variant: full
@@ -10,8 +10,8 @@ slides:
 - file: m7e_1b_linking_results_to_actions_continued.md
   order: 1.02
   variant: full
-  title: Seis perguntas para transformar resultados em acções
+  title: Seis perguntas para transformar resultados em ações
 - file: m7e_1c_dissemination_and_data_use_roadmap.md
   order: 1.03
   variant: full
-  title: Roteiro de divulgação e utilização de dados
+  title: Roteiro de divulgação e utilização dos dados

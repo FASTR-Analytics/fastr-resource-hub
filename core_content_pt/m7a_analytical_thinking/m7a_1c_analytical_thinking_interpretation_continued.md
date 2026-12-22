@@ -4,31 +4,31 @@ theme: fastr
 paginate: true
 ---
 
-## Interpretando as saídas do módulo FASTR
+## Interpretar os resultados dos módulos FASTR
 
-Cada módulo FASTR tem o seu próprio reflexo de interpretação. Saber qual deles se aplica impede-o de tirar a conclusão errada a partir do gráfico certo.
+Cada módulo FASTR exige as suas próprias verificações antes de se tirar uma conclusão dos seus gráficos.
 
 <div style="display: flex; gap: 2em;">
 <div style="flex: 1;">
 
 **Avaliação da qualidade dos dados**
-As pontuações baixas de DQA podem refletir práticas de introdução de dados e não a qualidade do serviço. Concentrar-se na identificação da dimensão específica (exaustividade, valores atípicos, consistência) que está a causar problemas.
+Pontuações baixas podem refletir a forma como os dados são introduzidos, e não a qualidade dos serviços. Identificar a componente (completude, valores atípicos, consistência) que determina a pontuação.
 
 <br/>
 
-**Utilização do serviço
-Distinguir padrões sazonais de perturbações reais. As comparações ano a ano ajudam a isolar as alterações programáticas da flutuação normal.
+**Utilização dos serviços**
+Distinguir os padrões sazonais das perturbações reais. A comparação com o mesmo período do ano anterior separa as mudanças no programa da variação normal.
 
 </div>
 <div style="flex: 1;">
 
-**Estimativas de cobertura
-A cobertura >100% indica que é necessária uma reconciliação entre os dados do HMIS e do inquérito. Considere se a fonte do denominador corresponde ao contexto de prestação de serviços.
+**Estimativas de cobertura**
+Uma cobertura acima de 100% significa que os números do HMIS e a estimativa da população não coincidem. Verificar se o denominador corresponde à população servida pelas unidades sanitárias.
 
 <br/>
 
-**Em todos os módulos
-Examinar os padrões a vários níveis geográficos - a desagregação subnacional revela frequentemente a verdadeira história.
+**Em todos os módulos**
+Analisar os padrões a vários níveis geográficos. A desagregação subnacional mostra muitas vezes o que os números nacionais escondem.
 
 </div>
 </div>

@@ -6,7 +6,7 @@ paginate: true
 
 ## Example: result → key takeaway
 
-The same data can be told in two registers — the analytical one and the actionable one.
+The same data can be written up as a result, for analysts, or as a takeaway, for decision-makers.
 
 **Result** *(what the analysis shows)*
 
@@ -14,6 +14,6 @@ The same data can be told in two registers — the analytical one and the action
 
 **Key takeaway** *(what to do about it)*
 
-> Outlier rates doubled in two regions this quarter, and eleven districts need register review before we can trust their reported volumes.
+> Outlier rates in Northern and Western regions are well above the national rate, and eleven districts need a register review before we can trust their reported volumes.
 
 The result belongs in the report. The takeaway belongs in the director's three-minute briefing.

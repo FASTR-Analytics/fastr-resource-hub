@@ -8,14 +8,14 @@ paginate: true
 
 **Os dados**
 
-Os volumes ANC1 na Região Norte caíram 18% no 1º trimestre de 2026, a queda mais acentuada em três anos. O Penta1 e o BCG registaram uma queda paralela de 10-12% no mesmo trimestre.
+As consultas CPN1 na Região Norte desceram 18% no 1.º trimestre de 2026, a maior queda em três anos. A Penta1 e a BCG desceram em paralelo 10–12% no mesmo trimestre.
 
-**Apenas o resultado** *(pára na descrição)*
+**Apenas o resultado** *(fica pela descrição)*
 
-> Os volumes ANC1 na Região Norte diminuíram 18% no 1º trimestre de 2026, com o Penta1 e o BCG a registarem quedas semelhantes.
+> As consultas CPN1 na Região Norte diminuíram 18% no 1.º trimestre de 2026, e a Penta1 e a BCG registaram quedas semelhantes.
 
-**A história** *(audiência: Diretor dos CSP, decisão: para onde enviar as equipas de supervisão)*
+**A história** *(público: diretor dos CSP, decisão: para onde enviar as equipas de supervisão)*
 
-> Os serviços materno-infantis da Região Norte sofreram um impacto coordenado neste trimestre. Três indicadores caíram em conjunto, e esse padrão aponta para uma perturbação a nível do sistema e não para um problema de qualidade dos dados. Os três distritos que estão a provocar a queda regional deverão receber uma visita de supervisão antes do fecho do segundo trimestre.
+> Os serviços materno-infantis da Região Norte desceram em conjunto neste trimestre. Quando três indicadores descem ao mesmo tempo, a causa é mais provavelmente uma perturbação dos serviços do que um problema de qualidade dos dados. Os três distritos que explicam a queda regional devem receber uma visita de supervisão antes do fim do 2.º trimestre.
 
-A história nomeia o público, enquadra a questão como sendo a nível do sistema e não a nível dos dados, e termina com uma implicação específica em termos de calendário.
+A história identifica o público, explica porque é que a queda é provavelmente real e termina com uma ação concreta e um prazo.

@@ -6,7 +6,7 @@ slides:
 - file: m7a_1a_analytical_thinking_interpretation_continued.md
   order: 1.01
   variant: full
-  title: Liste de contrôle de la pensée critique
+  title: Liste de vérification pour un regard critique
 - file: m7a_1b_analytical_thinking_interpretation_continued.md
   order: 1.02
   variant: full
@@ -14,4 +14,4 @@ slides:
 - file: m7a_1c_analytical_thinking_interpretation_continued.md
   order: 1.03
   variant: full
-  title: Interprétation des sorties du module FASTR
+  title: Interpréter les résultats des modules FASTR

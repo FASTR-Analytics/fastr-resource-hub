@@ -6,29 +6,29 @@ paginate: true
 
 ## Common interpretation pitfalls
 
-Four traps catch us most often when we read FASTR outputs. Each one can turn a useful chart into a misleading message if it goes unnoticed.
+Four traps come up most often when reading FASTR outputs. Each can turn a useful chart into a misleading message.
 
 <div style="display: flex; gap: 2em;">
 <div style="flex: 1;">
 
-**Aggregation masking**
-National averages can hide critical regional variation. Always examine subnational patterns.
+**Averages that hide differences**
+National averages can hide large regional differences. Always look at subnational patterns.
 
 <br/>
 
 **Completeness ≠ representativeness**
-High reporting completeness doesn't mean data captures all service delivery (private sector, informal care).
+High reporting completeness doesn't mean the data covers all services (private sector, informal care).
 
 </div>
 <div style="flex: 1;">
 
 **Missing context**
-Patterns without context are meaningless. Consider seasonality, policy changes, and external shocks.
+A pattern means little without its context. Consider seasonality, policy changes and external shocks.
 
 <br/>
 
 **Over-interpreting noise**
-Short-term fluctuations may be normal variation. Focus on sustained trends and significant deviations.
+Short-term ups and downs may be normal variation. Focus on sustained trends and large changes.
 
 </div>
 </div>

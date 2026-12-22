@@ -4,18 +4,16 @@ theme: fastr
 paginate: true
 ---
 
-## Ligar resultados a acções
+## Ligar os resultados a ações
 
-Os dados só são valiosos se conduzirem a decisões e acções.
+Os dados só são úteis quando conduzem a decisões e ações. Muitos relatórios são produzidos mas nunca utilizados, e as suas constatações nunca mudam o programa.
 
-**A lacuna:** Muitos relatórios são produzidos mas nunca utilizados. As conclusões não se traduzem em mudanças no programa.
+**Das constatações às ações:**
 
-**Colmatando a lacuna:**
-
-| Dos resultados às acções
+| Constatação | Ações possíveis |
 |--------------|------------|
-| "O Penta3 caiu 15% na Região Norte" Investigar a causa principal, redistribuir as vacinas, reforçar as acções de sensibilização
-| "Cobertura de ANC4 abaixo do objetivo em 3 distritos" | Orientar a supervisão de apoio, rever as vias de encaminhamento
-| "A qualidade dos dados é fraca em 2 instalações" | Fornecer formação sobre a qualidade dos dados, investigar as barreiras à comunicação
+| "A Penta3 desceu 15% na Região Norte" | Investigar a causa de fundo, redistribuir as vacinas, reforçar as atividades de extensão |
+| "Cobertura de CPN4 abaixo da meta em 3 distritos" | Direcionar a supervisão formativa, rever os circuitos de referência |
+| "Qualidade dos dados fraca em 2 unidades sanitárias" | Formar em qualidade dos dados, investigar os obstáculos à notificação |
 
-**Pergunta-chave:** Para cada descoberta, perguntar "Que decisão ou ação é que isto informa?"
+**Pergunta-chave:** para cada constatação, perguntar "Que decisão ou ação é que isto informa?"

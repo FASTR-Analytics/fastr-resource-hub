@@ -4,23 +4,21 @@ theme: fastr
 paginate: true
 ---
 
-## Seis perguntas para transformar resultados em acções
+## Seis perguntas para transformar resultados em ações
 
-Passar de "eis o que os dados mostram" para "eis o que vamos fazer em relação a isso".
+1. **Que problema identificámos nas nossas constatações?**
+   *p. ex., baixa cobertura de CPN1, taxas elevadas de anemia na primeira consulta pré-natal, baixas taxas de teste de hemoglobina.*
 
-1. **Qual é o problema que identificou a partir dos seus resultados?
-   *por exemplo, baixa cobertura de ANC1, altas taxas de anemia no primeiro ANC, baixas taxas de teste de hemoglobina
+2. **Que fatores de contexto explicam estes resultados?**
+   *p. ex., os testes de hemoglobina estão muitas vezes em rutura de stock; as grávidas não voltam para as consultas de seguimento.*
 
-2. **Que factores contextuais estão na origem destes resultados?
-   *por exemplo, os testes de hemoglobina estão constantemente fora de stock; as mulheres grávidas não regressam para controlos de acompanhamento
+3. **Que decisões se podem tomar com base nestas constatações?**
+   *p. ex., reforçar a educação comunitária sobre o teste de hemoglobina; formar o pessoal sobre o calendário dos testes.*
 
-3. **Que decisões podem ser tomadas com base nestes resultados?
-   *por exemplo, intensificar a educação da comunidade sobre a importância dos controlos de hemoglobina; realizar formações sobre o calendário de testes.*
+4. **Que constrangimentos podem bloquear os nossos esforços?**
+   *p. ex., poucos hemoglobinómetros e registos de CPN nas unidades sanitárias de nível inferior; pouca confiança das grávidas na comunidade.*
 
-4. **Que constrangimentos podem bloquear os seus esforços?
-   *por exemplo, baixa disponibilidade de hemoglobinómetros e registos de ANC nas unidades de saúde de nível inferior; construção de confiança com as mulheres grávidas na comunidade.*
+5. **O que podemos resolver sozinhos, ou através do nosso serviço, sem aprovações externas?**
+   *p. ex., supervisionar as unidades sanitárias de nível inferior para verificar se o teste de hemoglobina é feito.*
 
-5. **O que é que pode resolver sozinho, ou através do seu serviço, sem aprovações externas?
-   *por exemplo, efetuar visitas de supervisão às unidades de saúde de nível inferior para verificar a hemoglobina
-
-6. **Quando é que pode tomar esta medida? Quem é o responsável? Como é que vai medir o sucesso?**
+6. **Quando podemos tomar esta ação? Quem é o responsável? Como vamos medir o sucesso?**

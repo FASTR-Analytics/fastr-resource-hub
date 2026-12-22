@@ -335,5 +335,4 @@ PRESENTER NOTES:
 
 ---
 
-**Dernière mise à jour** : 26-05-2026
 **Contact** : <fastr@worldbank.org>

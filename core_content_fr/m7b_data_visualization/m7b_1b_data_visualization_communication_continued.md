@@ -6,14 +6,14 @@ paginate: true
 
 ## Choisir le bon format de rapport
 
-### Principales considérations
-- **Public** – Qui utilisera le rapport ?
-- **Objectif** – Informer, persuader, résumer ou analyser ?
-- **Niveau de détail** – Résumé de haut niveau ou analyse approfondie
-- **Accessibilité** – Comment le public accèdera-t-il au rapport et l'utilisera-t-il ?
+### Points à considérer
+- **Public** : qui utilisera le rapport ?
+- **Objectif** : informer, convaincre, résumer ou analyser ?
+- **Niveau de détail** : un court résumé ou une analyse complète ?
+- **Accès** : comment le public recevra-t-il le rapport et l'utilisera-t-il ?
 
-| Audience | Format |
-|----------|--------|
-| Fonctionnaires gouvernementaux et décideurs politiques | Bref diaporama + résumé exécutif PDF |
-| Experts techniques et chercheurs | Rapport complet Word/PDF + annexe de données |
-| Grand public et groupes de défense | Infographies + affiches |
+| Public | Format |
+|--------|--------|
+| Responsables gouvernementaux et décideurs | Court diaporama et résumé analytique en PDF |
+| Experts techniques et chercheurs | Rapport complet Word ou PDF avec une annexe de données |
+| Grand public et organisations de plaidoyer | Infographies et affiches |

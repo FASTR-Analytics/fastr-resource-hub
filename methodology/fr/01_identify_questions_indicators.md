@@ -418,5 +418,4 @@ L'imputation peut combler les données incomplètes, mais elle repose sur des hy
 
 ---
 
-**Dernière mise à jour** : 06-05-2026
 **Contact** : <fastr@worldbank.org>
