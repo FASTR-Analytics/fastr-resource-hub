@@ -74,15 +74,39 @@
   --paper-2: #FEF7F1;
   --green-900: #00413C;
   --rule-hairline: #E4E7E5;
+
+  /* ========================================
+     LAYOUT GRID — the same grid as the PowerPoint export
+     (web-app/server/services/pptxGrid.ts; gridSync.test.ts keeps the two
+     equal). 1280 x 720 px = 13.333 x 7.5 in at 96 px per inch.
+     Margin M; column gap M/2; row gap half that; 12 columns x 12 rows.
+     Type: title 36 pt, subhead 24, body 18, small 16, running heads 10
+     (1 pt = 4/3 px).
+     ======================================== */
+  --grid-m: 62.4px;
+  --grid-cg: 31.2px;
+  --grid-rg: 15.6px;
+  --grid-cw: 67.6667px;
+  --grid-rh: 35.3px;
+  --grid-row: 50.9px;                 /* one row plus the gap below it */
+  --text-w: 858.6px;                   /* 9 columns: body text line length */
+  --text-w-small: 759.7px;             /* 8 columns at 16 pt */
+  --type-title: 48px;
+  --type-subhead: 32px;
+  --type-body: 24px;
+  --type-small: 21.3333px;
+  --type-chrome: 13.3333px;
 }
 
 section {
   background-color: var(--bg-white);
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
-  padding: 84px 72px 52px;  /* extra top padding clears the absolute kicker/header */
-  font-size: 21px;
-  line-height: 1.45;
+  /* Content sits inside the margins; the running heads sit in the top and
+     bottom margin bands (header / footer below). */
+  padding: var(--grid-m);
+  font-size: var(--type-body);
+  line-height: 1.3;
   letter-spacing: -0.005em;
   position: relative;
   /* Pin content to the top so the title sits in a fixed position under the
@@ -115,12 +139,15 @@ h1 {
 }
 
 h2 {
-  /* The workhorse heading — most content slides lead with `##`. */
-  color: var(--fastr-deep-green);
+  /* The workhorse heading — most content slides lead with `##`.
+     Title rows: the title starts on row 1 and each line takes one grid row
+     (row + gap), so the body starts on row 3 after a one-line title and on
+     row 4 after a two-line title, as in the PowerPoint export. */
+  color: var(--green-900);
   font-weight: 700;
-  font-size: 36px;
-  line-height: 1.12;
-  margin: 0 0 24px;   /* title to content: 3 spacing units of 8px */
+  font-size: var(--type-title);
+  line-height: var(--grid-row);
+  margin: 0 0 var(--grid-row);
   width: fit-content;
   max-width: 100%;
   align-self: flex-start;
@@ -128,13 +155,11 @@ h2 {
   border-bottom: none;
 }
 
-/* Vertical deep-green accent bar to the LEFT of the title (replaces the old
-   horizontal lime rule). border-left + padding-left automatically tracks the
-   wrapped title height — 2-line titles get a taller bar. PPTX mirrors this in
-   addHeaderBar with an explicit rect sized off the title height estimate. */
+/* Titles sit on the first column, like everything else (GFF guidelines:
+   Poppins Bold, deep green, no accent bar). */
 h1, h2 {
-  border-left: 6px solid var(--fastr-deep-green);
-  padding-left: 16px;
+  border-left: none;
+  padding-left: 0;
 }
 
 /* Covers, breaks, centered, and activity-pointer slides carry their own title
@@ -152,9 +177,20 @@ section.centered h2,
 h3 {
   color: var(--fastr-deep-green);
   font-weight: 600;
-  font-size: 20px;
-  margin: 24px 0 12px;
+  font-size: var(--type-subhead);
+  line-height: 1.2;
+  margin: 16px 0 8px;               /* 12 pt before, 6 pt after (export SPACE) */
 }
+
+/* Body text keeps a readable line length: 9 of the 12 columns at 18 pt
+   (8 at 16 pt), the width the PowerPoint export gives it. Tables, pictures
+   and column blocks use the full width. */
+section > p,
+section > ul,
+section > ol,
+section > h3,
+section > blockquote { max-width: var(--text-w); }
+section > p { margin: 0 0 16px; }   /* 12 pt after a paragraph */
 
 h4, h5, h6 {
   color: var(--text-dark);
@@ -184,8 +220,8 @@ ul, ol {
 }
 
 li {
-  margin-bottom: 0.4em;
-  line-height: 1.5;
+  margin-bottom: 10.6667px;         /* 8 pt between bullets (export SPACE) */
+  line-height: 1.3;
 }
 
 ul > li::marker {
@@ -243,11 +279,14 @@ pre code {
    hairline rows, no fills or zebra (the design's clean treatment). */
 /* Tables — clean: green header text + 2px underline, hairline rows, no box.
    !important is needed to beat Marp's imported `default` theme borders. */
+/* Each row takes at least one grid row; the first column starts on the
+   margin (no left padding), as in the PowerPoint export. */
 section table {
   border-collapse: collapse;
   width: 100%;
-  margin: 0.8em 0;
-  font-size: 18px;
+  margin: 0 0 16px;
+  font-size: var(--type-small);
+  line-height: 1.25;
   border: none !important;
 }
 
@@ -256,17 +295,22 @@ section table th {
   font-weight: 600;
   color: var(--fastr-deep-green);
   background: none !important;
-  padding: 10px 14px 8px;
+  padding: 4.8px 14.4px 4.8px 0;
+  height: var(--grid-row);
+  vertical-align: middle;
   border: none !important;
   border-bottom: 2px solid var(--fastr-deep-green) !important;
 }
 
 section table td {
-  padding: 10px 14px;
+  padding: 4.8px 14.4px 4.8px 0;
+  height: var(--grid-row);
   border: none !important;
   border-bottom: 1px solid var(--rule-hairline) !important;
-  vertical-align: top;
+  vertical-align: middle;
 }
+/* Marp's default theme stripes every other row; the grid uses rules only. */
+section table tr { background: none !important; }
 
 /* ========================================
    BLOCKQUOTES
@@ -285,52 +329,59 @@ blockquote {
 /* ========================================
    FOOTER - PAGE NUMBERS
    ======================================== */
-/* Footer — thin rule + "FASTR · country · date", pinned bottom-left.
-   Set per deck via the `footer:` frontmatter. */
+/* Running heads in the margins, sentence case, 10 pt (as in the PowerPoint
+   export). Footer: a hairline a quarter-margin below the grid, then
+   "FASTR · country · date" left and the page number right, centred in the
+   rest of the bottom margin band. Set per deck via `footer:`. */
 footer {
   position: absolute;
-  left: 72px; right: 72px; bottom: 26px;
-  margin: 0; padding-top: 12px;
-  border-top: 1px solid var(--rule-hairline);
-  color: var(--ink-3);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  left: var(--grid-m); right: var(--grid-m);
+  top: 673.2px; height: 46.8px;
+  margin: 0; padding: 0;
+  display: flex; align-items: center;
+  border-top: 0.75pt solid var(--fastr-light-blue);
+  color: var(--ink-2);
+  font-size: var(--type-chrome);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
   text-align: left;
 }
 
-/* Page number — bottom-right, sitting at the end of the footer rule. */
+/* Page number — bottom-right, on the footer line. */
 section::after {
   position: absolute;
-  right: 72px; bottom: 26px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--ink-3);
+  right: var(--grid-m); bottom: 0; top: auto;
+  height: 46.8px; line-height: 46.8px;
+  padding: 0;
+  font-size: var(--type-chrome);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-2);
 }
 
 /* ========================================
    HEADER - CUSTOM POSITIONING
    ======================================== */
-/* Chrome row across the top: kicker (topic, left, with a lime dash) and
-   locator (Day x/y · Session n, right). Both live in the Marp `header`,
-   injected per session by the deck builder as two spans. */
+/* Top margin band: topic (kicker) left, Day x/y · Session n (locator)
+   right. Both live in the Marp `header`, injected per session by the deck
+   builder as two spans. */
 header {
   position: absolute;
-  top: 30px; left: 72px; right: 72px;
+  top: 0; left: var(--grid-m); right: var(--grid-m);
+  height: var(--grid-m);
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin: 0; padding: 0; border: none;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--type-chrome);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
 }
-header .kick { color: var(--fastr-deep-green); }
-header .loc { color: var(--ink-3); }
-header .loc b { color: var(--fastr-deep-green); font-weight: 700; }
+header .kick { color: var(--fastr-dark-green); }
+header .loc { color: var(--ink-2); }
+header .loc b { color: inherit; font-weight: 400; }
 
 /* Covers and breaks carry their own layout, so they don't get the content
    chrome — no module kicker, no footer line, no page number. */
@@ -430,6 +481,24 @@ img {
   box-shadow: none;
 }
 
+/* A picture on its own line fills the body space left under the text:
+   as wide as the 12 columns allow and as tall as the rows left, keeping its
+   shape, aligned to the first column. Pictures with a hand-set size (h:/w:,
+   set inline by Marp) keep that size; icons keep theirs. */
+section > p:has(> img:only-child:not([src*="/icons/"]):not([style*="height"]):not([style*="width"])) {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: none;
+  margin: 0 0 16px;
+}
+section > p > img:only-child:not([src*="/icons/"]):not([style*="height"]):not([style*="width"]) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
+}
+
 /* Inline icons - no shadow/border */
 img.icon {
   box-shadow: none;
@@ -494,7 +563,7 @@ img.icon {
 /* Two column layout */
 .columns, .columns-text-left, .columns-image-right {
   display: grid;
-  column-gap: 48px;           /* 6 spacing units */
+  column-gap: var(--grid-cg);  /* the grid's column gap */
   align-items: stretch;
   /* The block takes the height left under the title, so a picture can fill
      its column. Text-only blocks keep their natural height (below). */
@@ -503,8 +572,9 @@ img.icon {
   grid-template-rows: minmax(0, 1fr);
 }
 .columns             { grid-template-columns: 1fr 1fr; }
-.columns-text-left   { grid-template-columns: 7fr 5fr; }   /* text 7 of 12 columns */
-.columns-image-right { grid-template-columns: 5fr 7fr; }   /* picture 7 of 12 columns */
+/* Exactly 7 and 5 grid columns: 7 columns plus their 6 inner gaps. */
+.columns-text-left   { grid-template-columns: calc(7 * var(--grid-cw) + 6 * var(--grid-cg)) 1fr; }
+.columns-image-right { grid-template-columns: calc(5 * var(--grid-cw) + 4 * var(--grid-cg)) 1fr; }
 
 .columns:not(:has(img)),
 .columns-text-left:not(:has(img)),
@@ -547,7 +617,7 @@ img.icon {
 .columns-3 {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 1.5em;
+  gap: var(--grid-cg);
   align-items: center;
 }
 
@@ -661,8 +731,8 @@ section.bg-purple ul > li::marker { color: var(--fastr-lime); }
 /* Use: <!-- _class: agenda --> */
 
 section.agenda {
-  font-size: 16px;
-  padding: 60px 80px !important;
+  font-size: 18.6667px;              /* 14 pt: the floor for projected text */
+  padding: var(--grid-m) !important;
   overflow: visible;
   display: block !important;
   flex-direction: unset !important;
@@ -672,9 +742,12 @@ section.agenda * {
   flex: none !important;
 }
 
+/* Same title as every content slide; the table below stays small so a
+   full day fits. */
 section.agenda h1 {
-  font-size: 1.6em;
-  margin-bottom: 0.3em;
+  font-size: var(--type-title);
+  line-height: var(--grid-row);
+  margin-bottom: 0;
   margin-left: 0;
   margin-right: 0;
   width: 100%;
@@ -695,7 +768,8 @@ section.agenda > table {
   max-width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
-  font-size: 0.8em;
+  font-size: 1em;
+  line-height: 1.2;
   table-layout: fixed;
   border-collapse: collapse;
   box-sizing: border-box;
@@ -724,7 +798,7 @@ section.agenda > p:first-of-type {
 
 section.agenda th,
 section.agenda td {
-  padding: 0.2em 0.5em;
+  padding: 3px 14.4px 3px 0;
   font-size: 1em;
 }
 
@@ -747,7 +821,7 @@ section.title-cover {
   justify-content: center;
   align-items: flex-start;
   text-align: left;
-  padding: 60px 80px;
+  padding: var(--grid-m);
 }
 
 section.title-cover h1 {
@@ -786,7 +860,7 @@ section.section-cover {
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 60px 100px;
+  padding: var(--grid-m);
 }
 
 section.section-cover h1 {
@@ -805,30 +879,26 @@ section.section-cover p {
 /* ========================================
    COMPACT SLIDE - FOR DENSE CONTENT
    ======================================== */
-/* Use: <!-- _class: compact --> */
+/* Use: <!-- _class: compact --> (deckBuilder adds it to slides listed in
+   tools/overflow_map.json). The PowerPoint export's second type step: body
+   16 pt, tables 14 pt, subheads 22 pt, at 8 columns. Same grid, same title,
+   same margins: only the text gets one step smaller. */
 
 section.compact {
-  font-size: 16px;
-  line-height: 1.35;
-  padding: 84px 50px 36px;  /* keep top clearance for the kicker; reclaim space via font + sides/bottom */
+  font-size: var(--type-small);
 }
-
-section.compact h2 {
-  margin-bottom: 0.4em;
-}
-
-section.compact h3 {
-  font-size: 1.2em;
-  margin-bottom: 0.2em;
-}
-
-section.compact li {
-  margin-bottom: 0.15em;
-}
-
-section.compact p {
-  margin: 0.3em 0;
-}
+section.compact > p,
+section.compact > ul,
+section.compact > ol,
+section.compact > h3,
+section.compact > blockquote { max-width: var(--text-w-small); }
+section.compact h3 { font-size: 29.3333px; }
+section.compact table { font-size: 18.6667px; }
+/* Denser tables (16 pt slides, agenda, dense-table) keep natural row
+   heights instead of one grid row per table row. */
+section.compact th, section.compact td,
+section.agenda th, section.agenda td,
+section.dense-table th, section.dense-table td { height: auto; }
 
 /* ========================================
    CENTERED SLIDE - FOR SIMPLE CENTERED CONTENT
@@ -858,17 +928,14 @@ section.centered img {
 /* Layout: image left (60%), interpretation right (40%) */
 
 section.output {
-  padding: 30px 50px;
+  padding: var(--grid-m);
 }
 
-section.output h2 {
-  margin-bottom: 0.3em;
-}
-
+/* Picture in 7 columns, interpretation in 5. */
 .output-layout {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 1.4em;
+  grid-template-columns: calc(7 * var(--grid-cw) + 6 * var(--grid-cg)) 1fr;
+  gap: var(--grid-cg);
   align-items: flex-start;
 }
 
@@ -881,8 +948,8 @@ section.output h2 {
 }
 
 .output-layout .output-text {
-  font-size: 0.82em;
-  line-height: 1.5;
+  font-size: var(--type-small);
+  line-height: 1.3;
 }
 
 /* ========================================
@@ -892,7 +959,7 @@ section.output h2 {
 /* For content like HMIS vs HFA, or comparison slides */
 
 section.two-panel {
-  padding: 40px 60px;
+  padding: var(--grid-m);
 }
 
 section.two-panel h2 {
@@ -901,8 +968,7 @@ section.two-panel h2 {
 
 .panel-layout {
   display: flex;
-  gap: 2em;
-  font-size: 0.88em;
+  gap: var(--grid-cg);
 }
 
 .panel-layout > div {
@@ -917,7 +983,7 @@ section.two-panel h2 {
 
 section.dense-table {
   font-size: 16px;
-  padding: 40px 50px;
+  padding: var(--grid-m);
 }
 
 section.dense-table h2 {
@@ -949,7 +1015,7 @@ section.dense-table td {
 /* For concept slides with generous whitespace */
 
 section.spacious {
-  padding: 60px 100px;
+  padding: var(--grid-m);
 }
 
 section.spacious li {

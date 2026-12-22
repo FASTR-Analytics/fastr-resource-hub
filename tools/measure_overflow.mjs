@@ -37,6 +37,7 @@ if (!themeName) { console.error(`No "@theme <name>" declared in ${themeCss}`); p
 const LANGS = [
   { lang: 'en', dir: path.join(REPO_ROOT, 'core_content') },
   { lang: 'fr', dir: path.join(REPO_ROOT, 'core_content_fr') },
+  { lang: 'pt', dir: path.join(REPO_ROOT, 'core_content_pt') },
 ]
 
 // Mirror deckBuilder: strip per-file frontmatter, then trim.
@@ -91,19 +92,22 @@ for (const { lang, dir } of LANGS) {
   }
 }
 
-const pwMod = await import('/tmp/node_modules/playwright/index.js').catch(() => import('playwright'))
-const chromium = pwMod.chromium || pwMod.default?.chromium
-const browser = await chromium.launch()
+// Puppeteer from web-app/node_modules (its ESM build).
+const { pathToFileURL } = await import('node:url')
+const puppeteer = (await import(pathToFileURL(requireWeb.resolve('puppeteer').replace('/lib/cjs/', '/lib/esm/')).href)).default
+const browser = await puppeteer.launch()
 
 /** Render a deck of the given bodies and return per-section overflow (px). */
 async function measure(bodies) {
   const { html, css } = newMarp().render(wrap(bodies.join('\n\n---\n\n')))
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
+  const page = await browser.newPage()
+  await page.setViewport({ width: 1280, height: 720 })
   await page.setContent(
     `<!doctype html><html><head><style>${css}</style></head><body>${html}</body></html>`,
-    { waitUntil: 'networkidle' }
+    { waitUntil: 'networkidle0', timeout: 120000 }
   )
-  await page.waitForTimeout(150)
+  await page.evaluate(() => document.fonts.ready)
+  await new Promise(r => setTimeout(r, 150))
   const over = await page.$$eval('svg[data-marpit-svg] foreignObject > section', (secs) =>
     secs.map((s) => Math.round(s.scrollHeight - s.clientHeight))
   )
