@@ -1,7 +1,5 @@
 # Data extraction
 
-> **Note:** This chapter draws on existing FASTR presentation materials and may be revised.
-
 ## Overview
 
 This chapter explains why FASTR extracts routine service delivery data from DHIS2, what the extracted data must look like, and how to extract them for the FASTR analysis.
@@ -131,16 +129,6 @@ For routine updates (for example, every quarter):
 - Start from the existing FASTR database and extract the most recent months not yet included (usually a **three-month period**)
 - Extract the **three months before that** again, to capture late reports and corrections to recent data
 - If you suspect large corrections to older data, extract a longer past period again
-
-### Tools for data extraction
-
-*Full documentation to be developed.*
-
-This section will cover:
-- DHIS2 data export options
-- Extraction through the DHIS2 API (application programming interface)
-- Data transformation requirements
-- Quality checks on extracted data
 
 ## Importing data into the FASTR platform
 

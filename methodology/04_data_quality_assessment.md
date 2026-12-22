@@ -1672,7 +1672,7 @@ Indicator completeness checks whether facilities that should report an indicator
 
 Higher and stable completeness improves data reliability.
 
-<div style="background: #E8F4F3; border-left: 4px solid #1A8A8A; padding: 0.5em 1em; font-size: 0.75em; margin-top: 0.5em;">
+<div class="highlight">
 
 **Notes on completeness:**
 

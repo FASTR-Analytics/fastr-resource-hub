@@ -1,5 +1,5 @@
 <!-- AUTO-TRANSLATED from 06a_service_utilization.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 # Análise da utilização dos serviços
 

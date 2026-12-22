@@ -1,5 +1,5 @@
 <!-- AUTO-TRANSLATED from disclaimer.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 # Isenção de responsabilidade e direitos de autor
 

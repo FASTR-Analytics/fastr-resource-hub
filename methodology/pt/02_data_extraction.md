@@ -1,9 +1,7 @@
 <!-- AUTO-TRANSLATED from 02_data_extraction.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 # Extração de dados
-
-**Nota:** Este capítulo baseia-se nos materiais de apresentação existentes da FASTR e pode ser revisto.
 
 ## Visão geral
 
@@ -134,16 +132,6 @@ Para as atualizações regulares (por exemplo, todos os trimestres):
 - Parta da base de dados FASTR existente e extraia os meses mais recentes que ainda não estão incluídos (normalmente um **período de três meses**)
 - Volte a extrair os **três meses anteriores**, para incluir as notificações tardias e as correções dos dados recentes
 - Se suspeitar de correções importantes nos dados mais antigos, volte a extrair um período passado mais longo
-
-### Ferramentas para a extração de dados
-
-*A documentação completa ainda está por redigir.*
-
-Esta secção vai abranger:
-- Opções de exportação de dados do DHIS2
-- Extração através da API do DHIS2 (interface de programação de aplicações)
-- Transformações a aplicar aos dados
-- Verificações de qualidade dos dados extraídos
 
 ## Importar dados para a plataforma FASTR
 

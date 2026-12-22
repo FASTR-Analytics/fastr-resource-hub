@@ -1,5 +1,5 @@
 <!-- AUTO-TRANSLATED from index.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 <div style="text-align: center; margin-bottom: 2em;" markdown>
 

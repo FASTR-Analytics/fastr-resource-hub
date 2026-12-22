@@ -1,5 +1,5 @@
 <!-- AUTO-TRANSLATED from 04_data_quality_assessment.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 # Avaliação da qualidade dos dados (AQD)
 
@@ -1673,7 +1673,7 @@ As unidades sanitárias que deveriam notificar um indicador fazem-no? Olha-se pa
 
 Uma completude mais elevada e estável aumenta a fiabilidade dos dados.
 
-<div style="background: #E8F4F3; border-left: 4px solid #1A8A8A; padding: 0.5em 1em; font-size: 0.75em; margin-top: 0.5em;">
+<div class="highlight">
 
 **Notas sobre a completude:**
 

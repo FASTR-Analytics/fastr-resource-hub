@@ -1,5 +1,5 @@
 <!-- AUTO-TRANSLATED from 08_survey_hfa.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 # Enquête téléphonique auprès des formations sanitaires (FOSA)
 

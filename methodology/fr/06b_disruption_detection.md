@@ -1,5 +1,5 @@
 <!-- AUTO-TRANSLATED from 06b_disruption_detection.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 # Détection des perturbations
 

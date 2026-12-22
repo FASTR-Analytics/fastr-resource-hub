@@ -1,5 +1,5 @@
 <!-- AUTO-TRANSLATED from README.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 # methodology/
 

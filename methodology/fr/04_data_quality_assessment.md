@@ -1,5 +1,5 @@
 <!-- AUTO-TRANSLATED from 04_data_quality_assessment.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 # Évaluation de la qualité des données (AQD)
 

@@ -1,5 +1,5 @@
 <!-- AUTO-TRANSLATED from 01_identify_questions_indicators.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 # Identificar questões e indicadores
 

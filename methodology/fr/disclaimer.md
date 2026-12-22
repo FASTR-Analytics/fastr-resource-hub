@@ -1,5 +1,5 @@
 <!-- AUTO-TRANSLATED from disclaimer.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 # Clause de non-responsabilité et droits d'auteur
 

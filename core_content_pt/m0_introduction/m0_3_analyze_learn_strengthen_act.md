@@ -14,7 +14,7 @@ O FASTR catalisa ciclos contínuos de análise, aprendizagem, fortalecimento do 
 </div>
 <div>
 
-![Abordagem analítica de ciclo rápido do FASTR w:560](../../resources/diagrams/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
+![Abordagem analítica de ciclo rápido do FASTR w:560](../../resources/diagrams_pt/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
 
 </div>
 </div>

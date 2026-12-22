@@ -1,5 +1,5 @@
 <!-- AUTO-TRANSLATED from 06c_coverage_estimates.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 # Estimations de couverture
 

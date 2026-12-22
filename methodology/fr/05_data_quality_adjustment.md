@@ -1,5 +1,5 @@
 <!-- AUTO-TRANSLATED from 05_data_quality_adjustment.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 # Ajustement de la qualité des données
 
