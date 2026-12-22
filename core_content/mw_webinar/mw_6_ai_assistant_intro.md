@@ -15,7 +15,7 @@ paginate: true
 **What it does NOT do:**
 - Make decisions for you
 - Replace your expertise
-- Access data outside your project
+- See data you are not allowed to see
 - Search the internet
 
 The AI is an **accelerator** — you stay in control.

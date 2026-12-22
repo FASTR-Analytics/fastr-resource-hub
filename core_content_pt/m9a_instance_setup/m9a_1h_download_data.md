@@ -25,4 +25,4 @@ Uma importação mantém tudo o que teve sucesso; nada é revertido. Poucas falh
 </div>
 </div>
 
-**Depois:** um administrador gera um pacote de resultados para que os projetos usem os novos dados. As importações mudam a instância; os projetos leem pacotes.
+**Depois:** um administrador gera um pacote de resultados e fixa-o, para que os produtos usem os novos dados. As importações mudam a instância; os produtos leem pacotes.

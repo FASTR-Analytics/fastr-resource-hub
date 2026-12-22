@@ -10,6 +10,6 @@ paginate: true
 
 - Rever os módulos de análise disponíveis
 - Verificar os valores dos parâmetros em Predefinições dos módulos e depois assinalar os módulos a correr no assistente de geração
-- Gerar um pacote de resultados e anexá-lo a um projeto
+- Gerar um pacote de resultados e fixá-lo
 
 *Os participantes vão gerar um pacote de resultados a partir dos seus dados importados*

@@ -31,7 +31,6 @@ methodology/
 ├── 06b_disruption_detection.md    #   detection, 06c coverage estimates
 ├── 06c_coverage_estimates.md
 ├── …
-├── 11_user_guide.md               # not published on the site
 ├── disclaimer.md                  # the site keeps its own copy
 ├── index.md                       # not published on the site
 ├── references.bib                 # citations, resolved by the site sync

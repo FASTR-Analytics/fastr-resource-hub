@@ -25,4 +25,4 @@ Une importation garde tout ce qui a réussi ; rien n'est annulé. Quelques éche
 </div>
 </div>
 
-**Ensuite :** un administrateur génère un paquet de résultats pour que les projets utilisent les nouvelles données. Les importations changent l'instance ; les projets lisent des paquets.
+**Ensuite :** un administrateur génère un paquet de résultats et l'épingle, pour que les produits utilisent les nouvelles données. Les importations changent l'instance ; les produits lisent des paquets.

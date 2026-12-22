@@ -25,4 +25,4 @@ An import keeps everything that succeeded; nothing is rolled back. A few failure
 </div>
 </div>
 
-**Then:** an administrator generates a results package so projects can use the new data. Imports change the instance; projects read packages.
+**Then:** an administrator generates a results package and pins it, so products use the new data. Imports change the instance; products read packages.

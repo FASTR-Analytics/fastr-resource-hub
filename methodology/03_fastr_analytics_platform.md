@@ -175,7 +175,7 @@ The platform automatically assesses data completeness and accuracy, generating q
 
 > **User guide**
 >
-> For step-by-step tutorials on using the platform, see the [FASTR user guide](11_user_guide.md).
+> For step-by-step tutorials on using the platform, see the [FASTR user guide](https://fastr-analytics.org/user-guide/).
 
 ---
 

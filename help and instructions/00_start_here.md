@@ -29,7 +29,6 @@ The `methodology/` folder contains the entire **FASTR RMNCAH-N Service Use Monit
 | `06c_coverage_estimates.md` | Coverage estimates |
 | `07_results_communication.md` | Results communication |
 | `08_survey_hfa.md` | Survey & HFA |
-| `11_user_guide.md` | Platform user guide |
 
 The same chapter files exist in `methodology/fr/` (French) and `methodology/pt/` (Portuguese), mirroring the English source. The workshop deck library on top of these chapters is broken down further into smaller modules — see `modules.yaml` at the repo root for the full module registry.
 

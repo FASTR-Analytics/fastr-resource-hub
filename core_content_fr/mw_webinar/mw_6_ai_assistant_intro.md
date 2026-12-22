@@ -15,7 +15,7 @@ paginate: true
 **Ce qu'il ne fait PAS :**
 - Prendre des décisions à votre place
 - Remplacer votre expertise
-- Accéder à des données hors projet
+- Voir des données auxquelles vous n'avez pas accès
 - Chercher sur internet
 
 L'IA est un **accélérateur** — vous gardez le contrôle.

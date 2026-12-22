@@ -30,7 +30,6 @@ methodology/
 ├── 00_introduction.md             # one file per module — slide markers + content
 ├── 01_identify_questions_indicators.md
 ├── …
-├── 11_user_guide.md
 ├── disclaimer.md                  # site-level pages
 ├── index.md
 ├── mkdocs.yml                     # MkDocs site config

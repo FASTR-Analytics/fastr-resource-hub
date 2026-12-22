@@ -17,7 +17,7 @@ paginate: true
 **O que NÃO faz:**
 - Toma decisões por si
 - Substitui a sua experiência
-- Aceder a dados fora do seu projeto
+- Ver dados a que não tem acesso
 - Pesquisar na Internet
 
 A IA é um **acelerador** - o utilizador mantém o controlo.

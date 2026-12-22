@@ -27,24 +27,15 @@ Prioritize by frequency of use.
 | ai_accelerator.svg | ✓ | ✓ | mai (AI Assistant) |
 | ai_on_rails.svg | ✓ | ✓ | mai |
 | analytical_pipeline.svg | ✓ | ✓ | m4 |
-| chart_type_guide.svg | ✓ | ✓ | m7 |
 | completeness_illustration.svg | ✓ | ✓ | m4 |
 | consistency_illustration.svg | ✓ | ✓ | m4 |
 | coverage_equation.svg | ✓ | ✓ | m6 |
 | coverage_example_anc4.svg | ✓ | ✓ | m6 |
-| coverage_projection.svg | ✓ | ✓ | m6 |
-| data_triangulation_layers.svg | ✓ | ✓ | m8 |
 | denominator_cascade.svg | ✓ | ✓ | m6 |
 | denominator_cascade_example.svg | ✓ | ✓ | m6 |
-| denominator_comparison.svg | ✓ | ✓ | m6 |
-| disruption_chart_annotated.svg | ✓ | ✓ | m6 |
-| disruptions_framing.svg | ✓ | ✓ | m6 |
 | disruptions_questions.svg | ✓ | ✓ | m6 |
 | district_consistency.svg | ✓ | ✓ | m4 |
 | from_analysis_to_action.svg | ✓ | ✓ | m0 |
-| hfa_indicator_types.svg | ✓ | ✓ | m8 |
-| HMIS_data_flow.svg | ✓ | ✓ | m0 |
-| indicator_directionality.svg | ✓ | ✓ | m6 |
 | learning_exchange_objectives.svg | ✓ | ✓ | workshop |
 | m9c_disaggregate.svg | ✓ | ✓ | m9c |
 | m9c_filter.svg | ✓ | ✓ | m9c |
@@ -58,12 +49,9 @@ Prioritize by frequency of use.
 | mw_8_objectives.svg | ✓ | ✓ | webinar |
 | outlier_impact.svg | ✓ | ✓ | m4 |
 | platform_capabilities.svg | ✓ | ✓ | m3 |
-| platform_roadmap_2026.svg | ✓ | ✓ | m3 |
 | products_folders_scopes.svg | ✓ | ✓ | m3 |
 | projects_within_instance.svg | ✓ | ✓ | (retired from m3; plaidoyer deck) |
-| service_cascade_funnel.svg | ✓ | ✓ | m6 |
 | steps_to_implement_rmncahn_service_chart.svg | ✓ | ✓ | m0 |
-| storytelling_with_data.svg | ✓ | ✓ | m7 |
 | three_spheres_of_influence.svg | ✓ | ✓ | m7 |
 
 ## How to add a PT diagram

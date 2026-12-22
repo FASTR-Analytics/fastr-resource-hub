@@ -178,7 +178,7 @@ A plataforma avalia automaticamente a integridade e a precisão dos dados, geran
 
 > **Guia do utilizador**
 >
-> Para tutoriais passo a passo sobre a utilização da plataforma, consulte o [Guia do utilizador do FASTR](11_user_guide.md).
+> Para tutoriais passo a passo sobre a utilização da plataforma, consulte o [Guia do utilizador do FASTR](https://fastr-analytics.org/user-guide/) (em inglês).
 
 ---
 

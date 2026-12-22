@@ -178,7 +178,7 @@ La plateforme évalue automatiquement l'exhaustivité et l'exactitude des donné
 
 > **Guide de l'utilisateur**
 >
-> Pour des tutoriels étape par étape sur l'utilisation de la plateforme, consultez le [guide de l'utilisateur FASTR](11_user_guide.md).
+> Pour des tutoriels étape par étape sur l'utilisation de la plateforme, consultez le [guide de l'utilisateur FASTR](https://fastr-analytics.org/fr/user-guide/).
 
 ---
 

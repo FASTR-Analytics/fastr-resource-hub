@@ -21,7 +21,7 @@ footer: "FASTR · {{MODULE_NAME}} · Facilitator notes"
 
 - [ ] Platform logged in to the right country instance
 - [ ] Browser window cleared of unrelated tabs
-- [ ] {{Specific preconditions: data loaded, project open, etc.}}
+- [ ] {{Specific preconditions: data loaded, product open, etc.}}
 - [ ] Mic + screen-share working if remote
 
 ## Demo script
