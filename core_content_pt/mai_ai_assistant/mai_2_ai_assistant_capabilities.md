@@ -24,7 +24,7 @@ paginate: true
 
 Todos os cálculos (deteção de anomalias, estimativas de cobertura, pontuações de qualidade dos dados) utilizam fórmulas estatísticas comprovadas - não IA.
 
-A IA interpreta e explica. O utilizador decide e actua.
+A IA interpreta e explica. O utilizador decide e atua.
 
 </div>
 </div>

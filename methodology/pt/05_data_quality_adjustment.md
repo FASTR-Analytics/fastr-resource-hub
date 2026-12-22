@@ -884,7 +884,7 @@ Para apoiar a transparência, o FASTR produz **quatro conjuntos de dados paralel
 - **Não ajustados** - valores originais comunicados
 - **Outliers ajustados** - valores extremos substituídos
 - **Completude ajustada** - valores em falta imputados
-- **Ajustados** - todas as correcções aplicadas
+- **Ajustados** - todas as correções aplicadas
 
 Os próximos slides apresentam cada ajuste e seu resultado.
 <!-- /SLIDE -->
@@ -1080,7 +1080,7 @@ Para apoiar a transparência, o FASTR produz **quatro conjuntos de dados paralel
 - **Não ajustados** - valores originais comunicados
 - **Outliers ajustados** - valores extremos substituídos
 - **Completude ajustada** - valores em falta imputados
-- **Ajustados** - todas as correcções aplicadas
+- **Ajustados** - todas as correções aplicadas
 
 Os próximos slides apresentam cada ajuste e seu resultado.
 <!-- /SLIDE -->

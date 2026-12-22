@@ -22,7 +22,7 @@ paginate: true
 A análise dos dados do HMIS do país permite:
 1. Identificar e corrigir problemas de qualidade dos dados
 2. Quantificar as alterações nos volumes de serviços prioritários
-3. Comparar as tendências da cobertura dos serviços com os objectivos nacionais
+3. Comparar as tendências da cobertura dos serviços com os objetivos nacionais
 4. Gerar análises trimestrais para a gestão adaptativa
 Os países acrescentam indicadores adaptados ao seu contexto e às suas prioridades nacionais.
 -->

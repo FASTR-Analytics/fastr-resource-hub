@@ -19,7 +19,7 @@ As cinco etapas para editar um slide no FASTR. Você abre o editor, adiciona um 
 
 **O que deve ser observado**
 - A mudança do cursor no divisor de redimensionamento
-- Que correcções pertencem ao editor ou ao separador Visualizações
+- Que correções pertencem ao editor ou ao separador Visualizações
 - Como o gráfico e o texto fluem novamente após um redimensionamento
 
 </div>

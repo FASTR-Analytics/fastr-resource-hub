@@ -15,7 +15,7 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Carte de chaleur montrant le score AQD moyen par mois-établissement, par région et par période.
+**Ce que vous voyez :** Carte de chaleur montrant le score AQD moyen par formation sanitaire-mois, par région et par période.
 
 **Score :** Moyenne entre le score complétude-aberrants et le score de cohérence. Varie de 0 % à 100 %.
 

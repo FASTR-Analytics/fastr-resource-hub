@@ -13,9 +13,9 @@ Responde à primeira pergunta que um programa coloca aos seus dados de rotina: h
 
 ### Fundamento analítico
 
-As contagens mensais brutas são difíceis de interpretar diretamente. Os volumes aumentam e diminuem com a estação do ano, uma unidade de saúde que deixa de reportar faz baixar o total e um único registo errado pode duplicar o número de um distrito num mês. O módulo Utilização dos serviços parte, portanto, dos dados ajustados produzidos pelo módulo Ajustes da qualidade dos dados, soma as contagens por área e por período e apresenta-as em algumas vistas padrão fáceis de comparar.
+As contagens mensais brutas são difíceis de interpretar diretamente. Os volumes aumentam e diminuem com a estação do ano, uma unidade sanitária que deixa de reportar faz baixar o total e um único registo errado pode duplicar o número de um distrito num mês. O módulo Utilização dos serviços parte, portanto, dos dados ajustados produzidos pelo módulo Ajustes da qualidade dos dados, soma as contagens por área e por período e apresenta-as em algumas vistas padrão fáceis de comparar.
 
-A análise é descritiva: mostra o que foi registado, não porquê. Para a interpretar bem, é preciso saber que sentido é favorável para cada indicador. Mais partos nas unidades de saúde é uma boa notícia; mais natimortos, não.
+A análise é descritiva: mostra o que foi registado, não porquê. Para a interpretar bem, é preciso saber que sentido é favorável para cada indicador. Mais partos nas unidades sanitárias é uma boa notícia; mais natimortos, não.
 
 ### Pontos-chave
 
@@ -31,9 +31,9 @@ A análise é descritiva: mostra o que foi registado, não porquê. Para a inter
 
 ### Visão geral das etapas analíticas
 
-1. **Partir dos dados ajustados.** O módulo Ajustes da qualidade dos dados produz contagens mensais por unidade de saúde e por indicador em quatro versões: não ajustadas, ajustadas para valores atípicos, ajustadas para a completude e ajustadas para ambos. O módulo Utilização dos serviços usa uma delas, escolhida em **Predefinições dos módulos** antes de gerar um pacote de resultados. Por predefinição, é a contagem ajustada para valores atípicos.
+1. **Partir dos dados ajustados.** O módulo Ajustes da qualidade dos dados produz contagens mensais por unidade sanitária e por indicador em quatro versões: não ajustadas, ajustadas para valores atípicos, ajustadas para a completude e ajustadas para ambos. O módulo Utilização dos serviços usa uma delas, escolhida em **Predefinições dos módulos** antes de gerar um pacote de resultados. Por predefinição, é a contagem ajustada para valores atípicos.
 
-2. **Somar por área.** As contagens das unidades de saúde são somadas por área administrativa da instância, mês a mês. Os gráficos podem depois mostrar qualquer nível de área e qualquer período (mês, trimestre ou ano).
+2. **Somar por área.** As contagens das unidades sanitárias são somadas por área administrativa da instância, mês a mês. Os gráficos podem depois mostrar qualquer nível de área e qualquer período (mês, trimestre ou ano).
 
 3. **Calcular os indicadores calculados.** Para os indicadores definidos por uma fórmula, por exemplo uma proporção de partos ou uma taxa por população, o módulo prepara as partes da fórmula (numerador, denominador, população). Quando um gráfico é desenhado, as partes são somadas para a área e o período mostrados e a fórmula é aplicada uma única vez.
 
@@ -45,7 +45,7 @@ A análise é descritiva: mostra o que foi registado, não porquê. Para a inter
 
 **Que contagem utilizar**
 
-A contagem ajustada para valores atípicos é a predefinição e a escolha habitual para relatórios. As contagens ajustadas para a completude estimam qual teria sido o volume se todas as unidades de saúde tivessem reportado; são úteis para o planeamento, mas devem ser apresentadas como estimativas. A escolha é feita uma vez em **Predefinições dos módulos** e aplica-se a todos os pacotes de resultados gerados a seguir; cada pacote mantém a definição com que foi produzido. O módulo Ajustes da qualidade dos dados mostra quanto cada ajuste altera os volumes.
+A contagem ajustada para valores atípicos é a predefinição e a escolha habitual para relatórios. As contagens ajustadas para a completude estimam qual teria sido o volume se todas as unidades sanitárias tivessem reportado; são úteis para o planeamento, mas devem ser apresentadas como estimativas. A escolha é feita uma vez em **Predefinições dos módulos** e aplica-se a todos os pacotes de resultados gerados a seguir; cada pacote mantém a definição com que foi produzido. O módulo Ajustes da qualidade dos dados mostra quanto cada ajuste altera os volumes.
 
 **Nível geográfico**
 
@@ -98,7 +98,7 @@ O mesmo gráfico anual, com uma coluna por região, para comparar regiões lado 
 
 | Entrada | Origem |
 |-------|--------|
-| Contagens ajustadas | Módulo Ajustes da qualidade dos dados, uma linha por unidade de saúde, mês e indicador |
+| Contagens ajustadas | Módulo Ajustes da qualidade dos dados, uma linha por unidade sanitária, mês e indicador |
 | Contagem utilizada | **Predefinições dos módulos** › Utilização dos serviços › Variável de contagem a utilizar: não ajustada, ajustada para valores atípicos (predefinição), ajustada para a completude, ou ajustada para ambos |
 | Fórmulas dos indicadores | Página **Indicadores**: o tipo de cada indicador (Carregado, Elemento DHIS2, Soma, Calculado) e, para os indicadores calculados, a sua fórmula |
 | População | Valores de população da instância, usados apenas quando uma fórmula inclui uma população |

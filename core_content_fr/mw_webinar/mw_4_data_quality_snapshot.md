@@ -10,7 +10,7 @@ Avant d'analyser les données, nous vérifions **trois dimensions** :
 
 | Dimension | Question | Comment |
 |---|---|---|
-| **Complétude** | Les établissements rapportent-ils ? | Taux de rapportage par période |
+| **Complétude** | Les formations sanitaires rapportent-elles ? | Taux de rapportage par période |
 | **Valeurs aberrantes** | Des valeurs extrêmes ? | Seuils statistiques |
 | **Cohérence** | Les chiffres concordent-ils ? | Vérifications croisées |
 

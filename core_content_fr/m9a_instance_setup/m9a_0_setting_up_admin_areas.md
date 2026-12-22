@@ -9,7 +9,7 @@ paginate: true
 **Dans cette session pratique, nous allons configurer :**
 
 - Les zones administratives (régions, districts)
-- La structure des établissements
+- La structure des formations sanitaires
 - Les définitions des indicateurs
 
 *Les participants travailleront directement dans la plateforme*

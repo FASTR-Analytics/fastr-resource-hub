@@ -19,7 +19,7 @@ paginate: true
 
 **Formule :** Valeurs aberrantes % = (valeurs signalées / total des valeurs) × 100
 
-**Interprétation :** Des taux élevés peuvent indiquer des erreurs de saisie ou des événements légitimes comme des campagnes. Examinez les registres des établissements pour distinguer les deux.
+**Interprétation :** Des taux élevés peuvent indiquer des erreurs de saisie ou des événements légitimes comme des campagnes. Examinez les registres des formations sanitaires pour distinguer les deux.
 
 </div>
 </div>

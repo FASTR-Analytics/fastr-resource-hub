@@ -11,7 +11,7 @@ Chaque pays dispose de sa propre **instance** de la plateforme d'analyse FASTR.
 Une instance contient :
 
 - Tous les utilisateurs enregistrés et leurs comptes
-- La structure administrative partagée (régions, districts, établissements)
+- La structure administrative partagée (régions, districts, formations sanitaires)
 - Les définitions des indicateurs, les sources de données et les paquets de résultats calculés à partir d'elles
 - Les portées, et chaque produit créé par l'équipe
 

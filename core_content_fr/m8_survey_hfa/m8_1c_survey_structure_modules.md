@@ -17,7 +17,7 @@ paginate: true
 - Chocs et résilience *(chaque trimestre)*
 - Intrants médicaux *(chaque trimestre)*
 - Infrastructures *(interruptions clés chaque trimestre ; complet une fois par an)*
-- Caractéristiques de l'établissement
+- Caractéristiques de la formation sanitaire
 - Disponibilité des services
 - Financement
 - Engagement communautaire
@@ -34,7 +34,7 @@ paginate: true
 ### Ce que l'outil apporte
 
 - Aperçu actualisé des soins primaires
-- Capacité opérationnelle des FOSA
+- Capacité opérationnelle des formations sanitaires
 - Principales lacunes des services
 - Effet des chocs ou réformes sur les services
 - Plus fréquent et utile aux décideurs que les enquêtes classiques

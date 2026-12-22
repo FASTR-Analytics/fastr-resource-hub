@@ -3,157 +3,159 @@
 
 # Extração de dados
 
-**Nota:** O conteúdo desta secção baseia-se nos materiais de apresentação da FASTR e está sujeito a revisão.
+**Nota:** Este capítulo baseia-se nos materiais de apresentação existentes da FASTR e pode ser revisto.
 
 ## Visão geral
 
-Esta secção descreve a fundamentação, os requisitos e as práticas recomendadas para a extração de dados de prestação de serviços de rotina do DHIS2 para utilização no pipeline analítico FASTR.
+Este capítulo explica porque é que a FASTR extrai do DHIS2 os dados de rotina sobre a prestação de serviços, que forma devem ter os dados extraídos e como extraí-los para a análise FASTR.
 
 ### Porquê extrair dados do DHIS2?
 
-**Ajuste da qualidade dos dados**
+**Ajustamento da qualidade dos dados**
 
-A abordagem FASTR dá prioridade ao ajustamento sistemático da qualidade dos dados para permitir uma utilização mais rigorosa dos dados de rotina do DHIS2 e para gerar estimativas analiticamente robustas e relevantes para as políticas. A metodologia inclui procedimentos padronizados para:
+A abordagem FASTR ajusta de forma sistemática os dados de rotina do DHIS2 para os problemas de qualidade. Assim, os países podem utilizar esses dados com mais confiança e produzir estimativas fiáveis e úteis para as políticas. O método inclui passos padronizados para:
 
-- Identificar e ajustar os valores anómalos
-- Ajustar os relatórios incompletos
-- Aplicar métricas de qualidade de dados consistentes em todos os indicadores e instalações
+- Identificar os valores atípicos e ajustá-los
+- Ajustar para a notificação incompleta
+- Aplicar as mesmas medidas de qualidade dos dados a todos os indicadores e a todas as unidades sanitárias
 
-Estes procedimentos exigem operações de processamento de dados e estatísticas que não podem ser implementadas no ambiente analítico nativo do DHIS2.
+Estes passos exigem processamento de dados e operações estatísticas que as ferramentas de análise próprias do DHIS2 não permitem fazer.
 
-**Complexidade da análise**
+**Uma análise mais avançada**
 
-O FASTR aplica métodos estatísticos que têm em conta a sazonalidade e as lacunas de notificação, e que vão além da análise descritiva de tendências disponível no DHIS2. Enquanto o DHIS2 suporta a visualização de tendências brutas de prestação de serviços, o FASTR permite capacidades analíticas adicionais, incluindo:
+A FASTR utiliza métodos estatísticos que têm em conta a sazonalidade (a subida e a descida normais dos serviços em certas alturas do ano) e as lacunas na notificação. Estes métodos vão além da análise descritiva de tendências disponível no DHIS2. O DHIS2 permite traçar as tendências brutas da prestação de serviços. A FASTR acrescenta:
 
-- Identificação de aumentos ou diminuições estatisticamente significativos nos volumes de serviços
-- Ajuste para limitações de qualidade dos dados
-- Contabilização explícita da variação sazonal esperada
-- Comparação da prestação de serviços em períodos chave, tais como antes e depois de reformas políticas, choques ou interrupções
+- A deteção de aumentos ou diminuições estatisticamente significativos nos volumes de serviços
+- O ajustamento para os problemas de qualidade dos dados
+- A consideração explícita da variação sazonal esperada
+- A comparação da prestação de serviços entre períodos-chave, por exemplo antes e depois de uma reforma política, de um choque ou de uma perturbação
 
-A escolha entre confiar apenas na análise do DHIS2 e aplicar a abordagem FASTR deve ser orientada pelo objetivo analítico pretendido. A FASTR foi concebida para análises que exigem maior rigor estatístico, comparabilidade ao longo do tempo e consistência entre níveis geográficos.
+A escolha entre usar apenas as análises do DHIS2 ou a abordagem FASTR depende do objetivo da análise. A FASTR foi concebida para análises que exigem mais rigor estatístico, resultados comparáveis ao longo do tempo e coerência entre níveis geográficos.
 
 > **Extrair contagens, não percentagens**
 >
-> O pipeline FASTR requer **contagens de serviços brutos** - o número real de eventos relatados por cada instalação a cada mês (por exemplo, *"152 crianças receberam Penta1 nesta instalação em março de 2024"*). Ele **não** aceita porcentagens, proporções, taxas ou números de cobertura pré-calculados.
+> O pipeline FASTR precisa de **contagens brutas de serviços**: o número real de eventos notificados por cada unidade sanitária em cada mês (por exemplo, *"152 crianças receberam Penta1 nesta unidade sanitária em março de 2024"*). **Não** aceita percentagens, proporções, taxas nem valores de cobertura calculados previamente.
 >
-> **Porque é que isto é importante**
+> **Porque é que isto é importante:**
 >
-> - **A deteção de valores atípicos funciona com base na magnitude.** Um estabelecimento que regista 850 consultas CPN1 quando o seu intervalo habitual é de 100-200 é obviamente um valor atípico. O mesmo estabelecimento que comunica *"92% de cobertura "* não nos diz nada - a percentagem é limitada por 100, oculta o volume subjacente e apaga o sinal que utilizamos para assinalar erros de comunicação.
-> - **As contagens podem somar-se entre unidades sanitárias; as percentagens não.** Para obter um total regional ou nacional, a plataforma soma as contagens dos estabelecimentos. A média das percentagens entre estabelecimentos de diferentes dimensões dá uma resposta errada (um hospital com 100 camas e um posto de saúde com 5 camas teriam o mesmo peso).
-> - **O módulo Denominadores de cobertura deriva a população alvo (mulheres grávidas, bebés, etc.) dos dados do HMIS, inquéritos e projecções da ONU. O módulo Estimativas de cobertura calcula então a cobertura como `count ÷ denominator`. Se introduzir uma % de cobertura diretamente, não há contagem a dividir nem comparação a fazer.
-> - **O ajustamento imputa contagens.** Os módulos de avaliação e de ajustes da qualidade dos dados detetam valores anómalos utilizando limiares estatísticos em valores brutos e preenchem os meses em falta com a média dos meses vizinhos. Ambos os métodos são estatisticamente insignificantes em percentagens.
+> - **A deteção de valores atípicos assenta na dimensão dos números.** Uma unidade sanitária que notifica 850 consultas CPN1 quando costuma notificar entre 100 e 200 apresenta claramente um valor atípico. Se a mesma unidade sanitária notificar *"92% de cobertura"*, nada se aprende: uma percentagem não pode passar de 100, esconde o número de consultas que está por trás e apaga o sinal que serve para assinalar erros de notificação.
+> - **As contagens podem somar-se entre unidades sanitárias; as percentagens não.** Para obter um total regional ou nacional, a plataforma soma as contagens das unidades sanitárias. Calcular a média das percentagens de unidades sanitárias de dimensões diferentes dá um resultado errado, porque um hospital com 100 camas e um posto de saúde com 5 camas teriam o mesmo peso.
+> - **A plataforma constrói ela própria o denominador.** O módulo Denominadores de cobertura estima a população-alvo (mulheres grávidas, bebés, etc.) a partir dos dados do HMIS, de inquéritos e de projeções da ONU. O módulo Estimativas de cobertura calcula depois a cobertura como `count ÷ denominator`. Se for introduzida diretamente uma percentagem de cobertura, não há contagem a dividir nem nada a comparar.
+> - **O ajustamento imputa contagens.** Os módulos de avaliação e de ajustamentos da qualidade dos dados detetam valores atípicos com limiares estatísticos aplicados aos valores brutos e preenchem os meses em falta com a média dos meses vizinhos. Nenhum destes métodos faz sentido estatístico com percentagens.
 >
-> **O que extrair:** apenas o numerador - número de serviços prestados, doses administradas, visitas registadas, óbitos registados, etc. A plataforma trata da agregação, do ajustamento e do cálculo da cobertura.
+> **O que extrair:** apenas o numerador, ou seja, o número de serviços prestados, doses administradas, consultas registadas, óbitos registados, etc. A plataforma trata da agregação, do ajustamento e do cálculo da cobertura.
 >
-> **Armadilhas comuns a evitar**
+> **Erros comuns a evitar:**
 >
-> - Os *"elementos de dados "* do DHIS2 que armazenam diretamente a % de cobertura (por exemplo, `ANC1 coverage rate`) - extrair antes a contagem subjacente (por exemplo, `ANC1 visits — first contact`).
-> - Indicadores pré-agregados por mês ou trimestre a nível distrital - extrair em vez disso as linhas do mês da instalação.
-> - Indicadores computados como *"% de crianças totalmente imunizadas "* - introduzir os componentes subjacentes separadamente (BCG, Penta1, Sarampo1, etc.).
+> - *"Elementos de dados"* do DHIS2 que guardam diretamente uma percentagem de cobertura (por exemplo, `ANC1 coverage rate`): extrair antes a contagem que está por trás (por exemplo, `ANC1 visits — first contact`)
+> - Indicadores já totalizados por mês ou trimestre ao nível do distrito: extrair antes uma linha por unidade sanitária e por mês
+> - Indicadores calculados como *"% de crianças totalmente vacinadas"*: introduzir antes os componentes em separado (BCG, Penta1, Sarampo1, etc.)
 
-### Que formato e granularidade são necessários?
+### Que formato e que nível de pormenor são necessários?
 
-Os dados devem ser extraídos para cada **indicador de interesse**, a **nível de estabelecimento**, e a um passo de tempo **mensal** para o **período de análise**.
+Extraia os dados para cada **indicador de interesse**, ao **nível da unidade sanitária**, **mês a mês**, para todo o **período de análise**.
 
-- Os dados devem ser armazenados em **formato longo**, com uma linha por observação
-- Os dados devem ser guardados em formato **.csv**
-- Os dados podem ser armazenados num único ficheiro ou divididos em vários ficheiros, que podem ser combinados durante o carregamento para a plataforma de análise
+- Guarde os dados em **formato longo**, com uma linha por observação (um indicador, uma unidade sanitária, um mês)
+- Guarde os dados em formato **.csv**
+- Os dados podem estar num único ficheiro ou divididos em vários ficheiros; os ficheiros podem ser combinados quando são carregados na plataforma de análise
 
-**Porquê dados mensais ao nível do estabelecimento?**
+**Porquê dados mensais por unidade sanitária?**
 
-A utilização dos dados mais pormenorizados disponíveis permite uma avaliação mais precisa dos padrões de comunicação e dos problemas de qualidade dos dados. Os dados mensais a nível dos estabelecimentos permitem um ajuste robusto da exaustividade dos relatórios, a identificação de anomalias específicas dos estabelecimentos e a estimativa das tendências ao longo do tempo, tendo em conta as variações sazonais. Este nível de granularidade apoia a plena aplicação da metodologia FASTR.
+Os dados mais pormenorizados dão a visão mais precisa dos padrões de notificação e dos problemas de qualidade dos dados. Os dados mensais por unidade sanitária permitem ajustar de forma fiável para a notificação incompleta, identificar problemas próprios de uma unidade sanitária e estimar as tendências ao longo do tempo, tendo em conta a variação sazonal. Este nível de pormenor é necessário para aplicar todo o método FASTR.
 
 ### Variáveis-chave
 
-O conjunto de dados extraído deve incluir o seguinte conjunto mínimo de variáveis:
+O conjunto de dados extraído deve incluir pelo menos as seguintes variáveis:
 
 | Elemento | Descrição |
 |--------|-------------|
 | Unidades orgânicas | Identificador da unidade organizacional |
-| Período | Período de tempo da observação
-| Nome do indicador | Nome do indicador | Total / contagem
-| Total / contagem | Valor agregado do indicador
+| Período | Período de tempo da observação |
+| Nome do indicador | Nome do indicador |
+| Total / contagem | Valor agregado do indicador |
 
 **Termos da unidade organizacional**
+
+Uma unidade organizacional ("org unit") é qualquer lugar da hierarquia do DHIS2, desde o país até à unidade sanitária.
 
 | Termo | Descrição |
 |------|-------------|
 | `orgunitlevel1` | Nível administrativo mais elevado (por exemplo, país) |
 | `orgunitlevel2` | Nível administrativo intermédio (por exemplo, estado ou província) |
 | `orgunitlevel3` | Distrito ou equivalente |
-| `orgunitlevel4` | Subdistrito ou unidade de saúde |
-| `orgunitlevel5` | Unidade ou departamento dentro de uma unidade de saúde |
-| `organisationunitid` | Identificador único DHIS2 para a unidade organizacional |
+| `orgunitlevel4` | Subdistrito ou unidade sanitária |
+| `orgunitlevel5` | Unidade ou departamento dentro de uma unidade sanitária |
+| `organisationunitid` | Identificador único DHIS2 da unidade organizacional |
 | `organisationunitname` | Nome da unidade organizacional |
-| Código padronizado da unidade organizacional
-| Descrição da unidade organizacional
+| `organisationunitcode` | Código padronizado da unidade organizacional |
+| `organisationunitdescription` | Descrição da unidade organizacional |
 
 **Termos do período**
 
 | Termo | Descrição |
 |------|-------------|
-| `periodid` | Identificador único para o período de referência
-| `periodname` | Etiqueta do período legível por humanos (por exemplo, janeiro de 2024, Q1 2024) |
-| `periodcode` | Código de período padronizado (por exemplo, 202401)
-| Descrição, incluindo as datas de início e fim do período
+| `periodid` | Identificador único do período de referência |
+| `periodname` | Designação legível do período (por exemplo, janeiro de 2024, Q1 2024) |
+| `periodcode` | Código padronizado do período (por exemplo, 202401) |
+| `perioddescription` | Descrição com as datas de início e de fim do período |
 
 **Termos do elemento de dados**
 
 | Termo | Descrição |
 |------|-------------|
-| `dataid` | Identificador único para o elemento de dados |
+| `dataid` | Identificador único do elemento de dados |
 | `dataname` | Nome do elemento de dados |
-| `datacode` | Código normalizado do elemento de dados |
+| `datacode` | Código padronizado do elemento de dados |
 | `datadescription` | Descrição do elemento de dados |
 
 **Outros termos**
 
 | Termo | Descrição |
 |------|-------------|
-| Valor agregado para o elemento de dados por unidade organizacional e período
+| `total` | Valor agregado do elemento de dados por unidade organizacional e período |
 | `date_downloaded` | Data de extração dos dados, para auditoria e controlo de versões |
 
-### Qual a quantidade de dados?
+### Que quantidade de dados?
 
-**Análise inicial do FASTR**
+**Primeira análise FASTR**
 
-Para a implementação inicial, é geralmente recomendado extrair aproximadamente **cinco anos de dados históricos**. A janela de tempo apropriada deve ser determinada com base em:
+Para uma primeira análise, extraia cerca de **cinco anos de dados passados**. Decida o período exato com base:
 
-- Disponibilidade e exaustividade dos dados
-- Consistência das definições dos indicadores ao longo do tempo
-- Caraterísticas do sistema nacional de dados de rotina
+- Na disponibilidade e na completude dos dados
+- Na estabilidade das definições dos indicadores ao longo do tempo
+- No funcionamento do sistema nacional de dados de rotina
 
-Uma série cronológica plurianual melhora a fiabilidade da estimativa das tendências e do ajustamento sazonal.
+Uma série cronológica de vários anos dá estimativas mais fiáveis das tendências e da variação sazonal.
 
-**Atualização de rotina da análise FASTR**
+**Atualizações regulares da análise FASTR**
 
-Para actualizações de rotina (por exemplo, implementação trimestral):
+Para as atualizações regulares (por exemplo, todos os trimestres):
 
-- Começar com a base de dados FASTR existente e extrair os dados dos meses mais recentes ainda não incluídos (normalmente um **período de três meses**)
-- Reextrair os **três meses anteriores** para ter em conta as comunicações tardias ou as revisões dos dados recentes
-- Se houver suspeitas de revisões substanciais dos dados históricos, considerar a re-extração de um período histórico mais longo
+- Parta da base de dados FASTR existente e extraia os meses mais recentes que ainda não estão incluídos (normalmente um **período de três meses**)
+- Volte a extrair os **três meses anteriores**, para incluir as notificações tardias e as correções dos dados recentes
+- Se suspeitar de correções importantes nos dados mais antigos, volte a extrair um período passado mais longo
 
-### Ferramentas para extração de dados
+### Ferramentas para a extração de dados
 
-*Conteúdo completo da documentação a ser desenvolvido.*
+*A documentação completa ainda está por redigir.*
 
-Esta secção irá abranger:
-- Opções de exportação de dados DHIS2
-- Métodos de extração baseados na API
-- Requisitos de transformação de dados
-- Verificações de garantia de qualidade dos dados extraídos
+Esta secção vai abranger:
+- Opções de exportação de dados do DHIS2
+- Extração através da API do DHIS2 (interface de programação de aplicações)
+- Transformações a aplicar aos dados
+- Verificações de qualidade dos dados extraídos
 
 ## Importar dados para a plataforma FASTR
 
-O Data Downloader descrito acima produz ficheiros. Numa instância nacional da plataforma FASTR, os mesmos dados são puxados diretamente do DHIS2 pela própria plataforma, sem ficheiro pelo meio. Têm de existir três coisas, por esta ordem: uma ligação DHIS2 guardada, uma lista de indicadores e uma importação.
+A extração com a aplicação Data Downloader produz ficheiros. Numa instância nacional da plataforma FASTR, é a própria plataforma que obtém os mesmos dados diretamente do DHIS2, sem ficheiro pelo meio. Têm de estar preparadas três coisas, por esta ordem: uma ligação DHIS2 guardada, uma lista de indicadores e uma importação.
 
 ### A ligação DHIS2
 
-Um administrador guarda uma ligação DHIS2 por instância, na página **Dados**, cartão **Ligação DHIS2**: o URL do DHIS2 e as credenciais de um utilizador DHIS2 que pode ler dados e metadados. A ligação fica guardada cifrada e é usada por todas as pesquisas e importações; ninguém volta a escrever credenciais.
+Um administrador guarda uma ligação DHIS2 por instância, na página **Dados**, no cartão **Ligação DHIS2**. A ligação contém o URL do DHIS2 e as credenciais de um utilizador DHIS2 que pode ler dados e metadados. Fica guardada cifrada e é usada em todas as pesquisas e importações; ninguém tem de voltar a escrever as credenciais.
 
 ### A lista de indicadores
 
-Todos os indicadores da instância vivem numa única tabela (**Dados → HMIS → Indicadores**). Cada linha tem um **ID do indicador** (letras minúsculas, dígitos e sublinhados, por exemplo `anc1`), um **rótulo** mostrado nos gráficos e um **tipo**:
+Todos os indicadores da instância estão numa única tabela (**Dados → HMIS → Indicadores**). Cada linha tem um **ID do indicador** (letras minúsculas, dígitos e sublinhados, por exemplo `anc1`), um **rótulo** mostrado nos gráficos e um **tipo**:
 
 | Tipo | O que é | Como recebe dados |
 |------|---------|-------------------|
@@ -162,22 +164,22 @@ Todos os indicadores da instância vivem numa única tabela (**Dados → HMIS �
 | **Soma** | A soma de outros indicadores | Calculado a partir dos seus membros |
 | **Calculado** | Uma fórmula sobre outros indicadores e números de população | Calculado pelo módulo Utilização dos serviços quando um pacote de resultados é gerado |
 
-As linhas marcadas **Especial** são os indicadores que os módulos de análise leem pelo ID (`anc1`, `delivery`, `bcg`, `penta1` e os outros). Preenchem-se com o código DHIS2 certo em vez de serem recriadas.
+As linhas marcadas **Especial** são os indicadores que os módulos de análise leem pelo ID (`anc1`, `delivery`, `bcg`, `penta1` e os outros). Preencha estas linhas com o código DHIS2 certo; não as crie de novo.
 
-Para adicionar elementos DHIS2, clique em **Adicionar do DHIS2**, pesquise no DHIS2 por nome ou ID, clique em **Adicionar** ao lado de cada elemento, depois **Seguinte: nomear indicadores**, dê a cada um um ID e um rótulo, e **Guardar**. Um subgrupo, como uma faixa etária, adiciona-se a partir da linha da combinação de opções de categoria do elemento, não da linha principal.
+Para adicionar elementos DHIS2, clique em **Adicionar do DHIS2** e pesquise no DHIS2 por nome ou ID. Clique em **Adicionar** ao lado de cada elemento e depois em **Seguinte: nomear indicadores**. Dê a cada elemento um ID e um rótulo e clique em **Guardar**. Para adicionar um subgrupo, como uma faixa etária, use a linha da combinação de opções de categoria do elemento, não a linha principal.
 
 ### A importação
 
-**Dados → HMIS → Dados → Importações** tem três separadores, **Atual**, **Futuro** e **Histórico**, e o botão **Nova importação DHIS2**. O assistente tem quatro passos:
+A página **Dados → HMIS → Dados → Importações** tem três separadores, **Atual**, **Futuro** e **Histórico**, e um botão **Nova importação DHIS2**. O assistente de importação tem quatro passos:
 
-1. **Indicadores**: assinale os indicadores a obter. Os indicadores calculados, somas e carregados não são obtidos, porque uma importação DHIS2 não os consegue obter; o assistente avisa.
-2. **Hora**: **Agora**, **Uma vez, a uma hora definida**, ou **Recorrente** (diária, semanal, mensal ou de três em três meses, com hora de início e fuso horário). Uma importação recorrente é o que mantém uma instância atualizada sem que ninguém se lembre de a correr.
-3. **Configuração**: o intervalo de períodos, como ano e mês de início e número de meses.
-4. **Rever e iniciar**: a ligação, os indicadores, a janela e o número de pares (elemento DHIS2, mês) a obter. Este passo também pergunta ao DHIS2 sobre a seleção antes do lançamento e avisa sobre ids que apontam para uma fórmula do DHIS2 em vez de um elemento de dados, e sobre ids que o DHIS2 já não conhece. Clique em **Iniciar a importação**.
+1. **Indicadores**: assinale os indicadores a obter. Uma importação DHIS2 não consegue obter indicadores calculados, somas ou carregados; por isso, ficam de fora, e o assistente avisa.
+2. **Hora**: **Agora**, **Uma vez, a uma hora definida**, ou **Recorrente** (diária, semanal, mensal ou de três em três meses, com hora de início e fuso horário). Uma importação recorrente mantém uma instância atualizada sem que ninguém tenha de se lembrar de a executar.
+3. **Configuração**: o intervalo de períodos, indicado como ano e mês de início e número de meses.
+4. **Rever e iniciar**: a ligação, os indicadores, o período e o número de pares (elemento DHIS2, mês) a obter. Antes do lançamento, este passo também verifica a seleção junto do DHIS2. Avisa sobre ids que apontam para uma fórmula do DHIS2 em vez de um elemento de dados, e sobre ids que o DHIS2 já não reconhece. Clique em **Iniciar a importação**.
 
-A importação corre no servidor. O separador **Atual** mostra o progresso, o **Histórico** regista o resultado, e a importação mantém todos os pares que tiveram sucesso mesmo que alguns tenham falhado. O separador **Registo** da página de dados HMIS lista, por indicador, os meses com dados, a última importação e os meses falhados, e permite repetir só esses.
+A importação corre no servidor. O separador **Atual** mostra o progresso e o **Histórico** regista o resultado. A importação mantém todos os pares que tiveram sucesso, mesmo que alguns tenham falhado. O separador **Registo** da página de dados HMIS lista, por indicador, os meses com dados, a última importação e os meses falhados, e permite repetir apenas esses meses.
 
-Uma importação muda os dados da instância, não o que as visualizações, apresentações e relatórios mostram. Estes produtos leem um pacote de resultados; por isso, depois de uma importação, um administrador gera um novo pacote (**Resultados → Gerar novo pacote de resultados**), abre-o quando estiver **Pronto**, fixa-o e move cada produto para ele. A sequência importar, gerar, fixar é a rotina mensal de uma instância.
+Uma importação muda os dados da instância. Não muda o que as visualizações, apresentações e relatórios mostram, porque estes produtos leem um pacote de resultados. Depois de uma importação, um administrador gera um novo pacote (**Resultados → Gerar novo pacote de resultados**), abre-o quando estiver **Pronto**, fixa-o e move cada produto para ele. Importar, gerar, fixar: é esta a rotina mensal de uma instância.
 
 ---
 
@@ -272,7 +274,7 @@ NOTAS DO APRESENTADOR:
 NOTAS DO APRESENTADOR:
 - Queremos usar os dados mais granulares a que temos acesso para fazer avaliações mais precisas da qualidade e dos ajustes dos dados
 - Também queremos poder analisar as tendências ao longo do tempo, tendo em conta factores como a sazonalidade
-- A utilização de dados mensais a nível dos estabelecimentos permite-nos efetuar uma análise mais sólida
+- A utilização de dados mensais a nível das unidades sanitárias permite-nos efetuar uma análise mais sólida
 -->
 <!-- /SLIDE -->
 
@@ -432,8 +434,8 @@ NOTAS DO APRESENTADOR:
 
 - Ver a lista completa de instalações
 - Filtrar por nível administrativo
-- Pesquisar por nome do estabelecimento
-- Exportar dados do estabelecimento
+- Pesquisar por nome da unidade sanitária
+- Exportar dados da unidade sanitária
 
 </div>
 </div>

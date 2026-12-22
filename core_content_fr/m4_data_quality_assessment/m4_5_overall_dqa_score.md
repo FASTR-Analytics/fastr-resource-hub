@@ -10,10 +10,10 @@ Valeurs aberrantes, complétude et cohérence se combinent en un score AQD globa
 
 **Deux mesures complémentaires :**
 
-- **Score AQD global :** % d'établissements-mois qui passent **tous** les contrôles. 100 % seulement si tous les indicateurs clés sont complets, sans valeurs aberrantes et cohérents
+- **Score AQD global :** % de formations sanitaires-mois qui passent **tous** les contrôles. 100 % seulement si tous les indicateurs clés sont complets, sans valeurs aberrantes et cohérents
 - **Score AQD moyen :** moyenne du score complétude-valeurs aberrantes et du score de cohérence ; montre les progrès partiels
 
-**Qualité adéquate pour un établissement-mois :**
+**Qualité adéquate pour une formation sanitaire-mois :**
 
 - Tous les indicateurs clés sont rapportés
 - Aucune valeur n'est signalée comme aberrante

@@ -23,10 +23,10 @@ paginate: true
 
 <!--
 NOTAS DO APRESENTADOR:
-- A completude dos indicadores mede a medida em que os estabelecimentos que devem comunicar dados sobre os indicadores principais selecionados o fazem de facto
+- A completude dos indicadores mede a medida em que as unidades sanitárias que devem comunicar dados sobre os indicadores principais selecionados o fazem de facto
 - Uma maior completude melhora a fiabilidade dos dados, especialmente quando a completude é estável ao longo do tempo
 - Esta medida é diferente da completude global da comunicação, na medida em que analisa a completude de elementos de dados específicos e não apenas a receção do formulário de comunicação mensal
-- Para a análise FASTR, a completude é definida como A percentagem de estabelecimentos que comunicam dados em cada mês em relação ao número total de estabelecimentos que se espera que comuniquem dados
-- Considera-se que um estabelecimento está a "comunicar" se houver um valor não omisso registado para o indicador e o mês
-- Espera-se que um estabelecimento comunique se tiver comunicado qualquer volume para esse indicador pelo menos uma vez no período analisado e não estiver inativo
+- Para a análise FASTR, a completude é definida como A percentagem de unidades sanitárias que comunicam dados em cada mês em relação ao número total de unidades sanitárias que se espera que comuniquem dados
+- Considera-se que uma unidade sanitária está a "comunicar" se houver um valor não omisso registado para o indicador e o mês
+- Espera-se que uma unidade sanitária comunique se tiver comunicado qualquer volume para esse indicador pelo menos uma vez no período analisado e não estiver inativo
 -->

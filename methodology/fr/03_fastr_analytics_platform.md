@@ -13,7 +13,7 @@ La plateforme d'analyse FASTR est un outil en ligne conçu pour faciliter l'éva
 
 ### Gestion des données
 
-La plateforme offre des fonctionnalités complètes de gestion des données. Les utilisateurs peuvent importer et gérer les structures des établissements de santé, y compris les zones administratives et les établissements individuels. Le système prend en charge l’importation de données provenant du système national d'information sanitaire (SNIS) et des enquêtes auprès des formations sanitaires (FOSA), permettant ainsi aux utilisateurs de gérer des indicateurs provenant de multiples sources tout en assurant le suivi des versions des ensembles de données au fil du temps.
+La plateforme offre des fonctionnalités complètes de gestion des données. Les utilisateurs peuvent importer et gérer la structure des formations sanitaires, y compris les zones administratives et chaque formation sanitaire. Le système prend en charge l’importation de données provenant du système national d'information sanitaire (SNIS) et des enquêtes auprès des formations sanitaires (FOSA), permettant ainsi aux utilisateurs de gérer des indicateurs provenant de multiples sources tout en assurant le suivi des versions des ensembles de données au fil du temps.
 
 ### Analyse des données
 
@@ -59,7 +59,7 @@ Les administrateurs système sont chargés de mettre en place la plateforme, de 
 
 ### Niveau organisationnel (instance)
 
-L'**instance** est l'espace de travail du pays au sein de la plateforme. Chaque instance contient tous les utilisateurs enregistrés, la structure administrative partagée (zones administratives et établissements de santé), les définitions d'indicateurs partagées, les sources de données (SNIS et HFA), les paquets de résultats calculés à partir d'elles, les portées, et chaque produit créé par l'équipe.
+L'**instance** est l'espace de travail du pays au sein de la plateforme. Chaque instance contient tous les utilisateurs enregistrés, la structure administrative partagée (zones administratives et formations sanitaires), les définitions d'indicateurs partagées, les sources de données (SNIS et HFA), les paquets de résultats calculés à partir d'elles, les portées, et chaque produit créé par l'équipe.
 
 ### Produits, dossiers et portées
 
@@ -70,7 +70,7 @@ Les utilisateurs travaillent sur la page **Produits** : une seule liste pour tou
 
 ### Flux de données
 
-La plateforme suit un flux de données structuré : **Importation des données → Paquet de résultats → Produits**. Un administrateur importe les données des établissements au niveau de l'instance et en génère un paquet de résultats. Les utilisateurs construisent ensuite des produits qui lisent le paquet : une visualisation montre une métrique sous forme de graphique, de carte ou de tableau ; les présentations et les rapports assemblent des visualisations et du texte. Une portée sur chaque produit restreint ce qu'il montre. La page Explorer se tient à côté de ce flux, pour un coup d'œil rapide à n'importe quel résultat calculé.
+La plateforme suit un flux de données structuré : **Importation des données → Paquet de résultats → Produits**. Un administrateur importe les données des formations sanitaires au niveau de l'instance et en génère un paquet de résultats. Les utilisateurs construisent ensuite des produits qui lisent le paquet : une visualisation montre une métrique sous forme de graphique, de carte ou de tableau ; les présentations et les rapports assemblent des visualisations et du texte. Une portée sur chaque produit restreint ce qu'il montre. La page Explorer se tient à côté de ce flux, pour un coup d'œil rapide à n'importe quel résultat calculé.
 
 ![Le rapport mensuel à la main et avec FASTR](resources/diagrams_fr/workflow_manual_vs_fastr.svg)
 
@@ -107,21 +107,21 @@ Une **portée** est une vue nommée des données de l'instance à travers laquel
 
 ### Structure
 
-La **structure** définit l'organisation hiérarchique des zones administratives et des établissements de santé au sein de la plateforme.
+La **structure** définit l'organisation hiérarchique des zones administratives et des formations sanitaires au sein de la plateforme.
 
 Les **zones administratives** représentent des limites géographiques organisées en quatre niveaux maximum. La zone administrative 1 représente les frontières nationales. La zone administrative 2 correspond aux plus grandes unités infranationales telles que les provinces ou les régions. La zone administrative 3 englobe les unités de niveau intermédiaire comme les districts ou les départements, tandis que la zone administrative 4 représente les unités plus petites telles que les communes ou les sous-districts. Toutes les instances ne nécessitent pas les quatre niveaux administratifs.
 
-Les **établissements de santé** sont les points de prestation de soins de santé — notamment les hôpitaux, les cliniques et les postes de santé — qui sont liés aux zones administratives au sein de la structure. Les établissements peuvent présenter des attributs supplémentaires tels que le type d’établissement (hôpital, centre de santé ou dispensaire) et la catégorie de propriété (public, privé ou confessionnel).
+Les **formations sanitaires** sont les points de prestation de soins de santé — notamment les hôpitaux, les cliniques et les postes de santé — qui sont liés aux zones administratives au sein de la structure. Les formations sanitaires peuvent présenter des attributs supplémentaires tels que le type de formation sanitaire (hôpital, centre de santé ou dispensaire) et la catégorie de propriété (public, privé ou confessionnel).
 
 ### Sources de données
 
 #### Données SNIS
 
-Les données du Système national d'information sanitaire (SNIS) contiennent des statistiques de routine sur les services de santé collectées auprès des établissements. Cela inclut des indicateurs de prestation de services, des données de surveillance des maladies et des mesures de performance des programmes. Les données SNIS sont généralement communiquées sur une base mensuelle et constituent le fondement de la plupart des analyses de routine du système de santé.
+Les données du Système national d'information sanitaire (SNIS) contiennent des statistiques de routine sur les services de santé collectées auprès des formations sanitaires. Cela inclut des indicateurs de prestation de services, des données de surveillance des maladies et des mesures de performance des programmes. Les données SNIS sont généralement communiquées sur une base mensuelle et constituent le fondement de la plupart des analyses de routine du système de santé.
 
 #### Données HFA
 
-Les données de l'évaluation des établissements de santé (HFA) contiennent des informations sur les caractéristiques et la capacité des établissements. Cela inclut des données sur la disponibilité des infrastructures, les équipements et les fournitures, les effectifs et l'état de préparation des services. Les données HFA complètent les données SNIS en fournissant un contexte sur les établissements à partir desquels les données de routine sont communiquées.
+Les données de l'évaluation des formations sanitaires (HFA) contiennent des informations sur les caractéristiques et la capacité des formations sanitaires. Cela inclut des données sur la disponibilité des infrastructures, les équipements et les fournitures, les effectifs et l'état de préparation des services. Les données HFA complètent les données SNIS en fournissant un contexte sur les formations sanitaires à partir desquelles les données de routine sont communiquées.
 
 ### Indicateurs
 
@@ -148,7 +148,7 @@ Les modules s'exécutent quand un administrateur génère un paquet de résultat
 
 Les **visualisations** sont des représentations visuelles des données générées à partir des résultats des modules. La plateforme prend en charge trois principaux types de visualisation : les graphiques (notamment les histogrammes, les graphiques linéaires et les diagrammes circulaires), les cartes (visualisations géographiques présentant les données par zone administrative) et les tableaux (affichages de données sous forme de tableaux).
 
-Une visualisation se construit à partir d'une métrique (le résultat d'un module) avec un préréglage ou un type personnalisé : tableau, série temporelle, graphique en barres, camembert ou carte. Elle peut être filtrée sur un sous-ensemble (une période, une zone, un indicateur) et désagrégée (une ligne, une rangée, une colonne ou un graphique par zone, indicateur ou type d'établissement). Les utilisateurs peuvent personnaliser l'apparence et le style, télécharger la figure et en insérer des copies dans les présentations et les rapports. Une visualisation est un produit : elle a une ligne sur la page Produits, s'enregistre toute seule pendant qu'on la modifie et conserve un historique de versions à restaurer.
+Une visualisation se construit à partir d'une métrique (le résultat d'un module) avec un préréglage ou un type personnalisé : tableau, série temporelle, graphique en barres, camembert ou carte. Elle peut être filtrée sur un sous-ensemble (une période, une zone, un indicateur) et désagrégée (une ligne, une rangée, une colonne ou un graphique par zone, indicateur ou type de formation sanitaire). Les utilisateurs peuvent personnaliser l'apparence et le style, télécharger la figure et en insérer des copies dans les présentations et les rapports. Une visualisation est un produit : elle a une ligne sur la page Produits, s'enregistre toute seule pendant qu'on la modifie et conserve un historique de versions à restaurer.
 
 ### Explorer
 
@@ -164,7 +164,7 @@ Les **rapports** sont des documents narratifs détaillés qui combinent une anal
 
 ### Désagrégation
 
-**La désagrégation** désigne le processus consistant à décomposer les données par dimensions afin d’identifier des tendances et des variations. Les données peuvent être désagrégées par période (mensuelle, trimestrielle ou annuelle), par niveau de zone administrative, par type d’établissement, par propriété de l’établissement ou par catégories d’indicateurs. Cette fonctionnalité permet une analyse plus nuancée et aide à identifier les disparités entre les différentes dimensions.
+**La désagrégation** désigne le processus consistant à décomposer les données par dimensions afin d’identifier des tendances et des variations. Les données peuvent être désagrégées par période (mensuelle, trimestrielle ou annuelle), par niveau de zone administrative, par type de formation sanitaire, par propriété de la formation sanitaire ou par catégories d’indicateurs. Cette fonctionnalité permet une analyse plus nuancée et aide à identifier les disparités entre les différentes dimensions.
 
 ### Utilisateurs, autorisations et accès
 
@@ -224,7 +224,7 @@ La plateforme offre une interface conviviale pour effectuer des analyses et prop
 </div>
 <div>
 
-**Gestion des données** — Importez établissements et indicateurs depuis DHIS2 ou des fichiers
+**Gestion des données** — Importez formations sanitaires et indicateurs depuis DHIS2 ou des fichiers
 
 **Analyse des données** — Qualité des données, utilisation des services, perturbations et couverture, calculées en paquets de résultats
 
@@ -263,7 +263,7 @@ Chaque pays dispose de sa propre **instance** de la plateforme d'analyse FASTR.
 Une instance contient :
 
 - Tous les utilisateurs enregistrés et leurs comptes
-- La structure administrative partagée (régions, districts, établissements)
+- La structure administrative partagée (régions, districts, formations sanitaires)
 - Les définitions des indicateurs, les sources de données et les paquets de résultats calculés à partir d'elles
 - Les portées, et chaque produit créé par l'équipe
 

@@ -6,7 +6,7 @@ paginate: true
 
 ## Pourquoi des enquêtes FOSA rapides ?
 
-Les données SNIS de routine mesurent le *volume* des services fournis, mais n'expliquent pas *pourquoi* un chiffre a bougé. Les **enquêtes FOSA** (formations sanitaires) — enquêtes téléphoniques à cycle rapide auprès d'un panel d'établissements de soins primaires — comblent cet écart. Elles permettent aux pays de :
+Les données SNIS de routine mesurent le *volume* des services fournis, mais n'expliquent pas *pourquoi* un chiffre a bougé. Les **enquêtes FOSA** (formations sanitaires) — enquêtes téléphoniques à cycle rapide auprès d'un panel de formations sanitaires de soins primaires — comblent cet écart. Elles permettent aux pays de :
 
 - **Évaluer en continu la capacité opérationnelle** des soins primaires et repérer les obstacles à des soins de qualité, avec des boucles de rétroaction vers les actions de renforcement à chaque niveau
 - **Suivre la mise en œuvre des réformes** au fil de l'eau, avec les éléments nécessaires pour corriger le tir ou étendre la mise en œuvre

@@ -10,6 +10,6 @@ paginate: true
 
 <!--
 PRESENTER NOTES:
-- Pratiquez le téléchargement de données + structure des établissements
-- Besoin de vérifier les niveaux auxquels les établissements sont déclarés pour savoir si nous pouvons utiliser la fonction d'importation directe
+- Pratiquez le téléchargement de données + structure des formations sanitaires
+- Besoin de vérifier les niveaux auxquels les formations sanitaires sont déclarées pour savoir si nous pouvons utiliser la fonction d'importation directe
 -->

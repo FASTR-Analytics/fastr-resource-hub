@@ -24,7 +24,7 @@ Cette documentation décrit l'approche [FASTR](https://data.gffportal.org/key-th
 | [**Évaluation de la qualité des données**](04_data_quality_assessment.md) | Dans la plateforme : Évaluation de la qualité des données. Évaluation de l'exhaustivité et de la cohérence |
 | [**Ajustement de la qualité des données**](05_data_quality_adjustment.md) | Dans la plateforme : Ajustements de la qualité des données. Ajustement pour les valeurs aberrantes et les données manquantes |
 | [**Analyse de l'utilisation des services**](06a_service_utilization.md) | Volumes de services dans le temps : variation annuelle et trimestrielle, effet des ajustements |
-| [**Détection des perturbations**](06b_disruption_detection.md) | Dans la plateforme : Détection des perturbations. Détection bayésienne des perturbations de services parmi les établissements rapporteurs |
+| [**Détection des perturbations**](06b_disruption_detection.md) | Dans la plateforme : Détection des perturbations. Détection bayésienne des perturbations de services parmi les formations sanitaires qui rapportent |
 | [**Estimation de la couverture**](06c_coverage_estimates.md) | Dans la plateforme : Dénominateurs de couverture (partie 1) et Estimations de couverture (partie 2). Estimation de la couverture des services par rapport aux objectifs |
 
 ## Liens rapides

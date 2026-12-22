@@ -13,7 +13,7 @@ Le module Utilisation des services utilise **un seul comptage**, choisi dans **P
 Les diapositives suivantes couvrent deux regards sur la prestation de services :
 
 - **Utilisation des services** : volumes et indicateurs calculés dans le temps, variation trimestrielle et annuelle, tableau de bord
-- **Détection des perturbations** : un modèle statistique qui signale quand les volumes s'écartent de ce que l'historique de l'établissement prévoit
+- **Détection des perturbations** : un modèle statistique qui signale quand les volumes s'écartent de ce que l'historique de la formation sanitaire prévoit
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

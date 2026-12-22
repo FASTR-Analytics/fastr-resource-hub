@@ -13,9 +13,9 @@ paginate: true
 
 ### Triangulation des données
 
-Les données du DHIS2 et des établissements sanitaires doivent être **intégrées** pour répondre aux questions clés :
+Les données du DHIS2 et des formations sanitaires doivent être **intégrées** pour répondre aux questions clés :
 - L'analyse du DHIS2 répond aux questions sur les **résultats trimestriels** (couverture, tendances)
-- Les enquêtes téléphoniques auprès des établissements approfondissent le **"pourquoi"** (disponibilité, qualité)
+- Les enquêtes téléphoniques auprès des formations sanitaires approfondissent le **"pourquoi"** (disponibilité, qualité)
 - Les enquêtes ménages complètent avec les données de **demande** (accès, expérience)
 
 ---

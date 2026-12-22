@@ -29,7 +29,7 @@ Os diapositivos gerados por IA precisam normalmente de ser limpos. O texto e os 
 NOTAS DO APRESENTADOR:
 - A IA gera o conteúdo, mas a disposição precisa muitas vezes de ser ajustada: o texto pode parecer esmagado, os gráficos podem precisar de mais espaço. O editor de slides é onde os participantes corrigem isso.
 - Execute um rápido antes/depois: mostre um slide com uma visualização apertada, abra o editor, arraste o divisor de redimensionamento para dar mais espaço ao gráfico, salve.
-- Quatro passagens de revisão por diapositivo: verificar a exatidão, redimensionar as caixas de texto, redimensionar/reposicionar os gráficos, ajustar a disposição e o espaçamento. As reescritas estruturais voltam para a IA; as pequenas correcções são feitas no editor.
+- Quatro passagens de revisão por diapositivo: verificar a exatidão, redimensionar as caixas de texto, redimensionar/reposicionar os gráficos, ajustar a disposição e o espaçamento. As reescritas estruturais voltam para a IA; as pequenas correções são feitas no editor.
 - A barra: conseguiria mostrar este diapositivo a um diretor sem pedir desculpa?
 - Atenção: participantes que não se apercebem da mudança do cursor no separador - assinale-o explicitamente. Os gráficos que continuam apertados após o redimensionamento devem ser simplificados no separador Visualizações e não no editor de diapositivos.
 -->

@@ -5,149 +5,112 @@
 
 ## Vue d'ensemble
 
-Cette section décrit le processus d'identification des questions politiques et programmatiques prioritaires et de sélection des indicateurs appropriés pour l'analyse FASTR. Elle fournit une approche structurée pour s'assurer que les analyses FASTR sont axées sur la demande, réalisables sur le plan analytique et alignées sur les priorités nationales.
+Une analyse FASTR part d'une question à laquelle quelqu'un a besoin d'une réponse, et d'indicateurs qui permettent d'y répondre. Ce chapitre explique comment une équipe choisit les questions prioritaires de politique et de programme, et comment elle sélectionne les indicateurs de l'analyse. Le but est une analyse qui répond à un vrai besoin, que les données permettent de mener et qui correspond aux priorités nationales. Le chapitre traite quatre points :
 
-Cette section couvre en particulier les points suivants
-
-1. **Définir les questions prioritaires**  
-   Un cadre pour formuler des questions analytiques prioritaires, pertinentes, auxquelles il est possible de répondre et alignées sur les stratégies nationales et les besoins de décision.
-
-2. **Sélectionner les indicateurs**  
-   Ce qui fait un bon indicateur FASTR : un volume élevé, une bonne exhaustivité, et des volumes plutôt que des pourcentages.
-
-3. **Indicateurs de base du FASTR**  
-   L'ensemble des indicateurs SRMNIA-N de base et la manière dont les pays ajoutent les leurs.
-
-4. **Préparation de l'extraction des données**  
-   Ce qu'il faut régler avant l'extraction des données, décrit dans le chapitre suivant.
+1. **Définir les questions prioritaires :** comment formuler une question prioritaire pertinente, à laquelle on peut répondre, et qui correspond aux stratégies nationales et aux décisions à prendre
+2. **Sélectionner les indicateurs :** ce qui fait un bon indicateur FASTR (un volume élevé, une bonne complétude, et des volumes plutôt que des pourcentages)
+3. **Indicateurs de base du FASTR :** l'ensemble des indicateurs SRMNIA-N de base, et la manière dont les pays ajoutent les leurs
+4. **Préparer l'extraction des données :** ce qu'il faut décider avant l'extraction des données, décrite au chapitre suivant
 
 ---
 
 ## Définir les questions prioritaires
 
-L'utilisation efficace des données de routine dépend de questions analytiques bien définies. Les questions prioritaires orientent les analyses FASTR et permettent de s'assurer que les résultats sont pertinents et exploitables pour les décideurs.
+Les données de routine sont plus utiles quand la question est claire. Une question prioritaire donne sa direction à une analyse FASTR. Elle garantit que les résultats sont utiles aux décideurs et peuvent mener à des actions.
 
-**Les caractéristiques d'une bonne question prioritaire sont les suivantes:**
+Une bonne question prioritaire a cinq caractéristiques :
 
-- **Aborde une question prioritaire**
-  Elle se concentre sur des sujets qui intéressent clairement les décideurs politiques et les gestionnaires de programmes.
+- **Elle porte sur un sujet prioritaire :** le sujet intéresse clairement les décideurs politiques et les gestionnaires de programmes
+- **Elle est pertinente :** elle est assez importante pour justifier une analyse et éclairer une décision
+- **Elle est ancrée dans la réalité actuelle :** elle est liée aux difficultés, aux réformes ou aux chocs qui touchent la prestation des services aujourd'hui
+- **Elle compte pour des personnes précises :** elle porte sur un sujet qui importe à des personnes ou à des groupes précis qui planifient ou mettent en œuvre les services
+- **On peut y répondre :** les données, les méthodes et le temps disponibles suffisent pour y répondre
 
-- **Pertinente**
-  Suffisamment important pour justifier une analyse et éclairer la prise de décision.
+### Vérifier la pertinence
 
-- **Ancré dans les réalités actuelles**
-  En rapport avec les défis, les réformes ou les chocs en cours qui affectent la prestation de services.
-
-- **Significatif pour les parties prenantes**
-  Aborde des questions qui importent à des personnes ou des groupes spécifiques impliqués dans la planification ou la mise en œuvre.
-
-- **Réalisable**
-  Peut être abordé en utilisant les données, les méthodes et les délais disponibles.
-
-### Évaluer la pertinence : questions clés à prendre en considération
-
-Pour déterminer si une question est prioritaire, les considérations suivantes sont utiles :
+Six questions aident une équipe à décider si une question est prioritaire :
 
 - **Qui** est le public visé ?
-- **Qu'ont-ils besoin de savoir ou veulent-ils savoir ?**
-- **Quand ont-ils besoin de ces informations ?**
-- **Quelle période ou quel événement** les intéresse ?
-- **Pourquoi ces informations sont-elles nécessaires ?**
-- **Comment les résultats seront-ils utilisés ?**
+- **Que** ce public a-t-il besoin ou envie de savoir ?
+- **Quand** a-t-il besoin de l'information ?
+- **Quelle période ou quel événement** l'intéresse ?
+- **Pourquoi** a-t-il besoin de cette information ?
+- **Comment** utilisera-t-il les résultats ?
 
-### Qu'entendons-nous par "susceptible de donner lieu à une réponse" ?
+### Quand peut-on répondre à une question ?
 
-Une question est considérée comme susceptible de recevoir une réponse si les conditions suivantes sont remplies :
+On peut répondre à une question quand trois conditions sont remplies.
 
 **Disponibilité des données**
-- Les données requises existent et sont d'un type, d'une quantité et d'une qualité suffisants.
+- Les données nécessaires existent, et leur type, leur quantité et leur qualité sont suffisants
 
-**Faisabilité analytique**
-- Des méthodes appropriées et statistiquement valables sont disponibles et peuvent être appliquées.
+**Faisabilité de l'analyse**
+- Des méthodes adaptées et statistiquement valables existent, et l'équipe peut les appliquer
 
-**Délai d'exécution**
-- L'analyse peut être réalisée dans les délais impartis (par exemple, les cycles de déclaration trimestriels).
+**Délais**
+- L'analyse peut être terminée dans le temps disponible (par exemple, dans un cycle de rapport trimestriel)
 
-### Cadre PICO pour la formulation de questions auxquelles il est possible de répondre
+### Le cadre PICO pour formuler des questions auxquelles on peut répondre
 
-Le cadre PICO, couramment utilisé dans le domaine de la santé publique et de la recherche fondée sur des données probantes, offre une méthode structurée pour formuler des questions claires et auxquelles il est possible de répondre.
+Le cadre PICO est une méthode courante, en santé publique et en recherche fondée sur des données probantes, pour formuler une question claire à laquelle on peut répondre. Chaque lettre désigne une partie de la question.
 
 | Composant | Description |
 |----------|-------------|
-| **Population** | La population ou le groupe d'intérêt |
+| **Population** | La population ou le groupe concerné par la question |
 | **Intervention** | Le service, le programme ou l'action examinés |
-| **Comparaison** | La condition de référence ou de comparaison pertinente, le cas échéant |
+| **Comparaison** | La situation de référence ou le groupe de comparaison, s'il y en a un |
 | **Outcome (Résultat)** | Le changement attendu ou l'objectif de santé publique |
 
 ---
 
 ## Sélection des indicateurs : qu'est-ce qui fait un bon indicateur FASTR ?
 
-La sélection des indicateurs est essentielle à la qualité et à l'utilité de l'analyse FASTR. Les indicateurs doivent être choisis en fonction des critères suivants :
+Le choix des indicateurs détermine la qualité et l'utilité d'une analyse FASTR. Les indicateurs se choisissent selon cinq critères :
 
-- **Pertinence**
-  L'indicateur correspond aux questions prioritaires et aux objectifs politiques.
+- **Pertinence :** l'indicateur correspond aux questions prioritaires et aux objectifs politiques
+- **Volume :** les formations sanitaires déclarent l'indicateur en nombres assez élevés pour permettre une analyse fiable
+- **Complétude :** la plupart des formations sanitaires déclarent l'indicateur, mois après mois
+- **Fréquence :** l'indicateur est déclaré assez souvent (en général tous les mois) pour une analyse en cycle rapide, c'est-à-dire une analyse répétée tous les quelques mois pour que les résultats restent à jour
+- **Type :** l'indicateur est un nombre de services fournis
 
-- **Volume**
-  L'indicateur est rapporté à des volumes suffisamment élevés pour permettre une analyse solide.
+### Pourquoi choisir des indicateurs à volume élevé ?
 
-- **Complétude**
-  La complétude des rapports est élevée dans tous les établissements et dans le temps.
+L'un des principaux atouts de l'approche FASTR est l'ajustement des problèmes de qualité des données. Les indicateurs à volume élevé s'y prêtent mieux, pour trois raisons :
 
-- **Fréquence**
-  L'indicateur est rapporté assez fréquemment (généralement tous les mois) pour permettre une analyse en cycle rapide.
+- **Les valeurs aberrantes pèsent moins :** une valeur aberrante est une valeur très éloignée de ce que la formation sanitaire déclare d'habitude. Quand les nombres sont petits, une seule valeur peut beaucoup modifier la tendance
+- **Les estimations sont plus stables :** les volumes élevés réduisent la variation aléatoire, ce qui permet de détecter les tendances de façon plus fiable
+- **Les vraies anomalies sont plus faciles à repérer :** avec des volumes élevés, il est plus facile de distinguer une vraie valeur aberrante d'une variation normale d'un mois à l'autre
 
-- **Type d'indicateur**
-  L'indicateur représente le nombre de services fournis.
+Les indicateurs de volume peuvent aussi être vérifiés et ajustés en continu avant que les proportions ou la couverture ne soient calculées séparément à partir d'eux.
 
-### Pourquoi se concentrer sur les indicateurs à volume élevé ?
+### Pourquoi choisir des indicateurs à complétude élevée ?
 
-L'un des principaux atouts de l'approche FASTR est sa capacité à s'adapter aux problèmes de qualité des données. Les indicateurs de volume élevé sont mieux adaptés à ce processus pour les raisons suivantes :
+La complétude est la part des rapports attendus que les formations sanitaires envoient réellement. Les indicateurs à complétude élevée sont préférés parce que :
 
-- **Réduction de la sensibilité aux valeurs aberrantes**
-  Dans les indicateurs à faible volume, les points de données individuels peuvent affecter les tendances de manière disproportionnée.
+- **Les données sont plus fiables :** des données plus complètes réduisent les biais et donnent une image plus fidèle de la prestation des services
+- **L'analyse est cohérente :** une complétude élevée permet des comparaisons justes dans le temps et entre zones
+- **Les résultats risquent moins d'induire en erreur :** avec des données incomplètes, une baisse des rapports peut ressembler à une baisse de l'utilisation des services alors que rien n'a vraiment changé
 
-- **Des estimations plus stables**
-  Les données à fort volume réduisent la variabilité aléatoire et améliorent la fiabilité de la détection des tendances.
+Des méthodes statistiques comme l'imputation peuvent combler les lacunes des données incomplètes. L'imputation estime une valeur manquante à partir des valeurs voisines ; elle repose donc sur des hypothèses sur les valeurs manquantes. Voir [Ajustement de la qualité des données](05_data_quality_adjustment.md) pour plus de détails.
 
-- **Identification plus claire des véritables anomalies**
-  Des effectifs plus importants permettent de distinguer plus facilement les véritables valeurs aberrantes des variations naturelles.
-
-Les indicateurs de comptage permettent également une validation et un ajustement continus avant que les proportions ou les mesures de couverture ne soient dérivées de l'extérieur.
-
-### Pourquoi se concentrer sur des indicateurs très complets ?
-
-Les indicateurs à haut degré de complétude sont préférés parce qu'ils :
-
-- **Améliorent la fiabilité des données**
-  Des données plus complètes réduisent les biais et donnent une image plus représentative de la prestation de services.
-
-- **Permettent une analyse cohérente**
-  Un niveau élevé de complétude permet des comparaisons significatives dans le temps et dans l'espace.
-
-- **Réduisent les erreurs d'interprétation**
-  Des données incomplètes peuvent faussement suggérer des changements dans l'utilisation des services lorsque ces changements sont dus à des lacunes dans les rapports plutôt qu'à des tendances réelles.
-
-Bien que des méthodes statistiques telles que l'imputation puissent être utilisées pour traiter les données incomplètes, ces méthodes requièrent des hypothèses sur les valeurs manquantes. De plus amples détails sont fournis dans [Ajustement de la qualité des données](05_data_quality_adjustment.md).
-
-### Pourquoi se concentrer sur les indicateurs de comptage ?
+### Pourquoi choisir des indicateurs de volume ?
 
 **Limites des indicateurs de proportion**
 
-- Les proportions limitent la possibilité d'ajuster séparément les numérateurs et les dénominateurs pour tenir compte des problèmes de qualité des données.
-- Les numérateurs et les dénominateurs peuvent être affectés par différentes sources d'erreur.
-- Séparer les comptes de l'estimation du dénominateur permet des ajustements plus transparents et plus souples.
+- Une proportion a un numérateur (le nombre du haut) et un dénominateur (le nombre du bas). Dans une proportion, on ne peut pas ajuster les deux séparément pour les problèmes de qualité des données
+- Le numérateur et le dénominateur peuvent chacun être touchés par des erreurs différentes
+- Séparer les volumes de l'estimation des dénominateurs rend l'ajustement plus transparent et plus souple
 
-**La mortalité en tant qu'événement rare**
+**La mortalité est un événement rare**
 
-- Les indicateurs de mortalité sont généralement de faible fréquence et ne se prêtent pas à des ajustements fréquents.
-- Il est généralement préférable d'analyser ces indicateurs en utilisant des données annuelles plutôt que mensuelles ou trimestrielles.
+- Les décès sont en général déclarés en petit nombre ; les indicateurs de mortalité se prêtent donc mal à des ajustements fréquents
+- Il vaut en général mieux analyser ces indicateurs avec des données annuelles qu'avec des données mensuelles ou trimestrielles
 
 ---
 
 ## Indicateurs de base du FASTR
 
-L'approche FASTR se concentre sur un ensemble d'indicateurs SRMNIA-N qui représentent des points clés du continuum de la santé reproductive, maternelle, néonatale, infantile et adolescente et de la nutrition dans les pays à revenu faible et intermédiaire. Ces indicateurs font généralement l'objet d'un plus grand nombre de rapports et d'une plus grande complétude, et servent d'indicateurs pour des modèles plus larges de prestation de services.
+L'approche FASTR utilise un ensemble d'indicateurs SRMNIA-N de base. SRMNIA-N désigne la santé reproductive, maternelle, néonatale, infantile et des adolescents, et la nutrition. Les indicateurs de base marquent des étapes clés de ce continuum de soins dans les pays à revenu faible et intermédiaire. Ils ont en général des volumes et une complétude plus élevés que les autres indicateurs, et ils servent d'indicateurs indirects (des repères qui représentent un ensemble plus large) de la prestation des services en général.
 
 Les indicateurs de base sont :
 
@@ -160,11 +123,11 @@ Les indicateurs de base sont :
 - Pentavalent, 3ème dose (Penta3)
 - Consultations externes
 
-Les consultations externes sont également incluses en tant qu'indicateur de l'utilisation globale des services de santé. Des indicateurs spécifiques à un pays ou à un programme peuvent être ajoutés si nécessaire pour refléter les priorités nationales.
+Les consultations externes sont incluses comme indicateur indirect de l'utilisation globale des services de santé. Les pays et les programmes peuvent ajouter leurs propres indicateurs pour refléter les priorités nationales.
 
 ---
 
-## Préparation de l'extraction des données
+## Préparer l'extraction des données
 
 Avant l'extraction, l'équipe vérifie comment chaque indicateur retenu est saisi dans DHIS2, associe chaque indicateur à son élément de données DHIS2 et s'accorde sur la période à extraire. Le chapitre suivant, [Extraction des données](02_data_extraction.md), décrit ces étapes et l'importation des données dans la plateforme FASTR.
 
@@ -252,7 +215,7 @@ Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de 
 
 **Suivi de la mise en œuvre de la politique de gratuité des SSP**
 
-- Question : La gratuité des soins de santé primaires a-t-elle augmenté l'utilisation des établissements dans les régions ?
+- Question : La gratuité des soins de santé primaires a-t-elle augmenté l'utilisation des formations sanitaires dans les régions ?
 - Audience : Direction de la PPMED et directeurs régionaux de la santé
 - Résultat : Note trimestrielle de tendance comparant les volumes de services avant et après la politique
 <!-- /SLIDE -->
@@ -275,7 +238,7 @@ Suite à d'importants changements dans la disponibilité des ressources provenan
 <!-- SLIDE:m1_1b2 -->
 ## Comment FASTR et la cartographie des ressources (RMET) se complètent
 
-FASTR s'intéresse à la **prestation de services** — la qualité des données, l'évolution de l'utilisation des services (à la hausse ou à la baisse), la capacité des établissements à fournir les services, et la variation de la performance selon les services, les zones géographiques et le temps. En général chaque trimestre.
+FASTR s'intéresse à la **prestation de services** — la qualité des données, l'évolution de l'utilisation des services (à la hausse ou à la baisse), la capacité des formations sanitaires à fournir les services, et la variation de la performance selon les services, les zones géographiques et le temps. En général chaque trimestre.
 
 La cartographie des ressources et le suivi des dépenses (**RMET**) s'intéressent à **l'argent** — les ressources disponibles par rapport aux besoins, le financement des programmes, l'alignement des investissements sur les priorités et leur allocation équitable, et l'efficacité de l'exécution des budgets engagés. En général chaque année.
 
@@ -333,7 +296,7 @@ La sélection des indicateurs est essentielle à la qualité et à l'utilité de
 
 - **Pertinence** - Cet indicateur fournit-il des données qui correspondent à nos questions et objectifs prioritaires ?
 - **Volume** - Cet indicateur est-il collecté en grand nombre, ce qui améliore la robustesse de l'analyse ?
-- **Complétude** - L'indicateur présente-t-il un taux de complétude élevé parmi les établissements déclarants ?
+- **Complétude** - L'indicateur présente-t-il un taux de complétude élevé parmi les formations sanitaires déclarantes ?
 - **Fréquence** - L'indicateur est-il rapporté assez fréquemment (par exemple, tous les mois) pour permettre une analyse en cycle rapide ?
 - **Type** - Cet indicateur est-il un décompte des services fournis ?
 <!-- /SLIDE -->

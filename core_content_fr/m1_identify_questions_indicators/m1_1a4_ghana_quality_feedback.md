@@ -14,6 +14,6 @@ paginate: true
 
 **Suivi de la mise en œuvre de la politique de gratuité des SSP**
 
-- Question : La gratuité des soins de santé primaires a-t-elle augmenté l'utilisation des établissements dans les régions ?
+- Question : La gratuité des soins de santé primaires a-t-elle augmenté l'utilisation des formations sanitaires dans les régions ?
 - Audience : Direction de la PPMED et directeurs régionaux de la santé
 - Résultat : Note trimestrielle de tendance comparant les volumes de services avant et après la politique

@@ -8,8 +8,8 @@ paginate: true
 
 Les **libellés** apparaissent dans vos visualisations : gardez-les courts. Les libellés longs deviennent illisibles sur les graphiques.
 
-- À éviter : *Nombre total de premières consultations prénatales dans les établissements publics*
-- À préférer : *CPN1 (établissements publics)*
+- À éviter : *Nombre total de premières consultations prénatales dans les formations sanitaires publiques*
+- À préférer : *CPN1 (secteur public)*
 
 Les **ID de l'indicateur** doivent rester lisibles et ne jamais être un code DHIS2 brut. Utilisez le `snake_case` en minuscules, la convention standard des noms de variables en analyse de données.
 

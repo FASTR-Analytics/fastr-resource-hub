@@ -14,7 +14,7 @@ Este intercâmbio reúne equipas nacionais para reforçar a sua capacidade de mo
 - Equipa FASTR da R4D
 
 **O que é que inclui?**
-- **Webinar introdutório** - Conceitos, plataforma e objectivos do FASTR
+- **Webinar introdutório** - Conceitos, plataforma e objetivos do FASTR
 - **Workshop presencial** - Formação prática com dados do país
 - **Webinars de acompanhamento** - Aprendizagem contínua e intercâmbio entre países
 
@@ -22,7 +22,7 @@ Este intercâmbio reúne equipas nacionais para reforçar a sua capacidade de mo
 
 ## O que vai aprender
 
-objectivos do intercâmbio de aprendizagem](../../resources/diagrams/learning_exchange_objectives.svg)
+objetivos do intercâmbio de aprendizagem](../../resources/diagrams/learning_exchange_objectives.svg)
 
 <!--
 No final deste intercâmbio, os participantes serão capazes de:

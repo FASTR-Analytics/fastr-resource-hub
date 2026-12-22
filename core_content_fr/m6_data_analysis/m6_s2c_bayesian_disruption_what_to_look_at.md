@@ -15,9 +15,9 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** observé (plein) vs attendu (pointillé) avec une bande grise à 95 %, pour les établissements qui ont rapporté chaque mois.
+**Ce que vous voyez :** observé (plein) vs attendu (pointillé) avec une bande grise à 95 %, pour les formations sanitaires qui ont rapporté chaque mois.
 
-**Ce que cela montre :** rouge sous la bande, c'est un déficit parmi les établissements rapporteurs, pas des rapports manquants. Vert au-dessus, c'est un excédent.
+**Ce que cela montre :** rouge sous la bande, c'est un déficit parmi les formations sanitaires qui rapportent, pas des rapports manquants. Vert au-dessus, c'est un excédent.
 
 **Interprétation :** plusieurs mois rouges d'affilée sont le motif sur lequel agir. Regardez d'abord l'écart de rapportage, puis demandez au programme ce qui s'est passé.
 
@@ -26,7 +26,7 @@ paginate: true
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :
-- Version condensée de m6_2e à m6_2h. Le modèle pose deux questions par établissement : a-t-il rapporté, et combien a-t-il délivré quand il a rapporté.
-- Comme l'attendu et l'observé utilisent les mêmes établissements chaque mois, un établissement devenu silencieux n'apparaît pas comme une perturbation.
+- Version condensée de m6_2e à m6_2h. Le modèle pose deux questions par formation sanitaire : a-t-elle rapporté, et combien a-t-elle délivré quand elle a rapporté.
+- Comme l'attendu et l'observé utilisent les mêmes formations sanitaires chaque mois, une formation devenue silencieuse n'apparaît pas comme une perturbation.
 - Dans la plateforme : Détection des perturbations.
 -->

@@ -13,7 +13,7 @@ Il répond à la première question qu'un programme pose à ses données de rout
 
 ### Raison d'être de l'analyse
 
-Les comptages mensuels bruts sont difficiles à lire directement. Les volumes montent et descendent avec la saison, un établissement qui cesse de rapporter tire le total vers le bas, et une seule saisie erronée peut doubler le chiffre d'un district pour un mois. Le module Utilisation des services part donc des données ajustées produites par le module Ajustements de la qualité des données, additionne les comptages par zone et par période, et les présente dans quelques vues standard faciles à comparer.
+Les comptages mensuels bruts sont difficiles à lire directement. Les volumes montent et descendent avec la saison, une formation sanitaire qui cesse de rapporter tire le total vers le bas, et une seule saisie erronée peut doubler le chiffre d'un district pour un mois. Le module Utilisation des services part donc des données ajustées produites par le module Ajustements de la qualité des données, additionne les comptages par zone et par période, et les présente dans quelques vues standard faciles à comparer.
 
 L'analyse est descriptive : elle montre ce qui a été enregistré, pas pourquoi. Pour bien la lire, il faut savoir quel sens est favorable pour chaque indicateur. Plus d'accouchements en établissement, c'est une bonne nouvelle ; plus de mort-nés, non.
 
@@ -31,9 +31,9 @@ L'analyse est descriptive : elle montre ce qui a été enregistré, pas pourquoi
 
 ### Aperçu des étapes analytiques
 
-1. **Partir des données ajustées.** Le module Ajustements de la qualité des données produit des comptages mensuels par établissement et par indicateur en quatre versions : non ajustés, ajustés pour les valeurs aberrantes, ajustés pour la complétude, et ajustés pour les deux. Le module Utilisation des services en utilise une, choisie dans **Paramètres par défaut des modules** avant la génération d'un paquet de résultats. Par défaut, c'est le comptage ajusté pour les valeurs aberrantes.
+1. **Partir des données ajustées.** Le module Ajustements de la qualité des données produit des comptages mensuels par formation sanitaire et par indicateur en quatre versions : non ajustés, ajustés pour les valeurs aberrantes, ajustés pour la complétude, et ajustés pour les deux. Le module Utilisation des services en utilise une, choisie dans **Paramètres par défaut des modules** avant la génération d'un paquet de résultats. Par défaut, c'est le comptage ajusté pour les valeurs aberrantes.
 
-2. **Additionner par zone.** Les comptages des établissements sont additionnés par zone administrative de l'instance, mois par mois. Les graphiques peuvent ensuite afficher n'importe quel niveau de zone et n'importe quelle période (mois, trimestre ou année).
+2. **Additionner par zone.** Les comptages des formations sanitaires sont additionnés par zone administrative de l'instance, mois par mois. Les graphiques peuvent ensuite afficher n'importe quel niveau de zone et n'importe quelle période (mois, trimestre ou année).
 
 3. **Calculer les indicateurs calculés.** Pour les indicateurs définis par une formule, par exemple une proportion d'accouchements ou un taux rapporté à la population, le module prépare les éléments de la formule (numérateur, dénominateur, population). Quand un graphique est affiché, ces éléments sont additionnés pour la zone et la période montrées, puis la formule est appliquée une seule fois.
 
@@ -45,7 +45,7 @@ L'analyse est descriptive : elle montre ce qui a été enregistré, pas pourquoi
 
 **Quel comptage utiliser**
 
-Le comptage ajusté pour les valeurs aberrantes est la valeur par défaut et le choix habituel pour les rapports. Les comptages ajustés pour la complétude estiment ce qu'aurait été le volume si tous les établissements avaient rapporté ; ils sont utiles pour la planification mais doivent être présentés comme des estimations. Le choix se fait une fois dans **Paramètres par défaut des modules** et s'applique à tous les paquets de résultats générés ensuite ; chaque paquet garde le réglage avec lequel il a été produit. Le module Ajustements de la qualité des données montre de combien chaque ajustement modifie les volumes.
+Le comptage ajusté pour les valeurs aberrantes est la valeur par défaut et le choix habituel pour les rapports. Les comptages ajustés pour la complétude estiment ce qu'aurait été le volume si toutes les formations sanitaires avaient rapporté ; ils sont utiles pour la planification mais doivent être présentés comme des estimations. Le choix se fait une fois dans **Paramètres par défaut des modules** et s'applique à tous les paquets de résultats générés ensuite ; chaque paquet garde le réglage avec lequel il a été produit. Le module Ajustements de la qualité des données montre de combien chaque ajustement modifie les volumes.
 
 **Niveau géographique**
 
@@ -98,7 +98,7 @@ Le même graphique annuel, avec une colonne par région, pour comparer les régi
 
 | Entrée | Source |
 |-------|--------|
-| Comptages ajustés | Module Ajustements de la qualité des données, une ligne par établissement, mois et indicateur |
+| Comptages ajustés | Module Ajustements de la qualité des données, une ligne par formation sanitaire, mois et indicateur |
 | Comptage utilisé | **Paramètres par défaut des modules** › Utilisation des services › Variable de comptage à utiliser : non ajusté, ajusté pour les valeurs aberrantes (par défaut), ajusté pour la complétude, ou ajusté pour les deux |
 | Formules des indicateurs | Page **Indicateurs** : le type de chaque indicateur (Téléversé, Élément DHIS2, Somme, Calculé) et, pour les indicateurs calculés, sa formule |
 | Population | Chiffres de population de l'instance, utilisés seulement quand une formule contient une population |
@@ -176,7 +176,7 @@ Le module Utilisation des services utilise **un seul comptage**, choisi dans **P
 Les diapositives suivantes couvrent deux regards sur la prestation de services :
 
 - **Utilisation des services** : volumes et indicateurs calculés dans le temps, variation trimestrielle et annuelle, tableau de bord
-- **Détection des perturbations** : un modèle statistique qui signale quand les volumes s'écartent de ce que l'historique de l'établissement prévoit
+- **Détection des perturbations** : un modèle statistique qui signale quand les volumes s'écartent de ce que l'historique de la formation sanitaire prévoit
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

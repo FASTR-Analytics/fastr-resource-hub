@@ -15,11 +15,11 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** trois barres pour une zone et un mois : l'attendu si tous les établissements avaient rapporté, l'attendu vu qui rapporte d'habitude, et l'observé.
+**Ce que vous voyez :** trois barres pour une zone et un mois : l'attendu si toutes les formations sanitaires avaient rapporté, l'attendu vu qui rapporte d'habitude, et l'observé.
 
 **Ce que cela montre :** la première marche est **l'écart de rapportage**, des rapports manquants. La seconde est **l'écart de service**, un vrai changement de prestation.
 
-**Interprétation :** un grand écart de rapportage est un problème de données à régler avec les établissements. Un grand écart de service est une question pour le programme.
+**Interprétation :** un grand écart de rapportage est un problème de données à régler avec les formations sanitaires. Un grand écart de service est une question pour le programme.
 
 </div>
 </div>

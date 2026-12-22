@@ -17,7 +17,7 @@ paginate: true
 
 **Ce que vous voyez :** Heatmap montrant la complétude par indicateur et région au fil du temps.
 
-**Formule :** % Complétude = (établissements déclarants / établissements attendus) × 100
+**Formule :** % Complétude = (formations sanitaires déclarantes / formations sanitaires attendues) × 100
 
 **Interprétation :** Recherchez les lacunes systématiques par région ou indicateur, les tendances à la baisse ou les schémas saisonniers. Une faible complétude suggère des obstacles au rapportage nécessitant attention.
 

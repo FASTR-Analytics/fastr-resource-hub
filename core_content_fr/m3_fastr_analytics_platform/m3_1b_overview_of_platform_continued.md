@@ -14,7 +14,7 @@ paginate: true
 </div>
 <div>
 
-**Gestion des données** — Importez établissements et indicateurs depuis DHIS2 ou des fichiers
+**Gestion des données** — Importez formations sanitaires et indicateurs depuis DHIS2 ou des fichiers
 
 **Analyse des données** — Qualité des données, utilisation des services, perturbations et couverture, calculées en paquets de résultats
 

@@ -6,7 +6,7 @@ paginate: true
 
 ## Quelles données la plateforme contient-elle ?
 
-- Des **volumes de services agrégés** issus du DHIS2 : par exemple, le nombre de consultations prénatales par établissement et par mois
+- Des **volumes de services agrégés** issus du DHIS2 : par exemple, le nombre de consultations prénatales par formation sanitaire et par mois
 - Les mêmes chiffres que ceux déjà visibles dans les rapports DHIS2 nationaux
 - Les résultats des enquêtes auprès des formations sanitaires, des indicateurs d'enquêtes ménages et des estimations de population
 - **Aucun dossier patient** : ni nom, ni adresse, aucune donnée individuelle

@@ -5,13 +5,13 @@
 
 ## Contexto e finalidade
 
-Em termos simples, o módulo faz duas perguntas sobre cada unidade de saúde, em cada mês. Primeiro, a unidade enviou o seu relatório? Segundo, quando reportou, quantos serviços prestou em comparação com o que costuma prestar nessa altura do ano? Um total nacional ou distrital pode descer porque algumas unidades não reportaram, ou porque as unidades que reportaram prestaram menos serviços, e só o segundo caso é uma perturbação dos serviços. Para separar os dois, o módulo compara em cada mês os números reportados com os números esperados apenas para as mesmas unidades: uma unidade que não reportou fica de fora dos dois lados. Um mês é assinalado quando o número reportado fica claramente abaixo ou acima do esperado, e esse sinal é um convite a perceber o que aconteceu nesse mês.
+Em termos simples, o módulo faz duas perguntas sobre cada unidade sanitária, em cada mês. Primeiro, a unidade enviou o seu relatório? Segundo, quando reportou, quantos serviços prestou em comparação com o que costuma prestar nessa altura do ano? Um total nacional ou distrital pode descer porque algumas unidades não reportaram, ou porque as unidades que reportaram prestaram menos serviços, e só o segundo caso é uma perturbação dos serviços. Para separar os dois, o módulo compara em cada mês os números reportados com os números esperados apenas para as mesmas unidades: uma unidade que não reportou fica de fora dos dois lados. Um mês é assinalado quando o número reportado fica claramente abaixo ou acima do esperado, e esse sinal é um convite a perceber o que aconteceu nesse mês.
 
 ### Objetivo do módulo
 
 O módulo Detecção de perturbações identifica os meses em que o volume de um serviço de saúde foi invulgarmente baixo ou invulgarmente elevado, em comparação com o que as unidades que comunicaram dados nesse mês prestariam normalmente. Substitui o método de cartas de controlo e regressão em painel que a FASTR utilizou até 2026, descrito brevemente no fim desta página.
 
-O módulo aplica um modelo bayesiano de duas partes aos dados mensais ao nível das unidades de saúde. Uma parte modela se cada unidade de saúde apresenta dados num determinado mês. A outra parte modela a quantidade de serviços prestados por uma unidade de saúde quando esta apresenta dados. Manter estas duas questões separadas é a ideia central: uma queda no total nacional pode resultar de unidades de saúde que deixam de apresentar dados, de unidades de saúde que prestam menos serviços, ou de ambos, sendo que apenas a segunda situação constitui uma interrupção do serviço.
+O módulo aplica um modelo bayesiano de duas partes aos dados mensais ao nível das unidades sanitárias. Uma parte modela se cada unidade sanitária apresenta dados num determinado mês. A outra parte modela a quantidade de serviços prestados por uma unidade sanitária quando esta apresenta dados. Manter estas duas questões separadas é a ideia central: uma queda no total nacional pode resultar de unidades sanitárias que deixam de apresentar dados, de unidades sanitárias que prestam menos serviços, ou de ambos, sendo que apenas a segunda situação constitui uma interrupção do serviço.
 
 Para cada indicador, mês e área geográfica, o módulo produz um volume observado, um volume esperado, um intervalo de credibilidade de 95% em torno dessa expectativa e um aviso quando o volume observado fica fora do intervalo.
 
@@ -19,9 +19,9 @@ Para cada indicador, mês e área geográfica, o módulo produz um volume observ
 
 Os volumes agregados de serviço variam por diversas razões: sazonalidade, tendência a longo prazo, abertura ou encerramento de instalações, instalações que deixam de enviar relatórios durante alguns meses e alterações reais na prestação do serviço. As abordagens anteriores modelavam diretamente a série agregada, pelo que um mês em que um décimo das instalações não apresentasse relatórios parecia idêntico a um mês em que todas as instalações prestassem um décimo menos.
 
-A modelação ao nível das unidades de saúde resolve esta questão. O volume esperado para um mês é calculado apenas a partir das unidades que efetivamente apresentaram relatórios nesse mês, pelo que os valores observados e esperados são comparados com base no mesmo conjunto de unidades. Uma lacuna nos relatórios não cria uma falsa perturbação, e um declínio real entre as unidades que apresentam relatórios não é ocultado pela chegada de uma nova unidade que apresenta relatórios.
+A modelação ao nível das unidades sanitárias resolve esta questão. O volume esperado para um mês é calculado apenas a partir das unidades que efetivamente apresentaram relatórios nesse mês, pelo que os valores observados e esperados são comparados com base no mesmo conjunto de unidades. Uma lacuna nos relatórios não cria uma falsa perturbação, e um declínio real entre as unidades que apresentam relatórios não é ocultado pela chegada de uma nova unidade que apresenta relatórios.
 
-A modelação ao nível das unidades de saúde também lida com a heterogeneidade. Um efeito aleatório por unidade permite que cada unidade tenha o seu próprio nível de referência, pelo que um grande hospital e um pequeno posto de saúde são comparados com o seu próprio histórico, em vez de com uma média nacional.
+A modelação ao nível das unidades sanitárias também lida com a heterogeneidade. Um efeito aleatório por unidade permite que cada unidade tenha o seu próprio nível de referência, pelo que um grande hospital e um pequeno posto de saúde são comparados com o seu próprio histórico, em vez de com uma média nacional.
 
 ### Pontos-chave
 
@@ -29,7 +29,7 @@ A modelação ao nível das unidades de saúde também lida com a heterogeneidad
 |-----------|---------|
 | **Entradas** | Volumes ajustados ao nível da unidade, provenientes do módulo Ajustes da qualidade dos dados (`M2_adjusted_data.csv`)<br>HMIS bruto (`hmis_ISO3.csv`), apenas para atribuir níveis administrativos às unidades |
 | **Resultados** | `M11_disruptions_analysis_admin_area_1.csv` a `_4.csv`: valores observados, esperados, limites de credibilidade de 95%, lacunas de reporte e de prestação de serviços, e sinalizações de défice/excedente por indicador, mês e área<br>`M11_disruptions_analysis.csv`: observado, esperado e as duas lacunas ao nível administrativo mais fino, sem limites de credibilidade, para que a plataforma os possa somar a qualquer nível |
-| **Objetivo** | Detetar alterações reais na prestação de serviços entre as unidades de saúde que comunicam dados, separadamente das alterações na exaustividade dos relatórios |
+| **Objetivo** | Detetar alterações reais na prestação de serviços entre as unidades sanitárias que comunicam dados, separadamente das alterações na exaustividade dos relatórios |
 | **Pré-requisito** | Módulo Ajustes da qualidade dos dados |
 | **Método** | Modelo bayesiano de intensidade latente em duas partes (modelo de reporte de Bernoulli e modelo de serviço binomial negativo) ajustado com o INLA |
 
@@ -41,11 +41,11 @@ O modelo foi desenvolvido por Mustapha Wasseja e integrado na plataforma como m�
 
 ### Visão geral das etapas analíticas
 
-O módulo é executado uma vez por indicador ao nível da unidade de saúde e, em seguida, agrega os resultados a cada nível administrativo. Não é ajustado nenhum modelo separado por província ou distrito.
+O módulo é executado uma vez por indicador ao nível da unidade sanitária e, em seguida, agrega os resultados a cada nível administrativo. Não é ajustado nenhum modelo separado por província ou distrito.
 
-1. **Carregar os dados ajustados.** As contagens mensais ao nível da unidade de saúde provêm do módulo Ajustes da qualidade dos dados. A contagem utilizada é a contagem não ajustada ou a contagem ajustada para valores atípicos. As contagens imputadas com base na completude são deliberadamente rejeitadas: este módulo modela ele próprio as lacunas nos relatórios, pelo que tem de as identificar nos dados.
+1. **Carregar os dados ajustados.** As contagens mensais ao nível da unidade sanitária provêm do módulo Ajustes da qualidade dos dados. A contagem utilizada é a contagem não ajustada ou a contagem ajustada para valores atípicos. As contagens imputadas com base na completude são deliberadamente rejeitadas: este módulo modela ele próprio as lacunas nos relatórios, pelo que tem de as identificar nos dados.
 
-2. **Construir a grelha «unidade de saúde por mês».** Para cada indicador, cada unidade de saúde é emparelhada com cada mês do período. Uma célula é marcada como «reportada» quando existe um valor e como «não reportada» nos restantes casos. Os meses anteriores ao primeiro relatório de uma unidade de saúde são omitidos por predefinição, pelo que uma unidade que tenha aberto a meio do período não é considerada «silenciosa» antes de existir.
+2. **Construir a grelha «unidade sanitária por mês».** Para cada indicador, cada unidade sanitária é emparelhada com cada mês do período. Uma célula é marcada como «reportada» quando existe um valor e como «não reportada» nos restantes casos. Os meses anteriores ao primeiro relatório de uma unidade sanitária são omitidos por predefinição, pelo que uma unidade que tenha aberto a meio do período não é considerada «silenciosa» antes de existir.
 
 3. **Aplicar a política do zero.** Algumas instâncias do HMIS armazenam um zero explícito quando uma unidade não reportou qualquer atividade; outras preenchem automaticamente com zero quando nada foi enviado. Uma regra configurável determina quais os zeros que correspondem a relatórios reais e quais são reclassificados como dados em falta.
 
@@ -73,7 +73,7 @@ A sazonalidade é representada por pares de termos seno e cosseno. O valor prede
 
 **Política de zeros**
 
-Estão disponíveis cinco configurações. `all` trata cada zero como um relatório real de atividade nula e é a configuração predefinida. `none` trata cada zero como ausente. O `auto` mantém um zero como valor real apenas quando a unidade de saúde submeteu pelo menos um outro indicador nesse mês, e o `strict` exige adicionalmente que esse outro indicador seja superior a zero, para sistemas que preenchem automaticamente zeros em todos os indicadores de uma só vez. `detect` escolhe entre `all`, `auto` e `strict` com base na proporção e no padrão dos zeros nos dados.
+Estão disponíveis cinco configurações. `all` trata cada zero como um relatório real de atividade nula e é a configuração predefinida. `none` trata cada zero como ausente. O `auto` mantém um zero como valor real apenas quando a unidade sanitária submeteu pelo menos um outro indicador nesse mês, e o `strict` exige adicionalmente que esse outro indicador seja superior a zero, para sistemas que preenchem automaticamente zeros em todos os indicadores de uma só vez. `detect` escolhe entre `all`, `auto` e `strict` com base na proporção e no padrão dos zeros nos dados.
 
 **Instalações novas e encerradas**
 
@@ -178,7 +178,7 @@ $$
 \text{expected}_{A,t} = \sum_{f \in R_{A,t}} \tilde\mu_{f,t}
 $$
 
-onde $\tilde\mu_{f,t}$ é a mediana a posteriori de $\mu_{f,t}$. O intervalo predefinido soma os quantis de 2,5% e 97,5% ao nível da unidade de saúde sobre o mesmo conjunto. Com amostras conjuntas da posteriori, somam-se 500 amostras de $\mu$ em cada área e mês e, em vez disso, consideram-se os quantis de 2,5% e 97,5% dessas somas.
+onde $\tilde\mu_{f,t}$ é a mediana a posteriori de $\mu_{f,t}$. O intervalo predefinido soma os quantis de 2,5% e 97,5% ao nível da unidade sanitária sobre o mesmo conjunto. Com amostras conjuntas da posteriori, somam-se 500 amostras de $\mu$ em cada área e mês e, em vez disso, consideram-se os quantis de 2,5% e 97,5% dessas somas.
 
 **Decomposição da diferença.** Para cada célula da grelha, incluindo os meses sem dados, é reconstruída uma intensidade prevista $\hat\mu_{f,t}$ a partir dos efeitos fixos e do efeito da instalação. Em seguida,
 
@@ -216,11 +216,11 @@ Os últimos meses da série merecem cautela por uma razão diferente: os relató
 
 ## Método anterior (cartas de controlo, utilizado até 2026)
 
-Até 2026, a FASTR detetava perturbações com cartas de controlo e regressão em painel aplicadas aos volumes de serviços somados por província ou distrito. Esse método foi substituído pelo modelo bayesiano descrito acima porque modelava o total da área e não cada unidade de saúde. Os relatórios em falta eram preenchidos e depois modelados com o resto, pelo que um mês em que algumas unidades não reportaram podia parecer uma quebra nos serviços, e os desvios eram avaliados face a limiares fixos e não face à incerteza do modelo. Os resultados dos dois métodos não são diretamente comparáveis: os valores de perturbação dos relatórios produzidos com o método anterior não devem ser postos lado a lado com os do módulo Detecção de perturbações. O código do método anterior continua no histórico do repositório [FASTR-Analytics/modules](https://github.com/FASTR-Analytics/modules), como módulo `m003`.
+Até 2026, a FASTR detetava perturbações com cartas de controlo e regressão em painel aplicadas aos volumes de serviços somados por província ou distrito. Esse método foi substituído pelo modelo bayesiano descrito acima porque modelava o total da área e não cada unidade sanitária. Os relatórios em falta eram preenchidos e depois modelados com o resto, pelo que um mês em que algumas unidades não reportaram podia parecer uma quebra nos serviços, e os desvios eram avaliados face a limiares fixos e não face à incerteza do modelo. Os resultados dos dois métodos não são diretamente comparáveis: os valores de perturbação dos relatórios produzidos com o método anterior não devem ser postos lado a lado com os do módulo Detecção de perturbações. O código do método anterior continua no histórico do repositório [FASTR-Analytics/modules](https://github.com/FASTR-Analytics/modules), como módulo `m003`.
 
 | | Método anterior | Método bayesiano |
 |---|---|---|
-| **Unidade modelada** | Total do distrito ou da província | Cada unidade de saúde |
+| **Unidade modelada** | Total do distrito ou da província | Cada unidade sanitária |
 | **Relatórios em falta** | Preenchidos e depois modelados | Modelados como pergunta separada |
 | **Volume esperado** | Tendência + época sobre o total | Tendência + época + nível próprio de cada unidade |
 | **Incerteza** | Limiares fixos | Intervalo de credibilidade de 95% |

@@ -29,14 +29,14 @@ Le SNIS montre les services fournis ; l'enquête FOSA, ceux qui *pouvaient* l'ê
 *Trimestrielle*
 
 - Mesure la **capacité opérationnelle** : personnel, intrants, infrastructures
-- Repère les manques, FOSA par FOSA
+- Repère les manques, formation par formation
 - Ne dit **pas** s'ils ont affecté les services
 
 </div>
 
 </div>
 
-> **Exemple.** CPN1 en baisse de 20 % dans une région (SNIS), 60 % de ses FOSA sans intrants CPN (FOSA) ⇒ baisse liée à l'offre.
+> **Exemple.** CPN1 en baisse de 20 % dans une région (SNIS), 60 % de ses formations sanitaires sans intrants CPN (FOSA) ⇒ baisse liée à l'offre.
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

@@ -5,149 +5,112 @@
 
 ## Visão geral
 
-Esta secção descreve o processo de identificação de questões políticas e programáticas prioritárias e de seleção de indicadores apropriados para a análise FASTR. Ela fornece uma abordagem estruturada para garantir que as análises FASTR sejam orientadas pela demanda, analiticamente viáveis e alinhadas com as prioridades nacionais.
+Uma análise FASTR parte de uma questão a que alguém precisa de responder e de indicadores que permitem responder-lhe. Este capítulo explica como uma equipa escolhe as questões prioritárias de política e de programa, e como seleciona os indicadores para a análise. O objetivo é uma análise que responde a uma necessidade real, que os dados permitem fazer e que corresponde às prioridades nacionais. O capítulo trata quatro temas:
 
-Especificamente, esta secção abrange:
-
-1. **Definição de questões prioritárias**  
-   Um quadro para formular questões analíticas prioritárias, relevantes, com resposta possível e alinhadas com as estratégias nacionais e as necessidades de decisão.
-
-2. **Seleção de indicadores**  
-   O que faz um bom indicador FASTR: volume elevado, boa completude, e contagens em vez de percentagens.
-
-3. **Indicadores principais FASTR**  
-   O conjunto principal de indicadores SRMNIA-N e a forma como os países acrescentam os seus.
-
-4. **Preparação para a extração de dados**  
-   O que deve ser decidido antes da extração dos dados, descrito no capítulo seguinte.
+1. **Definir questões prioritárias:** como formular uma questão prioritária relevante, a que se pode responder, e que corresponde às estratégias nacionais e às decisões a tomar
+2. **Selecionar indicadores:** o que faz um bom indicador FASTR (volume elevado, boa completude, e contagens em vez de percentagens)
+3. **Indicadores principais FASTR:** o conjunto principal de indicadores SRMNIA-N e a forma como os países acrescentam os seus
+4. **Preparar a extração de dados:** o que deve ser decidido antes da extração dos dados, descrita no capítulo seguinte
 
 ---
 
-## Definição de questões prioritárias
+## Definir questões prioritárias
 
-A utilização efectiva dos dados de rotina depende de questões analíticas bem definidas. As questões prioritárias fornecem orientações para as análises FASTR e ajudam a garantir que os resultados são relevantes e acionáveis para os decisores.
+Os dados de rotina são mais úteis quando a questão é clara. Uma questão prioritária dá direção a uma análise FASTR. Garante que os resultados são úteis para os decisores e podem levar a ações.
 
-**As caraterísticas de uma boa pergunta prioritária incluem**
+Uma boa questão prioritária tem cinco características:
 
-- **Aborda um problema prioritário**
-  Centra-se em tópicos de interesse claro para os decisores políticos e gestores de programas.
+- **Trata de um tema prioritário:** o tema interessa claramente aos decisores políticos e aos gestores de programas
+- **É relevante:** é suficientemente importante para justificar uma análise e informar uma decisão
+- **Está ligada à realidade atual:** liga-se aos desafios, reformas ou choques que afetam hoje a prestação de serviços
+- **Importa a pessoas concretas:** trata de um tema que importa a pessoas ou grupos concretos que planeiam ou prestam os serviços
+- **Tem resposta possível:** os dados, os métodos e o tempo disponíveis chegam para lhe responder
 
-- **Relevante**
-  Suficientemente importante para justificar a análise e informar a tomada de decisões.
+### Verificar a relevância
 
-- **Baseado nas realidades actuais**
-  Ligado aos desafios, reformas ou choques em curso que afectam a prestação de serviços.
+Seis perguntas ajudam uma equipa a decidir se uma questão é prioritária:
 
-- **Significativo para as partes interessadas**
-  Aborda questões que interessam a indivíduos ou grupos específicos envolvidos no planeamento ou na implementação.
+- **Quem** é o público?
+- **O que** precisa ou quer saber?
+- **Quando** precisa da informação?
+- **Que período ou acontecimento** lhe interessa?
+- **Porque** precisa desta informação?
+- **Como** vai utilizar os resultados?
 
-- **Respondível**
-  Pode ser abordado utilizando os dados, métodos e prazos disponíveis.
+### Quando é que uma questão tem resposta possível?
 
-### Avaliar a relevância: questões-chave a considerar
-
-Ao avaliar se uma questão é prioritária, as seguintes considerações são úteis:
-
-- **Quem** é o público-alvo?  
-- **O que é que eles precisam ou querem saber?**  
-- **Quando é que precisam da informação?**  
-- **Qual o período ou acontecimento** de interesse?  
-- **Porque é que esta informação é necessária?**  
-- **Como é que os resultados vão ser utilizados?**
-
-### O que é que queremos dizer com "respondível"?
-
-Uma pergunta é considerada respondível se as seguintes condições forem satisfeitas:
+Uma questão tem resposta possível quando se cumprem três condições.
 
 **Disponibilidade de dados**
-- Os dados necessários existem e são de tipo, quantidade e qualidade suficientes.
+- Os dados necessários existem e são do tipo, da quantidade e da qualidade adequados
 
 **Viabilidade analítica**
-- Estão disponíveis métodos adequados e estatisticamente válidos, cuja aplicação é viável.
+- Existem métodos adequados e estatisticamente válidos, e a equipa consegue aplicá-los
 
-**Oportunidade**
-- A análise pode ser concluída dentro do prazo exigido (por exemplo, ciclos de relatórios trimestrais).
+**Prazos**
+- A análise pode ser concluída no tempo disponível (por exemplo, dentro de um ciclo trimestral de relatórios)
 
-### Estrutura PICO para formular perguntas com resposta
+### Estrutura PICO para formular questões com resposta possível
 
-A estrutura PICO, comummente utilizada na saúde pública e na investigação baseada em evidências, fornece uma forma estruturada de formular perguntas claras e com resposta.
+A estrutura PICO é uma forma comum, em saúde pública e na investigação baseada em evidências, de formular uma questão clara e com resposta possível. Cada letra designa uma parte da questão.
 
 | Componente | Descrição |
 |----------|-------------|
-| **População** | A população ou grupo de interesse
-| **Intervenção** | O serviço, programa ou ação que está a ser examinado
-| **Comparação** | A linha de base ou condição de comparação relevante, se aplicável
-| **Resultado** | A mudança esperada ou o objetivo de saúde pública
+| **População** | A população ou o grupo a que a questão diz respeito |
+| **Intervenção** | O serviço, programa ou ação que está a ser examinado |
+| **Comparação** | A situação de referência ou o grupo de comparação, se existir |
+| **Resultado** | A mudança esperada ou o objetivo de saúde pública |
 
 ---
 
 ## Seleção de indicadores: o que faz um bom indicador FASTR?
 
-A seleção de indicadores é fundamental para a qualidade e a utilidade da análise FASTR. Os indicadores devem ser escolhidos com base nos seguintes critérios:
+A escolha dos indicadores determina a qualidade e a utilidade de uma análise FASTR. Os indicadores escolhem-se segundo cinco critérios:
 
-- **Relevância**
-  O indicador está em conformidade com as questões prioritárias e os objectivos políticos.
+- **Relevância:** o indicador corresponde às questões prioritárias e aos objetivos políticos
+- **Volume:** as unidades sanitárias notificam o indicador em números suficientemente elevados para permitir uma análise fiável
+- **Completude:** a maioria das unidades sanitárias notifica o indicador, mês após mês
+- **Frequência:** o indicador é notificado com frequência suficiente (normalmente todos os meses) para uma análise de ciclo rápido, ou seja, uma análise repetida de poucos em poucos meses para que os resultados se mantenham atuais
+- **Tipo:** o indicador é uma contagem de serviços prestados
 
-- **Volume**
-  O indicador é comunicado em volumes suficientemente elevados para permitir uma análise sólida.
+### Porquê escolher indicadores de volume elevado?
 
-- **Exaustividade**
-  A exaustividade dos relatórios é elevada em todas as instalações e ao longo do tempo.
+Um dos principais pontos fortes da abordagem FASTR é o ajustamento dos problemas de qualidade dos dados. Os indicadores com números elevados prestam-se melhor a isto, por três razões:
 
-- **Frequência**
-  O indicador é comunicado com frequência suficiente (normalmente mensal) para permitir uma análise de ciclo rápido.
+- **Os valores atípicos pesam menos:** um valor atípico é um valor muito afastado do que a unidade sanitária costuma notificar. Quando os números são pequenos, um único valor pode alterar muito a tendência
+- **As estimativas são mais estáveis:** os números elevados reduzem a variação aleatória, o que permite detetar as tendências de forma mais fiável
+- **As verdadeiras anomalias são mais fáceis de ver:** com contagens elevadas, é mais fácil distinguir um verdadeiro valor atípico da variação normal de um mês para o outro
 
-- **Tipo**
-  O indicador representa uma contagem de serviços prestados.
+Os indicadores de contagem também podem ser verificados e ajustados de forma contínua antes de as proporções ou a cobertura serem calculadas separadamente a partir deles.
 
-### Porquê concentrar-se em indicadores de grande volume?
+### Porquê escolher indicadores com completude elevada?
 
-Um dos principais pontos fortes da abordagem FASTR é a sua capacidade de se ajustar aos problemas de qualidade dos dados. Indicadores de alto volume são mais adequados para este processo porque:
+A completude é a parte dos relatórios esperados que as unidades sanitárias enviam de facto. Os indicadores com completude elevada são preferidos porque:
 
-- **Sensibilidade reduzida a valores discrepantes**
-  Nos indicadores de baixo volume, os pontos de dados individuais podem afetar desproporcionadamente as tendências.
+- **Os dados são mais fiáveis:** dados mais completos reduzem o enviesamento e dão uma imagem mais fiel da prestação de serviços
+- **A análise é coerente:** uma completude elevada permite comparações justas ao longo do tempo e entre áreas
+- **Os resultados enganam menos:** com dados incompletos, uma quebra na notificação pode parecer uma quebra na utilização dos serviços quando nada mudou realmente
 
-- **Estimativas mais estáveis**
-  Os dados de elevado volume reduzem a variabilidade aleatória e melhoram a fiabilidade da deteção de tendências.
+Métodos estatísticos como a imputação podem preencher as lacunas dos dados incompletos. A imputação estima um valor em falta a partir dos valores à sua volta e, por isso, assenta em pressupostos sobre os valores em falta. Ver [Ajustamento da qualidade dos dados](05_data_quality_adjustment.md) para mais pormenores.
 
-- **Identificação mais clara das verdadeiras anomalias**
-  As contagens mais elevadas facilitam a distinção entre anomalias genuínas e variações naturais.
-
-Os indicadores de contagem também permitem a validação e o ajustamento contínuos antes de as proporções ou medidas de cobertura serem derivadas externamente.
-
-### Porquê concentrar-se em indicadores de elevada exaustividade?
-
-Indicadores com alta completude de relatório são preferidos porque eles:
-
-- **Melhoram a fiabilidade dos dados**
-  Dados mais completos reduzem o enviesamento e fornecem uma imagem mais representativa da prestação de serviços.
-
-- **Apoiam uma análise coerente**
-  Uma elevada exaustividade permite comparações significativas ao longo do tempo e em áreas geográficas.
-
-- **Reduzir erros de interpretação**
-  Os dados incompletos podem sugerir falsamente alterações na utilização dos serviços quando as alterações são motivadas por lacunas nos relatórios e não por tendências reais.
-
-Embora possam ser utilizados métodos estatísticos como a imputação para tratar dados incompletos, estes métodos requerem pressupostos sobre os valores em falta. São fornecidos mais pormenores em [Ajustamento da qualidade dos dados] (05_data_quality_adjustment.md).
-
-### Porquê concentrar-se em indicadores de contagem?
+### Porquê escolher indicadores de contagem?
 
 **Limitações dos indicadores de proporção**
 
-- As proporções limitam a capacidade de ajustar os numeradores e denominadores separadamente para questões de qualidade dos dados.  
-- Os numeradores e denominadores podem ser afectados por diferentes fontes de erro.  
-- Separar as contagens da estimativa do denominador permite um ajustamento mais transparente e flexível.
+- Uma proporção tem um numerador (o número de cima) e um denominador (o número de baixo). Numa proporção, não é possível ajustar os dois separadamente para os problemas de qualidade dos dados
+- O numerador e o denominador podem ser afetados por erros diferentes
+- Separar as contagens da estimativa dos denominadores torna o ajustamento mais transparente e mais flexível
 
-**A mortalidade como um acontecimento raro**
+**A mortalidade é um acontecimento raro**
 
-- Os indicadores de mortalidade são normalmente de baixa frequência e não se adequam a ajustamentos frequentes.  
-- Estes indicadores são geralmente melhor analisados utilizando dados anuais do que mensais ou trimestrais.
+- Os óbitos são normalmente notificados em números pequenos; por isso, os indicadores de mortalidade não se prestam a ajustamentos frequentes
+- Em geral, é melhor analisar estes indicadores com dados anuais do que com dados mensais ou trimestrais
 
 ---
 
 ## Indicadores principais FASTR
 
-A abordagem FASTR centra-se num conjunto central de indicadores SRMNIA-N que representam pontos-chave ao longo da continuidade da saúde e nutrição reprodutiva, materna, neonatal, infantil e do adolescente em países de baixo e médio rendimento. Estes indicadores têm normalmente um maior volume de relatórios e são mais completos e servem como indicadores de padrões mais alargados de prestação de serviços.
+A abordagem FASTR utiliza um conjunto principal de indicadores SRMNIA-N. SRMNIA-N designa a saúde reprodutiva, materna, neonatal, infantil e dos adolescentes, e a nutrição. Os indicadores principais marcam pontos-chave deste contínuo de cuidados nos países de baixo e médio rendimento. Têm normalmente volumes e completude mais elevados do que os outros indicadores e servem de indicadores indiretos (referências que representam um conjunto mais amplo) da prestação de serviços em geral.
 
 Os indicadores principais são:
 
@@ -160,11 +123,11 @@ Os indicadores principais são:
 - Pentavalente, 3.ª dose (Penta3)
 - Consultas externas
 
-As consultas externas também são incluídas como um indicador da utilização global dos serviços de saúde. Podem ser acrescentados indicadores específicos de cada país ou programa, conforme necessário, para refletir as prioridades nacionais.
+As consultas externas estão incluídas como indicador indireto da utilização global dos serviços de saúde. Os países e os programas podem acrescentar os seus próprios indicadores para refletir as prioridades nacionais.
 
 ---
 
-## Preparação para a extração de dados
+## Preparar a extração de dados
 
 Antes da extração, a equipa confirma como cada indicador selecionado é registado no DHIS2, associa cada indicador ao seu elemento de dados DHIS2 e acorda o período a extrair. O capítulo seguinte, [Extração de dados](02_data_extraction.md), descreve estes passos e a importação dos dados na plataforma FASTR.
 
@@ -192,7 +155,7 @@ Um caso de utilização de dados é um cenário específico em que os dados são
 
 **Por que é importante definir um caso de uso de dados?**
 
-- Conduz a melhores resultados, alinhando os esforços de dados com os objectivos organizacionais.
+- Conduz a melhores resultados, alinhando os esforços de dados com os objetivos organizacionais.
 - Orienta a tomada de decisões, fornecendo um quadro claro para a análise
 - Aumenta a eficiência, concentrando as análises num conjunto de indicadores-chave relevantes para resolver uma necessidade específica de dados
 <!-- /SLIDE -->

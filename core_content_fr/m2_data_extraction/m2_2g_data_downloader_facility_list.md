@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Data Downloader : Liste des établissements
+## Data Downloader : liste des formations sanitaires
 
 <div class="columns">
 <div>
@@ -14,12 +14,12 @@ paginate: true
 </div>
 <div>
 
-**Gestion des établissements**
+**Gestion des formations sanitaires**
 
-- Voir la liste complète des établissements
+- Voir la liste complète des formations sanitaires
 - Filtrer par niveau administratif
-- Rechercher par nom d'établissement
-- Exporter les données de l'établissement
+- Rechercher par nom de formation sanitaire
+- Exporter les données de la formation sanitaire
 
 </div>
 </div>

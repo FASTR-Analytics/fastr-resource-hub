@@ -1,68 +1,68 @@
 # Data extraction
 
-> **Note:** Content in this section draws on existing FASTR presentation materials and is subject to revision.
+> **Note:** This chapter draws on existing FASTR presentation materials and may be revised.
 
 ## Overview
 
-This section describes the rationale, requirements, and recommended practices for extracting routine service delivery data from DHIS2 for use in the FASTR analytical pipeline.
+This chapter explains why FASTR extracts routine service delivery data from DHIS2, what the extracted data must look like, and how to extract them for the FASTR analysis.
 
 ### Why extract data from DHIS2?
 
 **Data quality adjustment**
 
-The FASTR approach prioritizes systematic data quality adjustment to enable more rigorous use of routine DHIS2 data and to generate analytically robust, policy-relevant estimates. The methodology includes standardized procedures to:
+The FASTR approach adjusts routine DHIS2 data for data quality problems in a systematic way. This lets countries use the data with more confidence and produce reliable estimates that are useful for policy. The method includes standard steps to:
 
-- Identify and adjust for outliers  
-- Adjust for incomplete reporting  
-- Apply consistent data quality metrics across indicators and facilities  
+- Find outliers and adjust for them
+- Adjust for incomplete reporting
+- Apply the same data quality measures to every indicator and every facility
 
-These procedures require data processing and statistical operations that cannot be implemented within DHIS2’s native analytics environment.
+These steps need data processing and statistical operations that DHIS2's own analytics tools cannot do.
 
-**Analysis complexity**
+**More advanced analysis**
 
-FASTR applies statistical methods that account for seasonality and reporting gaps, and that extend beyond the descriptive trend analysis available in DHIS2. While DHIS2 supports visualization of raw service delivery trends, FASTR enables additional analytical capabilities, including:
+FASTR uses statistical methods that account for seasonality (the normal rise and fall of services at certain times of year) and for gaps in reporting. These go beyond the descriptive trend analysis available in DHIS2. DHIS2 can chart raw service delivery trends. FASTR adds:
 
-- Identification of statistically significant increases or decreases in service volumes  
-- Adjustment for data quality limitations  
-- Explicit accounting for expected seasonal variation  
-- Comparison of service delivery across key periods, such as before and after policy reforms, shocks, or disruptions  
+- Detection of statistically significant increases or decreases in service volumes
+- Adjustment for data quality problems
+- Explicit accounting for expected seasonal variation
+- Comparison of service delivery across key periods, such as before and after a policy reform, a shock or a disruption
 
-The choice between relying solely on DHIS2 analytics and applying the FASTR approach should be guided by the intended analytical purpose. FASTR is designed for analyses that require greater statistical rigor, comparability over time, and consistency across geographic levels.
+Whether to use DHIS2 analytics alone or the FASTR approach depends on the purpose of the analysis. FASTR is designed for analyses that need more statistical rigor, results that can be compared over time, and consistency across geographic levels.
 
 > **Extract counts, not percentages**
 >
-> The FASTR pipeline requires **raw service counts** — the actual number of events reported by each facility each month (e.g., *"152 children received Penta1 at this facility in March 2024"*). It does **not** accept percentages, proportions, rates, or pre-calculated coverage figures.
+> The FASTR pipeline needs **raw service counts**: the actual number of events each facility reported each month (for example, *"152 children received Penta1 at this facility in March 2024"*). It does **not** accept percentages, proportions, rates or coverage figures that were calculated beforehand.
 >
 > **Why this matters:**
 >
-> - **Outlier detection works on magnitude.** A facility reporting 850 ANC1 visits when its usual range is 100–200 is obviously an outlier. The same facility reporting *"92% coverage"* tells us nothing — the percentage is bounded by 100, hides the underlying volume, and erases the signal we use to flag reporting errors.
-> - **Counts can be added across facilities; percentages cannot.** To get a regional or national total, the platform sums facility counts. Averaging percentages across facilities of different sizes gives the wrong answer (a 100-bed hospital and a 5-bed health post would weigh equally).
-> - **The platform builds the denominator itself.** The Coverage denominators module derives the target population (pregnant women, infants, etc.) from HMIS data, surveys, and UN projections. The Coverage estimates module then calculates coverage as `count ÷ denominator`. If you feed in a coverage % directly, there is no count to divide and no comparison to make.
-> - **Adjustment imputes counts.** The data quality assessment and adjustments modules detect outliers using statistical thresholds on raw values and fill missing months using averages of the surrounding months. Both methods are statistically meaningless on percentages.
+> - **Outlier detection works on size.** A facility that reports 850 ANC1 visits when it usually reports 100 to 200 is clearly an outlier. If the same facility reports *"92% coverage"*, we learn nothing: a percentage cannot go above 100, it hides the number of visits behind it, and it removes the signal used to flag reporting errors.
+> - **Counts can be added across facilities; percentages cannot.** To get a regional or national total, the platform adds up the facility counts. Averaging percentages across facilities of different sizes gives the wrong answer, because a 100-bed hospital and a 5-bed health post would count equally.
+> - **The platform builds the denominator itself.** The Coverage denominators module estimates the target population (pregnant women, infants and so on) from HMIS data, surveys and UN projections. The Coverage estimates module then calculates coverage as `count ÷ denominator`. If a coverage percentage is entered directly, there is no count to divide and nothing to compare.
+> - **Adjustment imputes counts.** The data quality assessment and data quality adjustments modules detect outliers with statistical thresholds applied to raw values, and fill missing months with the average of the surrounding months. Neither method makes statistical sense on percentages.
 >
-> **What to extract:** the numerator only — number of services delivered, doses given, visits recorded, deaths registered, etc. The platform handles aggregation, adjustment, and coverage calculation.
+> **What to extract:** the numerator only, meaning the number of services delivered, doses given, visits recorded, deaths registered and so on. The platform handles aggregation, adjustment and the calculation of coverage.
 >
-> **Common pitfalls to avoid:**
+> **Common mistakes to avoid:**
 >
-> - DHIS2 *"data elements"* that store coverage % directly (e.g. `ANC1 coverage rate`) — extract the underlying count instead (e.g. `ANC1 visits — first contact`).
-> - Indicators pre-aggregated by month or quarter at the district level — extract facility-month rows instead.
-> - Computed indicators like *"% of fully immunized children"* — feed in the underlying components separately (BCG, Penta1, Measles1, etc.).
+> - DHIS2 *"data elements"* that store a coverage percentage directly (for example `ANC1 coverage rate`): extract the count behind it instead (for example `ANC1 visits — first contact`)
+> - Indicators already totaled by month or quarter at district level: extract one row per facility per month instead
+> - Calculated indicators such as *"% of fully immunized children"*: enter the components separately instead (BCG, Penta1, Measles1 and so on)
 
-### What format and granularity is required?
+### What format and level of detail are needed?
 
-Data should be extracted for each **indicator of interest**, at **facility level**, and at a **monthly** time step for the **period of analysis**.
+Extract the data for each **indicator of interest**, at **facility level**, **month by month**, for the whole **period of analysis**.
 
-- Data must be stored in **long format**, with one row per observation  
-- Data should be saved in **.csv format**  
-- Data may be stored in a single file or split across multiple files, which can be combined during upload to the analysis platform  
+- Store the data in **long format**, with one row per observation (one indicator, one facility, one month)
+- Save the data in **.csv format**
+- The data can be in a single file or split across several files; the files can be combined when they are uploaded to the analysis platform
 
-**Why monthly facility-level data?**
+**Why monthly, facility-level data?**
 
-Using the most granular data available enables more precise assessment of reporting patterns and data quality issues. Monthly, facility-level data allow for robust adjustment of reporting completeness, identification of facility-specific anomalies, and estimation of trends over time while accounting for seasonal variation. This level of granularity supports full implementation of the FASTR methodology.
+The most detailed data give the most precise view of reporting patterns and data quality problems. Monthly, facility-level data make it possible to adjust reliably for incomplete reporting, to find problems specific to one facility, and to estimate trends over time while taking seasonal variation into account. This level of detail is needed to apply the full FASTR method.
 
 ### Key variables
 
-The extracted dataset should include the following minimum set of variables:
+The extracted dataset should include at least these variables:
 
 | Element | Description |
 |--------|-------------|
@@ -71,7 +71,9 @@ The extracted dataset should include the following minimum set of variables:
 | Indicator name | Name of the indicator |
 | Total / count | Aggregated indicator value |
 
-**Organisational unit terms**
+**Organization unit terms**
+
+An organization unit (org unit) is any place in the DHIS2 hierarchy, from the country down to a facility.
 
 | Term | Description |
 |------|-------------|
@@ -112,45 +114,45 @@ The extracted dataset should include the following minimum set of variables:
 
 ### How much data?
 
-**Initial FASTR analysis**
+**First FASTR analysis**
 
-For initial implementation, it is generally recommended to extract approximately **five years of historical data**. The appropriate time window should be determined based on:
+For a first analysis, extract about **five years of past data**. Decide the exact period based on:
 
-- Data availability and completeness  
-- Consistency of indicator definitions over time  
-- Characteristics of the national routine data system  
+- How available and complete the data are
+- Whether indicator definitions stayed the same over time
+- How the national routine data system works
 
-A multi-year time series improves the reliability of trend estimation and seasonal adjustment.
+A time series covering several years gives more reliable estimates of trends and of seasonal patterns.
 
-**Routine update to FASTR analysis**
+**Routine updates to the FASTR analysis**
 
-For routine updates (e.g., quarterly implementation):
+For routine updates (for example, every quarter):
 
-- Begin with the existing FASTR database and extract data for the most recent months not yet included (typically a **three-month period**)  
-- Re-extract the **three preceding months** to account for late reporting or revisions to recent data  
-- If substantial revisions to historical data are suspected, consider re-extracting a longer historical period  
+- Start from the existing FASTR database and extract the most recent months not yet included (usually a **three-month period**)
+- Extract the **three months before that** again, to capture late reports and corrections to recent data
+- If you suspect large corrections to older data, extract a longer past period again
 
 ### Tools for data extraction
 
-*Full documentation content to be developed.*
+*Full documentation to be developed.*
 
 This section will cover:
-- DHIS2 data export options  
-- API-based extraction methods  
-- Data transformation requirements  
-- Quality assurance checks on extracted data  
+- DHIS2 data export options
+- Extraction through the DHIS2 API (application programming interface)
+- Data transformation requirements
+- Quality checks on extracted data
 
 ## Importing data into the FASTR platform
 
-The Data Downloader described above produces files. On a country instance of the FASTR platform, the same data is pulled directly from DHIS2 by the platform itself, with no file in between. Three things have to exist, in this order: a stored DHIS2 connection, a list of indicators, and an import.
+Extracting with the Data Downloader app produces files. On a country instance of the FASTR platform, the platform pulls the same data directly from DHIS2, with no file in between. Three things must be set up, in this order: a stored DHIS2 connection, a list of indicators, and an import.
 
 ### The DHIS2 connection
 
-An administrator stores one DHIS2 connection per instance, on the **Data** page, **DHIS2 connection** card: the DHIS2 URL and the credentials of a DHIS2 user who can read data and metadata. The connection is saved encrypted and used by every search and every import, so nobody types credentials again.
+An administrator stores one DHIS2 connection per instance, on the **Data** page, in the **DHIS2 connection** card. The connection holds the DHIS2 URL and the login details of a DHIS2 user who can read data and metadata. It is saved encrypted and used for every search and every import, so nobody has to type the login details again.
 
 ### The indicator list
 
-All indicators of the instance live in one table (**Data → HMIS → Indicators**). Each row has an **Indicator ID** (lowercase letters, digits and underscores, for example `anc1`), a **label** shown on charts, and a **type**:
+All indicators of the instance are kept in one table (**Data → HMIS → Indicators**). Each row has an **Indicator ID** (lowercase letters, digits and underscores, for example `anc1`), a **label** shown on charts, and a **type**:
 
 | Type | What it is | How it gets data |
 |------|------------|------------------|
@@ -159,22 +161,22 @@ All indicators of the instance live in one table (**Data → HMIS → Indicators
 | **Sum** | The sum of other indicators | Computed from its members |
 | **Calculated** | A formula over other indicators and population figures | Computed by the Service utilization module when a results package is generated |
 
-Rows marked **Special** are the indicators the analysis modules read by ID (`anc1`, `delivery`, `bcg`, `penta1` and the others). They are filled with the right DHIS2 code rather than recreated.
+Rows marked **Special** are the indicators that the analysis modules read by their ID (`anc1`, `delivery`, `bcg`, `penta1` and the others). Fill these rows with the right DHIS2 code; do not create them again.
 
-To add DHIS2 elements, click **Add from DHIS2**, search DHIS2 by name or ID, click **Add** next to each element, then **Next: name indicators**, give each an ID and a label, and **Save**. A subgroup such as an age band is added from the element's category option combination line rather than from the main line.
+To add DHIS2 elements, click **Add from DHIS2** and search DHIS2 by name or ID. Click **Add** next to each element, then **Next: name indicators**. Give each element an ID and a label, then click **Save**. To add a subgroup, such as an age band, use the element's category option combination line, not its main line.
 
 ### The import
 
-**Data → HMIS → Data → Imports** has three tabs, **Current**, **Future** and **History**, and the button **New DHIS2 import**. The wizard has four steps:
+The **Data → HMIS → Data → Imports** page has three tabs, **Current**, **Future** and **History**, and a **New DHIS2 import** button. The import wizard has four steps:
 
-1. **Indicators**: tick the indicators to fetch. Calculated, Sum and Uploaded indicators are not fetched, because a DHIS2 import cannot fetch them; the wizard says so.
-2. **Time**: **Now**, **Once, at a set time**, or **Recurring** (daily, weekly, monthly or every three months, with a start time and time zone). A recurring import is how an instance stays current without anyone remembering to run it.
-3. **Config**: the period range, as a starting year and month and a number of months.
-4. **Review & launch**: the connection, the indicators, the window and the number of (DHIS2 element, month) pairs to fetch. The review step also asks DHIS2 about the selection before launch and warns about ids that point to a DHIS2 formula rather than a data element, and about ids DHIS2 no longer knows. Click **Start import**.
+1. **Indicators:** tick the indicators to fetch. A DHIS2 import cannot fetch Calculated, Sum or Uploaded indicators, so these are left out; the wizard says so.
+2. **Time:** **Now**, **Once, at a set time**, or **Recurring** (daily, weekly, monthly or every three months, with a start time and time zone). A recurring import keeps an instance up to date without anyone having to remember to run it.
+3. **Config:** the period range, given as a starting year and month and a number of months.
+4. **Review & launch:** the connection, the indicators, the period and the number of (DHIS2 element, month) pairs to fetch. Before launch, this step also checks the selection with DHIS2. It warns about ids that point to a DHIS2 formula rather than a data element, and about ids that DHIS2 no longer recognizes. Click **Start import**.
 
-The import runs on the server. The **Current** tab shows progress, **History** records the result, and the import keeps every pair that succeeded even if some failed. The HMIS Data page's **Ledger** tab lists, per indicator, the months with data, the last import and any failed months, and lets you retry just those.
+The import runs on the server. The **Current** tab shows its progress, and **History** records the result. The import keeps every pair that succeeded, even if some failed. The **Ledger** tab of the HMIS Data page lists, for each indicator, the months with data, the last import and any failed months, and lets you retry only those months.
 
-An import changes the instance's data, not what visualizations, slide decks and reports show. These products read from a results package, so after an import an administrator generates a new package (**Results → Generate new results package**), opens it when it is **Ready**, pins it, and moves each product to it. The sequence import, generate, pin is the monthly routine of an instance.
+An import changes the data of the instance. It does not change what visualizations, slide decks and reports show, because these products read from a results package. After an import, an administrator generates a new package (**Results → Generate new results package**), opens it when it is **Ready**, pins it, and moves each product to it. Import, generate, pin: this is the monthly routine of an instance.
 
 ---
 

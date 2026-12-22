@@ -10,6 +10,6 @@ Um caso de utilização de dados é um cenário específico em que os dados são
 
 **Por que é importante definir um caso de uso de dados?**
 
-- Conduz a melhores resultados, alinhando os esforços de dados com os objectivos organizacionais.
+- Conduz a melhores resultados, alinhando os esforços de dados com os objetivos organizacionais.
 - Orienta a tomada de decisões, fornecendo um quadro claro para a análise
 - Aumenta a eficiência, concentrando as análises num conjunto de indicadores-chave relevantes para resolver uma necessidade específica de dados

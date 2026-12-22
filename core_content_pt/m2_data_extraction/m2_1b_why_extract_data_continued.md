@@ -18,5 +18,5 @@ paginate: true
 NOTAS DO APRESENTADOR:
 - Queremos usar os dados mais granulares a que temos acesso para fazer avaliações mais precisas da qualidade e dos ajustes dos dados
 - Também queremos poder analisar as tendências ao longo do tempo, tendo em conta factores como a sazonalidade
-- A utilização de dados mensais a nível dos estabelecimentos permite-nos efetuar uma análise mais sólida
+- A utilização de dados mensais a nível das unidades sanitárias permite-nos efetuar uma análise mais sólida
 -->

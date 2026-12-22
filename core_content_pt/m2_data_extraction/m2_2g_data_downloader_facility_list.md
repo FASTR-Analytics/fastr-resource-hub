@@ -18,8 +18,8 @@ paginate: true
 
 - Ver a lista completa de instalações
 - Filtrar por nível administrativo
-- Pesquisar por nome do estabelecimento
-- Exportar dados do estabelecimento
+- Pesquisar por nome da unidade sanitária
+- Exportar dados da unidade sanitária
 
 </div>
 </div>

@@ -50,8 +50,8 @@ slides:
 - file: m2_2g_data_downloader_facility_list.md
   order: 2.07
   variant: full
-  title: 'Data Downloader : Liste des établissements'
+  title: 'Data Downloader : liste des formations sanitaires'
 - file: m2_2h_data_downloader_facility_map.md
   order: 2.08
   variant: full
-  title: 'Data Downloader : Carte des établissements'
+  title: 'Data Downloader : carte des formations sanitaires'

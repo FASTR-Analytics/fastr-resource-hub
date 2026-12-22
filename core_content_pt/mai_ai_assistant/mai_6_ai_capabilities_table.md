@@ -14,7 +14,7 @@ paginate: true
 
 **Pode pedir:** Gráficos, explicações, comparações, relatórios, quadros de dados
 
-**As perguntas de seguimento são óptimas**
+**As perguntas de seguimento são ótimas**
 
 1. Começar de forma abrangente: "Mostre-me os resultados da qualidade dos dados por região"
 2. Reduzir: "E que tal apenas indicadores de CPN?"

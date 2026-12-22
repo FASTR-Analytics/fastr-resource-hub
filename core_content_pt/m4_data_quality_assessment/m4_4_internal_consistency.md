@@ -38,8 +38,8 @@ NOTAS DO APRESENTADOR:
 - A coerência verifica as relações lógicas: CPN1 deve ser sempre ≥ CPN4 (não se pode ter a 4ª consulta sem a 1ª)
 - Avaliamos ao nível do DISTRITO porque os pacientes deslocam-se entre unidades sanitárias dentro de um distrito
 - Exemplo: a mulher tem CPN1 no posto de saúde, CPN4 no hospital distrital - continua a ser consistente a nível distrital
-- BCG vs. partos permite uma tolerância de 30% porque nem todos os partos ocorrem em estabelecimentos de saúde
+- BCG vs. partos permite uma tolerância de 30% porque nem todos os partos ocorrem em unidades sanitárias
 - O par BCG/partos é apresentado nas saídas de consistência, mas não é contado na pontuação de AQD
 - O par da malária só é utilizado quando é escolhido nas definições e os indicadores da malária estão nos dados
-- Perguntar: No vosso contexto, é comum os pacientes procurarem serviços diferentes em estabelecimentos diferentes?
+- Perguntar: No vosso contexto, é comum os pacientes procurarem serviços diferentes em unidades sanitárias diferentes?
 -->

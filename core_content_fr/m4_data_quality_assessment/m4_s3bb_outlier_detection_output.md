@@ -19,7 +19,7 @@ paginate: true
 
 **Formule :** % Valeurs aberrantes = (valeurs signalées / total des valeurs) × 100
 
-**Interprétation :** Des taux élevés peuvent indiquer des erreurs de saisie de données ou des événements légitimes comme des campagnes. Examinez les registres des établissements pour distinguer les deux.
+**Interprétation :** Des taux élevés peuvent indiquer des erreurs de saisie de données ou des événements légitimes comme des campagnes. Examinez les registres des formations sanitaires pour distinguer les deux.
 
 </div>
 </div>
@@ -28,8 +28,8 @@ paginate: true
 PRESENTER NOTES:
 - La présence de valeurs aberrantes examine si un point de données dans une série de valeurs est extrême (anormalement élevé ou bas) par rapport aux autres de la série
 - Les valeurs aberrantes peuvent résulter de changements dans les activités programmatiques (comme une campagne intensifiée) ou peuvent être des problèmes de qualité des données
-- Pour l'analyse FASTR, les valeurs aberrantes sont les valeurs très éloignées du volume habituel de services déclaré par l'établissement. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100
-- Les valeurs aberrantes sont identifiées en évaluant la variation au sein de l'établissement des rapports mensuels pour chaque indicateur
-- Une valeur aberrante est définie comme : une valeur qui s'écarte de plus de 10 fois l'écart absolu médian (MAD) de la valeur médiane de l'établissement pour l'indicateur, OU une valeur qui représente plus de 80 % du volume de l'établissement pour cet indicateur sur les 12 mois glissants
+- Pour l'analyse FASTR, les valeurs aberrantes sont les valeurs très éloignées du volume habituel de services déclaré par la formation sanitaire. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100
+- Les valeurs aberrantes sont identifiées en évaluant la variation au sein de la formation sanitaire des rapports mensuels pour chaque indicateur
+- Une valeur aberrante est définie comme : une valeur qui s'écarte de plus de 10 fois l'écart absolu médian (MAD) de la valeur médiane de la formation sanitaire pour l'indicateur, OU une valeur qui représente plus de 80 % du volume de la formation sanitaire pour cet indicateur sur les 12 mois glissants
 - ET pour laquelle : le volume n'est pas manquant et le volume est supérieur à 100
 -->

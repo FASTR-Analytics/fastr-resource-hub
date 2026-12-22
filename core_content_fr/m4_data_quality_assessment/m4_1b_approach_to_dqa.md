@@ -6,7 +6,7 @@ paginate: true
 
 ## Raison d'être de l'évaluation de la qualité des données
 
-**Défi :** Les données de routine des établissements de santé peuvent présenter des limites de qualité :
+**Défi :** Les données de routine des formations sanitaires peuvent présenter des limites de qualité :
 - Les valeurs rapportées peuvent se situer en dehors des fourchettes plausibles
 - Les lacunes dans les rapports affectent la complétude des données
 - Il existe des incohérences entre les indicateurs connexes

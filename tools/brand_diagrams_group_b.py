@@ -123,7 +123,7 @@ PLATFORM_CAPABILITIES = {
         ai=("AI assistant", "Get help interpreting results and understanding your data"),
         where="Available inside visualizations, reports and slide decks"),
     "fr": dict(
-        caps=[("Gestion des données", "Importer les listes d'établissements et les données depuis DHIS2"),
+        caps=[("Gestion des données", "Importer les listes de formations sanitaires et les données depuis DHIS2"),
               ("Analyse des données", "Qualité des données, utilisation des services, perturbations et couverture, calculées pour vous"),
               ("Visualisation", "Explorer les résultats avec des graphiques et tableaux interactifs"),
               ("Rapports", "Rédiger un rapport et exporter en PowerPoint ou PDF"),

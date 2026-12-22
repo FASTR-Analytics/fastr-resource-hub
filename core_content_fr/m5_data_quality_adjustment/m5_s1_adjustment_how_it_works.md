@@ -6,7 +6,7 @@ paginate: true
 
 ## Comment fonctionne l'ajustement
 
-Valeurs aberrantes et valeurs manquantes sont remplacées à partir de l'historique de chaque établissement, dans cet ordre :
+Valeurs aberrantes et valeurs manquantes sont remplacées à partir de l'historique de chaque formation sanitaire, dans cet ordre :
 
 | Priorité | Méthode | Quand l'appliquer |
 |---|---|---|
@@ -14,4 +14,4 @@ Valeurs aberrantes et valeurs manquantes sont remplacées à partir de l'histori
 | 2 | Moyenne sur 7 mois vers l'avant | Valeur en début de série |
 | 3 | Moyenne sur 7 mois vers l'arrière | Valeur en fin de série |
 | 4 | Même mois, année précédente | Moyennes mobiles impossibles |
-| 5 | Moyenne historique de l'établissement | Dernier recours |
+| 5 | Moyenne historique de la formation sanitaire | Dernier recours |

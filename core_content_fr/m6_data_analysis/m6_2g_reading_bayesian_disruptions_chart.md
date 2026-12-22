@@ -19,7 +19,7 @@ paginate: true
 
 **Ce que cela montre :** rouge là où l'observé passe sous la bande, un déficit ; vert là où il passe au-dessus, un excédent. Dans la bande, c'est la variation normale.
 
-**Interprétation :** une plage rouge signifie que les établissements qui ont rapporté ont délivré moins que prévu. Demandez ce qui s'est passé ces mois-là : ruptures de stock, grèves, insécurité, campagne ailleurs.
+**Interprétation :** une plage rouge signifie que les formations sanitaires qui ont rapporté ont délivré moins que prévu. Demandez ce qui s'est passé ces mois-là : ruptures de stock, grèves, insécurité, campagne ailleurs.
 
 </div>
 </div>

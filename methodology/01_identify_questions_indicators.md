@@ -1,150 +1,113 @@
-# Identify questions & indicators
+# Identify questions and indicators
 
 ## Overview
 
-This section outlines the process for identifying priority policy and programmatic questions and selecting appropriate indicators for FASTR analysis. It provides a structured approach to ensuring that FASTR analyses are demand-driven, analytically feasible, and aligned with national priorities.
+A FASTR analysis starts with a question that someone needs answered, and with indicators that can answer it. This chapter explains how a team chooses priority policy and program questions, and how it selects indicators for the analysis. The aim is an analysis that answers a real need, that the data can support, and that fits national priorities. The chapter covers four topics:
 
-Specifically, this section covers:
-
-1. **Defining priority questions**  
-   A framework for formulating priority analytical questions that are relevant, answerable and aligned with national strategies and decision-making needs.
-
-2. **Selecting indicators**  
-   What makes a good FASTR indicator: high volume, high completeness, and counts rather than percentages.
-
-3. **FASTR core indicators**  
-   The core set of RMNCAH-N indicators and how countries add their own.
-
-4. **Preparing for data extraction**  
-   What to settle before the data are extracted, described in the next chapter.
+1. **Defining priority questions:** how to write a priority question that is relevant, can be answered, and fits national strategies and the decisions people need to make
+2. **Selecting indicators:** what makes a good FASTR indicator (high volume, high completeness, and counts rather than percentages)
+3. **FASTR core indicators:** the core set of RMNCAH-N indicators, and how countries add their own
+4. **Preparing for data extraction:** what to agree before the data are extracted, described in the next chapter
 
 ---
 
 ## Defining priority questions
 
-Effective use of routine data depends on well-defined analytical questions. Priority questions provide direction for FASTR analyses and help ensure that outputs are relevant and actionable for decision makers.
+Routine data are most useful when the question is clear. A priority question gives a FASTR analysis its direction, and it keeps the results relevant to decision-makers and useful for action.
 
-**Characteristics of a good priority question include:**
+A good priority question has five features:
 
-- **Addresses a priority issue**  
-  Focuses on topics of clear interest to policy makers and program managers.
+- **It addresses a priority issue:** the topic is of clear interest to policymakers and program managers
+- **It is relevant:** it is important enough to analyze and to inform a decision
+- **It is grounded in current events:** it connects to the challenges, reforms or shocks that are affecting service delivery now
+- **It matters to specific people:** it addresses an issue that matters to named people or groups who plan or deliver services
+- **It is answerable:** the available data, methods and time are enough to answer it
 
-- **Relevant**  
-  Important enough to warrant analysis and to inform decision making.
+### Checking relevance
 
-- **Grounded in current realities**  
-  Connected to ongoing challenges, reforms, or shocks affecting service delivery.
+Six questions help a team decide whether a question is a priority:
 
-- **Meaningful to stakeholders**  
-  Addresses issues that matter to specific individuals or groups involved in planning or implementation.
+- **Who** is the audience?
+- **What** do they need or want to know?
+- **When** do they need the information?
+- **Which period or event** are they interested in?
+- **Why** do they need this information?
+- **How** will they use the findings?
 
-- **Answerable**  
-  Can be addressed using available data, methods, and timeframes.
+### What makes a question answerable?
 
-### Assessing relevance: key questions to consider
+A question is answerable when three conditions are met.
 
-When assessing whether a question is a priority, the following considerations are useful:
+**Data availability**
+- The data needed exist, and they are of the right type, quantity and quality
 
-- **Who** is the intended audience?  
-- **What** do they need or want to know?  
-- **When** do they need the information?  
-- **Which period or event** is of interest?  
-- **Why** is this information needed?  
-- **How** will the findings be used?
+**Analytical feasibility**
+- Suitable, statistically valid methods exist, and the team can apply them
 
-### What do we mean by “answerable”?
+**Timeliness**
+- The analysis can be finished in the time available (for example, within a quarterly reporting cycle)
 
-A question is considered answerable if the following conditions are met:
+### PICO framework for writing answerable questions
 
-**Data availability**  
-- The required data exist and are of sufficient type, quantity, and quality.
-
-**Analytical feasibility**  
-- Appropriate and statistically valid methods are available and feasible to apply.
-
-**Timeliness**  
-- The analysis can be completed within the required timeframe (e.g., quarterly reporting cycles).
-
-### PICO framework for formulating answerable questions
-
-The PICO framework, commonly used in public health and evidence-based research, provides a structured way to formulate clear and answerable questions.
+The PICO framework is a common way to write a clear, answerable question in public health and evidence-based research. Each letter names one part of the question.
 
 | Component | Description |
 |----------|-------------|
-| **Population** | The population or group of interest |
-| **Intervention** | The service, program, or action being examined |
-| **Comparison** | The relevant baseline or comparison condition, if applicable |
+| **Population** | The population or group the question is about |
+| **Intervention** | The service, program or action being examined |
+| **Comparison** | The baseline or comparison group, if there is one |
 | **Outcome** | The expected change or public health objective |
 
 ---
 
 ## Selecting indicators: what makes a good FASTR indicator?
 
-Indicator selection is critical to the quality and usefulness of FASTR analysis. Indicators should be chosen based on the following criteria:
+The choice of indicators decides how good and how useful a FASTR analysis can be. Choose indicators against five criteria:
 
-- **Relevance**  
-  The indicator aligns with priority questions and policy objectives.
+- **Relevance:** the indicator matches the priority questions and policy objectives
+- **Volume:** facilities report the indicator in large enough numbers to support a reliable analysis
+- **Completeness:** most facilities report the indicator, month after month
+- **Frequency:** the indicator is reported often enough (usually monthly) for rapid-cycle analysis, meaning analysis repeated every few months so results stay current
+- **Type:** the indicator is a count of services delivered
 
-- **Volume**  
-  The indicator is reported at sufficiently high volumes to support robust analysis.
+### Why choose high-volume indicators?
 
-- **Completeness**  
-  Reporting completeness is high across facilities and over time.
+A core strength of the FASTR approach is that it adjusts for data quality problems. Indicators with large numbers work better for this, for three reasons:
 
-- **Frequency**  
-  The indicator is reported frequently enough (typically monthly) to support rapid-cycle analysis.
+- **Outliers have less effect:** an outlier is a value far from what a facility usually reports. When numbers are small, a single value can change the trend a great deal
+- **Estimates are more stable:** large numbers reduce random variation, so trends can be detected more reliably
+- **Real anomalies are easier to see:** with large counts, it is easier to tell a true outlier from normal month-to-month variation
 
-- **Type**  
-  The indicator represents a count of services delivered.
+Count indicators can also be checked and adjusted on a continuing basis before proportions or coverage are calculated from them separately.
 
-### Why focus on high-volume indicators?
+### Why choose high-completeness indicators?
 
-One of the core strengths of the FASTR approach is its ability to adjust for data quality issues. High-volume indicators are better suited to this process because:
+Completeness is the share of expected reports that facilities actually submit. Indicators with high completeness are preferred because:
 
-- **Reduced sensitivity to outliers**  
-  In low-volume indicators, individual data points can disproportionately affect trends.
+- **The data are more reliable:** more complete data reduce bias and give a truer picture of service delivery
+- **Analysis is consistent:** high completeness allows fair comparisons over time and between areas
+- **Results are less likely to mislead:** with incomplete data, a drop in reporting can look like a drop in service use when there was no real change
 
-- **More stable estimates**  
-  High-volume data reduce random variability and improve the reliability of trend detection.
+Statistical methods such as imputation can fill gaps in incomplete data. Imputation estimates a missing value from the values around it, and so it rests on assumptions about the missing values. See [Data quality adjustment](05_data_quality_adjustment.md) for details.
 
-- **Clearer identification of true anomalies**  
-  Larger counts make it easier to distinguish genuine outliers from natural variation.
+### Why choose count indicators?
 
-Count indicators also allow for ongoing validation and adjustment before proportions or coverage measures are derived externally.
+**Limits of proportion indicators**
 
-### Why focus on high-completeness indicators?
+- A proportion has a numerator (the top number) and a denominator (the bottom number). In a proportion, the two cannot be adjusted separately for data quality problems
+- The numerator and the denominator can each be affected by different errors
+- Keeping counts separate from the estimation of denominators makes adjustment more transparent and more flexible
 
-Indicators with high reporting completeness are preferred because they:
+**Mortality is a rare event**
 
-- **Improve data reliability**  
-  More complete data reduce bias and provide a more representative picture of service delivery.
-
-- **Support consistent analysis**  
-  High completeness enables meaningful comparisons across time and geographic areas.
-
-- **Reduce misinterpretation**  
-  Incomplete data can falsely suggest changes in service utilization when changes are driven by reporting gaps rather than real trends.
-
-While statistical methods such as imputation can be used to address incomplete data, these methods require assumptions about missing values. Further detail is provided in [Data Quality Adjustment](05_data_quality_adjustment.md).
-
-### Why focus on count indicators?
-
-**Limitations of proportion indicators**
-
-- Proportions limit the ability to adjust numerators and denominators separately for data quality issues.  
-- Numerators and denominators may each be affected by different sources of error.  
-- Separating counts from denominator estimation allows for more transparent and flexible adjustment.
-
-**Mortality as a rare event**
-
-- Mortality indicators are typically low-frequency and not well suited to frequent adjustment.  
-- These indicators are generally better analyzed using annual rather than monthly or quarterly data.
+- Deaths are usually reported in small numbers, so mortality indicators are not well suited to frequent adjustment
+- These indicators are usually better analyzed with annual data than with monthly or quarterly data
 
 ---
 
 ## FASTR core indicators
 
-The FASTR approach focuses on a core set of RMNCAH-N indicators that represent key points along the reproductive, maternal, newborn, child, and adolescent health and nutrition continuum in low- and middle-income countries. These indicators typically have higher reporting volumes and completeness and serve as proxies for broader service delivery patterns.
+The FASTR approach uses a core set of RMNCAH-N indicators. RMNCAH-N stands for reproductive, maternal, newborn, child and adolescent health and nutrition. The core indicators mark key points along this continuum of care in low- and middle-income countries. They usually have higher reporting volumes and completeness than other indicators, and they serve as proxies, or stand-ins, for wider patterns of service delivery.
 
 The core indicators are:
 
@@ -157,13 +120,13 @@ The core indicators are:
 - Pentavalent, third dose (Penta3)
 - Outpatient visits (OPD)
 
-Outpatient consultations are also included as a proxy for overall health service utilization. Country- or program-specific indicators may be added as needed to reflect national priorities.
+Outpatient consultations are included as a proxy for the overall use of health services. Countries and programs can add their own indicators to reflect national priorities.
 
 ---
 
 ## Preparing for data extraction
 
-Before extraction, the team confirms how each selected indicator is recorded in DHIS2, maps each indicator to its DHIS2 data element, and agrees on the period to extract. The next chapter, [Data extraction](02_data_extraction.md), describes these steps and how the data are imported into the FASTR platform.
+Before extraction, the team checks how each selected indicator is recorded in DHIS2, matches each indicator to its DHIS2 data element, and agrees on the period to extract. The next chapter, [Data extraction](02_data_extraction.md), describes these steps and how the data are imported into the FASTR platform.
 
 ---
 

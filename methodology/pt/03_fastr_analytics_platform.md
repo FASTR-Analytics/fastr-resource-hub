@@ -13,7 +13,7 @@ A plataforma de análise FASTR é uma ferramenta baseada na Web concebida para a
 
 ### Gestão de dados
 
-A plataforma oferece funcionalidades abrangentes de gestão de dados. Os utilizadores podem importar e gerir estruturas de unidades de saúde, incluindo áreas administrativas e unidades individuais. O sistema suporta a importação de dados de Sistemas de Informação de Gestão de Saúde (HMIS) e Avaliações de Unidades de Saúde (HFA), permitindo aos utilizadores gerir indicadores de múltiplas fontes enquanto acompanham as versões dos conjuntos de dados ao longo do tempo.
+A plataforma oferece funcionalidades abrangentes de gestão de dados. Os utilizadores podem importar e gerir estruturas de unidades sanitárias, incluindo áreas administrativas e unidades individuais. O sistema suporta a importação de dados de Sistemas de Informação de Gestão de Saúde (HMIS) e Avaliações de Unidades de Saúde (HFA), permitindo aos utilizadores gerir indicadores de múltiplas fontes enquanto acompanham as versões dos conjuntos de dados ao longo do tempo.
 
 ### Análise de dados
 
@@ -59,7 +59,7 @@ Os administradores de sistema são responsáveis pela configuração da platafor
 
 ### Nível da organização (instância)
 
-A **instância** é o espaço de trabalho do país dentro da plataforma. Cada instância contém todos os utilizadores registados, a estrutura administrativa partilhada (áreas administrativas e unidades de saúde), definições de indicadores partilhadas, as fontes de dados (HMIS e HFA), os pacotes de resultados calculados a partir delas, os âmbitos e todos os produtos que a equipa criou.
+A **instância** é o espaço de trabalho do país dentro da plataforma. Cada instância contém todos os utilizadores registados, a estrutura administrativa partilhada (áreas administrativas e unidades sanitárias), definições de indicadores partilhadas, as fontes de dados (HMIS e HFA), os pacotes de resultados calculados a partir delas, os âmbitos e todos os produtos que a equipa criou.
 
 ### Produtos, pastas e âmbitos
 
@@ -111,7 +111,7 @@ A **estrutura** define a organização hierárquica das áreas administrativas e
 
 **As áreas administrativas** representam limites geográficos organizados em até quatro níveis. A Área Administrativa 1 representa as fronteiras do país. A Área Administrativa 2 corresponde às maiores unidades subnacionais, como províncias ou regiões. A Área Administrativa 3 abrange unidades de nível médio, como distritos ou departamentos, enquanto a Área Administrativa 4 representa unidades menores, como comunas ou subdistritos. Nem todas as instâncias requerem os quatro níveis administrativos.
 
-**Unidades de saúde** são os pontos de prestação de serviços de saúde — incluindo hospitais, clínicas e postos de saúde — que estão ligados a áreas administrativas dentro da estrutura. As unidades podem ter atributos adicionais, tais como o tipo de unidade (hospital, centro de saúde ou dispensário) e a categoria de propriedade (pública, privada ou religiosa).
+**Unidades sanitárias** são os pontos de prestação de serviços de saúde — incluindo hospitais, clínicas e postos de saúde — que estão ligados a áreas administrativas dentro da estrutura. As unidades podem ter atributos adicionais, tais como o tipo de unidade (hospital, centro de saúde ou dispensário) e a categoria de propriedade (pública, privada ou religiosa).
 
 ### Fontes de dados
 

@@ -49,7 +49,7 @@ O assistente de IA fornece o maior valor em duas áreas: **visualizações** (ex
 
 ## Solicitação eficaz
 
-Um bom aviso inclui seis elementos: (1) um objetivo claro, (2) um público definido, (3) geografia, tempo e âmbito específicos, (4) orientação de interpretação, (5) um formato de saída e (6) protecções para manter a IA baseada nos dados. A regra geral é simples: antes de enviar um pedido, pergunte a si próprio se é óbvio o que pretende obter - se não for, acrescente mais um pormenor.
+Um bom aviso inclui seis elementos: (1) um objetivo claro, (2) um público definido, (3) geografia, tempo e âmbito específicos, (4) orientação de interpretação, (5) um formato de saída e (6) proteções para manter a IA baseada nos dados. A regra geral é simples: antes de enviar um pedido, pergunte a si próprio se é óbvio o que pretende obter - se não for, acrescente mais um pormenor.
 
 ## Quando a IA ajuda - e quando não ajuda
 
@@ -57,7 +57,7 @@ Nem todas as visualizações beneficiam igualmente da interpretação da IA. Qua
 
 ## Princípios fundamentais
 
-A IA é um acelerador, não um decisor. O utilizador mantém o controlo da avaliação (decidir o que é importante), da interpretação (compreender o contexto) e da ação (tomar decisões). Todos os cálculos - deteção de outlier, estimativas de cobertura, pontuações de qualidade de dados - utilizam fórmulas estatísticas comprovadas, não IA. A IA interpreta e explica. O utilizador decide e actua.
+A IA é um acelerador, não um decisor. O utilizador mantém o controlo da avaliação (decidir o que é importante), da interpretação (compreender o contexto) e da ação (tomar decisões). Todos os cálculos - deteção de outlier, estimativas de cobertura, pontuações de qualidade de dados - utilizam fórmulas estatísticas comprovadas, não IA. A IA interpreta e explica. O utilizador decide e atua.
 
 ---
 
@@ -183,7 +183,7 @@ AI: *Cria um diapositivo que destaca as áreas prioritárias para a melhoria da 
 
 **Pode pedir:** Gráficos, explicações, comparações, relatórios, quadros de dados
 
-**As perguntas de seguimento são óptimas**
+**As perguntas de seguimento são ótimas**
 
 1. Começar de forma abrangente: "Mostre-me os resultados da qualidade dos dados por região"
 2. Reduzir: "E que tal apenas indicadores de CPN?"
@@ -333,7 +333,7 @@ A IA segue o princípio "ler antes de responder" - nunca adivinha.
 
 Todos os cálculos (deteção de anomalias, estimativas de cobertura, pontuações de qualidade dos dados) utilizam fórmulas estatísticas comprovadas - não IA.
 
-A IA interpreta e explica. O utilizador decide e actua.
+A IA interpreta e explica. O utilizador decide e atua.
 
 </div>
 </div>

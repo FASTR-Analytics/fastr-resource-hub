@@ -14,7 +14,7 @@ paginate: true
 | **Ce qui est mesuré** | Médicaments, personnel qualifié, équipement | Utilisation des services | Estimation de couverture | Triangulation multi-sources |
 | **Source** | *Enquête téléphonique (trimestrielle)* | *DHIS2 (trimestriel)* | *DHIS2 + enquêtes (EDS)* | *SDMPR · DHIS2 · EDS* |
 
-> Les FOSA sont-elles **« prêtes »** à fournir des soins SONU de qualité ? Cette question ouvre désormais la chaîne.
+> Les formations sanitaires sont-elles **« prêtes »** à fournir des soins SONU de qualité ? Cette question ouvre désormais la chaîne.
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

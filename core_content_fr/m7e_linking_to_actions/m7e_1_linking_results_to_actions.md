@@ -12,7 +12,7 @@ Les données ne sont utiles que si elles mènent à des décisions et à des act
 |---------|-------------------|
 | « Penta3 en baisse de 15 % dans le Nord » | Chercher la cause, réaffecter des vaccins, renforcer les activités avancées |
 | « CPN4 sous la cible dans 3 districts » | Cibler la supervision, revoir le circuit de référence |
-| « Données de mauvaise qualité dans 2 FOSA » | Former à la qualité des données, lever les freins au rapportage |
+| « Données de mauvaise qualité dans 2 formations sanitaires » | Former à la qualité des données, lever les freins au rapportage |
 
 **Question clé :** pour chaque constat, « Quelle décision ou action cela éclaire-t-il ? »
 

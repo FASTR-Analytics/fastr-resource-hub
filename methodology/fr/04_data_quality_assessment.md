@@ -7,31 +7,31 @@
 
 ### Objectif du module
 
-Le module Évaluation de la qualité des données (AQD) évalue la fiabilité des données de routine du système d'information sanitaire (SNIS) déclarées par les établissements de santé. Il constitue une étape initiale de contrôle de la qualité dans le pipeline FASTR : il examine les rapports mensuels des établissements afin d'identifier les problèmes de qualité des données avant leur utilisation dans les analyses en aval.
+Le module Évaluation de la qualité des données (AQD) évalue la fiabilité des données de routine du système d'information sanitaire (SNIS) déclarées par les formations sanitaires. Il constitue une étape initiale de contrôle de la qualité dans le pipeline FASTR : il examine les rapports mensuels des formations sanitaires afin d'identifier les problèmes de qualité des données avant leur utilisation dans les analyses en aval.
 
-Le module évalue la qualité des données selon trois dimensions complémentaires : les valeurs aberrantes, qui repèrent les valeurs déclarées très éloignées du volume habituel d'un établissement (le plus souvent des valeurs anormalement élevées) et qui peuvent refléter des erreurs de déclaration ou de saisie ; la complétude, qui mesure la régularité et la continuité des déclarations des établissements dans le temps ; et la cohérence, qui vérifie si des indicateurs liés présentent les relations attendues. Ces dimensions sont combinées en un score AQD global, qui fournit une mesure synthétique standardisée de la fiabilité des données.
+Le module évalue la qualité des données selon trois dimensions complémentaires : les valeurs aberrantes, qui repèrent les valeurs déclarées très éloignées du volume habituel d'une formation sanitaire (le plus souvent des valeurs anormalement élevées) et qui peuvent refléter des erreurs de déclaration ou de saisie ; la complétude, qui mesure la régularité et la continuité des déclarations des formations sanitaires dans le temps ; et la cohérence, qui vérifie si des indicateurs liés présentent les relations attendues. Ces dimensions sont combinées en un score AQD global, qui fournit une mesure synthétique standardisée de la fiabilité des données.
 
-Les données de routine du SNIS sont une source essentielle pour le suivi de la prestation des services de santé, tant au niveau des établissements que de la population, car elles enregistrent des événements tels que les vaccinations administrées et les accouchements assistés par du personnel de santé qualifié. Comme toutes les données collectées en routine, les données du SNIS présentent des limites de qualité. Le module AQD de FASTR applique un examen systématique des données mensuelles au niveau des établissements et des indicateurs afin d'identifier et de caractériser ces limites. Les résultats sont résumés sous forme d'estimations annuelles, qui peuvent porter sur une année partielle selon les données disponibles au moment de l'analyse (par exemple, une analyse réalisée en milieu d'année peut n'inclure que les mois disponibles).
+Les données de routine du SNIS sont une source essentielle pour le suivi de la prestation des services de santé, tant au niveau des formations sanitaires que de la population, car elles enregistrent des événements tels que les vaccinations administrées et les accouchements assistés par du personnel de santé qualifié. Comme toutes les données collectées en routine, les données du SNIS présentent des limites de qualité. Le module AQD de FASTR applique un examen systématique des données mensuelles au niveau des formations sanitaires et des indicateurs afin d'identifier et de caractériser ces limites. Les résultats sont résumés sous forme d'estimations annuelles, qui peuvent porter sur une année partielle selon les données disponibles au moment de l'analyse (par exemple, une analyse réalisée en milieu d'année peut n'inclure que les mois disponibles).
 
 ### Raison d'être de l'analyse
 
-La qualité des données influe directement sur la fiabilité des indicateurs de santé et des estimations de couverture. Avant de calculer les taux d'utilisation des services ou la couverture de la population, il faut déterminer si les données sous-jacentes des établissements sont suffisamment fiables. Ce module repère les schémas de données susceptibles de fausser les résultats analytiques, ce qui permet aux utilisateurs de prendre des décisions éclairées sur le traitement des données aux étapes suivantes du pipeline.
+La qualité des données influe directement sur la fiabilité des indicateurs de santé et des estimations de couverture. Avant de calculer les taux d'utilisation des services ou la couverture de la population, il faut déterminer si les données sous-jacentes des formations sanitaires sont suffisamment fiables. Ce module repère les schémas de données susceptibles de fausser les résultats analytiques, ce qui permet aux utilisateurs de prendre des décisions éclairées sur le traitement des données aux étapes suivantes du pipeline.
 
 ### Approche FASTR de la qualité des données
 
-FASTR adopte une approche à plusieurs volets, fondée sur la conviction que la qualité des données ne doit pas être un obstacle à leur utilisation. L'approche privilégie des évaluations de la qualité des données détaillées, au niveau de l'établissement ; se concentre sur les indicateurs à volume élevé, qui produisent des estimations plus stables ; met l'accent sur les variations dans le temps et dans l'espace plutôt que sur des estimations ponctuelles ; et interprète les résultats en collaboration avec les décideurs du pays. Utiliser les données et faire un retour d'information est considéré comme la première étape vers l'amélioration de la qualité des données.
+FASTR adopte une approche à plusieurs volets, fondée sur la conviction que la qualité des données ne doit pas être un obstacle à leur utilisation. L'approche privilégie des évaluations de la qualité des données détaillées, au niveau de la formation sanitaire ; se concentre sur les indicateurs à volume élevé, qui produisent des estimations plus stables ; met l'accent sur les variations dans le temps et dans l'espace plutôt que sur des estimations ponctuelles ; et interprète les résultats en collaboration avec les décideurs du pays. Utiliser les données et faire un retour d'information est considéré comme la première étape vers l'amélioration de la qualité des données.
 
 ### Points clés
 
 | Composante | Détails |
 |-----------|---------|
-| **Entrées** | Données brutes du SNIS (`hmis_ISO3.csv`) contenant les volumes de services des établissements par mois et par indicateur<br>Identifiants des zones géographiques/administratives<br>Noms d'indicateurs normalisés |
-| **Sorties** | `M1_output_outliers.csv` — indicateurs de valeurs aberrantes par établissement-mois-indicateur<br>`M1_output_outlier_list.csv` — valeurs aberrantes signalées uniquement (liste de revue)<br>`M1_output_completeness.csv` — indicateurs de complétude par établissement-mois-indicateur<br>`M1_output_consistency_geo.csv` — résultats de cohérence infranationaux par paire de ratios<br>`M1_output_dqa.csv` — scores AQD composites (moyenne et réussite/échec) |
+| **Entrées** | Données brutes du SNIS (`hmis_ISO3.csv`) contenant les volumes de services des formations sanitaires par mois et par indicateur<br>Identifiants des zones géographiques/administratives<br>Noms d'indicateurs normalisés |
+| **Sorties** | `M1_output_outliers.csv` — indicateurs de valeurs aberrantes par formation sanitaire-mois-indicateur<br>`M1_output_outlier_list.csv` — valeurs aberrantes signalées uniquement (liste de revue)<br>`M1_output_completeness.csv` — indicateurs de complétude par formation sanitaire-mois-indicateur<br>`M1_output_consistency_geo.csv` — résultats de cohérence infranationaux par paire de ratios<br>`M1_output_dqa.csv` — scores AQD composites (moyenne et réussite/échec) |
 | **Objectif** | Évaluer la fiabilité des données du SNIS par la détection des valeurs aberrantes, l'évaluation de la complétude et la vérification de la cohérence, afin de disposer de données d'entrée fiables pour l'estimation de la couverture |
 
 > **Rappel : les données d'entrée doivent être des volumes, pas des pourcentages**
 >
-> Ce module attend des **volumes bruts de services** (par exemple le nombre de visites, de doses ou d'accouchements déclarés par chaque établissement chaque mois). Les pourcentages, taux ou chiffres de couverture déjà calculés ne peuvent pas être analysés ici : la détection des valeurs aberrantes compare les valeurs à la distribution des volumes propre à chaque établissement (un pourcentage plafonné à 100 ne contient aucun signal), et les indicateurs de complétude dépendent de la déclaration ou non d'un volume. Voir [Extraction des données](02_data_extraction.md) pour savoir quoi extraire de votre SNIS.
+> Ce module attend des **volumes bruts de services** (par exemple le nombre de visites, de doses ou d'accouchements déclarés par chaque formation sanitaire chaque mois). Les pourcentages, taux ou chiffres de couverture déjà calculés ne peuvent pas être analysés ici : la détection des valeurs aberrantes compare les valeurs à la distribution des volumes propre à chaque formation sanitaire (un pourcentage plafonné à 100 ne contient aucun signal), et les indicateurs de complétude dépendent de la déclaration ou non d'un volume. Voir [Extraction des données](02_data_extraction.md) pour savoir quoi extraire de votre SNIS.
 
 ---
 
@@ -42,22 +42,22 @@ FASTR adopte une approche à plusieurs volets, fondée sur la conviction que la 
 Le module applique une séquence structurée de contrôles de la qualité des données, des observations individuelles jusqu'à une évaluation globale de la fiabilité des données :
 
 **Étape 1 : préparation des données**  
-Les rapports mensuels des établissements sont chargés et organisés pour l'analyse. Les dates sont normalisées, et les unités géographiques et les indicateurs de santé disponibles dans le jeu de données sont identifiés.
+Les rapports mensuels des formations sanitaires sont chargés et organisés pour l'analyse. Les dates sont normalisées, et les unités géographiques et les indicateurs de santé disponibles dans le jeu de données sont identifiés.
 
 **Étape 2 : détection des valeurs aberrantes**  
-Pour chaque établissement et chaque indicateur (par exemple les doses de vaccin pentavalent ou les visites de soins prénatals), le module repère les valeurs très éloignées du niveau habituel de l'établissement, le plus souvent des valeurs anormalement élevées, qui peuvent refléter des erreurs de déclaration ou de saisie. Deux approches complémentaires sont utilisées : une détection statistique fondée sur l'écart par rapport à l'historique de déclaration de l'établissement, et une vérification proportionnelle qui signale les mois représentant une part invraisemblablement élevée du volume de services de l'établissement pour cet indicateur sur les 12 mois glissants.
+Pour chaque formation sanitaire et chaque indicateur (par exemple les doses de vaccin pentavalent ou les visites de soins prénatals), le module repère les valeurs très éloignées du niveau habituel de la formation sanitaire, le plus souvent des valeurs anormalement élevées, qui peuvent refléter des erreurs de déclaration ou de saisie. Deux approches complémentaires sont utilisées : une détection statistique fondée sur l'écart par rapport à l'historique de déclaration de la formation sanitaire, et une vérification proportionnelle qui signale les mois représentant une part invraisemblablement élevée du volume de services de la formation sanitaire pour cet indicateur sur les 12 mois glissants.
 
 **Étape 3 : évaluation de la complétude**  
-Le module évalue la régularité des déclarations des établissements dans le temps en construisant une chronologie complète des déclarations pour chaque combinaison établissement–indicateur et en identifiant les mois manquants. Les établissements qui ne déclarent pas pendant une longue période (six mois ou plus) sont classés comme inactifs plutôt qu'incomplets.
+Le module évalue la régularité des déclarations des formations sanitaires dans le temps en construisant une chronologie complète des déclarations pour chaque combinaison formation sanitaire–indicateur et en identifiant les mois manquants. Les formations sanitaires qui ne déclarent pas pendant une longue période (six mois ou plus) sont classées comme inactives plutôt qu'incomplètes.
 
 **Étape 4 : évaluation de la cohérence**  
-Des indicateurs liés doivent suivre des relations prévisibles. Par exemple, le nombre de premières visites de soins prénatals doit être supérieur au nombre de quatrièmes visites. Le module évalue ces relations à l'aide de ratios d'indicateurs calculés au niveau du district, ce qui réduit le biais lié au déplacement des patients entre établissements, et signale les écarts par rapport aux relations attendues.
+Des indicateurs liés doivent suivre des relations prévisibles. Par exemple, le nombre de premières visites de soins prénatals doit être supérieur au nombre de quatrièmes visites. Le module évalue ces relations à l'aide de ratios d'indicateurs calculés au niveau du district, ce qui réduit le biais lié au déplacement des patients entre formations sanitaires, et signale les écarts par rapport aux relations attendues.
 
 **Étape 5 : vérification de la disponibilité des indicateurs**  
 Avant d'appliquer les contrôles de cohérence, le module vérifie que les paires d'indicateurs requises sont présentes dans les données. Lorsque des indicateurs manquent, l'analyse s'adapte aux informations disponibles sans générer d'erreur.
 
 **Étape 6 : calcul du score AQD**  
-Pour un ensemble défini d'indicateurs de base (généralement la première dose de vaccin pentavalent, la première visite de soins prénatals et les consultations externes), les résultats des contrôles des valeurs aberrantes, de la complétude et de la cohérence sont combinés en un score AQD global. Un établissement-mois n'obtient le score le plus élevé que si tous les indicateurs de base satisfont aux normes minimales dans les trois dimensions. La paire de cohérence BCG/accouchements figure dans les résultats de cohérence mais n'est jamais comptée dans le score AQD.
+Pour un ensemble défini d'indicateurs de base (généralement la première dose de vaccin pentavalent, la première visite de soins prénatals et les consultations externes), les résultats des contrôles des valeurs aberrantes, de la complétude et de la cohérence sont combinés en un score AQD global. Pour une formation sanitaire et un mois donnés, le score le plus élevé n'est obtenu que si tous les indicateurs de base satisfont aux normes minimales dans les trois dimensions. La paire de cohérence BCG/accouchements figure dans les résultats de cohérence mais n'est jamais comptée dans le score AQD.
 
 **Étape 7 : sorties**  
 Le module produit un ensemble de sorties structurées : indicateurs de valeurs aberrantes, indicateurs de complétude, résultats de cohérence et scores AQD finaux. Ces sorties sont utilisées par les modules FASTR suivants et offrent une base transparente pour l'examen et l'amélioration de la qualité des données.
@@ -70,42 +70,42 @@ Le module produit un ensemble de sorties structurées : indicateurs de valeurs a
 
 **Quand une valeur est-elle considérée comme aberrante ?**
 
-Les valeurs aberrantes sont identifiées en examinant la variation des déclarations mensuelles au sein de chaque établissement, pour chaque indicateur. Une valeur est signalée comme aberrante si elle remplit **l'un ou l'autre** des critères suivants :
+Les valeurs aberrantes sont identifiées en examinant la variation des déclarations mensuelles au sein de chaque formation sanitaire, pour chaque indicateur. Une valeur est signalée comme aberrante si elle remplit **l'un ou l'autre** des critères suivants :
 
-1. La valeur s'écarte de plus de 10 fois l'écart absolu médian (MAD) de la valeur médiane de l'établissement pour l'indicateur, calculée sur toute la série ; **ou**  
-2. La valeur représente plus de 80 % du volume total déclaré par l'établissement pour cet indicateur sur les 12 mois glissants (le mois lui-même et les 11 mois précédents).
+1. La valeur s'écarte de plus de 10 fois l'écart absolu médian (MAD) de la valeur médiane de la formation sanitaire pour l'indicateur, calculée sur toute la série ; **ou**  
+2. La valeur représente plus de 80 % du volume total déclaré par la formation sanitaire pour cet indicateur sur les 12 mois glissants (le mois lui-même et les 11 mois précédents).
 
 Dans les deux cas, la valeur n'est signalée que si le nombre déclaré est supérieur à 100.
 
-Le MAD est calculé uniquement à partir des valeurs égales ou supérieures à la médiane, de sorte qu'il reflète la dispersion des mois normaux et élevés de l'établissement. L'écart à la médiane est mesuré dans les deux sens : une valeur très inférieure à la médiane peut donc aussi être signalée si elle reste supérieure à 100. En pratique, la plupart des valeurs signalées sont anormalement élevées.
+Le MAD est calculé uniquement à partir des valeurs égales ou supérieures à la médiane, de sorte qu'il reflète la dispersion des mois normaux et élevés de la formation sanitaire. L'écart à la médiane est mesuré dans les deux sens : une valeur très inférieure à la médiane peut donc aussi être signalée si elle reste supérieure à 100. En pratique, la plupart des valeurs signalées sont anormalement élevées.
 
-**Pourquoi la cohérence est-elle évaluée au niveau du district plutôt qu'au niveau de l'établissement ?**
+**Pourquoi la cohérence est-elle évaluée au niveau du district plutôt qu'au niveau de la formation sanitaire ?**
 
-Les patients se rendent souvent dans différents établissements d'un même district selon le service. Par exemple, une femme peut effectuer sa première visite de soins prénatals dans un centre de santé primaire mais accoucher dans un hôpital de district. L'évaluation de la cohérence au niveau du district tient compte de ces déplacements et donne une image plus juste de l'utilisation des services.
+Les patients se rendent souvent dans différentes formations sanitaires d'un même district selon le service. Par exemple, une femme peut effectuer sa première visite de soins prénatals dans un centre de santé primaire mais accoucher dans un hôpital de district. L'évaluation de la cohérence au niveau du district tient compte de ces déplacements et donne une image plus juste de l'utilisation des services.
 
 **Que se passe-t-il lorsque des indicateurs requis sont manquants ?**
 
-Le module s'adapte aux données disponibles. Si les paires d'indicateurs nécessaires à l'évaluation de la cohérence sont manquantes, les contrôles de cohérence ne sont pas appliqués et le score AQD est calculé uniquement à partir des dimensions valeurs aberrantes et complétude. Il en va de même pour tout établissement-mois pour lequel aucune paire choisie ne peut être évaluée, par exemple lorsque BCG/accouchements est la seule paire choisie, puisque cette paire n'est jamais comptée dans le score. L'analyse se poursuit avec les dimensions de qualité qui peuvent être évaluées.
+Le module s'adapte aux données disponibles. Si les paires d'indicateurs nécessaires à l'évaluation de la cohérence sont manquantes, les contrôles de cohérence ne sont pas appliqués et le score AQD est calculé uniquement à partir des dimensions valeurs aberrantes et complétude. Il en va de même pour tout mois d'une formation sanitaire pour lequel aucune paire choisie ne peut être évaluée, par exemple lorsque BCG/accouchements est la seule paire choisie, puisque cette paire n'est jamais comptée dans le score. L'analyse se poursuit avec les dimensions de qualité qui peuvent être évaluées.
 
-**Comment les établissements inactifs sont-ils traités ?**
+**Comment les formations sanitaires inactives sont-elles traitées ?**
 
-Les établissements qui ne déclarent pas pendant six mois consécutifs ou plus au début ou à la fin de leur période de déclaration sont classés comme inactifs pour ces mois plutôt qu'incomplets. Cela évite de pénaliser les établissements qui n'ont pas encore commencé à déclarer ou qui ont définitivement cessé leurs activités.
+Les formations sanitaires qui ne déclarent pas pendant six mois consécutifs ou plus au début ou à la fin de leur période de déclaration sont classées comme inactives pour ces mois plutôt qu'incomplètes. Cela évite de pénaliser les formations sanitaires qui n'ont pas encore commencé à déclarer ou qui ont définitivement cessé leurs activités.
 
 ### Traitement des données et sorties
 
 **Aperçu de la transformation**
 
-Le module transforme les rapports bruts des établissements en jeux de données assortis d'indicateurs de qualité, selon les étapes suivantes :
+Le module transforme les rapports bruts des formations sanitaires en jeux de données assortis d'indicateurs de qualité, selon les étapes suivantes :
 
-1. **Format d'entrée** : observations mensuelles avec l'identifiant de l'établissement, la période de déclaration, l'indicateur et le nombre déclaré  
+1. **Format d'entrée** : observations mensuelles avec l'identifiant de la formation sanitaire, la période de déclaration, l'indicateur et le nombre déclaré  
 2. **Enrichissement** : calcul de statistiques complémentaires, notamment les valeurs médianes, les résidus fondés sur le MAD et les contributions proportionnelles au volume  
 3. **Complétion** : création explicite d'enregistrements pour les mois manquants, afin de rendre observables les lacunes de déclaration implicites  
-4. **Agrégation** : agrégation des données des établissements au niveau du district pour l'évaluation de la cohérence  
+4. **Agrégation** : agrégation des données des formations sanitaires au niveau du district pour l'évaluation de la cohérence  
 5. **Signalement** : attribution d'indicateurs de qualité binaires pour les valeurs aberrantes, la complétude et la cohérence  
 6. **Notation** : combinaison des indicateurs de qualité en scores continus (0–1) et en indicateurs de réussite/échec correspondants  
 7. **Format de sortie** : production de plusieurs fichiers de sortie adaptés à différents usages analytiques, notamment l'examen rapide des valeurs aberrantes, l'analyse complète de la qualité des données et les données d'entrée des modules FASTR en aval  
 
-Le module traite les données en format long, avec un enregistrement par combinaison établissement–indicateur–période, et produit des mesures standardisées de la qualité des données que les modules suivants utilisent pour éclairer les décisions d'ajustement, de pondération ou d'exclusion des données.
+Le module traite les données en format long, avec un enregistrement par combinaison formation sanitaire–indicateur–période, et produit des mesures standardisées de la qualité des données que les modules suivants utilisent pour éclairer les décisions d'ajustement, de pondération ou d'exclusion des données.
 
 ### Résultats de l'analyse et visualisation
 
@@ -115,21 +115,21 @@ L'analyse FASTR produit six principales sorties visuelles (chacune est aussi pro
 
 Tableau en carte thermique avec les zones en lignes et les indicateurs de santé en colonnes, coloré selon le pourcentage de valeurs aberrantes.
 
-![Pourcentage d'établissements-mois aberrants.](resources/default_outputs/Default_1._Proportion_of_outliers.png)
+![Pourcentage de formations sanitaires-mois aberrantes.](resources/default_outputs/Default_1._Proportion_of_outliers.png)
 
 
 **2. Complétude des indicateurs**
 
 Tableau en carte thermique avec les zones en lignes et les indicateurs de santé en colonnes, coloré selon le pourcentage de complétude.
 
-![Pourcentage d'établissements-mois avec des données complètes.](resources/default_outputs/Default_2._Proportion_of_completed_records.png)
+![Pourcentage de formations sanitaires-mois avec des données complètes.](resources/default_outputs/Default_2._Proportion_of_completed_records.png)
 
 
 **3. Complétude des indicateurs dans le temps**
 
 Graphiques chronologiques horizontaux montrant l'évolution de la complétude de chaque indicateur sur la période d'analyse.
 
-![Pourcentage d'établissements-mois avec des données complètes dans le temps.](resources/default_outputs/Default_3._Proportion_of_completed_records_over_time.png)
+![Pourcentage de formations sanitaires-mois avec des données complètes dans le temps.](resources/default_outputs/Default_3._Proportion_of_completed_records_over_time.png)
 
 **4. Cohérence interne**
 
@@ -142,13 +142,13 @@ Tableau en carte thermique avec les zones en lignes et les catégories de critè
 
 Tableau en carte thermique avec les zones en lignes et les périodes en colonnes, coloré selon le pourcentage du score AQD.
 
-![Pourcentage d'établissements-mois avec une qualité des données suffisante dans le temps.](resources/default_outputs/Default_5._Overall_DQA_score.png)
+![Pourcentage de formations sanitaires-mois avec une qualité des données suffisante dans le temps.](resources/default_outputs/Default_5._Overall_DQA_score.png)
 
 **6. Score AQD moyen**
 
 Tableau en carte thermique avec les zones en lignes et les périodes en colonnes, coloré selon le score AQD moyen.
 
-![Score moyen de qualité des données sur l'ensemble des établissements-mois.](resources/default_outputs/Default_6._Mean_DQA_score.png)
+![Score moyen de qualité des données sur l'ensemble des formations sanitaires-mois.](resources/default_outputs/Default_6._Mean_DQA_score.png)
 
 
 **Guide d'interprétation**
@@ -160,12 +160,12 @@ Pour les cartes thermiques (sorties 1, 2, 4, 5, 6) :
 
 Pour la carte thermique des valeurs aberrantes (sortie 1) :
 
-- **Valeurs** : pourcentage d'établissements-mois signalés comme aberrants
+- **Valeurs** : pourcentage de formations sanitaires-mois signalées comme aberrantes
 - Des pourcentages plus faibles indiquent moins de valeurs extrêmes
 
 Pour la carte thermique de la complétude des indicateurs (sortie 2) :
 
-- **Valeurs** : pourcentage d'établissements-mois avec une déclaration complète
+- **Valeurs** : pourcentage de formations sanitaires-mois avec une déclaration complète
 - Des pourcentages plus élevés indiquent des déclarations plus complètes
 
 Pour le graphique de la complétude des indicateurs dans le temps (sortie 3) :
@@ -182,8 +182,8 @@ Pour la carte thermique de la cohérence interne (sortie 4) :
 
 Pour les cartes thermiques des scores AQD (sorties 5–6) :
 
-- **Sortie 5** : pourcentage d'établissements-mois ayant passé tous les contrôles de qualité
-- **Sortie 6** : score AQD moyen sur l'ensemble des établissements-mois
+- **Sortie 5** : pourcentage de formations sanitaires-mois ayant passé tous les contrôles de qualité
+- **Sortie 6** : score AQD moyen sur l'ensemble des formations sanitaires-mois
 - Des scores plus élevés indiquent une meilleure qualité globale des données
 
 ---
@@ -226,8 +226,8 @@ Le module utilise plusieurs paramètres configurables qui contrôlent le déroul
     **Conseils de réglage :**
     - **Détection plus sensible** : abaisser `OUTLIER_PROPORTION_THRESHOLD` à 0,6-0,7, réduire `MADS` à 8
     - **Détection moins sensible** : augmenter `OUTLIER_PROPORTION_THRESHOLD` à 0,9, augmenter `MADS` à 12-15
-    - **Petits établissements** : abaisser `MINIMUM_COUNT_THRESHOLD` à 50
-    - **Grands établissements uniquement** : augmenter `MINIMUM_COUNT_THRESHOLD` à 200 ou plus
+    - **Petites formations sanitaires** : abaisser `MINIMUM_COUNT_THRESHOLD` à 50
+    - **Grandes formations sanitaires uniquement** : augmenter `MINIMUM_COUNT_THRESHOLD` à 200 ou plus
 
 ??? "Sélection des indicateurs AQD"
 
@@ -277,7 +277,7 @@ Le module utilise plusieurs paramètres configurables qui contrôlent le déroul
 **Fichier requis** : `hmis_[COUNTRY_ISO3].csv`
 
 **Colonnes requises :**
-- `facility_id` (caractère/entier) : identifiant unique de chaque établissement de santé
+- `facility_id` (caractère/entier) : identifiant unique de chaque formation sanitaire
 - `period_id` (entier) : période au format AAAAMM (par exemple 202401 pour janvier 2024)
 - `indicator_common_id` (caractère) : noms d'indicateurs normalisés (par exemple "penta1", "anc1", "opd")
 - `count` (numérique) : volume de services ou nombre pour l'indicateur
@@ -306,7 +306,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Colonnes :**
 
-    - `facility_id` : identifiant de l'établissement
+    - `facility_id` : identifiant de la formation sanitaire
     - `admin_area_[2-8]` : zones géographiques (incluses dynamiquement selon les données)
     - `indicator_common_id` : nom de l'indicateur de santé
     - `period_id` : période (AAAAMM)
@@ -316,11 +316,11 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
 ??? "M1_output_outliers.csv - tous les enregistrements avec indicateurs de valeurs aberrantes"
 
-    **Objectif** : jeu de données complet avec les indicateurs de valeurs aberrantes pour toutes les combinaisons établissement-indicateur-période
+    **Objectif** : jeu de données complet avec les indicateurs de valeurs aberrantes pour toutes les combinaisons formation sanitaire-indicateur-période
 
     **Colonnes :**
 
-    - `facility_id` : identifiant de l'établissement
+    - `facility_id` : identifiant de la formation sanitaire
     - `admin_area_[2-8]` : zones géographiques (incluses dynamiquement selon les données)
     - `period_id` : période (AAAAMM)
     - `indicator_common_id` : nom de l'indicateur de santé
@@ -334,11 +334,11 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
 ??? "M1_output_completeness.csv - statut de complétude"
 
-    **Objectif** : indicateurs de complétude pour toutes les combinaisons établissement-indicateur-période, y compris les enregistrements créés explicitement pour les mois manquants
+    **Objectif** : indicateurs de complétude pour toutes les combinaisons formation sanitaire-indicateur-période, y compris les enregistrements créés explicitement pour les mois manquants
 
     **Colonnes :**
 
-    - `facility_id` : identifiant de l'établissement
+    - `facility_id` : identifiant de la formation sanitaire
     - `admin_area_[2-8]` : zones géographiques (incluses dynamiquement selon les données)
     - `indicator_common_id` : nom de l'indicateur de santé
     - `period_id` : période (AAAAMM)
@@ -348,8 +348,8 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     - Contient des lignes explicites pour les mois sans déclaration
     - Périodes inactives (6 mois ou plus au début/à la fin, avec completeness_flag=2) exclues de l'export
-    - Série chronologique complète pour chaque combinaison établissement-indicateur
-    - Un établissement n'apparaît pour un indicateur que s'il a déclaré cet indicateur au moins une fois
+    - Série chronologique complète pour chaque combinaison formation sanitaire-indicateur
+    - Une formation sanitaire n'apparaît pour un indicateur que si elle a déclaré cet indicateur au moins une fois
 
     **Cas d'utilisation** :
 
@@ -378,11 +378,11 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
 ??? "M1_output_dqa.csv - scores AQD finaux"
 
-    **Objectif** : scores composites de qualité des données par établissement et par période
+    **Objectif** : scores composites de qualité des données par formation sanitaire et par période
 
     **Colonnes :**
 
-    - `facility_id` : identifiant de l'établissement
+    - `facility_id` : identifiant de la formation sanitaire
     - `admin_area_[2-8]` : zones géographiques (incluses dynamiquement selon les données)
     - `period_id` : période (AAAAMM)
     - `dqa_mean` : moyenne des scores des composantes (0-1)
@@ -390,9 +390,9 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Cas d'utilisation** :
 
-    - Filtrer les données pour les modules suivants (par exemple n'utiliser que les établissements-mois avec dqa_score=1)
+    - Filtrer les données pour les modules suivants (par exemple n'utiliser que les formations sanitaires-mois avec dqa_score=1)
     - Suivre l'évolution de la qualité des données dans le temps
-    - Repérer les établissements ayant besoin d'un appui pour améliorer la qualité des données
+    - Repérer les formations sanitaires ayant besoin d'un appui pour améliorer la qualité des données
 
 ### Documentation des fonctions clés
 
@@ -456,7 +456,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Signature** : `outlier_analysis(data, geo_cols, outlier_params)`
 
-    **Objectif** : repère les valeurs aberrantes statistiques dans les volumes de services des établissements à l'aide de deux méthodes de détection
+    **Objectif** : repère les valeurs aberrantes statistiques dans les volumes de services des formations sanitaires à l'aide de deux méthodes de détection
 
     **Paramètres :**
 
@@ -466,11 +466,11 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
       - `outlier_pc_threshold` : seuil de proportion (0,8 par défaut)
       - `count_threshold` : seuil de nombre minimum (100 par défaut)
 
-    **Retourne** : un dataframe avec les indicateurs de valeurs aberrantes et les mesures de diagnostic pour chaque établissement-indicateur-période
+    **Retourne** : un dataframe avec les indicateurs de valeurs aberrantes et les mesures de diagnostic pour chaque formation sanitaire-indicateur-période
 
     **Champs calculés :**
 
-    - `median_volume` : nombre médian par établissement-indicateur
+    - `median_volume` : nombre médian par formation sanitaire-indicateur
     - `mad_volume` : MAD calculé sur les valeurs >= médiane
     - `mad_residual` : résidu standardisé (|count - median| / MAD)
     - `outlier_mad` : indicateur binaire (1 si mad_residual > MADS)
@@ -480,23 +480,23 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Étapes de l'algorithme :**
 
-    **Étape 1** : calculer le volume médian pour chaque combinaison établissement-indicateur
+    **Étape 1** : calculer le volume médian pour chaque combinaison formation sanitaire-indicateur
 
     **Étape 2** : calculer le MAD en utilisant uniquement les valeurs égales ou supérieures à la médiane
-    - Évite le biais lié aux établissements comptant de nombreux mois à faible volume
+    - Évite le biais lié aux formations sanitaires comptant de nombreux mois à faible volume
     - Standardise les résidus en divisant la distance absolue |count - median| par le MAD
     - Fixe outlier_mad = 1 si mad_residual > paramètre MADS
     - La distance étant absolue, des valeurs très inférieures à la médiane peuvent aussi être signalées
 
     **Étape 3** : calculer la contribution proportionnelle
-    - Pour chaque établissement-indicateur-période, additionner les nombres sur les 12 mois glissants se terminant à cette période (fenêtre glissante)
+    - Pour chaque formation sanitaire-indicateur-période, additionner les nombres sur les 12 mois glissants se terminant à cette période (fenêtre glissante)
     - Calculer pc = count / window_total (pc vaut NA si le total de la fenêtre est 0)
     - Fixe outlier_pc = 1 si pc > OUTLIER_PROPORTION_THRESHOLD
-    - Ce dénominateur à fenêtre glissante remplace un dénominateur par année civile, qui signalait à tort les établissements dont la seule déclaration tombait en début d'année civile (leur unique mois était son propre dénominateur)
+    - Ce dénominateur à fenêtre glissante remplace un dénominateur par année civile, qui signalait à tort les formations sanitaires dont la seule déclaration tombait en début d'année civile (leur unique mois était son propre dénominateur)
 
     **Étape 4** : combiner les indicateurs
     - outlier_flag final = 1 si (outlier_mad = 1 OU outlier_pc = 1) ET count > MINIMUM_COUNT_THRESHOLD
-    - Le seuil (100 par défaut) garantit que seuls des volumes substantiels sont signalés, ce qui évite les faux positifs dans les établissements à faible volume
+    - Le seuil (100 par défaut) garantit que seuls des volumes substantiels sont signalés, ce qui évite les faux positifs dans les formations sanitaires à faible volume
 
 ??? "process_completeness()"
 
@@ -506,9 +506,9 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Paramètres :**
 
-    - `outlier_data_main` : résultats de l'analyse des valeurs aberrantes (contient toutes les combinaisons établissement-indicateur-période avec leurs nombres)
+    - `outlier_data_main` : résultats de l'analyse des valeurs aberrantes (contient toutes les combinaisons formation sanitaire-indicateur-période avec leurs nombres)
 
-    **Retourne** : un jeu de données en format long avec les indicateurs de complétude pour toutes les combinaisons établissement-indicateur-période
+    **Retourne** : un jeu de données en format long avec les indicateurs de complétude pour toutes les combinaisons formation sanitaire-indicateur-période
 
     **Processus :**
 
@@ -529,7 +529,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Signature** : `generate_full_series_per_indicator(outlier_data, indicator_id, timeframe)`
 
-    **Objectif** : crée une série chronologique mensuelle complète pour un indicateur donné, en comblant les périodes où des établissements n'ont pas déclaré
+    **Objectif** : crée une série chronologique mensuelle complète pour un indicateur donné, en comblant les périodes où des formations sanitaires n'ont pas déclaré
 
     **Paramètres :**
 
@@ -543,12 +543,12 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     1. Restreint les données à l'indicateur concerné
     2. Génère la séquence mensuelle de la première à la dernière period_id de cet indicateur
-    3. Crée une grille complète établissement-période (tous les établissements × tous les mois) avec la jointure croisée `CJ()`
+    3. Crée une grille complète formation sanitaire-période (toutes les formations sanitaires × tous les mois) avec la jointure croisée `CJ()`
     4. Fusionne avec les données effectivement déclarées
     5. Les nombres manquants indiquent les périodes sans déclaration
-    6. Applique l'algorithme de détection des établissements inactifs
+    6. Applique l'algorithme de détection des formations sanitaires inactives
 
-    **Algorithme de détection des établissements inactifs :**
+    **Algorithme de détection des formations sanitaires inactives :**
 
     ```r
     # A facility is flagged inactive (offline_flag = 2) if:
@@ -585,7 +585,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Signature** : `geo_consistency_analysis(data, geo_cols, geo_level, consistency_params)`
 
-    **Objectif** : calcule les ratios de cohérence au niveau géographique pour tenir compte des patients qui utilisent plusieurs établissements au sein d'un district ou d'une commune
+    **Objectif** : calcule les ratios de cohérence au niveau géographique pour tenir compte des patients qui utilisent plusieurs formations sanitaires au sein d'un district ou d'une commune
 
     **Paramètres :**
 
@@ -599,7 +599,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     **Processus :**
 
     1. Exclut les valeurs aberrantes (count mis à NA lorsque outlier_flag = 1)
-    2. Agrège les données au niveau géographique spécifié, par période (somme sur les établissements)
+    2. Agrège les données au niveau géographique spécifié, par période (somme sur les formations sanitaires)
     3. Passe au format large (une colonne par indicateur)
     4. Calcule le ratio de chaque paire d'indicateurs
     5. Signale la cohérence selon des plages prédéfinies
@@ -621,29 +621,29 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     District_A    Ward_2        202401     pair_penta    0.97               1
     ```
 
-    **Justification** : mesurer la cohérence au niveau géographique tient compte des déplacements des patients entre établissements et donne une image plus juste de l'utilisation des services au sein d'une communauté.
+    **Justification** : mesurer la cohérence au niveau géographique tient compte des déplacements des patients entre formations sanitaires et donne une image plus juste de l'utilisation des services au sein d'une communauté.
 
 ??? "expand_geo_consistency_to_facilities()"
 
     **Signature** : `expand_geo_consistency_to_facilities(facility_metadata, geo_consistency_results, geo_level)`
 
-    **Objectif** : attribue les résultats de cohérence du niveau géographique à chaque établissement
+    **Objectif** : attribue les résultats de cohérence du niveau géographique à chaque formation sanitaire
 
     **Paramètres :**
 
-    - `facility_metadata` : liste des établissements avec leur rattachement géographique
+    - `facility_metadata` : liste des formations sanitaires avec leur rattachement géographique
     - `geo_consistency_results` : sortie de geo_consistency_analysis()
     - `geo_level` : niveau géographique utilisé dans l'analyse de cohérence
 
-    **Retourne** : un jeu de données au niveau des établissements avec les indicateurs de cohérence
+    **Retourne** : un jeu de données au niveau des formations sanitaires avec les indicateurs de cohérence
 
     **Processus :**
 
-    - Extrait la liste des établissements avec leur rattachement géographique
-    - Effectue une jointure à gauche pour reporter les scores de cohérence du niveau géographique sur tous les établissements de la zone
+    - Extrait la liste des formations sanitaires avec leur rattachement géographique
+    - Effectue une jointure à gauche pour reporter les scores de cohérence du niveau géographique sur toutes les formations sanitaires de la zone
     - Utilise une relation plusieurs-à-plusieurs pour gérer plusieurs périodes et types de ratios
 
-    **Justification** : la cohérence étant mesurée au niveau géographique (pour tenir compte des déplacements des patients entre établissements), tous les établissements d'un même district ou d'une même commune reçoivent les mêmes scores de cohérence.
+    **Justification** : la cohérence étant mesurée au niveau géographique (pour tenir compte des déplacements des patients entre formations sanitaires), toutes les formations sanitaires d'un même district ou d'une même commune reçoivent les mêmes scores de cohérence.
 
 ??? "dqa_with_consistency()"
 
@@ -654,7 +654,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     **Paramètres :**
 
     - `completeness_data` : sortie de process_completeness()
-    - `consistency_data` : résultats de cohérence par établissement, en format large
+    - `consistency_data` : résultats de cohérence par formation sanitaire, en format large
     - `outlier_data` : sortie de outlier_analysis()
     - `geo_cols` : vecteur des noms de colonnes géographiques
     - `dqa_rules` : liste précisant les valeurs requises pour chaque dimension
@@ -671,16 +671,16 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Algorithme de notation :**
 
-    **1. Score complétude-valeurs aberrantes** (par établissement-période) :
+    **1. Score complétude-valeurs aberrantes** (par formation sanitaire-période) :
     - Chaque indicateur AQD rapporte de 0 à 2 points (1 pour la complétude + 1 pour l'absence de valeur aberrante)
     - Maximum possible = 2 × nombre d'indicateurs AQD
     - Score = total des points / maximum des points
 
-    **2. Score de cohérence** (par établissement-période) :
+    **2. Score de cohérence** (par formation sanitaire-période) :
     - La paire BCG/accouchements (`pair_delivery`) est d'abord retirée : elle n'est jamais comptée dans le score AQD
     - Ne compte que les paires dont les deux indicateurs existent (les paires NA sont exclues du dénominateur)
     - Score = nombre de paires réussies / nombre de paires disponibles
-    - Si aucune paire n'est disponible, il n'y a pas de score de cohérence : la cohérence est laissée de côté pour cet établissement-période
+    - Si aucune paire n'est disponible, il n'y a pas de score de cohérence : la cohérence est laissée de côté pour cette formation sanitaire-période
 
     **3. Score AQD moyen :**
     - Moyenne du score complétude-valeurs aberrantes et du score de cohérence
@@ -695,7 +695,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     La fonction gère intelligemment les cas où certains indicateurs de cohérence sont manquants :
     - Les valeurs NA des paires de cohérence ne sont PAS remplacées par 0
     - Seules les paires disponibles entrent dans le dénominateur
-    - Cela évite de pénaliser les établissements pour des indicateurs qu'ils ne fournissent pas
+    - Cela évite de pénaliser les formations sanitaires pour des indicateurs qu'elles ne fournissent pas
 
     **Exemple de calcul :**
 
@@ -765,7 +765,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     4. Multiplier par 1,4826 (valeur par défaut de la fonction `mad()` de R), afin que le MAD soit comparable à un écart-type pour des données de distribution normale
 
     **Modification FASTR :**
-    Le module applique `mad()` uniquement aux valeurs égales ou supérieures à la médiane de l'établissement, de sorte que le MAD reflète la dispersion des mois normaux et élevés et ne soit pas tiré vers le bas par de nombreux mois à faible volume. Le MAD est centré sur la médiane de ces valeurs ; le résidu est ensuite mesuré à partir de la médiane globale de l'établissement.
+    Le module applique `mad()` uniquement aux valeurs égales ou supérieures à la médiane de la formation sanitaire, de sorte que le MAD reflète la dispersion des mois normaux et élevés et ne soit pas tiré vers le bas par de nombreux mois à faible volume. Le MAD est centré sur la médiane de ces valeurs ; le résidu est ensuite mesuré à partir de la médiane globale de la formation sanitaire.
 
     **Calcul du degré d'aberration :**
 
@@ -795,16 +795,16 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
 ??? "Détection proportionnelle des valeurs aberrantes"
 
-    Cette méthode repère les mois où une seule observation représente une part anormalement élevée du volume déclaré par l'établissement pour l'indicateur sur les 12 mois précédents.
+    Cette méthode repère les mois où une seule observation représente une part anormalement élevée du volume déclaré par la formation sanitaire pour l'indicateur sur les 12 mois précédents.
 
     **Algorithme :**
-    1. Pour chaque établissement-indicateur-période, additionner les nombres sur les 12 mois glissants se terminant à cette période (fenêtre glissante par établissement × indicateur)
+    1. Pour chaque formation sanitaire-indicateur-période, additionner les nombres sur les 12 mois glissants se terminant à cette période (fenêtre glissante par formation sanitaire × indicateur)
     2. Calculer la proportion : `pc = monthly_count / window_total` (NA si le total de la fenêtre est 0)
     3. Signaler comme valeur aberrante proportionnelle (`outlier_pc = 1`) si `pc > OUTLIER_PROPORTION_THRESHOLD` (0,8 par défaut)
     4. Le `outlier_flag` final exige aussi count > 100
 
     **Justification :**
-    Un établissement qui déclare 80 % de son volume des 12 derniers mois en un seul mois signale probablement une erreur de saisie (par exemple une déclaration cumulée au lieu de mensuelle, ou un chiffre de trop). La fenêtre glissante de 12 mois remplace un ancien dénominateur par année civile : un établissement dont la seule déclaration tombait en début d'année civile était auparavant son propre dénominateur (pc ≈ 1,0) et était signalé à tort.
+    Une formation sanitaire qui déclare 80 % de son volume des 12 derniers mois en un seul mois signale probablement une erreur de saisie (par exemple une déclaration cumulée au lieu de mensuelle, ou un chiffre de trop). La fenêtre glissante de 12 mois remplace un ancien dénominateur par année civile : une formation sanitaire dont la seule déclaration tombait en début d'année civile était auparavant son propre dénominateur (pc ≈ 1,0) et était signalée à tort.
 
     **Exemple :**
 
@@ -858,7 +858,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     \end{cases}
     $$
 
-    **Interprétation** : le BCG est un vaccin administré à la naissance ; le nombre de vaccinations BCG devrait donc être à peu près égal au nombre d'accouchements en établissement. La plage plus large (±30 %) tient compte des nourrissons nés ailleurs qui reçoivent le BCG dans l'établissement, ou des nourrissons nés dans l'établissement qui le reçoivent ailleurs. Lorsque `delivery` n'est pas dans les données, `sba` (accouchements assistés par du personnel qualifié) est utilisé à la place. Cette paire figure dans les sorties de cohérence mais n'est jamais comptée dans le score AQD.
+    **Interprétation** : le BCG est un vaccin administré à la naissance ; le nombre de vaccinations BCG devrait donc être à peu près égal au nombre d'accouchements en établissement. La plage plus large (±30 %) tient compte des nourrissons nés ailleurs qui reçoivent le BCG dans la formation sanitaire, ou des nourrissons nés dans la formation sanitaire qui le reçoivent ailleurs. Lorsque `delivery` n'est pas dans les données, `sba` (accouchements assistés par du personnel qualifié) est utilisé à la place. Cette paire figure dans les sorties de cohérence mais n'est jamais comptée dans le score AQD.
 
     **Cohérence paludisme** (paire facultative) :
 
@@ -873,7 +873,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     **Interprétation** : les cas de paludisme confirmés devraient être à peu près égaux aux cas confirmés traités par CTA, à 10 % près. La paire n'est construite que lorsque `rdt_positive`, `micro_positive` et `confirmed_malaria_treated_with_act` sont tous présents dans les données, et elle n'est utilisée que si **Paires de cohérence utilisées** inclut `malaria`.
 
     **Détail de mise en œuvre :**
-    La cohérence est évaluée au niveau du district ou de la commune (spécifié par `GEOLEVEL`) pour tenir compte des patients qui fréquentent plusieurs établissements de leur zone pour différents services.
+    La cohérence est évaluée au niveau du district ou de la commune (spécifié par `GEOLEVEL`) pour tenir compte des patients qui fréquentent plusieurs formations sanitaires de leur zone pour différents services.
 
 ??? "Calcul de la complétude"
 
@@ -883,11 +883,11 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     \text{Completeness} = \frac{\text{Number of reporting facilities}}{\text{Number of expected facilities}} \times 100
     $$
 
-    **Définition des établissements attendus :**
-    Un établissement est censé déclarer un indicateur s'il a déjà déclaré cet indicateur au cours de la période d'analyse ET n'est pas signalé comme inactif.
+    **Définition des formations sanitaires attendues :**
+    Une formation sanitaire est censée déclarer un indicateur si elle a déjà déclaré cet indicateur au cours de la période d'analyse ET n'est pas signalée comme inactive.
 
-    **Définition d'un établissement inactif :**
-    Un établissement est signalé comme inactif pour les périodes où il n'a pas déclaré pendant six mois consécutifs ou plus avant sa première déclaration ou après sa dernière déclaration.
+    **Définition d'une formation sanitaire inactive :**
+    Une formation sanitaire est signalée comme inactive pour les périodes où elle n'a pas déclaré pendant six mois consécutifs ou plus avant sa première déclaration ou après sa dernière déclaration.
 
     **Exemple :**
 
@@ -900,7 +900,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     Completeness = 18 / 20 × 100 = 90%
     ```
 
-    **Remarque importante** : un niveau élevé de complétude ne signifie pas nécessairement que le SNIS est représentatif de l'ensemble des services fournis dans le pays, car certains services peuvent être fournis hors des établissements ou certains établissements peuvent ne pas déclarer. Dans les pays où DHIS2 n'enregistre pas les zéros, la complétude des indicateurs peut être sous-estimée s'il y a de nombreux établissements à faible volume.
+    **Remarque importante** : un niveau élevé de complétude ne signifie pas nécessairement que le SNIS est représentatif de l'ensemble des services fournis dans le pays, car certains services peuvent être fournis hors des formations sanitaires ou certaines formations sanitaires peuvent ne pas déclarer. Dans les pays où DHIS2 n'enregistre pas les zéros, la complétude des indicateurs peut être sous-estimée s'il y a de nombreuses formations sanitaires à faible volume.
 
 ??? "Calcul du score AQD composite"
 
@@ -920,7 +920,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
     \text{Consistency score} = \frac{\text{Number of pairs passing benchmarks}}{\text{Number of available pairs}}
     $$
 
-    La paire BCG/accouchements n'est pas comptée. Lorsqu'aucune paire n'est disponible pour un établissement-mois, il n'y a pas de score de cohérence et le score AQD moyen est égal au score complétude-valeurs aberrantes.
+    La paire BCG/accouchements n'est pas comptée. Lorsqu'aucune paire n'est disponible pour une formation sanitaire-mois, il n'y a pas de score de cohérence et le score AQD moyen est égal au score complétude-valeurs aberrantes.
 
     **3. Score AQD moyen :**
 
@@ -1050,11 +1050,11 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     - La plupart des zones échouent aux contrôles de cohérence
 
-    **Diagnostic :** le niveau géographique utilisé pour la cohérence ne convient peut-être pas aux données, par exemple lorsque les zones ne comptent qu'un ou deux établissements.
+    **Diagnostic :** le niveau géographique utilisé pour la cohérence ne convient peut-être pas aux données, par exemple lorsque les zones ne comptent qu'une ou deux formations sanitaires.
 
     **Solutions :**
 
-    1. Si les zones comptent très peu d'établissements, choisir un niveau supérieur (par exemple `admin_area_2`) dans **Niveau administratif utilisé pour joindre les établissements à la cohérence géographique correspondante**, dans **Paramètres par défaut des modules**
+    1. Si les zones comptent très peu de formations sanitaires, choisir un niveau supérieur (par exemple `admin_area_2`) dans **Niveau administratif utilisé pour joindre les établissements à la cohérence géographique correspondante**, dans **Paramètres par défaut des modules**
     2. Si les ratios sont généralement inférieurs à 0,95 pour les paires CPN ou Penta, cela peut indiquer de réels problèmes programmatiques (abandons élevés) plutôt que des problèmes de qualité des données
     3. Les plages de référence sont fixées dans le code du module et ne peuvent pas être modifiées dans **Paramètres par défaut des modules**
 
@@ -1068,7 +1068,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     **Points à considérer :**
 
-    1. Si votre DHIS2 n'enregistre pas les zéros, des établissements à faible volume peuvent paraître incomplets alors qu'ils n'avaient légitimement aucun service à déclarer
+    1. Si votre DHIS2 n'enregistre pas les zéros, des formations sanitaires à faible volume peuvent paraître incomplètes alors qu'elles n'avaient légitimement aucun service à déclarer
     2. Les pourcentages de complétude doivent être interprétés en contexte : une complétude de 70 % peut être acceptable selon le système de santé
 
 ### Notes d'utilisation
@@ -1121,18 +1121,18 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 
     - La détection des valeurs aberrantes fondée sur le MAD suppose des distributions à peu près symétriques
     - Les plages de référence de cohérence sont fixées dans le module et peuvent ne pas convenir à tous les contextes
-    - L'évaluation de la complétude nécessite une liste de référence des établissements exacte
+    - L'évaluation de la complétude nécessite une liste de référence exacte des formations sanitaires
 
     **Mises en garde pour l'interprétation** :
 
     - Tous les problèmes signalés ne sont pas des erreurs (les campagnes et les épidémies provoquent de vrais pics)
     - Les échecs de cohérence peuvent refléter des problèmes programmatiques et non de qualité des données
-    - Les agrégations géographiques peuvent masquer les variations entre établissements
+    - Les agrégations géographiques peuvent masquer les variations entre formations sanitaires
 
     **Exigences relatives aux données** :
 
     - Au moins 12 mois de données recommandés pour une détection stable des valeurs aberrantes
-    - Les identifiants des établissements doivent être cohérents d'une période à l'autre
+    - Les identifiants des formations sanitaires doivent être cohérents d'une période à l'autre
     - L'absence d'identifiants géographiques limite l'analyse infranationale
 
 ---
@@ -1179,7 +1179,7 @@ FASTR adopte une approche multidimensionnelle : **la qualité des données ne do
 <!-- SLIDE:m4_1b -->
 ## Raison d'être de l'évaluation de la qualité des données
 
-**Défi :** Les données de routine des établissements de santé peuvent présenter des limites de qualité :
+**Défi :** Les données de routine des formations sanitaires peuvent présenter des limites de qualité :
 - Les valeurs rapportées peuvent se situer en dehors des fourchettes plausibles
 - Les lacunes dans les rapports affectent la complétude des données
 - Il existe des incohérences entre les indicateurs connexes
@@ -1267,40 +1267,40 @@ NOTES POUR LE PRÉSENTATEUR :
 
 ## Complétude de l'indicateur
 
-**Ce qui est mesuré :** La mesure dans laquelle les établissements rapportent des données sur des indicateurs de base sélectionnés
+**Ce qui est mesuré :** La mesure dans laquelle les formations sanitaires rapportent les indicateurs de base choisis
 
-**Pourquoi c'est important :** Une complétude plus élevée rend les données plus fiables ; sa stabilité dans le temps renforce l'analyse des tendances.
+**Pourquoi c'est important :** Plus elle est élevée et stable, plus les données et les tendances sont fiables.
 
 **Distinction clé :** Complétude de l'indicateur ≠ Complétude du rapportage. Elle porte sur des éléments de données précis, pas seulement sur l'envoi du formulaire mensuel.
 
-**Définition FASTR :** Le pourcentage d'établissements déclarants chaque mois parmi ceux censés déclarer.
-- Un établissement est considéré comme "déclarant" si une valeur non manquante est enregistrée pour l'indicateur et le mois
-- Un établissement est censé déclarer s'il a déclaré un volume quelconque pour cet indicateur au moins une fois au cours de la période analysée
-- Les établissements qui ne déclarent pas pendant six mois consécutifs ou plus au début ou à la fin de leur période de déclaration sont classés **inactifs**, pas incomplets, pour ne pas pénaliser ceux qui n'ont pas encore commencé à déclarer ou qui ont fermé
+**Définition FASTR :** Le pourcentage de formations sanitaires déclarantes chaque mois parmi celles censées déclarer.
+- Une formation sanitaire est considérée comme "déclarante" si une valeur non manquante est enregistrée pour l'indicateur et le mois
+- Elle est censée déclarer si elle a déclaré un volume pour cet indicateur au moins une fois dans la période analysée
+- Six mois consécutifs ou plus sans déclaration au début ou à la fin de sa période : elle est classée **inactive**, pas incomplète (pas encore ouverte, ou fermée)
 
 <!--
 **Notes :**
-- Un niveau élevé de complétude n'indique pas nécessairement que le SNIS est représentatif de l'ensemble de la prestation de services — certains services peuvent ne pas être fournis dans les établissements, ou certains établissements peuvent ne pas déclarer
-- Pour les pays où DHIS2 ne stocke pas les 0, la complétude des indicateurs peut être sous-estimée s'il y a beaucoup d'établissements à faible volume
+- Un niveau élevé de complétude n'indique pas nécessairement que le SNIS est représentatif de l'ensemble de la prestation de services — certains services peuvent ne pas être fournis dans les formations sanitaires, ou certaines formations sanitaires peuvent ne pas déclarer
+- Pour les pays où DHIS2 ne stocke pas les 0, la complétude des indicateurs peut être sous-estimée s'il y a beaucoup de formations sanitaires à faible volume
 -->
 
 <!--
 PRESENTER NOTES:
-- La complétude de l'indicateur mesure dans quelle mesure les établissements censés déclarer des données sur les indicateurs de base sélectionnés le font effectivement
+- La complétude de l'indicateur mesure dans quelle mesure les formations sanitaires censées déclarer des données sur les indicateurs de base sélectionnés le font effectivement
 - Une complétude plus élevée améliore la fiabilité des données, surtout lorsque la complétude est stable dans le temps
 - Ceci est différent de la complétude globale du rapportage car on examine la complétude d'éléments de données spécifiques et pas seulement la réception du formulaire mensuel
-- Pour l'analyse FASTR, la complétude est définie comme : Le pourcentage d'établissements déclarants chaque mois par rapport au nombre total d'établissements censés déclarer
-- Un établissement est considéré comme "déclarant" si une valeur non manquante est enregistrée pour l'indicateur et le mois
-- Un établissement est censé déclarer s'il a déclaré un volume quelconque pour cet indicateur au moins une fois au cours de la période analysée, et s'il n'est pas inactif
+- Pour l'analyse FASTR, la complétude est définie comme : Le pourcentage de formations sanitaires déclarantes chaque mois par rapport au nombre total de formations sanitaires censées déclarer
+- Une formation sanitaire est considérée comme "déclarante" si une valeur non manquante est enregistrée pour l'indicateur et le mois
+- Une formation sanitaire est censée déclarer si elle a déclaré un volume quelconque pour cet indicateur au moins une fois au cours de la période analysée, et si elle n'est pas inactive
 -->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_2a -->
 ## Notes sur la complétude
 
-- Un niveau élevé de complétude n'indique pas nécessairement que le SNIS est représentatif de l'ensemble des prestations de services dans le pays, car certains services peuvent ne pas être délivrés dans les établissements, ou certains établissements peuvent ne pas notifier
+- Un niveau élevé de complétude n'indique pas nécessairement que le SNIS est représentatif de l'ensemble des prestations de services dans le pays, car certains services peuvent ne pas être délivrés dans les formations sanitaires, ou certaines formations sanitaires peuvent ne pas notifier
 
-- Pour les pays où le système DHIS2 ne stocke pas les zéros, la complétude des indicateurs peut être sous-estimée s'il existe de nombreux établissements à faible volume pour un indicateur donné
+- Pour les pays où le système DHIS2 ne stocke pas les zéros, la complétude des indicateurs peut être sous-estimée s'il existe de nombreuses formations sanitaires à faible volume pour un indicateur donné
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_2b -->
@@ -1317,7 +1317,7 @@ PRESENTER NOTES:
 
 **Ce que vous voyez :** Carte de chaleur montrant la complétude par indicateur et par région dans le temps.
 
-**Formule :** Complétude % = (établissements déclarants / établissements attendus) × 100
+**Formule :** Complétude % = (formations sanitaires déclarantes / formations sanitaires attendues) × 100
 
 **Interprétation :** Repérez les lacunes systématiques par région ou indicateur, les tendances à la baisse, ou les motifs saisonniers. Une faible complétude indique des obstacles au rapportage qui demandent attention.
 
@@ -1332,15 +1332,15 @@ La présence de valeurs aberrantes permet de déterminer si un point de données
 
 Les valeurs aberrantes peuvent être le résultat de changements dans les activités programmatiques (comme une campagne intensifiée) ou peuvent être des problèmes de qualité des données.
 
-Pour l'analyse FASTR, nous identifions les valeurs très éloignées du volume habituel de services déclaré par l'établissement. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100.
+Pour l'analyse FASTR, nous identifions les valeurs très éloignées du volume habituel de services déclaré par la formation sanitaire. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100.
 
 <!--
 PRESENTER NOTES:
 - La présence de valeurs aberrantes examine si un point de données dans une série de valeurs est extrême (anormalement élevé ou bas) par rapport aux autres de la série
 - Les valeurs aberrantes peuvent résulter de changements dans les activités programmatiques (comme une campagne intensifiée) ou peuvent être des problèmes de qualité des données
-- Pour l'analyse FASTR, les valeurs aberrantes sont les valeurs très éloignées du volume habituel de services déclaré par l'établissement. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100
-- Les valeurs aberrantes sont identifiées en évaluant la variation au sein de l'établissement des rapports mensuels pour chaque indicateur
-- Une valeur aberrante est définie comme : une valeur qui s'écarte de plus de 10 fois l'écart absolu médian (MAD) de la valeur médiane de l'établissement pour l'indicateur, OU une valeur qui représente plus de 80 % du volume de l'établissement pour cet indicateur sur les 12 mois glissants
+- Pour l'analyse FASTR, les valeurs aberrantes sont les valeurs très éloignées du volume habituel de services déclaré par la formation sanitaire. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100
+- Les valeurs aberrantes sont identifiées en évaluant la variation au sein de la formation sanitaire des rapports mensuels pour chaque indicateur
+- Une valeur aberrante est définie comme : une valeur qui s'écarte de plus de 10 fois l'écart absolu médian (MAD) de la valeur médiane de la formation sanitaire pour l'indicateur, OU une valeur qui représente plus de 80 % du volume de la formation sanitaire pour cet indicateur sur les 12 mois glissants
 - ET pour laquelle : le volume n'est pas manquant et le volume est supérieur à 100
 -->
 <!-- /SLIDE -->
@@ -1348,11 +1348,11 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_3c -->
 ## Méthodologie de détection des valeurs aberrantes
 
-Les valeurs aberrantes sont identifiées en évaluant la variation au sein de l'établissement des rapports mensuels pour chaque indicateur.
+Les valeurs aberrantes sont identifiées en évaluant la variation au sein de la formation sanitaire des rapports mensuels pour chaque indicateur.
 
 Une valeur aberrante est définie comme :
 
-Une valeur qui s'écarte de plus de **10 fois l'écart absolu médian (MAD)** de la valeur médiane de l'établissement pour l'indicateur (au-dessus ou au-dessous), **OU** une valeur qui représente **plus de 80 %** du volume de l'établissement pour cet indicateur sur les 12 mois glissants
+Une valeur qui s'écarte de plus de **10 fois l'écart absolu médian (MAD)** de la valeur médiane de la formation sanitaire pour l'indicateur (au-dessus ou au-dessous), **OU** une valeur qui représente **plus de 80 %** du volume de la formation sanitaire pour cet indicateur sur les 12 mois glissants
 
 *Le MAD (écart absolu médian, median absolute deviation en anglais) mesure la dispersion d'un jeu de données : c'est la médiane des écarts absolus par rapport à la médiane. Robuste face aux valeurs aberrantes, il exprime la variabilité dans les unités d'origine.*
 
@@ -1365,7 +1365,7 @@ Une valeur qui s'écarte de plus de **10 fois l'écart absolu médian (MAD)** de
 PRESENTER NOTES:
 - Pour l'analyse FASTR, la période considérée pour identifier les valeurs aberrantes en utilisant l'approche MAD couvre l'ensemble du jeu de données. Cela signifie que si le jeu de données comprend cinq ans de données, la valeur médiane pour chaque indicateur sera calculée sur l'ensemble de la période de cinq ans
 - Pour l'analyse FASTR, l'approche proportionnelle utilise une fenêtre glissante de 12 mois : le nombre de chaque mois est comparé au total de ce mois et des 11 mois précédents. Au début des données, lorsqu'il y a moins de mois, le total ne couvre que les mois disponibles
-- La règle du MAD mesure l'écart à la médiane dans les deux sens : un mois très inférieur au niveau habituel de l'établissement peut donc aussi être signalé. Le seuil de 100 écarte la plupart des mois bas : un mois bas n'est signalé que dans les établissements dont le volume habituel est élevé
+- La règle du MAD mesure l'écart à la médiane dans les deux sens : un mois très inférieur au niveau habituel de la formation sanitaire peut donc aussi être signalé. Le seuil de 100 écarte la plupart des mois bas : un mois bas n'est signalé que dans les formations sanitaires dont le volume habituel est élevé
 - Les données manquantes d'un système DHIS2 peuvent être dues à l'absence de déclaration ou à la déclaration de zéro service fourni (les zéros ne sont souvent pas stockés dans DHIS2). Nous ne pouvons pas distinguer entre manquant dû à l'absence de déclaration et manquant dû à la déclaration de zéro service. En tant que tel, les valeurs manquantes sont exclues de l'analyse
 - Nous restreignons la détection des valeurs aberrantes aux volumes de services supérieurs à 100 car cela aide à se concentrer sur des données significatives, stables et opérationnellement importantes. Cela réduit le bruit dû à la volatilité des petits volumes et se concentre sur les valeurs aberrantes plus impactantes (par exemple, les grands volumes sont susceptibles d'avoir des implications plus significatives sur l'analyse)
 -->
@@ -1401,7 +1401,7 @@ Posez cinq questions avant de décider quoi faire :
 
 **Formule :** Valeurs aberrantes % = (valeurs signalées / total des valeurs) × 100
 
-**Interprétation :** Des taux élevés peuvent indiquer des erreurs de saisie ou des événements légitimes comme des campagnes. Examinez les registres des établissements pour distinguer les deux.
+**Interprétation :** Des taux élevés peuvent indiquer des erreurs de saisie ou des événements légitimes comme des campagnes. Examinez les registres des formations sanitaires pour distinguer les deux.
 
 </div>
 </div>
@@ -1421,7 +1421,7 @@ FASTR vérifie si les indicateurs liés par une relation prévisible la montrent
 |----------------|----------------------|
 | CPN1 / CPN4 | Le rapport doit être ≥ 0,95 |
 | Penta1 / Penta3 | Le rapport doit être ≥ 0,95 |
-| BCG / Accouchement en formation sanitaire | Dans les 30 % (≥0,7 et ≤1,3) |
+| BCG / Accouchement en établissement | Dans les 30 % (≥0,7 et ≤1,3) |
 | Paludisme confirmé / Traité par CTA (facultatif) | Dans les 10 % (≥0,9 et ≤1,1) |
 
 </div>
@@ -1437,12 +1437,12 @@ NOTES POUR LE PRÉSENTATEUR :
 - Plus de femmes enceintes devraient avoir une première visite CPN qu'une quatrième.
 - Le BCG est un vaccin donné à la naissance : BCG et accouchements en formation sanitaire devraient être à peu près égaux ; la fourchette de 30 % tient compte d'une plus grande variabilité.
 - Les vérifications de cohérence examinent les relations logiques : CPN1 doit toujours être ≥ CPN4 (on ne peut pas avoir une 4ème visite sans la 1ère)
-- Nous évaluons au niveau du DISTRICT car les patients se déplacent entre les établissements au sein d'un district
+- Nous évaluons au niveau du DISTRICT car les patients se déplacent entre les formations sanitaires au sein d'un district
 - Exemple : une femme fait sa CPN1 au poste de santé, sa CPN4 à l'hôpital de district - toujours cohérent au niveau du district
-- BCG vs accouchements permet une tolérance de 30 % car tous les accouchements n'ont pas lieu dans les établissements
+- BCG vs accouchements permet une tolérance de 30 % car tous les accouchements n'ont pas lieu dans les formations sanitaires
 - La paire BCG/accouchements figure dans les sorties de cohérence mais n'est pas comptée dans le score AQD
 - La paire paludisme n'est utilisée que si elle est choisie dans les paramètres et si les indicateurs du paludisme sont dans les données
-- Question : Dans votre contexte, les patients cherchent-ils couramment différents services dans différents établissements ?
+- Question : Dans votre contexte, les patients cherchent-ils couramment différents services dans différentes formations sanitaires ?
 -->
 <!-- /SLIDE -->
 
@@ -1499,10 +1499,10 @@ Valeurs aberrantes, complétude et cohérence se combinent en un score AQD globa
 
 **Deux mesures complémentaires :**
 
-- **Score AQD global :** % d'établissements-mois qui passent **tous** les contrôles. 100 % seulement si tous les indicateurs clés sont complets, sans valeurs aberrantes et cohérents
+- **Score AQD global :** % de formations sanitaires-mois qui passent **tous** les contrôles. 100 % seulement si tous les indicateurs clés sont complets, sans valeurs aberrantes et cohérents
 - **Score AQD moyen :** moyenne du score complétude-valeurs aberrantes et du score de cohérence ; montre les progrès partiels
 
-**Qualité adéquate pour un établissement-mois :**
+**Qualité adéquate pour une formation sanitaire-mois :**
 
 - Tous les indicateurs clés sont rapportés
 - Aucune valeur n'est signalée comme aberrante
@@ -1531,11 +1531,11 @@ Valeurs aberrantes, complétude et cohérence se combinent en un score AQD globa
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Carte de chaleur montrant le pourcentage de mois-établissement qui passent **tous** les contrôles qualité, par région et par période.
+**Ce que vous voyez :** Carte de chaleur montrant le pourcentage de formations sanitaires-mois qui passent **tous** les contrôles qualité, par région et par période.
 
-**Score :** Binaire — chaque mois-établissement est soit adéquat (passe tous les contrôles), soit non. Le pourcentage reflète la part qui passe.
+**Score :** Binaire — chaque formation sanitaire-mois est soit adéquate (passe tous les contrôles), soit non. Le pourcentage reflète la part qui passe.
 
-**Interprétation :** Mesure stricte. De faibles scores indiquent que de nombreux mois-établissement échouent à au moins un contrôle. À utiliser pour identifier les régions et indicateurs nécessitant une amélioration de la qualité des données.
+**Interprétation :** Mesure stricte. De faibles scores indiquent que de nombreuses formations sanitaires-mois échouent à au moins un contrôle. À utiliser pour identifier les régions et indicateurs nécessitant une amélioration de la qualité des données.
 
 </div>
 </div>
@@ -1553,7 +1553,7 @@ Valeurs aberrantes, complétude et cohérence se combinent en un score AQD globa
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Carte de chaleur montrant le score AQD moyen par mois-établissement, par région et par période.
+**Ce que vous voyez :** Carte de chaleur montrant le score AQD moyen par formation sanitaire-mois, par région et par période.
 
 **Score :** Moyenne entre le score complétude-aberrants et le score de cohérence. Varie de 0 % à 100 %.
 
@@ -1572,8 +1572,8 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_6 -->
 ## Module AQD : paramètres de configuration
 
-- **Seuil de proportion pour la détection des valeurs aberrantes** : seuil de contribution proportionnelle pour signaler un établissement-mois comme aberrant
-- **Seuil de comptage minimum pour considération** : volume minimum pour qu'un établissement-mois soit considéré comme aberrant
+- **Seuil de proportion pour la détection des valeurs aberrantes** : seuil de contribution proportionnelle pour signaler une formation sanitaire-mois comme aberrante
+- **Seuil de comptage minimum pour considération** : volume minimum pour qu'une formation sanitaire-mois soit considérée comme aberrante
 - **Nombre de MADs** : une valeur est aberrante si elle s'écarte de plus de X écarts absolus médians (MAD) de la médiane de la formation sanitaire pour l'indicateur
 - **Indicateurs soumis à l'AQD** : indicateurs évalués pour les valeurs aberrantes et la complétude, inclus dans le score AQD
 - **Paires de cohérence utilisées** : paires d'indicateurs utilisées pour la cohérence (fourchettes de ratios fixées dans le module)
@@ -1584,7 +1584,7 @@ NOTES POUR LE PRÉSENTATEUR :
 - Un administrateur définit ces paramètres dans **Paramètres par défaut des modules** (sous **Résultats**) ; ils s'appliquent à tous les paquets de résultats générés ensuite
 - Les valeurs par défaut fonctionnent bien pour la plupart des contextes mais peuvent être personnalisées
 - Le multiplicateur MAD de 10 est conservateur - ne signale que les valeurs aberrantes extrêmes
-- Le comptage minimum de 100 empêche les établissements à faible volume d'être trop signalés
+- Le comptage minimum de 100 empêche les formations sanitaires à faible volume d'être trop signalées
 - Les paires de cohérence peuvent être modifiées en fonction des indicateurs que vous analysez
 -->
 <!-- /SLIDE -->
@@ -1620,7 +1620,7 @@ FASTR adopte une approche multidimensionnelle : **la qualité des données ne do
 
 Avant d'analyser, FASTR vérifie si les données sont fiables — comme un comptable qui vérifie les chiffres avant de préparer un rapport.
 
-**Défi :** Les données de routine des établissements de santé peuvent contenir des limites de qualité :
+**Défi :** Les données de routine des formations sanitaires peuvent contenir des limites de qualité :
 - Valeurs déclarées en dehors des fourchettes plausibles
 - Lacunes de rapportage affectant la complétude
 - Incohérences entre indicateurs connexes
@@ -1648,7 +1648,7 @@ L'évaluation systématique permet des ajustements ciblés, améliorant l'utilit
 
 ## Complétude de l'indicateur
 
-Les formations sanitaires censées déclarer un indicateur le font-elles ? On regarde les éléments de données, pas seulement l'envoi du formulaire mensuel.
+Les formations censées déclarer un indicateur le font-elles ? On regarde les éléments de données, pas seulement l'envoi du formulaire mensuel.
 
 **Définition :** Pourcentage de formations sanitaires déclarantes chaque mois par rapport à celles censées déclarer.
 - « Déclarante » : valeur non manquante pour l'indicateur ce mois-là
@@ -1660,8 +1660,8 @@ Une complétude plus élevée et stable améliore la fiabilité des données.
 
 **Notes sur la complétude :**
 
-- Une complétude élevée ne veut pas dire que le SNIS couvre tous les services : certains sont fournis hors des formations sanitaires, et certaines ne déclarent pas.
-- Si DHIS2 ne stocke pas les zéros, la complétude peut être sous-estimée quand beaucoup de formations sanitaires ont de faibles volumes.
+- Une complétude élevée ne veut pas dire que le SNIS couvre tous les services : certains sont fournis ailleurs, et des formations ne déclarent pas.
+- Si DHIS2 ne stocke pas les zéros, la complétude peut être sous-estimée quand beaucoup de formations ont de faibles volumes.
 
 </div>
 <!-- /SLIDE -->
@@ -1680,7 +1680,7 @@ Une complétude plus élevée et stable améliore la fiabilité des données.
 
 **Ce que vous voyez :** Heatmap montrant la complétude par indicateur et région au fil du temps.
 
-**Formule :** % Complétude = (établissements déclarants / établissements attendus) × 100
+**Formule :** % Complétude = (formations sanitaires déclarantes / formations sanitaires attendues) × 100
 
 **Interprétation :** Recherchez les lacunes systématiques par région ou indicateur, les tendances à la baisse ou les schémas saisonniers. Une faible complétude suggère des obstacles au rapportage nécessitant attention.
 
@@ -1699,11 +1699,11 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_s3b -->
 ## Détection des valeurs aberrantes
 
-Les valeurs aberrantes sont des valeurs très éloignées du volume de rapportage habituel d'un établissement, le plus souvent des valeurs anormalement **élevées**. Elles peuvent résulter d'erreurs de saisie de données ou de véritables changements programmatiques (ex. campagnes).
+Les valeurs aberrantes sont des valeurs très éloignées du volume de rapportage habituel d'une formation sanitaire, le plus souvent des valeurs anormalement **élevées**. Elles peuvent résulter d'erreurs de saisie de données ou de véritables changements programmatiques (ex. campagnes).
 
 **Note :** le contrôle mesure l'écart à la médiane dans les deux sens : une valeur anormalement basse peut donc aussi être signalée, mais seulement si le nombre reste supérieur à 100. La plupart des mois bas sont sous ce seuil et ne sont pas signalés.
 
-**Comment les valeurs aberrantes sont identifiées :** Pour chaque établissement et indicateur, nous évaluons la variation au sein de l'établissement des rapports mensuels. Une valeur est signalée si elle s'écarte significativement du schéma typique de l'établissement (en utilisant des seuils statistiques basés sur l'écart absolu médian).
+**Comment les valeurs aberrantes sont identifiées :** Pour chaque formation sanitaire et indicateur, nous évaluons la variation au sein de la formation des rapports mensuels. Une valeur est signalée si elle s'écarte significativement du schéma typique de la formation sanitaire (en utilisant des seuils statistiques basés sur l'écart absolu médian).
 
 *Le MAD (écart absolu médian, median absolute deviation en anglais) mesure la dispersion d'un jeu de données : c'est la médiane des écarts absolus par rapport à la médiane. Robuste face aux valeurs aberrantes, il exprime la variabilité dans les unités d'origine.*
 
@@ -1711,13 +1711,13 @@ Les valeurs aberrantes sont des valeurs très éloignées du volume de rapportag
 PRESENTER NOTES:
 - La présence de valeurs aberrantes examine si un point de données dans une série de valeurs est extrême (anormalement élevé ou bas) par rapport aux autres de la série
 - Les valeurs aberrantes peuvent résulter de changements dans les activités programmatiques (comme une campagne intensifiée) ou peuvent être des problèmes de qualité des données
-- Pour l'analyse FASTR, les valeurs aberrantes sont les valeurs très éloignées du volume habituel de services déclaré par l'établissement. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100
-- Les valeurs aberrantes sont identifiées en évaluant la variation au sein de l'établissement des rapports mensuels pour chaque indicateur
-- Une valeur aberrante est définie comme : une valeur qui s'écarte de plus de 10 fois l'écart absolu médian (MAD) de la valeur médiane de l'établissement pour l'indicateur, OU une valeur qui représente plus de 80 % du volume de l'établissement pour cet indicateur sur les 12 mois glissants
+- Pour l'analyse FASTR, les valeurs aberrantes sont les valeurs très éloignées du volume habituel de services déclaré par la formation sanitaire. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100
+- Les valeurs aberrantes sont identifiées en évaluant la variation au sein de la formation sanitaire des rapports mensuels pour chaque indicateur
+- Une valeur aberrante est définie comme : une valeur qui s'écarte de plus de 10 fois l'écart absolu médian (MAD) de la valeur médiane de la formation sanitaire pour l'indicateur, OU une valeur qui représente plus de 80 % du volume de la formation sanitaire pour cet indicateur sur les 12 mois glissants
 - ET pour laquelle : le volume n'est pas manquant et le volume est supérieur à 100
 - Pour l'analyse FASTR, la période considérée pour identifier les valeurs aberrantes en utilisant l'approche MAD couvre l'ensemble du jeu de données. Cela signifie que si le jeu de données comprend cinq ans de données, la valeur médiane pour chaque indicateur sera calculée sur l'ensemble de la période de cinq ans
 - Pour l'analyse FASTR, l'approche proportionnelle utilise une fenêtre glissante de 12 mois : le nombre de chaque mois est comparé au total de ce mois et des 11 mois précédents. Au début des données, lorsqu'il y a moins de mois, le total ne couvre que les mois disponibles
-- La règle du MAD mesure l'écart à la médiane dans les deux sens : un mois très inférieur au niveau habituel de l'établissement peut donc aussi être signalé. Le seuil de 100 écarte la plupart des mois bas : un mois bas n'est signalé que dans les établissements dont le volume habituel est élevé
+- La règle du MAD mesure l'écart à la médiane dans les deux sens : un mois très inférieur au niveau habituel de la formation sanitaire peut donc aussi être signalé. Le seuil de 100 écarte la plupart des mois bas : un mois bas n'est signalé que dans les formations sanitaires dont le volume habituel est élevé
 - Les données manquantes d'un système DHIS2 peuvent être dues à l'absence de déclaration ou à la déclaration de zéro service fourni (les zéros ne sont souvent pas stockés dans DHIS2). Nous ne pouvons pas distinguer entre manquant dû à l'absence de déclaration et manquant dû à la déclaration de zéro service. En tant que tel, les valeurs manquantes sont exclues de l'analyse
 - Nous restreignons la détection des valeurs aberrantes aux volumes de services supérieurs à 100 car cela aide à se concentrer sur des données significatives, stables et opérationnellement importantes. Cela réduit le bruit dû à la volatilité des petits volumes et se concentre sur les valeurs aberrantes plus impactantes (par exemple, les grands volumes sont susceptibles d'avoir des implications plus significatives sur l'analyse)
 -->
@@ -1739,7 +1739,7 @@ PRESENTER NOTES:
 
 **Formule :** % Valeurs aberrantes = (valeurs signalées / total des valeurs) × 100
 
-**Interprétation :** Des taux élevés peuvent indiquer des erreurs de saisie de données ou des événements légitimes comme des campagnes. Examinez les registres des établissements pour distinguer les deux.
+**Interprétation :** Des taux élevés peuvent indiquer des erreurs de saisie de données ou des événements légitimes comme des campagnes. Examinez les registres des formations sanitaires pour distinguer les deux.
 
 </div>
 </div>
@@ -1748,9 +1748,9 @@ PRESENTER NOTES:
 PRESENTER NOTES:
 - La présence de valeurs aberrantes examine si un point de données dans une série de valeurs est extrême (anormalement élevé ou bas) par rapport aux autres de la série
 - Les valeurs aberrantes peuvent résulter de changements dans les activités programmatiques (comme une campagne intensifiée) ou peuvent être des problèmes de qualité des données
-- Pour l'analyse FASTR, les valeurs aberrantes sont les valeurs très éloignées du volume habituel de services déclaré par l'établissement. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100
-- Les valeurs aberrantes sont identifiées en évaluant la variation au sein de l'établissement des rapports mensuels pour chaque indicateur
-- Une valeur aberrante est définie comme : une valeur qui s'écarte de plus de 10 fois l'écart absolu médian (MAD) de la valeur médiane de l'établissement pour l'indicateur, OU une valeur qui représente plus de 80 % du volume de l'établissement pour cet indicateur sur les 12 mois glissants
+- Pour l'analyse FASTR, les valeurs aberrantes sont les valeurs très éloignées du volume habituel de services déclaré par la formation sanitaire. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100
+- Les valeurs aberrantes sont identifiées en évaluant la variation au sein de la formation sanitaire des rapports mensuels pour chaque indicateur
+- Une valeur aberrante est définie comme : une valeur qui s'écarte de plus de 10 fois l'écart absolu médian (MAD) de la valeur médiane de la formation sanitaire pour l'indicateur, OU une valeur qui représente plus de 80 % du volume de la formation sanitaire pour cet indicateur sur les 12 mois glissants
 - ET pour laquelle : le volume n'est pas manquant et le volume est supérieur à 100
 -->
 <!-- /SLIDE -->
@@ -1765,7 +1765,7 @@ FASTR vérifie que les indicateurs liés gardent la relation attendue :
 |----------------|----------------------|
 | CPN1/CPN4 | Rapport d'au moins 0,95 |
 | Penta1/Penta3 | Rapport d'au moins 0,95 |
-| BCG/Accouchement en formation sanitaire | Rapport dans les 30 % (≥0,7 et ≤1,3) |
+| BCG/Accouchement en établissement | Rapport dans les 30 % (≥0,7 et ≤1,3) |
 
 Le BCG est donné à la naissance : BCG et accouchements devraient être égaux ; la relation varie plus, d'où 30 %.
 
@@ -1809,10 +1809,10 @@ Valeurs aberrantes, complétude et cohérence se combinent en un score AQD globa
 
 **Deux mesures complémentaires :**
 
-- **Score AQD global :** % d'établissements-mois qui passent **tous** les contrôles. 100 % seulement si tous les indicateurs clés sont complets, sans valeurs aberrantes et cohérents
+- **Score AQD global :** % de formations sanitaires-mois qui passent **tous** les contrôles. 100 % seulement si tous les indicateurs clés sont complets, sans valeurs aberrantes et cohérents
 - **Score AQD moyen :** moyenne du score complétude-valeurs aberrantes et du score de cohérence ; montre les progrès partiels
 
-**Qualité adéquate pour un établissement-mois :**
+**Qualité adéquate pour une formation sanitaire-mois :**
 
 - Tous les indicateurs clés sont rapportés
 - Aucune valeur n'est signalée comme aberrante
@@ -1823,7 +1823,7 @@ NOTES POUR LE PRÉSENTATEUR :
 - Guide rapide : au-dessus de 80 % = fiable pour l'analyse ; 60-80 % = utilisable avec prudence ; en dessous de 60 % = investiguer avant d'utiliser.
 - Essayez : vérifiez le score AQD de votre région. Est-il au-dessus ou en dessous de 80 % ? Si en dessous, quelle dimension le tire vers le bas ?
 - Le score AQD global est strict : tout ou rien. Un seul contrôle échoué = 0%
-- Le score AQD moyen est plus nuancé : montre à quel point les établissements sont proches de répondre à tous les critères
+- Le score AQD moyen est plus nuancé : montre à quel point les formations sanitaires sont proches de répondre à tous les critères
 - Exemple : si le score complétude-valeurs aberrantes est 1.0 mais la cohérence est 0.5, AQD moyen = 0.75 (75%)
 - Utilisez le score global pour identifier les zones problématiques ; utilisez le score moyen pour suivre les améliorations
 - Cela complète le module AQD - ensuite nous verrons comment ajuster pour ces problèmes
@@ -1842,11 +1842,11 @@ NOTES POUR LE PRÉSENTATEUR :
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Heatmap montrant le pourcentage d'établissements-mois qui passent **tous** les contrôles de qualité, par région et par période.
+**Ce que vous voyez :** Heatmap montrant le pourcentage de formations sanitaires-mois qui passent **tous** les contrôles de qualité, par région et par période.
 
-**Score :** Binaire — chaque établissement-mois est soit adéquat (passe tous les contrôles) soit non. Le pourcentage reflète la part qui réussit.
+**Score :** Binaire — chaque formation sanitaire-mois est soit adéquate (passe tous les contrôles) soit non. Le pourcentage reflète la part qui réussit.
 
-**Interprétation :** Une mesure stricte. Des scores bas indiquent que de nombreux établissements-mois échouent à au moins un contrôle. Utilisez ceci pour identifier les régions et indicateurs nécessitant une amélioration.
+**Interprétation :** Une mesure stricte. Des scores bas indiquent que de nombreuses formations sanitaires-mois échouent à au moins un contrôle. Utilisez ceci pour identifier les régions et indicateurs nécessitant une amélioration.
 
 </div>
 </div>
@@ -1864,7 +1864,7 @@ NOTES POUR LE PRÉSENTATEUR :
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Heatmap montrant le score AQD moyen des établissements-mois, par région et par période.
+**Ce que vous voyez :** Heatmap montrant le score AQD moyen des formations sanitaires-mois, par région et par période.
 
 **Score :** Moyenne du score complétude-valeurs aberrantes et du score de cohérence. Varie de 0% à 100%.
 

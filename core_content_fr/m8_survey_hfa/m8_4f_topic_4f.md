@@ -16,7 +16,7 @@ Les valeurs reportées ne sont pas de nouvelles données. Le signaler dans la l�
 <!--
 PRESENTER NOTES:
 - Le report des valeurs suit l'ordre des vagues sur la page Points temporels.
-- Il ne complète qu'une vague où l'indicateur n'a aucune valeur nulle part dans le pays ; il ne complète pas des établissements isolés.
+- Il ne complète qu'une vague où l'indicateur n'a aucune valeur nulle part dans le pays ; il ne complète pas des formations sanitaires isolées.
 - Les graphiques ne signalent pas encore les valeurs reportées : c'est donc à la légende de le faire.
 - Fiches : 10 Explorer les résultats FOSA, 12 Lire les résultats FOSA avec prudence.
 -->

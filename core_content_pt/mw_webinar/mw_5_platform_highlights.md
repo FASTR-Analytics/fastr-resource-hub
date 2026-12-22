@@ -16,7 +16,7 @@ li { margin-bottom: 4px; }
 
 <!--
 - Análise automatizada - Qualidade dos dados, tendências e cobertura em minutos
-- Visualizações interactivas - Gráficos que se actualizam à medida que explora
+- Visualizações interactivas - Gráficos que se atualizam à medida que explora
 - Diapositivos - Relatórios prontos para apresentação gerados a partir dos seus dados
 - Assistente de IA - Faça perguntas sobre seus dados em linguagem simples
 - Subnacional - Resultados nacionais, regionais e por distrito no mesmo lugar

@@ -3,69 +3,69 @@
 
 # Extraction des données
 
-**Note:** Le contenu de cette section s'appuie sur les documents de présentation existants du FASTR et est susceptible d'être révisé.
+**Note :** Ce chapitre s'appuie sur les supports de présentation existants du FASTR et peut être révisé.
 
 ## Vue d'ensemble
 
-Cette section décrit la raison d'être, les exigences et les pratiques recommandées pour l'extraction des données sur la prestation des services de routine du DHIS2 en vue de leur utilisation dans le pipeline analytique de la FASTR.
+Ce chapitre explique pourquoi FASTR extrait de DHIS2 les données de routine sur la prestation des services, quelle forme les données extraites doivent avoir, et comment les extraire pour l'analyse FASTR.
 
-### Pourquoi extraire des données du DHIS2 ?
+### Pourquoi extraire les données de DHIS2 ?
 
 **Ajustement de la qualité des données**
 
-L'approche FASTR donne la priorité à l'ajustement systématique de la qualité des données afin de permettre une utilisation plus rigoureuse des données de routine du DHIS2 et de générer des estimations analytiquement robustes et pertinentes pour les politiques. La méthodologie comprend des procédures standardisées pour :
+L'approche FASTR ajuste de façon systématique les données de routine de DHIS2 pour les problèmes de qualité. Les pays peuvent ainsi utiliser ces données avec plus de confiance et produire des estimations fiables et utiles pour les politiques. La méthode comprend des étapes standard pour :
 
-- Identifier et corriger les valeurs aberrantes
-- Ajuster les rapports incomplets
-- Appliquer des mesures de qualité des données cohérentes entre les indicateurs et les établissements
+- Repérer les valeurs aberrantes et les corriger
+- Ajuster pour les rapports incomplets
+- Appliquer les mêmes mesures de qualité des données à tous les indicateurs et à toutes les formations sanitaires
 
-Ces procédures nécessitent un traitement des données et des opérations statistiques qui ne peuvent être mis en œuvre dans l'environnement analytique natif de DHIS2.
+Ces étapes demandent des traitements de données et des opérations statistiques que les outils d'analyse propres à DHIS2 ne permettent pas.
 
-**Complexité de l'analyse**
+**Une analyse plus poussée**
 
-FASTR applique des méthodes statistiques qui tiennent compte de la saisonnalité et des lacunes de rapportage, et qui vont au-delà de l'analyse descriptive des tendances disponible dans DHIS2. Alors que DHIS2 permet de visualiser les tendances brutes de la prestation de services, FASTR offre des capacités analytiques supplémentaires, notamment :
+FASTR utilise des méthodes statistiques qui tiennent compte de la saisonnalité (la hausse et la baisse normales des services à certaines périodes de l'année) et des lacunes de rapportage. Elles vont au-delà de l'analyse descriptive des tendances disponible dans DHIS2. DHIS2 permet de tracer les tendances brutes de la prestation des services. FASTR ajoute :
 
-- L'identification d'augmentations ou de diminutions statistiquement significatives des volumes de services
-- L'ajustement des limites de la qualité des données
+- La détection des hausses ou des baisses statistiquement significatives des volumes de services
+- L'ajustement pour les problèmes de qualité des données
 - La prise en compte explicite des variations saisonnières attendues
-- La comparaison de la prestation de services sur des périodes clés, par exemple avant et après des réformes politiques, des chocs ou des perturbations
+- La comparaison de la prestation des services entre des périodes clés, par exemple avant et après une réforme politique, un choc ou une perturbation
 
-Le choix entre l'utilisation exclusive des données analytiques du DHIS2 et l'application de l'approche FASTR doit être guidé par l'objectif analytique visé. L'approche FASTR est conçue pour les analyses qui nécessitent une plus grande rigueur statistique, une comparabilité dans le temps et une cohérence entre les différents niveaux géographiques.
+Le choix entre les seules analyses de DHIS2 et l'approche FASTR dépend du but de l'analyse. FASTR est conçu pour les analyses qui demandent plus de rigueur statistique, des résultats comparables dans le temps et une cohérence entre les niveaux géographiques.
 
 > **Extraire des volumes, pas des pourcentages**
 >
-> Le pipeline FASTR exige des **volumes bruts de services** — le nombre réel d'événements déclarés par chaque établissement chaque mois (par exemple, *« 152 enfants ont reçu Penta1 dans cet établissement en mars 2024 »*). Il **n'accepte pas** de pourcentages, de proportions, de taux ou de chiffres de couverture pré-calculés.
+> Le pipeline FASTR a besoin de **volumes bruts de services** : le nombre réel d'événements déclarés par chaque formation sanitaire chaque mois (par exemple, *« 152 enfants ont reçu Penta1 dans cette formation sanitaire en mars 2024 »*). Il **n'accepte pas** les pourcentages, les proportions, les taux ni les chiffres de couverture calculés à l'avance.
 >
-> **Pourquoi cela compte :**
+> **Pourquoi c'est important :**
 >
-> - **La détection des valeurs aberrantes repose sur l'ampleur.** Un établissement déclarant 850 visites CPN1 alors que sa fourchette habituelle est de 100 à 200 est manifestement aberrant. Le même établissement déclarant *« 92 % de couverture »* ne nous apprend rien — le pourcentage est plafonné à 100, masque le volume sous-jacent et efface le signal qui sert à détecter les erreurs de déclaration.
-> - **On peut additionner des volumes entre établissements ; pas des pourcentages.** Pour obtenir un total régional ou national, la plateforme additionne les volumes des établissements. Faire une moyenne des pourcentages entre établissements de tailles différentes donne le mauvais résultat (un hôpital de 100 lits et un poste de santé de 5 lits pèseraient à parts égales).
-> - **La plateforme construit elle-même le dénominateur.** Le module Dénominateurs de couverture dérive la population cible (femmes enceintes, nourrissons, etc.) à partir des données SNIS, des enquêtes et des projections de l'ONU. Le module Estimations de couverture calcule ensuite la couverture comme `volume ÷ dénominateur`. Si vous fournissez directement un % de couverture, il n'y a plus de volume à diviser ni de comparaison à faire.
-> - **L'ajustement impute des volumes.** Les modules d'évaluation et d'ajustements de la qualité des données détectent les valeurs aberrantes au moyen de seuils statistiques sur les valeurs brutes et comblent les mois manquants par la moyenne des mois voisins. Ces deux méthodes sont statistiquement dénuées de sens sur des pourcentages.
+> - **La détection des valeurs aberrantes repose sur la taille des nombres.** Une formation sanitaire qui déclare 850 visites CPN1 alors qu'elle en déclare d'habitude 100 à 200 présente clairement une valeur aberrante. Si la même formation sanitaire déclare *« 92 % de couverture »*, on n'apprend rien : un pourcentage ne peut pas dépasser 100, il cache le nombre de visites qui se trouve derrière, et il efface le signal qui sert à repérer les erreurs de déclaration.
+> - **On peut additionner des volumes entre formations sanitaires, pas des pourcentages.** Pour obtenir un total régional ou national, la plateforme additionne les volumes des formations sanitaires. Faire la moyenne des pourcentages de formations sanitaires de tailles différentes donne un mauvais résultat, car un hôpital de 100 lits et un poste de santé de 5 lits pèseraient autant l'un que l'autre.
+> - **La plateforme construit elle-même le dénominateur.** Le module Dénominateurs de couverture estime la population cible (femmes enceintes, nourrissons, etc.) à partir des données SNIS, des enquêtes et des projections de l'ONU. Le module Estimations de couverture calcule ensuite la couverture comme `volume ÷ dénominateur`. Si l'on saisit directement un pourcentage de couverture, il n'y a plus de volume à diviser ni rien à comparer.
+> - **L'ajustement impute des volumes.** Les modules d'évaluation et d'ajustements de la qualité des données détectent les valeurs aberrantes au moyen de seuils statistiques appliqués aux valeurs brutes, et comblent les mois manquants par la moyenne des mois voisins. Aucune de ces deux méthodes n'a de sens statistique sur des pourcentages.
 >
-> **Que faut-il extraire :** uniquement le numérateur — nombre de services rendus, doses administrées, visites enregistrées, décès déclarés, etc. La plateforme se charge de l'agrégation, de l'ajustement et du calcul de la couverture.
+> **Ce qu'il faut extraire :** uniquement le numérateur, c'est-à-dire le nombre de services rendus, de doses administrées, de visites enregistrées, de décès déclarés, etc. La plateforme se charge de l'agrégation, de l'ajustement et du calcul de la couverture.
 >
-> **Pièges courants à éviter :**
+> **Erreurs courantes à éviter :**
 >
-> - Les *« data elements »* DHIS2 qui stockent directement la couverture en % (par exemple `Taux de couverture CPN1`) — extraire plutôt le volume sous-jacent (par exemple `Visites CPN1 — premier contact`).
-> - Les indicateurs pré-agrégés par mois ou par trimestre au niveau du district — extraire plutôt des lignes établissement-mois.
-> - Les indicateurs calculés comme *« % d'enfants complètement vaccinés »* — fournir séparément les composants sous-jacents (BCG, Penta1, Rougeole 1, etc.).
+> - Les *« data elements »* DHIS2 qui stockent directement un pourcentage de couverture (par exemple `Taux de couverture CPN1`) : extraire plutôt le volume qui se trouve derrière (par exemple `Visites CPN1 — premier contact`)
+> - Les indicateurs déjà totalisés par mois ou par trimestre au niveau du district : extraire plutôt une ligne par formation sanitaire et par mois
+> - Les indicateurs calculés comme *« % d'enfants complètement vaccinés »* : saisir plutôt les composants séparément (BCG, Penta1, Rougeole 1, etc.)
 
-### Quel est le format et la granularité requis ?
+### Quel format et quel niveau de détail ?
 
-Les données doivent être extraites pour chaque **indicateur d'intérêt**, au **niveau de l'établissement**, et à un pas de temps **mensuel** pour la **période d'analyse**.
+Extrayez les données pour chaque **indicateur d'intérêt**, au **niveau de la formation sanitaire**, **mois par mois**, sur toute la **période d'analyse**.
 
-- Les données doivent être stockées au **format long**, avec une ligne par observation
-- Les données doivent être enregistrées au format **.csv**
-- Les données peuvent être stockées dans un seul fichier ou réparties dans plusieurs fichiers, qui peuvent être combinés lors du téléchargement vers la plateforme d'analyse
+- Stockez les données au **format long**, avec une ligne par observation (un indicateur, une formation sanitaire, un mois)
+- Enregistrez les données au format **.csv**
+- Les données peuvent être dans un seul fichier ou réparties entre plusieurs fichiers ; les fichiers peuvent être combinés lors de leur téléversement sur la plateforme d'analyse
 
-**Pourquoi des données mensuelles au niveau de l'établissement ?**
+**Pourquoi des données mensuelles par formation sanitaire ?**
 
-L'utilisation des données les plus granulaires disponibles permet une évaluation plus précise des modèles de déclaration et des problèmes de qualité des données. Les données mensuelles au niveau de l'établissement permettent un ajustement solide de l'exhaustivité de la déclaration, l'identification des anomalies spécifiques à l'établissement et l'estimation des tendances dans le temps tout en tenant compte des variations saisonnières. Ce niveau de granularité permet une mise en œuvre complète de la méthodologie FASTR.
+Les données les plus détaillées donnent la vue la plus précise des habitudes de déclaration et des problèmes de qualité des données. Les données mensuelles par formation sanitaire permettent d'ajuster de façon fiable pour les rapports incomplets, de repérer les problèmes propres à une formation sanitaire, et d'estimer les tendances dans le temps en tenant compte des variations saisonnières. Ce niveau de détail est nécessaire pour appliquer toute la méthode FASTR.
 
 ### Variables clés
 
-L'ensemble de données extraites doit comprendre au minimum les variables suivantes :
+Le jeu de données extrait doit comprendre au moins les variables suivantes :
 
 | Élément | Description |
 |--------|-------------|
@@ -76,14 +76,16 @@ L'ensemble de données extraites doit comprendre au minimum les variables suivan
 
 **Termes de l'unité organisationnelle**
 
+Une unité organisationnelle (« org unit ») est tout lieu de la hiérarchie DHIS2, du pays jusqu'à la formation sanitaire.
+
 | Terme | Description |
 |------|-------------|
 | `orgunitlevel1` | Niveau administratif le plus élevé (par exemple, pays) |
 | `orgunitlevel2` | Niveau administratif intermédiaire (par exemple, état ou province) |
 | `orgunitlevel3` | District ou équivalent |
-| `orgunitlevel4` | Sous-district ou établissement de santé |
-| `orgunitlevel5` | Unité ou département au sein d'un établissement |
-| `organisationunitid` | Identifiant DHIS2 unique pour l'unité organisationnelle |
+| `orgunitlevel4` | Sous-district ou formation sanitaire |
+| `orgunitlevel5` | Unité ou service au sein d'une formation sanitaire |
+| `organisationunitid` | Identifiant DHIS2 unique de l'unité organisationnelle |
 | `organisationunitname` | Nom de l'unité organisationnelle |
 | `organisationunitcode` | Code normalisé de l'unité organisationnelle |
 | `organisationunitdescription` | Description de l'unité organisationnelle |
@@ -92,10 +94,10 @@ L'ensemble de données extraites doit comprendre au minimum les variables suivan
 
 | Terme | Description |
 |------|-------------|
-| `periodid` | Identifiant unique pour la période de déclaration |
-| `periodname` | Libellé de la période lisible (par exemple, janvier 2024, T1 2024) |
-| `periodcode` | Code de période normalisé (par exemple, 202401) |
-| `perioddescription` | Description incluant les dates de début et de fin de la période |
+| `periodid` | Identifiant unique de la période de déclaration |
+| `periodname` | Libellé lisible de la période (par exemple, janvier 2024, T1 2024) |
+| `periodcode` | Code normalisé de la période (par exemple, 202401) |
+| `perioddescription` | Description avec les dates de début et de fin de la période |
 
 **Termes de l'élément de données**
 
@@ -111,49 +113,49 @@ L'ensemble de données extraites doit comprendre au minimum les variables suivan
 | Terme | Description |
 |------|-------------|
 | `total` | Valeur agrégée de l'élément de données par unité organisationnelle et période |
-| `date_downloaded` | Date d'extraction des données, pour audit et contrôle de version |
+| `date_downloaded` | Date d'extraction des données, pour l'audit et le suivi des versions |
 
 ### Combien de données ?
 
-**Analyse FASTR initiale**
+**Première analyse FASTR**
 
-Pour la mise en œuvre initiale, il est généralement recommandé d'extraire environ **cinq ans de données historiques**. La fenêtre temporelle appropriée doit être déterminée en fonction de :
+Pour une première analyse, extrayez environ **cinq ans de données passées**. Fixez la période exacte en fonction :
 
-- La disponibilité et l'exhaustivité des données
-- La cohérence des définitions des indicateurs dans le temps
-- Les caractéristiques du système national de données de routine
+- De la disponibilité et de la complétude des données
+- De la stabilité des définitions des indicateurs dans le temps
+- Du fonctionnement du système national de données de routine
 
-Une série chronologique pluriannuelle améliore la fiabilité de l'estimation des tendances et de la correction des variations saisonnières.
+Une série chronologique de plusieurs années donne des estimations plus fiables des tendances et des variations saisonnières.
 
-**Mise à jour régulière de l'analyse FASTR**
+**Mises à jour régulières de l'analyse FASTR**
 
-Pour les mises à jour de routine (par exemple, mise en œuvre trimestrielle) :
+Pour les mises à jour régulières (par exemple, chaque trimestre) :
 
-- Commencez par la base de données FASTR existante et extrayez les données pour les mois les plus récents non encore inclus (généralement une **période de trois mois**)
-- Extraire à nouveau les **trois mois précédents** pour tenir compte des déclarations tardives ou des révisions des données récentes
-- Si l'on soupçonne des révisions substantielles des données historiques, envisager d'extraire à nouveau une période historique plus longue
+- Partez de la base de données FASTR existante et extrayez les mois les plus récents qui n'y sont pas encore (en général une **période de trois mois**)
+- Extrayez à nouveau les **trois mois qui précèdent**, pour prendre en compte les rapports tardifs et les corrections des données récentes
+- Si vous soupçonnez des corrections importantes des données plus anciennes, extrayez à nouveau une période passée plus longue
 
-### Outils d'extraction de données
+### Outils d'extraction des données
 
-*Le contenu de la documentation complète doit être développé.*
+*La documentation complète reste à rédiger.*
 
 Cette section couvrira :
 - Les options d'exportation des données DHIS2
-- Les méthodes d'extraction basées sur l'API
-- Les exigences en matière de transformation des données
-- Les contrôles d'assurance qualité des données extraites
+- L'extraction par l'API de DHIS2 (interface de programmation)
+- Les transformations à apporter aux données
+- Les contrôles de qualité des données extraites
 
 ## Importer les données dans la plateforme FASTR
 
-Le Data Downloader décrit ci-dessus produit des fichiers. Sur une instance pays de la plateforme FASTR, les mêmes données sont tirées directement de DHIS2 par la plateforme elle-même, sans fichier intermédiaire. Trois choses doivent exister, dans cet ordre : une connexion DHIS2 enregistrée, une liste d'indicateurs, et une importation.
+L'extraction avec le Data Downloader produit des fichiers. Sur une instance pays de la plateforme FASTR, la plateforme tire elle-même les mêmes données directement de DHIS2, sans fichier intermédiaire. Trois éléments doivent être en place, dans cet ordre : une connexion DHIS2 enregistrée, une liste d'indicateurs, et une importation.
 
 ### La connexion DHIS2
 
-Un administrateur enregistre une connexion DHIS2 par instance, sur la page **Données**, carte **Connexion DHIS2** : l'URL de DHIS2 et les identifiants d'un utilisateur DHIS2 qui peut lire les données et les métadonnées. La connexion est enregistrée chiffrée et sert à chaque recherche et à chaque importation ; personne ne retape d'identifiants.
+Un administrateur enregistre une connexion DHIS2 par instance, sur la page **Données**, dans la carte **Connexion DHIS2**. La connexion contient l'URL de DHIS2 et les identifiants d'un utilisateur DHIS2 qui peut lire les données et les métadonnées. Elle est enregistrée chiffrée et sert à chaque recherche et à chaque importation ; personne n'a besoin de retaper les identifiants.
 
 ### La liste des indicateurs
 
-Tous les indicateurs de l'instance vivent dans une seule table (**Données → SNIS → Indicateurs**). Chaque ligne a un **ID de l'indicateur** (lettres minuscules, chiffres et tirets bas, par exemple `anc1`), un **libellé** affiché sur les graphiques, et un **type** :
+Tous les indicateurs de l'instance se trouvent dans une seule table (**Données → SNIS → Indicateurs**). Chaque ligne a un **ID de l'indicateur** (lettres minuscules, chiffres et tirets bas, par exemple `anc1`), un **libellé** affiché sur les graphiques, et un **type** :
 
 | Type | Ce que c'est | Comment il reçoit ses données |
 |------|--------------|-------------------------------|
@@ -162,22 +164,22 @@ Tous les indicateurs de l'instance vivent dans une seule table (**Données → S
 | **Somme** | La somme d'autres indicateurs | Calculé à partir de ses membres |
 | **Calculé** | Une formule sur d'autres indicateurs et des chiffres de population | Calculé par le module Utilisation des services à la génération d'un paquet de résultats |
 
-Les lignes marquées **Spécial** sont les indicateurs que les modules d'analyse lisent par leur ID (`anc1`, `delivery`, `bcg`, `penta1` et les autres). On les remplit avec le bon code DHIS2 plutôt que de les recréer.
+Les lignes marquées **Spécial** sont les indicateurs que les modules d'analyse lisent par leur ID (`anc1`, `delivery`, `bcg`, `penta1` et les autres). Remplissez ces lignes avec le bon code DHIS2 ; ne les recréez pas.
 
-Pour ajouter des éléments DHIS2 : cliquez sur **Ajouter depuis DHIS2**, cherchez dans DHIS2 par nom ou par ID, cliquez sur **Ajouter** à côté de chaque élément, puis **Suivant : nommer les indicateurs**, donnez à chacun un ID et un libellé, et **Enregistrer**. Un sous-groupe, comme une tranche d'âge, s'ajoute depuis la ligne de combinaison d'options de catégorie de l'élément, pas depuis la ligne principale.
+Pour ajouter des éléments DHIS2, cliquez sur **Ajouter depuis DHIS2** et cherchez dans DHIS2 par nom ou par ID. Cliquez sur **Ajouter** à côté de chaque élément, puis sur **Suivant : nommer les indicateurs**. Donnez à chaque élément un ID et un libellé, puis cliquez sur **Enregistrer**. Pour ajouter un sous-groupe, comme une tranche d'âge, utilisez la ligne de combinaison d'options de catégorie de l'élément, pas sa ligne principale.
 
 ### L'importation
 
-**Données → SNIS → Données → Importations** a trois onglets, **En cours**, **À venir** et **Historique**, et le bouton **Nouvelle importation DHIS2**. L'assistant a quatre étapes :
+La page **Données → SNIS → Données → Importations** a trois onglets, **En cours**, **À venir** et **Historique**, et un bouton **Nouvelle importation DHIS2**. L'assistant d'importation a quatre étapes :
 
-1. **Indicateurs** : cochez les indicateurs à récupérer. Les indicateurs calculés, sommes et téléversés ne sont pas récupérés, parce qu'une importation DHIS2 ne peut pas le faire ; l'assistant le signale.
-2. **Heure** : **Maintenant**, **Une fois, à une heure donnée**, ou **Récurrente** (chaque jour, semaine, mois ou tous les trois mois, avec une heure de début et un fuseau horaire). Une importation récurrente est ce qui garde une instance à jour sans que personne ait à y penser.
-3. **Configuration** : la plage de périodes, sous la forme d'une année et d'un mois de départ et d'un nombre de mois.
-4. **Vérifier et lancer** : la connexion, les indicateurs, la fenêtre et le nombre de paires (élément DHIS2, mois) à récupérer. Cette étape interroge aussi DHIS2 sur la sélection avant le lancement et avertit des ID qui pointent vers une formule DHIS2 plutôt qu'un élément de données, et des ID que DHIS2 ne connaît plus. Cliquez sur **Démarrer l'importation**.
+1. **Indicateurs** : cochez les indicateurs à récupérer. Une importation DHIS2 ne peut pas récupérer les indicateurs calculés, sommes ou téléversés ; ils sont donc laissés de côté, et l'assistant le signale.
+2. **Heure** : **Maintenant**, **Une fois, à une heure donnée**, ou **Récurrente** (chaque jour, chaque semaine, chaque mois ou tous les trois mois, avec une heure de début et un fuseau horaire). Une importation récurrente garde une instance à jour sans que personne ait à penser à la lancer.
+3. **Configuration** : la plage de périodes, donnée par une année et un mois de départ et un nombre de mois.
+4. **Vérifier et lancer** : la connexion, les indicateurs, la période et le nombre de paires (élément DHIS2, mois) à récupérer. Avant le lancement, cette étape vérifie aussi la sélection auprès de DHIS2. Elle avertit des ID qui pointent vers une formule DHIS2 plutôt que vers un élément de données, et des ID que DHIS2 ne reconnaît plus. Cliquez sur **Démarrer l'importation**.
 
-L'importation tourne sur le serveur. L'onglet **En cours** montre la progression, **Historique** garde le résultat, et l'importation conserve toutes les paires réussies même si certaines ont échoué. L'onglet **Registre** de la page Données SNIS liste, par indicateur, les mois qui ont des données, la dernière importation et les mois en échec, et permet de relancer seulement ceux-là.
+L'importation tourne sur le serveur. L'onglet **En cours** montre sa progression, et **Historique** garde le résultat. L'importation conserve toutes les paires réussies, même si certaines ont échoué. L'onglet **Registre** de la page Données SNIS liste, pour chaque indicateur, les mois qui ont des données, la dernière importation et les mois en échec, et permet de relancer seulement ces mois-là.
 
-Une importation change les données de l'instance, pas ce que montrent les visualisations, présentations et rapports. Ces produits lisent un paquet de résultats ; après une importation, un administrateur génère donc un nouveau paquet (**Résultats → Générer un nouveau paquet de résultats**), l'ouvre quand il est **Prêt**, l'épingle, puis déplace chaque produit vers ce paquet. La séquence importer, générer, épingler est la routine mensuelle d'une instance.
+Une importation change les données de l'instance. Elle ne change pas ce que montrent les visualisations, les présentations et les rapports, car ces produits lisent un paquet de résultats. Après une importation, un administrateur génère donc un nouveau paquet (**Résultats → Générer un nouveau paquet de résultats**), l'ouvre quand il est **Prêt**, l'épingle, puis déplace chaque produit vers ce paquet. Importer, générer, épingler : c'est la routine mensuelle d'une instance.
 
 ---
 
@@ -265,7 +267,7 @@ NOTES DU PRÉSENTATEUR :
 
 ![h:200 Data format wide](resources/screenshots/data_format_wide.png)
 
-- Les données doivent être téléchargées pour chaque **indicateur d'intérêt**, au **niveau de l'établissement**, et **mensuellement** pour la **période d'intérêt**
+- Les données doivent être téléchargées pour chaque **indicateur d'intérêt**, au **niveau de la formation sanitaire**, et **mensuellement** pour la **période d'intérêt**
 - Les données doivent être sauvegardées en format long, ce qui signifie que chaque ligne représente une observation ou une mesure unique (voir l'exemple)
 - Les données doivent être enregistrées au format .csv et peuvent être enregistrées dans un seul fichier .csv ou dans plusieurs fichiers .csv qui seront combinés lors du téléchargement vers la plateforme d'analyse
 
@@ -273,7 +275,7 @@ NOTES DU PRÉSENTATEUR :
 PRESENTER NOTES:
 - Nous voulons utiliser les données les plus granulaires auxquelles nous avons accès afin de procéder à des évaluations plus fines de la qualité des données et des ajustements
 - Nous voulons également pouvoir observer les tendances dans le temps, en tenant compte de la saisonnalité
-- L'utilisation de données mensuelles au niveau de l'établissement nous permet de réaliser l'analyse la plus solide
+- L'utilisation de données mensuelles au niveau de la formation sanitaire nous permet de réaliser l'analyse la plus solide
 -->
 <!-- /SLIDE -->
 
@@ -332,7 +334,7 @@ Le Data Downloader est une application de bureau permettant d'extraire des donn�
 **Caractéristiques principales :**
 - Connexion à n'importe quelle instance DHIS2
 - Parcourir et sélectionner les éléments de données et les indicateurs
-- Télécharger les données au niveau de l'établissement au format CSV
+- Télécharger les données au niveau de la formation sanitaire au format CSV
 - Conserver l'historique des téléchargements
 
 **Télécharger sur GitHub :** https://github.com/worldbank/DHIS2-Downloader/releases/
@@ -347,8 +349,8 @@ Le Data Downloader est une application de bureau permettant d'extraire des donn�
 
 <!--
 PRESENTER NOTES:
-- Pratiquez le téléchargement de données + structure des établissements
-- Besoin de vérifier les niveaux auxquels les établissements sont déclarés pour savoir si nous pouvons utiliser la fonction d'importation directe
+- Pratiquez le téléchargement de données + structure des formations sanitaires
+- Besoin de vérifier les niveaux auxquels les formations sanitaires sont déclarées pour savoir si nous pouvons utiliser la fonction d'importation directe
 -->
 <!-- /SLIDE -->
 
@@ -419,7 +421,7 @@ PRESENTER NOTES:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_2g -->
-## Data Downloader : Liste des établissements
+## Data Downloader : liste des formations sanitaires
 
 <div class="columns">
 <div>
@@ -429,19 +431,19 @@ PRESENTER NOTES:
 </div>
 <div>
 
-**Gestion des établissements**
+**Gestion des formations sanitaires**
 
-- Voir la liste complète des établissements
+- Voir la liste complète des formations sanitaires
 - Filtrer par niveau administratif
-- Rechercher par nom d'établissement
-- Exporter les données de l'établissement
+- Rechercher par nom de formation sanitaire
+- Exporter les données de la formation sanitaire
 
 </div>
 </div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_2h -->
-## Data Downloader : Carte des établissements
+## Data Downloader : carte des formations sanitaires
 
 <div class="columns">
 <div>
@@ -455,7 +457,7 @@ PRESENTER NOTES:
 
 - Télécharger les fichiers de limites GeoJSON
 - Basculer les limites administratives par niveau (Niveau 1 = pays, Niveau 2 = régions, etc.)
-- Les niveaux supérieurs affichent les points d'établissement
+- Les niveaux supérieurs affichent les points des formations sanitaires
 - Utile pour vérifier la structure géographique
 
 </div>

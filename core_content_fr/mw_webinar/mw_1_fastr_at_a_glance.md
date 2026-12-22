@@ -16,7 +16,7 @@ Cycle continu : **analyser** → **apprendre** → **renforcer** → **agir**
 <!--
 Quatre approches techniques :
 - Suivi de l'utilisation des services — Analyse des données SNIS de routine
-- Enquêtes téléphoniques des établissements de santé — Suivi rapide de la disponibilité des SSP
+- Enquêtes téléphoniques auprès des formations sanitaires — Suivi rapide de la disponibilité des SSP
 - Enquêtes ménages et clients — Données haute fréquence côté demande
 - Analyses approfondies — Analyse des causes profondes et recherche
 -->

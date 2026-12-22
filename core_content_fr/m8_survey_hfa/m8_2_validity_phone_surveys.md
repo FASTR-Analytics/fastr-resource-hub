@@ -8,7 +8,7 @@ paginate: true
 
 Une question légitime — une enquête menée par téléphone est-elle aussi fiable qu'une visite sur place ? Les données montrent que les deux donnent des résultats concordants.
 
-**Comparaison au Ghana (n = 63 établissements) :** aucune différence significative des scores moyens entre l'enquête téléphonique et l'enquête sur place.
+**Comparaison au Ghana (n = 63 formations sanitaires) :** aucune différence significative des scores moyens entre l'enquête téléphonique et l'enquête sur place.
 
 Les vérifications question par question vont dans le même sens — par exemple, les effectifs moyens de personnel ne présentent aucune différence significative entre l'enquête téléphonique et les visites sur place.
 

@@ -15,7 +15,7 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Heatmap montrant le score AQD moyen des établissements-mois, par région et par période.
+**Ce que vous voyez :** Heatmap montrant le score AQD moyen des formations sanitaires-mois, par région et par période.
 
 **Score :** Moyenne du score complétude-valeurs aberrantes et du score de cohérence. Varie de 0% à 100%.
 

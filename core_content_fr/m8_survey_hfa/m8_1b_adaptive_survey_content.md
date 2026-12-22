@@ -10,7 +10,7 @@ paginate: true
 Quatre contacts trimestriels : trois modules chaque trimestre, les sept autres une fois par an.
 
 - **Chaque vague :** chocs et résilience, intrants médicaux, infrastructures (questions clés ; module complet en vague 3)
-- **Caractéristiques de l'établissement :** vague 1 ; ensuite, remplaçants seulement
+- **Caractéristiques de la formation sanitaire :** vague 1 ; ensuite, remplaçants seulement
 
 | Vague 1 | Vague 2 | Vague 3 | Vague 4 |
 |-----------|-----------|-----------|-----------|
@@ -21,6 +21,6 @@ Quatre contacts trimestriels : trois modules chaque trimestre, les sept autres u
 NOTES POUR LE PRÉSENTATEUR :
 - Le questionnaire standard est administré au fil de quatre contacts trimestriels avec le panel.
 - Infrastructures : les vagues 1, 2 et 4 posent les questions clés sur les interruptions ; la vague 3 pose le module complet.
-- Après la vague 1, les caractéristiques de l'établissement ne sont posées qu'aux établissements entrés dans le panel en remplacement.
+- Après la vague 1, les caractéristiques de la formation sanitaire ne sont posées qu'aux formations sanitaires entrées dans le panel en remplacement.
 - Des questions propres au contexte local sont ajoutées lors de l'adaptation.
 -->
