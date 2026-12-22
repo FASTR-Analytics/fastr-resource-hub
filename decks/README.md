@@ -10,29 +10,22 @@ assembled by the deck builder or vendored by the docs site.
 ```
 decks/
 ├── README.md
-├── build_deck_pptx.py                   # native (editable) PPTX builder — see "PPTX" below
-└── fr/
-    ├── plaidoyer_plateforme_fastr.md    # source of the PDF (Marp, theme: fastr)
-    ├── plaidoyer_plateforme_fastr.pdf   # rendered from the .md — presenter-ready
-    └── plaidoyer_plateforme_fastr.pptx  # built by build_deck_pptx.py — editable in PowerPoint
+├── build_deck_pptx.py                   # shared python-pptx slide layouts — see "PPTX" below
+├── build_<deck>.py                      # one script per editable PPTX deck
+└── en/, fr/                             # decks: Marp .md → .pdf, plus .pptx from a build script
 ```
 
-There are **two sources**, on purpose: the `.md` drives the **PDF**, and
-`build_deck_pptx.py` drives the **editable PPTX**. Keep them in sync when you
-change content.
+A deck with both a PDF and an editable PPTX has **two sources**, on purpose:
+the `.md` drives the **PDF** and its `build_*.py` drives the **PPTX**. Keep them
+in sync when you change content.
+
+The general overview talks (what FASTR is, the platform tour, security and
+costs, coverage step by step) are Deck Builder templates now, not files here.
+The September 2026 plaidoyer and the platform security deck were retired to
+`archive/decks/` in December 2026.
 
 Language subfolders (`fr/`, `en/`, …) mirror the rest of the repo. Image paths
 in a deck point at the shared assets with `../../resources/...`.
-
-## Rendered-from-library decks
-
-`en/platform_security_sustainability.pdf` and `fr/platform_security_sustainability.pdf`
-are **not** hand-authored here — they are rendered from the `mg` slide-library
-module (`core_content/mg_platform_governance/` + `core_content_fr/`), which is
-the source of truth. Edit the slides there (or assemble them in the deck-builder
-app), then regenerate: concatenate the module's slides per `_meta.yaml` order
-into one Marp file and render with `npx @marp-team/marp-cli <combined.md> -o
-decks/<lang>/platform_security_sustainability.pdf --allow-local-files`.
 
 ## Chad BNIS deck (Sept 2026)
 
@@ -72,8 +65,7 @@ must be kept in sync by hand.
   `columns-3`, `results-chain`, `spacious`, `compact`, `centered`, `bg-green`,
   …) — do not add new CSS to the theme for a one-off deck.
 - Need a deck-specific look? Put a scoped `<style>` block at the top of that
-  deck's markdown (see the horizontal-title override in
-  `plaidoyer_plateforme_fastr.md`). It only affects that deck.
+  deck's markdown. It only affects that deck.
 - Platform screenshots live in `resources/screenshots/platform_fr/` (captured
   from the sanctioned demo site, `demo-fr.fastr-analytics.org`). Any claim about
   the platform must be verified against the published docs + platform code first
@@ -83,16 +75,15 @@ must be kept in sync by hand.
 
 ```bash
 # PDF — from the Marp markdown (16:9, picks up marp.config.mjs + fastr-theme.css)
-npx @marp-team/marp-cli decks/fr/plaidoyer_plateforme_fastr.md \
-  -o decks/fr/plaidoyer_plateforme_fastr.pdf --allow-local-files
+npx @marp-team/marp-cli decks/fr/<deck>.md -o decks/fr/<deck>.pdf --allow-local-files </dev/null
 
 # Editable PPTX — native python-pptx build (NOT Marp). Needs: pip install python-pptx pillow
-python3 decks/build_deck_pptx.py --lang fr
+python3 decks/build_<deck>.py
 ```
 
 ## PPTX — read this before exporting slides
 
-**Use `build_deck_pptx.py` for PowerPoint. Do not use Marp for PPTX.**
+**Use a python-pptx build script for PowerPoint. Do not use Marp for PPTX.**
 
 We tried both Marp paths and PowerPoint (esp. on macOS) rejects them:
 
@@ -100,16 +91,16 @@ We tried both Marp paths and PowerPoint (esp. on macOS) rejects them:
 |--------|--------|
 | `marp --pptx-editable` | LibreOffice round-trip → *"PowerPoint found a problem… repair"*; also mangles the CSS-grid layouts (split-panel, results-chain). |
 | `marp --pptx` (image-based) | Each slide is one flat picture; macOS PowerPoint often *"can't read"* the file, and nothing is editable anyway. |
-| **`build_deck_pptx.py`** (python-pptx) | **Native OOXML — opens clean, fully editable text/shapes.** ✅ |
+| **python-pptx** (`build_*.py`) | **Native OOXML — opens clean, fully editable text/shapes.** ✅ |
 
-`build_deck_pptx.py` writes the slides as real text boxes and shapes (same
-approach as the web-app's `pptxgenjs` deck exporter, which is why *that* works).
-The deck **content lives in the script** as a `CONTENT[lang]` list, mirroring the
-markdown. When you edit the `.md`, update the matching entry in the script and
-re-run it. Verify with LibreOffice:
+The build scripts write the slides as real text boxes and shapes (same
+approach as the web-app's `pptxgenjs` deck exporter, which is why *that* works),
+using the layouts in `build_deck_pptx.py`. Each deck's **content lives in its
+script** as a `CONTENT` list, mirroring the markdown. When you edit the `.md`,
+update the matching entry in the script and re-run it. Verify with LibreOffice:
 
 ```bash
-soffice --headless --convert-to pdf --outdir /tmp decks/fr/plaidoyer_plateforme_fastr.pptx
+soffice --headless --convert-to pdf --outdir /tmp decks/fr/<deck>.pptx
 # converts as an "Impress document" (editable) — not a "Draw document" (image dump)
 ```
 
