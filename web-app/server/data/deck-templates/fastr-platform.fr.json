@@ -1,0 +1,78 @@
+{
+  "id": "fastr-platform",
+  "language": "fr",
+  "name": "La plateforme FASTR",
+  "draft": true,
+  "config": {
+    "workshop": {
+      "name": "{{NAME}}",
+      "subtitle": "Frequent Assessments and System Tools for Resilience",
+      "country": "",
+      "location": "",
+      "facilitators": "",
+      "language": "fr",
+      "deckType": "workshop",
+      "contact_email": "fastr@usefuldata.com.au",
+      "website": "fastr-analytics.org/fr"
+    },
+    "schedule": {
+      "days": 1,
+      "day_start_times": {
+        "1": "09:00"
+      },
+      "day1": [
+        {
+          "session": "{{NAME}}",
+          "type": "day_title",
+          "slides": [
+            "title_slide.md"
+          ],
+          "duration": 0
+        },
+        {
+          "session": "Pourquoi la plateforme",
+          "slides": [
+            "mp_1_the_question.md",
+            "m3_1c_overview_of_platform_continued.md"
+          ],
+          "duration": 3
+        },
+        {
+          "session": "Visite de la plateforme",
+          "slides": [
+            "mp_2_connected_to_dhis2.md",
+            "mp_3_results_package.md",
+            "mp_4_explore.md",
+            "mp_5_disruptions.md",
+            "mp_6_coverage.md",
+            "m3_2c_accessing_platform_continued.md",
+            "mp_7_chart_in_a_few_clicks.md",
+            "mp_8_reports_and_decks.md",
+            "mp_9_ai_assistant.md"
+          ],
+          "duration": 12
+        },
+        {
+          "session": "Ce qui la distingue",
+          "slides": [
+            "mp_10_what_sets_it_apart.md",
+            "mp_11_data_stay_the_countrys.md",
+            "mp_12_getting_started.md"
+          ],
+          "duration": 5
+        },
+        {
+          "session": "Contact",
+          "slides": [
+            "closing.md"
+          ],
+          "duration": 1
+        }
+      ]
+    },
+    "content": {
+      "modules": [],
+      "custom_slides": []
+    }
+  }
+}

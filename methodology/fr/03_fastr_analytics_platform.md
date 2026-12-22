@@ -243,9 +243,9 @@ La plateforme offre une interface conviviale pour effectuer des analyses et prop
 <!-- SLIDE:m3_1c -->
 ## Des données au rapport : à la main et avec FASTR
 
-![Le rapport mensuel à la main et avec FASTR w:700](../resources/diagrams_fr/workflow_manual_vs_fastr.svg)
+![Le rapport mensuel à la main et avec FASTR w:580](../resources/diagrams_fr/workflow_manual_vs_fastr.svg)
 
-À la main, chaque rapport mensuel est reconstruit à partir d'un export DHIS2. Avec FASTR, un rapport est **lié à un paquet de résultats** : il en choisit un à sa création, et un nouveau mois revient à le faire passer sur le nouveau paquet. Tous les graphiques se mettent à jour ; l'assistant IA réécrit le texte.
+À la main, chaque rapport mensuel est reconstruit à partir d'un export DHIS2. Avec FASTR, un rapport est **lié à un paquet de résultats** : un nouveau mois revient à le faire passer sur le nouveau paquet, et tous les graphiques se mettent à jour.
 
 <!--
 PRESENTER NOTES:

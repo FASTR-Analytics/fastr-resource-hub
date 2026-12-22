@@ -1,0 +1,49 @@
+slides:
+- file: mp_1_the_question.md
+  order: 1
+  variant: full
+  title: "Dados mensais, decisões a cada trimestre"
+- file: mp_2_connected_to_dhis2.md
+  order: 2
+  variant: full
+  title: "Ligada ao DHIS2: nada para descarregar à mão"
+- file: mp_3_results_package.md
+  order: 3
+  variant: full
+  title: "Um pacote de resultados: todas as análises calculadas de uma vez"
+- file: mp_4_explore.md
+  order: 4
+  variant: full
+  title: "Explorar: todos os resultados, prontos a ler"
+- file: mp_5_disruptions.md
+  order: 5
+  variant: full
+  title: "Perturbações: qual deveria ter sido o volume"
+- file: mp_6_coverage.md
+  order: 6
+  variant: full
+  title: "Cobertura estimada a partir dos próprios serviços"
+- file: mp_7_chart_in_a_few_clicks.md
+  order: 7
+  variant: full
+  title: "Um gráfico em poucos cliques, sem código"
+- file: mp_8_reports_and_decks.md
+  order: 8
+  variant: full
+  title: "Apresentações e relatórios sempre atualizados"
+- file: mp_9_ai_assistant.md
+  order: 9
+  variant: full
+  title: "Um assistente de IA que lê os seus resultados"
+- file: mp_10_what_sets_it_apart.md
+  order: 10
+  variant: full
+  title: "O que distingue a plataforma FASTR"
+- file: mp_11_data_stay_the_countrys.md
+  order: 11
+  variant: full
+  title: "Os dados continuam a ser do país"
+- file: mp_12_getting_started.md
+  order: 12
+  variant: full
+  title: "Começar em [país]"

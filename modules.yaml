@@ -525,3 +525,28 @@ modules:
     - FASTR in the country (fill-in)
     - Next steps (fill-in)
     duration: 5-10 min
+# Custom module: screen-by-screen slides for "The FASTR platform" overview
+# template (web-app/server/data/deck-templates/fastr-platform.*.json), with
+# demo-site screenshots. No methodology source: edit directly in
+# core_content{,_fr,_pt}/mp_platform_overview/.
+- id: mp
+  number: mp
+  folder: mp_platform_overview
+  session: intro
+  name:
+    en: The FASTR platform (overview)
+    fr: La plateforme FASTR (présentation)
+    pt: A plataforma FASTR (apresentação)
+  ai_context:
+    description: A screen-by-screen tour of the FASTR platform for a ministry or partners -
+      DHIS2 connection, results packages, Explore, disruptions, coverage, charts, reports,
+      AI assistant, what sets it apart, security and ownership, getting started (fill-in).
+    topics:
+    - Connected to DHIS2
+    - Results packages
+    - Explore, disruptions and coverage
+    - Charts, slide decks and reports
+    - AI assistant
+    - What sets it apart and data ownership
+    - Getting started (fill-in)
+    duration: 15-20 min
