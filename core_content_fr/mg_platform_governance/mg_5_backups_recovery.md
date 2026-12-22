@@ -4,14 +4,15 @@ theme: fastr
 paginate: true
 ---
 
-## Sauvegardes et récupération
+## Sauvegardes et restauration
 
-- Un instantané de la base de données de chaque pays est pris **toutes les 30 minutes** et conservé 3 jours
-- Des **instantanés complets du stockage** sont conservés selon un calendrier quotidien, hebdomadaire et mensuel
-- Une instance pays entière peut être **reconstruite à partir d'un instantané**, même dans le pire des scénarios
-- Créer ou restaurer une sauvegarde exige une **permission explicite** en plus d'une connexion valide — aucune des deux ne suffit seule
+- Une copie de la base de chaque pays est prise **toutes les 30 minutes** et conservée 3 jours
+- Des **copies complètes du stockage** sont conservées chaque jour, chaque semaine et chaque mois
+- Une instance pays entière peut être **reconstruite à partir d'une copie**, même dans le pire des cas
+- Les sauvegardes sont faites et conservées **en dehors de l'application** : un problème dans l'application ne peut pas les atteindre
 
 <!--
-- Deux couches indépendantes : instantanés pg_dump au niveau applicatif toutes les 30 minutes (fenêtre glissante de 3 jours) pour récupérer finement après une suppression accidentelle ou un mauvais import ; instantanés de volume au niveau infrastructure (quotidien/hebdomadaire/mensuel) couvrant bases de données, fichiers et journaux.
-- Les actions de sauvegarde sont contrôlées par des permissions dédiées (créer vs restaurer) et une clé côté serveur, et la restauration valide les chemins et réinitialise entièrement la base cible.
+NOTES DU PRÉSENTATEUR :
+- Deux niveaux indépendants : des copies de la base toutes les 30 minutes pour réparer une suppression accidentelle ou un mauvais import, et des copies du volume de stockage qui couvrent bases, fichiers et journaux.
+- La restauration d'une sauvegarde est une tâche d'exploitation, faite par l'équipe d'ingénierie FASTR.
 -->

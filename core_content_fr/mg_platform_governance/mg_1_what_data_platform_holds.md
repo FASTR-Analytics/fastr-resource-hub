@@ -6,13 +6,13 @@ paginate: true
 
 ## Quelles données la plateforme contient-elle ?
 
-- Des **volumes de services agrégés** issus de DHIS2 — par exemple, le nombre de visites CPN par établissement et par mois
+- Des **volumes de services agrégés** issus du DHIS2 : par exemple, le nombre de consultations prénatales par établissement et par mois
 - Les mêmes chiffres que ceux déjà visibles dans les rapports DHIS2 nationaux
-- **Aucun dossier patient** — pas de noms, pas d'adresses, aucune donnée individuelle
-- Les données de chaque pays résident dans une instance nationale dédiée
+- Les résultats des enquêtes auprès des formations sanitaires, des indicateurs d'enquêtes ménages et des estimations de population
+- **Aucun dossier patient** : ni nom, ni adresse, aucune donnée individuelle
 
 <!--
-- La plateforme importe des totaux mensuels par établissement (numérateurs) depuis DHIS2 — le nombre de services rendus, de doses administrées, de visites enregistrées.
-- C'est le même niveau d'agrégation qu'un tableau de rapport DHIS2 standard. Rien de plus granulaire n'entre jamais dans la plateforme.
-- Commencer par cette diapositive : pour un public mixte, « quelles données s'y trouvent » est la question derrière la question de sécurité.
+NOTES DU PRÉSENTATEUR :
+- Commencer par cette diapositive : pour un public mixte, « quelles données y a-t-il dedans » est la question derrière la question de la sécurité.
+- Les seules données personnelles sont les comptes utilisateurs : nom, adresse électronique et organisation de chaque personne qui se connecte.
 -->

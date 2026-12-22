@@ -7,11 +7,12 @@ paginate: true
 ## Backups and recovery
 
 - A snapshot of every country's database is taken **every 30 minutes** and kept for 3 days
-- **Full storage snapshots** are kept on a daily, weekly, and monthly schedule
+- **Full storage snapshots** are kept on a daily, weekly and monthly schedule
 - An entire country instance can be **rebuilt from a snapshot**, even in a worst-case scenario
-- Creating or restoring a backup requires **explicit permission** plus a valid login — neither alone is enough
+- Backups are made and stored **outside the application**, so a problem in the application cannot reach them
 
 <!--
-- Two independent layers: application-level pg_dump snapshots every 30 minutes (3-day rolling window) for fine-grained recovery from accidental deletions or bad imports; infrastructure-level volume snapshots (daily/weekly/monthly) covering databases, files, and logs.
-- Backup actions are gated by dedicated permissions (create vs restore) and a server-side key, and the restore flow validates paths and fully resets the target database.
+PRESENTER NOTES:
+- Two independent layers: database snapshots every 30 minutes for recovering from an accidental deletion or a bad import, and storage-volume snapshots covering databases, files and logs.
+- Restoring a backup is an operations task done by the FASTR engineering team.
 -->

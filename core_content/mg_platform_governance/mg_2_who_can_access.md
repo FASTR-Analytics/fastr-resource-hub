@@ -6,13 +6,14 @@ paginate: true
 
 ## Who can access the data?
 
-- Every user signs in through a **specialist login service** (Clerk) — the platform never stores passwords itself
-- Every single request is **identity-checked** before anything else happens; no back doors in the live system
-- **Two levels of permissions**: instance-wide roles (view data, change settings) and per-project roles (edit this project)
-- A small, named group of administrators handles setup and support
+- Everyone signs in through a **specialist login service** (Clerk): the platform never stores passwords
+- A new account sees nothing until a **ministry administrator approves it**
+- Four permissions set what each person may do: view data, manage data, view users, manage users
+- **Scopes** limit a user to part of the data, such as one region; each folder and product has its own viewers and editors
 
 <!--
-- Authentication is handled by Clerk, a dedicated identity provider; identity is verified on every request before any action runs.
-- Permissions are stored in the database and checked on every request — a user cannot claim access they were not given.
-- Auth bypass exists only for local development and is explicitly disabled in production.
+PRESENTER NOTES:
+- Identity is checked on every request, before anything else runs.
+- A small, named group of FASTR administrators handles deployment and support.
+- Access to a product or folder can be given to a person or to a team; the owner decides.
 -->

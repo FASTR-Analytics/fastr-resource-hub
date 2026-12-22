@@ -4,15 +4,15 @@ theme: fastr
 paginate: true
 ---
 
-## Protection en transit et sur le serveur
+## Protection des échanges et du serveur
 
-- Tout le trafic entre les utilisateurs et la plateforme est **chiffré (HTTPS)**, avec des certificats renouvelés automatiquement
-- Les mots de passe, clés et autres secrets **restent sur le serveur** — ils ne sont jamais envoyés aux navigateurs des utilisateurs
-- L'accès direct au serveur est limité à **deux ingénieurs autorisés**, par clés cryptographiques, pas par mots de passe
-- Les analyses de données s'exécutent dans des **environnements isolés et éphémères**, détruits dès qu'elles se terminent
+- Tous les échanges entre les utilisateurs et la plateforme sont **chiffrés (HTTPS)**, avec des certificats renouvelés automatiquement
+- Mots de passe, clés et autres secrets **restent sur le serveur** ; la plateforme refuse de démarrer s'il en manque un
+- L'accès direct au serveur est limité à **deux ingénieurs autorisés**, avec des clés cryptographiques, pas des mots de passe
+- Les analyses tournent dans des **conteneurs jetables** qui ne voient que leur propre dossier de travail et sont supprimés à la fin
 
 <!--
-- Terminaison TLS via nginx avec certificats gérés par certbot ; l'accès SSH se fait uniquement par clé, pour deux utilisateurs nommés.
-- Les secrets (mots de passe de base de données, clés d'API) sont injectés au démarrage et jamais codés en dur ; le système refuse de démarrer s'il en manque un.
-- Les modules d'analyse R s'exécutent dans des conteneurs éphémères isolés pendant la génération des paquets de résultats ; chaque conteneur ne voit que le dossier de travail de sa propre exécution.
+NOTES DU PRÉSENTATEUR :
+- Le chiffrement TLS est assuré par nginx, avec des certificats gérés par certbot ; l'accès SSH se fait uniquement par clé.
+- Les secrets sont transmis aux conteneurs au démarrage et ne sont jamais envoyés au navigateur.
 -->

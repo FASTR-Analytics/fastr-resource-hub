@@ -4,14 +4,15 @@ theme: fastr
 paginate: true
 ---
 
-## AI costs and how they scale
+## AI costs and how they grow
 
-- AI features are **pay-per-use** — there is no fixed license fee
-- Every request is logged with its **exact cost**, by user and by project, so spending is fully auditable
-- The main driver is **how many people use the assistant, and how often** — not how much data the country has
-- Typical country today: about **USD 350 per month** (~USD 4,000 per year); the largest countries several times this, growing with use
+- AI features are **pay-per-use**: there is no fixed licence fee
+- Every request is logged with the **amount of AI used**, by user, so spending can be checked and the cost worked out
+- **Daily and weekly limits** cap the use per person and per country
+- The main driver is **how many people use the assistant, and how often**, not how much data the country has
 
 <!--
-- Planning estimate at 2026 prices and today's usage — not a quote.
-- Because every request is logged with token counts and cost, a ministry can monitor and cap AI spending with precision — this addresses the Mozambique question about "costs in relation to what level of usage".
+PRESENTER NOTES:
+- Typical country today: about USD 350 per month (about USD 4,000 per year); the largest countries several times this, growing with use. Planning estimate at 2026 prices, not a quote.
+- This answers the question "costs in relation to what level of usage": use is measured per person and can be capped.
 -->

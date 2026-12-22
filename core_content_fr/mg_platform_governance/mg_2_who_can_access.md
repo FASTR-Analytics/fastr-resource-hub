@@ -6,13 +6,14 @@ paginate: true
 
 ## Qui peut accéder aux données ?
 
-- Chaque utilisateur se connecte via un **service d'authentification spécialisé** (Clerk) — la plateforme ne stocke jamais les mots de passe elle-même
-- Chaque requête fait l'objet d'une **vérification d'identité** avant toute autre action ; aucune porte dérobée dans le système en production
-- **Deux niveaux de permissions** : rôles au niveau de l'instance (voir les données, modifier les paramètres) et rôles par projet (modifier ce projet)
-- Un petit groupe d'administrateurs identifiés assure l'installation et le support
+- Chacun se connecte par un **service de connexion spécialisé** (Clerk) : la plateforme ne stocke jamais de mots de passe
+- Un nouveau compte ne voit rien tant qu'un **administrateur du ministère ne l'a pas approuvé**
+- Quatre permissions fixent ce que chacun peut faire : voir les données, gérer les données, voir les utilisateurs, gérer les utilisateurs
+- Les **portées** limitent un utilisateur à une partie des données, par exemple une région ; chaque dossier et chaque produit a ses propres lecteurs et éditeurs
 
 <!--
-- L'authentification est gérée par Clerk, un fournisseur d'identité dédié ; l'identité est vérifiée à chaque requête avant toute action.
-- Les permissions sont stockées en base de données et vérifiées à chaque requête — un utilisateur ne peut pas s'arroger un accès qui ne lui a pas été accordé.
-- Le contournement d'authentification n'existe que pour le développement local et est explicitement désactivé en production.
+NOTES DU PRÉSENTATEUR :
+- L'identité est vérifiée à chaque requête, avant toute autre action.
+- Un petit groupe nommé d'administrateurs FASTR assure le déploiement et l'appui.
+- L'accès à un produit ou à un dossier peut être donné à une personne ou à une équipe ; c'est le propriétaire qui décide.
 -->

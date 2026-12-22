@@ -1,0 +1,89 @@
+{
+  "id": "platform-security",
+  "language": "fr",
+  "name": "Sécurité, coûts et appropriation",
+  "draft": true,
+  "config": {
+    "workshop": {
+      "name": "{{NAME}}",
+      "subtitle": "Frequent Assessments and System Tools for Resilience",
+      "country": "",
+      "location": "",
+      "facilitators": "",
+      "language": "fr",
+      "deckType": "workshop",
+      "contact_email": "fastr@usefuldata.com.au",
+      "website": "fastr-analytics.org/fr"
+    },
+    "schedule": {
+      "days": 1,
+      "day_start_times": {
+        "1": "09:00"
+      },
+      "day1": [
+        {
+          "session": "{{NAME}}",
+          "type": "day_title",
+          "slides": [
+            "title_slide.md"
+          ],
+          "duration": 0
+        },
+        {
+          "session": "Ce que contient la plateforme et qui le voit",
+          "slides": [
+            "mg_1_what_data_platform_holds.md",
+            "mg_2_who_can_access.md",
+            "mg_3_data_isolation.md"
+          ],
+          "duration": 6
+        },
+        {
+          "session": "Comment les données sont protégées",
+          "slides": [
+            "mg_4_infrastructure_security.md",
+            "mg_5_backups_recovery.md",
+            "mg_6_ai_data_boundaries.md"
+          ],
+          "duration": 6
+        },
+        {
+          "session": "Ce que cela coûte",
+          "slides": [
+            "mg_7_running_costs.md",
+            "mg_8_ai_usage_costs.md"
+          ],
+          "duration": 4
+        },
+        {
+          "session": "Hébergement et appropriation",
+          "slides": [
+            "mg_9_hosting_today_tomorrow.md",
+            "mg_10_path_to_ownership.md"
+          ],
+          "duration": 4
+        },
+        {
+          "session": "Annexe technique",
+          "slides": [
+            "mg_11_annex_architecture.md",
+            "mg_12_annex_access_control.md",
+            "mg_13_annex_interoperability.md"
+          ],
+          "duration": 5
+        },
+        {
+          "session": "Contact",
+          "slides": [
+            "closing.md"
+          ],
+          "duration": 1
+        }
+      ]
+    },
+    "content": {
+      "modules": [],
+      "custom_slides": []
+    }
+  }
+}

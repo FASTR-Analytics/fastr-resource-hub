@@ -490,18 +490,20 @@ modules:
     pt: Segurança e sustentabilidade da plataforma
   ai_context:
     description: Slides for government-facing conversations about institutionalizing
-      the FASTR platform — how data is secured and protected (slides 1-6), and what
-      the platform costs to run plus the transition from central hosting to country
-      ownership (slides 7-10). Cost figures are placeholders until confirmed.
+      the FASTR platform (platform 2.x) — how data is secured and protected (slides 1-6),
+      what the platform costs to run and the transition from central hosting to country
+      ownership (slides 7-10), and a technical annex for IT teams (slides 11-13).
+      Cost figures are planning estimates. Used by the platform-security template.
     topics:
     - What data the platform holds
     - Access control and permissions
-    - Country and project isolation
+    - Country isolation, scopes and product access
     - Encryption, server access, sandboxed analyses
     - Backups and recovery
     - AI data boundaries and audit logging
     - Running costs (hosting, AI usage, operations)
     - Path to country hosting and ownership
+    - Technical annex: architecture, access control, data in and out
     duration: 20-30 min
 # Custom module: the few slides the "What is FASTR" overview template needs
 # that the training modules do not have (what the analysis produces, and two

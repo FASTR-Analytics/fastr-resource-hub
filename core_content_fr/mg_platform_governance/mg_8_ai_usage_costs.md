@@ -4,14 +4,15 @@ theme: fastr
 paginate: true
 ---
 
-## Coûts de l'IA et leur évolution
+## Les coûts de l'IA et leur évolution
 
-- Les fonctions IA sont **payées à l'usage** — il n'y a pas de licence fixe
-- Chaque requête est journalisée avec son **coût exact**, par utilisateur et par projet : la dépense est entièrement auditable
-- Le principal déterminant est **le nombre d'utilisateurs de l'assistant et leur fréquence d'utilisation** — pas le volume de données du pays
-- Pays typique aujourd'hui : environ **350 USD par mois** (~4 000 USD par an) ; plusieurs fois plus pour les plus grands pays, en croissance avec l'usage
+- Les fonctions d'IA sont **payées à l'usage** : aucune licence fixe
+- Chaque requête est enregistrée avec la **quantité d'IA utilisée**, par utilisateur : la dépense peut être vérifiée et le coût calculé
+- Des **limites quotidiennes et hebdomadaires** plafonnent l'usage par personne et par pays
+- Le principal facteur est **le nombre de personnes qui utilisent l'assistant, et leur fréquence**, pas le volume de données du pays
 
 <!--
-- Estimation de planification aux prix 2026 et à l'usage actuel — pas un devis.
-- Comme chaque requête est journalisée avec le nombre de jetons et le coût, un ministère peut suivre et plafonner la dépense IA avec précision — cela répond à la question du Mozambique sur « les coûts en fonction de quel niveau d'usage ».
+NOTES DU PRÉSENTATEUR :
+- Pays type aujourd'hui : environ 350 USD par mois (environ 4 000 USD par an) ; les plus grands pays plusieurs fois ce montant, selon l'usage. Estimation de planification aux prix de 2026, pas un devis.
+- Cela répond à la question « des coûts pour quel niveau d'usage ? » : l'usage est mesuré par personne et peut être plafonné.
 -->

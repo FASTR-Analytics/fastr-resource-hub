@@ -1,0 +1,53 @@
+slides:
+- file: mg_1_what_data_platform_holds.md
+  order: 1
+  variant: full
+  title: "Que dados a plataforma contém?"
+- file: mg_2_who_can_access.md
+  order: 2
+  variant: full
+  title: "Quem pode aceder aos dados?"
+- file: mg_3_data_isolation.md
+  order: 3
+  variant: full
+  title: "Cada país está totalmente separado"
+- file: mg_4_infrastructure_security.md
+  order: 4
+  variant: full
+  title: "Proteção nas comunicações e no servidor"
+- file: mg_5_backups_recovery.md
+  order: 5
+  variant: full
+  title: "Cópias de segurança e recuperação"
+- file: mg_6_ai_data_boundaries.md
+  order: 6
+  variant: full
+  title: "O que o assistente de IA pode e não pode ver"
+- file: mg_7_running_costs.md
+  order: 7
+  variant: full
+  title: "Quanto custa o funcionamento"
+- file: mg_8_ai_usage_costs.md
+  order: 8
+  variant: full
+  title: "Os custos da IA e como crescem"
+- file: mg_9_hosting_today_tomorrow.md
+  order: 9
+  variant: full
+  title: "Alojamento: hoje e amanhã"
+- file: mg_10_path_to_ownership.md
+  order: 10
+  variant: full
+  title: "O caminho para a apropriação pelo país"
+- file: mg_11_annex_architecture.md
+  order: 11
+  variant: full
+  title: "Anexo técnico: arquitetura"
+- file: mg_12_annex_access_control.md
+  order: 12
+  variant: full
+  title: "Anexo técnico: autenticação e controlo de acesso"
+- file: mg_13_annex_interoperability.md
+  order: 13
+  variant: full
+  title: "Anexo técnico: dados que entram e que saem"

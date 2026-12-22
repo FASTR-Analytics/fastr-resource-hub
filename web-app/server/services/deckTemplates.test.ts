@@ -34,7 +34,7 @@ describe('deck templates', () => {
     }
   })
 
-  it.each(['what-is-fastr', 'fastr-platform'])('%s: same sessions in EN, FR and PT, every slide builds, no dividers', async (id) => {
+  it.each(['what-is-fastr', 'fastr-platform', 'platform-security'])('%s: same sessions in EN, FR and PT, every slide builds, no dividers', async (id) => {
     const shape = (t: any) => t.config.schedule.day1.map((s: any) => [s.type || '', (s.slides || []).join(','), s.duration])
     const en = getTemplate(id, 'en')!
     for (const lang of ['en', 'fr', 'pt'] as const) {
