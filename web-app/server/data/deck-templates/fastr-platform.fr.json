@@ -2,6 +2,8 @@
   "id": "fastr-platform",
   "language": "fr",
   "name": "La plateforme FASTR",
+  "description": "Une visite de la plateforme, écran par écran. Environ 20 minutes.",
+  "order": 3,
   "draft": true,
   "config": {
     "workshop": {

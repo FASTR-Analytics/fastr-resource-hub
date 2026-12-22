@@ -2,6 +2,8 @@
   "id": "coverage-step-by-step",
   "language": "pt",
   "name": "A cobertura passo a passo",
+  "description": "Como o FASTR estima a cobertura, em imagens, com um exemplo acompanhado. Cerca de 30 minutos.",
+  "order": 5,
   "draft": true,
   "config": {
     "workshop": {

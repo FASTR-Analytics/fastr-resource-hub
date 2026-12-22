@@ -41,6 +41,7 @@ interface NewDeckDialogProps {
 const DECK_LANGUAGES: { id: Language; label: string }[] = [
   { id: 'en', label: 'English' },
   { id: 'fr', label: 'Français' },
+  { id: 'pt', label: 'Português' },
 ]
 
 function addDays(iso: string, n: number): string {
@@ -62,6 +63,7 @@ export function NewDeckDialog({ open, uiLanguage, decks, copyFrom, initialStart,
   const [startDate, setStartDate] = useState('')
   const [days, setDays] = useState(2)
   const [start, setStart] = useState<StartFrom>('template')
+  const [templateId, setTemplateId] = useState('intro-1day')
   const [prompt, setPrompt] = useState('')
   const [questions, setQuestions] = useState<string[]>([])
   const [answers, setAnswers] = useState<Record<number, string>>({})
@@ -85,6 +87,7 @@ export function NewDeckDialog({ open, uiLanguage, decks, copyFrom, initialStart,
       setNameTouched(true)
     } else {
       setStart(initialStart || 'template')
+      setTemplateId('intro-1day')
       setCopyId('')
       setCountryCode('')
       setName(t('ndDefaultName', language))
@@ -101,15 +104,19 @@ export function NewDeckDialog({ open, uiLanguage, decks, copyFrom, initialStart,
     return c ? c[lang] || c.en : ''
   }
 
-  // Suggest a name from the country until the user types one
+  const langTemplates = templates
+    .filter(x => x.language === language)
+    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.name.localeCompare(b.name))
+  // Keep the chosen template when the language changes; else the first one offered
+  const template = langTemplates.find(x => x.id === templateId) || langTemplates[0]
+
+  // Suggest a name from the talk (or "FASTR workshop") and the country until the user types one
   useEffect(() => {
     if (nameTouched) return
-    const base = t('ndDefaultName', language)
+    const base = start === 'template' && template && template.id !== 'intro-1day' ? template.name : t('ndDefaultName', language)
     const cn = countryName(countryCode, language)
     setName(cn ? `${base} – ${cn}` : base)
-  }, [countryCode, language, nameTouched, countries]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const template = templates.find(x => x.id === 'intro-1day' && x.language === language)
+  }, [countryCode, language, nameTouched, countries, start, template?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const effectiveDays = start === 'template' ? template?.days || 1 : days
   const copySource = decks.find(d => d.id === copyId)
 
@@ -128,13 +135,14 @@ export function NewDeckDialog({ open, uiLanguage, decks, copyFrom, initialStart,
     setError(null)
     if (!name.trim()) return setError(t('ndNameRequired', L))
     if (start === 'copy' && !copyId) return setError(t('ndPickDeck', L))
+    if (start === 'template' && !template) return setError(t('ndFailed', L))
     if (start === 'ai' && !prompt.trim()) return setError(t('ndDescribeFirst', L))
     setBusy(true)
     try {
       const b = basics()
       if (start === 'template' || start === 'blank') {
         const { id } = await api.createFromTemplate({
-          templateId: start === 'blank' ? 'blank' : 'intro-1day',
+          templateId: start === 'blank' ? 'blank' : template!.id,
           language: b.language,
           name: b.name,
           countryCode: b.countryCode || undefined,
@@ -264,7 +272,25 @@ export function NewDeckDialog({ open, uiLanguage, decks, copyFrom, initialStart,
       <div className="mt-6">
         <span className={labelCls}>{t('ndStartFrom', L)}</span>
         <div role="radiogroup" className="border border-fastr-rule rounded-md overflow-hidden bg-white">
-          {template && option('template', template.name, `${t('ndTemplateDesc', L)} (${t('ndOneDay', L)})`)}
+          {langTemplates.length > 0 && option('template', t('ndTemplate', L), t('ndTemplateDesc', L), (
+            <div role="radiogroup" aria-label={t('ndTemplate', L)} className="border-t border-fastr-rule">
+              {langTemplates.map(x => (
+                <label key={x.id} className="flex items-start gap-3 py-2.5 border-b border-fastr-rule last:border-b-0 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="nd-template"
+                    checked={template?.id === x.id}
+                    onChange={() => setTemplateId(x.id)}
+                    className="mt-1 w-4 h-4 shrink-0 accent-[#0A544F]"
+                  />
+                  <span>
+                    <span className="block text-body-sm font-semibold text-slate-900">{x.name}</span>
+                    {x.description && <span className="block text-caption text-slate-600">{x.description}</span>}
+                  </span>
+                </label>
+              ))}
+            </div>
+          ))}
           {option('ai', t('ndAI', L), t('ndAIDesc', L), (
             <div className="space-y-3">
               <textarea

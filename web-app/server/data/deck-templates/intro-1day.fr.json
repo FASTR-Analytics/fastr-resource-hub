@@ -2,6 +2,8 @@
   "id": "intro-1day",
   "language": "fr",
   "name": "Introduction à FASTR en 1 jour",
+  "description": "Une journée complète d'atelier : accueil, qualité des données, analyse, graphiques et présentations, avec les pauses.",
+  "order": 1,
   "draft": true,
   "config": {
     "workshop": {

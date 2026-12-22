@@ -2,6 +2,8 @@
   "id": "platform-security",
   "language": "fr",
   "name": "Sécurité, coûts et appropriation",
+  "description": "Sécurité, coûts de fonctionnement et appropriation par le pays, avec une annexe technique pour les équipes informatiques. Environ 25 minutes.",
+  "order": 4,
   "draft": true,
   "config": {
     "workshop": {

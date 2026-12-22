@@ -2,6 +2,8 @@
   "id": "coverage-step-by-step",
   "language": "fr",
   "name": "L'analyse de couverture pas à pas",
+  "description": "Comment FASTR estime la couverture, en images, avec un exemple suivi. Environ 30 minutes.",
+  "order": 5,
   "draft": true,
   "config": {
     "workshop": {

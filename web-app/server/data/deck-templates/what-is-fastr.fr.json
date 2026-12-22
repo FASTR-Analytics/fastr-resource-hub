@@ -2,6 +2,8 @@
   "id": "what-is-fastr",
   "language": "fr",
   "name": "Qu'est-ce que FASTR",
+  "description": "Une courte présentation de ce qu'est FASTR et de son fonctionnement. Environ 15 minutes.",
+  "order": 2,
   "draft": true,
   "config": {
     "workshop": {

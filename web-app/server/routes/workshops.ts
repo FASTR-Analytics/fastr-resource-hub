@@ -80,6 +80,8 @@ router.get('/templates', (_req, res) => {
     id: t.id,
     language: t.language,
     name: t.name,
+    description: t.description || '',
+    order: t.order ?? 99,
     draft: !!t.draft,
     days: t.config?.schedule?.days || 1,
   })))

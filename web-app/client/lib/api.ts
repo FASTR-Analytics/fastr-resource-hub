@@ -30,7 +30,7 @@ export interface WorkshopInfo {
 
 export interface CountryOption { iso3: string; en: string; fr: string; pt: string }
 
-export interface DeckTemplateInfo { id: string; language: Language; name: string; draft: boolean; days: number }
+export interface DeckTemplateInfo { id: string; language: Language; name: string; description?: string; order?: number; draft: boolean; days: number }
 
 export interface FromTemplateRequest {
   templateId: string

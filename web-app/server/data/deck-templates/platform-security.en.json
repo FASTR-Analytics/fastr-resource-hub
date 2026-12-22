@@ -2,6 +2,8 @@
   "id": "platform-security",
   "language": "en",
   "name": "Security, costs and ownership",
+  "description": "Security, running costs and country ownership, with a technical annex for IT teams. About 25 minutes.",
+  "order": 4,
   "draft": true,
   "config": {
     "workshop": {

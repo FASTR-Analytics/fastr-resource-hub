@@ -2,6 +2,8 @@
   "id": "platform-security",
   "language": "pt",
   "name": "Segurança, custos e apropriação",
+  "description": "Segurança, custos de funcionamento e apropriação pelo país, com um anexo técnico para as equipas de informática. Cerca de 25 minutos.",
+  "order": 4,
   "draft": true,
   "config": {
     "workshop": {

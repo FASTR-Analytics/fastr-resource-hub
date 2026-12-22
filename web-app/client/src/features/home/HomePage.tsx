@@ -74,9 +74,9 @@ export function HomePage({ decks, language, onOpen, onStart, onCopy, onDelete, o
   }, [withCountry, query])
   const recent = withCountry.slice(0, 3)
 
-  const template = templates.find(x => x.id === 'intro-1day' && x.language === (language === 'fr' ? 'fr' : 'en'))
+  const hasTemplates = templates.some(x => x.language === language)
   const ways: { start: StartFrom; title: string; desc: string }[] = [
-    ...(template ? [{ start: 'template' as const, title: template.name, desc: `${L('ndTemplateDesc')} (${L('ndOneDay')})` }] : []),
+    ...(hasTemplates ? [{ start: 'template' as const, title: L('ndTemplate'), desc: L('ndTemplateDesc') }] : []),
     { start: 'ai', title: L('ndAI'), desc: L('ndAIDesc') },
     ...(decks.length ? [{ start: 'copy' as const, title: L('ndCopy'), desc: L('ndCopyDesc') }] : []),
     { start: 'blank', title: L('ndBlank'), desc: L('ndBlankDesc') },

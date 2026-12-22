@@ -16,6 +16,10 @@ export interface DeckTemplate {
   id: string
   language: TemplateLanguage
   name: string
+  /** One line saying what the deck is for and how long it runs */
+  description?: string
+  /** Place in the template list (lower first) */
+  order?: number
   /** True while the content is a first draft awaiting review */
   draft?: boolean
   config: any
