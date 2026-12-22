@@ -6,14 +6,12 @@ paginate: true
 
 ## DQA module: configuration parameters
 
-| Parameter | Description |
-|-----------|-------------|
-| **Proportion threshold for outlier detection** | Adjusts the threshold for proportional contribution to flag a facility-month as an outlier |
-| **Minimum count threshold for consideration** | Defines the minimum count required for a facility-month to be considered an outlier |
-| **Number of MADs** | Outliers are defined as observations more than X times the median absolute deviation (MAD) away from the facility's median value for the indicator |
-| **Indicators subjected to DQA** | Defines which indicators are included for assessment of outliers and completeness for inclusion in the DQA score |
-| **Consistency pairs used** | Defines which indicator pairs are used for consistency analysis (the expected ratio ranges are fixed in the module) |
-| **Admin level used to join facilities to corresponding geo-consistency** | Defines the administrative level at which consistency is assessed (default admin_area_3) |
+- **Proportion threshold for outlier detection**: proportional-contribution threshold for flagging a facility-month as an outlier
+- **Minimum count threshold for consideration**: minimum count for a facility-month to be considered an outlier
+- **Number of MADs**: a value is an outlier if it is more than X median absolute deviations (MAD) from the facility's median for the indicator
+- **Indicators subjected to DQA**: indicators assessed for outliers and completeness and included in the DQA score
+- **Consistency pairs used**: indicator pairs used for consistency (expected ratio ranges are fixed in the module)
+- **Admin level used to join facilities to corresponding geo-consistency**: admin level at which consistency is assessed (default admin_area_3)
 
 <!--
 PRESENTER NOTES:

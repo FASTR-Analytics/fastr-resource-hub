@@ -8,44 +8,39 @@ paginate: true
 
 <!-- _class: compact -->
 
-## Dá uma leitura rápida à resposta da IA
+## Dê uma leitura rápida à resposta da IA
 
-Antes de partilhar o que a IA escreveu, dê-lhe a mesma leitura que daria a um rascunho de um colega. A maior parte do trabalho é rápido - está apenas a verificar as coisas que mais importam.
+Antes de partilhar o que a IA escreveu, dê-lhe a mesma leitura que daria ao rascunho de um colega.
 
 <div class="columns">
 <div>
 
-**As coisas que vale a pena verificar você mesmo**
+**A verificar pessoalmente**
 
 - Números e percentagens
 - A principal recomendação ou conclusão
-- Tudo o que possa estar errado e que seria importante se estivesse
+- Tudo o que possa estar errado e *teria importância* se estivesse
 
-Abra os seus dados ou fonte e veja. Normalmente, este é um trabalho de um minuto por número.
+Confirme nos seus dados ou na fonte: em geral, um minuto por número.
 
 </div>
 <div>
 
-**As coisas que pode pedir à IA para verificar**
+**A pedir à IA que verifique**
 
-Para uma reclamação ligada a um documento que lhe deu:
+Para uma afirmação ligada a um documento que lhe deu:
 
-*"Pode indicar-me de onde vem isto na fonte? Cite a passagem. "*
+*"Pode indicar-me de onde vem isto na fonte? Cite a passagem."*
 
-Se a IA conseguir mostrar-lhe, está fundamentada. Se não puder, sabe que deve dar uma olhadela mais atenta.
+Se a IA o mostrar, está ancorada. Se não, olhe com mais atenção.
 
 </div>
 </div>
 
-**Uma última passagem antes de partilhar:**
-
-- Os números no sumário correspondem aos números no corpo do texto
-- Os acrónimos são introduzidos uma vez e depois utilizados da mesma forma em todo o texto
-- Não há duas secções que se contradigam
-
-> A IA ajuda-o a avançar mais rapidamente - a sua leitura no final é o que o torna pronto para ser partilhado.
+> **A decisão é sua.** A IA ajuda a avançar mais depressa; a sua leitura no fim é o que deixa o texto pronto a partilhar.
 
 <!--
 NOTAS DO APRESENTADOR:
-Enquadrar isto como uma parte natural do trabalho com qualquer projeto - não como uma rotina de segurança motivada pelo medo. A frase final ("você fica no comando") se conecta ao slide M3b "AI é um acelerador, não um decisor" e ao hábito Diligence. Salientar que esta leitura demora alguns minutos, não horas.
+Apresente isto como uma parte natural do trabalho com qualquer rascunho, não como uma rotina de segurança motivada pelo medo. A frase final ("a decisão é sua") liga-se ao diapositivo "A IA acelera, não decide" e ao hábito de Diligência. Esta leitura demora alguns minutos, não horas: está só a verificar o que mais importa.
+- Uma última passagem antes de partilhar: os números do resumo batem com os do corpo do texto; os acrónimos são introduzidos uma vez e usados da mesma forma em todo o texto; nenhuma secção contradiz outra.
 -->

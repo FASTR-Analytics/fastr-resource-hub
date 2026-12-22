@@ -8,8 +8,6 @@ paginate: true
 
 ## Survey structure — 10 modules
 
-Questions are drawn from the WHO PHCMFI framework and harmonized with the HHFA, SARA, SPA, and SDI facility-assessment tools. The result is a modular instrument that countries adapt to their context.
-
 <div class="panel-layout">
 
 <div>
@@ -38,13 +36,17 @@ Questions are drawn from the WHO PHCMFI framework and harmonized with the HHFA, 
 - Updated snapshot of primary health-care performance
 - Operational capacity of primary health facilities
 - Main gaps in service delivery
-- Effect of external shocks or reforms on services
-- Higher frequency and policy relevance than traditional facility surveys
-
-*Optional modules include emergency preparedness, immunization (with Gavi), ANC operational capacity, and delivery/EmONC operational capacity.*
-
-</div>
+- Effect of shocks or reforms on services
+- More frequent and policy-relevant than traditional facility surveys
+- **100% adaptable**: countries can add, drop, or resequence modules
 
 </div>
 
-> The instrument is **100% adaptable** by countries — modules can be added, dropped, or sequenced to fit local priorities.
+</div>
+
+<!--
+PRESENTER NOTES:
+- Questions are drawn from the WHO PHCMFI framework and harmonized with the HHFA, SARA, SPA, and SDI facility-assessment tools. The result is a modular instrument that countries adapt to their context.
+- Optional modules include emergency preparedness, immunization (with Gavi), ANC operational capacity, and delivery/EmONC operational capacity.
+- Modules can be added, dropped, or sequenced to fit local priorities.
+-->

@@ -4,16 +4,16 @@ theme: fastr
 paginate: true
 ---
 
-## Escolher o formato de relatório adequado
+## Escolher o formato do relatório
 
-### Principais considerações
+### Considerações
 - **Público:** quem vai utilizar o relatório?
 - **Objetivo:** informar, persuadir, resumir ou analisar?
-- **Nível de detalhe:** um resumo curto ou uma análise completa?
-- **Acesso:** como vai o público receber e utilizar o relatório?
+- **Nível de detalhe:** resumo curto ou análise completa?
+- **Acesso:** como vai o público recebê-lo e utilizá-lo?
 
 | Público | Formato |
 |---------|---------|
-| Funcionários governamentais e decisores políticos | Apresentação curta e resumo executivo em PDF |
-| Peritos técnicos e investigadores | Relatório completo em Word ou PDF, com anexo de dados |
-| Público em geral e organizações de sensibilização | Infografias e cartazes |
+| Governo e decisores políticos | Apresentação curta e resumo executivo em PDF |
+| Peritos e investigadores | Relatório completo em Word ou PDF com anexo de dados |
+| Público em geral e grupos de advocacia | Infografias e cartazes |

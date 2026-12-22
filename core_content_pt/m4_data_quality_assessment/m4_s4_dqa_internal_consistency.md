@@ -8,23 +8,22 @@ paginate: true
 
 <div style="font-size: 0.9em;">
 
-Os indicadores relacionados devem manter as relações lógicas esperadas. O FASTR verifica estes pares:
+O FASTR verifica que os indicadores relacionados mantêm a relação esperada:
 
 | Par de indicadores | Relação esperada |
 |----------------|----------------------|
-| ANC1/ANC4 | Rácio deve ser pelo menos 0,95 |
-| Penta1/Penta3 | Rácio deve ser pelo menos 0,95 |
-| BCG/Parto na unidade sanitária | Rácio deve estar dentro de 30% (i.e. >=0,7 e <=1,3) |
+| CPN1/CPN4 | Rácio de pelo menos 0,95 |
+| Penta1/Penta3 | Rácio de pelo menos 0,95 |
+| BCG/Parto na unidade sanitária | Rácio dentro de 30% (≥0,7 e ≤1,3) |
 
-As primeiras consultas ANC devem ser sempre mais numerosas do que as quartas.
+A BCG é dada à nascença: BCG e partos devem ser iguais; a relação varia mais, daí 30%.
 
-A BCG é uma vacina dada à nascença, pelo que a BCG e os partos na unidade sanitária devem ser iguais. Esta relação varia mais, daí um intervalo de 30%.
-
-O FASTR avalia a consistência a nível **distrital** e não da unidade sanitária: uma mulher pode fazer a consulta ANC1 num posto de saúde e ir ao hospital distrital para a ANC4.
+O FASTR verifica a nível **distrital**: uma mulher pode fazer a CPN1 num posto de saúde e a CPN4 no hospital distrital.
 
 </div>
 
 <!--
 NOTAS DO APRESENTADOR:
+- As primeiras consultas CPN devem ser sempre mais numerosas do que as quartas.
 - As pacientes recorrem muitas vezes a diferentes unidades sanitárias do mesmo distrito; avaliar a nível distrital tem em conta estas deslocações.
 -->

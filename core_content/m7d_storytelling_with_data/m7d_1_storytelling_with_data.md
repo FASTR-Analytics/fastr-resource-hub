@@ -6,11 +6,7 @@ paginate: true
 
 ## Storytelling with data
 
-A data story puts charts and numbers into a narrative that helps people decide what to do.
-
-**Elements of a data story:**
-
-| Element | Description |
+| Element of a data story | Description |
 |---------|-------------|
 | **Plot** | What questions will you answer from the data? |
 | **Setting** | What is the context? |
@@ -19,3 +15,8 @@ A data story puts charts and numbers into a narrative that helps people decide w
 | **Implication** | What actions or recommendations follow? |
 
 **Remember:** a story says what the data shows, *why it matters* and *what to do about it*.
+
+<!--
+PRESENTER NOTES:
+- A data story puts charts and numbers into a narrative that helps people decide what to do.
+-->

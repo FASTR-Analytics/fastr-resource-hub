@@ -4,17 +4,17 @@ theme: fastr
 paginate: true
 ---
 
-## Por que se concentrar em indicadores de alta completude?
+## Porquê privilegiar a completude?
 
-Indicadores com alta completude de relatório são preferidos porque eles:
+Os indicadores com completude elevada são preferidos porque:
 
 **Melhoram a fiabilidade dos dados**
-Dados mais completos reduzem o enviesamento e fornecem uma imagem mais representativa da prestação de serviços.
+Dados mais completos reduzem o enviesamento e dão uma imagem mais fiel da prestação de serviços.
 
 **Apoiam uma análise coerente**
-Uma elevada exaustividade permite comparações significativas ao longo do tempo e em áreas geográficas.
+Uma completude elevada permite comparar ao longo do tempo e entre áreas geográficas.
 
-**Reduzir erros de interpretação**
-Dados incompletos podem sugerir falsamente alterações na utilização de serviços quando as alterações são motivadas por lacunas nos relatórios e não por tendências reais.
+**Reduzem erros de interpretação**
+Dados incompletos podem sugerir alterações na utilização que são, na verdade, lacunas de reporte e não tendências reais.
 
-Embora os métodos estatísticos, como a imputação, possam ser utilizados para lidar com dados incompletos, estes métodos exigem pressupostos sobre os valores em falta.
+A imputação pode preencher dados incompletos, mas exige pressupostos sobre os valores em falta.

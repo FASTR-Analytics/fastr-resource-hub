@@ -6,11 +6,11 @@ paginate: true
 
 ## Completude do indicador
 
-A completude do indicador verifica se as unidades sanitárias que deveriam notificar um indicador o fazem de facto. Incide sobre elementos de dados específicos, não apenas sobre o envio do formulário mensal.
+As unidades sanitárias que deveriam notificar um indicador fazem-no? Olha-se para os elementos de dados, não apenas para o envio do formulário mensal.
 
 **Definição:** Percentagem de unidades sanitárias que notificam em cada mês, entre as que deveriam notificar.
-- Uma unidade sanitária "notifica" se houver um valor não em falta para o indicador nesse mês
-- Uma unidade sanitária "deveria notificar" se tiver notificado algum volume para esse indicador pelo menos uma vez no período analisado
+- "Notifica": valor não em falta para o indicador nesse mês
+- "Deveria notificar": notificou algum volume desse indicador pelo menos uma vez no período analisado
 
 Uma completude mais elevada e estável aumenta a fiabilidade dos dados.
 
@@ -18,7 +18,7 @@ Uma completude mais elevada e estável aumenta a fiabilidade dos dados.
 
 **Notas sobre a completude:**
 
-- Uma completude elevada não significa que o HMIS cubra toda a prestação de serviços no país: alguns serviços são prestados fora das unidades sanitárias e algumas unidades podem não notificar.
-- Onde o DHIS2 não guarda os zeros, a completude do indicador pode ser subestimada se muitas unidades sanitárias tiverem volumes baixos para esse indicador.
+- Uma completude elevada não significa que o HMIS cubra todos os serviços: alguns são prestados fora das unidades sanitárias e algumas unidades não notificam.
+- Se o DHIS2 não guardar os zeros, a completude pode ser subestimada quando muitas unidades sanitárias têm volumes baixos.
 
 </div>

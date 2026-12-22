@@ -9,14 +9,14 @@ paginate: true
 <div class="columns-text-left">
 <div>
 
-Click **Add indicator**, choose the type **Calculated**, and fill in:
+Click **Add indicator**, choose **Calculated**, then set:
 
-- **Formula**: over existing indicators and population figures, e.g. `anc4 / anc1` or `anc1 / population_pregnancies`. **Insert indicator** and **Insert population** paste the right names.
+- **Formula**: indicators and population figures, e.g. `anc4 / anc1`. **Insert indicator** and **Insert population** paste the names.
 - **Format**: number, percent, or rate per 10,000.
-- **Direction**: **Higher is better** or **Lower is better** (starts as **Not set**; the rule needs one).
-- **Target** (optional) and the **Conditional formatting rule**: ascending thresholds, e.g. 70 and 80, that define the red, yellow and green bands.
+- **Direction**: **Higher is better** or **Lower is better**.
+- **Target** (optional) and **Conditional formatting rule**: thresholds, e.g. 70 and 80, for the red, yellow and green bands.
 
-It has no values until the **Service utilization** module runs in a results package. Its rule colors it on every scorecard.
+No values until the **Service utilization** module runs in a results package.
 
 </div>
 <div>
@@ -28,5 +28,8 @@ It has no values until the **Service utilization** module runs in a results pack
 
 <!--
 PRESENTER NOTES:
-- Population figures come from the instance **Population** page.
+- Population figures come from the instance **Population** page. Another formula example: `anc1 / population_pregnancies`.
+- Direction starts as **Not set**; the conditional formatting rule needs one.
+- Thresholds are ascending.
+- Once set, the rule colors the indicator on every scorecard.
 -->

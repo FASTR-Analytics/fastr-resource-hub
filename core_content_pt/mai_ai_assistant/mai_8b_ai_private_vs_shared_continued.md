@@ -8,14 +8,13 @@ paginate: true
 
 | Quem | Ação | Resultado |
 |-----|--------|--------|
-| **Dra. Amina** (Diretora) | Pergunta à IA sobre a cobertura, explora em privado, cria uma apresentação de diapositivos | A apresentação fica visível para todos |
-| **Mohamed** (Gestor de dados) | Pergunta à IA sobre as lacunas nos relatórios, guarda um gráfico | Gráfico na página Produtos para a equipa |
-| **Fátima** (Responsável de programa) | Abre os diapositivos da Amina, usa o gráfico do Mohamed, pede à IA para explicar | Recebe uma explicação privada |
+| **Dra. Amina** (Diretora) | Explora a cobertura com a IA, cria uma apresentação | Visível para todos |
+| **Mohamed** (Gestor de dados) | Pergunta à IA sobre lacunas de reporte, guarda um gráfico | Gráfico na página Produtos |
+| **Fátima** (Responsável de programa) | Abre a apresentação da Amina, usa o gráfico do Mohamed, pede uma explicação à IA | Explicação privada |
 
-**O que cada pessoa vê:**
+**Duas pessoas podem usar a IA na mesma apresentação ao mesmo tempo.** Cada conversa é privada; a IA só vê as alterações.
 
-- As suas próprias conversas com a IA - Sim
-- Diapositivos e gráficos guardados de outros - Sim
-- As perguntas privadas de cada um - Não
-
-**Duas pessoas podem utilizar o assistente de IA para adicionar ao mesmo conjunto de diapositivos ao mesmo tempo.** Cada conversa é privada e cada instância de IA vê apenas as alterações efectuadas no conjunto, não a conversa.
+<!--
+NOTAS DO APRESENTADOR:
+- Cada pessoa vê as suas conversas com a IA e os diapositivos e gráficos guardados pelos outros, mas não as perguntas privadas dos outros.
+-->

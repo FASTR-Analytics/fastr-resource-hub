@@ -8,12 +8,12 @@ paginate: true
 
 | Élément | Rôle | Exemple |
 |---|---|---|
-| **Code de l'indicateur** | Donne la valeur de chaque établissement : oui/non ou un nombre | `inf_07d == 1` (véhicule en état de marche, avec carburant et chauffeur) |
-| **Code filtre** | Détermine quels établissements sont pris en compte | `inf_07 == 1` (l'établissement dispose d'un véhicule) |
+| **Code de l'indicateur** | Valeur de chaque établissement : oui/non ou nombre | `inf_07d == 1` (véhicule en marche, avec carburant et chauffeur) |
+| **Code filtre** | Choisit les établissements comptés | `inf_07 == 1` (a un véhicule) |
 | **Type** | **Booléen** (oui/non) ou **Numérique** | Booléen |
-| **Agrégation** | Moyenne ou somme sur les établissements | Moyenne : % d'établissements |
+| **Agrégation** | Moyenne ou somme | Moyenne : % d'établissements |
 
-Le code s'écrit pour chaque vague, car une question peut changer d'une vague à l'autre. Un jeu d'indicateurs standard sert de point de départ.
+Le code s'écrit pour chaque vague, car une question peut changer. Point de départ : un jeu d'indicateurs standard.
 
 <!--
 PRESENTER NOTES:

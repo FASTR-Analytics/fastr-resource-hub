@@ -22,7 +22,7 @@ O numerador é fácil — é o que as unidades sanitárias reportam no DHIS2. Ma
 
 ## Denominadores por tipo de serviço
 
-O denominador não é um número único — é um grupo diferente para cada serviço. A ANC mede-se face às gravidezes, a BCG face aos nados-vivos, a Penta face aos lactentes sobreviventes.
+O denominador não é um número único: é um grupo diferente para cada serviço.
 
 <div style="font-size: 0.85em;">
 
@@ -32,7 +32,7 @@ O denominador não é um número único — é um grupo diferente para cada serv
 | **Parto assistido por pessoal qualificado** | Nados-vivos |
 | **Cuidados pós-natais — mãe** | Nados-vivos |
 | **BCG (ao nascer)** | Nados-vivos |
-| **PENTA1, PENTA3** | Lactentes sobreviventes da coorte elegível pela idade |
+| **PENTA1, PENTA3** | Lactentes sobreviventes elegíveis pela idade |
 | **Sarampo 1 (9 meses)** | Lactentes sobreviventes com 9–12 meses de idade |
 | **PNC1 — recém-nascido** | Nados-vivos |
 

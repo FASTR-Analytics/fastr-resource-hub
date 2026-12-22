@@ -9,13 +9,13 @@ paginate: true
 <div class="columns-text-left">
 <div>
 
-The import runs **on the server**. Close the tab, work elsewhere, log off: it keeps running.
+The import runs **on the server**: close the tab or log off, it keeps running.
 
 - **Current** tab: progress of the running import
-- **History** tab: when it finished and how many pairs succeeded or failed
-- **Ledger** tab (HMIS Data page): per indicator, the months with data, the last import, and any failed months, with a retry for just those
+- **History** tab: when it finished, how many pairs succeeded or failed
+- **Ledger** tab (HMIS Data page): per indicator, months with data, last import, failed months to retry
 
-An import keeps everything that succeeded; nothing is rolled back. A few failures usually mean no data in DHIS2 for that month. Many failures point to the indicator mapping.
+Nothing that succeeded is rolled back. A few failures usually mean no DHIS2 data that month; many point to the indicator mapping.
 
 </div>
 <div>
@@ -25,4 +25,11 @@ An import keeps everything that succeeded; nothing is rolled back. A few failure
 </div>
 </div>
 
-**Then:** an administrator generates a results package and pins it, so products use the new data. Imports change the instance; products read packages.
+**Then:** an administrator generates a results package and pins it, so products use the new data.
+
+<!--
+PRESENTER NOTES:
+- You can work elsewhere while the import runs.
+- The Ledger offers a retry for just the failed months.
+- Imports change the instance; products read packages.
+-->

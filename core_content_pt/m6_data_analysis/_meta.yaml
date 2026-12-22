@@ -42,7 +42,7 @@ slides:
 - file: m6_2i_disruption_detection_configuration_parameters.md
   order: 2.09
   variant: full
-  title: 'Detecção de perturbações: parâmetros'
+  title: 'Deteção de perturbações: parâmetros'
 - file: m6_5b_coverage_section_opener.md
   order: 5.02
   variant: full
@@ -98,7 +98,7 @@ slides:
 - file: m6_20_fastr_pipeline_adds_on_top_of_dhis2.md
   order: 20.0
   variant: full
-  title: O que o processo FASTR acrescenta ao DHIS2
+  title: O que o FASTR acrescenta ao DHIS2
 - file: m6_21_key_takeaway.md
   order: 21.0
   variant: full
@@ -174,7 +174,7 @@ slides:
 - file: m6_s6_fastr_value_beyond_dhis2.md
   order: 6.0
   variant: condensed
-  title: O que o processo FASTR acrescenta ao DHIS2
+  title: O que o FASTR acrescenta ao DHIS2
 - file: m6_s7_key_takeaway.md
   order: 7.0
   variant: condensed

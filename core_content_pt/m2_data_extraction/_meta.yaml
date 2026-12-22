@@ -6,12 +6,11 @@ slides:
 - file: m2_1_why_extract_data.md
   order: 1.0
   variant: full
-  title: Porque é que extrairia dados do DHIS2? Porque não fazer a análise no próprio
-    DHIS2?
+  title: Porquê extrair os dados do DHIS2?
 - file: m2_1a_extract_counts_not_percentages.md
   order: 1.01
   variant: full
-  title: Extrair contagens, não percentagens
+  title: Contagens, não percentagens
 - file: m2_1b_why_extract_data_continued.md
   order: 1.02
   variant: full
@@ -31,7 +30,7 @@ slides:
 - file: m2_2b_data_downloader.md
   order: 2.02
   variant: full
-  title: Descarregador de dados DHIS2
+  title: DHIS2 Data Downloader
 - file: m2_2c_data_downloader_login.md
   order: 2.03
   variant: full

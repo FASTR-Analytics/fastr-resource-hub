@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Comment sélectionnons-nous les indicateurs ? Qu'est-ce qui fait un bon indicateur pour l'analyse FASTR ?
+## Qu'est-ce qu'un bon indicateur pour FASTR ?
 
 La sélection des indicateurs est essentielle à la qualité et à l'utilité de l'analyse FASTR. Les indicateurs doivent être choisis en fonction des critères suivants :
 

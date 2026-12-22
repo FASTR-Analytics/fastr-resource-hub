@@ -6,18 +6,18 @@ paginate: true
 <!-- AUTO-TRANSLATED from core_content/mw_webinar/mw_16_rmncahn_approach.md -->
 <!-- Add REVIEWED marker after human review to protect from overwrite -->
 
-## Abordagem FASTR para a monitorização da SRMNIA-N
+## FASTR na monitorização da SRMNIA-N
 
-**Análise trimestral dos dados do DHIS2**, centrada nos indicadores prioritários nacionais:
+**Análise trimestral dos dados do DHIS2**, centrada nos indicadores nacionais prioritários:
 
-- **Construir ferramentas sustentáveis** para que as partes interessadas possam gerar as análises e visualizações corretas, no momento certo, sobre os seus indicadores de interesse
-- **Combinar a análise com o reforço de capacidades** para sustentabilidade e institucionalização
+- **Construir ferramentas sustentáveis** para gerar as análises e visualizações certas, no momento certo, sobre os indicadores de interesse
+- **Combinar análise e reforço de capacidades** para a sustentabilidade e a institucionalização
 
 ### Triangulação de dados
 
-Os dados do DHIS2 e das unidades sanitárias devem ser **integrados** para responder a perguntas-chave:
-- A análise do DHIS2 responde a perguntas sobre **resultados trimestrais** (cobertura, tendências)
-- Os inquéritos telefónicos às unidades sanitárias aprofundam o **"porquê "** (prontidão, qualidade)
-- Os inquéritos aos agregados familiares acrescentam dados do lado da **procura** (acesso, experiência)
+Dados do DHIS2 e das unidades sanitárias **integrados** para responder às questões-chave:
+- A análise do DHIS2 responde sobre os **resultados trimestrais** (cobertura, tendências)
+- Os inquéritos telefónicos às unidades sanitárias aprofundam o **"porquê"** (prontidão, qualidade)
+- Os inquéritos aos agregados familiares juntam dados da **procura** (acesso, experiência)
 
 ---

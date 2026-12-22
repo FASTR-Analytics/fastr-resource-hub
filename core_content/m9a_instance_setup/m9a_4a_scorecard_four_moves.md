@@ -17,10 +17,9 @@ paginate: true
 
 </div>
 
-Each cell is colored by its own indicator's rule, and the legend shows the bands. It saves itself in your folder; insert a copy into a report or a slide deck.
-
 <!--
 PRESENTER NOTES:
+- Each cell is colored by its own indicator's rule, and the legend shows the bands. The table saves itself in your folder; insert a copy into a report or a slide deck.
 - Move 2 is the one people skip: without a rule the table has numbers but no colors.
 - Edits to formulas, thresholds or population figures take effect in the NEXT package, not the current one. Regenerate after every change.
 - Population terms (population_pregnancies, population_infants…) come from the instance Population page; if the page has no figure for an area and year, that cell is dropped, not zero.

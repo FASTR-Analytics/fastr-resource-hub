@@ -6,7 +6,7 @@ paginate: true
 
 ## Um exemplo de triangulação — mortalidade materna institucional
 
-Para responder a *"é provável que a mortalidade materna melhore?"*, os dados do HMIS e do HFA têm de ser triangulados com outras fontes. Nenhum conjunto de dados, sozinho, é suficiente.
+Para saber *"é provável que a mortalidade materna melhore?"*, é preciso triangular o HMIS e o HFA com outras fontes.
 
 <div class="columns">
 
@@ -30,4 +30,9 @@ Para responder a *"é provável que a mortalidade materna melhore?"*, os dados d
 
 </div>
 
-> Não se pode atuar para reduzir a mortalidade materna sem compreender o que se passa dentro das próprias unidades sanitárias.
+> Não se pode reduzir a mortalidade materna sem compreender o que se passa dentro das unidades sanitárias.
+
+<!--
+NOTAS DO APRESENTADOR:
+- Nenhum conjunto de dados, sozinho, é suficiente.
+-->

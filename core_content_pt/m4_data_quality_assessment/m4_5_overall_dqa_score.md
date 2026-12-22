@@ -4,14 +4,14 @@ theme: fastr
 paginate: true
 ---
 
-## Pontuação resumida da qualidade dos dados
+## Pontuação-resumo da qualidade
 
-Valores atípicos, completude e consistência combinam-se numa pontuação global de AQD (Penta1, CPN1, consultas externas).
+Valores atípicos, completude e consistência dão uma pontuação global de AQD (Penta1, CPN1, consultas externas).
 
 **Duas medidas complementares:**
 
-- **Pontuação global de AQD:** percentagem de unidade-meses que passam **todas** as verificações. Uma unidade-mês só tem 100% se todos os indicadores principais estiverem completos, sem valores atípicos e consistentes
-- **Pontuação média de AQD:** média das pontuações de completude-valores atípicos e de consistência; mostra o progresso parcial
+- **Pontuação global de AQD:** % de unidade-meses que passam **todas** as verificações. 100% só se todos os indicadores principais estiverem completos, sem valores atípicos e consistentes
+- **Pontuação média de AQD:** média das pontuações de completude-valores atípicos e de consistência (progresso parcial)
 
 **Qualidade de dados adequada numa unidade-mês:**
 

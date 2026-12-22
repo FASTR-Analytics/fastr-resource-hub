@@ -289,24 +289,24 @@ Les hausses et baisses de court terme peuvent être des variations normales. Con
 <!-- SLIDE:m7a_1c -->
 ## Interpréter les résultats des modules FASTR
 
-Chaque module FASTR demande ses propres vérifications avant de tirer une conclusion de ses graphiques.
+Chaque module FASTR demande ses propres vérifications avant de conclure.
 
 <div style="display: flex; gap: 2em;">
 <div style="flex: 1;">
 
 **Évaluation de la qualité des données**
-Un score faible peut refléter la façon dont les données sont saisies, pas la qualité des services. Repérez la composante (complétude, valeurs aberrantes, cohérence) qui explique le score.
+Un score faible peut refléter la saisie des données, pas la qualité des services. Repérez la composante en cause (complétude, valeurs aberrantes, cohérence).
 
 <br/>
 
 **Utilisation des services**
-Distinguez les variations saisonnières des vraies perturbations. La comparaison avec la même période de l'année précédente sépare les changements du programme des variations normales.
+Distinguez variations saisonnières et vraies perturbations. Comparer avec la même période de l'année précédente isole les changements du programme.
 
 </div>
 <div style="flex: 1;">
 
 **Estimations de la couverture**
-Une couverture supérieure à 100 % signifie que les chiffres du SNIS et l'estimation de population ne concordent pas. Vérifiez que le dénominateur correspond à la population desservie par les formations sanitaires.
+Une couverture supérieure à 100 % signale un écart entre le SNIS et l'estimation de population. Vérifiez que le dénominateur correspond à la population desservie.
 
 <br/>
 
@@ -393,19 +393,20 @@ Des publics différents ont besoin de supports différents, à partir des mêmes
 <!-- SLIDE:m7d_1 -->
 ## Raconter une histoire avec des données
 
-Un récit de données place graphiques et chiffres dans une histoire qui aide à décider quoi faire.
-
-**Éléments d'un récit de données :**
-
-| Élément | Description |
+| Élément du récit | Description |
 |---------|-------------|
-| **Intrigue** | À quelles questions allez-vous répondre avec les données ? |
+| **Intrigue** | À quelles questions les données répondent-elles ? |
 | **Cadre** | Quel est le contexte ? |
 | **Public** | À qui racontez-vous cette histoire ? |
-| **Problématique** | Quel est le principal problème de santé ou constat ? |
+| **Problématique** | Quel est le principal problème ou constat ? |
 | **Implication** | Quelles actions ou recommandations en découlent ? |
 
 **Rappel :** un récit dit ce que montrent les données, *pourquoi c'est important* et *ce qu'il faut faire*.
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Un récit de données place graphiques et chiffres dans une histoire qui aide à décider quoi faire.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7d_1a -->
@@ -429,35 +430,37 @@ Le récit nomme le public, dit pourquoi la baisse est sans doute réelle et fini
 <!-- SLIDE:m7e_1 -->
 ## Relier les résultats aux actions
 
-Les données ne sont utiles que si elles mènent à des décisions et à des actions. Beaucoup de rapports sont produits mais jamais utilisés, et leurs constats ne changent rien au programme.
-
-**Des constats aux actions :**
+Les données ne sont utiles que si elles mènent à des décisions et à des actions.
 
 | Constat | Actions possibles |
 |---------|-------------------|
-| « Le Penta3 a chuté de 15 % dans la région du Nord » | Rechercher la cause profonde, réaffecter des vaccins, renforcer les activités avancées |
-| « Couverture CPN4 inférieure à la cible dans 3 districts » | Cibler la supervision formative, revoir le circuit de référence |
-| « Mauvaise qualité des données dans 2 formations sanitaires » | Former à la qualité des données, chercher ce qui freine le rapportage |
+| « Penta3 en baisse de 15 % dans le Nord » | Chercher la cause, réaffecter des vaccins, renforcer les activités avancées |
+| « CPN4 sous la cible dans 3 districts » | Cibler la supervision, revoir le circuit de référence |
+| « Données de mauvaise qualité dans 2 FOSA » | Former à la qualité des données, lever les freins au rapportage |
 
-**Question clé :** pour chaque constat, demandez-vous : « Quelle décision ou quelle action cela éclaire-t-il ? »
+**Question clé :** pour chaque constat, « Quelle décision ou action cela éclaire-t-il ? »
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Beaucoup de rapports sont produits mais jamais utilisés, et leurs constats ne changent rien au programme.
+- CPN4 : il s'agit de cibler la supervision formative.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1a -->
 ## Les trois sphères d'influence
 
-Le cadre des trois sphères montre les actions que vous pouvez tirer de vos données.
-
 <div class="columns">
 <div>
 
 **Sphère de contrôle :** ce que vous décidez vous-même.
-*Recherche des perdus de vue, revue des registres, coordination des activités avancées.*
+*Recherche des perdus de vue, revue des registres, activités avancées.*
 
-**Sphère d'influence :** ce que vous ne décidez pas seul, mais sur quoi vous pouvez agir.
-*Mobiliser les partenaires, obtenir la logistique, plaider pour des changements de politique.*
+**Sphère d'influence :** ce sur quoi vous pouvez agir sans décider seul.
+*Mobiliser les partenaires, obtenir la logistique, plaider pour des politiques.*
 
 **Sphère de préoccupation :** ce qui échappe à votre contrôle.
-*Politique nationale, financement extérieur, évolution de la population. À noter comme contexte.*
+*Politique nationale, financement extérieur, démographie. À noter comme contexte.*
 
 </div>
 <div>
@@ -468,6 +471,11 @@ Le cadre des trois sphères montre les actions que vous pouvez tirer de vos donn
 </div>
 
 *Bâtissez vos plans d'action sur ce que vous contrôlez, puis sur ce que vous pouvez influencer.*
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Le cadre des trois sphères montre les actions que vous pouvez tirer de vos données.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1b -->
@@ -492,21 +500,24 @@ Le cadre des trois sphères montre les actions que vous pouvez tirer de vos donn
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7f_1 -->
-## Construire une feuille de route pour une utilisation durable
-
-Relier les résultats aux actions est une première étape. Une feuille de route en fait une habitude, pour que l'analyse ponctuelle devienne une **utilisation régulière des données**.
-
-**Composantes clés d'une feuille de route pour une utilisation durable :**
+## Une feuille de route pour un usage durable
 
 | Composante | Questions à se poser |
 |------------|----------------------|
-| **Fréquence** | À quel rythme allez-vous mettre à jour et diffuser les analyses ? (Chaque trimestre ?) |
-| **Responsabilités** | Qui importe les données ? Qui prépare les rapports ? Qui présente ? |
-| **Réunions** | Quelles réunions existantes allez-vous utiliser ? (Groupe de travail technique SRMNIA-N, revues SSP ?) |
+| **Fréquence** | À quel rythme actualiser et diffuser les analyses ? |
+| **Rôles** | Qui importe les données, prépare les rapports, présente ? |
+| **Réunions** | Quelles réunions existantes utiliser ? |
 | **Assurance qualité** | Qui relit les produits avant diffusion ? |
-| **Boucle de rétroaction** | Comment allez-vous vérifier que les données servent aux décisions ? |
+| **Rétroaction** | Comment vérifier que les données servent aux décisions ? |
 
-**Objectif :** FASTR devient partie intégrante du suivi-évaluation de routine.
+**Objectif :** FASTR fait partie du suivi-évaluation de routine.
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Relier les résultats aux actions est une première étape. Une feuille de route en fait une habitude, pour que l'analyse ponctuelle devienne une utilisation régulière des données.
+- Fréquence : par exemple, chaque trimestre.
+- Réunions : par exemple le groupe de travail technique SRMNIA-N ou les revues SSP.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7f_1a -->

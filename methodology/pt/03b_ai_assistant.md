@@ -192,40 +192,50 @@ AI: *Cria um diapositivo que destaca as áreas prioritárias para a melhoria da 
 <!-- /SLIDE -->
 
 <!-- SLIDE:mai_6a -->
-## O que é que faz uma boa apresentação?
+## O que faz um bom prompt?
 
-Uma boa pergunta diz o que se pretende, a quem se destina, que dados abrange e como é uma boa resposta. Seis elementos para explicar:
+| Elemento | Exemplo |
+|----------|---------|
+| **Objetivo** | *Interpretar para uma revisão trimestral* |
+| **Público** | *Gestores distritais do MS, linguagem simples* |
+| **Geografia, período, âmbito** | *Nigéria, T1–T4 2024, CPN4 e partos assistidos* |
+| **Orientação de interpretação** | *Perturbações persistentes, sem especular sobre causas* |
+| **Formato de saída** | *Três tópicos de diapositivo, menos de 15 palavras* |
+| **Salvaguardas** | *Não extrapolar para além do gráfico* |
 
-| Elemento | O que soletrar | Exemplo |
-|---|---------|------------------|---------|
-| 1 | **Purpose** | A tarefa e o caso de uso | *Interpretar para uma avaliação de desempenho trimestral* |
-| 2 **Audience** | Quem lê, a que nível técnico | *District MoH managers, plain language* |
-| País ou área subnacional, período, indicadores *Nigéria, 2024-Q1 a Q4, ANC4 e SBA*
-| 4 | **Orientação para interpretação** | Tendências, comparações ou interrupções; descrição ou implicações | Identificar interrupções sustentadas; não especular sobre as causas* |
-| 5 | **Formato de saída** | Balas ou narrativa; slide-ready ou relatório em prosa; comprimento | *Três balas em slide-ready, com menos de 15 palavras cada* |
-| 6 | **Guardrails** | Manter-se fundamentado nos dados; sinalizar incertezas ou problemas de qualidade | *Não extrapolar além do gráfico* |
-
-**Regra de ouro:** Antes de enviar, leia a mensagem de volta. Se não for óbvio o que deve ser enviado, acrescente mais um detalhe.
+**Regra prática:** releia o prompt antes de enviar; se a resposta esperada não for óbvia, acrescente um detalhe.
 
 <!--
 NOTAS DO APRESENTADOR:
-- O objetivo não é memorizar seis itens. É o hábito de perguntar "será que disse à IA tudo o que ela precisa?".
-- Faça uma demonstração ao vivo: escreva uma pergunta que omita metade destes elementos, execute-a, depois adicione as peças em falta e volte a executar. O contraste é a lição.
-- Lacuna mais comum na prática: as pessoas omitem o formato. A IA utiliza como padrão parágrafos longos quando os participantes precisavam de marcadores prontos para slide.
-- Segunda lacuna mais comum: as pessoas omitem as barreiras de proteção. Sem elas, a IA preenche o contexto em falta com especulações plausíveis.
-- A regra geral na parte inferior é a única coisa que os participantes precisam de recordar deste diapositivo.
+- Um bom prompt diz o que se pretende, para quem, que dados abrange e como é uma boa resposta. Seis elementos a especificar:
+  - Objetivo: a tarefa e o caso de uso
+  - Público: quem lê, a que nível técnico
+  - Geografia, período, âmbito: país ou área subnacional, período, indicadores
+  - Orientação de interpretação: tendências, comparações ou perturbações; descrição ou implicações
+  - Formato de saída: tópicos ou narrativa; pronto para diapositivo ou texto de relatório; extensão
+  - Salvaguardas: manter-se nos dados; assinalar incertezas ou problemas de qualidade
+- O objetivo não é memorizar seis itens. É o hábito de perguntar "disse à IA tudo o que ela precisa?".
+- Faça uma demonstração ao vivo: escreva um prompt que omita metade destes elementos, execute-o, depois acrescente as peças em falta e volte a executar. O contraste é a lição.
+- Lacuna mais comum na prática: as pessoas omitem o formato. A IA usa por defeito parágrafos longos quando os participantes precisavam de tópicos prontos para diapositivo.
+- Segunda lacuna mais comum: as pessoas omitem as salvaguardas. Sem elas, a IA preenche o contexto em falta com especulações plausíveis.
+- A regra prática no fundo é a única coisa que os participantes precisam de recordar deste diapositivo.
 -->
 <!-- /SLIDE -->
 
 <!-- SLIDE:mai_8 -->
-## O que acontece quando se desliga
+## O que acontece quando termina a sessão
 
-| Conteúdo | Salvo? | Notas |
+| Conteúdo | Guardado? | Onde |
 |---------|--------|-------|
-| A sua conversa de IA | Temporária | As conversas de IA são guardadas localmente no browser e são visíveis apenas para a pessoa que está a utilizar esse browser. Atualizar a página ou fechar o separador não elimina a conversa. O histórico de conversas só desaparece se a cache do browser for limpa ou se for utilizado um browser ou dispositivo diferente. |
-| Apresentações de diapositivos/relatórios criados por si | Permanente | Na página Produtos, visível para quem tem acesso |
-| Visualizações guardadas | Permanente | Permanecem na página Produtos |
-| Exportações descarregadas | Permanentes | Guardadas no seu computador |
+| A sua conversa com a IA | Temporária | Só neste browser, visível só para si; perde-se se a cache for limpa ou se mudar de browser ou dispositivo |
+| Apresentações/relatórios que cria | Permanente | Na página Produtos, visíveis para quem tem acesso |
+| Visualizações guardadas | Permanente | Ficam na página Produtos |
+| Exportações descarregadas | Permanente | Guardadas no seu computador |
+
+<!--
+NOTAS DO APRESENTADOR:
+- As conversas com a IA são guardadas localmente no browser e só são visíveis para a pessoa que usa esse browser. Atualizar a página ou fechar o separador não apaga a conversa. O histórico só desaparece se a cache do browser for limpa ou se for usado outro browser ou dispositivo.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:mai_8a -->
@@ -261,17 +271,16 @@ Quem tem acesso a um produto vê-o.
 
 | Quem | Ação | Resultado |
 |-----|--------|--------|
-| **Dra. Amina** (Diretora) | Pergunta à IA sobre a cobertura, explora em privado, cria uma apresentação de diapositivos | A apresentação fica visível para todos |
-| **Mohamed** (Gestor de dados) | Pergunta à IA sobre as lacunas nos relatórios, guarda um gráfico | Gráfico na página Produtos para a equipa |
-| **Fátima** (Responsável de programa) | Abre os diapositivos da Amina, usa o gráfico do Mohamed, pede à IA para explicar | Recebe uma explicação privada |
+| **Dra. Amina** (Diretora) | Explora a cobertura com a IA, cria uma apresentação | Visível para todos |
+| **Mohamed** (Gestor de dados) | Pergunta à IA sobre lacunas de reporte, guarda um gráfico | Gráfico na página Produtos |
+| **Fátima** (Responsável de programa) | Abre a apresentação da Amina, usa o gráfico do Mohamed, pede uma explicação à IA | Explicação privada |
 
-**O que cada pessoa vê:**
+**Duas pessoas podem usar a IA na mesma apresentação ao mesmo tempo.** Cada conversa é privada; a IA só vê as alterações.
 
-- As suas próprias conversas com a IA - Sim
-- Diapositivos e gráficos guardados de outros - Sim
-- As perguntas privadas de cada um - Não
-
-**Duas pessoas podem utilizar o assistente de IA para adicionar ao mesmo conjunto de diapositivos ao mesmo tempo.** Cada conversa é privada e cada instância de IA vê apenas as alterações efectuadas no conjunto, não a conversa.
+<!--
+NOTAS DO APRESENTADOR:
+- Cada pessoa vê as suas conversas com a IA e os diapositivos e gráficos guardados pelos outros, mas não as perguntas privadas dos outros.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:mai_4 -->

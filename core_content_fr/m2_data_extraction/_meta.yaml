@@ -10,7 +10,7 @@ slides:
 - file: m2_1a_extract_counts_not_percentages.md
   order: 1.01
   variant: full
-  title: Extraire des volumes, pas des pourcentages
+  title: Des volumes, pas des pourcentages
 - file: m2_1b_why_extract_data_continued.md
   order: 1.02
   variant: full

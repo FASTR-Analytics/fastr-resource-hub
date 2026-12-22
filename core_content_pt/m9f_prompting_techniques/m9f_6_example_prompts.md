@@ -10,33 +10,37 @@ paginate: true
 
 ## Alguns prompts da biblioteca FASTR
 
-Uma amostra do que está à espera dentro da biblioteca de prompts da FASTR Analytics Platform - um de cada categoria, pronto para copiar e ajustar ao seu contexto.
-
 <div class="columns">
 <div>
 
-**Começando**
-*"Mostre-me uma visão geral dos dados: que indicadores, regiões e períodos de tempo estão disponíveis? "*
+**Começar**
+*"Mostre-me uma visão geral dos dados: que indicadores, regiões e períodos estão disponíveis?"*
 
 **Qualidade dos dados**
-*"Analisar a exaustividade dos dados nas instalações e períodos de tempo. Identifique as instalações com relatórios incompletos. "*
+*"Analise a completude dos dados por unidade sanitária e por período."*
 
 **Análise**
-*"Quais as regiões ou indicadores a que devemos dar prioridade para apoio? Identificar áreas com prestação de serviços em declínio ou lacunas persistentes. "* *Análise
+*"Que regiões ou indicadores devemos priorizar para apoio?"*
 
 </div>
 <div>
 
-**Análise de indicadores**
-*"Analisar BCG, Penta1 e Penta3 para interrupções. Mostrar real versus esperado com períodos de interrupção destacados. "*
+**Análise por indicador**
+*"Analise as perturbações de BCG, Penta1 e Penta3: real vs. esperado."*
 
 **Fluxos de trabalho**
-*"Preciso de uma apresentação rápida de 5 slides sobre [TÓPICO] para [AUDIÊNCIA]. Incluir: estado, tendências, comparação regional e recomendações. "*
+*"Preciso de uma apresentação rápida de 5 diapositivos sobre [TEMA] para [PÚBLICO]: situação, tendências, comparação regional, recomendações."*
 
 **Relatórios**
-*"Gerar 3-5 mensagens-chave desta análise adequadas para a liderança sénior. "* *Relatórios
+*"Gere 3 a 5 mensagens-chave desta análise para a direção."*
 
 </div>
 </div>
 
-> Abra a biblioteca no painel do Assistente de IA para ver todas as categorias e escolha uma que se adapte ao que está a fazer hoje.
+<!--
+NOTAS DO APRESENTADOR:
+- Uma amostra do que está à espera dentro da biblioteca de prompts da Plataforma de Análise FASTR: um de cada categoria, pronto para copiar e ajustar ao seu contexto.
+- Abra a biblioteca no painel do Assistente de IA para ver todas as categorias e escolha uma que se adapte ao que está a fazer hoje.
+- Versões completas na biblioteca: o prompt Qualidade dos dados continua "Identifique as unidades sanitárias com relatórios incompletos." O prompt Análise continua "Identifique áreas com prestação de serviços em declínio ou lacunas persistentes."
+- O prompt Análise por indicador pede também que os períodos de perturbação sejam destacados.
+-->

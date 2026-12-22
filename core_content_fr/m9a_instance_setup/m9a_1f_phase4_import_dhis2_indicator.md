@@ -9,14 +9,14 @@ paginate: true
 <div class="columns-text-left">
 <div>
 
-Cliquez sur **Ajouter un indicateur**, choisissez le type **Calculé**, et renseignez :
+Cliquez sur **Ajouter un indicateur**, choisissez **Calculé**, puis renseignez :
 
-- **Formule** : à partir des indicateurs existants et des chiffres de population, p. ex. `anc4 / anc1` ou `anc1 / population_pregnancies`. **Insérer un indicateur** et **Insérer une population** collent les bons noms.
+- **Formule** : indicateurs et chiffres de population, p. ex. `anc4 / anc1`. **Insérer un indicateur** et **Insérer une population** collent les noms.
 - **Format** : nombre, pourcentage ou taux pour 10 000.
-- **Direction** : **Plus élevé = meilleur** ou **Plus bas = meilleur** (d'abord **Non définie** ; la règle en exige une).
-- **Cible** (facultative) et **Règle de mise en forme conditionnelle** : des seuils croissants, p. ex. 70 et 80, qui définissent les tranches rouge, jaune et verte.
+- **Direction** : **Plus élevé = meilleur** ou **Plus bas = meilleur**.
+- **Cible** (facultative) et **Règle de mise en forme conditionnelle** : seuils, p. ex. 70 et 80, pour les tranches rouge, jaune et verte.
 
-Il n'a pas de valeurs tant que le module **Utilisation des services** n'a pas tourné dans un paquet de résultats. Sa règle le colore sur chaque tableau de bord.
+Pas de valeurs avant que le module **Utilisation des services** tourne dans un paquet de résultats.
 
 </div>
 <div>
@@ -28,5 +28,8 @@ Il n'a pas de valeurs tant que le module **Utilisation des services** n'a pas to
 
 <!--
 NOTES DU PRÉSENTATEUR :
-- Les chiffres de population viennent de la page **Population** de l'instance.
+- Les chiffres de population viennent de la page **Population** de l'instance. Autre exemple de formule : `anc1 / population_pregnancies`.
+- La direction est d'abord **Non définie** ; la règle de mise en forme conditionnelle en exige une.
+- Les seuils sont croissants.
+- Une fois définie, la règle colore l'indicateur sur chaque tableau de bord.
 -->

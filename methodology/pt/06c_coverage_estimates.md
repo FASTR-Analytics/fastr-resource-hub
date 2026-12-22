@@ -550,18 +550,22 @@ Usamos estas estimativas para acompanhar as tendências recentes e as disparidad
 <!-- SLIDE:m6_6c -->
 ## Processo analítico em duas partes
 
-O módulo de estimativa da cobertura funciona em duas partes sequenciais:
+**Parte 1: Denominadores de cobertura**
 
-| Parte | Componentes |
-|------|------------|
-| **Parte 1: Denominadores de cobertura** | Construir cadeias de denominadores candidatas, combinando os volumes do HMIS com a cobertura dos inquéritos em cada ponto de entrada e alargando-as depois com taxas demográficas. Comparar as cadeias ANC1, parto e Penta1 com o WPP da ONU a nível nacional e selecionar a cadeia cujo rácio mediano face ao WPP da ONU está mais próximo de 1,0 (a BCG só pode ser escolhida manualmente). |
-| **Parte 2: Estimativas de cobertura** | Aplicar a cadeia selecionada a todos os indicadores. Projetar os valores dos inquéritos para os anos pós-inquérito usando as variações anuais do HMIS. Gerar as estimativas finais de cobertura a nível nacional e subnacional. |
+- Construir cadeias candidatas a partir dos volumes do HMIS e da cobertura dos inquéritos em cada ponto de entrada, alargadas com taxas demográficas
+- Manter a cadeia ANC1, parto ou Penta1 cujo rácio mediano face ao WPP da ONU está mais próximo de 1,0 (BCG só manualmente)
+
+**Parte 2: Estimativas de cobertura**
+
+- Aplicar a cadeia selecionada a todos os indicadores
+- Projetar os valores dos inquéritos para os anos pós-inquérito com as variações anuais do HMIS
+- Produzir as estimativas finais nacionais e subnacionais
 
 <!--
 NOTAS DO APRESENTADOR:
 - Cobertura = serviços / população-alvo - o desafio é conhecer a população-alvo
 - O HMIS usa normalmente populações de área de influência, que são frequentemente inexatas
-- A nossa abordagem: derivar denominadores dos volumes do HMIS e da cobertura dos inquéritos e depois escolher uma cadeia comparando-a com o WPP da ONU
+- A nossa abordagem: derivar denominadores dos volumes do HMIS e da cobertura dos inquéritos e depois escolher uma cadeia comparando-a com o WPP da ONU a nível nacional
 - A Parte 1 calcula os denominadores e escolhe a cadeia, a Parte 2 gera as estimativas
 - Isto permite acompanhar as tendências e as disparidades subnacionais na cobertura
 -->
@@ -677,25 +681,25 @@ NOTAS DO APRESENTADOR:
 
 O FASTR constrói **quatro cadeias de denominadores candidatas**, uma por ponto de entrada HMIS (ANC1, partos, BCG, Penta1). Para cada cadeia, a plataforma:
 
-1. **Calcula retroativamente a população do ponto de entrada**: volume HMIS ÷ cobertura do inquérito mais recente para o serviço (ex.: volume de ANC1 ÷ cobertura de ANC1 → gravidezes)
-2. **Prolonga-a pela cascata demográfica** com os parâmetros do país (perda de gravidez, nados-mortos, mortalidade neonatal e pós-neonatal) para obter as outras populações-alvo
+1. **Calcula retroativamente a população do ponto de entrada**: volume HMIS ÷ cobertura do inquérito mais recente (ex.: volume de ANC1 ÷ cobertura de ANC1 → gravidezes)
+2. **Prolonga-a pela cascata demográfica** com os parâmetros do país para obter as outras populações-alvo
 
-Compara as cadeias ANC1, parto e Penta1 com as **Perspectivas da População Mundial das Nações Unidas (WPP da ONU)** a nível nacional, em todos os anos em que ambos existem, e mantém a cadeia cujo rácio mediano face ao WPP da ONU está mais próximo de 1,0. A cadeia BCG, apenas nacional, só pode ser escolhida manualmente.
+As cadeias ANC1, parto e Penta1 são comparadas com o **WPP da ONU** a nível nacional. A cadeia cujo rácio mediano face ao WPP da ONU está mais próximo de 1,0 aplica-se a todos os indicadores e níveis. A BCG só se escolhe manualmente.
 
-**Uma cadeia, aplicada de forma uniforme** a todos os indicadores e níveis geográficos.
-
-**Substituição pelo utilizador.** No módulo Estimativas de cobertura, o parâmetro **Denominador a utilizar em todos os cálculos de cobertura** (`anc1`, `delivery`, `bcg` ou `penta1`) substitui a escolha automática.
+**Substituição pelo utilizador:** o parâmetro **Denominador a utilizar em todos os cálculos de cobertura** das Estimativas de cobertura substitui a escolha automática.
 
 <!--
 NOTAS DO APRESENTADOR:
 - A lógica de seleção está na função select_best_chain() do m005.
+- WPP da ONU = Perspetivas da População Mundial das Nações Unidas (UN World Population Prospects).
+- Parâmetros da cascata: perda de gravidez, nados-mortos, mortalidade neonatal e pós-neonatal.
 - O WPP da ONU é a *âncora* usada para comparar as cadeias; os inquéritos NÃO são o critério de seleção.
 - Rácio mediano mais próximo de 1,0 = cadeia cuja população calculada corresponde, em média, mais de perto ao WPP da ONU.
-- Os rácios agrupam todos os anos em que existem tanto o valor da cadeia como o do WPP da ONU, para as gravidezes, os nados-vivos e os lactentes elegíveis para a DPT. A BCG não faz parte da escolha automática.
+- Os rácios agrupam todos os anos em que existem tanto o valor da cadeia como o do WPP da ONU, para as gravidezes, os nados-vivos e os lactentes elegíveis para a DPT. A cadeia BCG é apenas nacional e não faz parte da escolha automática.
 - A cascata dá as outras populações de que a cadeia precisa: nados-vivos, lactentes sobreviventes, etc.
 - Uma cadeia aplica-se a TODOS os indicadores da análise - não há cadeias diferentes por indicador.
 - A mesma cadeia aplica-se a TODOS os níveis geográficos (nacional, admin2, admin3).
-- Um analista substitui a escolha automática quando considerações programáticas justificam outra cadeia (parâmetro DENOMINATOR_CHAIN no m006).
+- Valores da substituição: `anc1`, `delivery`, `bcg` ou `penta1`. Um analista substitui a escolha automática quando considerações programáticas justificam outra cadeia (parâmetro DENOMINATOR_CHAIN no m006).
 -->
 <!-- /SLIDE -->
 
@@ -745,27 +749,24 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m6_19 -->
 ## Cobertura: parâmetros de configuração
 
-<div style="font-size: 0.8em;">
-
 | Parâmetro | Descrição |
-|-----------|-------------|
-| **Valor de contagem a utilizar** | Que contagem ajustada usar |
-| **Nível para o qual calcular a cobertura** | Nacional, provincial (área admin. 2) ou distrital (área admin. 3) |
-| **Taxa de perda de gravidez** | Parte das gravidezes perdidas antes do parto |
-| **Taxa de gémeos** | Parte dos partos que resultam em gémeos |
-| **Taxa de nados-mortos** | Parte dos nascimentos que são nados-mortos |
-| **Taxa de mortalidade neonatal** | Mortes nos primeiros 28 dias por nado-vivo |
-| **Taxa de mortalidade pós-neonatal** | Mortes entre os 28 dias e 1 ano por nado-vivo |
-| **Taxa de mortalidade infantil** | Mortes antes de 1 ano por nado-vivo |
-| **Taxa de mortalidade de menores de 5 anos** | Mortes antes dos 5 anos por nado-vivo |
-
-</div>
+|-----------|-----------|
+| **Valor de contagem a utilizar** | Contagem ajustada a usar |
+| **Nível para o qual calcular a cobertura** | Nacional, provincial ou distrital |
+| **Taxa de perda de gravidez** | Gravidezes perdidas antes do parto |
+| **Taxa de gémeos** | Partos que resultam em gémeos |
+| **Taxa de nados-mortos** | Nascimentos que são nados-mortos |
+| **Taxa de mortalidade neonatal** | Mortes nos primeiros 28 dias |
+| **Taxa de mortalidade pós-neonatal** | Mortes entre 28 dias e 1 ano |
+| **Taxa de mortalidade infantil** | Mortes antes de 1 ano |
+| **Taxa de mortalidade de menores de 5 anos** | Mortes antes dos 5 anos |
 
 <!--
 NOTAS DO APRESENTADOR:
 - Os parâmetros de configuração controlam o cálculo dos denominadores
 - Variável de contagem: que dados ajustados usar no cálculo da cobertura (predefinição: ajustada para valores atípicos)
-- Níveis de análise: nacional, provincial, distrital - escolher com base na qualidade dos dados
+- Níveis de análise: nacional, provincial (área admin. 2), distrital (área admin. 3) - escolher com base na qualidade dos dados
+- As taxas são partes: das gravidezes (perda), dos partos (gémeos), dos nascimentos (nados-mortos); as taxas de mortalidade são por nado-vivo
 - Taxas demográficas: são fornecidos valores predefinidos (por ex. neonatal 0.03, pós-neonatal 0.02, infantil 0.05, menores de 5 anos 0.07), mas devem ser usados valores específicos do país
 - Fontes das taxas do país: relatórios DHS, estimativas do UN IGME, estatísticas vitais nacionais
 - As taxas de mortalidade afetam significativamente o cálculo dos denominadores
@@ -796,7 +797,7 @@ O numerador é fácil — é o que as unidades sanitárias reportam no DHIS2. Ma
 
 ## Denominadores por tipo de serviço
 
-O denominador não é um número único — é um grupo diferente para cada serviço. A ANC mede-se face às gravidezes, a BCG face aos nados-vivos, a Penta face aos lactentes sobreviventes.
+O denominador não é um número único: é um grupo diferente para cada serviço.
 
 <div style="font-size: 0.85em;">
 
@@ -806,7 +807,7 @@ O denominador não é um número único — é um grupo diferente para cada serv
 | **Parto assistido por pessoal qualificado** | Nados-vivos |
 | **Cuidados pós-natais — mãe** | Nados-vivos |
 | **BCG (ao nascer)** | Nados-vivos |
-| **PENTA1, PENTA3** | Lactentes sobreviventes da coorte elegível pela idade |
+| **PENTA1, PENTA3** | Lactentes sobreviventes elegíveis pela idade |
 | **Sarampo 1 (9 meses)** | Lactentes sobreviventes com 9–12 meses de idade |
 | **PNC1 — recém-nascido** | Nados-vivos |
 
@@ -847,15 +848,22 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m6_s3f -->
 ## Quatro pontos de entrada e uma referência
 
-O FASTR constrói o denominador a partir dos dados de que dispõe. Quatro cadeias ancoram-se num serviço HMIS de rotina cuja cobertura é conhecida através dos inquéritos; as projeções demográficas da ONU servem de referência.
+Quatro cadeias ancoram-se num serviço HMIS de rotina cuja cobertura é conhecida pelos inquéritos; as projeções da ONU servem de referência.
 
 - **ANC1** → calcula retroativamente as gravidezes
 - **Parto institucional** → calcula retroativamente os nados-vivos
 - **Vacinação BCG** → calcula retroativamente os nados-vivos *(apenas nacional, só escolhida manualmente)*
 - **Vacinação Penta1** → calcula retroativamente os lactentes elegíveis para a DPT
-- **Perspectivas da População Mundial das Nações Unidas** → projeções nacionais de nascimentos e lactentes, usadas para comparar as cadeias *(nunca escolhidas como denominador)*
+- **WPP da ONU** → projeções nacionais usadas para comparar as cadeias *(nunca o denominador)*
 
-Cada cadeia produz uma cascata de denominadores completa para todos os outros indicadores. O FASTR compara as cadeias ANC1, parto e Penta1 com o WPP da ONU e mantém a mais próxima — ver os próximos diapositivos.
+O FASTR mantém a cadeia ANC1, parto ou Penta1 mais próxima do WPP da ONU (próximos diapositivos).
+
+<!--
+NOTAS DO APRESENTADOR:
+- O FASTR constrói o denominador a partir dos dados de que dispõe.
+- WPP da ONU = Perspetivas da População Mundial das Nações Unidas: projeções nacionais de nascimentos e lactentes, usadas para comparar as cadeias e nunca escolhidas como denominador.
+- Cada cadeia produz uma cascata de denominadores completa para todos os outros indicadores.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3ga -->
@@ -956,15 +964,19 @@ NOTAS DO APRESENTADOR:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s6 -->
-## O que o processo FASTR acrescenta ao DHIS2
+## O que o FASTR acrescenta ao DHIS2
 
-O DHIS2 guarda os dados; o FASTR transforma-os nas análises que acabou de ver. Três contributos, que correspondem aos três subtemas desta secção:
+O DHIS2 guarda os dados; todos os trimestres, o FASTR transforma-os nas análises que acabou de ver. Três contributos:
 
-- **Volumes ajustados pela qualidade.** Os valores atípicos e as lacunas de reporte são corrigidos antes de qualquer análise, pelo que as tendências, alterações e perturbações que lê refletem a prestação de serviços — e não ruído dos dados.
-- **Deteção de perturbações.** Os volumes de serviços são comparados com o ritmo esperado de cada indicador (tendência de longo prazo + sazonalidade). As quedas e os excedentes reais são assinalados automaticamente; o ruído de um único mês não é.
-- **Cobertura com um denominador derivado.** Os denominadores são calculados retroativamente a partir dos pontos de entrada do HMIS e comparados com as Perspectivas da População Mundial das Nações Unidas, o que dá um valor de cobertura mais defensável do que basear-se apenas nas populações de área de influência.
+- **Volumes ajustados pela qualidade.** Os valores atípicos e as lacunas de reporte são corrigidos antes de qualquer análise, pelo que tendências, alterações e perturbações refletem a prestação de serviços, não ruído dos dados.
+- **Deteção de perturbações.** Os volumes de serviços são comparados com o ritmo esperado de cada indicador (tendência de longo prazo + sazonalidade). As quedas e subidas reais são assinaladas automaticamente; o ruído de um só mês não.
+- **Cobertura com um denominador derivado.** Os denominadores são calculados retroativamente a partir dos pontos de entrada do HMIS e comparados com o WPP da ONU, o que é mais defensável do que as populações de área de influência.
 
-O mesmo processo corre todos os trimestres, pelo que os países obtêm resultados com um ritmo regular, em vez de esperarem por uma análise pontual.
+<!--
+NOTAS DO APRESENTADOR:
+- O mesmo processo corre todos os trimestres, pelo que os países obtêm resultados com um ritmo regular, em vez de esperarem por uma análise pontual.
+- WPP da ONU = Perspetivas da População Mundial das Nações Unidas (UN World Population Prospects).
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s7 -->
@@ -987,15 +999,19 @@ O mesmo processo corre todos os trimestres, pelo que os países obtêm resultado
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_20 -->
-## O que o processo FASTR acrescenta ao DHIS2
+## O que o FASTR acrescenta ao DHIS2
 
-O DHIS2 guarda os dados; o FASTR transforma-os nas análises que acabou de ver. Três contributos, que correspondem aos três subtemas desta secção:
+O DHIS2 guarda os dados; todos os trimestres, o FASTR transforma-os nas análises que acabou de ver. Três contributos:
 
-- **Volumes ajustados pela qualidade.** Os valores atípicos e as lacunas de reporte são corrigidos antes de qualquer análise, pelo que as tendências, alterações e perturbações que lê refletem a prestação de serviços — e não ruído dos dados.
-- **Deteção de perturbações.** Os volumes de serviços são comparados com o ritmo esperado de cada indicador (tendência de longo prazo + sazonalidade). As quedas e os excedentes reais são assinalados automaticamente; o ruído de um único mês não é.
-- **Cobertura com um denominador derivado.** Os denominadores são calculados retroativamente a partir dos pontos de entrada do HMIS e comparados com as Perspectivas da População Mundial das Nações Unidas, o que dá um valor de cobertura mais defensável do que basear-se apenas nas populações de área de influência.
+- **Volumes ajustados pela qualidade.** Os valores atípicos e as lacunas de reporte são corrigidos antes de qualquer análise, pelo que tendências, alterações e perturbações refletem a prestação de serviços, não ruído dos dados.
+- **Deteção de perturbações.** Os volumes de serviços são comparados com o ritmo esperado de cada indicador (tendência de longo prazo + sazonalidade). As quedas e subidas reais são assinaladas automaticamente; o ruído de um só mês não.
+- **Cobertura com um denominador derivado.** Os denominadores são calculados retroativamente a partir dos pontos de entrada do HMIS e comparados com o WPP da ONU, o que é mais defensável do que as populações de área de influência.
 
-O mesmo processo corre todos os trimestres, pelo que os países obtêm resultados com um ritmo regular, em vez de esperarem por uma análise pontual.
+<!--
+NOTAS DO APRESENTADOR:
+- O mesmo processo corre todos os trimestres, pelo que os países obtêm resultados com um ritmo regular, em vez de esperarem por uma análise pontual.
+- WPP da ONU = Perspetivas da População Mundial das Nações Unidas (UN World Population Prospects).
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_21 -->

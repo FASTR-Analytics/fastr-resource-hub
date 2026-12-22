@@ -10,7 +10,7 @@ slides:
 - file: m5_2_how_completeness_adjustment_works.md
   order: 2.0
   variant: full
-  title: Comment fonctionne l'ajustement de la complétude
+  title: Ajustement de la complétude
 - file: m5_2a_completeness_adjustment_output.md
   order: 2.01
   variant: full
@@ -22,7 +22,7 @@ slides:
 - file: m5_3a_how_outlier_adjustment_works.md
   order: 3.01
   variant: full
-  title: Comment fonctionne l'ajustement des valeurs aberrantes
+  title: Ajustement des valeurs aberrantes
 - file: m5_3b_outlier_adjustment_output.md
   order: 3.02
   variant: full

@@ -8,8 +8,6 @@ paginate: true
 
 ## A few prompts from the FASTR library
 
-A sample of what's waiting inside the FASTR Analytics Platform prompt library â€” one from each category, ready to copy and adjust for your context.
-
 <div class="columns">
 <div>
 
@@ -17,10 +15,10 @@ A sample of what's waiting inside the FASTR Analytics Platform prompt library â€
 *"Show me an overview of the data: what indicators, regions, and time periods are available?"*
 
 **Data quality**
-*"Analyze data completeness across facilities and time periods. Identify facilities with incomplete reporting."*
+*"Analyze data completeness across facilities and time periods."*
 
 **Analysis**
-*"Which regions or indicators should we prioritize for support? Identify areas with declining service delivery or persistent gaps."*
+*"Which regions or indicators should we prioritize for support?"*
 
 </div>
 <div>
@@ -37,4 +35,9 @@ A sample of what's waiting inside the FASTR Analytics Platform prompt library â€
 </div>
 </div>
 
-> Open the library in the AI Assistant panel to see all the categories and pick one that fits what you're working on today.
+<!--
+PRESENTER NOTES:
+- A sample of what's waiting inside the FASTR Analytics Platform prompt library â€” one from each category, ready to copy and adjust for your context.
+- Open the library in the AI Assistant panel to see all the categories and pick one that fits what you're working on today.
+- Full versions in the library: the Data quality prompt continues "Identify facilities with incomplete reporting." The Analysis prompt continues "Identify areas with declining service delivery or persistent gaps."
+-->

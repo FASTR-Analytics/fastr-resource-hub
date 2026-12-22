@@ -9,13 +9,13 @@ paginate: true
 <div class="columns-text-left">
 <div>
 
-L'importation tourne **sur le serveur**. Fermez l'onglet, travaillez ailleurs, déconnectez-vous : elle continue.
+L'importation tourne **sur le serveur** : fermez l'onglet ou déconnectez-vous, elle continue.
 
 - Onglet **En cours** : progression de l'importation
-- Onglet **Historique** : quand elle s'est terminée et combien de paires ont réussi ou échoué
-- Onglet **Registre** (page Données SNIS) : par indicateur, les mois avec données, la dernière importation et les mois en échec, avec une relance pour ceux-là seulement
+- Onglet **Historique** : fin, paires réussies ou en échec
+- Onglet **Registre** (page Données SNIS) : par indicateur, mois avec données, dernière importation, mois en échec à relancer
 
-Une importation garde tout ce qui a réussi ; rien n'est annulé. Quelques échecs signifient en général qu'il n'y a pas de données dans DHIS2 pour ce mois. Beaucoup d'échecs pointent vers le mappage des indicateurs.
+Ce qui a réussi est gardé. Peu d'échecs : souvent pas de données DHIS2 ce mois-là.
 
 </div>
 <div>
@@ -25,4 +25,13 @@ Une importation garde tout ce qui a réussi ; rien n'est annulé. Quelques éche
 </div>
 </div>
 
-**Ensuite :** un administrateur génère un paquet de résultats et l'épingle, pour que les produits utilisent les nouvelles données. Les importations changent l'instance ; les produits lisent des paquets.
+**Ensuite :** un administrateur génère un paquet de résultats et l'épingle, pour que les produits utilisent les nouvelles données.
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Vous pouvez travailler ailleurs pendant l'importation.
+- Historique : quand l'importation s'est terminée et combien de paires ont réussi ou échoué.
+- Une importation garde tout ce qui a réussi ; rien n'est annulé. Beaucoup d'échecs pointent vers le mappage des indicateurs.
+- Le Registre permet de relancer seulement les mois en échec.
+- Les importations changent l'instance ; les produits lisent des paquets.
+-->

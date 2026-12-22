@@ -6,11 +6,17 @@ paginate: true
 
 <!-- _class: dense-table -->
 
-## Medidas de qualidade dos dados - detalhadas
+## Qualidade dos dados em detalhe
 
-| Domínio da qualidade dos dados | O que mede? | Como é avaliada? |
-|---|---|---|
-| **Completude** | Todos os dados esperados estão presentes? | • Completude dos relatórios — os formulários mensais foram enviados por todas as unidades sanitárias esperadas?<br>• Completude dos indicadores — os elementos de dados específicos estão presentes, e não apenas o formulário? |
-| **Pontualidade** | Os dados foram apresentados a tempo? | • Se as unidades apresentaram os seus relatórios antes do prazo estabelecido. |
-| **Consistência** | Os valores reportados são plausíveis? | • Valores atípicos — valores extremos em relação aos outros valores da série<br>• Consistência ao longo do tempo — tendências do mesmo indicador ao longo dos períodos<br>• Consistência entre indicadores relacionados (por exemplo, ANC1 ≥ ANC4)<br>• Concordância com outras fontes de dados<br>• Consistência dos dados populacionais subjacentes |
-| **Exatidão** | Os dados refletem a prestação real de serviços? | • Revisão dos documentos de origem da unidade sanitária e comparação com os valores do HMIS (fator de verificação dos dados). |
+| Domínio: o que mede? | Como é avaliado? |
+|---|---|
+| **Completude:** todos os dados esperados estão presentes? | • Completude dos relatórios: formulário mensal enviado por todas as unidades sanitárias?<br>• Completude dos indicadores: elementos de dados presentes? |
+| **Pontualidade:** os dados foram enviados a tempo? | • Relatórios enviados antes do prazo |
+| **Consistência:** os valores reportados são plausíveis? | • Valores atípicos: valores extremos na série<br>• Consistência ao longo do tempo<br>• Consistência entre indicadores relacionados (p. ex. CPN1 ≥ CPN4)<br>• Concordância com outras fontes<br>• Consistência dos dados populacionais |
+| **Exatidão:** os dados refletem a prestação real de serviços? | • Documentos de origem comparados com os valores do HMIS (fator de verificação dos dados) |
+
+<!--
+NOTAS DO APRESENTADOR:
+- A completude dos indicadores olha para os próprios elementos de dados, não apenas para o envio do formulário.
+- A consistência ao longo do tempo olha para as tendências do mesmo indicador entre períodos.
+-->

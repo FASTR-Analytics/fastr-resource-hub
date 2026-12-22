@@ -547,18 +547,22 @@ We use these estimates to track recent trends and subnational disparities in the
 <!-- SLIDE:m6_6c -->
 ## Two-part analytical process
 
-The coverage estimation module operates in two sequential parts:
+**Part 1: Coverage denominators**
 
-| Part | Components |
-|------|------------|
-| **Part 1: Coverage denominators** | Build candidate denominator chains by combining HMIS volumes with survey coverage at each entry point, then extending them with demographic rates. Compare the ANC1, delivery and Penta1 chains with UN WPP at national level and select the chain whose median ratio to UN WPP is closest to 1.0 (BCG can only be chosen by hand). |
-| **Part 2: Coverage estimates** | Apply the selected chain to all indicators. Project survey values forward into post-survey years using HMIS year-on-year deltas. Generate final coverage estimates at national and subnational levels. |
+- Build candidate chains from HMIS volumes and survey coverage at each entry point, extended with demographic rates
+- Keep the ANC1, delivery or Penta1 chain whose median ratio to UN WPP is closest to 1.0 (BCG only by hand)
+
+**Part 2: Coverage estimates**
+
+- Apply the selected chain to all indicators
+- Project survey values into post-survey years using HMIS year-on-year changes
+- Produce final national and subnational estimates
 
 <!--
 PRESENTER NOTES:
 - Coverage = services / target population - the challenge is knowing target population
 - HMIS typically uses catchment populations which are often inaccurate
-- Our approach: derive denominators from HMIS volumes and survey coverage, then choose one chain by comparing it with UN WPP
+- Our approach: derive denominators from HMIS volumes and survey coverage, then choose one chain by comparing it with UN WPP at national level
 - Part 1 calculates the denominators and chooses the chain, Part 2 generates the estimates
 - This enables tracking trends and subnational disparities in coverage
 -->
@@ -674,25 +678,24 @@ PRESENTER NOTES:
 
 FASTR builds **four candidate denominator chains**, one per HMIS entry point (ANC1, deliveries, BCG, Penta1). For each chain, the platform:
 
-1. **Back-calculates the entry-point population**: HMIS volume ÷ latest survey coverage for that service (e.g. ANC1 volume ÷ ANC1 coverage → pregnancies)
-2. **Extends through the demographic cascade** with country parameters (pregnancy loss, stillbirth, neonatal and post-neonatal mortality) to get the other target populations
+1. **Back-calculates the entry-point population**: HMIS volume ÷ latest survey coverage (e.g. ANC1 volume ÷ ANC1 coverage → pregnancies)
+2. **Extends through the demographic cascade** with country parameters to get the other target populations
 
-It compares the ANC1, delivery and Penta1 chains with **UN World Population Prospects (UN WPP)** at national level, over every year where both exist, and keeps the chain whose median ratio to UN WPP is closest to 1.0. The BCG chain is national-only, so it can only be chosen by hand.
+The ANC1, delivery and Penta1 chains are compared with **UN World Population Prospects (UN WPP)** at national level. The chain whose median ratio to UN WPP is closest to 1.0 is applied to all indicators and levels. BCG can only be chosen by hand.
 
-**One chain, applied uniformly** to all indicators and all geographic levels.
-
-**User override.** In the Coverage estimates module, the setting **Denominator to use for all coverage calculations** (`anc1`, `delivery`, `bcg`, or `penta1`) replaces the automatic choice.
+**User override:** the Coverage estimates setting **Denominator to use for all coverage calculations** replaces the automatic choice.
 
 <!--
 PRESENTER NOTES:
 - The selection logic lives in m005's select_best_chain() function.
+- Cascade parameters: pregnancy loss, stillbirth, neonatal and post-neonatal mortality.
 - UN WPP is the *anchor* used to compare chains; surveys are NOT the selection criterion.
 - Median ratio closest to 1.0 = chain whose calculated population matches UN WPP most closely on average.
-- The ratios pool every year where both the chain and UN WPP values exist, for pregnancies, live births and DPT-eligible infants. BCG is not part of the automatic choice.
+- The ratios pool every year where both the chain and UN WPP values exist, for pregnancies, live births and DPT-eligible infants. BCG is national-only and not part of the automatic choice.
 - The cascade derives the other populations a chain needs: live births, surviving infants, etc.
 - One chain applies to ALL indicators in the analysis — not different chains per indicator.
 - Same chain applies to ALL geographic levels (national, admin2, admin3).
-- Analysts override the automatic choice when programmatic considerations argue for a different chain (DENOMINATOR_CHAIN parameter in m006).
+- Override values: `anc1`, `delivery`, `bcg`, or `penta1`. Analysts override the automatic choice when programmatic considerations argue for a different chain (DENOMINATOR_CHAIN parameter in m006).
 -->
 <!-- /SLIDE -->
 
@@ -742,27 +745,24 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_19 -->
 ## Coverage: configuration parameters
 
-<div style="font-size: 0.8em;">
-
 | Parameter | Description |
 |-----------|-------------|
-| **Count value to use** | Which adjusted count to use |
-| **Level to calculate coverage for** | National, provincial (admin area 2) or district (admin area 3) |
-| **Pregnancy loss rate** | Share of pregnancies lost before delivery |
-| **Twin rate** | Share of deliveries resulting in twins |
-| **Stillbirth rate** | Share of births that are stillbirths |
-| **Neonatal mortality rate** | Deaths in first 28 days per live birth |
-| **Postneonatal mortality rate** | Deaths from 28 days to 1 year per live birth |
-| **Infant mortality rate** | Deaths before age 1 per live birth |
-| **Under 5 mortality rate** | Deaths before age 5 per live birth |
-
-</div>
+| **Count value to use** | Adjusted count to use |
+| **Level to calculate coverage for** | National, provincial or district |
+| **Pregnancy loss rate** | Pregnancies lost before delivery |
+| **Twin rate** | Deliveries resulting in twins |
+| **Stillbirth rate** | Births that are stillbirths |
+| **Neonatal mortality rate** | Deaths in first 28 days |
+| **Postneonatal mortality rate** | Deaths from 28 days to 1 year |
+| **Infant mortality rate** | Deaths before age 1 |
+| **Under 5 mortality rate** | Deaths before age 5 |
 
 <!--
 PRESENTER NOTES:
 - Configuration parameters control denominator calculations
 - Count variable: which adjusted data to use for the coverage calculation (default: adjusted for outliers)
-- Analysis levels: national, provincial, district - choose based on data quality
+- Analysis levels: national, provincial (admin area 2), district (admin area 3) - choose based on data quality
+- Rates are shares: of pregnancies (loss), of deliveries (twins), of births (stillbirths); mortality rates are per live birth
 - Demographic rates: defaults provided (e.g. neonatal 0.03, post-neonatal 0.02, infant 0.05, under-5 0.07) but should use country-specific values
 - Sources for country-specific rates: DHS reports, UN IGME estimates, national vital statistics
 - Mortality rates affect denominator calculations significantly
@@ -844,15 +844,22 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_s3f -->
 ## Four entry points and one yardstick
 
-FASTR builds the denominator from the data it does have. Four chains anchor on a routine HMIS service whose coverage is known from surveys; UN demographic projections serve as the yardstick.
+Four chains anchor on a routine HMIS service whose coverage is known from surveys; UN demographic projections are the yardstick.
 
 - **ANC1** → back-calculates pregnancies
 - **Institutional delivery** → back-calculates live births
 - **BCG immunization** → back-calculates live births *(national only, chosen by hand only)*
 - **Penta1 immunization** → back-calculates DPT-eligible infants
-- **UN World Population Prospects** → national projections of births and infants, used to compare the chains *(never chosen as the denominator)*
+- **UN World Population Prospects** → national projections used to compare the chains *(never the denominator)*
 
-Each chain produces a complete denominator cascade for every other indicator. FASTR compares the ANC1, delivery and Penta1 chains with UN WPP and keeps the closest — see the next slides.
+FASTR keeps the ANC1, delivery or Penta1 chain closest to UN WPP (next slides).
+
+<!--
+PRESENTER NOTES:
+- FASTR builds the denominator from the data it does have.
+- UN WPP gives national projections of births and infants; it is used to compare the chains and is never chosen as the denominator.
+- Each chain produces a complete denominator cascade for every other indicator.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3ga -->
@@ -955,13 +962,16 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_s6 -->
 ## What the FASTR pipeline adds on top of DHIS2
 
-DHIS2 holds the data; FASTR turns it into the analyses you've just seen. Three additions:
+DHIS2 holds the data; every quarter, FASTR turns it into the analyses you've just seen. Three additions:
 
-- **Quality-adjusted volumes.** Outliers and reporting gaps are corrected before any analysis runs, so the trends, changes, and disruptions you read reflect service delivery — not data noise.
+- **Quality-adjusted volumes.** Outliers and reporting gaps are corrected before any analysis runs, so the trends, changes, and disruptions you read reflect service delivery, not data noise.
 - **Disruption detection.** Service volumes are compared against the expected rhythm of each indicator (long-term trend + seasonality). Real drops and surpluses are flagged automatically; one-month noise is not.
 - **Coverage with a derived denominator.** Denominators are back-calculated from HMIS entry points and benchmarked against UN World Population Prospects, which is more defensible than catchment populations alone.
 
-The same pipeline runs every quarter, so countries get findings on a routine rhythm rather than waiting for a one-off analysis.
+<!--
+PRESENTER NOTES:
+- The same pipeline runs every quarter, so countries get findings on a routine rhythm rather than waiting for a one-off analysis.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s7 -->
@@ -986,13 +996,16 @@ The same pipeline runs every quarter, so countries get findings on a routine rhy
 <!-- SLIDE:m6_20 -->
 ## What the FASTR pipeline adds on top of DHIS2
 
-DHIS2 holds the data; FASTR turns it into the analyses you've just seen. Three additions:
+DHIS2 holds the data; every quarter, FASTR turns it into the analyses you've just seen. Three additions:
 
-- **Quality-adjusted volumes.** Outliers and reporting gaps are corrected before any analysis runs, so the trends, changes, and disruptions you read reflect service delivery — not data noise.
+- **Quality-adjusted volumes.** Outliers and reporting gaps are corrected before any analysis runs, so the trends, changes, and disruptions you read reflect service delivery, not data noise.
 - **Disruption detection.** Service volumes are compared against the expected rhythm of each indicator (long-term trend + seasonality). Real drops and surpluses are flagged automatically; one-month noise is not.
 - **Coverage with a derived denominator.** Denominators are back-calculated from HMIS entry points and benchmarked against UN World Population Prospects, which is more defensible than catchment populations alone.
 
-The same pipeline runs every quarter, so countries get findings on a routine rhythm rather than waiting for a one-off analysis.
+<!--
+PRESENTER NOTES:
+- The same pipeline runs every quarter, so countries get findings on a routine rhythm rather than waiting for a one-off analysis.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_21 -->

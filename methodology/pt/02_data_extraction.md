@@ -207,28 +207,28 @@ Se sim, quais são as principais razões?
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_1 -->
-## Porque é que extrairia dados do DHIS2? Porque não fazer a análise no próprio DHIS2?
+## Porquê extrair os dados do DHIS2?
 
 **Ajuste da qualidade dos dados**
 
-A abordagem FASTR centra-se nos ajustamentos da qualidade dos dados para expandir as análises que os países podem fazer com os dados do DHIS2 e para gerar estimativas mais robustas.
+O FASTR ajusta a qualidade dos dados para alargar as análises possíveis com os dados do DHIS2 e produzir estimativas mais robustas.
 
 **Complexidade da análise**
 
-A abordagem FASTR utiliza métodos estatísticos mais avançados, como modelos estatísticos dos volumes esperados, que não estão disponíveis no DHIS2. Enquanto o DHIS2 pode traçar tendências ao longo do tempo utilizando dados em bruto, o FASTR pode ir mais longe, identificando aumentos ou diminuições significativas no volume de serviços, ajustando para questões de qualidade dos dados, contabilizando variações sazonais esperadas e comparando períodos-chave, como antes e depois de uma reforma.
+O FASTR utiliza métodos estatísticos que não existem no DHIS2, como modelos dos volumes esperados. Enquanto o DHIS2 pode traçar tendências ao longo do tempo utilizando dados em bruto, o FASTR pode ir mais longe, identificando aumentos ou diminuições significativas no volume de serviços, ajustando para questões de qualidade dos dados, contabilizando variações sazonais esperadas e comparando períodos-chave, como antes e depois de uma reforma.
 
-A escolha entre o DHIS2 e a abordagem FASTR deve ser orientada pelo objetivo específico da sua análise. Selecione a ferramenta que melhor se adapta às suas necessidades analíticas!
+Escolha o DHIS2 ou a abordagem FASTR consoante o objetivo da análise.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_1a -->
-## Extrair contagens, não percentagens
+## Contagens, não percentagens
 
 <div class="columns">
 <div>
 
 | Extrair | **Não** extrair |
 |------------|--------------------|
-| Visitas ANC1 por unidade sanitária por mês | Taxa de cobertura ANC1 (%) |
+| Visitas CPN1 por unidade sanitária por mês | Taxa de cobertura CPN1 (%) |
 | Doses de Penta1 administradas | Proporção de cobertura de vacinação |
 | Partos nas unidades sanitárias | Indicadores de cobertura pré-calculados |
 
@@ -237,10 +237,10 @@ A escolha entre o DHIS2 e a abordagem FASTR deve ser orientada pelo objetivo esp
 
 **Porquê contagens?**
 
-- Não é possível detetar valores atípicos numa percentagem: limita-se a 100 e esconde o volume.
-- As percentagens não se somam entre unidades sanitárias de dimensões diferentes para um total regional.
-- A plataforma calcula a cobertura a partir das contagens e dos denominadores populacionais (módulos **Denominadores de cobertura** e **Estimativas de cobertura**).
-- Os ajustes de valores atípicos e de completude (módulos **Avaliação** e **Ajustes da qualidade dos dados**) precisam de contagens em bruto.
+- Uma percentagem limita-se a 100 e esconde o volume e os valores atípicos.
+- Percentagens de unidades sanitárias de tamanhos diferentes não se somam num total regional.
+- A plataforma calcula a cobertura com as contagens e os denominadores (módulos **Denominadores de cobertura** e **Estimativas de cobertura**).
+- Os módulos **Avaliação** e **Ajustes da qualidade dos dados** precisam de contagens em bruto.
 
 </div>
 </div>
@@ -252,7 +252,8 @@ NOTAS DO APRESENTADOR:
 - Erro comum: extrair "elementos de dados" do DHIS2 que já armazenam a % de cobertura.
 - Extrair sempre o numerador (número de serviços); a plataforma trata do resto.
 - Se o indicador do DHIS2 disser "taxa", "%" ou "proporção", é o campo errado.
-- Exemplo concreto para ancorar a regra: Visitas ANC1 (contagem) vs taxa de cobertura ANC1 (%).
+- Os ajustes de valores atípicos e de completude só funcionam com contagens em bruto.
+- Exemplo concreto para ancorar a regra: visitas CPN1 (contagem) vs taxa de cobertura CPN1 (%).
 -->
 <!-- /SLIDE -->
 
@@ -323,21 +324,19 @@ A **plataforma de análise FASTR** pode importar dados diretamente do DHIS2. É 
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_2b -->
-## Descarregador de dados DHIS2
+## DHIS2 Data Downloader
 
 O Data Downloader é uma aplicação de ambiente de trabalho para extrair dados do DHIS2.
 
 **Principais caraterísticas:**
 - Ligação a qualquer instância DHIS2
 - Navegar e selecionar elementos de dados e indicadores
-- Descarregar dados a nível de estabelecimento em formato CSV
+- Descarregar dados por unidade sanitária em formato CSV
 - Manter o histórico de descargas
 
-**Descarregar do GitHub:**
+**Descarregar do GitHub:** https://github.com/worldbank/DHIS2-Downloader/releases/
 
-https://github.com/worldbank/DHIS2-Downloader/releases/
-
-![demo h:35](../resources/icons/demo.svg) *Facilitador irá demonstrar o Data Downloader*
+![demo h:35](../resources/icons/demo.svg) *O facilitador fará uma demonstração do Data Downloader*
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_2c -->

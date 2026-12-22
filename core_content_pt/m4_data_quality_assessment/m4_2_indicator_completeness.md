@@ -8,18 +8,16 @@ paginate: true
 
 <div style="font-size: 0.8em;">
 
-**O que mede:** A medida em que os estabelecimentos comunicam dados sobre indicadores principais selecionados
+**O que mede:** Em que medida as unidades sanitárias notificam os indicadores principais selecionados
 
-**Por que é importante:**
-- Uma maior completude melhora a fiabilidade dos dados
-- A estabilidade ao longo do tempo reforça a análise de tendências
+**Porque é importante:** Uma maior completude torna os dados mais fiáveis; a estabilidade ao longo do tempo reforça a análise de tendências.
 
-**Distinção-chave:** Completude do indicador ≠ Completude do relatório. Esta métrica examina elementos de dados específicos, e não apenas se o formulário mensal foi enviado.
+**Distinção-chave:** Completude do indicador ≠ completude da notificação. Examina elementos de dados específicos, não apenas o envio do formulário mensal.
 
-**Para a análise FASTR, a completude é definida como:** A percentagem de estabelecimentos que apresentam relatórios todos os meses em relação ao número total de estabelecimentos que se espera que apresentem relatórios.
-- Considera-se que um estabelecimento está a "comunicar" se houver um valor não omisso registado para o indicador e o mês
-- Espera-se que um estabelecimento comunique se tiver comunicado qualquer volume para esse indicador pelo menos uma vez no período analisado
-- As unidades sanitárias que não comunicam durante seis ou mais meses consecutivos no início ou no fim do seu período de comunicação são classificadas como **inactivas** e não como incompletas. Isto evita penalizar as unidades sanitárias que ainda não começaram a comunicar ou que cessaram permanentemente as suas actividades
+**Definição FASTR:** Percentagem de unidades sanitárias que notificam em cada mês, entre as que deveriam notificar.
+- Uma unidade "notifica" se tiver um valor não em falta para o indicador e o mês
+- Uma unidade deveria notificar se tiver notificado algum volume desse indicador pelo menos uma vez no período analisado
+- As unidades sem notificação durante seis ou mais meses seguidos no início ou no fim do período são **inativas**, não incompletas, para não penalizar as que ainda não começaram ou que fecharam
 
 </div>
 

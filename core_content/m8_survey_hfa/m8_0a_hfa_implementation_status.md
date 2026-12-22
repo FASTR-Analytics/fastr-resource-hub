@@ -32,7 +32,7 @@ Bangladesh, Guinea, Madagascar, Mali, Nigeria, Senegal, Sierra Leone, Somalia, T
 
 <div>
 
-### Institutionalised
+### Institutionalized
 *1 country*
 
 Burkina Faso

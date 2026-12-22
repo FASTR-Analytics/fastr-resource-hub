@@ -8,14 +8,18 @@ paginate: true
 
 <div style="font-size: 0.8em;">
 
-**Continuação da seleção de indicadores, medidas e limiares**
+**Seleção de indicadores, medidas e limiares (continuação)**
 
-O objetivo da avaliação da qualidade dos dados orienta a seleção de indicadores, medidas e limiares.
-
-- A AQD do DHIS2 avalia quatro medidas de consistência interna: presença de valores atípicos, consistência ao longo do tempo, consistência entre indicadores relacionados e consistência entre os dados comunicados e os registos originais (esta métrica requer uma avaliação do local/recolha de dados). O FASTR centra-se em duas destas medidas: presença de valores anómalos e consistência entre indicadores relacionados, uma vez que são importantes para a análise e podem ser efectuadas de forma rotineira e remota, sem visitas às unidades de saúde.
-
-- O FASTR e o DHIS2 AQD utilizam métodos diferentes de deteção de valores atípicos (MAD vs. desvios-padrão); o FASTR centra-se na identificação de valores atípicos MUITO grandes que têm uma influência indevida na análise e para os quais serão feitos ajustamentos; o DHIS2 AQD centra-se na identificação de valores atípicos que devem ser acompanhados ao nível da unidade de saúde, sem impacto negativo significativo mesmo que alguns valores corretos sejam assinalados como potenciais valores atípicos, uma vez que estes serão investigados mais aprofundadamente.
-
-- A AQD do DHIS2 pode avaliar a concordância com fontes de dados externas, tais como inquéritos periódicos à população e a consistência dos dados da população que servem de denominador para a análise da cobertura. O FASTR não inclui isto na avaliação da qualidade dos dados, mas incorpora-o na nossa análise de cobertura.
+- **Consistência interna:** a AQD do DHIS2 tem quatro medidas: valores atípicos, consistência ao longo do tempo, consistência entre indicadores relacionados e concordância com os registos (visita ao local). O FASTR usa os valores atípicos e os indicadores relacionados, verificáveis à distância.
+- **Valores atípicos:** o FASTR usa MAD, o DHIS2 desvios-padrão. O FASTR procura valores MUITO atípicos para ajustar; o DHIS2 assinala valores a acompanhar na unidade sanitária.
+- **Inquéritos e população:** a AQD do DHIS2 pode verificá-los; o FASTR usa-os na análise de cobertura.
 
 </div>
+
+<!--
+NOTAS DO APRESENTADOR:
+- O objetivo da avaliação da qualidade dos dados orienta a seleção de indicadores, medidas e limiares.
+- O FASTR usa os valores atípicos e a consistência entre indicadores relacionados porque são importantes para a análise e podem ser feitos de forma rotineira e remota, sem visitas às unidades sanitárias.
+- O FASTR procura valores atípicos MUITO grandes, com influência indevida na análise, que serão ajustados. A AQD do DHIS2 assinala valores a acompanhar na unidade sanitária: alguns valores corretos assinalados por engano não causam problema, pois serão investigados.
+- A AQD do DHIS2 pode avaliar a concordância com inquéritos populacionais periódicos e a consistência dos dados populacionais usados como denominadores. O FASTR trata disto na análise de cobertura e não na avaliação da qualidade dos dados.
+-->

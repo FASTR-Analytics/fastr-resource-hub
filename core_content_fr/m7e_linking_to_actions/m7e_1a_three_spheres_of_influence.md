@@ -6,19 +6,17 @@ paginate: true
 
 ## Les trois sphères d'influence
 
-Le cadre des trois sphères montre les actions que vous pouvez tirer de vos données.
-
 <div class="columns">
 <div>
 
 **Sphère de contrôle :** ce que vous décidez vous-même.
-*Recherche des perdus de vue, revue des registres, coordination des activités avancées.*
+*Recherche des perdus de vue, revue des registres, activités avancées.*
 
-**Sphère d'influence :** ce que vous ne décidez pas seul, mais sur quoi vous pouvez agir.
-*Mobiliser les partenaires, obtenir la logistique, plaider pour des changements de politique.*
+**Sphère d'influence :** ce sur quoi vous pouvez agir sans décider seul.
+*Mobiliser les partenaires, obtenir la logistique, plaider pour des politiques.*
 
 **Sphère de préoccupation :** ce qui échappe à votre contrôle.
-*Politique nationale, financement extérieur, évolution de la population. À noter comme contexte.*
+*Politique nationale, financement extérieur, démographie. À noter comme contexte.*
 
 </div>
 <div>
@@ -29,3 +27,8 @@ Le cadre des trois sphères montre les actions que vous pouvez tirer de vos donn
 </div>
 
 *Bâtissez vos plans d'action sur ce que vous contrôlez, puis sur ce que vous pouvez influencer.*
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Le cadre des trois sphères montre les actions que vous pouvez tirer de vos données.
+-->

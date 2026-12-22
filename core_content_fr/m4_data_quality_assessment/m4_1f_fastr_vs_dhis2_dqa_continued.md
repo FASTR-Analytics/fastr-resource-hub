@@ -10,10 +10,14 @@ paginate: true
 
 **Sélection des indicateurs, mesures et seuils (suite)**
 
-L'objectif de l'évaluation de la qualité des données guide la sélection des indicateurs, mesures et seuils.
+- **Cohérence interne :** l'AQD de DHIS2 a quatre mesures : valeurs aberrantes, cohérence dans le temps, cohérence entre indicateurs liés, et concordance avec les registres (visite sur site). FASTR retient les valeurs aberrantes et les indicateurs liés, vérifiables à distance.
+- **Valeurs aberrantes :** FASTR utilise les MAD, DHIS2 les écarts-types. FASTR cherche les valeurs TRÈS aberrantes à ajuster ; DHIS2 signale des valeurs à suivre dans la formation sanitaire.
+- **Enquêtes et population :** l'AQD de DHIS2 peut les vérifier ; FASTR les utilise dans l'analyse de couverture.
 
-- L'AQD de DHIS2 évalue quatre mesures de cohérence interne : présence de valeurs aberrantes, cohérence dans le temps, cohérence entre indicateurs connexes, et cohérence entre les données déclarées et les registres originaux (cette métrique nécessite une évaluation sur site / collecte de données). FASTR se concentre sur deux de ces mesures : présence de valeurs aberrantes et cohérence entre indicateurs connexes car celles-ci sont importantes pour l'analyse et peuvent être effectuées de manière routinière et à distance sans visites aux établissements de santé.
-
-- FASTR et l'AQD de DHIS2 utilisent différentes méthodes de détection des valeurs aberrantes (MAD vs écarts-types) ; FASTR se concentre sur l'identification des valeurs aberrantes TRÈS importantes qui ont une influence indue sur l'analyse et pour lesquelles des ajustements seront effectués ; l'AQD de DHIS2 se concentre sur l'identification des valeurs aberrantes qui doivent faire l'objet d'un suivi au niveau de l'établissement, sans impact négatif significatif même si quelques valeurs correctes sont signalées comme valeurs aberrantes potentielles, car celles-ci feront l'objet d'une enquête approfondie.
-
-- L'AQD de DHIS2 peut évaluer l'accord avec des sources de données externes telles que les enquêtes périodiques en population et la cohérence des données de population qui servent de dénominateur pour l'analyse de couverture. FASTR n'inclut pas cela dans l'évaluation de la qualité des données mais l'intègre plutôt dans notre analyse de couverture.
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- L'objectif de l'évaluation de la qualité des données guide la sélection des indicateurs, mesures et seuils.
+- FASTR retient les valeurs aberrantes et la cohérence entre indicateurs liés car elles comptent pour l'analyse et se font en routine et à distance, sans visite des formations sanitaires.
+- FASTR cherche les valeurs aberrantes TRÈS importantes, qui pèsent trop sur l'analyse et seront ajustées. L'AQD de DHIS2 signale des valeurs à suivre dans la formation sanitaire : quelques valeurs correctes signalées par erreur ne posent pas problème, car elles seront vérifiées.
+- L'AQD de DHIS2 peut évaluer la concordance avec les enquêtes périodiques en population et la cohérence des données de population qui servent de dénominateur. FASTR traite ces points dans l'analyse de couverture plutôt que dans l'évaluation de la qualité des données.
+-->

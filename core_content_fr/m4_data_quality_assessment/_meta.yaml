@@ -10,7 +10,7 @@ slides:
 - file: m4_1a_measures_data_quality_detailed.md
   order: 1.01
   variant: full
-  title: Mesures de la qualité des données — détaillé
+  title: La qualité des données en détail
 - file: m4_1b_approach_to_dqa.md
   order: 1.02
   variant: full
@@ -58,7 +58,7 @@ slides:
 - file: m4_4b_internal_consistency.md
   order: 4.02
   variant: full
-  title: Pourquoi évaluer la cohérence au niveau du district ?
+  title: Pourquoi vérifier au niveau du district ?
 - file: m4_4c_internal_consistency_output.md
   order: 4.03
   variant: full

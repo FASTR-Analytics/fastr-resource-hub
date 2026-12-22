@@ -5,17 +5,22 @@ paginate: true
 ---
 
 <!-- _class: compact -->
-## Contenu adaptatif de l'enquête axé sur la SRMNIA-N
+## Contenu adaptatif, axé sur la SRMNIA-N
 
-Le questionnaire standard est administré au fil de quatre contacts trimestriels avec le panel : trois modules sont posés chaque trimestre, les sept autres une fois par an.
+Quatre contacts trimestriels : trois modules chaque trimestre, les sept autres une fois par an.
+
+- **Chaque vague :** chocs et résilience, intrants médicaux, infrastructures (questions clés ; module complet en vague 3)
+- **Caractéristiques de l'établissement :** vague 1 ; ensuite, remplaçants seulement
 
 | Vague 1 | Vague 2 | Vague 3 | Vague 4 |
 |-----------|-----------|-----------|-----------|
-| Caractéristiques de l'établissement | Caractéristiques de l'établissement* | Caractéristiques de l'établissement* | Caractéristiques de l'établissement* |
-| Chocs et résilience | Chocs et résilience | Chocs et résilience | Chocs et résilience |
-| Intrants médicaux | Intrants médicaux | Intrants médicaux | Intrants médicaux |
-| Infrastructures (questions clés sur les interruptions) | Infrastructures (questions clés sur les interruptions) | Infrastructures (module complet) | Infrastructures (questions clés sur les interruptions) |
 | Disponibilité des services | Financement | Processus d'amélioration de la qualité | Personnel et effectifs |
 | | Engagement communautaire | | Leadership et coordination |
 
-\* Posé uniquement aux établissements entrés dans le panel en remplacement. Des questions propres au contexte local sont ajoutées lors de l'adaptation.
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Le questionnaire standard est administré au fil de quatre contacts trimestriels avec le panel.
+- Infrastructures : les vagues 1, 2 et 4 posent les questions clés sur les interruptions ; la vague 3 pose le module complet.
+- Après la vague 1, les caractéristiques de l'établissement ne sont posées qu'aux établissements entrés dans le panel en remplacement.
+- Des questions propres au contexte local sont ajoutées lors de l'adaptation.
+-->

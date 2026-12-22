@@ -10,36 +10,34 @@ paginate: true
 
 ## Duas maneiras de pedir ajuda
 
-A IA é óptima em dois trabalhos diferentes. Um é mais fiável do que o outro - e saber o que está a pedir faz uma grande diferença.
+A IA é boa em dois trabalhos diferentes, e um é mais fiável do que o outro.
 
 <div class="columns">
 <div>
 
 ### "Ajude-me a melhorar o que escrevi"
 
-Você dá o seu texto à IA. A IA torna o texto mais rigoroso, corrige erros de digitação, ajusta o tom para o seu público.
+Dá o seu texto à IA. Ela aperta a redação, corrige gralhas e ajusta o tom ao público.
 
-**Os factos vêm de si** - para que a resposta se mantenha baseada no que já sabe.
+**Os factos vêm de si**: a resposta mantém-se ancorada no que já sabe.
 
-Ideal para: polir um rascunho, encurtar um texto para uma página, simplificar para um público mais vasto.
+Ideal para: polir um rascunho, encurtar para uma página, simplificar para um público mais vasto.
 
 </div>
 <div>
 
 ### "Ajude-me a redigir algo novo"
 
-Você dá um tema à IA. Ela produz uma primeira versão - um esboço, um parágrafo, um ponto de partida.
+Dá um tema à IA. Ela produz uma primeira versão: um esboço, um parágrafo, um ponto de partida.
 
-**A IA está a preencher os detalhes** - por isso, uma leitura atenta no final faz parte do trabalho.
+**A IA preenche os detalhes**: uma leitura atenta no fim faz parte do trabalho.
 
-Ideal para: brainstorming, estruturação de um esboço, desbloqueio de uma página em branco.
+Ideal para: gerar ideias, estruturar um esboço, desbloquear uma página em branco.
 
 </div>
 </div>
-
-**A mesma ideia, pontos de partida diferentes.** Se a IA começar a partir do seu rascunho, menos para verificar. Se começar a partir de uma página em branco, há mais para verificar.
 
 <!--
 NOTAS DO APRESENTADOR:
-Reformular: não se trata de "baixo risco vs alto risco", mas sim de "dois trabalhos úteis, que requerem uma atenção ligeiramente diferente no final". Ajudar os participantes a criar o hábito de reconhecer o que estão a fazer - a maior parte do trabalho real mistura ambos.
+Reformular: não é "baixo risco vs. alto risco", são "dois trabalhos úteis, com uma atenção ligeiramente diferente no fim". Ajude os participantes a reconhecer qual dos dois estão a fazer; a maior parte do trabalho real mistura ambos.
 -->

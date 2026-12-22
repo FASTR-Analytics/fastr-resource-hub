@@ -325,44 +325,51 @@ Les données SNIS de routine mesurent le *volume* des services fournis, mais n'e
 
 <!-- SLIDE:m8_1a -->
 <!-- _class: compact -->
-## Conception de l'enquête auprès des établissements de santé
-
-Analyse de la performance et de la capacité opérationnelle des établissements de soins de santé primaires ; permet le suivi dans le temps.
+## Conception de l'enquête FOSA
 
 | Composante | Détails |
 |-----------|---------|
 | **Mode et durée** | Enquête téléphonique de 30 à 45 min |
 | **Fréquence** | Collecte sur 4 contacts trimestriels par an |
-| **Cible** | Panel représentatif de 350 formations sanitaires de soins primaires, renouvelé en partie chaque année |
+| **Cible** | Panel représentatif de 350 FOSA de soins primaires, renouvelé en partie chaque année |
 | **Échantillonnage** | Représentativité au niveau national |
-| **Mise en œuvre** | Gouvernement, partenaire académique/technique ou cabinet d'enquête selon le contexte et la source de financement |
-| **Adaptation rapide** | Revue trimestrielle des sujets prioritaires et des questions émergentes sur les systèmes de santé pour adapter le questionnaire d'une vague à l'autre |
+| **Mise en œuvre** | Gouvernement, partenaire académique/technique ou cabinet d'enquête, selon le contexte et le financement |
+| **Adaptation rapide** | Une revue trimestrielle des sujets prioritaires et des questions émergentes adapte chaque vague |
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- L'enquête analyse la performance et la capacité opérationnelle des établissements de soins de santé primaires, et permet le suivi dans le temps.
+- Adaptation rapide : la revue trimestrielle porte sur les sujets prioritaires et les questions émergentes sur les systèmes de santé.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1b -->
 <!-- _class: compact -->
-## Contenu adaptatif de l'enquête axé sur la SRMNIA-N
+## Contenu adaptatif, axé sur la SRMNIA-N
 
-Le questionnaire standard est administré au fil de quatre contacts trimestriels avec le panel : trois modules sont posés chaque trimestre, les sept autres une fois par an.
+Quatre contacts trimestriels : trois modules chaque trimestre, les sept autres une fois par an.
+
+- **Chaque vague :** chocs et résilience, intrants médicaux, infrastructures (questions clés ; module complet en vague 3)
+- **Caractéristiques de l'établissement :** vague 1 ; ensuite, remplaçants seulement
 
 | Vague 1 | Vague 2 | Vague 3 | Vague 4 |
 |-----------|-----------|-----------|-----------|
-| Caractéristiques de l'établissement | Caractéristiques de l'établissement* | Caractéristiques de l'établissement* | Caractéristiques de l'établissement* |
-| Chocs et résilience | Chocs et résilience | Chocs et résilience | Chocs et résilience |
-| Intrants médicaux | Intrants médicaux | Intrants médicaux | Intrants médicaux |
-| Infrastructures (questions clés sur les interruptions) | Infrastructures (questions clés sur les interruptions) | Infrastructures (module complet) | Infrastructures (questions clés sur les interruptions) |
 | Disponibilité des services | Financement | Processus d'amélioration de la qualité | Personnel et effectifs |
 | | Engagement communautaire | | Leadership et coordination |
 
-\* Posé uniquement aux établissements entrés dans le panel en remplacement. Des questions propres au contexte local sont ajoutées lors de l'adaptation.
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Le questionnaire standard est administré au fil de quatre contacts trimestriels avec le panel.
+- Infrastructures : les vagues 1, 2 et 4 posent les questions clés sur les interruptions ; la vague 3 pose le module complet.
+- Après la vague 1, les caractéristiques de l'établissement ne sont posées qu'aux établissements entrés dans le panel en remplacement.
+- Des questions propres au contexte local sont ajoutées lors de l'adaptation.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1c -->
 <!-- _class: two-panel compact -->
 
 ## Structure de l'enquête — 10 modules
-
-Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outils HHFA, SARA, SPA et SDI d'évaluation des formations sanitaires. Le résultat est un instrument modulaire que les pays adaptent à leur contexte.
 
 <div class="panel-layout">
 
@@ -372,7 +379,7 @@ Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outi
 
 - Chocs et résilience *(chaque trimestre)*
 - Intrants médicaux *(chaque trimestre)*
-- Infrastructures *(interruptions clés chaque trimestre ; module complet une fois par an)*
+- Infrastructures *(interruptions clés chaque trimestre ; complet une fois par an)*
 - Caractéristiques de l'établissement
 - Disponibilité des services
 - Financement
@@ -389,19 +396,24 @@ Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outi
 
 ### Ce que l'outil apporte
 
-- Aperçu actualisé des performances des soins de santé primaires
-- Capacité opérationnelle des formations sanitaires de soins primaires
-- Lacunes principales dans la prestation des services
-- Effet des chocs externes ou des réformes sur les services
-- Plus fréquent et plus utile aux décideurs que les enquêtes classiques en formation sanitaire
-
-*Modules optionnels disponibles : préparation et réponse aux urgences, vaccination (avec Gavi), capacité opérationnelle CPN, capacité opérationnelle accouchements/SONU.*
-
-</div>
+- Aperçu actualisé des soins primaires
+- Capacité opérationnelle des FOSA
+- Principales lacunes des services
+- Effet des chocs ou réformes sur les services
+- Plus fréquent et utile aux décideurs que les enquêtes classiques
+- **100 % adaptable** : les pays ajoutent, retirent ou déplacent des modules
 
 </div>
 
-> L'instrument est **100 % adaptable** par les pays — les modules peuvent être ajoutés, retirés ou programmés à d'autres trimestres selon les priorités locales.
+</div>
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Ce que l'outil apporte : aperçu actualisé des performances des soins de santé primaires ; capacité opérationnelle des formations sanitaires de soins primaires ; lacunes principales dans la prestation des services.
+- Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outils HHFA, SARA, SPA et SDI d'évaluation des formations sanitaires. Le résultat est un instrument modulaire que les pays adaptent à leur contexte.
+- Modules optionnels disponibles : préparation et réponse aux urgences, vaccination (avec Gavi), capacité opérationnelle CPN, capacité opérationnelle accouchements/SONU.
+- Les modules peuvent être ajoutés, retirés ou programmés à d'autres trimestres selon les priorités locales.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_2 -->
@@ -419,43 +431,49 @@ La plupart des questions donnent de bons résultats par téléphone. Quelques qu
 <!-- SLIDE:m8_3 -->
 <!-- _class: two-panel -->
 
-## Pourquoi intégrer SNIS et enquêtes FOSA ?
+## Pourquoi croiser SNIS et enquêtes FOSA ?
 
-Aucune des deux sources ne répond seule à la question. Le SNIS dit quels services ont été fournis. Les enquêtes FOSA disent quels services *pouvaient* l'être. Lus ensemble, ils expliquent pourquoi un chiffre a bougé et où agir.
+Le SNIS montre les services fournis ; l'enquête FOSA, ceux qui *pouvaient* l'être. Ensemble, ils expliquent pourquoi un chiffre a bougé.
 
 <div class="panel-layout">
 
 <div>
 
 ### SNIS — DHIS2
-*Données de routine, mensuelles*
+*Routine, mensuel*
 
 - Mesure le **volume** : visites, doses, accouchements
-- Détecte les changements de prestation à mesure qu'ils surviennent
-- N'explique **pas** pourquoi un changement s'est produit
+- Détecte les changements dès qu'ils surviennent
+- N'explique **pas** pourquoi ils se produisent
 
 </div>
 
 <div>
 
-### Enquête FOSA — enquête téléphonique
+### Enquête FOSA — par téléphone
 *Trimestrielle*
 
 - Mesure la **capacité opérationnelle** : personnel, intrants, infrastructures
-- Détecte les manques côté offre, établissement par établissement
-- Ne mesure **pas** si le manque a affecté la prestation
+- Repère les manques, FOSA par FOSA
+- Ne dit **pas** s'ils ont affecté les services
 
 </div>
 
 </div>
 
-> **Exemple concret.** Dans une région, les CPN1 baissent de 20 % (SNIS) et 60 % des formations sanitaires signalent des ruptures d'intrants de CPN (enquête FOSA) : la baisse est liée à l'offre. Aucun des deux chiffres ne permet à lui seul cette conclusion.
+> **Exemple.** CPN1 en baisse de 20 % dans une région (SNIS), 60 % de ses FOSA sans intrants CPN (FOSA) ⇒ baisse liée à l'offre.
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Aucune des deux sources ne répond seule à la question. Lus ensemble, le SNIS et les enquêtes FOSA expliquent pourquoi un chiffre a bougé et où agir.
+- Dans l'exemple, aucun des deux chiffres ne permet à lui seul de conclure que la baisse est liée à l'offre.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_3a -->
 ## Un exemple de triangulation — mortalité maternelle institutionnelle
 
-Pour répondre à *« la mortalité maternelle est-elle susceptible de s'améliorer ? »*, les données du SNIS et des enquêtes FOSA doivent être triangulées avec d'autres sources. Aucune source seule ne suffit.
+Pour savoir *« la mortalité maternelle va-t-elle s'améliorer ? »*, il faut trianguler SNIS et enquêtes FOSA avec d'autres sources.
 
 <div class="columns">
 
@@ -479,7 +497,12 @@ Pour répondre à *« la mortalité maternelle est-elle susceptible de s'amélio
 
 </div>
 
-> On ne peut pas agir pour réduire la mortalité maternelle sans comprendre ce qui se passe au sein des formations sanitaires elles-mêmes.
+> On ne peut pas réduire la mortalité maternelle sans comprendre ce qui se passe dans les formations sanitaires.
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Aucune source seule ne suffit.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_3b -->
@@ -499,17 +522,22 @@ Le SNIS de routine répond déjà à deux questions essentielles : *la couvertur
 <!-- SLIDE:m8_3c -->
 <!-- _class: dense-table -->
 
-## La chaîne complète des résultats avec les enquêtes FOSA
-
-L'ajout des données d'enquêtes FOSA boucle la chaîne — on peut désormais expliquer *pourquoi* la prestation de services a évolué.
+## La chaîne de résultats avec les enquêtes FOSA
 
 | | INTRANT | PRODUIT | RÉSULTAT | IMPACT |
 |---|-------|--------|----------|--------|
 | **Indicateur** | **Capacité opérationnelle SONU** | **Nombre d'accouchements en établissement** | **Couverture des accouchements institutionnels** | **Mortalité maternelle institutionnelle** |
-| **Ce qui est mesuré** | Médicaments, personnel qualifié, équipement | Analyse de l'utilisation des services | Estimation de couverture | Triangulation multi-sources |
-| **Source** | *Enquête téléphonique rapide (trimestrielle)* | *DHIS2 (trimestriel)* | *DHIS2 + enquêtes ménages (EDS)* | *SDMPR · DHIS2 · EDS* |
+| **Ce qui est mesuré** | Médicaments, personnel qualifié, équipement | Utilisation des services | Estimation de couverture | Triangulation multi-sources |
+| **Source** | *Enquête téléphonique (trimestrielle)* | *DHIS2 (trimestriel)* | *DHIS2 + enquêtes (EDS)* | *SDMPR · DHIS2 · EDS* |
 
-> Les formations sanitaires sont-elles **« prêtes »** à fournir des soins SONU de qualité ? Cette question se pose désormais au début de la chaîne, et non plus à la fin.
+> Les FOSA sont-elles **« prêtes »** à fournir des soins SONU de qualité ? Cette question ouvre désormais la chaîne.
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- L'ajout des données d'enquêtes FOSA complète la chaîne des résultats : on peut expliquer *pourquoi* un chiffre de prestation a bougé.
+- L'enquête téléphonique est l'enquête FOSA rapide trimestrielle ; l'EDS est une enquête ménages.
+- La question de la capacité se pose désormais au début de la chaîne, et non plus à la fin.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_4 -->
@@ -553,12 +581,12 @@ PRESENTER NOTES:
 
 | Élément | Rôle | Exemple |
 |---|---|---|
-| **Code de l'indicateur** | Donne la valeur de chaque établissement : oui/non ou un nombre | `inf_07d == 1` (véhicule en état de marche, avec carburant et chauffeur) |
-| **Code filtre** | Détermine quels établissements sont pris en compte | `inf_07 == 1` (l'établissement dispose d'un véhicule) |
+| **Code de l'indicateur** | Valeur de chaque établissement : oui/non ou nombre | `inf_07d == 1` (véhicule en marche, avec carburant et chauffeur) |
+| **Code filtre** | Choisit les établissements comptés | `inf_07 == 1` (a un véhicule) |
 | **Type** | **Booléen** (oui/non) ou **Numérique** | Booléen |
-| **Agrégation** | Moyenne ou somme sur les établissements | Moyenne : % d'établissements |
+| **Agrégation** | Moyenne ou somme | Moyenne : % d'établissements |
 
-Le code s'écrit pour chaque vague, car une question peut changer d'une vague à l'autre. Un jeu d'indicateurs standard sert de point de départ.
+Le code s'écrit pour chaque vague, car une question peut changer. Point de départ : un jeu d'indicateurs standard.
 
 <!--
 PRESENTER NOTES:
@@ -609,20 +637,20 @@ PRESENTER NOTES:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_4e -->
-## Vérifier les pondérations et les paramètres avant de générer les résultats
+## Vérifier les paramètres avant de générer
 
-Le module FOSA s'exécute lorsqu'un paquet de résultats est généré avec des données FOSA. Trois paramètres des **Paramètres par défaut des modules** influent sur les résultats :
 
 | Paramètre | Par défaut | Effet |
 |---|---|---|
-| **Utiliser les pondérations de l'échantillon pour les calculs** | Désactivé | S'il est désactivé, tous les établissements comptent de la même façon, même si des pondérations ont été téléversées |
+| **Utiliser les pondérations de l'échantillon pour les calculs** | Désactivé | Tous les établissements comptent pareil, même avec des pondérations téléversées |
 | **Comment traiter les réponses « Ne sait pas » (-99) dans les indicateurs binaires** | Traitées comme manquantes | L'établissement est exclu de l'indicateur |
-| **Arrêter le script si un indicateur échoue** | Désactivé | Les indicateurs dont le code ne peut pas s'exécuter sont ignorés ; les autres sont calculés |
+| **Arrêter le script si un indicateur échoue** | Désactivé | Les indicateurs en échec sont ignorés ; les autres sont calculés |
 
-> Si l'échantillon a été conçu avec des pondérations, activer les pondérations avant de générer le paquet.
+> Ces réglages sont dans **Paramètres par défaut des modules**. Si l'échantillon est pondéré, activer les pondérations avant de générer.
 
 <!--
 PRESENTER NOTES:
+- Le module FOSA s'exécute lorsqu'un paquet de résultats est généré avec des données FOSA. Trois réglages des Paramètres par défaut des modules influent sur les résultats.
 - Pondérations activées, un établissement sans pondération compte avec une pondération de 1.
 - La strate d'échantillonnage est enregistrée mais pas encore utilisée : pas d'intervalles de confiance.
 - Les paramètres ne se modifient pas dans la fenêtre Générer le paquet de résultats : modifier d'abord les Paramètres par défaut des modules, puis générer un nouveau paquet.

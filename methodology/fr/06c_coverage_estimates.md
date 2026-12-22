@@ -555,18 +555,22 @@ Nous utilisons ces estimations pour suivre les tendances récentes et les dispar
 <!-- SLIDE:m6_6c -->
 ## Processus analytique en deux parties
 
-Le module d'estimation de la couverture fonctionne en deux parties séquentielles :
+**Partie 1 : Dénominateurs de couverture**
 
-| Partie | Composants |
-|------|------------|
-| **Partie 1 : Dénominateurs de couverture** | Construire les chaînes de dénominateurs candidates en combinant les volumes SNIS et la couverture d'enquête à chaque point d'entrée, puis les étendre avec les taux démographiques. Comparer les chaînes CPN1, accouchements et Penta1 à UN WPP au niveau national et retenir celle dont le ratio médian à UN WPP est le plus proche de 1,0 (la chaîne BCG ne peut être choisie que manuellement). |
-| **Partie 2 : Estimations de couverture** | Appliquer la chaîne retenue à tous les indicateurs. Projeter les valeurs d'enquête dans les années post-enquête à l'aide des écarts SNIS d'une année sur l'autre. Générer les estimations finales de couverture aux niveaux national et infranational. |
+- Construire les chaînes candidates à partir des volumes SNIS et de la couverture d'enquête à chaque point d'entrée, étendues avec les taux démographiques
+- Retenir la chaîne CPN1, accouchements ou Penta1 dont le ratio médian à UN WPP est le plus proche de 1,0 (BCG seulement manuellement)
+
+**Partie 2 : Estimations de couverture**
+
+- Appliquer la chaîne retenue à tous les indicateurs
+- Projeter les valeurs d'enquête dans les années post-enquête avec les variations annuelles du SNIS
+- Produire les estimations finales nationales et infranationales
 
 <!--
-PRESENTER NOTES:
+NOTES POUR LE PRÉSENTATEUR :
 - Couverture = services / population cible - le défi est de connaître la population cible
 - Le SNIS utilise généralement les populations de zones de desserte qui sont souvent inexactes
-- Notre approche : dériver les dénominateurs des volumes SNIS et de la couverture d'enquête, puis choisir une chaîne en la comparant à UN WPP
+- Notre approche : dériver les dénominateurs des volumes SNIS et de la couverture d'enquête, puis choisir une chaîne en la comparant à UN WPP au niveau national
 - La partie 1 calcule les dénominateurs et choisit la chaîne, la partie 2 génère les estimations
 - Cela permet de suivre les tendances et les disparités infranationales de la couverture
 -->
@@ -682,25 +686,24 @@ PRESENTER NOTES:
 
 FASTR construit **quatre chaînes de dénominateurs candidates**, une par point d'entrée SNIS (CPN1, accouchements, BCG, Penta1). Pour chaque chaîne, la plateforme :
 
-1. **Rétro-calcule la population du point d'entrée** : volume SNIS ÷ dernière couverture d'enquête du service (ex. volume CPN1 ÷ couverture CPN1 → grossesses)
-2. **Étend la chaîne via la cascade démographique** avec les paramètres du pays (perte de grossesse, mortinatalité, mortalité néonatale et post-néonatale) pour obtenir les autres populations cibles
+1. **Rétro-calcule la population du point d'entrée** : volume SNIS ÷ dernière couverture d'enquête (ex. volume CPN1 ÷ couverture CPN1 → grossesses)
+2. **Étend la chaîne via la cascade démographique** avec les paramètres du pays pour obtenir les autres populations cibles
 
-Elle compare les chaînes CPN1, accouchements et Penta1 à **UN World Population Prospects (UN WPP)** au niveau national, sur toutes les années où les deux existent, et retient celle dont le ratio médian à UN WPP est le plus proche de 1,0. La chaîne BCG, nationale uniquement, ne peut être choisie que manuellement.
+Les chaînes CPN1, accouchements et Penta1 sont comparées à **UN World Population Prospects (UN WPP)** au niveau national. Celle dont le ratio médian à UN WPP est le plus proche de 1,0 s'applique à tous les indicateurs et niveaux. BCG ne se choisit que manuellement.
 
-**Une seule chaîne, appliquée uniformément** à tous les indicateurs et tous les niveaux géographiques.
-
-**Surcharge utilisateur.** Dans le module Estimations de couverture, le paramètre **Dénominateur à utiliser pour tous les calculs de couverture** (`anc1`, `delivery`, `bcg` ou `penta1`) remplace le choix automatique.
+**Surcharge utilisateur :** le paramètre **Dénominateur à utiliser pour tous les calculs de couverture** des Estimations de couverture remplace le choix automatique.
 
 <!--
-PRESENTER NOTES:
+NOTES POUR LE PRÉSENTATEUR :
 - La logique de sélection se trouve dans la fonction select_best_chain() de m005.
+- Paramètres de la cascade : perte de grossesse, mortinatalité, mortalité néonatale et post-néonatale.
 - UN WPP est l'*ancre* utilisée pour comparer les chaînes ; les enquêtes ne sont PAS le critère de sélection.
 - Ratio médian le plus proche de 1,0 = chaîne dont la population calculée correspond le mieux, en moyenne, à UN WPP.
-- Les ratios regroupent toutes les années où les valeurs de la chaîne et de UN WPP existent, pour les grossesses, les naissances vivantes et les nourrissons éligibles au DTC. Le BCG ne fait pas partie du choix automatique.
+- Les ratios regroupent toutes les années où les valeurs de la chaîne et de UN WPP existent, pour les grossesses, les naissances vivantes et les nourrissons éligibles au DTC. La chaîne BCG est nationale uniquement et ne fait pas partie du choix automatique.
 - La cascade donne les autres populations dont la chaîne a besoin : naissances vivantes, nourrissons survivants, etc.
 - Une seule chaîne s'applique à TOUS les indicateurs de l'analyse, et non une chaîne différente par indicateur.
 - La même chaîne s'applique à TOUS les niveaux géographiques (national, admin2, admin3).
-- Un analyste remplace le choix automatique quand des considérations programmatiques justifient une autre chaîne (paramètre DENOMINATOR_CHAIN dans m006).
+- Valeurs de la surcharge : `anc1`, `delivery`, `bcg` ou `penta1`. Un analyste remplace le choix automatique quand des considérations programmatiques justifient une autre chaîne (paramètre DENOMINATOR_CHAIN dans m006).
 -->
 <!-- /SLIDE -->
 
@@ -748,26 +751,26 @@ PRESENTER NOTES:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_19 -->
-<!-- _class: compact -->
-## Module de couverture : Paramètres de configuration
+## Couverture : paramètres
 
 | Paramètre | Description |
 |-----------|-------------|
-| **Valeur de comptage à utiliser** | Valeur de comptage ajustée à utiliser |
-| **Niveau pour calculer la couverture** | National, provincial (zone administrative 2) ou district (zone administrative 3) |
-| **Taux de perte de grossesse** | Part des grossesses perdues avant l'accouchement |
-| **Taux de jumeaux** | Part des accouchements donnant des jumeaux |
-| **Taux de mortinatalité** | Part des naissances mort-nées |
-| **Taux de mortalité néonatale** | Décès au cours des 28 premiers jours par naissance vivante |
-| **Taux de mortalité postnéonatale** | Décès entre 28 jours et 1 an par naissance vivante |
-| **Taux de mortalité infantile** | Décès avant l'âge de 1 an par naissance vivante |
-| **Taux de mortalité des moins de 5 ans** | Décès avant l'âge de 5 ans par naissance vivante |
+| **Valeur de comptage à utiliser** | Comptage ajusté à utiliser |
+| **Niveau pour calculer la couverture** | National, provincial ou district |
+| **Taux de perte de grossesse** | Grossesses perdues avant l'accouchement |
+| **Taux de jumeaux** | Accouchements donnant des jumeaux |
+| **Taux de mortinatalité** | Naissances mort-nées |
+| **Taux de mortalité néonatale** | Décès dans les 28 premiers jours |
+| **Taux de mortalité postnéonatale** | Décès entre 28 jours et 1 an |
+| **Taux de mortalité infantile** | Décès avant 1 an |
+| **Taux de mortalité des moins de 5 ans** | Décès avant 5 ans |
 
 <!--
-PRESENTER NOTES:
+NOTES POUR LE PRÉSENTATEUR :
 - Les paramètres de configuration contrôlent les calculs des dénominateurs
 - Variable de comptage : quelles données ajustées utiliser pour le calcul de la couverture (par défaut : ajustées pour les valeurs aberrantes)
-- Niveaux d'analyse : national, provincial, district - choisir en fonction de la qualité des données
+- Niveaux d'analyse : national, provincial (zone administrative 2), district (zone administrative 3) - choisir en fonction de la qualité des données
+- Les taux sont des parts : des grossesses (perte), des accouchements (jumeaux), des naissances (mortinatalité) ; les taux de mortalité sont par naissance vivante
 - Taux démographiques : valeurs par défaut fournies (p. ex. néonatale 0,03, post-néonatale 0,02, infantile 0,05, moins de 5 ans 0,07) mais utiliser les valeurs spécifiques au pays
 - Sources pour les taux propres au pays : rapports EDS, estimations IGME de l'ONU, statistiques nationales de l'état civil
 - Les taux de mortalité affectent significativement les calculs des dénominateurs
@@ -845,15 +848,22 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m6_s3f -->
 ## Quatre points d'entrée et un étalon
 
-FASTR construit le dénominateur à partir des données disponibles. Quatre chaînes s'ancrent sur un service SNIS de routine dont la couverture est connue par enquête ; les projections démographiques de l'ONU servent d'étalon.
+Quatre chaînes s'ancrent sur un service SNIS de routine dont la couverture est connue par enquête ; les projections de l'ONU servent d'étalon.
 
-- **CPN1** → recalcule rétrospectivement les grossesses
-- **Accouchement en établissement** → recalcule rétrospectivement les naissances vivantes
-- **Vaccination BCG** → recalcule rétrospectivement les naissances vivantes *(national uniquement, choix manuel uniquement)*
-- **Vaccination Penta1** → recalcule rétrospectivement les nourrissons éligibles au DTC
-- **World Population Prospects (ONU)** → projections nationales des naissances et des nourrissons, utilisées pour comparer les chaînes *(jamais retenues comme dénominateur)*
+- **CPN1** → rétro-calcule les grossesses
+- **Accouchement en établissement** → rétro-calcule les naissances vivantes
+- **Vaccination BCG** → rétro-calcule les naissances vivantes *(national uniquement, choix manuel uniquement)*
+- **Vaccination Penta1** → rétro-calcule les nourrissons éligibles au DTC
+- **World Population Prospects (ONU)** → projections nationales pour comparer les chaînes *(jamais le dénominateur)*
 
-Chaque chaîne produit une cascade complète de dénominateurs pour tous les autres indicateurs. FASTR compare les chaînes CPN1, accouchements et Penta1 à UN WPP et garde la plus proche — voir les diapositives suivantes.
+FASTR garde la chaîne CPN1, accouchements ou Penta1 la plus proche de UN WPP (diapositives suivantes).
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- FASTR construit le dénominateur à partir des données disponibles.
+- UN WPP donne des projections nationales des naissances et des nourrissons ; il sert à comparer les chaînes et n'est jamais retenu comme dénominateur.
+- Chaque chaîne produit une cascade complète de dénominateurs pour tous les autres indicateurs.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3ga -->

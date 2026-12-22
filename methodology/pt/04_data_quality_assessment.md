@@ -1168,7 +1168,7 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m4_1 -->
 ## Abordagem FASTR à qualidade dos dados
 
-O FASTR adopta uma abordagem multifacetada, baseada na convicção de que **a qualidade dos dados não deve ser uma barreira à sua utilização**. A utilização de dados e o fornecimento de feedback é, por si só, o primeiro passo para melhorar a qualidade dos dados.
+O FASTR adota uma abordagem multifacetada, baseada na convicção de que **a qualidade dos dados não deve ser uma barreira à sua utilização**. A utilização de dados e o fornecimento de feedback é, por si só, o primeiro passo para melhorar a qualidade dos dados.
 
 - Avaliamos e ajustamos a qualidade dos dados ao nível das unidades sanitárias, com base nos registos HMIS através do acesso API.
 - Concentramo-nos em indicadores de grande volume, porque os serviços mais utilizados produzem estimativas mais estáveis.
@@ -1195,14 +1195,20 @@ O FASTR adopta uma abordagem multifacetada, baseada na convicção de que **a qu
 <!-- SLIDE:m4_1a -->
 <!-- _class: dense-table -->
 
-## Medidas de qualidade dos dados - detalhadas
+## Qualidade dos dados em detalhe
 
-| Domínio da qualidade dos dados | O que mede? | Como é avaliada? |
-|---|---|---|
-| **Completude** | Todos os dados esperados estão presentes? | • Completude dos relatórios — os formulários mensais foram enviados por todas as unidades sanitárias esperadas?<br>• Completude dos indicadores — os elementos de dados específicos estão presentes, e não apenas o formulário? |
-| **Pontualidade** | Os dados foram apresentados a tempo? | • Se as unidades apresentaram os seus relatórios antes do prazo estabelecido. |
-| **Consistência** | Os valores reportados são plausíveis? | • Valores atípicos — valores extremos em relação aos outros valores da série<br>• Consistência ao longo do tempo — tendências do mesmo indicador ao longo dos períodos<br>• Consistência entre indicadores relacionados (por exemplo, ANC1 ≥ ANC4)<br>• Concordância com outras fontes de dados<br>• Consistência dos dados populacionais subjacentes |
-| **Exatidão** | Os dados refletem a prestação real de serviços? | • Revisão dos documentos de origem da unidade sanitária e comparação com os valores do HMIS (fator de verificação dos dados). |
+| Domínio: o que mede? | Como é avaliado? |
+|---|---|
+| **Completude:** todos os dados esperados estão presentes? | • Completude dos relatórios: formulário mensal enviado por todas as unidades sanitárias?<br>• Completude dos indicadores: elementos de dados presentes? |
+| **Pontualidade:** os dados foram enviados a tempo? | • Relatórios enviados antes do prazo |
+| **Consistência:** os valores reportados são plausíveis? | • Valores atípicos: valores extremos na série<br>• Consistência ao longo do tempo<br>• Consistência entre indicadores relacionados (p. ex. CPN1 ≥ CPN4)<br>• Concordância com outras fontes<br>• Consistência dos dados populacionais |
+| **Exatidão:** os dados refletem a prestação real de serviços? | • Documentos de origem comparados com os valores do HMIS (fator de verificação dos dados) |
+
+<!--
+NOTAS DO APRESENTADOR:
+- A completude dos indicadores olha para os próprios elementos de dados, não apenas para o envio do formulário.
+- A consistência ao longo do tempo olha para as tendências do mesmo indicador entre períodos.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_1e -->
@@ -1212,20 +1218,19 @@ O FASTR adopta uma abordagem multifacetada, baseada na convicção de que **a qu
 
 **Objetivo da avaliação**
 
-- **DHIS2:** avaliação de rotina para reforçar a qualidade dos dados ao longo do tempo
-- **FASTR:** avaliação para informar uma análise que responde a uma questão política urgente
+- **DHIS2:** controlo de rotina para melhorar a qualidade ao longo do tempo
+- **FASTR:** controlo ao serviço de uma questão política urgente
 
 **Ajuste da qualidade dos dados**
 
-- **DHIS2:** identificar problemas de qualidade dos dados e trabalhar com as unidades sanitárias para melhorar a notificação
-- **FASTR:** aplicar ajustes analíticos para ter em conta os problemas de qualidade e obter as estimativas mais robustas possíveis
+- **DHIS2:** identificar problemas e melhorar a notificação com as unidades sanitárias
+- **FASTR:** ajustar a análise para obter as estimativas mais robustas
 
-**Seleção de indicadores, medidas e limiares**: o FASTR concentra-se nos elementos da AQD mais relevantes para a análise
+**Seleção de indicadores, medidas e limiares**
 
-- O objetivo da avaliação orienta estas escolhas
-- O DHIS2 permite um painel de AQD para qualquer seleção de indicadores; o FASTR seleciona os indicadores usados numa análise específica
-- A AQD do DHIS2 inclui a pontualidade; o FASTR não. A pontualidade conta para reforçar a notificação de rotina, menos para analisar os dados hoje disponíveis
-- A AQD do DHIS2 inclui a completude da notificação (foi submetido um relatório?) e a completude do indicador (foi registado um valor para um elemento de dados?); o FASTR usa apenas a completude do indicador
+- **Indicadores:** DHIS2 todos; FASTR os de uma análise
+- **Pontualidade:** na AQD do DHIS2, não no FASTR
+- **Completude:** DHIS2 notificação e indicador; FASTR só indicador
 
 </div>
 
@@ -1233,6 +1238,9 @@ O FASTR adopta uma abordagem multifacetada, baseada na convicção de que **a qu
 NOTAS DO APRESENTADOR:
 - Pergunta completa: em que difere a análise da qualidade dos dados do FASTR da análise AQD feita no DHIS2?
 - A AQD do DHIS2 visa reforçar a qualidade dos dados de rotina ao longo do tempo; o FASTR avalia a qualidade para responder a uma questão política urgente e ajusta os problemas para obter as estimativas mais robustas, apesar dos desafios de qualidade dos dados.
+- O objetivo da avaliação orienta a seleção de indicadores, medidas e limiares. O DHIS2 permite um painel de AQD para qualquer seleção de indicadores; o FASTR seleciona os indicadores usados numa análise específica.
+- A pontualidade conta para reforçar a notificação de rotina, menos para analisar os dados hoje disponíveis.
+- A completude da notificação pergunta se foi submetido um relatório; a completude do indicador, se foi registado um valor para um elemento de dados.
 -->
 <!-- /SLIDE -->
 
@@ -1241,17 +1249,21 @@ NOTAS DO APRESENTADOR:
 
 <div style="font-size: 0.8em;">
 
-**Continuação da seleção de indicadores, medidas e limiares**
+**Seleção de indicadores, medidas e limiares (continuação)**
 
-O objetivo da avaliação da qualidade dos dados orienta a seleção de indicadores, medidas e limiares.
-
-- A AQD do DHIS2 avalia quatro medidas de consistência interna: presença de valores atípicos, consistência ao longo do tempo, consistência entre indicadores relacionados e consistência entre os dados comunicados e os registos originais (esta métrica requer uma avaliação do local/recolha de dados). O FASTR centra-se em duas destas medidas: presença de valores anómalos e consistência entre indicadores relacionados, uma vez que são importantes para a análise e podem ser efectuadas de forma rotineira e remota, sem visitas às unidades de saúde.
-
-- O FASTR e o DHIS2 AQD utilizam métodos diferentes de deteção de valores atípicos (MAD vs. desvios-padrão); o FASTR centra-se na identificação de valores atípicos MUITO grandes que têm uma influência indevida na análise e para os quais serão feitos ajustamentos; o DHIS2 AQD centra-se na identificação de valores atípicos que devem ser acompanhados ao nível da unidade de saúde, sem impacto negativo significativo mesmo que alguns valores corretos sejam assinalados como potenciais valores atípicos, uma vez que estes serão investigados mais aprofundadamente.
-
-- A AQD do DHIS2 pode avaliar a concordância com fontes de dados externas, tais como inquéritos periódicos à população e a consistência dos dados da população que servem de denominador para a análise da cobertura. O FASTR não inclui isto na avaliação da qualidade dos dados, mas incorpora-o na nossa análise de cobertura.
+- **Consistência interna:** a AQD do DHIS2 tem quatro medidas: valores atípicos, consistência ao longo do tempo, consistência entre indicadores relacionados e concordância com os registos (visita ao local). O FASTR usa os valores atípicos e os indicadores relacionados, verificáveis à distância.
+- **Valores atípicos:** o FASTR usa MAD, o DHIS2 desvios-padrão. O FASTR procura valores MUITO atípicos para ajustar; o DHIS2 assinala valores a acompanhar na unidade sanitária.
+- **Inquéritos e população:** a AQD do DHIS2 pode verificá-los; o FASTR usa-os na análise de cobertura.
 
 </div>
+
+<!--
+NOTAS DO APRESENTADOR:
+- O objetivo da avaliação da qualidade dos dados orienta a seleção de indicadores, medidas e limiares.
+- O FASTR usa os valores atípicos e a consistência entre indicadores relacionados porque são importantes para a análise e podem ser feitos de forma rotineira e remota, sem visitas às unidades sanitárias.
+- O FASTR procura valores atípicos MUITO grandes, com influência indevida na análise, que serão ajustados. A AQD do DHIS2 assinala valores a acompanhar na unidade sanitária: alguns valores corretos assinalados por engano não causam problema, pois serão investigados.
+- A AQD do DHIS2 pode avaliar a concordância com inquéritos populacionais periódicos e a consistência dos dados populacionais usados como denominadores. O FASTR trata disto na análise de cobertura e não na avaliação da qualidade dos dados.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_2 -->
@@ -1259,18 +1271,16 @@ O objetivo da avaliação da qualidade dos dados orienta a seleção de indicado
 
 <div style="font-size: 0.8em;">
 
-**O que mede:** A medida em que os estabelecimentos comunicam dados sobre indicadores principais selecionados
+**O que mede:** Em que medida as unidades sanitárias notificam os indicadores principais selecionados
 
-**Por que é importante:**
-- Uma maior completude melhora a fiabilidade dos dados
-- A estabilidade ao longo do tempo reforça a análise de tendências
+**Porque é importante:** Uma maior completude torna os dados mais fiáveis; a estabilidade ao longo do tempo reforça a análise de tendências.
 
-**Distinção-chave:** Completude do indicador ≠ Completude do relatório. Esta métrica examina elementos de dados específicos, e não apenas se o formulário mensal foi enviado.
+**Distinção-chave:** Completude do indicador ≠ completude da notificação. Examina elementos de dados específicos, não apenas o envio do formulário mensal.
 
-**Para a análise FASTR, a completude é definida como:** A percentagem de estabelecimentos que apresentam relatórios todos os meses em relação ao número total de estabelecimentos que se espera que apresentem relatórios.
-- Considera-se que um estabelecimento está a "comunicar" se houver um valor não omisso registado para o indicador e o mês
-- Espera-se que um estabelecimento comunique se tiver comunicado qualquer volume para esse indicador pelo menos uma vez no período analisado
-- As unidades sanitárias que não comunicam durante seis ou mais meses consecutivos no início ou no fim do seu período de comunicação são classificadas como **inactivas** e não como incompletas. Isto evita penalizar as unidades sanitárias que ainda não começaram a comunicar ou que cessaram permanentemente as suas actividades
+**Definição FASTR:** Percentagem de unidades sanitárias que notificam em cada mês, entre as que deveriam notificar.
+- Uma unidade "notifica" se tiver um valor não em falta para o indicador e o mês
+- Uma unidade deveria notificar se tiver notificado algum volume desse indicador pelo menos uma vez no período analisado
+- As unidades sem notificação durante seis ou mais meses seguidos no início ou no fim do período são **inativas**, não incompletas, para não penalizar as que ainda não começaram ou que fecharam
 
 </div>
 
@@ -1368,17 +1378,17 @@ NOTAS DO APRESENTADOR:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_3a -->
-## Investigando um outlier sinalizado
+## Investigar um valor atípico assinalado
 
-Quando o FASTR sinaliza um valor como outlier, faça estas cinco perguntas antes de decidir o que fazer:
+Faça cinco perguntas antes de decidir o que fazer:
 
-| # | Pergunta | O que procurar |
-|---|----------|------------------|
-| 1 | **Erro de entrada de dados?** | Erro de digitação, zero extra, valor no campo errado |
-| 2 | **Problema de relatório?** | Relatórios em falta de outras unidades sanitárias que alteram o total |
-| 3 | **Evento real?** | Campanha, surto, abertura de nova unidade sanitária |
-| 4 | **Alteração da definição?** | O indicador foi redefinido ou a agregação foi alterada |
-| 5 | **Devemos excluí-lo?** | Ele distorce o quadro geral? |
+| Pergunta | O que procurar |
+|----------|------------------|
+| 1. **Erro de introdução?** | Gralha, zero a mais, valor no campo errado |
+| 2. **Problema de notificação?** | Relatórios em falta de outras unidades sanitárias que alteram o total |
+| 3. **Evento real?** | Campanha, surto, nova unidade sanitária |
+| 4. **Alteração da definição?** | Indicador redefinido ou agregação alterada |
+| 5. **Devemos excluí-lo?** | Distorce o quadro geral? |
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_3d -->
@@ -1418,21 +1428,17 @@ td, th { padding: 4px 8px !important; }
 
 ## Consistência entre indicadores relacionados
 
-Os indicadores do programa com uma relação previsível são examinados para determinar se existe a relação esperada entre eles. Por outras palavras, este processo examina se a relação observada entre os indicadores, tal como é mostrada nos dados reportados, é a esperada.
+O FASTR verifica se os indicadores com uma relação previsível a mostram nos dados reportados.
 
 <div class="columns">
 <div>
 
 | Par de indicadores | Relação esperada |
 |----------------|----------------------|
-| ANC1 / ANC4 | Rácio deve ser ≥ 0,95 |
+| CPN1 / CPN4 | Rácio deve ser ≥ 0,95 |
 | Penta1 / Penta3 | Rácio deve ser ≥ 0,95 |
 | BCG / Partos na unidade sanitária | Dentro de 30% (≥0,7 e ≤1,3) |
 | Malária confirmada / Tratada com ACT (opcional) | Dentro de 10% (≥0,9 e ≤1,1) |
-
-Esperamos que o número de mulheres grávidas que recebem uma primeira consulta de ANC seja sempre maior do que o número de mulheres grávidas que recebem uma quarta consulta de ANC.
-
-A BCG é uma vacina de dose à nascença, pelo que esperamos que estes indicadores sejam iguais. No entanto, reconhecemos que pode haver mais variabilidade nesta relação prevista, pelo que definimos um intervalo de 30%.
 
 </div>
 <div>
@@ -1444,9 +1450,11 @@ A BCG é uma vacina de dose à nascença, pelo que esperamos que estes indicador
 
 <!--
 NOTAS DO APRESENTADOR:
-- A coerência verifica as relações lógicas: ANC1 deve ser sempre ≥ ANC4 (não se pode ter a 4ª consulta sem a 1ª)
+- Mais mulheres grávidas devem ter uma primeira consulta CPN do que uma quarta.
+- A BCG é uma vacina dada à nascença, pelo que BCG e partos nas unidades sanitárias devem ser aproximadamente iguais; o intervalo de 30% permite mais variabilidade.
+- A coerência verifica as relações lógicas: CPN1 deve ser sempre ≥ CPN4 (não se pode ter a 4ª consulta sem a 1ª)
 - Avaliamos ao nível do DISTRITO porque os pacientes deslocam-se entre unidades sanitárias dentro de um distrito
-- Exemplo: a mulher tem ANC1 no posto de saúde, ANC4 no hospital distrital - continua a ser consistente a nível distrital
+- Exemplo: a mulher tem CPN1 no posto de saúde, CPN4 no hospital distrital - continua a ser consistente a nível distrital
 - BCG vs. partos permite uma tolerância de 30% porque nem todos os partos ocorrem em estabelecimentos de saúde
 - O par BCG/partos é apresentado nas saídas de consistência, mas não é contado na pontuação de AQD
 - O par da malária só é utilizado quando é escolhido nas definições e os indicadores da malária estão nos dados
@@ -1457,17 +1465,17 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m4_4b -->
 <!-- _class: two-panel -->
 
-## Porquê avaliar a consistência a nível distrital?
+## Porquê verificar a nível distrital?
 
 <div class="panel-layout">
 <div>
 
-Os pacientes muitas vezes acedem a diferentes serviços em diferentes unidades sanitárias dentro de um distrito:
+Os pacientes usam muitas vezes várias unidades sanitárias do mesmo distrito:
 
-- Uma mulher pode receber **ANC1** num posto de saúde próximo, mas deslocar-se a um centro de saúde para **ANC4**
-- Uma criança pode receber **Penta1** numa clínica local, mas completar **Penta3** num hospital distrital
+- Uma mulher faz a **CPN1** no posto de saúde próximo e a **CPN4** no centro de saúde
+- Uma criança recebe a **Penta1** na clínica local e a **Penta3** no hospital distrital
 
-A verificação da consistência ao nível do estabelecimento de saúde não detectaria estes padrões. A agregação ao nível distrital capta a imagem completa da utilização de serviços numa área geográfica.
+Ao nível da unidade sanitária, estes percursos passam despercebidos. O distrito dá a imagem completa da utilização dos serviços.
 
 </div>
 <div>
@@ -1501,14 +1509,14 @@ A verificação da consistência ao nível do estabelecimento de saúde não det
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_5 -->
-## Pontuação resumida da qualidade dos dados
+## Pontuação-resumo da qualidade
 
-Valores atípicos, completude e consistência combinam-se numa pontuação global de AQD (Penta1, CPN1, consultas externas).
+Valores atípicos, completude e consistência dão uma pontuação global de AQD (Penta1, CPN1, consultas externas).
 
 **Duas medidas complementares:**
 
-- **Pontuação global de AQD:** percentagem de unidade-meses que passam **todas** as verificações. Uma unidade-mês só tem 100% se todos os indicadores principais estiverem completos, sem valores atípicos e consistentes
-- **Pontuação média de AQD:** média das pontuações de completude-valores atípicos e de consistência; mostra o progresso parcial
+- **Pontuação global de AQD:** % de unidade-meses que passam **todas** as verificações. 100% só se todos os indicadores principais estiverem completos, sem valores atípicos e consistentes
+- **Pontuação média de AQD:** média das pontuações de completude-valores atípicos e de consistência (progresso parcial)
 
 **Qualidade de dados adequada numa unidade-mês:**
 
@@ -1580,14 +1588,12 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m4_6 -->
 ## Módulo AQD: parâmetros de configuração
 
-| Parâmetro | Descrição |
-|-----------|-------------|
-| **Limiar de proporção para a deteção de valores atípicos** | Ajusta o limiar de contribuição proporcional para sinalizar um estabelecimento-mês como outlier |
-| **Limiar mínimo de contagem para consideração** | Define a contagem mínima necessária para que um estabelecimento-mês seja considerado um outlier |
-| **Número de MADs** | Os outliers são definidos como observações a mais de X vezes o desvio absoluto mediano (MAD) da mediana do estabelecimento para o indicador |
-| **Indicadores submetidos à AQD** | Define quais os indicadores incluídos na avaliação dos outliers e da completude para inclusão na pontuação AQD |
-| **Pares de coerência utilizados** | Define quais os pares de indicadores utilizados para a análise de consistência (os intervalos de rácios esperados estão fixados no módulo) |
-| **Nível administrativo utilizado para associar as unidades sanitárias à coerência geográfica correspondente** | Define o nível administrativo em que a consistência é avaliada (predefinição admin_area_3) |
+- **Limiar de proporção para a deteção de valores atípicos**: limiar de contribuição proporcional para sinalizar uma unidade-mês como valor atípico
+- **Limiar mínimo de contagem para consideração**: contagem mínima para uma unidade-mês ser considerada valor atípico
+- **Número de MADs**: um valor é atípico se estiver a mais de X desvios absolutos medianos (MAD) da mediana da unidade sanitária para o indicador
+- **Indicadores submetidos à AQD**: indicadores avaliados quanto a valores atípicos e completude, incluídos na pontuação AQD
+- **Pares de coerência utilizados**: pares de indicadores usados na consistência (intervalos de rácios fixados no módulo)
+- **Nível administrativo utilizado para associar as unidades sanitárias à coerência geográfica correspondente**: nível administrativo em que a consistência é avaliada (predefinição admin_area_3)
 
 <!--
 NOTAS DO APRESENTADOR:
@@ -1618,11 +1624,11 @@ NOTAS DO APRESENTADOR:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_s1b -->
-## Abordagem FASTR para a qualidade dos dados
+## Abordagem FASTR à qualidade dos dados
 
-A FASTR adopta uma abordagem multifacetada, baseada na convicção de que **a qualidade dos dados não deve ser uma barreira à sua utilização**.
+O FASTR adota uma abordagem multifacetada: **a qualidade dos dados não deve ser uma barreira à sua utilização**.
 
-- Realizar avaliações granulares da qualidade dos dados a nível dos estabelecimentos
+- Avaliar a qualidade dos dados ao nível das unidades sanitárias
 - Concentrar-se em indicadores de grande volume que produzam estimativas mais estáveis
 - Dar ênfase à variação no tempo e no espaço em vez de estimativas pontuais
 - Interpretar os resultados de forma colaborativa com os decisores nacionais
@@ -1659,11 +1665,11 @@ A avaliação sistemática suporta ajustes direcionados, melhorando a utilidade 
 <!-- SLIDE:m4_s3 -->
 ## Completude do indicador
 
-A completude do indicador verifica se as unidades sanitárias que deveriam notificar um indicador o fazem de facto. Incide sobre elementos de dados específicos, não apenas sobre o envio do formulário mensal.
+As unidades sanitárias que deveriam notificar um indicador fazem-no? Olha-se para os elementos de dados, não apenas para o envio do formulário mensal.
 
 **Definição:** Percentagem de unidades sanitárias que notificam em cada mês, entre as que deveriam notificar.
-- Uma unidade sanitária "notifica" se houver um valor não em falta para o indicador nesse mês
-- Uma unidade sanitária "deveria notificar" se tiver notificado algum volume para esse indicador pelo menos uma vez no período analisado
+- "Notifica": valor não em falta para o indicador nesse mês
+- "Deveria notificar": notificou algum volume desse indicador pelo menos uma vez no período analisado
 
 Uma completude mais elevada e estável aumenta a fiabilidade dos dados.
 
@@ -1671,8 +1677,8 @@ Uma completude mais elevada e estável aumenta a fiabilidade dos dados.
 
 **Notas sobre a completude:**
 
-- Uma completude elevada não significa que o HMIS cubra toda a prestação de serviços no país: alguns serviços são prestados fora das unidades sanitárias e algumas unidades podem não notificar.
-- Onde o DHIS2 não guarda os zeros, a completude do indicador pode ser subestimada se muitas unidades sanitárias tiverem volumes baixos para esse indicador.
+- Uma completude elevada não significa que o HMIS cubra todos os serviços: alguns são prestados fora das unidades sanitárias e algumas unidades não notificam.
+- Se o DHIS2 não guardar os zeros, a completude pode ser subestimada quando muitas unidades sanitárias têm volumes baixos.
 
 </div>
 <!-- /SLIDE -->
@@ -1774,24 +1780,23 @@ NOTAS DO APRESENTADOR:
 
 <div style="font-size: 0.9em;">
 
-Os indicadores relacionados devem manter as relações lógicas esperadas. O FASTR verifica estes pares:
+O FASTR verifica que os indicadores relacionados mantêm a relação esperada:
 
 | Par de indicadores | Relação esperada |
 |----------------|----------------------|
-| ANC1/ANC4 | Rácio deve ser pelo menos 0,95 |
-| Penta1/Penta3 | Rácio deve ser pelo menos 0,95 |
-| BCG/Parto na unidade sanitária | Rácio deve estar dentro de 30% (i.e. >=0,7 e <=1,3) |
+| CPN1/CPN4 | Rácio de pelo menos 0,95 |
+| Penta1/Penta3 | Rácio de pelo menos 0,95 |
+| BCG/Parto na unidade sanitária | Rácio dentro de 30% (≥0,7 e ≤1,3) |
 
-As primeiras consultas ANC devem ser sempre mais numerosas do que as quartas.
+A BCG é dada à nascença: BCG e partos devem ser iguais; a relação varia mais, daí 30%.
 
-A BCG é uma vacina dada à nascença, pelo que a BCG e os partos na unidade sanitária devem ser iguais. Esta relação varia mais, daí um intervalo de 30%.
-
-O FASTR avalia a consistência a nível **distrital** e não da unidade sanitária: uma mulher pode fazer a consulta ANC1 num posto de saúde e ir ao hospital distrital para a ANC4.
+O FASTR verifica a nível **distrital**: uma mulher pode fazer a CPN1 num posto de saúde e a CPN4 no hospital distrital.
 
 </div>
 
 <!--
 NOTAS DO APRESENTADOR:
+- As primeiras consultas CPN devem ser sempre mais numerosas do que as quartas.
 - As pacientes recorrem muitas vezes a diferentes unidades sanitárias do mesmo distrito; avaliar a nível distrital tem em conta estas deslocações.
 -->
 <!-- /SLIDE -->
@@ -1819,14 +1824,14 @@ NOTAS DO APRESENTADOR:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_s5 -->
-## Pontuação resumida da qualidade dos dados
+## Pontuação-resumo da qualidade
 
-Valores atípicos, completude e consistência combinam-se numa pontuação global de AQD (Penta1, CPN1, consultas externas).
+Valores atípicos, completude e consistência dão uma pontuação global de AQD (Penta1, CPN1, consultas externas).
 
 **Duas medidas complementares:**
 
-- **Pontuação global de AQD:** percentagem de unidade-meses que passam **todas** as verificações. Uma unidade-mês só tem 100% se todos os indicadores principais estiverem completos, sem valores atípicos e consistentes
-- **Pontuação média de AQD:** média das pontuações de completude-valores atípicos e de consistência; mostra o progresso parcial
+- **Pontuação global de AQD:** % de unidade-meses que passam **todas** as verificações. 100% só se todos os indicadores principais estiverem completos, sem valores atípicos e consistentes
+- **Pontuação média de AQD:** média das pontuações de completude-valores atípicos e de consistência (progresso parcial)
 
 **Qualidade de dados adequada numa unidade-mês:**
 

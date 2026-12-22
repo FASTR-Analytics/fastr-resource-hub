@@ -9,14 +9,14 @@ paginate: true
 <div class="columns-text-left">
 <div>
 
-Clique em **Adicionar indicador**, escolha o tipo **Calculado** e preencha:
+Clique em **Adicionar indicador**, escolha **Calculado** e defina:
 
-- **Fórmula**: sobre indicadores existentes e números de população, p. ex. `anc4 / anc1` ou `anc1 / population_pregnancies`. **Inserir indicador** e **Inserir população** colam os nomes certos.
+- **Fórmula**: indicadores e números de população, p. ex. `anc4 / anc1`. **Inserir indicador** e **Inserir população** colam os nomes.
 - **Formato**: número, percentagem ou taxa por 10 000.
 - **Direção**: **Mais alto é melhor** ou **Mais baixo é melhor**.
-- **Meta** (opcional) e **Regra de formatação condicional**: limiares ascendentes, p. ex. 70 e 80, que definem as faixas vermelha, amarela e verde.
+- **Meta** (opcional) e **Regra de formatação condicional**: limiares, p. ex. 70 e 80, para as faixas vermelha, amarela e verde.
 
-Não tem valores até o módulo **Utilização dos serviços** correr num pacote de resultados. A sua regra colore-o em todos os scorecards.
+Sem valores até o módulo **Utilização dos serviços** correr num pacote de resultados.
 
 </div>
 <div>
@@ -28,5 +28,8 @@ Não tem valores até o módulo **Utilização dos serviços** correr num pacote
 
 <!--
 NOTAS DO APRESENTADOR:
-- Os números de população vêm da página **População** da instância.
+- Os números de população vêm da página **População** da instância. Outro exemplo de fórmula: `anc1 / population_pregnancies`.
+- A direção começa por definir; a regra de formatação condicional precisa de uma.
+- Os limiares são ascendentes.
+- Depois de definida, a regra colore o indicador em todos os scorecards.
 -->

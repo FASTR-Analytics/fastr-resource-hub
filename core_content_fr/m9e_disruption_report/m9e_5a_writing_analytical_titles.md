@@ -4,9 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## Rédiger des titres de diapositive analytiques
+## Rédiger des titres analytiques
 
-Lorsque vous affinez le brouillon de l'IA, le titre est la première chose à vérifier. **Un bon titre est un constat, pas une description.** Le lecteur doit comprendre le message principal sans lire le reste de la diapositive.
+**Un bon titre est un constat, pas une description.**
 
 | | Titre |
 |---|-------|
@@ -19,4 +19,8 @@ Lorsque vous affinez le brouillon de l'IA, le titre est la première chose à v�
 - Ce que cela **signifie** pour le programme
 - Les **questions** que cela soulève
 
-Si le titre d'une diapositive n'est qu'un nom d'indicateur, réécrivez-le. Si l'interprétation ne répond pas aux trois questions, demandez à l'IA d'affiner — ou réécrivez vous-même.
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Lorsque vous affinez le brouillon de l'IA, le titre est la première chose à vérifier. Le lecteur doit comprendre le message principal sans lire le reste de la diapositive.
+- Si le titre d'une diapositive n'est qu'un nom d'indicateur, réécrivez-le. Si l'interprétation ne répond pas aux trois questions, demandez à l'IA d'affiner, ou réécrivez vous-même.
+-->

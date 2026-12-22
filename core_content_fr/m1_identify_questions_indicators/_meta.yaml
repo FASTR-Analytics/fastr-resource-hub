@@ -43,8 +43,7 @@ slides:
 - file: m1_1c_how_select_indicators.md
   order: 1.03
   variant: full
-  title: Comment sélectionnons-nous les indicateurs ? Qu'est-ce qui fait un bon indicateur
-    pour l'analyse FASTR ?
+  title: Qu'est-ce qu'un bon indicateur pour FASTR ?
 - file: m1_2_fastr_core_indicators.md
   order: 2.0
   variant: full

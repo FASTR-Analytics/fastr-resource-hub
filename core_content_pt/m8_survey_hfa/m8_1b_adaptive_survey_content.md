@@ -4,26 +4,21 @@ theme: fastr
 paginate: true
 ---
 
-## Conteúdo adaptável com foco na SRMNIA-N
+## Conteúdo adaptável, foco na SRMNIA-N
 
-Quatro contactos trimestrais com o painel: três módulos em cada um, os outros sete uma vez por ano.
+Quatro contactos trimestrais: três módulos em cada um, os outros sete uma vez por ano.
 
-<div style="font-size: 0.8em;">
+- **Cada ronda:** choques e resiliência, insumos médicos, infraestruturas (perguntas-chave; completo na ronda 3)
+- **Características da unidade:** ronda 1; depois, só unidades de substituição
 
 | Ronda 1 | Ronda 2 | Ronda 3 | Ronda 4 |
 |---------|---------|---------|---------|
-| Características da unidade | Características da unidade* | Características da unidade* | Características da unidade* |
-| Choques e resiliência | Choques e resiliência | Choques e resiliência | Choques e resiliência |
-| Insumos médicos | Insumos médicos | Insumos médicos | Insumos médicos |
-| Infraestruturas (perguntas-chave sobre interrupções) | Infraestruturas (perguntas-chave sobre interrupções) | Infraestruturas (módulo completo) | Infraestruturas (perguntas-chave sobre interrupções) |
 | Disponibilidade de serviços | Financiamento | Processos de melhoria da qualidade | Recursos humanos e dotação de pessoal |
 | | Envolvimento comunitário | | Liderança e coordenação |
-
-</div>
-
-<p style="font-size: 0.7em;">* Só para as unidades de substituição. Na adaptação, acrescentam-se perguntas próprias do contexto local.</p>
 
 <!--
 NOTAS DO APRESENTADOR:
 - O questionário padrão é preenchido ao longo de quatro contactos trimestrais com o painel.
+- Infraestruturas: as rondas 1, 2 e 4 fazem as perguntas-chave sobre interrupções; a ronda 3 aplica o módulo completo.
+- Na adaptação, acrescentam-se perguntas próprias do contexto local.
 -->

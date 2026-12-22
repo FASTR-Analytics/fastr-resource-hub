@@ -256,13 +256,13 @@ Após grandes mudanças na disponibilidade de recursos de fontes externas, muito
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1c -->
-## Como seleccionamos os indicadores? O que é que faz um bom indicador para a análise FASTR?
+## O que é um bom indicador para o FASTR?
 
 A seleção de indicadores é fundamental para a qualidade e utilidade da análise FASTR. Os indicadores devem ser escolhidos com base nos seguintes critérios:
 
-- **Relevância** - Este indicador fornece dados que se alinham com as nossas questões e objectivos prioritários?
+- **Relevância** - Este indicador fornece dados alinhados com as nossas questões e objetivos prioritários?
 - **Volume** - Este indicador é recolhido num volume elevado, o que melhora a solidez da análise?
-- **Exaustividade** - O indicador tem uma taxa de exaustividade elevada em todos os estabelecimentos que comunicam dados?
+- **Completude** - O indicador tem uma completude elevada entre as unidades sanitárias que reportam?
 - **Frequência** - O indicador é comunicado com frequência suficiente (por exemplo, mensalmente) para permitir uma análise de ciclo rápido?
 - **Tipo** - Este indicador é uma contagem dos serviços prestados?
 <!-- /SLIDE -->
@@ -313,20 +313,20 @@ Contagens maiores facilitam a distinção entre anomalias genuínas e variação
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3a -->
-## Por que se concentrar em indicadores de alta completude?
+## Porquê privilegiar a completude?
 
-Indicadores com alta completude de relatório são preferidos porque eles:
+Os indicadores com completude elevada são preferidos porque:
 
 **Melhoram a fiabilidade dos dados**
-Dados mais completos reduzem o enviesamento e fornecem uma imagem mais representativa da prestação de serviços.
+Dados mais completos reduzem o enviesamento e dão uma imagem mais fiel da prestação de serviços.
 
 **Apoiam uma análise coerente**
-Uma elevada exaustividade permite comparações significativas ao longo do tempo e em áreas geográficas.
+Uma completude elevada permite comparar ao longo do tempo e entre áreas geográficas.
 
-**Reduzir erros de interpretação**
-Dados incompletos podem sugerir falsamente alterações na utilização de serviços quando as alterações são motivadas por lacunas nos relatórios e não por tendências reais.
+**Reduzem erros de interpretação**
+Dados incompletos podem sugerir alterações na utilização que são, na verdade, lacunas de reporte e não tendências reais.
 
-Embora os métodos estatísticos, como a imputação, possam ser utilizados para lidar com dados incompletos, estes métodos exigem pressupostos sobre os valores em falta.
+A imputação pode preencher dados incompletos, mas exige pressupostos sobre os valores em falta.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3b -->

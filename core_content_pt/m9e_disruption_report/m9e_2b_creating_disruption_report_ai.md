@@ -6,13 +6,13 @@ paginate: true
 <!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_2b_creating_disruption_report_ai.md -->
 <!-- Add REVIEWED marker after human review to protect from overwrite -->
 
-## Compreender o prompt: o que é que ele faz?
+## Compreender o prompt: o que faz?
 
-O prompt é um conjunto de instruções detalhadas que informa o Assistente de IA sobre como criar um relatório de disrupção, passo a passo. Eis o que pede à IA para fazer:
+O prompt diz ao Assistente de IA como construir um relatório de perturbações, passo a passo. Pede à IA que:
 
-1. **Pedir-lhe informações básicas** - o seu país, o período de tempo de análise e um subtítulo para o relatório
-2. **Procurar indicadores disponíveis** - a IA identifica os indicadores de saúde disponíveis na plataforma para o seu país
-3. **Agrupa os indicadores em categorias** - por exemplo, imunização, cuidados pré-natais, partos, malária - e pede-lhe que confirme
-4. **Construir o relatório diapositivo por diapositivo** - página de rosto, metodologia, depois um diapositivo de análise por grupo de indicadores, cada um com um gráfico e uma interpretação escrita
+1. **Lhe peça informações básicas** — o seu país, o período de análise e um subtítulo para o relatório
+2. **Procure os indicadores disponíveis** — a IA identifica os indicadores de saúde disponíveis na plataforma para o seu país
+3. **Agrupe os indicadores em categorias** — p. ex. imunização, cuidados pré-natais, partos, malária — e lhe peça que confirme
+4. **Construa o relatório diapositivo a diapositivo** — capa, metodologia e um diapositivo de análise por grupo de indicadores, cada um com gráfico e interpretação
 
-**O que o prompt faz nos bastidores:** Define a estrutura do relatório, a disposição dos diapositivos e a formatação visual. Inclui conteúdo normalizado (metodologia, orientação de interpretação) que se mantém consistente em todos os países. Estabelece padrões de qualidade para a linguagem analítica e a exatidão dos dados. Os elementos específicos do país - indicadores, períodos de tempo e conclusões - são preenchidos a partir da plataforma.
+**O que o prompt trata nos bastidores:** a estrutura do relatório, a disposição e a formatação; conteúdo normalizado (metodologia, orientação de interpretação) igual em todos os países; e regras de qualidade para a redação e a exatidão dos dados. Os elementos do país — indicadores, períodos e conclusões — vêm da plataforma.

@@ -6,9 +6,7 @@ paginate: true
 
 ## Linking results to actions
 
-Data is useful only when it leads to decisions and actions. Many reports are produced but never used, and their findings never change the program.
-
-**From findings to actions:**
+Data is useful only when it leads to decisions and actions.
 
 | Finding | Possible actions |
 |--------------|------------|
@@ -17,3 +15,8 @@ Data is useful only when it leads to decisions and actions. Many reports are pro
 | "Data quality poor in 2 facilities" | Provide data quality training, investigate reporting barriers |
 
 **Key question:** For each finding, ask "What decision or action does this inform?"
+
+<!--
+PRESENTER NOTES:
+- Many reports are produced but never used, and their findings never change the program.
+-->

@@ -38,11 +38,11 @@ slides:
 - file: mai_6a_ai_capabilities_table_continued.md
   order: 6.01
   variant: full
-  title: O que é que faz uma boa apresentação?
+  title: O que faz um bom prompt?
 - file: mai_8_ai_private_vs_shared.md
   order: 8.0
   variant: full
-  title: O que acontece quando se desliga
+  title: O que acontece quando termina a sessão
 - file: mai_8a_ai_private_vs_shared_continued.md
   order: 8.01
   variant: full

@@ -6,24 +6,24 @@ paginate: true
 
 ## Interpréter les résultats des modules FASTR
 
-Chaque module FASTR demande ses propres vérifications avant de tirer une conclusion de ses graphiques.
+Chaque module FASTR demande ses propres vérifications avant de conclure.
 
 <div style="display: flex; gap: 2em;">
 <div style="flex: 1;">
 
 **Évaluation de la qualité des données**
-Un score faible peut refléter la façon dont les données sont saisies, pas la qualité des services. Repérez la composante (complétude, valeurs aberrantes, cohérence) qui explique le score.
+Un score faible peut refléter la saisie des données, pas la qualité des services. Repérez la composante en cause (complétude, valeurs aberrantes, cohérence).
 
 <br/>
 
 **Utilisation des services**
-Distinguez les variations saisonnières des vraies perturbations. La comparaison avec la même période de l'année précédente sépare les changements du programme des variations normales.
+Distinguez variations saisonnières et vraies perturbations. Comparer avec la même période de l'année précédente isole les changements du programme.
 
 </div>
 <div style="flex: 1;">
 
 **Estimations de la couverture**
-Une couverture supérieure à 100 % signifie que les chiffres du SNIS et l'estimation de population ne concordent pas. Vérifiez que le dénominateur correspond à la population desservie par les formations sanitaires.
+Une couverture supérieure à 100 % signale un écart entre le SNIS et l'estimation de population. Vérifiez que le dénominateur correspond à la population desservie.
 
 <br/>
 

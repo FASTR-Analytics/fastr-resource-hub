@@ -14,11 +14,11 @@ slides:
 - file: m8_1a_hfa_survey_design.md
   order: 1.01
   variant: full
-  title: Conceção do inquérito às unidades sanitárias
+  title: Conceção do inquérito HFA
 - file: m8_1b_adaptive_survey_content.md
   order: 1.02
   variant: full
-  title: Conteúdo adaptável com foco na SRMNIA-N
+  title: Conteúdo adaptável, foco na SRMNIA-N
 - file: m8_1c_survey_structure_modules.md
   order: 1.03
   variant: full
@@ -30,7 +30,7 @@ slides:
 - file: m8_3_snis_hfa_integration.md
   order: 3.0
   variant: full
-  title: Porquê integrar os inquéritos HMIS e HFA?
+  title: Porquê integrar o HMIS e o HFA?
 - file: m8_3a_triangulation_example.md
   order: 3.01
   variant: full
@@ -38,7 +38,7 @@ slides:
 - file: m8_3b_dhis2_chain.md
   order: 3.02
   variant: full
-  title: O que o DHIS2, sozinho, permite medir
+  title: O que o DHIS2 sozinho permite medir
 - file: m8_3c_complete_results_chain.md
   order: 3.03
   variant: full
@@ -66,7 +66,7 @@ slides:
 - file: m8_4e_topic_4e.md
   order: 4.05
   variant: full
-  title: Verificar as ponderações e as definições antes de gerar os resultados
+  title: Verificar as definições antes de gerar
 - file: m8_4f_topic_4f.md
   order: 4.06
   variant: full

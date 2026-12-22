@@ -8,9 +8,7 @@ paginate: true
 
 <!-- _class: compact -->
 
-## A IA proporá agrupamentos de indicadores
-
-A IA lê os dados do seu país e descobre quais os indicadores de saúde disponíveis. Em seguida, agrupa-os em categorias e pede-lhe que os reveja.
+## A IA vai propor agrupamentos de indicadores
 
 <div class="columns">
 <div>
@@ -18,20 +16,20 @@ A IA lê os dados do seu país e descobre quais os indicadores de saúde dispon�
 **O que a IA faz:**
 
 1. Analisa todos os indicadores disponíveis na plataforma do seu país
-2. Agrupa-os em categorias (por exemplo, Imunização, ANC, Malária)
-3. Apresenta a lista completa e pergunta: estes agrupamentos fazem sentido?
-4. Assinala qualquer coisa invulgar
+2. Agrupa-os em categorias (p. ex. Imunização, CPN, Malária)
+3. Mostra a lista completa e pergunta: estes agrupamentos fazem sentido?
+4. Assinala o que for invulgar
 
 </div>
 <div>
 
 **A sua equipa decide:**
 
-- ✓ Estes agrupamentos fazem sentido para o contexto do vosso país?
-- ✎ Gostaria de fundir, dividir ou renomear algum grupo?
-- há indicadores a excluir?
+- ✓ Estes agrupamentos fazem sentido no contexto do país?
+- ✎ Quer juntar, dividir ou renomear algum grupo?
+- ✕ Há indicadores a excluir?
 
 </div>
 </div>
 
-**Agrupamentos de exemplo:** Cuidados pré-natais (ANC1 = 1ª consulta, ANC4 = 4ª consulta) - Partos e cuidados pós-natais - Imunização (BCG, Penta 1, Penta 3) - Planeamento familiar - Malária - VIH/TB - Serviço ambulatório - Nutrição
+**Exemplos de agrupamentos:** Cuidados pré-natais (CPN1 = 1.ª consulta, CPN4 = 4.ª consulta) · Partos e cuidados pós-natais · Imunização (BCG, Penta 1, Penta 3) · Planeamento familiar · Malária · VIH/TB · Consulta externa · Nutrição

@@ -8,34 +8,34 @@ paginate: true
 
 <!-- _class: compact -->
 
-## Lista de verificação de revisão: Verificando a saída da IA
+## Lista de verificação: rever o resultado da IA
 
-Depois que a IA gerar seu relatório, revise cada seção como uma equipe.
+Depois de a IA gerar o relatório, revejam cada secção em equipa.
 
 <div class="columns">
 <div>
 
-**Geral (todas as solicitações)**
+**Geral (todos os prompts)**
 
-- [Todos os diapositivos gerados - nenhum em falta
-- [Nome do país correto e consistente
-- [Período de tempo correto em todos os gráficos
-- [Nenhum texto de marcador de posição como [PAÍS] restante
-- [A página de trás é o último diapositivo
+- [ ] Todos os diapositivos gerados, nenhum em falta
+- [ ] Nome do país correto e coerente
+- [ ] Período correto em todos os gráficos
+- [ ] Nenhum texto provisório como [PAÍS]
+- [ ] A contracapa é o último diapositivo
 
 </div>
 <div>
 
 **Relatório de perturbações**
 
-- [O slide de capa tem o país, o subtítulo e a data corretos
-- [Os agrupamentos de indicadores correspondem ao que foi confirmado
-- [Cada grupo tem o seu próprio diapositivo de análise
-- [Os gráficos estão a carregar e a mostrar dados
-- [As interpretações correspondem aos gráficos
-- [Os títulos dos diapositivos são analíticos e não apenas nomes
+- [ ] Capa com país, subtítulo e data corretos
+- [ ] Agrupamentos iguais aos confirmados
+- [ ] Um diapositivo de análise por grupo
+- [ ] Os gráficos carregam e mostram dados
+- [ ] As interpretações batem com os gráficos
+- [ ] Títulos analíticos, não só nomes
 
 </div>
 </div>
 
-*Ler todas as interpretações em equipa - há alguma coisa que pareça errada ou exagerada?
+*Leiam todas as interpretações em equipa: algo parece errado ou exagerado?*

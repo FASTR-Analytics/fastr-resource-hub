@@ -6,10 +6,12 @@ paginate: true
 <!-- AUTO-TRANSLATED from core_content/m9g_fastr_quiz/m9g_1e_fastr_quiz.md -->
 <!-- Add REVIEWED marker after human review to protect from overwrite -->
 
-## 4. Um distrito regista 200 consultas ANC1 mas 350 consultas ANC4. Isto demonstra um desafio com que métrica de qualidade de dados?
+## 4. Que métrica de qualidade dos dados está em causa?
 
-**A.** Problema de consistência: ANC1 deve ser sempre superior a ANC4
+Um distrito regista 200 consultas CPN1 mas 350 consultas CPN4.
 
-**B.** Problema de exaustividade: Faltam registos de visitas ANC1 de algumas instalações
+**A.** Problema de consistência: as CPN1 devem ser sempre superiores às CPN4
 
-**C.** Problema de atualidade: Os dados ANC1 do período de referência anterior foram atrasados
+**B.** Problema de completude: faltam registos de consultas CPN1 de algumas unidades sanitárias
+
+**C.** Problema de pontualidade: os dados CPN1 do período de reporte anterior chegaram atrasados

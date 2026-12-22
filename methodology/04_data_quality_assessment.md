@@ -1194,12 +1194,18 @@ FASTR takes a multi-pronged approach, based on the belief that **data quality sh
 
 ## Measures of data quality — detailed
 
-| Data quality domain | What does it measure? | How is it assessed? |
-|---|---|---|
-| **Completeness** | Are all expected data present? | • Reporting completeness — were the monthly forms submitted by all expected facilities?<br>• Indicator completeness — are the specific data elements present, not just the form? |
-| **Timeliness** | Are data submitted on time? | • Whether units submitted their reports before a set deadline. |
-| **Consistency** | Are reported values plausible? | • Outliers — values extreme relative to others in the series<br>• Consistency over time — trends in the same indicator across periods<br>• Consistency between related indicators (e.g. ANC1 ≥ ANC4)<br>• Agreement with other data sources<br>• Consistency of underlying population data |
-| **Accuracy** | Do data reflect actual service delivery? | • Review of facility source documents and comparison against HMIS values (data verification factor). |
+| Domain: what does it measure? | How is it assessed? |
+|---|---|
+| **Completeness:** are all expected data present? | • Reporting completeness: did all expected facilities submit the monthly form?<br>• Indicator completeness: are the specific data elements present? |
+| **Timeliness:** are data submitted on time? | • Reports submitted before the set deadline |
+| **Consistency:** are reported values plausible? | • Outliers: extreme values in the series<br>• Consistency over time<br>• Consistency between related indicators (e.g. ANC1 ≥ ANC4)<br>• Agreement with other data sources<br>• Consistency of population data |
+| **Accuracy:** do data reflect actual service delivery? | • Facility source documents checked against HMIS values (data verification factor) |
+
+<!--
+PRESENTER NOTES:
+- Indicator completeness looks at the specific data elements, not just whether the form was submitted.
+- Consistency over time looks at trends in the same indicator across periods.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_1e -->
@@ -1209,20 +1215,19 @@ FASTR takes a multi-pronged approach, based on the belief that **data quality sh
 
 **Purpose of the assessment**
 
-- **DHIS2:** routine assessment to strengthen data quality over time
-- **FASTR:** assessment to inform an analysis that answers a pressing policy question
+- **DHIS2:** routine check to improve data quality over time
+- **FASTR:** check to support an analysis of a pressing policy question
 
 **Data quality adjustment**
 
-- **DHIS2:** identify data quality issues and work with facilities to improve reporting practices
-- **FASTR:** apply analytical adjustments to account for data quality issues and get the most robust estimates possible
+- **DHIS2:** find issues and work with facilities to improve reporting
+- **FASTR:** adjust the analysis for issues to get the most robust estimates
 
-**Selection of indicators, measures, and thresholds**: FASTR focuses on the DQA elements most relevant for analysis
+**Selection of indicators, measures, and thresholds**
 
-- The purpose of the assessment guides these choices
-- DHIS2 allows a DQA dashboard for any selection of indicators; FASTR selects the indicators used in a specific analysis
-- DHIS2 DQA includes timeliness; FASTR does not. Timeliness matters for strengthening routine reporting, less for analyzing the data available today
-- DHIS2 DQA includes reporting completeness (was a report submitted?) and indicator completeness (was a value recorded for a data element?); FASTR uses indicator completeness only
+- **Indicators:** DHIS2 any; FASTR those of one analysis
+- **Timeliness:** in DHIS2 DQA, not in FASTR
+- **Completeness:** DHIS2 reporting and indicator; FASTR indicator only
 
 </div>
 
@@ -1230,6 +1235,9 @@ FASTR takes a multi-pronged approach, based on the belief that **data quality sh
 PRESENTER NOTES:
 - Full question: how does the FASTR data quality analysis differ from the DQA analysis done in DHIS2?
 - DHIS2 DQA aims to strengthen routine data quality over time; FASTR assesses quality to answer a pressing policy question, and adjusts for issues so the analysis gives the most robust estimates despite data quality challenges.
+- The purpose of the assessment guides the selection of indicators, measures, and thresholds. DHIS2 allows a DQA dashboard for any selection of indicators; FASTR selects the indicators used in a specific analysis.
+- Timeliness matters for strengthening routine reporting, less for analyzing the data available today.
+- Reporting completeness asks whether a report was submitted; indicator completeness asks whether a value was recorded for a data element.
 -->
 <!-- /SLIDE -->
 
@@ -1238,17 +1246,21 @@ PRESENTER NOTES:
 
 <div style="font-size: 0.8em;">
 
-**Selection of indicators, measures, and thresholds continued**
+**Selection of indicators, measures, and thresholds (continued)**
 
-The purpose of the data quality assessment guides the selection of indicators, measures, and thresholds.
-
-- DHIS2 DQA assesses four measures of internal consistency: presence of outliers, consistency over time, consistency between related indicators, and consistency between reported data and original records (this metric requires a site assessment / data collection). FASTR focuses on two of these measures: presence of outliers and consistency between related indicators because these are important for analysis and can be done routinely and remotely without visits to health facilities.
-
-- FASTR and DHIS2 DQA use different outlier detection methods (MADs vs standard deviations); FASTR focuses on identifying VERY large outliers that have undue influence in the analysis and for which adjustments will be made; DHIS2 DQA focuses on identifying outliers that should be followed up at the facility level, with no significant negative impact even if a few correct values are flagged as potential outliers, since these will be investigated further.
-
-- DHIS2 DQA may assess agreement with external data sources such as periodic population-based surveys and consistency of population data which serves as the denominator for coverage analysis. FASTR does not include this in the data quality assessment but instead incorporates this in our coverage analysis.
+- **Internal consistency:** DHIS2 DQA has four measures: outliers, consistency over time, consistency between related indicators, and agreement with original records (needs a site visit). FASTR uses outliers and related indicators, which can be checked remotely.
+- **Outliers:** FASTR uses MADs, DHIS2 standard deviations. FASTR looks for VERY large outliers to adjust; DHIS2 flags values for facility follow-up.
+- **Surveys and population data:** DHIS2 DQA may check these; FASTR uses them in the coverage analysis.
 
 </div>
+
+<!--
+PRESENTER NOTES:
+- The purpose of the data quality assessment guides the selection of indicators, measures, and thresholds.
+- FASTR keeps outliers and consistency between related indicators because they matter for analysis and can be done routinely and remotely, without visits to health facilities.
+- FASTR focuses on VERY large outliers that have undue influence on the analysis and will be adjusted. DHIS2 DQA flags outliers to follow up at the facility, so a few correct values flagged by mistake do no harm: they will be investigated.
+- DHIS2 DQA may assess agreement with periodic population-based surveys and the consistency of population data used as coverage denominators. FASTR handles these in the coverage analysis instead of the data quality assessment.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_2 -->
@@ -1365,15 +1377,15 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_3a -->
 ## Investigating a flagged outlier
 
-When FASTR flags a value as an outlier, ask these five questions before deciding what to do:
+Ask five questions before deciding what to do:
 
-| # | Question | What to look for |
-|---|----------|------------------|
-| 1 | **Data entry error?** | Typo, extra zero, value in wrong field |
-| 2 | **Reporting issue?** | Missing reports from other facilities changing the total |
-| 3 | **Real event?** | Campaign, outbreak, new facility opened |
-| 4 | **Definition change?** | Indicator was redefined or aggregation changed |
-| 5 | **Should we exclude it?** | Does it distort the overall picture? |
+| Question | What to look for |
+|----------|------------------|
+| 1. **Data entry error?** | Typo, extra zero, value in wrong field |
+| 2. **Reporting issue?** | Missing reports from other facilities changing the total |
+| 3. **Real event?** | Campaign, outbreak, new facility opened |
+| 4. **Definition change?** | Indicator redefined or aggregation changed |
+| 5. **Should we exclude it?** | Does it distort the overall picture? |
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_3d -->
@@ -1413,7 +1425,7 @@ td, th { padding: 4px 8px !important; }
 
 ## Consistency between related indicators
 
-Program indicators with a predictable relationship are examined to determine whether the expected relationship exists between them. In other words, this process examines whether the observed relationship between the indicators, as shown in the reported data, is that which is expected.
+FASTR checks whether indicators with a predictable relationship show that relationship in the reported data.
 
 <div class="columns">
 <div>
@@ -1424,10 +1436,6 @@ Program indicators with a predictable relationship are examined to determine whe
 | Penta1 / Penta3 | Ratio should be ≥ 0.95 |
 | BCG / Facility delivery | Within 30% (≥0.7 and ≤1.3) |
 | Confirmed malaria / Treated with ACT (optional) | Within 10% (≥0.9 and ≤1.1) |
-
-We expect the number of pregnant women receiving a first ANC visit will always be higher than the number of pregnant women receiving a fourth ANC visit.
-
-BCG is a birth dose vaccine so we expect that these indicators will be equal. However, we recognize there may be more variability in this predicted relationship thus we set a range of within 30%.
 
 </div>
 <div>
@@ -1442,6 +1450,8 @@ PRESENTER NOTES:
 - Consistency checks logical relationships: ANC1 should always ≥ ANC4 (can't have 4th visit without 1st)
 - We assess at DISTRICT level because patients move between facilities within a district
 - Example: woman has ANC1 at health post, ANC4 at district hospital - still consistent at district level
+- More pregnant women should have a first ANC visit than a fourth.
+- BCG is a birth dose vaccine, so BCG and facility deliveries should be about equal; the 30% range allows for more variability in this relationship.
 - BCG vs deliveries allows 30% tolerance because not all births happen in facilities
 - The BCG/delivery pair is shown in the consistency outputs but is not counted in the DQA score
 - The malaria pair is used only when it is chosen in the settings and the malaria indicators are in the data
@@ -1575,14 +1585,12 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_6 -->
 ## DQA module: configuration parameters
 
-| Parameter | Description |
-|-----------|-------------|
-| **Proportion threshold for outlier detection** | Adjusts the threshold for proportional contribution to flag a facility-month as an outlier |
-| **Minimum count threshold for consideration** | Defines the minimum count required for a facility-month to be considered an outlier |
-| **Number of MADs** | Outliers are defined as observations more than X times the median absolute deviation (MAD) away from the facility's median value for the indicator |
-| **Indicators subjected to DQA** | Defines which indicators are included for assessment of outliers and completeness for inclusion in the DQA score |
-| **Consistency pairs used** | Defines which indicator pairs are used for consistency analysis (the expected ratio ranges are fixed in the module) |
-| **Admin level used to join facilities to corresponding geo-consistency** | Defines the administrative level at which consistency is assessed (default admin_area_3) |
+- **Proportion threshold for outlier detection**: proportional-contribution threshold for flagging a facility-month as an outlier
+- **Minimum count threshold for consideration**: minimum count for a facility-month to be considered an outlier
+- **Number of MADs**: a value is an outlier if it is more than X median absolute deviations (MAD) from the facility's median for the indicator
+- **Indicators subjected to DQA**: indicators assessed for outliers and completeness and included in the DQA score
+- **Consistency pairs used**: indicator pairs used for consistency (expected ratio ranges are fixed in the module)
+- **Admin level used to join facilities to corresponding geo-consistency**: admin level at which consistency is assessed (default admin_area_3)
 
 <!--
 PRESENTER NOTES:
@@ -1771,24 +1779,23 @@ PRESENTER NOTES:
 
 <div style="font-size: 0.9em;">
 
-Related indicators should keep their expected logical relationships. FASTR checks these pairs:
+FASTR checks that related indicators keep their expected relationship:
 
 | Indicator pair | Expected relationship |
 |----------------|----------------------|
-| ANC1/ANC4 | Ratio should be at least 0.95 |
-| Penta1/Penta3 | Ratio should be at least 0.95 |
-| BCG/Facility delivery | Ratio should be within 30% (i.e. >=0.7 and <=1.3) |
+| ANC1/ANC4 | Ratio at least 0.95 |
+| Penta1/Penta3 | Ratio at least 0.95 |
+| BCG/Facility delivery | Ratio within 30% (≥0.7 and ≤1.3) |
 
-First ANC visits should always outnumber fourth ANC visits.
+BCG is a birth-dose vaccine, so BCG and facility deliveries should be equal; the relationship varies more, hence 30%.
 
-BCG is a birth-dose vaccine, so BCG and facility deliveries should be equal. This relationship varies more, so the range is within 30%.
-
-FASTR assesses consistency at the **district level**, not facility level: a woman may have her ANC1 visit at a health post but go to the district hospital for ANC4.
+FASTR checks at **district level**: a woman may have ANC1 at a health post and ANC4 at the district hospital.
 
 </div>
 
 <!--
 PRESENTER NOTES:
+- First ANC visits should always outnumber fourth ANC visits.
 - Patients often use different facilities within the same district; assessing at district level accounts for this movement.
 -->
 <!-- /SLIDE -->

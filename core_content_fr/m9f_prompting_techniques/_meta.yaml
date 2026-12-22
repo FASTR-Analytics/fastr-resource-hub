@@ -39,7 +39,7 @@ slides:
 - file: m9f_4b_introducing_prompt_library.md
   order: 4.02
   variant: full
-  title: Ce qu'il y a dans la bibliothèque de prompts FASTR
+  title: Dans la bibliothèque de prompts FASTR
 - file: m9f_5_working_from_pdf_template.md
   order: 5.0
   variant: full

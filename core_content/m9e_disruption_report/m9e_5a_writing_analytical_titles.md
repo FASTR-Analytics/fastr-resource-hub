@@ -6,7 +6,7 @@ paginate: true
 
 ## Writing analytical slide titles
 
-When you refine the AI's draft, the title is the first thing to check. **A good title is a finding, not a description.** The reader should understand the main message without reading the rest of the slide.
+**A good title is a finding, not a description.**
 
 | | Title |
 |---|-------|
@@ -19,4 +19,8 @@ When you refine the AI's draft, the title is the first thing to check. **A good 
 - What it **means** for the program
 - What **questions** it raises
 
-If a slide's title is just an indicator name, rewrite it. If the interpretation doesn't answer the three questions, ask the AI to refine it — or rewrite yourself.
+<!--
+PRESENTER NOTES:
+- When you refine the AI's draft, the title is the first thing to check. The reader should understand the main message without reading the rest of the slide.
+- If a slide's title is just an indicator name, rewrite it. If the interpretation doesn't answer the three questions, ask the AI to refine it, or rewrite it yourself.
+-->

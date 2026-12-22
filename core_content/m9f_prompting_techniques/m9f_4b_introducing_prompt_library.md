@@ -6,8 +6,6 @@ paginate: true
 
 ## What's inside the FASTR prompt library
 
-The library is organized by the questions you actually ask of your data. Each category groups prompts that follow the same purpose — pick the one closest to what you need today.
-
 | Category | Purpose |
 |----------|---------|
 | **Getting started** | Orient yourself: what data is available? |
@@ -19,3 +17,8 @@ The library is organized by the questions you actually ask of your data. Each ca
 | **Workflows** | Go from insight to slide, quick deck, or data story |
 | **Methodology** | Understand how FASTR works |
 | **Standardized reports** | Generate full disruption reports with guided prompts |
+
+<!--
+PRESENTER NOTES:
+- The library is organized by the questions you actually ask of your data. Each category groups prompts with the same purpose; pick the one closest to what you need today.
+-->

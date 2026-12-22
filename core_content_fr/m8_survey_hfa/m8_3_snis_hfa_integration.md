@@ -6,34 +6,40 @@ paginate: true
 
 <!-- _class: two-panel -->
 
-## Pourquoi intégrer SNIS et enquêtes FOSA ?
+## Pourquoi croiser SNIS et enquêtes FOSA ?
 
-Aucune des deux sources ne répond seule à la question. Le SNIS dit quels services ont été fournis. Les enquêtes FOSA disent quels services *pouvaient* l'être. Lus ensemble, ils expliquent pourquoi un chiffre a bougé et où agir.
+Le SNIS montre les services fournis ; l'enquête FOSA, ceux qui *pouvaient* l'être. Ensemble, ils expliquent pourquoi un chiffre a bougé.
 
 <div class="panel-layout">
 
 <div>
 
 ### SNIS — DHIS2
-*Données de routine, mensuelles*
+*Routine, mensuel*
 
 - Mesure le **volume** : visites, doses, accouchements
-- Détecte les changements de prestation à mesure qu'ils surviennent
-- N'explique **pas** pourquoi un changement s'est produit
+- Détecte les changements dès qu'ils surviennent
+- N'explique **pas** pourquoi ils se produisent
 
 </div>
 
 <div>
 
-### Enquête FOSA — enquête téléphonique
+### Enquête FOSA — par téléphone
 *Trimestrielle*
 
 - Mesure la **capacité opérationnelle** : personnel, intrants, infrastructures
-- Détecte les manques côté offre, établissement par établissement
-- Ne mesure **pas** si le manque a affecté la prestation
+- Repère les manques, FOSA par FOSA
+- Ne dit **pas** s'ils ont affecté les services
 
 </div>
 
 </div>
 
-> **Exemple concret.** Dans une région, les CPN1 baissent de 20 % (SNIS) et 60 % des formations sanitaires signalent des ruptures d'intrants de CPN (enquête FOSA) : la baisse est liée à l'offre. Aucun des deux chiffres ne permet à lui seul cette conclusion.
+> **Exemple.** CPN1 en baisse de 20 % dans une région (SNIS), 60 % de ses FOSA sans intrants CPN (FOSA) ⇒ baisse liée à l'offre.
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Aucune des deux sources ne répond seule à la question. Lus ensemble, le SNIS et les enquêtes FOSA expliquent pourquoi un chiffre a bougé et où agir.
+- Dans l'exemple, aucun des deux chiffres ne permet à lui seul de conclure que la baisse est liée à l'offre.
+-->

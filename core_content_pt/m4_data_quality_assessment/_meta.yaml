@@ -10,7 +10,7 @@ slides:
 - file: m4_1a_measures_data_quality_detailed.md
   order: 1.01
   variant: full
-  title: Medidas de qualidade dos dados - detalhadas
+  title: Qualidade dos dados em detalhe
 - file: m4_1b_approach_to_dqa.md
   order: 1.02
   variant: full
@@ -42,7 +42,7 @@ slides:
 - file: m4_3a_outlier_investigation.md
   order: 3.01
   variant: full
-  title: Investigando um outlier sinalizado
+  title: Investigar um valor atípico assinalado
 - file: m4_3c_outlier_detection_methodology.md
   order: 3.03
   variant: full
@@ -58,7 +58,7 @@ slides:
 - file: m4_4b_internal_consistency.md
   order: 4.02
   variant: full
-  title: Porquê avaliar a consistência a nível distrital?
+  title: Porquê verificar a nível distrital?
 - file: m4_4c_internal_consistency_output.md
   order: 4.03
   variant: full
@@ -66,7 +66,7 @@ slides:
 - file: m4_5_overall_dqa_score.md
   order: 5.0
   variant: full
-  title: Pontuação resumida da qualidade dos dados
+  title: Pontuação-resumo da qualidade
 - file: m4_5c_overall_dqa_score_output.md
   order: 5.03
   variant: full
@@ -90,7 +90,7 @@ slides:
 - file: m4_s1b_dqa_pipeline_overview.md
   order: 1.02
   variant: condensed
-  title: Abordagem FASTR para a qualidade dos dados
+  title: Abordagem FASTR à qualidade dos dados
 - file: m4_s2_dqa_rationale_objectives.md
   order: 2.0
   variant: condensed
@@ -126,7 +126,7 @@ slides:
 - file: m4_s5_dqa_score_summary.md
   order: 5.0
   variant: condensed
-  title: Pontuação resumida da qualidade dos dados
+  title: Pontuação-resumo da qualidade
 - file: m4_s5b_dqa_score_summary.md
   order: 5.02
   variant: condensed

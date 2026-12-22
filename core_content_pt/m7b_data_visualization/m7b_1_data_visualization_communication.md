@@ -6,9 +6,9 @@ paginate: true
 
 ## Passar dos dados às mensagens-chave
 
-Uma análise FASTR produz dezenas de **resultados**: pontuações de qualidade dos dados, taxas de valores atípicos por distrito, estimativas de cobertura, sinais de perturbação. Nenhum deles é ainda uma mensagem.
+Uma análise FASTR produz dezenas de **resultados**: pontuações de qualidade, valores atípicos por distrito, cobertura, sinais de perturbação. Nenhum é ainda uma mensagem.
 
-Uma **mensagem-chave** é o que alguém deve decidir, fazer ou recordar depois de os ver: o "e então?" numa ou duas frases.
+Uma **mensagem-chave** é o que se deve decidir, fazer ou recordar depois de os ver: o "e então?" numa ou duas frases.
 
 | | Resultado | Mensagem-chave |
 |---|---|---|

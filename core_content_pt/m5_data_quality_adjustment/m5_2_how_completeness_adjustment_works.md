@@ -4,18 +4,23 @@ theme: fastr
 paginate: true
 ---
 
-## Como funciona o ajuste de completude
+## Ajuste de completude
 
-Uma unidade sanitária que falha um mês de relatório parece, nos dados brutos, ter uma queda súbita para zero - uma queda nos serviços que não aconteceu de facto. O FASTR preenche estas lacunas com estimativas extraídas de um quadro de média móvel de sete meses ancorado no historial de relatórios da própria unidade sanitária.
+Um mês sem relatório parece uma queda para zero nos dados brutos. O FASTR preenche a lacuna a partir do histórico da própria unidade sanitária, por esta ordem:
 
-| Prioridade | Método | Quando aplicado |
-|---|---|---|
-| 1 | Média centrada de 7 meses | Existem dados suficientes antes e depois da lacuna |
-| 2 | Média de 7 meses para frente | O intervalo está no início da série temporal |
-| 3 | Média de 7 meses para trás | O intervalo está no final da série temporal |
-| 4 | Mesmo mês, ano anterior | Quando as médias móveis não são possíveis |
-| 5 | Média histórica da unidade sanitária | Recurso final |
+| Método | Quando aplicado |
+|---|---|
+| 1. Média centrada de 7 meses | Dados suficientes antes e depois da lacuna |
+| 2. Média de 7 meses para a frente | Lacuna no início da série |
+| 3. Média de 7 meses para trás | Lacuna no fim da série |
+| 4. Mesmo mês, ano anterior | Médias móveis impossíveis |
+| 5. Média histórica da unidade sanitária | Último recurso |
 
-Só são preenchidos os meses dentro do período de comunicação ativo da unidade sanitária; os meses em que a unidade sanitária estava inativa não são preenchidos.
+Os meses em que a unidade sanitária estava inativa não são preenchidos.
 
-O resultado: as lacunas temporárias na comunicação de dados já não se traduzem em declínios artificiais no volume de serviços medido.
+<!--
+NOTAS DO APRESENTADOR:
+- Uma unidade sanitária que falha um mês de relatório parece, nos dados brutos, ter uma queda súbita para zero: uma queda nos serviços que não aconteceu
+- Só são preenchidos os meses dentro do período de reporte ativo da unidade sanitária
+- O resultado: as lacunas temporárias de reporte já não se traduzem em quedas artificiais no volume de serviços medido
+-->

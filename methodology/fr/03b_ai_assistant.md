@@ -103,14 +103,14 @@ La plateforme FASTR inclut un assistant IA qui fournit un support à la demande 
 
 - « Quelles régions ont le plus de valeurs aberrantes ? »
 - « Comment la complétude des rapports a-t-elle évolué ? »
-- Crée des graphiques et des explications à la volée
+- Crée graphiques et explications à la volée
 
 </div>
 <div>
 
 **Expliquer la méthodologie**
 
-- « Comment les valeurs aberrantes sont-elles détectées ? »
+- « Comment détecte-t-on les valeurs aberrantes ? »
 - « Que signifie ce score de qualité des données ? »
 - S'appuie sur la documentation de la plateforme
 
@@ -119,9 +119,9 @@ La plateforme FASTR inclut un assistant IA qui fournit un support à la demande 
 
 **Aider à construire des rapports**
 
-- Générer des présentations à partir de vos données
-- Combiner graphiques enregistrés et texte narratif
-- Créer des présentations pour différents publics
+- Générer des présentations depuis vos données
+- Combiner graphiques et texte narratif
+- Adapter les présentations à chaque public
 
 </div>
 </div>
@@ -193,21 +193,26 @@ IA : *Construit une diapositive mettant en évidence les domaines prioritaires p
 <!-- SLIDE:mai_6a -->
 ## Qu'est-ce qu'un bon prompt ?
 
-Un bon prompt indique ce que vous voulez, pour qui, sur quelles données, et à quoi ressemble une bonne réponse. Six éléments à préciser :
+| Élément | Exemple |
+|---------|---------|
+| **Objectif** | *Interpréter pour une revue trimestrielle* |
+| **Public** | *Directeurs district MSP, langage simple* |
+| **Géographie, période, périmètre** | *Nigeria, T1–T4 2024, CPN4 et accouchements assistés* |
+| **Consignes d'interprétation** | *Perturbations durables, sans spéculer sur les causes* |
+| **Format de sortie** | *Trois puces pour diapo, moins de 15 mots chacune* |
+| **Garde-fous** | *Ne pas extrapoler au-delà du graphique* |
 
-| # | Élément | Ce qu'il faut préciser | Exemple |
-|---|---------|------------------------|---------|
-| 1 | **Objectif** | La tâche et le cas d'usage | *Interpréter pour une revue de performance trimestrielle* |
-| 2 | **Public** | Qui le lit, à quel niveau technique | *Directeurs district MSP, langage simple* |
-| 3 | **Géographie, période, périmètre** | Pays ou zone, période, indicateurs | *Nigeria, T1 à T4 2024, CPN4 et accouchements assistés* |
-| 4 | **Consignes d'interprétation** | Tendances, comparaisons, perturbations ; description ou implications | *Identifier les perturbations soutenues ; ne pas spéculer sur les causes* |
-| 5 | **Format de sortie** | Puces ou narratif ; prêt pour diapo ou prose ; longueur | *Trois puces prêtes pour diapo, moins de 15 mots chacune* |
-| 6 | **Garde-fous** | Rester ancré dans les données ; signaler l'incertitude ou les problèmes de qualité | *Ne pas extrapoler au-delà du graphique* |
-
-**Règle simple :** avant d'envoyer, relisez le prompt. S'il n'est pas évident ce qui doit revenir, ajoutez un détail de plus.
+**Règle simple :** relisez le prompt avant d'envoyer ; si la réponse attendue n'est pas évidente, ajoutez un détail.
 
 <!--
 NOTES POUR LE FACILITATEUR :
+- Un bon prompt indique ce que vous voulez, pour qui, sur quelles données, et à quoi ressemble une bonne réponse. Six éléments à préciser :
+  - Objectif : la tâche et le cas d'usage
+  - Public : qui le lit, à quel niveau technique
+  - Géographie, période, périmètre : pays ou zone, période, indicateurs
+  - Consignes d'interprétation : tendances, comparaisons, perturbations ; description ou implications
+  - Format de sortie : puces ou narratif ; prêt pour diapo ou prose ; longueur
+  - Garde-fous : rester ancré dans les données ; signaler l'incertitude ou les problèmes de qualité
 - Le but n'est pas de mémoriser les six éléments. C'est l'habitude de se demander « ai-je dit à l'IA tout ce dont elle a besoin ? ».
 - Faire une démo en direct : écrire un prompt qui omet la moitié de ces éléments, l'exécuter, puis ajouter les pièces manquantes et relancer. Le contraste, c'est la leçon.
 - Manque le plus courant en pratique : les gens omettent le format. L'IA part par défaut sur de longs paragraphes alors qu'il fallait des puces prêtes pour diapo.
@@ -219,12 +224,17 @@ NOTES POUR LE FACILITATEUR :
 <!-- SLIDE:mai_8 -->
 ## Que se passe-t-il quand vous vous déconnectez
 
-| Contenu | Sauvegardé ? | Notes |
+| Contenu | Sauvegardé ? | Où |
 |---------|--------------|-------|
-| Votre conversation IA | Temporaire | Les conversations IA sont sauvegardées localement dans le navigateur et visibles uniquement par la personne qui utilise ce navigateur. Rafraîchir la page ou fermer l'onglet n'efface pas la conversation. L'historique disparaît seulement si le cache du navigateur est vidé ou qu'un autre navigateur ou appareil est utilisé. |
+| Votre conversation IA | Temporaire | Dans ce navigateur seulement, visible par vous seul ; perdue si le cache est vidé ou si vous changez de navigateur ou d'appareil |
 | Présentations / rapports que vous créez | Permanent | Sur la page Produits, visibles par quiconque y a accès |
 | Visualisations sauvegardées | Permanent | Restent sur la page Produits |
 | Exports téléchargés | Permanent | Sauvegardés sur votre ordinateur |
+
+<!--
+NOTES POUR LE FACILITATEUR :
+- Les conversations IA sont sauvegardées localement dans le navigateur et visibles uniquement par la personne qui utilise ce navigateur. Rafraîchir la page ou fermer l'onglet n'efface pas la conversation. L'historique disparaît seulement si le cache du navigateur est vidé ou qu'un autre navigateur ou appareil est utilisé.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:mai_8a -->
@@ -260,17 +270,16 @@ Quiconque a accès à un produit le voit.
 
 | Qui | Action | Résultat |
 |-----|--------|----------|
-| **Dr Amina** (directrice) | Demande à l'IA la couverture, explore en privé, crée une présentation | Présentation visible par tous |
-| **Mohamed** (gestionnaire données) | Demande les lacunes de rapportage, sauvegarde un graphique | Graphique sur la page Produits pour l'équipe |
-| **Fatima** (chargée de programme) | Ouvre les diapos d'Amina, utilise le graphique de Mohamed, demande à l'IA d'expliquer | Reçoit une explication privée |
+| **Dr Amina** (directrice) | Explore la couverture avec l'IA, crée une présentation | Visible par tous |
+| **Mohamed** (gestionnaire données) | Interroge l'IA sur les lacunes de rapportage, sauvegarde un graphique | Graphique sur la page Produits |
+| **Fatima** (chargée de programme) | Ouvre la présentation d'Amina, utilise le graphique de Mohamed, demande une explication à l'IA | Explication privée |
 
-**Ce que chacun voit :**
+**Deux personnes peuvent utiliser l'IA pour ajouter à la même présentation en même temps.** Chaque chat reste privé ; chaque IA voit les changements de la présentation, pas la conversation.
 
-- Ses propres conversations IA — oui
-- Diapositives et graphiques sauvegardés des autres — oui
-- Questions privées des autres — non
-
-**Deux personnes peuvent utiliser l'assistant IA pour ajouter à la même présentation en même temps.** Chaque chat reste privé, et chaque instance IA ne voit que les changements faits sur la présentation — pas la conversation.
+<!--
+NOTES POUR LE FACILITATEUR :
+- Chacun voit ses propres conversations IA et les diapos et graphiques sauvegardés par les autres, mais pas leurs questions privées.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:mai_4 -->

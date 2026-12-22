@@ -10,7 +10,7 @@ slides:
 - file: m5_2_how_completeness_adjustment_works.md
   order: 2.0
   variant: full
-  title: Como funciona o ajuste de completude
+  title: Ajuste de completude
 - file: m5_2a_completeness_adjustment_output.md
   order: 2.01
   variant: full
@@ -22,7 +22,7 @@ slides:
 - file: m5_3a_how_outlier_adjustment_works.md
   order: 3.01
   variant: full
-  title: Como funciona o ajuste de outlier
+  title: Ajuste de valores atípicos
 - file: m5_3b_outlier_adjustment_output.md
   order: 3.02
   variant: full

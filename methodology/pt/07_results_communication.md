@@ -289,24 +289,24 @@ As subidas e descidas de curto prazo podem ser variação normal. Dar atenção 
 <!-- SLIDE:m7a_1c -->
 ## Interpretar os resultados dos módulos FASTR
 
-Cada módulo FASTR exige as suas próprias verificações antes de se tirar uma conclusão dos seus gráficos.
+Cada módulo FASTR exige as suas próprias verificações antes de se tirar conclusões.
 
 <div style="display: flex; gap: 2em;">
 <div style="flex: 1;">
 
 **Avaliação da qualidade dos dados**
-Pontuações baixas podem refletir a forma como os dados são introduzidos, e não a qualidade dos serviços. Identificar a componente (completude, valores atípicos, consistência) que determina a pontuação.
+Uma pontuação baixa pode refletir a introdução dos dados, e não a qualidade dos serviços. Identificar a componente em causa (completude, valores atípicos, consistência).
 
 <br/>
 
 **Utilização dos serviços**
-Distinguir os padrões sazonais das perturbações reais. A comparação com o mesmo período do ano anterior separa as mudanças no programa da variação normal.
+Distinguir padrões sazonais de perturbações reais. Comparar com o mesmo período do ano anterior isola as mudanças no programa.
 
 </div>
 <div style="flex: 1;">
 
 **Estimativas de cobertura**
-Uma cobertura acima de 100% significa que os números do HMIS e a estimativa da população não coincidem. Verificar se o denominador corresponde à população servida pelas unidades sanitárias.
+Uma cobertura acima de 100% indica que o HMIS e a estimativa da população não coincidem. Verificar se o denominador corresponde à população servida.
 
 <br/>
 
@@ -320,9 +320,9 @@ Analisar os padrões a vários níveis geográficos. A desagregação subnaciona
 <!-- SLIDE:m7b_1 -->
 ## Passar dos dados às mensagens-chave
 
-Uma análise FASTR produz dezenas de **resultados**: pontuações de qualidade dos dados, taxas de valores atípicos por distrito, estimativas de cobertura, sinais de perturbação. Nenhum deles é ainda uma mensagem.
+Uma análise FASTR produz dezenas de **resultados**: pontuações de qualidade, valores atípicos por distrito, cobertura, sinais de perturbação. Nenhum é ainda uma mensagem.
 
-Uma **mensagem-chave** é o que alguém deve decidir, fazer ou recordar depois de os ver: o "e então?" numa ou duas frases.
+Uma **mensagem-chave** é o que se deve decidir, fazer ou recordar depois de os ver: o "e então?" numa ou duas frases.
 
 | | Resultado | Mensagem-chave |
 |---|---|---|
@@ -349,19 +349,19 @@ O resultado pertence ao relatório. A mensagem-chave pertence ao resumo de três
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7b_1b -->
-## Escolher o formato de relatório adequado
+## Escolher o formato do relatório
 
-### Principais considerações
+### Considerações
 - **Público:** quem vai utilizar o relatório?
 - **Objetivo:** informar, persuadir, resumir ou analisar?
-- **Nível de detalhe:** um resumo curto ou uma análise completa?
-- **Acesso:** como vai o público receber e utilizar o relatório?
+- **Nível de detalhe:** resumo curto ou análise completa?
+- **Acesso:** como vai o público recebê-lo e utilizá-lo?
 
 | Público | Formato |
 |---------|---------|
-| Funcionários governamentais e decisores políticos | Apresentação curta e resumo executivo em PDF |
-| Peritos técnicos e investigadores | Relatório completo em Word ou PDF, com anexo de dados |
-| Público em geral e organizações de sensibilização | Infografias e cartazes |
+| Governo e decisores políticos | Apresentação curta e resumo executivo em PDF |
+| Peritos e investigadores | Relatório completo em Word ou PDF com anexo de dados |
+| Público em geral e grupos de advocacia | Infografias e cartazes |
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1c -->
@@ -393,19 +393,20 @@ Públicos diferentes precisam de produtos diferentes a partir dos mesmos dados.
 <!-- SLIDE:m7d_1 -->
 ## Contar histórias com dados
 
-Uma história de dados insere gráficos e números numa narrativa que ajuda as pessoas a decidir o que fazer.
-
-**Elementos de uma história de dados:**
-
-| Elemento | Descrição |
+| Elemento da história | Descrição |
 |----------|-----------|
 | **Enredo** | A que perguntas vão os dados responder? |
 | **Cenário** | Qual é o contexto? |
 | **Público** | A quem se destina esta história? |
-| **Problema** | Qual é o principal problema de saúde ou constatação? |
+| **Problema** | Qual é o principal problema ou constatação? |
 | **Implicação** | Que ações ou recomendações decorrem daí? |
 
-**Lembrar:** uma história diz o que os dados mostram, *porque é importante* e *o que fazer em relação a isso*.
+**Lembrar:** uma história diz o que os dados mostram, *porque é importante* e *o que fazer*.
+
+<!--
+NOTAS DO APRESENTADOR:
+- Uma história de dados insere gráficos e números numa narrativa que ajuda as pessoas a decidir o que fazer.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7d_1a -->
@@ -429,35 +430,36 @@ A história nomeia o público, diz porque a queda é provavelmente real e acaba 
 <!-- SLIDE:m7e_1 -->
 ## Ligar os resultados a ações
 
-Os dados só são úteis quando conduzem a decisões e ações. Muitos relatórios são produzidos mas nunca utilizados, e as suas constatações nunca mudam o programa.
-
-**Das constatações às ações:**
+Os dados só são úteis quando conduzem a decisões e ações.
 
 | Constatação | Ações possíveis |
 |--------------|------------|
-| "A Penta3 desceu 15% na Região Norte" | Investigar a causa de fundo, redistribuir as vacinas, reforçar as atividades de extensão |
-| "Cobertura de CPN4 abaixo da meta em 3 distritos" | Direcionar a supervisão formativa, rever os circuitos de referência |
-| "Qualidade dos dados fraca em 2 unidades sanitárias" | Formar em qualidade dos dados, investigar os obstáculos à notificação |
+| "Penta3 desceu 15% na Região Norte" | Investigar a causa, redistribuir vacinas, reforçar a extensão |
+| "CPN4 abaixo da meta em 3 distritos" | Direcionar a supervisão formativa, rever os circuitos de referência |
+| "Dados de fraca qualidade em 2 unidades" | Formar em qualidade dos dados, investigar os obstáculos à notificação |
 
-**Pergunta-chave:** para cada constatação, perguntar "Que decisão ou ação é que isto informa?"
+**Pergunta-chave:** para cada constatação, perguntar "Que decisão ou ação isto informa?"
+
+<!--
+NOTAS DO APRESENTADOR:
+- Muitos relatórios são produzidos mas nunca utilizados, e as suas constatações nunca mudam o programa.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1a -->
 ## Três esferas de influência
 
-O quadro das três esferas aponta para as ações que a equipa pode tomar a partir dos seus dados.
-
 <div class="columns">
 <div>
 
 **Esfera de controlo:** o que a equipa decide por si.
-*Busca ativa de faltosos, revisão dos registos, coordenação das atividades de extensão.*
+*Busca ativa de faltosos, revisão dos registos, atividades de extensão.*
 
-**Esfera de influência:** o que a equipa não decide sozinha, mas pode influenciar.
+**Esfera de influência:** o que a equipa pode influenciar sem decidir sozinha.
 *Envolver parceiros, garantir a logística, defender políticas.*
 
 **Esfera de preocupação:** o que está fora do controlo da equipa.
-*Política nacional, financiamento externo, tendências demográficas. Registar como contexto.*
+*Política nacional, financiamento externo, demografia. Registar como contexto.*
 
 </div>
 <div>
@@ -468,6 +470,11 @@ O quadro das três esferas aponta para as ações que a equipa pode tomar a part
 </div>
 
 *Construir os planos de ação sobre o que se controla e depois sobre o que se pode influenciar.*
+
+<!--
+NOTAS DO APRESENTADOR:
+- O quadro das três esferas aponta para as ações que a equipa pode tomar a partir dos seus dados.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1b -->
@@ -492,21 +499,24 @@ O quadro das três esferas aponta para as ações que a equipa pode tomar a part
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7f_1 -->
-## Construir um roteiro para uma utilização sustentada
-
-Ligar os resultados a ações é o primeiro passo. Um roteiro transforma isso num hábito, para que a análise pontual se torne **utilização rotineira dos dados**.
-
-**Principais componentes de um roteiro de sustentabilidade:**
+## Um roteiro para uma utilização sustentada
 
 | Componente | Perguntas a responder |
 |-----------|-------------------|
-| **Frequência** | Com que frequência vamos atualizar e divulgar as análises? (Trimestralmente?) |
-| **Responsabilidade** | Quem importa os dados? Quem elabora os relatórios? Quem apresenta? |
-| **Reuniões** | Que reuniões existentes vamos utilizar? (Grupo técnico de trabalho da SRMNIA-N, revisões dos CSP?) |
+| **Frequência** | Com que frequência atualizar e divulgar as análises? |
+| **Funções** | Quem importa os dados, faz os relatórios, apresenta? |
+| **Reuniões** | Que reuniões existentes utilizar? |
 | **Garantia de qualidade** | Quem revê os produtos antes da divulgação? |
-| **Ciclo de retorno** | Como vamos acompanhar se os dados são utilizados nas decisões? |
+| **Retorno** | Como verificar se os dados servem as decisões? |
 
-**Objetivo:** o FASTR passa a fazer parte da monitorização e avaliação de rotina.
+**Objetivo:** o FASTR faz parte da monitorização e avaliação de rotina.
+
+<!--
+NOTAS DO APRESENTADOR:
+- Ligar os resultados a ações é o primeiro passo. Um roteiro transforma isso num hábito, para que a análise pontual se torne utilização rotineira dos dados.
+- Frequência: por exemplo, trimestral.
+- Reuniões: por exemplo o grupo técnico de trabalho da SRMNIA-N ou as revisões dos CSP.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7f_1a -->

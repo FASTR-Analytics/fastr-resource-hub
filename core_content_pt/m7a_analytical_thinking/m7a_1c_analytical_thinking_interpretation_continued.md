@@ -6,24 +6,24 @@ paginate: true
 
 ## Interpretar os resultados dos módulos FASTR
 
-Cada módulo FASTR exige as suas próprias verificações antes de se tirar uma conclusão dos seus gráficos.
+Cada módulo FASTR exige as suas próprias verificações antes de se tirar conclusões.
 
 <div style="display: flex; gap: 2em;">
 <div style="flex: 1;">
 
 **Avaliação da qualidade dos dados**
-Pontuações baixas podem refletir a forma como os dados são introduzidos, e não a qualidade dos serviços. Identificar a componente (completude, valores atípicos, consistência) que determina a pontuação.
+Uma pontuação baixa pode refletir a introdução dos dados, e não a qualidade dos serviços. Identificar a componente em causa (completude, valores atípicos, consistência).
 
 <br/>
 
 **Utilização dos serviços**
-Distinguir os padrões sazonais das perturbações reais. A comparação com o mesmo período do ano anterior separa as mudanças no programa da variação normal.
+Distinguir padrões sazonais de perturbações reais. Comparar com o mesmo período do ano anterior isola as mudanças no programa.
 
 </div>
 <div style="flex: 1;">
 
 **Estimativas de cobertura**
-Uma cobertura acima de 100% significa que os números do HMIS e a estimativa da população não coincidem. Verificar se o denominador corresponde à população servida pelas unidades sanitárias.
+Uma cobertura acima de 100% indica que o HMIS e a estimativa da população não coincidem. Verificar se o denominador corresponde à população servida.
 
 <br/>
 

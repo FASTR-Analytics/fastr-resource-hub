@@ -8,8 +8,6 @@ paginate: true
 
 ## Estrutura do inquérito — 10 módulos
 
-As perguntas provêm do quadro PHCMFI da OMS e estão harmonizadas com as ferramentas de avaliação de unidades HHFA, SARA, SPA e SDI. O resultado é um instrumento modular que os países adaptam ao seu contexto.
-
 <div class="panel-layout">
 
 <div>
@@ -18,7 +16,7 @@ As perguntas provêm do quadro PHCMFI da OMS e estão harmonizadas com as ferram
 
 - Choques e resiliência *(todos os trimestres)*
 - Insumos médicos *(todos os trimestres)*
-- Infraestruturas *(interrupções-chave todos os trimestres; módulo completo uma vez por ano)*
+- Infraestruturas *(interrupções-chave a cada trimestre; completo uma vez por ano)*
 - Características da unidade
 - Disponibilidade de serviços
 - Financiamento
@@ -35,16 +33,21 @@ As perguntas provêm do quadro PHCMFI da OMS e estão harmonizadas com as ferram
 
 ### O que a ferramenta oferece
 
-- Retrato atualizado do desempenho dos cuidados de saúde primários
-- Capacidade operacional das unidades de cuidados de saúde primários
-- Principais lacunas na prestação de serviços
-- Efeito de choques externos ou reformas nos serviços
-- Maior frequência e relevância para as políticas do que os inquéritos tradicionais às unidades
-
-*Os módulos opcionais incluem preparação para emergências, vacinação (com a Gavi), capacidade operacional em CPN e capacidade operacional em partos e cuidados obstétricos e neonatais de emergência (CONEm).*
-
-</div>
+- Retrato atualizado dos cuidados primários
+- Capacidade operacional das unidades
+- Principais lacunas nos serviços
+- Efeito de choques ou reformas nos serviços
+- Mais frequente e útil às políticas do que os inquéritos clássicos
+- **100% adaptável**: os países acrescentam, retiram ou reordenam módulos
 
 </div>
 
-> O instrumento é **100% adaptável** pelos países — os módulos podem ser acrescentados, retirados ou reordenados segundo as prioridades locais.
+</div>
+
+<!--
+NOTAS DO APRESENTADOR:
+- As perguntas provêm do quadro PHCMFI da OMS e estão harmonizadas com as ferramentas de avaliação de unidades HHFA, SARA, SPA e SDI. O resultado é um instrumento modular que os países adaptam ao seu contexto.
+- O que a ferramenta oferece: retrato atualizado do desempenho dos cuidados de saúde primários; capacidade operacional das unidades de cuidados de saúde primários; principais lacunas na prestação de serviços.
+- Os módulos opcionais incluem preparação para emergências, vacinação (com a Gavi), capacidade operacional em CPN e capacidade operacional em partos e cuidados obstétricos e neonatais de emergência (CONEm).
+- Os módulos podem ser acrescentados, retirados ou reordenados segundo as prioridades locais.
+-->

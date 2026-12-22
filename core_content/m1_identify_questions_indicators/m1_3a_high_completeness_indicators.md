@@ -9,7 +9,7 @@ paginate: true
 High-completeness indicators are preferred because they:
 
 **Improve data reliability**
-More complete data reduces bias and provide a more representative picture of service delivery.
+More complete data reduces bias and provides a more representative picture of service delivery.
 
 **Support consistent analysis**
 High completeness enables meaningful comparisons across time and geographic areas.

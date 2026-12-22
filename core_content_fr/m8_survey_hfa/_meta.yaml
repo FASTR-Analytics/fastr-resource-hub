@@ -14,11 +14,11 @@ slides:
 - file: m8_1a_hfa_survey_design.md
   order: 1.01
   variant: full
-  title: Conception de l'enquête auprès des établissements de santé
+  title: Conception de l'enquête FOSA
 - file: m8_1b_adaptive_survey_content.md
   order: 1.02
   variant: full
-  title: Contenu adaptatif de l'enquête axé sur la SRMNIA-N
+  title: Contenu adaptatif, axé sur la SRMNIA-N
 - file: m8_1c_survey_structure_modules.md
   order: 1.03
   variant: full
@@ -30,7 +30,7 @@ slides:
 - file: m8_3_snis_hfa_integration.md
   order: 3.0
   variant: full
-  title: Pourquoi intégrer SNIS et enquêtes FOSA ?
+  title: Pourquoi croiser SNIS et enquêtes FOSA ?
 - file: m8_3a_triangulation_example.md
   order: 3.01
   variant: full
@@ -42,7 +42,7 @@ slides:
 - file: m8_3c_complete_results_chain.md
   order: 3.03
   variant: full
-  title: La chaîne complète des résultats avec les enquêtes FOSA
+  title: La chaîne de résultats avec les enquêtes FOSA
 - file: m8_4_topic_4.md
   order: 4.0
   variant: full
@@ -66,7 +66,7 @@ slides:
 - file: m8_4e_topic_4e.md
   order: 4.05
   variant: full
-  title: Vérifier les pondérations et les paramètres avant de générer les résultats
+  title: Vérifier les paramètres avant de générer
 - file: m8_4f_topic_4f.md
   order: 4.06
   variant: full

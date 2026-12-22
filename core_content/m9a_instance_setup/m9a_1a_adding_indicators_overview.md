@@ -6,19 +6,19 @@ paginate: true
 
 ## Adding indicators: one table, four types
 
+All indicators live in **one table**: **Data → HMIS → Indicators**.
+
 <div class="columns-text-left">
 <div>
 
-Your instance already holds the priority RMNCAH-N indicators. It may not hold every indicator your reports need. All indicators live in **one table**: **Data → HMIS → Indicators**.
+| Type | Numbers come from |
+|---|---|
+| **DHIS2 element** | A DHIS2 import |
+| **Uploaded** | A CSV file |
+| **Sum** | Its member indicators |
+| **Calculated** | A formula (`anc4 / anc1`) |
 
-| Type | What it is | Where its numbers come from |
-|---|---|---|
-| **DHIS2 element** | One DHIS2 data element or indicator | A DHIS2 import |
-| **Uploaded** | Values from a CSV file | The Imports page |
-| **Sum** | Other indicators added together | Computed from its members |
-| **Calculated** | A formula, e.g. `anc4 / anc1` | The Indicator values module, at package generation |
-
-**Special** rows (`anc1`, `delivery`, `bcg`…) are read by the modules by ID: fill them, do not recreate them.
+**Special** rows (`anc1`, `delivery`, `bcg`…): fill them, do not recreate them.
 
 </div>
 <div>
@@ -27,3 +27,10 @@ Your instance already holds the priority RMNCAH-N indicators. It may not hold ev
 
 </div>
 </div>
+
+<!--
+PRESENTER NOTES:
+- Your instance already holds the priority RMNCAH-N indicators. It may not hold every indicator your reports need.
+- DHIS2 element: one DHIS2 data element or indicator, filled by a DHIS2 import. Uploaded: values from a CSV file, loaded on the Imports page. Sum: other indicators added together, computed from its members. Calculated: a formula, computed by the Service utilization module at package generation.
+- Special rows are read by the modules by ID, so fill them rather than recreating them.
+-->

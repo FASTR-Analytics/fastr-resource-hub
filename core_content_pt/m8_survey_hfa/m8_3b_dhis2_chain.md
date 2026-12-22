@@ -6,9 +6,9 @@ paginate: true
 
 <!-- _class: dense-table -->
 
-## O que o DHIS2, sozinho, permite medir
+## O que o DHIS2 sozinho permite medir
 
-Só com os dados de rotina do HMIS já é possível responder a perguntas essenciais: *A cobertura dos partos institucionais está a subir ou a descer? Os partos estão a aumentar de forma significativa ao longo do tempo?* O que não consegue explicar é *porquê*: para isso é precisa uma fonte complementar.
+Só com o HMIS de rotina já se responde a perguntas essenciais: *A cobertura dos partos institucionais está a subir ou a descer? Os partos aumentam de forma significativa?* Para o *porquê*, é precisa outra fonte.
 
 | | PRODUTO | RESULTADO | IMPACTO |
 |---|--------|---------|--------|

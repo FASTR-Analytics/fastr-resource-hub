@@ -8,14 +8,13 @@ paginate: true
 
 | Who | Action | Result |
 |-----|--------|--------|
-| **Dr. Amina** (Director) | Asks AI about coverage, explores privately, creates slide deck | Deck now visible to all |
-| **Mohamed** (Data Manager) | Asks AI about reporting gaps, saves a chart | Chart on the Products page for the team |
-| **Fatima** (Program Officer) | Opens Amina's slides, uses Mohamed's chart, asks AI to explain | Gets private explanation |
+| **Dr. Amina** (Director) | Explores coverage with the AI, creates a deck | Deck visible to all |
+| **Mohamed** (Data Manager) | Asks the AI about reporting gaps, saves a chart | Chart on the Products page |
+| **Fatima** (Program Officer) | Opens Amina's deck, uses Mohamed's chart, asks the AI to explain | Private explanation |
 
-**What each person sees:**
+**Two people can use the AI to add to the same deck at the same time.** Each chat stays private; each AI sees the changes to the deck, not the conversation.
 
-- Their own AI conversations — Yes
-- Saved slides and charts from others — Yes
-- Each other's private questions — No
-
-**Two people can use the AI assistant to add to the same slide deck at the same time.** Each chat is private, and each AI instance sees only the changes made to the deck — not the conversation.
+<!--
+PRESENTER NOTES:
+- Each person sees their own AI conversations and the slides and charts others saved, but not each other's private questions.
+-->

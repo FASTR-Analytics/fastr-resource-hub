@@ -6,15 +6,13 @@ paginate: true
 
 <!-- _class: engagement -->
 
-## Zoom poll: What are your top priorities for this workshop?
+## Zoom poll: rank your priorities for this workshop
 
-Please rank the following (A–D) from most to least important:
-
-| | Priority |
+| | Priority (rank from most to least important) |
 |---|---|
-| **A** | Strengthen my ability to navigate the FASTR analytic platform |
-| **B** | Feel empowered with the necessary skills to translate technical outputs into actionable insights |
-| **C** | Develop key messages and evidence-based policy recommendations based on my country's data |
-| **D** | Develop a plan with my country team for dissemination, regular analytic updates, and integration of FASTR into routine M&E systems |
+| **A** | Strengthen my ability to navigate the FASTR analytics platform |
+| **B** | Gain the skills to turn technical outputs into actionable insights |
+| **C** | Develop key messages and evidence-based policy recommendations from my country's data |
+| **D** | Plan with my country team for dissemination, regular analytic updates, and integrating FASTR into routine M&E |
 
 ---

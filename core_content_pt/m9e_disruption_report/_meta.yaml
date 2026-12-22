@@ -2,11 +2,11 @@ slides:
 - file: m9e_0_report_structure.md
   order: 0.0
   variant: full
-  title: Como é um relatório de perturbações FASTR
+  title: O relatório de perturbações FASTR
 - file: m9e_1_manual_to_ai_reporting.md
   order: 1.0
   variant: full
-  title: Hora de construir a sua saída final
+  title: Hora de construir o seu produto final
 - file: m9e_2_creating_disruption_report_ai.md
   order: 2.0
   variant: full
@@ -26,27 +26,27 @@ slides:
 - file: m9e_2b_creating_disruption_report_ai.md
   order: 2.02
   variant: full
-  title: 'Compreender o prompt: o que é que ele faz?'
+  title: 'Compreender o prompt: o que faz?'
 - file: m9e_2c_creating_disruption_report_ai.md
   order: 2.03
   variant: full
-  title: O Assistente de IA pedirá os detalhes do seu relatório
+  title: O Assistente de IA pedirá os detalhes do relatório
 - file: m9e_3_ai_proposes_groupings.md
   order: 3.0
   variant: full
-  title: A IA proporá agrupamentos de indicadores
+  title: A IA vai propor agrupamentos de indicadores
 - file: m9e_4_confirm_ai_builds.md
   order: 4.0
   variant: full
-  title: Confirmar e a IA constrói os seus diapositivos
+  title: Confirme e a IA constrói os diapositivos
 - file: m9e_5_review_checklist.md
   order: 5.0
   variant: full
-  title: 'Lista de verificação de revisão: Verificando a saída da IA'
+  title: 'Lista de verificação: rever o resultado da IA'
 - file: m9e_5a_writing_analytical_titles.md
   order: 5.01
   variant: full
-  title: Escrever títulos de diapositivo analíticos
+  title: Escrever títulos analíticos
 - file: m9e_5b_report_settings.md
   order: 5.02
   variant: full
@@ -54,11 +54,11 @@ slides:
 - file: m9e_6_refine_disruption_report.md
   order: 6.0
   variant: full
-  title: 'Atividade: Aperfeiçoar o seu relatório de perturbação'
+  title: 'Atividade: Aperfeiçoar o relatório de perturbações'
 - file: m9e_6b_refine_disruption_report.md
   order: 6.02
   variant: full
-  title: 'Lista de verificação de revisão: Exercício 2 e Exercício 3'
+  title: 'Lista de verificação: Prompt 2 e Prompt 3'
 - file: m9e_7_peer_review_checklist.md
   order: 7.0
   variant: full

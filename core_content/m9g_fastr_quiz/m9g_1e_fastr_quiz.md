@@ -4,7 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## 4. A district reports 200 ANC1 visits but 350 ANC4 visits. This demonstrates a challenge with which data quality metric?
+## 4. Which data quality metric does this challenge?
+
+A district reports 200 ANC1 visits but 350 ANC4 visits.
 
 **A.** Consistency issue: ANC1 should always be higher than ANC4
 

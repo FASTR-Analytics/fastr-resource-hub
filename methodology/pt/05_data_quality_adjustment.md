@@ -906,21 +906,26 @@ NOTAS DO APRESENTADOR:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_3a -->
-## Como funciona o ajuste de outlier
+## Ajuste de valores atípicos
 
-Para cada valor assinalado, o FASTR calcula uma **média móvel** dos meses circundantes - uma janela de sete meses que capta o nível típico de comunicação da unidade sanitária sem ser distorcido pelo próprio valor atípico. O valor anómalo é então substituído por essa média.
+Cada valor assinalado é substituído por uma **média móvel** dos meses vizinhos, do histórico da própria unidade sanitária. Sem janela centrada possível, o FASTR recorre por ordem a:
 
-Quando uma janela centrada de sete meses não é possível (por exemplo, o outlier situa-se perto do início ou do fim da série temporal), o FASTR recorre a uma hierarquia de alternativas:
+| Método | Quando aplicado |
+|---|---|
+| 1. Média centrada de 7 meses | 3 meses antes + 3 depois, pelo menos 3 válidos |
+| 2. Média de 7 meses para a frente | Valor no início da série |
+| 3. Média de 7 meses para trás | Valor no fim da série |
+| 4. Mesmo mês, ano anterior | Médias móveis impossíveis |
+| 5. Média histórica da unidade sanitária | Último recurso |
 
-| Prioridade | Método | Quando aplicado |
-|---|---|---|
-| 1 | Média centrada de 7 meses | 3 meses antes + o mês + 3 meses depois, com pelo menos 3 meses válidos |
-| 2 | Média de 7 meses para frente | Dados anteriores insuficientes (outlier próximo ao início da série) |
-| 3 | Média de 7 meses para trás | Dados seguintes insuficientes (outlier perto do fim da série) |
-| 4 | Mesmo mês, ano anterior | Quando as médias móveis não são possíveis; útil para indicadores fortemente sazonais |
-| 5 | Média histórica da unidade sanitária | Recurso final quando não existem dados comparáveis recentes |
-
-A substituição é sempre ancorada no histórico de relatórios da própria unidade sanitária - nunca importada de outra unidade sanitária ou de uma média nacional.
+<!--
+NOTAS DO APRESENTADOR:
+- A janela de sete meses capta o nível habitual de reporte da unidade sanitária sem ser distorcida pelo próprio valor atípico
+- Janela centrada: 3 meses antes + o mês + 3 meses depois, com pelo menos 3 meses válidos
+- Mesmo mês, ano anterior: útil para indicadores fortemente sazonais
+- Média histórica: último recurso quando não existem dados comparáveis recentes
+- A substituição é sempre ancorada no histórico da própria unidade sanitária, nunca importada de outra unidade sanitária ou de uma média nacional
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_3b -->
@@ -946,21 +951,26 @@ A substituição é sempre ancorada no histórico de relatórios da própria uni
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_2 -->
-## Como funciona o ajuste de completude
+## Ajuste de completude
 
-Uma unidade sanitária que falha um mês de relatório parece, nos dados brutos, ter uma queda súbita para zero - uma queda nos serviços que não aconteceu de facto. O FASTR preenche estas lacunas com estimativas extraídas de um quadro de média móvel de sete meses ancorado no historial de relatórios da própria unidade sanitária.
+Um mês sem relatório parece uma queda para zero nos dados brutos. O FASTR preenche a lacuna a partir do histórico da própria unidade sanitária, por esta ordem:
 
-| Prioridade | Método | Quando aplicado |
-|---|---|---|
-| 1 | Média centrada de 7 meses | Existem dados suficientes antes e depois da lacuna |
-| 2 | Média de 7 meses para frente | O intervalo está no início da série temporal |
-| 3 | Média de 7 meses para trás | O intervalo está no final da série temporal |
-| 4 | Mesmo mês, ano anterior | Quando as médias móveis não são possíveis |
-| 5 | Média histórica da unidade sanitária | Recurso final |
+| Método | Quando aplicado |
+|---|---|
+| 1. Média centrada de 7 meses | Dados suficientes antes e depois da lacuna |
+| 2. Média de 7 meses para a frente | Lacuna no início da série |
+| 3. Média de 7 meses para trás | Lacuna no fim da série |
+| 4. Mesmo mês, ano anterior | Médias móveis impossíveis |
+| 5. Média histórica da unidade sanitária | Último recurso |
 
-Só são preenchidos os meses dentro do período de comunicação ativo da unidade sanitária; os meses em que a unidade sanitária estava inativa não são preenchidos.
+Os meses em que a unidade sanitária estava inativa não são preenchidos.
 
-O resultado: as lacunas temporárias na comunicação de dados já não se traduzem em declínios artificiais no volume de serviços medido.
+<!--
+NOTAS DO APRESENTADOR:
+- Uma unidade sanitária que falha um mês de relatório parece, nos dados brutos, ter uma queda súbita para zero: uma queda nos serviços que não aconteceu
+- Só são preenchidos os meses dentro do período de reporte ativo da unidade sanitária
+- O resultado: as lacunas temporárias de reporte já não se traduzem em quedas artificiais no volume de serviços medido
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_2a -->
@@ -993,17 +1003,15 @@ O resultado: as lacunas temporárias na comunicação de dados já não se tradu
 <!-- SLIDE:m5_s1 -->
 ## Como funciona o ajuste
 
-Os valores anómalos e os valores em falta são substituídos utilizando **médias móveis de 7 meses** a partir dos dados históricos de cada unidade sanitária. A mesma abordagem hierárquica aplica-se a ambos os ajustamentos:
+Os valores atípicos e os valores em falta são substituídos a partir do histórico de cada unidade sanitária, por esta ordem:
 
 | Prioridade | Método | Quando aplicado |
 |---|---|---|
 | 1 | Média centrada de 7 meses | Dados suficientes antes e depois do valor |
-| 2 | Média de 7 meses para frente | O valor está no início da série |
-| 3 | Média de 7 meses para trás | O valor está no final da série |
-| 4 | Mesmo mês, ano anterior | Quando as médias móveis não são possíveis |
-| 5 | Média histórica da unidade sanitária | Recurso final |
-
-A substituição é baseada no próprio padrão da unidade sanitária, de modo que cada ajuste permanece ancorado ao que a unidade sanitária normalmente reporta.
+| 2 | Média de 7 meses para a frente | Valor no início da série |
+| 3 | Média de 7 meses para trás | Valor no fim da série |
+| 4 | Mesmo mês, ano anterior | Médias móveis impossíveis |
+| 5 | Média histórica da unidade sanitária | Último recurso |
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_s1a -->

@@ -18,8 +18,7 @@ slides:
 - file: m9g_1e_fastr_quiz.md
   order: 1.05
   variant: full
-  title: 4. Un district rapporte 200 visites CPN1 mais 350 visites CPN4. Cela démontre
-    un problème avec quelle dimension de qualité des données ?
+  title: 4. Quelle dimension de la qualité des données est en cause ?
 - file: m9g_1f_fastr_quiz.md
   order: 1.06
   variant: full

@@ -6,15 +6,13 @@ paginate: true
 
 ## Three spheres of influence
 
-The three spheres framework points to the actions you can take from your data.
-
 <div class="columns">
 <div>
 
 **Sphere of control:** what you decide yourself.
 *Defaulter tracing, register review, outreach coordination.*
 
-**Sphere of influence:** what you don't decide alone but can still affect.
+**Sphere of influence:** what you can affect but not decide alone.
 *Engaging partners, securing logistics, advocating for policy.*
 
 **Sphere of concern:** what is outside your control.
@@ -29,3 +27,8 @@ The three spheres framework points to the actions you can take from your data.
 </div>
 
 *Build action plans on what you control, then on what you can influence.*
+
+<!--
+PRESENTER NOTES:
+- The three spheres framework points to the actions you can take from your data.
+-->

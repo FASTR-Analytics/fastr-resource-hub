@@ -6,11 +6,17 @@ paginate: true
 
 <!-- _class: dense-table -->
 
-## Mesures de la qualité des données — détaillé
+## La qualité des données en détail
 
-| Domaine de qualité | Que mesure-t-il ? | Comment est-il évalué ? |
-|---|---|---|
-| **Complétude** | Toutes les données attendues sont-elles présentes ? | • Complétude du rapportage — les formulaires mensuels ont-ils été soumis par tous les établissements attendus ?<br>• Complétude des indicateurs — les éléments de données spécifiques sont-ils présents, et pas seulement le formulaire ? |
-| **Ponctualité** | Les données sont-elles soumises à temps ? | • Si les unités ont soumis leurs rapports avant une date limite définie. |
-| **Cohérence** | Les valeurs déclarées sont-elles plausibles ? | • Valeurs aberrantes — valeurs extrêmes par rapport aux autres dans la série<br>• Cohérence dans le temps — tendances du même indicateur d'une période à l'autre<br>• Cohérence entre indicateurs connexes (par ex. CPN1 ≥ CPN4)<br>• Concordance avec d'autres sources de données<br>• Cohérence des données de population sous-jacentes |
-| **Exactitude** | Les données reflètent-elles la prestation de services réelle ? | • Examen des documents sources dans les établissements et comparaison avec les valeurs SNIS (facteur de vérification des données). |
+| Domaine : que mesure-t-il ? | Comment l'évaluer ? |
+|---|---|
+| **Complétude :** les données sont-elles toutes là ? | • Complétude du rapportage : toutes les formations sanitaires ont-elles rapporté ?<br>• Complétude des indicateurs : éléments de données présents ? |
+| **Ponctualité :** les données sont-elles soumises à temps ? | • Rapports soumis avant la date limite |
+| **Cohérence :** les valeurs sont-elles plausibles ? | • Valeurs aberrantes : extrêmes dans la série<br>• Cohérence dans le temps<br>• Cohérence entre indicateurs liés (par ex. CPN1 ≥ CPN4)<br>• Concordance avec d'autres sources<br>• Cohérence des données de population |
+| **Exactitude :** les données reflètent-elles la réalité ? | • Documents sources comparés au SNIS (facteur de vérification des données) |
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- La complétude des indicateurs regarde les éléments de données eux-mêmes, pas seulement la soumission du formulaire.
+- La cohérence dans le temps regarde les tendances du même indicateur d'une période à l'autre.
+-->

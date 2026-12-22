@@ -323,7 +323,7 @@ In your small group, select 1–2 use cases from your brainstorm and develop eac
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1c -->
-## How do we select indicators? What makes a good indicator for the FASTR analysis?
+## What makes a good indicator for FASTR?
 
 Indicator selection is critical to the quality and usefulness of FASTR analysis. Indicators should be chosen based on the following criteria:
 
@@ -385,7 +385,7 @@ Larger counts make it easier to distinguish genuine outliers from natural variat
 High-completeness indicators are preferred because they:
 
 **Improve data reliability**
-More complete data reduces bias and provide a more representative picture of service delivery.
+More complete data reduces bias and provides a more representative picture of service delivery.
 
 **Support consistent analysis**
 High completeness enables meaningful comparisons across time and geographic areas.

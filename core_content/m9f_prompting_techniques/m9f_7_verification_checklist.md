@@ -8,7 +8,7 @@ paginate: true
 
 ## Give the AI's answer a quick read
 
-Before you share what the AI wrote, give it the same read you'd give a colleague's draft. Most of the work is fast — you're just checking the things that matter most.
+Before you share what the AI wrote, give it the same read you'd give a colleague's draft.
 
 <div class="columns">
 <div>
@@ -35,15 +35,10 @@ If the AI can show you, it's grounded. If it can't, you know to take a closer lo
 </div>
 </div>
 
-**One last pass before you share:**
-
-- Numbers in the summary match the numbers in the body
-- Acronyms are introduced once, then used the same way throughout
-- No two sections contradict each other
-
 > **You stay in charge.** The AI helps you move faster — your read at the end is what makes it ready to share.
 
 <!--
 PRESENTER NOTES:
-Frame this as a natural part of working with any draft — not a fear-driven safety routine. The closing line ("you stay in charge") connects back to the M3b "AI is an accelerator, not a decider" slide and to the Diligence habit. Make the point that this read takes a few minutes, not hours.
+Frame this as a natural part of working with any draft — not a fear-driven safety routine. The closing line ("you stay in charge") connects back to the M3b "AI is an accelerator, not a decider" slide and to the Diligence habit. Make the point that this read takes a few minutes, not hours: you're just checking the things that matter most.
+- One last pass before you share: numbers in the summary match the numbers in the body; acronyms are introduced once, then used the same way throughout; no two sections contradict each other.
 -->

@@ -8,14 +8,13 @@ paginate: true
 
 | Qui | Action | Résultat |
 |-----|--------|----------|
-| **Dr Amina** (directrice) | Demande à l'IA la couverture, explore en privé, crée une présentation | Présentation visible par tous |
-| **Mohamed** (gestionnaire données) | Demande les lacunes de rapportage, sauvegarde un graphique | Graphique sur la page Produits pour l'équipe |
-| **Fatima** (chargée de programme) | Ouvre les diapos d'Amina, utilise le graphique de Mohamed, demande à l'IA d'expliquer | Reçoit une explication privée |
+| **Dr Amina** (directrice) | Explore la couverture avec l'IA, crée une présentation | Visible par tous |
+| **Mohamed** (gestionnaire données) | Interroge l'IA sur les lacunes de rapportage, sauvegarde un graphique | Graphique sur la page Produits |
+| **Fatima** (chargée de programme) | Ouvre la présentation d'Amina, utilise le graphique de Mohamed, demande une explication à l'IA | Explication privée |
 
-**Ce que chacun voit :**
+**Deux personnes peuvent utiliser l'IA pour ajouter à la même présentation en même temps.** Chaque chat reste privé ; chaque IA voit les changements de la présentation, pas la conversation.
 
-- Ses propres conversations IA — oui
-- Diapositives et graphiques sauvegardés des autres — oui
-- Questions privées des autres — non
-
-**Deux personnes peuvent utiliser l'assistant IA pour ajouter à la même présentation en même temps.** Chaque chat reste privé, et chaque instance IA ne voit que les changements faits sur la présentation — pas la conversation.
+<!--
+NOTES POUR LE FACILITATEUR :
+- Chacun voit ses propres conversations IA et les diapos et graphiques sauvegardés par les autres, mais pas leurs questions privées.
+-->

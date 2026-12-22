@@ -260,43 +260,43 @@ Os dados de rotina do HMIS captam o *volume* de serviços prestados, mas não ex
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1a -->
-## Conceção do inquérito às unidades sanitárias
-
-<p style="font-size: 0.85em;">Analisar o desempenho e a prontidão das unidades de cuidados de saúde primários; permite o acompanhamento ao longo do tempo.</p>
+## Conceção do inquérito HFA
 
 | Componente | Detalhes |
 |-----------|---------|
-| **Modo e duração** | Inquérito telefónico de 30 a 45 minutos |
-| **Frequência** | Questionário completo ao longo de 4 contactos trimestrais por ano |
-| **Amostra** | Painel representativo de 350 unidades de cuidados de saúde primários, com substituição parcial todos os anos |
+| **Modo e duração** | Inquérito telefónico de 30 a 45 min |
+| **Frequência** | 4 contactos trimestrais por ano |
+| **Amostra** | Painel representativo de 350 unidades de CSP, renovado em parte todos os anos |
 | **Amostragem** | Representativa a nível nacional |
-| **Entidade executora** | Governo, parceiro académico ou técnico, ou empresa de inquéritos, conforme o contexto e a fonte de financiamento |
-| **Adaptação rápida** | Uma revisão trimestral dos temas prioritários e das novas questões do sistema de saúde orienta a adaptação de uma ronda para a outra |
+| **Executor** | Governo, parceiro académico/técnico ou empresa de inquéritos, conforme contexto e financiamento |
+| **Adaptação rápida** | Revisão trimestral dos temas prioritários e novas questões para adaptar cada ronda |
+
+<!--
+NOTAS DO APRESENTADOR:
+- O inquérito analisa o desempenho e a prontidão das unidades de cuidados de saúde primários e permite o acompanhamento ao longo do tempo.
+- Frequência: o questionário completo é preenchido ao longo dos 4 contactos trimestrais do ano.
+- Adaptação rápida: a revisão trimestral abrange os temas prioritários e as novas questões do sistema de saúde.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1b -->
-## Conteúdo adaptável com foco na SRMNIA-N
+## Conteúdo adaptável, foco na SRMNIA-N
 
-Quatro contactos trimestrais com o painel: três módulos em cada um, os outros sete uma vez por ano.
+Quatro contactos trimestrais: três módulos em cada um, os outros sete uma vez por ano.
 
-<div style="font-size: 0.8em;">
+- **Cada ronda:** choques e resiliência, insumos médicos, infraestruturas (perguntas-chave; completo na ronda 3)
+- **Características da unidade:** ronda 1; depois, só unidades de substituição
 
 | Ronda 1 | Ronda 2 | Ronda 3 | Ronda 4 |
 |---------|---------|---------|---------|
-| Características da unidade | Características da unidade* | Características da unidade* | Características da unidade* |
-| Choques e resiliência | Choques e resiliência | Choques e resiliência | Choques e resiliência |
-| Insumos médicos | Insumos médicos | Insumos médicos | Insumos médicos |
-| Infraestruturas (perguntas-chave sobre interrupções) | Infraestruturas (perguntas-chave sobre interrupções) | Infraestruturas (módulo completo) | Infraestruturas (perguntas-chave sobre interrupções) |
 | Disponibilidade de serviços | Financiamento | Processos de melhoria da qualidade | Recursos humanos e dotação de pessoal |
 | | Envolvimento comunitário | | Liderança e coordenação |
-
-</div>
-
-<p style="font-size: 0.7em;">* Só para as unidades de substituição. Na adaptação, acrescentam-se perguntas próprias do contexto local.</p>
 
 <!--
 NOTAS DO APRESENTADOR:
 - O questionário padrão é preenchido ao longo de quatro contactos trimestrais com o painel.
+- Infraestruturas: as rondas 1, 2 e 4 fazem as perguntas-chave sobre interrupções; a ronda 3 aplica o módulo completo.
+- Na adaptação, acrescentam-se perguntas próprias do contexto local.
 -->
 <!-- /SLIDE -->
 
@@ -304,8 +304,6 @@ NOTAS DO APRESENTADOR:
 <!-- _class: two-panel compact -->
 
 ## Estrutura do inquérito — 10 módulos
-
-As perguntas provêm do quadro PHCMFI da OMS e estão harmonizadas com as ferramentas de avaliação de unidades HHFA, SARA, SPA e SDI. O resultado é um instrumento modular que os países adaptam ao seu contexto.
 
 <div class="panel-layout">
 
@@ -315,7 +313,7 @@ As perguntas provêm do quadro PHCMFI da OMS e estão harmonizadas com as ferram
 
 - Choques e resiliência *(todos os trimestres)*
 - Insumos médicos *(todos os trimestres)*
-- Infraestruturas *(interrupções-chave todos os trimestres; módulo completo uma vez por ano)*
+- Infraestruturas *(interrupções-chave a cada trimestre; completo uma vez por ano)*
 - Características da unidade
 - Disponibilidade de serviços
 - Financiamento
@@ -332,19 +330,24 @@ As perguntas provêm do quadro PHCMFI da OMS e estão harmonizadas com as ferram
 
 ### O que a ferramenta oferece
 
-- Retrato atualizado do desempenho dos cuidados de saúde primários
-- Capacidade operacional das unidades de cuidados de saúde primários
-- Principais lacunas na prestação de serviços
-- Efeito de choques externos ou reformas nos serviços
-- Maior frequência e relevância para as políticas do que os inquéritos tradicionais às unidades
-
-*Os módulos opcionais incluem preparação para emergências, vacinação (com a Gavi), capacidade operacional em CPN e capacidade operacional em partos e cuidados obstétricos e neonatais de emergência (CONEm).*
-
-</div>
+- Retrato atualizado dos cuidados primários
+- Capacidade operacional das unidades
+- Principais lacunas nos serviços
+- Efeito de choques ou reformas nos serviços
+- Mais frequente e útil às políticas do que os inquéritos clássicos
+- **100% adaptável**: os países acrescentam, retiram ou reordenam módulos
 
 </div>
 
-> O instrumento é **100% adaptável** pelos países — os módulos podem ser acrescentados, retirados ou reordenados segundo as prioridades locais.
+</div>
+
+<!--
+NOTAS DO APRESENTADOR:
+- As perguntas provêm do quadro PHCMFI da OMS e estão harmonizadas com as ferramentas de avaliação de unidades HHFA, SARA, SPA e SDI. O resultado é um instrumento modular que os países adaptam ao seu contexto.
+- O que a ferramenta oferece: retrato atualizado do desempenho dos cuidados de saúde primários; capacidade operacional das unidades de cuidados de saúde primários; principais lacunas na prestação de serviços.
+- Os módulos opcionais incluem preparação para emergências, vacinação (com a Gavi), capacidade operacional em CPN e capacidade operacional em partos e cuidados obstétricos e neonatais de emergência (CONEm).
+- Os módulos podem ser acrescentados, retirados ou reordenados segundo as prioridades locais.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_2 -->
@@ -427,9 +430,9 @@ Os resultados orientam a tomada de decisão e ações concretas para reforçar o
 <!-- SLIDE:m8_3 -->
 <!-- _class: two-panel -->
 
-## Porquê integrar os inquéritos HMIS e HFA?
+## Porquê integrar o HMIS e o HFA?
 
-Nenhum dos conjuntos de dados, sozinho, responde à pergunta. O HMIS diz que serviços foram prestados. O HFA diz que serviços *poderiam* ser prestados. Lidos em conjunto, dizem porque é que um número mudou e onde atuar.
+O HMIS mostra os serviços prestados; o HFA, os que *poderiam* ser prestados. Juntos, explicam porque é que um número mudou.
 
 <div class="panel-layout">
 
@@ -438,9 +441,9 @@ Nenhum dos conjuntos de dados, sozinho, responde à pergunta. O HMIS diz que ser
 ### HMIS — DHIS2
 *Rotina, mensal*
 
-- Capta o **volume**: consultas, doses, partos.
-- Deteta alterações na prestação de serviços à medida que acontecem.
-- **Não** explica porque é que uma mudança ocorreu.
+- Capta o **volume**: consultas, doses, partos
+- Deteta alterações à medida que acontecem
+- **Não** explica porque ocorreu uma mudança
 
 </div>
 
@@ -449,21 +452,27 @@ Nenhum dos conjuntos de dados, sozinho, responde à pergunta. O HMIS diz que ser
 ### HFA — inquérito telefónico
 *Trimestral*
 
-- Capta a **prontidão**: pessoal, insumos, infraestruturas.
-- Deteta lacunas do lado da oferta, unidade a unidade.
-- **Não** mede se a lacuna afetou a prestação de serviços.
+- Capta a **prontidão**: pessoal, insumos, infraestruturas
+- Deteta lacunas da oferta, unidade a unidade
+- **Não** mostra se uma lacuna afetou os serviços
 
 </div>
 
 </div>
 
-> **Exemplo prático.** Uma queda de 20% nas consultas de CPN1 numa região (HMIS) e 60% das unidades sanitárias dessa região a declarar que não têm insumos para a CPN (HFA) ⇒ queda causada pela oferta. Nenhum dos dois números, sozinho, permite tirar esta conclusão.
+> **Exemplo.** CPN1 desce 20% numa região (HMIS) e 60% das suas unidades não têm insumos para a CPN (HFA) ⇒ queda causada pela oferta.
+
+<!--
+NOTAS DO APRESENTADOR:
+- Nenhum dos conjuntos de dados, sozinho, responde à pergunta. Lidos em conjunto, o HMIS e o HFA dizem porque é que um número mudou e onde atuar.
+- No exemplo, nenhum dos dois números, sozinho, permite concluir que a queda é causada pela oferta.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_3a -->
 ## Um exemplo de triangulação — mortalidade materna institucional
 
-Para responder a *"é provável que a mortalidade materna melhore?"*, os dados do HMIS e do HFA têm de ser triangulados com outras fontes. Nenhum conjunto de dados, sozinho, é suficiente.
+Para saber *"é provável que a mortalidade materna melhore?"*, é preciso triangular o HMIS e o HFA com outras fontes.
 
 <div class="columns">
 
@@ -487,15 +496,20 @@ Para responder a *"é provável que a mortalidade materna melhore?"*, os dados d
 
 </div>
 
-> Não se pode atuar para reduzir a mortalidade materna sem compreender o que se passa dentro das próprias unidades sanitárias.
+> Não se pode reduzir a mortalidade materna sem compreender o que se passa dentro das unidades sanitárias.
+
+<!--
+NOTAS DO APRESENTADOR:
+- Nenhum conjunto de dados, sozinho, é suficiente.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_3b -->
 <!-- _class: dense-table -->
 
-## O que o DHIS2, sozinho, permite medir
+## O que o DHIS2 sozinho permite medir
 
-Só com os dados de rotina do HMIS já é possível responder a perguntas essenciais: *A cobertura dos partos institucionais está a subir ou a descer? Os partos estão a aumentar de forma significativa ao longo do tempo?* O que não consegue explicar é *porquê*: para isso é precisa uma fonte complementar.
+Só com o HMIS de rotina já se responde a perguntas essenciais: *A cobertura dos partos institucionais está a subir ou a descer? Os partos aumentam de forma significativa?* Para o *porquê*, é precisa outra fonte.
 
 | | PRODUTO | RESULTADO | IMPACTO |
 |---|--------|---------|--------|
@@ -509,15 +523,20 @@ Só com os dados de rotina do HMIS já é possível responder a perguntas essenc
 
 ## A cadeia de resultados completa com o HFA
 
-Com os dados HFA, o quadro fica completo: passa a ser possível responder *porque é que* um número da prestação de serviços mudou.
-
 | | INSUMOS | PRODUTO | RESULTADO | IMPACTO |
 |---|-------|--------|---------|--------|
-| **Indicador** | **Capacidade operacional em CONEm (EmONC)** | **Número de partos institucionais** | **Cobertura dos partos institucionais** | **Mortalidade materna institucional** |
-| **O que mede** | Medicamentos, pessoal qualificado, equipamento | Análise da utilização dos serviços | Estimativa da cobertura | Triangulação de várias fontes |
-| **Fonte** | *Inquérito telefónico rápido (trimestral)* | *DHIS2 (trimestral)* | *DHIS2 + inquéritos aos agregados familiares (IDS)* | *MPDSR · DHIS2 · IDS* |
+| **Indicador** | **Capacidade operacional em CONEm** | **Número de partos institucionais** | **Cobertura dos partos institucionais** | **Mortalidade materna institucional** |
+| **O que mede** | Medicamentos, pessoal qualificado, equipamento | Utilização dos serviços | Estimativa da cobertura | Triangulação de várias fontes |
+| **Fonte** | *Inquérito telefónico (trimestral)* | *DHIS2 (trimestral)* | *DHIS2 + inquéritos (IDS)* | *MPDSR · DHIS2 · IDS* |
 
-> As unidades sanitárias estão **"prontas"** para prestar cuidados obstétricos e neonatais de emergência de qualidade? Esta pergunta passa a estar no início da cadeia, e não no fim.
+> As unidades estão **"prontas"** para prestar CONEm de qualidade? Esta pergunta está agora no início da cadeia.
+
+<!--
+NOTAS DO APRESENTADOR:
+- Com os dados HFA, o quadro fica completo: é possível responder *porque é que* um número da prestação de serviços mudou.
+- CONEm: cuidados obstétricos e neonatais de emergência (EmONC). O inquérito telefónico é o inquérito rápido trimestral às unidades; o IDS é o inquérito aos agregados familiares.
+- A pergunta sobre a prontidão passa a estar no início da cadeia, e não no fim.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_4 -->
@@ -564,9 +583,9 @@ PRESENTER NOTES:
 | **Código do indicador** | Dá o valor de cada unidade, sim/não ou um número | `inf_07d == 1` (veículo em funcionamento, com combustível e motorista) |
 | **Código de filtro** | Decide que unidades são contadas | `inf_07 == 1` (a unidade tem um veículo) |
 | **Tipo** | Booleano (sim/não) ou numérico | Booleano |
-| **Agregação** | Média ou total para o conjunto das unidades | Média: % de unidades |
+| **Agregação** | Média ou total das unidades | Média: % de unidades |
 
-O código é escrito para cada ronda, porque uma pergunta pode mudar de uma ronda para outra. O ponto de partida é um conjunto padrão de indicadores.
+O código é escrito para cada ronda, porque uma pergunta pode mudar. O ponto de partida é um conjunto padrão de indicadores.
 
 <!--
 PRESENTER NOTES:
@@ -617,20 +636,20 @@ PRESENTER NOTES:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_4e -->
-## Verificar as ponderações e as definições antes de gerar os resultados
+## Verificar as definições antes de gerar
 
-O módulo HFA é executado quando se gera um pacote de resultados com dados HFA. Três definições em **Predefinições dos módulos** determinam os resultados:
 
 | Definição | Predefinição | Efeito |
 |---|---|---|
-| **Utilizar ponderações da amostra para os cálculos** | Desativada | Quando desativada, todas as unidades contam da mesma forma, mesmo que tenham sido carregadas ponderações |
+| **Utilizar ponderações da amostra para os cálculos** | Desativada | Todas as unidades contam por igual, mesmo com ponderações carregadas |
 | **Como tratar as respostas "Não sabe" (-99) nos indicadores binários** | Tratadas como valores em falta | A unidade fica excluída desse indicador |
-| **Parar o script se algum indicador falhar** | Desativada | Os indicadores cujo código não pode ser executado são ignorados; os restantes são calculados |
+| **Parar o script se algum indicador falhar** | Desativada | Os indicadores que falham são ignorados; os restantes são calculados |
 
-> Se a amostra foi concebida com ponderações, ative as ponderações antes de gerar o pacote.
+> Estas definições estão em **Predefinições dos módulos**. Se a amostra é ponderada, ativar as ponderações antes de gerar.
 
 <!--
 PRESENTER NOTES:
+- O módulo HFA é executado quando se gera um pacote de resultados com dados HFA. Três definições em Predefinições dos módulos determinam os resultados.
 - Com as ponderações ativadas, uma unidade sem ponderação conta com uma ponderação de 1.
 - O estrato de amostragem é guardado mas ainda não é utilizado: não há intervalos de confiança.
 - As definições não podem ser alteradas na janela de geração; altere primeiro as Predefinições dos módulos e depois gere um novo pacote.

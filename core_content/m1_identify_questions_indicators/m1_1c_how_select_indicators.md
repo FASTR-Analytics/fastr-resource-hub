@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## How do we select indicators? What makes a good indicator for the FASTR analysis?
+## What makes a good indicator for FASTR?
 
 Indicator selection is critical to the quality and usefulness of FASTR analysis. Indicators should be chosen based on the following criteria:
 

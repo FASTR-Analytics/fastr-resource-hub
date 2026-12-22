@@ -26,7 +26,7 @@ slides:
 - file: m9d_3_ref_markdown_shortcuts.md
   order: 3.001
   variant: full
-  title: Mettre en forme le texte — référence rapide
+  title: 'Mise en forme : référence rapide'
 - file: m9d_3a_formatting_report_settings.md
   order: 3.01
   variant: full

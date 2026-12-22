@@ -6,19 +6,19 @@ paginate: true
 
 ## Adicionar indicadores: uma tabela, quatro tipos
 
+Todos os indicadores estão numa **única tabela**: **Dados → HMIS → Indicadores**.
+
 <div class="columns-text-left">
 <div>
 
-A sua instância já contém os indicadores SRMNIA-N prioritários. Pode não ter todos os que os seus relatórios precisam. Todos os indicadores vivem numa **única tabela**: **Dados → HMIS → Indicadores**.
+| Tipo | Origem dos números |
+|---|---|
+| **Elemento DHIS2** | Uma importação DHIS2 |
+| **Carregado** | Um ficheiro CSV |
+| **Soma** | Os seus membros |
+| **Calculado** | Uma fórmula (`anc4 / anc1`) |
 
-| Tipo | O que é | De onde vêm os números |
-|---|---|---|
-| **Elemento DHIS2** | Um elemento de dados ou indicador do DHIS2 | Uma importação DHIS2 |
-| **Carregado** | Valores de um ficheiro CSV | A página Importações |
-| **Soma** | Outros indicadores somados | Calculado a partir dos membros |
-| **Calculado** | Uma fórmula, p. ex. `anc4 / anc1` | O módulo Valores dos indicadores, na geração do pacote |
-
-As linhas **Especial** (`anc1`, `delivery`, `bcg`…) são lidas pelos módulos pelo ID: preencha-as, não as recrie.
+Linhas **Especial** (`anc1`, `delivery`, `bcg`…): preencher, não recriar.
 
 </div>
 <div>
@@ -27,3 +27,10 @@ As linhas **Especial** (`anc1`, `delivery`, `bcg`…) são lidas pelos módulos 
 
 </div>
 </div>
+
+<!--
+NOTAS DO APRESENTADOR:
+- A sua instância já contém os indicadores SRMNIA-N prioritários. Pode não ter todos aqueles de que os seus relatórios precisam.
+- Elemento DHIS2: um elemento de dados ou indicador do DHIS2, preenchido por uma importação DHIS2. Carregado: valores de um ficheiro CSV, carregados na página Importações. Soma: outros indicadores somados, calculada a partir dos membros. Calculado: uma fórmula, calculada pelo módulo Utilização dos serviços na geração do pacote.
+- As linhas Especial são lidas pelos módulos pelo ID: preencha-as, não as recrie.
+-->

@@ -4,14 +4,14 @@ theme: fastr
 paginate: true
 ---
 
-## Extraire des volumes, pas des pourcentages
+## Des volumes, pas des pourcentages
 
 <div class="columns">
 <div>
 
 | À extraire | À **ne pas** extraire |
 |------------|------------------------|
-| Visites CPN1 par établissement par mois | Taux de couverture CPN1 (%) |
+| Visites CPN1 par formation sanitaire et par mois | Taux de couverture CPN1 (%) |
 | Doses Penta1 administrées | Proportion de couverture vaccinale |
 | Accouchements en établissement | Indicateurs de couverture pré-calculés |
 
@@ -20,9 +20,9 @@ paginate: true
 
 **Pourquoi des volumes ?**
 
-- Un pourcentage plafonne à 100 et masque le volume : on n'y détecte pas les valeurs aberrantes.
-- Des pourcentages ne s'additionnent pas entre formations sanitaires de tailles différentes pour un total régional.
-- La plateforme calcule la couverture avec les volumes et les dénominateurs de population (modules **Dénominateurs de couverture** et **Estimations de couverture**).
+- Un pourcentage plafonne à 100 et masque le volume et les valeurs aberrantes.
+- Des pourcentages de formations sanitaires de tailles différentes ne s'additionnent pas.
+- La plateforme calcule la couverture avec les volumes et les dénominateurs (modules **Dénominateurs de couverture** et **Estimations de couverture**).
 - Les modules **Évaluation** et **Ajustements de la qualité des données** ont besoin de volumes bruts.
 
 </div>

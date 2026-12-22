@@ -8,12 +8,19 @@ paginate: true
 
 ## The complete results chain with HFA
 
-Adding HFA data closes the loop — you can now answer *why* a service delivery number moved.
+With HFA data you can answer *why* a service delivery number moved.
 
 | | INPUT | OUTPUT | OUTCOME | IMPACT |
 |---|-------|--------|---------|--------|
 | **Indicator** | **EmONC operational capacity** | **Number of institutional deliveries** | **Institutional delivery coverage** | **Institutional maternal mortality** |
-| **What it captures** | Medicines, qualified staff, equipment | Service utilization analysis | Coverage estimation | Multi-source triangulation |
-| **Source** | *Rapid phone survey (quarterly)* | *DHIS2 (quarterly)* | *DHIS2 + household surveys (DHS)* | *MPDSR · DHIS2 · DHS* |
+| **What it captures** | Medicines, qualified staff, equipment | Service utilization | Coverage estimation | Multi-source triangulation |
+| **Source** | *Phone survey (quarterly)* | *DHIS2 (quarterly)* | *DHIS2 + surveys (DHS)* | *MPDSR · DHIS2 · DHS* |
 
-> Are facilities **"ready"** to deliver quality EmONC care? That question now sits at the start of the chain, not at the end.
+> Are facilities **"ready"** to deliver quality EmONC care? That question now starts the chain.
+
+<!--
+PRESENTER NOTES:
+- Adding HFA data completes the chain.
+- The phone survey is the rapid quarterly HFA phone survey; DHS is a household survey.
+- The readiness question now sits at the start of the chain, not at the end.
+-->

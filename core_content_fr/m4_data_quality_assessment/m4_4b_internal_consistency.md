@@ -6,17 +6,17 @@ paginate: true
 
 <!-- _class: two-panel -->
 
-## Pourquoi évaluer la cohérence au niveau du district ?
+## Pourquoi vérifier au niveau du district ?
 
 <div class="panel-layout">
 <div>
 
-Les patients ont souvent accès à différents services dans différents établissements au sein d'un même district :
+Les patients utilisent souvent plusieurs formations sanitaires d'un même district :
 
-- Une femme peut recevoir **CPN1** dans un poste de santé voisin, mais se rendre dans un centre de santé pour **CPN4**
-- Un enfant peut recevoir **Penta1** dans un dispensaire local, mais terminer **Penta3** dans un hôpital de district
+- Une femme fait sa **CPN1** au poste de santé voisin et sa **CPN4** au centre de santé
+- Un enfant reçoit **Penta1** au dispensaire local et **Penta3** à l'hôpital de district
 
-La vérification de la cohérence au niveau de l'établissement ne tiendrait pas compte de ces schémas. L'agrégation au niveau du district permet d'obtenir une image complète de l'utilisation des services dans une zone géographique.
+Au niveau de la formation sanitaire, ces parcours passent inaperçus. Le district donne une image complète de l'utilisation des services.
 
 </div>
 <div>

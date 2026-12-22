@@ -8,20 +8,20 @@ paginate: true
 
 <!-- _class: compact -->
 
-## Lista de verificação de revisão: Exercício 2 e Exercício 3
+## Lista de verificação: Prompt 2 e Prompt 3
 
-**Prompt 2: Análise Regional**
+**Prompt 2: Análise regional**
 
-- [Diapositivo de resumo inclui todas as áreas subnacionais
-- [Um diapositivo por área subnacional - nenhum foi ignorado
-- [Os nomes das áreas estão escritos corretamente
-- [As interpretações fazem referência à área correta
+- [ ] O diapositivo de resumo inclui todas as áreas subnacionais
+- [ ] Um diapositivo por área subnacional, nenhuma em falta
+- [ ] Nomes das áreas bem escritos
+- [ ] As interpretações referem a área certa
 
-**Proposta 3: Avaliação da qualidade dos dados**
+**Prompt 3: Avaliação da qualidade dos dados**
 
-- [O anexo está numerado corretamente (1 ou 2)
-- [Os diapositivos de exaustividade, outlier e consistência estão presentes
-- [O código de cores faz sentido (verde = bom, vermelho = preocupação)
-- [As áreas ou indicadores de baixa qualidade dos dados estão assinalados
+- [ ] Anexo com o número certo (1 ou 2)
+- [ ] Diapositivos de completude, valores atípicos e consistência presentes
+- [ ] As cores fazem sentido (verde = bom, vermelho = preocupação)
+- [ ] Áreas ou indicadores com baixa qualidade de dados assinalados
 
-**Final:** Ler todas as interpretações em equipa - há alguma coisa que pareça errada ou exagerada?
+**Final:** Leiam todas as interpretações em equipa: algo parece errado ou exagerado?

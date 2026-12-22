@@ -8,21 +8,20 @@ paginate: true
 
 ## Quando a IA inventa coisas
 
-Uma resposta que soa a confiança nem sempre é uma resposta correta. A IA está a tentar ser útil e, quando não sabe alguma coisa, muitas vezes **preenche uma resposta que soe plausível** em vez de dizer "Não sei" - um número, um nome, uma data.
+Uma resposta segura nem sempre é uma resposta correta. A IA tenta ser útil e, quando não sabe algo, muitas vezes **preenche com uma resposta plausível** em vez de dizer "não sei": um número, um nome, uma data.
 
-A boa notícia: é fácil identificar os momentos em que isto é mais importante e é fácil de verificar.
+**O que merece uma segunda leitura:**
 
-**Coisas que valem a pena ver de novo**
+- Um número preciso sem fonte
+- Um valor arredondado ("cerca de um milhão", "quase metade") que devia ser exato
+- Um nome, uma data ou uma citação que não reconhece
 
-- Um número específico sem fonte anexa
-- Um número redondo ("cerca de um milhão", "cerca de metade") que deveria ser exato
-- Um nome, data ou citação que não reconhece
+**Uma verificação simples:** pergunte à IA *"de onde veio isto?"* e confirme nos seus dados ou num documento que carregou. Se a IA não o mostrar, trate-o como um rascunho por confirmar.
 
-**Uma verificação simples:** pergunte à IA "de onde veio isto?" e rastreie-o até aos seus dados ou a um documento que tenha carregado. Se a IA não o puder indicar, trate-o como um rascunho que ainda precisa de confirmar.
-
-A sua função não é policiar a IA - é **trazer o discernimento** que a IA não tem.
+O seu papel não é policiar a IA: é **trazer o discernimento** que a IA não tem.
 
 <!--
 NOTAS DO APRESENTADOR:
-Tom: confiança, não medo. Muitos participantes assumem que uma IA que soa confiante = IA correta. Fale suavemente sobre o assunto e dê-lhes uma verificação simples e repetível ("de onde é que isto veio?"). A palavra técnica para isto é "alucinação" - pode mencioná-la uma vez de passagem, se for útil, mas o diapositivo não precisa de se debruçar sobre ela.
+Tom: confiança, não medo. Muitos participantes assumem que uma IA que soa segura é uma IA correta. Diga-o com calma e dê-lhes uma verificação simples e repetível ("de onde veio isto?"). O termo técnico é "alucinação": pode mencioná-lo uma vez, de passagem, mas o diapositivo não precisa de insistir nele.
+- A boa notícia: é fácil reconhecer os momentos em que isto mais importa, e é fácil verificar.
 -->

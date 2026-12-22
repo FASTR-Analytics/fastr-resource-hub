@@ -273,22 +273,24 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_2f -->
 ## How the expected volume is built
 
-For each area and month, the model adds up the expected volume of **only the facilities that reported that month**, and compares it with what those same facilities actually reported.
+For each area and month, the model compares expected and reported volume for **only the facilities that reported that month**.
 
 <div style="font-size: 0.9em;">
 
 | | Earlier approach | Bayesian approach |
 |---|---|---|
 | **Unit modeled** | District or province total | Each facility |
-| **Missing reports** | Filled in, then modeled | Modeled as a separate question |
-| **Expected volume** | Trend + season on the total | Trend + season + each facility's own level |
+| **Missing reports** | Filled in, then modeled | Modeled separately |
+| **Expected volume** | Trend + season on the total | Trend + season + facility level |
 | **Uncertainty** | Fixed thresholds | 95% credible band |
-| **A facility goes silent** | Looks like a drop | Removed from both sides of the comparison |
+| **Facility stops reporting** | Looks like a drop | Removed from both sides |
 
 </div>
 
 <!--
 PRESENTER NOTES:
+- For each area and month, the model adds up the expected volume of only the facilities that reported that month, and compares it with what those same facilities actually reported.
+- Missing reports are modeled as a separate question; the expected volume includes each facility's own level.
 - The key line is the last one. When a facility stops reporting, the old model saw a drop in the total. The new model drops that facility from both observed and expected for that month, so the comparison stays like for like.
 - "Credible band": the range that holds the expected volume with 95% probability, given the data. It describes how sure the model is about the expected volume, not where every reported count must fall. Observed outside the band is a signal to look at; inside is not flagged.
 - The band is wider for small areas and low-volume indicators, which is right: less data, less certainty.
@@ -357,28 +359,26 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_2i -->
 ## Disruption detection: parameters
 
-**Note:** Set in Results → Module defaults; applies to results packages generated afterward.
-
-<div style="font-size: 0.75em;">
+Set in Results → Module defaults; applies to packages generated afterward.
 
 | Parameter | Description |
 |-----------|-------------|
-| **Count variable** | Unadjusted or outlier-adjusted (default). Completeness-imputed counts are refused |
-| **Fourier seasonality terms (K)** | Sine/cosine pairs. Default 2 (annual + semi-annual); 3–4 for campaigns (vitamin A) |
-| **Posterior draws** | Yes = calibrated credible bands at district level, much slower. Default no |
-| **Zero handling** | all = every zero is a real report (default); none = zeros are missing; auto / strict = a zero is real only if another indicator was reported that month; detect = chosen from the data |
-| **Exclude pre-launch months** | Ignore months before a facility's first report. Default yes |
-| **Closure grace (months)** | Drop months more than N after a facility's last report (presumed closed). Default 0 (off) |
-
-</div>
+| **Count variable** | Outlier-adjusted (default) or unadjusted |
+| **Fourier seasonality terms (K)** | Default 2; 3–4 for campaigns |
+| **Posterior draws** | Default no; yes is much slower |
+| **Zero handling** | Default all; also none, auto / strict, detect |
+| **Exclude pre-launch months** | Default yes |
+| **Closure grace (months)** | Default 0 (off) |
 
 <!--
 PRESENTER NOTES:
 - Most countries run with the defaults. The two settings worth a conversation are the zero policy (does your DHIS2 auto-fill zeros?) and Fourier K for campaign indicators.
-- Posterior draws make the run about ten times slower. They matter only when district-level bands will be used for decisions; for routine national and provincial monitoring the default is fine.
-- Completeness-imputed counts are refused because the module models reporting gaps itself.
-- Excluding pre-launch months means new facilities are not counted as silent before they opened.
-- Closure grace is for systems where many facilities go permanently dark, otherwise leave it off.
+- Count variable: unadjusted or outlier-adjusted (default). Completeness-imputed counts are refused because the module models reporting gaps itself.
+- Fourier K: sine/cosine pairs. Default 2 (annual + semi-annual); 3–4 for campaigns (vitamin A).
+- Posterior draws: yes = calibrated credible bands at district level. They make the run about ten times slower and matter only when district-level bands will be used for decisions; for routine national and provincial monitoring the default is fine.
+- Zero handling: all = every zero is a real report (default); none = zeros are missing; auto / strict = a zero is real only if another indicator was reported that month; detect = chosen from the data.
+- Exclude pre-launch months: ignore months before a facility's first report, so new facilities are not counted as silent before they opened.
+- Closure grace: drop months more than N after a facility's last report (presumed closed). For systems where many facilities go permanently dark, otherwise leave it off.
 -->
 <!-- /SLIDE -->
 

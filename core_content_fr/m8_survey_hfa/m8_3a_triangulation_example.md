@@ -6,7 +6,7 @@ paginate: true
 
 ## Un exemple de triangulation — mortalité maternelle institutionnelle
 
-Pour répondre à *« la mortalité maternelle est-elle susceptible de s'améliorer ? »*, les données du SNIS et des enquêtes FOSA doivent être triangulées avec d'autres sources. Aucune source seule ne suffit.
+Pour savoir *« la mortalité maternelle va-t-elle s'améliorer ? »*, il faut trianguler SNIS et enquêtes FOSA avec d'autres sources.
 
 <div class="columns">
 
@@ -30,4 +30,9 @@ Pour répondre à *« la mortalité maternelle est-elle susceptible de s'amélio
 
 </div>
 
-> On ne peut pas agir pour réduire la mortalité maternelle sans comprendre ce qui se passe au sein des formations sanitaires elles-mêmes.
+> On ne peut pas réduire la mortalité maternelle sans comprendre ce qui se passe dans les formations sanitaires.
+
+<!--
+NOTES POUR LE PRÉSENTATEUR :
+- Aucune source seule ne suffit.
+-->

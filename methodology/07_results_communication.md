@@ -390,11 +390,7 @@ Different audiences need different outputs from the same data.
 <!-- SLIDE:m7d_1 -->
 ## Storytelling with data
 
-A data story puts charts and numbers into a narrative that helps people decide what to do.
-
-**Elements of a data story:**
-
-| Element | Description |
+| Element of a data story | Description |
 |---------|-------------|
 | **Plot** | What questions will you answer from the data? |
 | **Setting** | What is the context? |
@@ -403,6 +399,11 @@ A data story puts charts and numbers into a narrative that helps people decide w
 | **Implication** | What actions or recommendations follow? |
 
 **Remember:** a story says what the data shows, *why it matters* and *what to do about it*.
+
+<!--
+PRESENTER NOTES:
+- A data story puts charts and numbers into a narrative that helps people decide what to do.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7d_1a -->
@@ -426,9 +427,7 @@ The story names the audience, says why the drop is probably real, and ends with 
 <!-- SLIDE:m7e_1 -->
 ## Linking results to actions
 
-Data is useful only when it leads to decisions and actions. Many reports are produced but never used, and their findings never change the program.
-
-**From findings to actions:**
+Data is useful only when it leads to decisions and actions.
 
 | Finding | Possible actions |
 |--------------|------------|
@@ -437,12 +436,15 @@ Data is useful only when it leads to decisions and actions. Many reports are pro
 | "Data quality poor in 2 facilities" | Provide data quality training, investigate reporting barriers |
 
 **Key question:** For each finding, ask "What decision or action does this inform?"
+
+<!--
+PRESENTER NOTES:
+- Many reports are produced but never used, and their findings never change the program.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1a -->
 ## Three spheres of influence
-
-The three spheres framework points to the actions you can take from your data.
 
 <div class="columns">
 <div>
@@ -450,7 +452,7 @@ The three spheres framework points to the actions you can take from your data.
 **Sphere of control:** what you decide yourself.
 *Defaulter tracing, register review, outreach coordination.*
 
-**Sphere of influence:** what you don't decide alone but can still affect.
+**Sphere of influence:** what you can affect but not decide alone.
 *Engaging partners, securing logistics, advocating for policy.*
 
 **Sphere of concern:** what is outside your control.
@@ -465,6 +467,11 @@ The three spheres framework points to the actions you can take from your data.
 </div>
 
 *Build action plans on what you control, then on what you can influence.*
+
+<!--
+PRESENTER NOTES:
+- The three spheres framework points to the actions you can take from your data.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1b -->
@@ -491,19 +498,22 @@ The three spheres framework points to the actions you can take from your data.
 <!-- SLIDE:m7f_1 -->
 ## Building a roadmap for sustained use
 
-Linking results to actions is the first step. A roadmap makes it a habit, so that one-off analysis becomes **routine data use**.
-
-**Key components of a sustainability roadmap:**
-
-| Component | Questions to answer |
+| Roadmap component | Questions to answer |
 |-----------|-------------------|
-| **Frequency** | How often will you update and disseminate analyses? (Quarterly?) |
-| **Responsibility** | Who uploads data? Who creates reports? Who presents? |
-| **Meetings** | Which existing meetings will you use? (RMNCAH-N technical working group, PHC reviews?) |
+| **Frequency** | How often will you update and share analyses? |
+| **Responsibility** | Who uploads data, creates reports, presents? |
+| **Meetings** | Which existing meetings will you use? |
 | **Quality assurance** | Who reviews outputs before dissemination? |
-| **Feedback loop** | How will you track whether data is being used for decisions? |
+| **Feedback loop** | How will you track whether data drives decisions? |
 
 **Goal:** FASTR becomes part of routine monitoring and evaluation.
+
+<!--
+PRESENTER NOTES:
+- Linking results to actions is the first step. A roadmap makes it a habit, so that one-off analysis becomes routine data use.
+- Frequency: for example, quarterly.
+- Meetings: for example the RMNCAH-N technical working group or PHC reviews.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7f_1a -->

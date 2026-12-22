@@ -191,21 +191,26 @@ AI: *Builds a slide highlighting priority areas for data quality improvement*
 <!-- SLIDE:mai_6a -->
 ## What makes a good prompt?
 
-A good prompt names what you want, who it is for, what data it covers, and what a good answer looks like. Six elements to spell out:
-
-| # | Element | What to spell out | Example |
-|---|---------|------------------|---------|
-| 1 | **Purpose** | The task and the use case | *Interpret for a quarterly performance review* |
-| 2 | **Audience** | Who reads it, at what technical level | *District MoH managers, plain language* |
-| 3 | **Geography, time, scope** | Country or subnational area, period, indicators | *Nigeria, 2024-Q1 to Q4, ANC4 and SBA* |
-| 4 | **Interpretation guidance** | Trends, comparisons, or disruptions; description or implications | *Identify sustained disruptions; do not speculate on causes* |
-| 5 | **Output format** | Bullets or narrative; slide-ready or report prose; length | *Three slide-ready bullets, under 15 words each* |
-| 6 | **Guardrails** | Stay grounded in the data; flag uncertainty or quality issues | *Do not extrapolate beyond the chart* |
+| Element | Example |
+|---------|---------|
+| **Purpose** | *Interpret for a quarterly performance review* |
+| **Audience** | *District MoH managers, plain language* |
+| **Geography, time, scope** | *Nigeria, 2024-Q1 to Q4, ANC4 and SBA* |
+| **Interpretation guidance** | *Identify sustained disruptions; do not speculate on causes* |
+| **Output format** | *Three slide-ready bullets, under 15 words each* |
+| **Guardrails** | *Do not extrapolate beyond the chart* |
 
 **Rule of thumb:** Before sending, read the prompt back. If it is not obvious what should come back, add one more detail.
 
 <!--
 PRESENTER NOTES:
+- A good prompt names what you want, who it is for, what data it covers, and what a good answer looks like. Six elements to spell out:
+  - Purpose: the task and the use case
+  - Audience: who reads it, at what technical level
+  - Geography, time, scope: country or subnational area, period, indicators
+  - Interpretation guidance: trends, comparisons, or disruptions; description or implications
+  - Output format: bullets or narrative; slide-ready or report prose; length
+  - Guardrails: stay grounded in the data; flag uncertainty or quality issues
 - The point is not memorizing six items. It is the habit of asking "have I told the AI everything it needs?".
 - Run a live demo: write a prompt that omits half these elements, run it, then add the missing pieces and re-run. The contrast is the lesson.
 - Most common gap in practice: people omit format. The AI defaults to long paragraphs when participants needed slide-ready bullets.
@@ -217,12 +222,17 @@ PRESENTER NOTES:
 <!-- SLIDE:mai_8 -->
 ## What happens when you log off
 
-| Content | Saved? | Notes |
+| Content | Saved? | Where |
 |---------|--------|-------|
-| Your AI conversation | Temporary | AI conversations are saved locally in the browser and are visible only to the person using that browser. Refreshing the page or closing the tab will not delete the conversation. The chat history will only disappear if the browser cache is cleared or a different browser or device is used. |
+| Your AI conversation | Temporary | In this browser only, visible only to you; lost if the cache is cleared or you change browser or device |
 | Slide decks/reports you create | Permanent | On the Products page, visible to anyone with access |
 | Saved visualizations | Permanent | Remain on the Products page |
 | Downloaded exports | Permanent | Saved to your computer |
+
+<!--
+PRESENTER NOTES:
+- AI conversations are saved locally in the browser and are visible only to the person using that browser. Refreshing the page or closing the tab will not delete the conversation. The chat history will only disappear if the browser cache is cleared or a different browser or device is used.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:mai_8a -->
@@ -258,17 +268,16 @@ Everyone with access to a product sees it.
 
 | Who | Action | Result |
 |-----|--------|--------|
-| **Dr. Amina** (Director) | Asks AI about coverage, explores privately, creates slide deck | Deck now visible to all |
-| **Mohamed** (Data Manager) | Asks AI about reporting gaps, saves a chart | Chart on the Products page for the team |
-| **Fatima** (Program Officer) | Opens Amina's slides, uses Mohamed's chart, asks AI to explain | Gets private explanation |
+| **Dr. Amina** (Director) | Explores coverage with the AI, creates a deck | Deck visible to all |
+| **Mohamed** (Data Manager) | Asks the AI about reporting gaps, saves a chart | Chart on the Products page |
+| **Fatima** (Program Officer) | Opens Amina's deck, uses Mohamed's chart, asks the AI to explain | Private explanation |
 
-**What each person sees:**
+**Two people can use the AI to add to the same deck at the same time.** Each chat stays private; each AI sees the changes to the deck, not the conversation.
 
-- Their own AI conversations — Yes
-- Saved slides and charts from others — Yes
-- Each other's private questions — No
-
-**Two people can use the AI assistant to add to the same slide deck at the same time.** Each chat is private, and each AI instance sees only the changes made to the deck — not the conversation.
+<!--
+PRESENTER NOTES:
+- Each person sees their own AI conversations and the slides and charts others saved, but not each other's private questions.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:mai_4 -->

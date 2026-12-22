@@ -11,9 +11,9 @@ paginate: true
 | **Código do indicador** | Dá o valor de cada unidade, sim/não ou um número | `inf_07d == 1` (veículo em funcionamento, com combustível e motorista) |
 | **Código de filtro** | Decide que unidades são contadas | `inf_07 == 1` (a unidade tem um veículo) |
 | **Tipo** | Booleano (sim/não) ou numérico | Booleano |
-| **Agregação** | Média ou total para o conjunto das unidades | Média: % de unidades |
+| **Agregação** | Média ou total das unidades | Média: % de unidades |
 
-O código é escrito para cada ronda, porque uma pergunta pode mudar de uma ronda para outra. O ponto de partida é um conjunto padrão de indicadores.
+O código é escrito para cada ronda, porque uma pergunta pode mudar. O ponto de partida é um conjunto padrão de indicadores.
 
 <!--
 PRESENTER NOTES:

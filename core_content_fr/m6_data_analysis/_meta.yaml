@@ -30,7 +30,7 @@ slides:
 - file: m6_2f_bayesian_expected_volume.md
   order: 2.06
   variant: full
-  title: Comment le volume attendu est construit
+  title: Construction du volume attendu
 - file: m6_2g_reading_bayesian_disruptions_chart.md
   order: 2.07
   variant: full
@@ -42,7 +42,7 @@ slides:
 - file: m6_2i_disruption_detection_configuration_parameters.md
   order: 2.09
   variant: full
-  title: 'Détection des perturbations : paramètres'
+  title: 'Perturbations : paramètres'
 - file: m6_5b_coverage_section_opener.md
   order: 5.02
   variant: full
@@ -94,7 +94,7 @@ slides:
 - file: m6_19_coverage_configuration_parameters.md
   order: 19.0
   variant: full
-  title: 'Module de couverture : Paramètres de configuration'
+  title: 'Couverture : paramètres'
 - file: m6_20_fastr_pipeline_adds_on_top_of_dhis2.md
   order: 20.0
   variant: full

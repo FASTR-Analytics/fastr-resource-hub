@@ -26,7 +26,7 @@ slides:
 - file: m9f_2a_source_grounding.md
   order: 2.01
   variant: full
-  title: Entregar à IA os materiais corretos
+  title: Dar à IA os materiais certos
 - file: m9f_3_refining_a_prompt.md
   order: 3.0
   variant: full
@@ -34,12 +34,11 @@ slides:
 - file: m9f_4_introducing_prompt_library.md
   order: 4.0
   variant: full
-  title: A biblioteca de prompt FASTR - comece a partir de um prompt real, não de
-    uma página em branco
+  title: 'A biblioteca de prompts FASTR: parta de um prompt real'
 - file: m9f_4b_introducing_prompt_library.md
   order: 4.02
   variant: full
-  title: O que está dentro da biblioteca de prompt FASTR
+  title: Na biblioteca de prompts FASTR
 - file: m9f_5_working_from_pdf_template.md
   order: 5.0
   variant: full
@@ -51,7 +50,7 @@ slides:
 - file: m9f_7_verification_checklist.md
   order: 7.0
   variant: full
-  title: Dá uma leitura rápida à resposta da IA
+  title: Dê uma leitura rápida à resposta da IA
 - file: m9f_7a_verify_output.md
   order: 7.01
   variant: full

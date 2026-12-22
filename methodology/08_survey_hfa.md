@@ -258,45 +258,47 @@ Routine HMIS data captures the *volume* of services delivered, but cannot explai
 <!-- SLIDE:m8_1a -->
 ## Health facility survey design
 
-<p style="font-size: 0.85em;">Analyzing primary health care facility performance and readiness; enables tracking over time.</p>
-
 | Component | Details |
 |-----------|---------|
 | **Mode + Length** | 30 to 45 min. phone survey |
-| **Frequency** | Tool completion over 4 quarterly contacts per year |
-| **Target** | Representative panel of 350 PHCs with annual partial replacement |
+| **Frequency** | Tool completed over 4 quarterly contacts per year |
+| **Target** | Representative panel of 350 PHCs, partly replaced each year |
 | **Sampling** | National-level representativeness |
-| **Implementer** | Government, academic/technical partner, or survey firm dependent on context and funding source |
-| **Rapid adaptation** | Quarterly review of priority topics and emerging health systems questions informs round-to-round adaptation |
+| **Implementer** | Government, academic/technical partner, or survey firm, by context and funding |
+| **Rapid adaptation** | A quarterly review of priority topics and emerging questions adapts each round |
+
+<!--
+PRESENTER NOTES:
+- The survey analyzes primary health care facility performance and readiness, and enables tracking over time.
+- Rapid adaptation: the quarterly review covers priority topics and emerging health systems questions.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1b -->
-## Adaptive survey content with RMNCAH-N focus
+## Adaptive survey content, RMNCAH-N focus
 
-The standard questionnaire is completed over four quarterly contacts with the panel: three modules run every quarter, the other seven once a year.
+Four quarterly contacts: three modules every quarter, the other seven once a year.
 
-<div style="font-size: 0.8em;">
+- **Every round:** shocks and resilience, medical supplies, infrastructure (key questions; full module in round 3)
+- **Facility characteristics:** round 1; later, replacement facilities only
 
 | Round 1 | Round 2 | Round 3 | Round 4 |
 |---------|---------|---------|---------|
-| Facility characteristics | Facility characteristics* | Facility characteristics* | Facility characteristics* |
-| Shocks and resilience | Shocks and resilience | Shocks and resilience | Shocks and resilience |
-| Medical supplies | Medical supplies | Medical supplies | Medical supplies |
-| Infrastructure (key interruption questions) | Infrastructure (key interruption questions) | Infrastructure (full module) | Infrastructure (key interruption questions) |
 | Service availability | Financing | Quality improvement processes | Workforce and staffing |
 | | Community engagement | | Leadership and coordination |
 
-</div>
-
-<p style="font-size: 0.7em;">* Asked only to replacement facilities. Locally relevant questions are added during adaptation.</p>
+<!--
+PRESENTER NOTES:
+- The standard questionnaire is completed over four quarterly contacts with the panel.
+- Infrastructure: rounds 1, 2 and 4 ask the key interruption questions; round 3 runs the full module.
+- Locally relevant questions are added during adaptation.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1c -->
 <!-- _class: two-panel compact -->
 
 ## Survey structure — 10 modules
-
-Questions are drawn from the WHO PHCMFI framework and harmonized with the HHFA, SARA, SPA, and SDI facility-assessment tools. The result is a modular instrument that countries adapt to their context.
 
 <div class="panel-layout">
 
@@ -326,16 +328,20 @@ Questions are drawn from the WHO PHCMFI framework and harmonized with the HHFA, 
 - Updated snapshot of primary health-care performance
 - Operational capacity of primary health facilities
 - Main gaps in service delivery
-- Effect of external shocks or reforms on services
-- Higher frequency and policy relevance than traditional facility surveys
-
-*Optional modules include emergency preparedness, immunization (with Gavi), ANC operational capacity, and delivery/EmONC operational capacity.*
-
-</div>
+- Effect of shocks or reforms on services
+- More frequent and policy-relevant than traditional facility surveys
+- **100% adaptable**: countries can add, drop, or resequence modules
 
 </div>
 
-> The instrument is **100% adaptable** by countries — modules can be added, dropped, or sequenced to fit local priorities.
+</div>
+
+<!--
+PRESENTER NOTES:
+- Questions are drawn from the WHO PHCMFI framework and harmonized with the HHFA, SARA, SPA, and SDI facility-assessment tools. The result is a modular instrument that countries adapt to their context.
+- Optional modules include emergency preparedness, immunization (with Gavi), ANC operational capacity, and delivery/EmONC operational capacity.
+- Modules can be added, dropped, or sequenced to fit local priorities.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_2 -->
@@ -379,7 +385,7 @@ Bangladesh, Guinea, Madagascar, Mali, Nigeria, Senegal, Sierra Leone, Somalia, T
 
 <div>
 
-### Institutionalised
+### Institutionalized
 *1 country*
 
 Burkina Faso
@@ -420,7 +426,7 @@ These results inform decision-making and concrete actions to strengthen the heal
 
 ## Why integrate HMIS and HFA surveys?
 
-Neither dataset alone answers the question. HMIS tells you what services were delivered. HFA tells you what services *could* be delivered. Read together, they tell you why a number moved and where to act.
+HMIS shows what services were delivered; HFA shows what services *could* be delivered. Together they explain why a number moved.
 
 <div class="panel-layout">
 
@@ -429,9 +435,9 @@ Neither dataset alone answers the question. HMIS tells you what services were de
 ### HMIS — DHIS2
 *Routine, monthly*
 
-- Captures **volume**: visits, doses, deliveries.
-- Picks up changes in service delivery as they happen.
-- Does **not** explain why a change occurred.
+- Captures **volume**: visits, doses, deliveries
+- Picks up changes as they happen
+- Does **not** explain why a change occurred
 
 </div>
 
@@ -440,21 +446,27 @@ Neither dataset alone answers the question. HMIS tells you what services were de
 ### HFA — phone survey
 *Quarterly*
 
-- Captures **readiness**: staffing, supplies, infrastructure.
-- Picks up gaps on the supply side, facility by facility.
-- Does **not** measure whether the gap hurt service delivery.
+- Captures **readiness**: staffing, supplies, infrastructure
+- Picks up supply-side gaps, facility by facility
+- Does **not** show whether a gap hurt services
 
 </div>
 
 </div>
 
-> **Worked example.** A 20% drop in ANC1 visits in one region (HMIS) plus 60% of facilities in that region reporting no ANC supplies (HFA) ⇒ supply-driven decline. Neither figure alone supports that conclusion.
+> **Example.** ANC1 visits down 20% in one region (HMIS) and 60% of its facilities with no ANC supplies (HFA) ⇒ supply-driven decline.
+
+<!--
+PRESENTER NOTES:
+- Neither dataset alone answers the question. Read together, HMIS and HFA tell you why a number moved and where to act.
+- In the worked example, neither figure alone supports the conclusion that the decline is supply-driven.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_3a -->
 ## A triangulation example — institutional maternal mortality
 
-To answer *"is maternal mortality likely to improve?"*, HMIS and HFA data have to be triangulated with other sources. No single dataset is enough.
+To answer *"is maternal mortality likely to improve?"*, HMIS and HFA data have to be triangulated with other sources.
 
 <div class="columns">
 
@@ -479,6 +491,11 @@ To answer *"is maternal mortality likely to improve?"*, HMIS and HFA data have t
 </div>
 
 > You cannot act to reduce maternal mortality without understanding what is happening inside the facilities themselves.
+
+<!--
+PRESENTER NOTES:
+- No single dataset is enough.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_3b -->
@@ -500,15 +517,22 @@ With routine HMIS data alone you can already answer essential questions: *Is ins
 
 ## The complete results chain with HFA
 
-Adding HFA data closes the loop — you can now answer *why* a service delivery number moved.
+With HFA data you can answer *why* a service delivery number moved.
 
 | | INPUT | OUTPUT | OUTCOME | IMPACT |
 |---|-------|--------|---------|--------|
 | **Indicator** | **EmONC operational capacity** | **Number of institutional deliveries** | **Institutional delivery coverage** | **Institutional maternal mortality** |
-| **What it captures** | Medicines, qualified staff, equipment | Service utilization analysis | Coverage estimation | Multi-source triangulation |
-| **Source** | *Rapid phone survey (quarterly)* | *DHIS2 (quarterly)* | *DHIS2 + household surveys (DHS)* | *MPDSR · DHIS2 · DHS* |
+| **What it captures** | Medicines, qualified staff, equipment | Service utilization | Coverage estimation | Multi-source triangulation |
+| **Source** | *Phone survey (quarterly)* | *DHIS2 (quarterly)* | *DHIS2 + surveys (DHS)* | *MPDSR · DHIS2 · DHS* |
 
-> Are facilities **"ready"** to deliver quality EmONC care? That question now sits at the start of the chain, not at the end.
+> Are facilities **"ready"** to deliver quality EmONC care? That question now starts the chain.
+
+<!--
+PRESENTER NOTES:
+- Adding HFA data completes the chain.
+- The phone survey is the rapid quarterly HFA phone survey; DHS is a household survey.
+- The readiness question now sits at the start of the chain, not at the end.
+-->
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_4 -->
@@ -608,20 +632,21 @@ PRESENTER NOTES:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_4e -->
-## Check weights and settings before generating results
+## Check settings before generating results
 
-The HFA module runs when a results package is generated with HFA data. Three settings in **Module defaults** shape the results:
+Three settings in **Module defaults** shape the HFA results:
 
 | Setting | Default | Effect |
 |---|---|---|
-| **Use sample weights for calculations** | Off | When off, every facility counts the same, even if weights were uploaded |
+| **Use sample weights for calculations** | Off | When off, all facilities count equally, even if weights were uploaded |
 | **How to treat "Don't know" (-99) responses in binary indicators** | Treated as missing | The facility is left out of that indicator |
-| **Stop script if any single indicator fails** | Off | Indicators whose code cannot run are skipped; the rest are computed |
+| **Stop script if any single indicator fails** | Off | Indicators whose code fails are skipped; the rest are computed |
 
 > If the sample was designed with weights, switch weights on before generating the package.
 
 <!--
 PRESENTER NOTES:
+- The HFA module runs when a results package is generated with HFA data.
 - With weights on, a facility without a weight counts with a weight of 1.
 - The sampling stratum is stored but not used yet: no confidence intervals.
 - Settings cannot be changed in the Generate window; change Module defaults first, then generate a new package.

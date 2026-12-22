@@ -6,17 +6,17 @@ paginate: true
 
 <!-- _class: two-panel -->
 
-## Porquê avaliar a consistência a nível distrital?
+## Porquê verificar a nível distrital?
 
 <div class="panel-layout">
 <div>
 
-Os pacientes muitas vezes acedem a diferentes serviços em diferentes unidades sanitárias dentro de um distrito:
+Os pacientes usam muitas vezes várias unidades sanitárias do mesmo distrito:
 
-- Uma mulher pode receber **ANC1** num posto de saúde próximo, mas deslocar-se a um centro de saúde para **ANC4**
-- Uma criança pode receber **Penta1** numa clínica local, mas completar **Penta3** num hospital distrital
+- Uma mulher faz a **CPN1** no posto de saúde próximo e a **CPN4** no centro de saúde
+- Uma criança recebe a **Penta1** na clínica local e a **Penta3** no hospital distrital
 
-A verificação da consistência ao nível do estabelecimento de saúde não detectaria estes padrões. A agregação ao nível distrital capta a imagem completa da utilização de serviços numa área geográfica.
+Ao nível da unidade sanitária, estes percursos passam despercebidos. O distrito dá a imagem completa da utilização dos serviços.
 
 </div>
 <div>

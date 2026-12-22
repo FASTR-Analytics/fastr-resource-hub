@@ -8,15 +8,15 @@ paginate: true
 
 <!-- _class: engagement -->
 
-## Sondagem Zoom: Quais são as vossas principais prioridades para este workshop?
+## Sondagem Zoom: as vossas prioridades para este workshop
 
-Por favor, classifique os seguintes itens (A-D) do mais importante para o menos importante:
+Ordenem de A a D, do mais importante para o menos importante:
 
 | | Prioridade |
 |---|---|
-| Reforçar a minha capacidade de navegar na plataforma analítica FASTR
-| Sentir-me habilitado com as competências necessárias para traduzir os resultados técnicos em informações acionáveis
-| Desenvolver mensagens-chave e recomendações políticas baseadas em evidências com base nos dados do meu país
-| Desenvolver um plano com a equipa do meu país para disseminação, actualizações analíticas regulares e integração do FASTR nos sistemas de rotina de M&A
+| **A** | Navegar melhor na plataforma de análise FASTR |
+| **B** | Ganhar as competências para transformar resultados técnicos em informação útil para a ação |
+| **C** | Elaborar mensagens-chave e recomendações de política baseadas nos dados do meu país |
+| **D** | Planear com a equipa do país a disseminação, as atualizações analíticas regulares e a integração do FASTR no M&A de rotina |
 
 ---

@@ -13,14 +13,14 @@ paginate: true
 
 - « Quelles régions ont le plus de valeurs aberrantes ? »
 - « Comment la complétude des rapports a-t-elle évolué ? »
-- Crée des graphiques et des explications à la volée
+- Crée graphiques et explications à la volée
 
 </div>
 <div>
 
 **Expliquer la méthodologie**
 
-- « Comment les valeurs aberrantes sont-elles détectées ? »
+- « Comment détecte-t-on les valeurs aberrantes ? »
 - « Que signifie ce score de qualité des données ? »
 - S'appuie sur la documentation de la plateforme
 
@@ -29,9 +29,9 @@ paginate: true
 
 **Aider à construire des rapports**
 
-- Générer des présentations à partir de vos données
-- Combiner graphiques enregistrés et texte narratif
-- Créer des présentations pour différents publics
+- Générer des présentations depuis vos données
+- Combiner graphiques et texte narratif
+- Adapter les présentations à chaque public
 
 </div>
 </div>

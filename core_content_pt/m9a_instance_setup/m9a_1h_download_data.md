@@ -9,13 +9,13 @@ paginate: true
 <div class="columns-text-left">
 <div>
 
-A importação corre **no servidor**. Feche o separador, trabalhe noutra coisa, termine sessão: continua a correr.
+A importação corre **no servidor**: pode fechar o separador ou terminar sessão.
 
-- Separador **Atual**: progresso da importação em curso
-- Separador **Histórico**: quando terminou e quantos pares tiveram sucesso ou falharam
-- Separador **Registo** (página de dados HMIS): por indicador, os meses com dados, a última importação e os meses falhados, com repetição só para esses
+- Separador **Atual**: progresso da importação
+- Separador **Histórico**: fim, pares com sucesso ou falhados
+- Separador **Registo** (página de dados HMIS): por indicador, meses com dados, última importação, meses falhados a repetir
 
-Uma importação mantém tudo o que teve sucesso; nada é revertido. Poucas falhas normalmente significam que não há dados no DHIS2 para esse mês. Muitas falhas apontam para o mapeamento dos indicadores.
+O que teve sucesso é mantido. Poucas falhas: muitas vezes, sem dados DHIS2 nesse mês.
 
 </div>
 <div>
@@ -25,4 +25,13 @@ Uma importação mantém tudo o que teve sucesso; nada é revertido. Poucas falh
 </div>
 </div>
 
-**Depois:** um administrador gera um pacote de resultados e fixa-o, para que os produtos usem os novos dados. As importações mudam a instância; os produtos leem pacotes.
+**Depois:** um administrador gera e fixa um pacote de resultados para os produtos usarem os novos dados.
+
+<!--
+NOTAS DO APRESENTADOR:
+- Pode trabalhar noutra coisa durante a importação.
+- Histórico: quando a importação terminou e quantos pares tiveram sucesso ou falharam.
+- Uma importação mantém tudo o que teve sucesso; nada é revertido. Muitas falhas apontam para o mapeamento dos indicadores.
+- O Registo permite repetir só os meses falhados.
+- As importações mudam a instância; os produtos leem pacotes.
+-->

@@ -8,7 +8,7 @@ paginate: true
 
 ## Cohérence entre les indicateurs connexes
 
-Les indicateurs du programme ayant une relation prévisible sont examinés afin de déterminer si la relation attendue existe entre eux. En d'autres termes, ce processus examine si la relation observée entre les indicateurs, telle qu'elle apparaît dans les données rapportées, est celle qui est attendue.
+FASTR vérifie si les indicateurs liés par une relation prévisible la montrent dans les données rapportées.
 
 <div class="columns-image-right">
 <div>
@@ -17,12 +17,8 @@ Les indicateurs du programme ayant une relation prévisible sont examinés afin 
 |----------------|----------------------|
 | CPN1 / CPN4 | Le rapport doit être ≥ 0,95 |
 | Penta1 / Penta3 | Le rapport doit être ≥ 0,95 |
-| BCG / Accouchement en établissement | Dans les 30 % (≥0,7 et ≤1,3) |
+| BCG / Accouchement en formation sanitaire | Dans les 30 % (≥0,7 et ≤1,3) |
 | Paludisme confirmé / Traité par CTA (facultatif) | Dans les 10 % (≥0,9 et ≤1,1) |
-
-Nous nous attendons à ce que le nombre de femmes enceintes recevant une première visite CPN soit toujours supérieur au nombre de femmes enceintes recevant une quatrième visite CPN.
-
-Le BCG est un vaccin administré à la naissance, nous nous attendons donc à ce que ces indicateurs soient égaux. Cependant, nous reconnaissons qu'il peut y avoir plus de variabilité dans cette relation prédite, nous définissons donc une fourchette de 30 %.
 
 </div>
 <div>
@@ -33,7 +29,9 @@ Le BCG est un vaccin administré à la naissance, nous nous attendons donc à ce
 </div>
 
 <!--
-PRESENTER NOTES:
+NOTES POUR LE PRÉSENTATEUR :
+- Plus de femmes enceintes devraient avoir une première visite CPN qu'une quatrième.
+- Le BCG est un vaccin donné à la naissance : BCG et accouchements en formation sanitaire devraient être à peu près égaux ; la fourchette de 30 % tient compte d'une plus grande variabilité.
 - Les vérifications de cohérence examinent les relations logiques : CPN1 doit toujours être ≥ CPN4 (on ne peut pas avoir une 4ème visite sans la 1ère)
 - Nous évaluons au niveau du DISTRICT car les patients se déplacent entre les établissements au sein d'un district
 - Exemple : une femme fait sa CPN1 au poste de santé, sa CPN4 à l'hôpital de district - toujours cohérent au niveau du district

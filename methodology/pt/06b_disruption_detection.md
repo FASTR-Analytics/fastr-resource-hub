@@ -277,23 +277,25 @@ NOTAS PARA O APRESENTADOR:
 <!-- SLIDE:m6_2f -->
 ## Como se constrói o volume esperado
 
-Para cada área e mês, o modelo soma o volume esperado **apenas das unidades que reportaram nesse mês** e compara-o com o que essas mesmas unidades reportaram de facto.
+Para cada área e mês, o modelo compara o volume esperado e o reportado **apenas das unidades que reportaram nesse mês**.
 
 <div style="font-size: 0.9em;">
 
 | | Abordagem anterior | Abordagem bayesiana |
 |---|---|---|
-| **Unidade modelada** | Total do distrito ou da província | Cada unidade de saúde |
-| **Relatórios em falta** | Preenchidos e depois modelados | Modelados como pergunta separada |
-| **Volume esperado** | Tendência + época sobre o total | Tendência + época + nível próprio de cada unidade |
+| **Unidade modelada** | Total do distrito ou da província | Cada unidade sanitária |
+| **Relatórios em falta** | Preenchidos e depois modelados | Modelados à parte |
+| **Volume esperado** | Tendência + época sobre o total | Tendência + época + nível da unidade |
 | **Incerteza** | Limiares fixos | Banda de credibilidade de 95% |
-| **Uma unidade fica em silêncio** | Parece uma quebra | Retirada dos dois lados da comparação |
+| **Unidade deixa de reportar** | Parece uma quebra | Retirada dos dois lados |
 
 </div>
 
 <!--
-NOTAS PARA O APRESENTADOR:
-- A linha-chave é a última. Quando uma unidade deixa de reportar, o modelo antigo via uma quebra no total. O novo retira essa unidade do observado e do esperado nesse mês, e a comparação fica como-para-como.
+NOTAS DO APRESENTADOR:
+- Para cada área e mês, o modelo soma o volume esperado apenas das unidades que reportaram nesse mês e compara-o com o que essas mesmas unidades reportaram de facto.
+- Os relatórios em falta são modelados como pergunta separada; o volume esperado inclui o nível próprio de cada unidade.
+- A linha-chave é a última. Quando uma unidade deixa de reportar, o modelo antigo via uma quebra no total. O novo retira essa unidade do observado e do esperado nesse mês, e a comparação mantém-se equivalente.
 - «Banda de credibilidade»: o intervalo que contém o volume esperado com 95% de probabilidade, tendo em conta os dados. Diz quão seguro o modelo está do volume esperado, não onde cada contagem reportada tem de cair. Um observado fora da banda é um sinal a examinar; dentro, não é sinalizado.
 - A banda é mais larga em áreas pequenas e indicadores de baixo volume, e isso é correto: menos dados, menos certeza.
 -->
@@ -359,30 +361,28 @@ NOTAS PARA O APRESENTADOR:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_2i -->
-## Detecção de perturbações: parâmetros
+## Deteção de perturbações: parâmetros
 
-**Nota:** definem-se em Resultados → Predefinições dos módulos, para os pacotes gerados depois.
-
-<div style="font-size: 0.75em;">
+Definem-se em Resultados → Predefinições dos módulos, para os pacotes gerados depois.
 
 | Parâmetro | Descrição |
 |-----------|-----------|
-| **Variável de contagem** | Bruta ou ajustada para valores atípicos (predefinição). Imputada por completude: recusada |
-| **Termos de sazonalidade de Fourier (K)** | Pares seno/cosseno. Predefinição 2 (anual + semestral); 3–4 para campanhas (vitamina A) |
-| **Amostras da posteriori** | Sim = bandas de credibilidade calibradas por distrito, mais lento. Predefinição não |
-| **Tratamento dos zeros** | all = cada zero é um relatório real (predefinição); none = zeros em falta; auto / strict = zero real só se outro indicador foi reportado nesse mês; detect = a partir dos dados |
+| **Variável de contagem** | Ajustada para valores atípicos (predefinição) ou bruta |
+| **Termos de sazonalidade de Fourier (K)** | Predefinição 2; 3–4 para campanhas |
+| **Amostras da posteriori** | Predefinição não; sim é muito mais lento |
+| **Tratamento dos zeros** | Predefinição all; também none, auto / strict, detect |
 | **Excluir meses antes do primeiro relatório** | Predefinição sim |
-| **Tolerância de encerramento (meses)** | Exclui os meses além de N após o último relatório (encerramento presumido). Predefinição 0 (desativado) |
-
-</div>
+| **Tolerância de encerramento (meses)** | Predefinição 0 (desativado) |
 
 <!--
-NOTAS PARA O APRESENTADOR:
-- A maioria dos países corre com as predefinições. Os dois ajustes que merecem conversa: a política de zeros (o vosso DHIS2 preenche zeros automaticamente?) e o K de Fourier para indicadores de campanha.
-- As amostras da posteriori tornam o cálculo cerca de dez vezes mais lento. Só importam se as bandas ao nível do distrito servirem para decidir; para a monitorização nacional e provincial de rotina, a predefinição chega.
-- As contagens imputadas por completude são recusadas porque o módulo modela ele próprio as lacunas de reporte.
+NOTAS DO APRESENTADOR:
+- A maioria dos países corre com as predefinições. Os dois ajustes que merecem conversa: a política de zeros (o DHIS2 do país preenche zeros automaticamente?) e o K de Fourier para indicadores de campanha.
+- Variável de contagem: bruta ou ajustada para valores atípicos (predefinição). As contagens imputadas por completude são recusadas porque o módulo modela ele próprio as lacunas de reporte.
+- K de Fourier: pares seno/cosseno. Predefinição 2 (anual + semestral); 3–4 para campanhas (vitamina A).
+- Amostras da posteriori: sim = bandas de credibilidade calibradas por distrito. Tornam o cálculo cerca de dez vezes mais lento e só importam se as bandas ao nível do distrito servirem para decidir; para a monitorização nacional e provincial de rotina, a predefinição chega.
+- Tratamento dos zeros: all = cada zero é um relatório real (predefinição); none = zeros em falta; auto / strict = zero real só se outro indicador foi reportado nesse mês; detect = a partir dos dados.
 - Excluir os meses antes do primeiro relatório de uma unidade evita contar unidades sanitárias novas como silenciosas antes de abrirem.
-- A tolerância de encerramento serve para sistemas em que muitas unidades deixam de reportar definitivamente; caso contrário, deixe desativada.
+- Tolerância de encerramento: exclui os meses além de N após o último relatório (encerramento presumido). Serve para sistemas em que muitas unidades deixam de reportar definitivamente; caso contrário, fica desativada.
 -->
 <!-- /SLIDE -->
 

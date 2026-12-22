@@ -8,7 +8,7 @@ paginate: true
 
 ## Why integrate HMIS and HFA surveys?
 
-Neither dataset alone answers the question. HMIS tells you what services were delivered. HFA tells you what services *could* be delivered. Read together, they tell you why a number moved and where to act.
+HMIS shows what services were delivered; HFA shows what services *could* be delivered. Together they explain why a number moved.
 
 <div class="panel-layout">
 
@@ -17,9 +17,9 @@ Neither dataset alone answers the question. HMIS tells you what services were de
 ### HMIS — DHIS2
 *Routine, monthly*
 
-- Captures **volume**: visits, doses, deliveries.
-- Picks up changes in service delivery as they happen.
-- Does **not** explain why a change occurred.
+- Captures **volume**: visits, doses, deliveries
+- Picks up changes as they happen
+- Does **not** explain why a change occurred
 
 </div>
 
@@ -28,12 +28,18 @@ Neither dataset alone answers the question. HMIS tells you what services were de
 ### HFA — phone survey
 *Quarterly*
 
-- Captures **readiness**: staffing, supplies, infrastructure.
-- Picks up gaps on the supply side, facility by facility.
-- Does **not** measure whether the gap hurt service delivery.
+- Captures **readiness**: staffing, supplies, infrastructure
+- Picks up supply-side gaps, facility by facility
+- Does **not** show whether a gap hurt services
 
 </div>
 
 </div>
 
-> **Worked example.** A 20% drop in ANC1 visits in one region (HMIS) plus 60% of facilities in that region reporting no ANC supplies (HFA) ⇒ supply-driven decline. Neither figure alone supports that conclusion.
+> **Example.** ANC1 visits down 20% in one region (HMIS) and 60% of its facilities with no ANC supplies (HFA) ⇒ supply-driven decline.
+
+<!--
+PRESENTER NOTES:
+- Neither dataset alone answers the question. Read together, HMIS and HFA tell you why a number moved and where to act.
+- In the worked example, neither figure alone supports the conclusion that the decline is supply-driven.
+-->

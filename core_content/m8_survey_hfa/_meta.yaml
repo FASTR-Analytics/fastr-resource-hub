@@ -18,7 +18,7 @@ slides:
 - file: m8_1b_adaptive_survey_content.md
   order: 1.02
   variant: full
-  title: Adaptive survey content with RMNCAH-N focus
+  title: Adaptive survey content, RMNCAH-N focus
 - file: m8_1c_survey_structure_modules.md
   order: 1.03
   variant: full
@@ -66,7 +66,7 @@ slides:
 - file: m8_4e_topic_4e.md
   order: 4.05
   variant: full
-  title: Check weights and settings before generating results
+  title: Check settings before generating results
 - file: m8_4f_topic_4f.md
   order: 4.06
   variant: full
