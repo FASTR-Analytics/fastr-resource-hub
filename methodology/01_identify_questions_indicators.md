@@ -202,17 +202,17 @@ In Nigeria, FASTR is enabling quarterly performance monitoring for the National 
 <div style="display: flex; gap: 1em;">
 <div style="flex: 1;">
 
-![Nigeria FASTR example 1](resources/screenshots/country_examples/nigeria_example_1.png)
+![Nigeria FASTR example 1 h:230](resources/screenshots/country_examples/nigeria_example_1.png)
 
 </div>
 <div style="flex: 1;">
 
-![Nigeria FASTR example 2](resources/screenshots/country_examples/nigeria_example_2.png)
+![Nigeria FASTR example 2 h:230](resources/screenshots/country_examples/nigeria_example_2.png)
 
 </div>
 </div>
 
-<div style="font-size: 0.75em;">
+<div style="font-size: 0.65em;">
 
 > "Part of the FASTR process should open up serious conversations that will lead to improvements in the system. It's not about pulling an indicator that will not get us good information. It is about using this FASTR process to make better decisions and re-engineer the system."
 >
@@ -222,19 +222,19 @@ In Nigeria, FASTR is enabling quarterly performance monitoring for the National 
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a2 -->
-## Guinea: Tracking investment case progress
+## Guinea: tracking investment case progress
 
-<p style="font-size: 0.85em;">Quarterly RMNCAH-N service use monitoring has supported Guinea to track investment case progress and quickly spot challenges -- like this sharp drop in immunization in the beginning of 2024.</p>
+<p style="font-size: 0.85em;">Quarterly monitoring of RMNCAH-N service use has helped Guinea track its investment case and spot problems quickly, such as this sharp drop in immunization at the start of 2024.</p>
 
-![Guinea immunization monitoring h:440](resources/screenshots/country_examples/guinea_immunization.jpeg)
+![Guinea immunization monitoring h:380](resources/screenshots/country_examples/guinea_immunization.jpeg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a3 -->
 ## Ethiopia: Monitoring government program results
 
-<p style="font-size: 0.85em;">Using FASTR HMIS analysis for monitoring results prioritized in government program supported by WB/GFF in Ethiopia.</p>
+<p style="font-size: 0.85em;">Ethiopia uses FASTR analysis of HMIS data to monitor the results prioritized in a government program supported by the World Bank and the GFF.</p>
 
-![Ethiopia FASTR monitoring h:440](resources/screenshots/country_examples/ethiopia_example.png)
+![Ethiopia FASTR monitoring h:380](resources/screenshots/country_examples/ethiopia_example.png)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a4 -->
@@ -354,15 +354,14 @@ These indicators typically have higher reporting volumes and completeness and se
 <!-- SLIDE:m1_2a -->
 <!-- _class: columns-image-right -->
 
-## Countries have selected indicators to align with the disruptions context and country priorities
+## Countries chose indicators that fit their context and priorities
 
 ![Data prep checklist h:280](../resources/screenshots/data_prep_checklist.png)
 
-- The FASTR Data Prep Checklist has been shared with countries
-- The checklist includes the FASTR core RMNCAH-N indicators
-- Countries have added additional indicators relevant to their context (e.g., services impacted by funding shifts, government priorities)
-- These are the indicators included in the current analysis
-- Countries can continue to add indicators over time as needed
+- Countries received the FASTR data preparation checklist, which lists the core RMNCAH-N indicators
+- They added indicators that matter in their context (e.g., services affected by funding shifts, government priorities)
+- These are the indicators in the current analysis
+- Countries can add more indicators over time
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3 -->

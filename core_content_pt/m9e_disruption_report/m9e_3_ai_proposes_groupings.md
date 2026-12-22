@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_3_ai_proposes_groupings.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_3_ai_proposes_groupings.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 <!-- _class: compact -->
 

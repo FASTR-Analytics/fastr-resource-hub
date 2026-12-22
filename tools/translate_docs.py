@@ -160,8 +160,15 @@ def translate_file_full(input_path: Path, output_path: Path, target_lang: str) -
         header += "<!-- Add REVIEWED marker after human review to protect from overwrite -->\n\n"
 
         output_path.parent.mkdir(parents=True, exist_ok=True)
+        # Keep YAML frontmatter first: slide loaders strip it only when it
+        # starts the file, so a comment above it leaks "marp: true" into decks.
+        fm = re.match(r'---\n.*?\n---\n', translated, re.S)
+        if fm:
+            out = fm.group(0) + header + translated[fm.end():].lstrip('\n')
+        else:
+            out = header + translated
         with open(output_path, 'w', encoding='utf-8') as f:
-            f.write(header + translated)
+            f.write(out)
 
         return True, "Translated"
 

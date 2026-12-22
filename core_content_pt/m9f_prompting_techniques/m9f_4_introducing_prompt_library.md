@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9f_prompting_techniques/m9f_4_introducing_prompt_library.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9f_prompting_techniques/m9f_4_introducing_prompt_library.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## A biblioteca de prompt FASTR - comece a partir de um prompt real, não de uma página em branco
 

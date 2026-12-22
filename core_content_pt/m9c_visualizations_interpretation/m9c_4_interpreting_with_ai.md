@@ -1,11 +1,11 @@
-<!-- AUTO-TRANSLATED from core_content/m9c_visualizations_interpretation/m9c_4_interpreting_with_ai.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9c_visualizations_interpretation/m9c_4_interpreting_with_ai.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
+
 <!-- _class: activity-pointer -->
 
 <div class="activity-pointer">
@@ -14,10 +14,10 @@ paginate: true
 
 ## Atividade: Deixar a IA redigir uma interpretação
 
-**O que vai aprender
+**O que vai aprender**
 A IA pode descrever um gráfico mas não conhece o seu contexto. Todas as afirmações têm de ser verificadas antes de as escrevermos.
 
-**O que vai praticar
+**O que vai praticar**
 - Criar um diapositivo com uma visualização à sua escolha
 - Ler o texto da IA e comparar cada afirmação com o gráfico
 - Aperfeiçoa o aviso e volta a gerar

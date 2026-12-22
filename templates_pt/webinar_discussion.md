@@ -8,7 +8,7 @@ paginate: true
 
 # Discussão
 
-**Como é que isto se pode aplicar ao seu contexto?
+**Como é que isto se pode aplicar ao seu contexto?**
 
 Reserve um momento para discutir com os seus colegas.
 

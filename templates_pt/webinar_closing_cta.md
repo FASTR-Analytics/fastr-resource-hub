@@ -14,7 +14,7 @@ paginate: true
 - Experimentar o que aprendeu na plataforma
 - Entre em contacto se tiver dúvidas
 
-**Perguntas? Contactar a equipa FASTR
+**Perguntas? Contactar a equipa FASTR**
 
 Obrigado por aderir!
 

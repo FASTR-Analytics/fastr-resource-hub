@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_6_refine_disruption_report.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_6_refine_disruption_report.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Atividade: Aperfeiçoar o seu relatório de perturbação
 

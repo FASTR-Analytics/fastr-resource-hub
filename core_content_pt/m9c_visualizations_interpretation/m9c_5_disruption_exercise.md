@@ -1,11 +1,11 @@
-<!-- AUTO-TRANSLATED from core_content/m9c_visualizations_interpretation/m9c_5_disruption_exercise.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9c_visualizations_interpretation/m9c_5_disruption_exercise.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
+
 <!-- _class: activity-pointer -->
 
 <div class="activity-pointer">
@@ -14,10 +14,10 @@ paginate: true
 
 ## Atividade: Detetar uma perturbação nos dados do teu país
 
-**O que vai aprender
+**O que vai aprender**
 Como distinguir uma verdadeira perturbação do ruído de um mês. Uma verdadeira perturbação é uma queda sustentada de três meses ou mais. Aprenderá também a escrever a descoberta de forma a apontar para uma ação específica.
 
-**O que vai praticar
+**O que vai praticar**
 - Escolher um indicador e uma região nos dados do seu país
 - Encontrar uma perturbação candidata
 - Escreva uma interpretação em três partes do que vê

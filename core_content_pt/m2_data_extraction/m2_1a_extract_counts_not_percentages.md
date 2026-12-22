@@ -20,7 +20,7 @@ O FASTR analisa **contagens de serviços em bruto**, não percentagens, proporç
 </div>
 <div>
 
-**Porquê contagens e não percentagens?
+**Porquê contagens e não percentagens?**
 
 - Não é possível detetar valores anómalos numa percentagem: esta limita-se a 100 e esconde o volume subjacente.
 - As percentagens não podem ser somadas em instalações de diferentes dimensões para produzir um total regional.

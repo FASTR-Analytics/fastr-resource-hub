@@ -27,7 +27,7 @@ Especificamente, esta secção abrange:
 
 A utilização efectiva dos dados de rotina depende de questões analíticas bem definidas. As questões prioritárias fornecem orientações para as análises FASTR e ajudam a garantir que os resultados são relevantes e acionáveis para os decisores.
 
-**As caraterísticas de uma boa pergunta prioritária incluem
+**As caraterísticas de uma boa pergunta prioritária incluem**
 
 - **Aborda um problema prioritário**
   Centra-se em tópicos de interesse claro para os decisores políticos e gestores de programas.
@@ -49,11 +49,11 @@ A utilização efectiva dos dados de rotina depende de questões analíticas bem
 Ao avaliar se uma questão é prioritária, as seguintes considerações são úteis:
 
 - **Quem** é o público-alvo?  
-- **O que é que eles precisam ou querem saber?  
-- **Quando é que precisam da informação?  
+- **O que é que eles precisam ou querem saber?**  
+- **Quando é que precisam da informação?**  
 - **Qual o período ou acontecimento** de interesse?  
-- **Porque é que esta informação é necessária?  
-- **Como é que os resultados vão ser utilizados?
+- **Porque é que esta informação é necessária?**  
+- **Como é que os resultados vão ser utilizados?**
 
 ### O que é que queremos dizer com "respondível"?
 
@@ -74,10 +74,10 @@ A estrutura PICO, comummente utilizada na saúde pública e na investigação ba
 
 | Componente | Descrição |
 |----------|-------------|
-| População** | A população ou grupo de interesse
-| Intervenção** | O serviço, programa ou ação que está a ser examinado
-| Comparação** | A linha de base ou condição de comparação relevante, se aplicável
-| Resultado** | A mudança esperada ou o objetivo de saúde pública
+| **População** | A população ou grupo de interesse
+| **Intervenção** | O serviço, programa ou ação que está a ser examinado
+| **Comparação** | A linha de base ou condição de comparação relevante, se aplicável
+| **Resultado** | A mudança esperada ou o objetivo de saúde pública
 
 ---
 
@@ -94,10 +94,10 @@ A seleção de indicadores é fundamental para a qualidade e a utilidade da aná
 - **Exaustividade**
   A exaustividade dos relatórios é elevada em todas as instalações e ao longo do tempo.
 
-- **Frequência
+- **Frequência**
   O indicador é comunicado com frequência suficiente (normalmente mensal) para permitir uma análise de ciclo rápido.
 
-- **Tipo
+- **Tipo**
   O indicador representa uma contagem de serviços prestados.
 
 ### Porquê concentrar-se em indicadores de grande volume?
@@ -138,7 +138,7 @@ Embora possam ser utilizados métodos estatísticos como a imputação para trat
 - Os numeradores e denominadores podem ser afectados por diferentes fontes de erro.  
 - Separar as contagens da estimativa do denominador permite um ajustamento mais transparente e flexível.
 
-**A mortalidade como um acontecimento raro
+**A mortalidade como um acontecimento raro**
 
 - Os indicadores de mortalidade são normalmente de baixa frequência e não se adequam a ajustamentos frequentes.  
 - Estes indicadores são geralmente melhor analisados utilizando dados anuais do que mensais ou trimestrais.
@@ -190,7 +190,7 @@ Antes da extração, a equipa confirma como cada indicador selecionado é regist
 
 Um caso de utilização de dados é um cenário específico em que os dados são utilizados para atingir um determinado objetivo ou resolver um problema.
 
-**Por que é importante definir um caso de uso de dados?
+**Por que é importante definir um caso de uso de dados?**
 
 - Conduz a melhores resultados, alinhando os esforços de dados com os objectivos organizacionais.
 - Orienta a tomada de decisões, fornecendo um quadro claro para a análise
@@ -205,17 +205,17 @@ Na Nigéria, o FASTR está a permitir a monitorização trimestral do desempenho
 <div style="display: flex; gap: 1em;">
 <div style="flex: 1;">
 
-![Nigéria FASTR exemplo 1](resources/screenshots/country_examples/nigeria_example_1.png)
+![Nigéria FASTR exemplo 1 h:230](resources/screenshots/country_examples/nigeria_example_1.png)
 
 </div>
 <div style="flex: 1;">
 
-![Nigéria FASTR exemplo 2](resources/screenshots/country_examples/nigeria_example_2.png)
+![Nigéria FASTR exemplo 2 h:230](resources/screenshots/country_examples/nigeria_example_2.png)
 
 </div>
 </div>
 
-<div style="font-size: 0.75em;">
+<div style="font-size: 0.65em;">
 
  Não se trata de puxar por um indicador que não nos dará boas informações. Trata-se de utilizar este processo FASTR para tomar melhores decisões e reestruturar o sistema."
 >
@@ -225,19 +225,19 @@ Na Nigéria, o FASTR está a permitir a monitorização trimestral do desempenho
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a2 -->
-## Guiné: Acompanhamento do progresso do caso de investimento
+## Guiné: acompanhamento do caso de investimento
 
-<p style="font-size: 0.85em;">A monitorização trimestral da utilização dos serviços da SRMNIA-N ajudou a Guiné a acompanhar o progresso do caso de investimento e a detetar rapidamente os desafios - como esta queda acentuada na imunização no início de 2024.</p>
+<p style="font-size: 0.85em;">A monitorização trimestral da utilização dos serviços SRMNIA-N ajudou a Guiné a acompanhar o seu caso de investimento e a detetar cedo os problemas, como esta forte queda da vacinação no início de 2024.</p>
 
-![Monitorização da imunização na Guiné h:440](resources/screenshots/country_examples/guinea_immunization.jpeg)
+![Monitorização da vacinação na Guiné h:380](resources/screenshots/country_examples/guinea_immunization.jpeg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a3 -->
 ## Etiópia: Monitorização dos resultados do programa do governo
 
-<p style="font-size: 0.85em;">Utilização da análise FASTR HMIS para monitorizar os resultados priorizados no programa governamental apoiado pelo BM/GFF na Etiópia.</p>
+<p style="font-size: 0.85em;">A Etiópia utiliza a análise FASTR dos dados do HMIS para acompanhar os resultados prioritários de um programa do governo apoiado pelo Banco Mundial e pelo GFF.</p>
 
-![Monitorização FASTR da Etiópia h:440](resources/screenshots/country_examples/ethiopia_example.png)
+![Monitorização FASTR da Etiópia h:380](resources/screenshots/country_examples/ethiopia_example.png)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b -->
@@ -248,7 +248,7 @@ Após grandes mudanças na disponibilidade de recursos de fontes externas, muito
 - Resultando em lacunas críticas nos programas e sistemas
 - Levando a efeitos potencialmente graves na prestação de serviços e nos resultados de saúde para mulheres, crianças e adolescentes
 
-**Principais questões que se colocam
+**Principais questões que se colocam**
 
 - Qual é a magnitude dos cortes e que efeito estão a ter na prestação de serviços?
 - Qual é a melhor forma de dar prioridade aos recursos restantes?
@@ -287,15 +287,14 @@ Estes indicadores têm normalmente um maior volume de relatórios e são mais co
 <!-- SLIDE:m1_2a -->
 <!-- _class: columns-image-right -->
 
-## Os países selecionaram indicadores para se alinharem com o contexto das perturbações e as prioridades nacionais
+## Indicadores adaptados ao contexto de cada país
 
-![Data prep checklist h:280](../resources/screenshots/data_prep_checklist.png)
+![Lista de verificação de preparação dos dados h:240](../resources/screenshots/data_prep_checklist.png)
 
-- A lista de verificação de preparação de dados FASTR foi partilhada com os países
-- A lista de controlo inclui os principais indicadores SRMNIA-N do FASTR
-- Os países acrescentaram indicadores adicionais relevantes para o seu contexto (por exemplo, serviços afectados por mudanças de financiamento, prioridades governamentais)
-- Estes são os indicadores incluídos na análise atual
-- Os países podem continuar a acrescentar indicadores ao longo do tempo, conforme necessário
+- Os países receberam a lista de verificação FASTR de preparação dos dados, com os indicadores SRMNIA-N principais
+- Acrescentaram indicadores relevantes no seu contexto (p. ex., serviços afetados por mudanças de financiamento, prioridades do governo)
+- Estes são os indicadores da análise atual
+- Os países podem acrescentar outros ao longo do tempo
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3 -->
@@ -339,7 +338,7 @@ Embora os métodos estatísticos, como a imputação, possam ser utilizados para
 - Os numeradores e denominadores podem ser afectados por diferentes fontes de erro
 - Separar as contagens da estimativa do denominador permite um ajustamento mais transparente e flexível
 
-**A mortalidade como um acontecimento raro
+**A mortalidade como um acontecimento raro**
 
 - Os indicadores de mortalidade são tipicamente de baixa frequência e não se adequam bem ao ajustamento
 - Estes indicadores são geralmente melhor analisados utilizando dados anuais em vez de mensais ou trimestrais

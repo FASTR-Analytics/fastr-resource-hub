@@ -1,11 +1,11 @@
-<!-- AUTO-TRANSLATED from core_content/m9c_visualizations_interpretation/m9c_1_creating_visualizations_manually.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9c_visualizations_interpretation/m9c_1_creating_visualizations_manually.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
+
 <!-- _class: activity-pointer -->
 
 <div class="activity-pointer">
@@ -14,10 +14,10 @@ paginate: true
 
 ## Atividade: Crie sua primeira visualização
 
-**O que você aprenderá
+**O que você aprenderá**
 O que a filtragem e a desagregação fazem com um gráfico e quando usar uma predefinição em vez da opção Personalizar.
 
-**O que vai praticar
+**O que vai praticar**
 - Criar uma série temporal de volumes mensais de ANC1
 - Construir o mesmo para o BCG
 - Criar um gráfico para um indicador à sua escolha

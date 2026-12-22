@@ -1,11 +1,11 @@
-<!-- AUTO-TRANSLATED from core_content/m9c_visualizations_interpretation/m9c_2_creating_visualizations_ai.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9c_visualizations_interpretation/m9c_2_creating_visualizations_ai.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
+
 <!-- _class: activity-pointer -->
 
 <div class="activity-pointer">
@@ -14,10 +14,10 @@ paginate: true
 
 ## Atividade: Construir uma visualização com o Assistente de IA
 
-**O que você aprenderá
+**O que você aprenderá**
 Como solicitar um gráfico à IA. Antes de salvar, você verifica se a IA usou o indicador certo, o período certo e os dados ajustados em vez dos dados brutos.
 
-**O que vai praticar
+**O que vai praticar**
 - Pedir à IA uma série temporal ANC1
 - Repetir para o BCG
 - Construir um gráfico para um indicador à sua escolha

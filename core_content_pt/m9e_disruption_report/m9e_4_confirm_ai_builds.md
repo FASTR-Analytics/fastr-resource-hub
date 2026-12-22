@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_4_confirm_ai_builds.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_4_confirm_ai_builds.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Confirmar e a IA constrói os seus diapositivos
 

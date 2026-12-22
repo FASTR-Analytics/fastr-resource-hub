@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9b_getting_started/m9b_1_login_folder_activity.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9b_getting_started/m9b_1_login_folder_activity.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Atividade: entrar na plataforma e criar uma pasta para si
 

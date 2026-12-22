@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/mw_webinar/mw_16_rmncahn_approach.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/mw_webinar/mw_16_rmncahn_approach.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Abordagem FASTR para a monitorização da SRMNIA-N
 

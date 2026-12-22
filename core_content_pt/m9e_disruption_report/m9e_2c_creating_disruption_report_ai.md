@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_2c_creating_disruption_report_ai.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_2c_creating_disruption_report_ai.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## O Assistente de IA pedirá os detalhes do seu relatório
 

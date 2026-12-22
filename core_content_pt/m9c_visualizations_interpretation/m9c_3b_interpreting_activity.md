@@ -1,11 +1,11 @@
-<!-- AUTO-TRANSLATED from core_content/m9c_visualizations_interpretation/m9c_3b_interpreting_activity.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9c_visualizations_interpretation/m9c_3b_interpreting_activity.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
+
 <!-- _class: activity-pointer -->
 
 <div class="activity-pointer">
@@ -14,10 +14,10 @@ paginate: true
 
 ## Atividade: Escrever uma interpretação para um gráfico
 
-**O que vai aprender
+**O que vai aprender**
 Uma estrutura de três partes para qualquer interpretação. O título indica a conclusão. "O que vê" enumera os factos. "O que significa" indica a implicação e a pessoa que deve atuar.
 
-**O que vai praticar
+**O que vai praticar**
 - Escreva uma interpretação em três partes de um gráfico à sua escolha
 - Colocar a visualização e o seu texto num diapositivo
 - Partilhe com um vizinho e melhore a redação

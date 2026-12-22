@@ -206,17 +206,17 @@ Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de 
 <div style="display: flex; gap: 1em;">
 <div style="flex: 1;">
 
-![Exemple FASTR Nigeria 1](resources/screenshots/country_examples/nigeria_example_1.png)
+![Exemple FASTR Nigeria 1 h:230](resources/screenshots/country_examples/nigeria_example_1.png)
 
 </div>
 <div style="flex: 1;">
 
-![Exemple FASTR Nigeria 2](resources/screenshots/country_examples/nigeria_example_2.png)
+![Exemple FASTR Nigeria 2 h:230](resources/screenshots/country_examples/nigeria_example_2.png)
 
 </div>
 </div>
 
-<div style="font-size: 0.75em;">
+<div style="font-size: 0.65em;">
 
 > "Le processus FASTR devrait ouvrir des conversations sérieuses qui mèneront à des améliorations du système. Il ne s'agit pas de sélectionner un indicateur qui ne nous donnera pas de bonnes informations. Il s'agit d'utiliser ce processus FASTR pour prendre de meilleures décisions et réorganiser le système."
 >
@@ -226,19 +226,19 @@ Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de 
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a2 -->
-## Guinée : Suivi des progrès du dossier d'investissement
+## Guinée : suivi des progrès du dossier d'investissement
 
-<p style="font-size: 0.85em;">Le suivi trimestriel de l'utilisation des services SRMNIA-N a permis à la Guinée de suivre les progrès du dossier d'investissement et de repérer rapidement les difficultés -- comme cette forte baisse de la vaccination au début de 2024.</p>
+<p style="font-size: 0.85em;">Le suivi trimestriel de l'utilisation des services SRMNIA-N a aidé la Guinée à suivre son dossier d'investissement et à repérer vite les problèmes, comme cette forte baisse de la vaccination début 2024.</p>
 
-![Suivi de la vaccination en Guinée h:440](resources/screenshots/country_examples/guinea_immunization.jpeg)
+![Suivi de la vaccination en Guinée h:380](resources/screenshots/country_examples/guinea_immunization.jpeg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a3 -->
 ## Éthiopie : Suivi des résultats des programmes gouvernementaux
 
-<p style="font-size: 0.85em;">Utilisation de l'analyse SNIS FASTR pour le suivi des résultats prioritaires dans le cadre du programme gouvernemental soutenu par la BM/GFF en Éthiopie.</p>
+<p style="font-size: 0.85em;">L'Éthiopie utilise l'analyse FASTR des données du SNIS pour suivre les résultats prioritaires d'un programme gouvernemental soutenu par la Banque mondiale et le GFF.</p>
 
-![Suivi FASTR Éthiopie h:440](resources/screenshots/country_examples/ethiopia_example.png)
+![Suivi FASTR Éthiopie h:380](resources/screenshots/country_examples/ethiopia_example.png)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a4 -->
@@ -358,15 +358,14 @@ Ces indicateurs font généralement l'objet d'un plus grand nombre de rapports e
 <!-- SLIDE:m1_2a -->
 <!-- _class: columns-image-right -->
 
-## Les pays ont sélectionné des indicateurs alignés sur le contexte des perturbations et les priorités nationales
+## Des indicateurs adaptés au contexte de chaque pays
 
-![Liste de contrôle de préparation des données h:280](../resources/screenshots/data_prep_checklist.png)
+![Liste de contrôle de préparation des données h:240](../resources/screenshots/data_prep_checklist.png)
 
-- La liste de contrôle de préparation des données FASTR a été partagée avec les pays
-- La liste comprend les indicateurs de base SRMNIA-N du FASTR
-- Les pays ont ajouté des indicateurs supplémentaires pertinents pour leur contexte (par exemple, services touchés par les changements de financement, priorités gouvernementales)
-- Ce sont les indicateurs inclus dans l'analyse actuelle
-- Les pays peuvent continuer à ajouter des indicateurs au fil du temps selon leurs besoins
+- Les pays ont reçu la liste de contrôle FASTR de préparation des données, avec les indicateurs SRMNIA-N de base
+- Ils ont ajouté des indicateurs utiles dans leur contexte (par ex. services touchés par les changements de financement, priorités du gouvernement)
+- Ce sont les indicateurs de l'analyse actuelle
+- Les pays peuvent en ajouter d'autres au fil du temps
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3 -->

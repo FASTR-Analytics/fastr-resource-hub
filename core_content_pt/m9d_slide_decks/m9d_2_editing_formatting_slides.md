@@ -1,11 +1,11 @@
-<!-- AUTO-TRANSLATED from core_content/m9d_slide_decks/m9d_2_editing_formatting_slides.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9d_slide_decks/m9d_2_editing_formatting_slides.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
+
 <!-- _class: activity-pointer -->
 
 <div class="activity-pointer">
@@ -14,10 +14,10 @@ paginate: true
 
 ## Atividade: Editar e finalizar os seus diapositivos
 
-**O que vai aprender
+**O que vai aprender**
 Os diapositivos gerados por IA precisam normalmente de ser limpos. O texto e os gráficos precisam frequentemente de ser redimensionados e reposicionados antes de o diapositivo estar pronto para ser apresentado.
 
-**O que vai praticar
+**O que vai praticar**
 - Rever um diapositivo em relação aos dados
 - Redimensionar caixas de texto apertadas
 - Redimensionar e reposicionar o gráfico

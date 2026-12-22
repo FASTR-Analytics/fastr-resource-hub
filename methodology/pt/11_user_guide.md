@@ -23,7 +23,7 @@ Introdução à plataforma de análise FASTR, principais caraterísticas e capac
 
 Criar contas, iniciar sessão e compreender as permissões de utilizador.
 
-**1.1 Solicitando uma instância de país
+**1.1 Solicitando uma instância de país**
 
 Para solicitar uma instância de país para a sua organização, contacte Ashley Sheffel em asheffel@worldbank.org.
 

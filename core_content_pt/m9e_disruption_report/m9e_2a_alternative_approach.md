@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_2a_alternative_approach.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_2a_alternative_approach.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Abordagem alternativa: Trabalhar sem um prompt personalizado
 

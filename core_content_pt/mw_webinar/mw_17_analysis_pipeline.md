@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/mw_webinar/mw_17_analysis_pipeline.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/mw_webinar/mw_17_analysis_pipeline.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Análise da utilização dos serviços SRMNIA-N
 
@@ -15,9 +14,9 @@ paginate: true
 
 | Continuidade dos cuidados de saúde | Indicadores |
 |---|---|
-| Saúde materna** | ANC1, ANC4, parto institucional, PNC1 |
-| Saúde da criança** | BCG, Penta1, Penta3
-| Monitorização geral** | Consultas externas
+| **Saúde materna** | ANC1, ANC4, parto institucional, PNC1 |
+| **Saúde da criança** | BCG, Penta1, Penta3
+| **Monitorização geral** | Consultas externas
 
 <!--
 A análise dos dados do HMIS do país permite:

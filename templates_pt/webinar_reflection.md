@@ -8,7 +8,7 @@ paginate: true
 
 # Pausa e reflexão
 
-**O que é que se destacou para si do que acabámos de ver?*
+**O que é que se destacou para si do que acabámos de ver?**
 
 Reserve 1 minuto para pensar sobre isto antes de continuarmos.
 

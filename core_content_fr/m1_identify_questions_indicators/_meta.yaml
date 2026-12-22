@@ -10,7 +10,7 @@ slides:
 - file: m1_1a2_guinea_investment_tracking.md
   order: 1.012
   variant: full
-  title: 'Guinée : Suivi des progrès du dossier d''investissement'
+  title: 'Guinée : suivi des progrès du dossier d''investissement'
 - file: m1_1a3_ethiopia_program_monitoring.md
   order: 1.013
   variant: full
@@ -52,8 +52,7 @@ slides:
 - file: m1_2a_country_indicator_selection.md
   order: 2.01
   variant: full
-  title: Les pays ont sélectionné des indicateurs alignés sur le contexte des perturbations
-    et les priorités nationales
+  title: Des indicateurs adaptés au contexte de chaque pays
 - file: m1_3_high_volume_indicators.md
   order: 3.0
   variant: full

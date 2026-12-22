@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9f_prompting_techniques/m9f_7_verification_checklist.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9f_prompting_techniques/m9f_7_verification_checklist.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 <!-- _class: compact -->
 
@@ -16,7 +15,7 @@ Antes de partilhar o que a IA escreveu, dê-lhe a mesma leitura que daria a um r
 <div class="columns">
 <div>
 
-**As coisas que vale a pena verificar você mesmo
+**As coisas que vale a pena verificar você mesmo**
 
 - Números e percentagens
 - A principal recomendação ou conclusão
@@ -27,7 +26,7 @@ Abra os seus dados ou fonte e veja. Normalmente, este é um trabalho de um minut
 </div>
 <div>
 
-**As coisas que pode pedir à IA para verificar
+**As coisas que pode pedir à IA para verificar**
 
 Para uma reclamação ligada a um documento que lhe deu:
 

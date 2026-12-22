@@ -6,12 +6,11 @@ paginate: true
 
 <!-- _class: columns-image-right -->
 
-## Os países selecionaram indicadores para se alinharem com o contexto das perturbações e as prioridades nacionais
+## Indicadores adaptados ao contexto de cada país
 
-![Data prep checklist h:280](../../resources/screenshots/data_prep_checklist.png)
+![Lista de verificação de preparação dos dados h:240](../../resources/screenshots/data_prep_checklist.png)
 
-- A lista de verificação de preparação de dados FASTR foi partilhada com os países
-- A lista de controlo inclui os principais indicadores SRMNIA-N do FASTR
-- Os países acrescentaram indicadores adicionais relevantes para o seu contexto (por exemplo, serviços afectados por mudanças de financiamento, prioridades governamentais)
-- Estes são os indicadores incluídos na análise atual
-- Os países podem continuar a acrescentar indicadores ao longo do tempo, conforme necessário
+- Os países receberam a lista de verificação FASTR de preparação dos dados, com os indicadores SRMNIA-N principais
+- Acrescentaram indicadores relevantes no seu contexto (p. ex., serviços afetados por mudanças de financiamento, prioridades do governo)
+- Estes são os indicadores da análise atual
+- Os países podem acrescentar outros ao longo do tempo

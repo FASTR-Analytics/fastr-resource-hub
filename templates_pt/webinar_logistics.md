@@ -13,7 +13,7 @@ Por favor, ajude-nos a fazer com que esta sessão decorra sem problemas:
 - O áudio e o vídeo são **mudados à entrada**
 - Ligar o vídeo ao falar
 
-**Participação
+**Participação**
 - Utilize o **chat** para fazer perguntas em qualquer altura
 - Teremos momentos dedicados a perguntas e respostas
 

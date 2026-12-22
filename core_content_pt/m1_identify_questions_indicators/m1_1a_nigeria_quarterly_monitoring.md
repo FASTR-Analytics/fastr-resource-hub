@@ -11,17 +11,17 @@ Na Nigéria, o FASTR está a permitir a monitorização trimestral do desempenho
 <div style="display: flex; gap: 1em;">
 <div style="flex: 1;">
 
-![Nigéria FASTR exemplo 1](../../resources/screenshots/country_examples/nigeria_example_1.png)
+![Nigéria FASTR exemplo 1 h:230](../../resources/screenshots/country_examples/nigeria_example_1.png)
 
 </div>
 <div style="flex: 1;">
 
-![Nigéria FASTR exemplo 2](../../resources/screenshots/country_examples/nigeria_example_2.png)
+![Nigéria FASTR exemplo 2 h:230](../../resources/screenshots/country_examples/nigeria_example_2.png)
 
 </div>
 </div>
 
-<div style="font-size: 0.75em;">
+<div style="font-size: 0.65em;">
 
  Não se trata de puxar por um indicador que não nos dará boas informações. Trata-se de utilizar este processo FASTR para tomar melhores decisões e reestruturar o sistema."
 >

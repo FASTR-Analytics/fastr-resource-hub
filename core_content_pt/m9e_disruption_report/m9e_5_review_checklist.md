@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_5_review_checklist.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_5_review_checklist.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 <!-- _class: compact -->
 
@@ -27,7 +26,7 @@ Depois que a IA gerar seu relatório, revise cada seção como uma equipe.
 </div>
 <div>
 
-**Relatório de perturbações
+**Relatório de perturbações**
 
 - [O slide de capa tem o país, o subtítulo e a data corretos
 - [Os agrupamentos de indicadores correspondem ao que foi confirmado

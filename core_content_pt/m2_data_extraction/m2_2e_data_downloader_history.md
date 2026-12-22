@@ -14,7 +14,7 @@ paginate: true
 </div>
 <div>
 
-**Acompanhe seus downloads
+**Acompanhe seus downloads**
 
 - Ver todas as sessões de descarregamento anteriores
 - Voltar a descarregar dados com os mesmos parâmetros

@@ -12,7 +12,7 @@ paginate: true
 
 ## Atividade: {{ACTIVITY_NAME}}
 
-**Ver o folheto do participante
+**Ver o folheto do participante**
 
 **~{{DURATION}} min**
 

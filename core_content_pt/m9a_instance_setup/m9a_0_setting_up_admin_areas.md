@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9a_instance_setup/m9a_0_setting_up_admin_areas.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9a_instance_setup/m9a_0_setting_up_admin_areas.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Atividade: Configurar áreas de administração
 

@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9f_prompting_techniques/m9f_2a_source_grounding.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9f_prompting_techniques/m9f_2a_source_grounding.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Entregar à IA os materiais corretos
 
@@ -13,7 +12,7 @@ Se pedir a um colega que escreva uma secção de um relatório, entregar-lhe-á 
 
 Por predefinição, a IA baseia-se em tudo aquilo de que se lembra, incluindo coisas desactualizadas ou erradas para o seu contexto. Dizer-lhe quais os materiais a utilizar é a forma mais simples de obter uma resposta fiável.
 
-**Três frases que pode introduzir em qualquer pergunta
+**Três frases que pode introduzir em qualquer pergunta**
 
 - *"Use apenas os dados e documentos que lhe dei para responder
 - *Se a resposta não estiver no material que forneci, diga-o - não a preencha a partir de outro local

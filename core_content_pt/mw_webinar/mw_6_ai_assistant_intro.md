@@ -1,15 +1,14 @@
-<!-- AUTO-TRANSLATED from core_content/mw_webinar/mw_6_ai_assistant_intro.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/mw_webinar/mw_6_ai_assistant_intro.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Assistente de IA
 
-**O que faz
+**O que faz**
 - Responde a perguntas sobre **os seus dados**
 - Cria visualizações a partir de linguagem natural
 - Ajuda a interpretar tendências e a sinalizar problemas

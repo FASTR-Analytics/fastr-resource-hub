@@ -11,7 +11,7 @@ Após grandes mudanças na disponibilidade de recursos de fontes externas, muito
 - Resultando em lacunas críticas nos programas e sistemas
 - Levando a efeitos potencialmente graves na prestação de serviços e nos resultados de saúde para mulheres, crianças e adolescentes
 
-**Principais questões que se colocam
+**Principais questões que se colocam**
 
 - Qual é a magnitude dos cortes e que efeito estão a ter na prestação de serviços?
 - Qual é a melhor forma de dar prioridade aos recursos restantes?

@@ -1,15 +1,14 @@
-<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_2_creating_disruption_report_ai.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_2_creating_disruption_report_ai.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Atividade: Criar um relatório de perturbação com o Assistente de IA
 
-**Siga estes passos para configurar e lançar a criação do relatório. Um membro da equipa assume o papel de condutor
+**Siga estes passos para configurar e lançar a criação do relatório. Um membro da equipa assume o papel de condutor**
 
 1. Abrir o separador **Slide Decks** na plataforma FASTR
 2. Clique em **+ Criar apresentação de diapositivos** e dê-lhe um nome (por exemplo, "Relatório de perturbação para {país}")

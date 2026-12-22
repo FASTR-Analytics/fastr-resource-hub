@@ -8,7 +8,7 @@ paginate: true
 
 # Perguntas e respostas
 
-**Que perguntas tem?
+**Que perguntas tem?**
 
 - Use o **chat** ou **levante a mão**
 - Vamos responder a 2-3 perguntas agora

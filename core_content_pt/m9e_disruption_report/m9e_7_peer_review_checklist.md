@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_7_peer_review_checklist.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9e_disruption_report/m9e_7_peer_review_checklist.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Revisão pelos pares: feedback do relatório de perturbação
 
@@ -13,7 +12,7 @@ paginate: true
 
 **Troca de relatórios** com a sua equipa emparelhada
 
-**Rever como um novo leitor
+**Rever como um novo leitor**
 a mensagem principal é clara? é fácil de seguir? um decisor saberia o que fazer?
 
 **Preparar o feedback:** 2 coisas que funcionam bem, 2 sugestões para melhorar

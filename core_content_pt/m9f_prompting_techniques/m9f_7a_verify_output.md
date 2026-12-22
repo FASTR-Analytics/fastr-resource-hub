@@ -1,11 +1,11 @@
-<!-- AUTO-TRANSLATED from core_content/m9f_prompting_techniques/m9f_7a_verify_output.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9f_prompting_techniques/m9f_7a_verify_output.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
+
 <!-- _class: activity-pointer -->
 
 <div class="activity-pointer">

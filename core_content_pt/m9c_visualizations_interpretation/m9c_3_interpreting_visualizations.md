@@ -1,11 +1,11 @@
-<!-- AUTO-TRANSLATED from core_content/m9c_visualizations_interpretation/m9c_3_interpreting_visualizations.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9c_visualizations_interpretation/m9c_3_interpreting_visualizations.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
+
 <!-- _class: activity-pointer -->
 
 <div class="activity-pointer">
@@ -14,10 +14,10 @@ paginate: true
 
 ## Atividade: Como ler uma visualização FASTR
 
-**O que vai aprender
+**O que vai aprender**
 Uma estrutura de 6 passos para ler qualquer gráfico FASTR. Os passos abrangem o indicador apresentado, a geografia e o período, o que está a ser comparado, os valores reais, o que se destaca e o que significa para a prestação de serviços.
 
-**O que vai praticar
+**O que vai praticar**
 - Percorrer sozinho os 6 passos de um gráfico
 - Em pares, aplique os passos a um segundo gráfico
 - Compare as interpretações com o seu vizinho

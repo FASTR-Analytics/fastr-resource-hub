@@ -1,11 +1,11 @@
-<!-- AUTO-TRANSLATED from core_content/m9d_slide_decks/m9d_2b_open_slide_editor.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9d_slide_decks/m9d_2b_open_slide_editor.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
+
 <!-- _class: activity-pointer -->
 
 <div class="activity-pointer">
@@ -14,10 +14,10 @@ paginate: true
 
 ## Demonstração: Como editar um diapositivo
 
-**O que vai ver
+**O que vai ver**
 As cinco etapas para editar um slide no FASTR. Você abre o editor, adiciona um bloco de visualização, divide o slide em uma área de gráfico e uma área de texto, redimensiona cada área e salva.
 
-**O que deve ser observado
+**O que deve ser observado**
 - A mudança do cursor no divisor de redimensionamento
 - Que correcções pertencem ao editor ou ao separador Visualizações
 - Como o gráfico e o texto fluem novamente após um redimensionamento

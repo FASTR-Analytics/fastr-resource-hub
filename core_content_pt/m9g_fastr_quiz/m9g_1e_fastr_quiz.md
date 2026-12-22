@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9g_fastr_quiz/m9g_1e_fastr_quiz.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9g_fastr_quiz/m9g_1e_fastr_quiz.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## 4. Um distrito regista 200 consultas ANC1 mas 350 consultas ANC4. Isto demonstra um desafio com que métrica de qualidade de dados?
 

@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/mw_webinar/mw_5_platform_highlights.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/mw_webinar/mw_5_platform_highlights.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Plataforma de análise FASTR
 
@@ -13,7 +12,7 @@ paginate: true
 li { margin-bottom: 4px; }
 </style>
 
-![Recursos da plataforma](../../resources/diagrams_pt/mw_5_platform.svg)
+![Recursos da plataforma h:420](../../resources/diagrams_pt/mw_5_platform.svg)
 
 <!--
 - Análise automatizada - Qualidade dos dados, tendências e cobertura em minutos

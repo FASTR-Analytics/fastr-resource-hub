@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/m9f_prompting_techniques/m9f_1a_hallucination.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/m9f_prompting_techniques/m9f_1a_hallucination.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Quando a IA inventa coisas
 
@@ -13,7 +12,7 @@ Uma resposta que soa a confiança nem sempre é uma resposta correta. A IA está
 
 A boa notícia: é fácil identificar os momentos em que isto é mais importante e é fácil de verificar.
 
-**Coisas que valem a pena ver de novo
+**Coisas que valem a pena ver de novo**
 
 - Um número específico sem fonte anexa
 - Um número redondo ("cerca de um milhão", "cerca de metade") que deveria ser exato

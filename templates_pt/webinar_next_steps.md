@@ -9,7 +9,7 @@ paginate: true
 Por favor, complete os seguintes pontos antes do seminário:
 
 - [ ] **Viagem** - Finalizar voos, alojamento e visto, se necessário
-- [Carta de convite** - Confirmar a receção do convite do Ministério da Saúde anfitrião
+- [ ] **Carta de convite** - Confirmar a receção do convite do Ministério da Saúde anfitrião
 - [ ] **Plataforma FASTR** - Registar e iniciar sessão *(convite por correio eletrónico em breve)*
 - [ ] **Comunidade de prática** - Registar no portal GFF *(e-mail em breve)*
 - [ ] **Autoavaliação** - Completar a avaliação de competências FASTR

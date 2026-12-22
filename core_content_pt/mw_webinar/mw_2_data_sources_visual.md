@@ -1,11 +1,10 @@
-<!-- AUTO-TRANSLATED from core_content/mw_webinar/mw_2_data_sources_visual.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
-
 ---
 marp: true
 theme: fastr
 paginate: true
 ---
+<!-- AUTO-TRANSLATED from core_content/mw_webinar/mw_2_data_sources_visual.md -->
+<!-- Add REVIEWED marker after human review to protect from overwrite -->
 
 ## Fontes de dados em resumo
 

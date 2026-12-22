@@ -8,12 +8,12 @@ paginate: true
 
 Este intercâmbio reúne equipas nacionais para reforçar a sua capacidade de monitorização do sistema de saúde com base em dados, utilizando o FASTR.
 
-**Quem está a participar?
+**Quem está a participar?**
 - Equipas nacionais de toda a região
 - Equipas técnicas do GFF e do Banco Mundial
 - Equipa FASTR da R4D
 
-**O que é que inclui?
+**O que é que inclui?**
 - **Webinar introdutório** - Conceitos, plataforma e objectivos do FASTR
 - **Workshop presencial** - Formação prática com dados do país
 - **Webinars de acompanhamento** - Aprendizagem contínua e intercâmbio entre países
@@ -45,13 +45,13 @@ No final deste intercâmbio, os participantes serão capazes de:
 - Visão geral da plataforma de análise
 - O que esperar do workshop presencial
 
-**Workshop presencial
+**Workshop presencial**
 - Trabalho prático com os dados do seu país na plataforma
 - Avaliação da qualidade dos dados e análise da utilização dos serviços
 - Trabalhar com o assistente de IA
 - Partilha e debate entre países
 
-**Webinars de acompanhamento
+**Webinars de acompanhamento**
 - Aprofundar competências em tópicos específicos
 - Partilhar os progressos e as lições aprendidas
 - Apoiar a institucionalização do FASTR no seu país
