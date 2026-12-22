@@ -208,7 +208,7 @@ La plateforme offre une interface conviviale pour effectuer des analyses et prop
 
 <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
 
-![h:180](../resources/screenshots/plateforme/platform_overview_1.png) ![h:180](../resources/screenshots/plateforme/platform_overview_2.png) ![h:180](../resources/screenshots/plateforme/platform_overview_3.png)
+![h:180](../resources/screenshots/platform_v2_fr/01_home_products.png) ![h:180](../resources/screenshots/platform_v2_fr/16_data.png) ![h:180](../resources/screenshots/platform_v2_fr/11_visualization_editor.png)
 
 </div>
 <!-- /SLIDE -->

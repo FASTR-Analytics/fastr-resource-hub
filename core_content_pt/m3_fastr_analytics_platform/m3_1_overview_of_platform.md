@@ -14,6 +14,6 @@ A plataforma oferece uma interface intuitiva para a realização de análises e 
 
 <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
 
-![h:180](../../resources/screenshots/platform/platform_overview_1.png) ![h:180](../../resources/screenshots/platform/platform_overview_2.png) ![h:180](../../resources/screenshots/platform/platform_overview_3.png)
+![h:180](../../resources/screenshots/platform_v2_en/01_home_products.png) ![h:180](../../resources/screenshots/platform_v2_en/16_data.png) ![h:180](../../resources/screenshots/platform_v2_en/11_visualization_editor.png)
 
 </div>
