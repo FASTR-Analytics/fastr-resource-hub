@@ -1,0 +1,101 @@
+slides:
+- file: mc_1_what_is_coverage.md
+  order: 1
+  variant: full
+  title: "La couverture, c'est quoi ?"
+- file: mc_2_two_numbers.md
+  order: 2
+  variant: full
+  title: "Deux chiffres : un qu'on a, un qu'il faut estimer"
+- file: mc_3_what_coverage.md
+  order: 3
+  variant: full
+  title: "4 000 enfants vaccinés : quelle couverture ?"
+- file: mc_4_census.md
+  order: 4
+  variant: full
+  title: "D'où vient le chiffre qu'on utilise aujourd'hui"
+- file: mc_5_people_move.md
+  order: 5
+  variant: full
+  title: "Mais entre deux recensements, les gens bougent"
+- file: mc_6_misleads.md
+  order: 6
+  variant: full
+  title: "Résultat : le 5 000 trompe tout le monde"
+- file: mc_7_fastr_idea.md
+  order: 7
+  variant: full
+  title: "L'idée de FASTR : combiner l'enquête et DHIS2"
+- file: mc_8_survey.md
+  order: 8
+  variant: full
+  title: "Ce que dit l'enquête : 8 femmes sur 10 viennent"
+- file: mc_9_dhis2.md
+  order: 9
+  variant: full
+  title: "Ce que dit DHIS2 : 8 000 femmes sont venues"
+- file: mc_10_so_10000.md
+  order: 10
+  variant: full
+  title: "Donc elles étaient 10 000"
+- file: mc_11_calculation.md
+  order: 11
+  variant: full
+  title: "La même idée, écrite en calcul"
+- file: mc_12_cascade.md
+  order: 12
+  variant: full
+  title: "Des grossesses aux enfants à vacciner"
+- file: mc_13_coverage_43.md
+  order: 13
+  variant: full
+  title: "Enfin le chiffre du bas : 43 % de couverture"
+- file: mc_14_four_steps.md
+  order: 14
+  variant: full
+  title: "La plateforme fait cela en quatre étapes"
+- file: mc_15_why_services.md
+  order: 15
+  variant: full
+  title: "Étape 1 : pourquoi ces quatre services ?"
+- file: mc_16_four_chains.md
+  order: 16
+  variant: full
+  title: "Étape 1 : quatre services, donc quatre chaînes"
+- file: mc_17_between_surveys.md
+  order: 17
+  variant: full
+  title: "Étape 1 : entre deux enquêtes, on garde la dernière valeur"
+- file: mc_18_cascade_both_ways.md
+  order: 18
+  variant: full
+  title: "Étape 2 : la cascade, pour descendre ou remonter"
+- file: mc_19_five_rates.md
+  order: 19
+  variant: full
+  title: "Étape 2, suite : régler les cinq taux pour votre pays"
+- file: mc_20_choose_chain.md
+  order: 20
+  variant: full
+  title: "Étape 3 : garder la chaîne la plus proche de l'ONU"
+- file: mc_21_calculate.md
+  order: 21
+  variant: full
+  title: "Étape 4 : calculer la couverture"
+- file: mc_22_projection.md
+  order: 22
+  variant: full
+  title: "Étape 4, suite : prolonger la dernière enquête"
+- file: mc_23_read_chart.md
+  order: 23
+  variant: full
+  title: "Lire un graphique de couverture"
+- file: mc_24_in_platform.md
+  order: 24
+  variant: full
+  title: "Dans la plateforme : régler, générer, lire"
+- file: mc_25_before_trusting.md
+  order: 25
+  variant: full
+  title: "Avant de faire confiance au résultat"

@@ -1,6 +1,44 @@
-"""Generate the pictogram illustrations of the French coverage deck (resources/diagrams_fr/cov_NN_*.svg); one idea per picture, FASTR palette, 1 pictogram = 1 000 people in the cascade."""
-import math, pathlib
-OUT = pathlib.Path(__file__).resolve().parent.parent / 'resources' / 'diagrams_fr'
+"""Generate the pictogram illustrations of the coverage step-by-step deck (resources/diagrams{_fr,_pt,}/cov_NN_*.svg); one idea per picture, FASTR palette, 1 pictogram = 1 000 people in the cascade.
+
+The French text is written inline. English and Portuguese come from
+tools/coverage_illustrations_i18n.py: an exact-match table per language, then
+patterns for text built from numbers, then the number format of the language.
+Usage: python3 tools/build_coverage_illustrations.py [fr|en|pt|all]   (default all)
+"""
+import math, pathlib, re, sys
+LANG = (sys.argv[1] if len(sys.argv) > 1 else 'all')
+if LANG == 'all':
+    import subprocess
+    for _l in ('fr', 'en', 'pt'):
+        subprocess.run([sys.executable, __file__, _l], check=True)
+    sys.exit(0)
+_ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = _ROOT / 'resources' / {'fr': 'diagrams_fr', 'en': 'diagrams', 'pt': 'diagrams_pt'}[LANG]
+sys.path.insert(0, str(_ROOT / 'tools'))
+if LANG != 'fr':
+    from coverage_illustrations_i18n import EXACT, PATTERNS
+_MISSING = []
+
+def _num(s):
+    """French number format -> the language's (EN 4,000 / 0.80 / 80%; PT 4 000 / 0,80 / 80%)."""
+    if LANG == 'en':
+        s = re.sub(r'(?<=\d)[ \u202f](?=\d{3}(?!\d))', ',', s)
+        s = re.sub(r'(?<=\d),(?=\d{1,2}(?!\d))', '.', s)
+    if LANG in ('en', 'pt'):
+        s = re.sub(r'(?<=\d) ([%‰])', r'\1', s)
+    return s
+
+def _(txt):
+    if LANG == 'fr' or not txt:
+        return txt
+    if txt in EXACT[LANG]:
+        return EXACT[LANG][txt]
+    for pat, rep in PATTERNS[LANG]:
+        if re.fullmatch(pat, txt):
+            return _num(re.sub(pat, rep, txt))
+    if re.search(r'[A-Za-zÀ-ÿ]{2,}', txt) and txt not in ('CPN1', 'BCG', 'Penta1', 'DHIS2', 'ONU'):
+        _MISSING.append(txt)
+    return _num(txt)
 DG, G, LG, TINT = '#0A544F', '#0C716B', '#1FA29C', '#E8F4F3'
 PLUM, NAVY, RED, REDBG = '#501E50', '#21568C', '#C53030', '#FDE8E8'
 INK, MUTED, GREY = '#1A1F1E', '#4A5654', '#C7D1CF'
@@ -27,7 +65,7 @@ def clinic(x, y, w=160, h=120, label='Centre de santé'):
             f'<polygon points="{x-10},{y} {x+w/2},{y-50} {x+w+10},{y}" fill="{G}"/>'
             f'<rect x="{x+w/2-12}" y="{y+30}" width="24" height="60" fill="{RED}"/>'
             f'<rect x="{x+w/2-30}" y="{y+48}" width="60" height="24" fill="{RED}"/>'
-            f'<text x="{x+w/2}" y="{y+h+28}" text-anchor="middle" font-size="16" font-weight="600" fill="{DG}">{label}</text>')
+            f'<text x="{x+w/2}" y="{y+h+28}" text-anchor="middle" font-size="16" font-weight="600" fill="{DG}">{_(label)}</text>')
 
 def house(x, y, w=70, h=50, fill='#FFFFFF'):
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="{DG}" stroke-width="2.5"/>'
@@ -50,9 +88,11 @@ def crowd(x0, y0, cols, rows, kind='person', gap=46, fill=None, outline=False, c
     return ''.join(out)
 
 def big(x, y, txt, size=44, fill=DG, anchor='middle', weight=700):
+    txt = _(txt)
     return f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" font-weight="{weight}" fill="{fill}">{txt}</text>'
 
 def t(x, y, txt, size=18, fill=INK, anchor='middle', weight=400):
+    txt = _(txt)
     return f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" font-weight="{weight}" fill="{fill}">{txt}</text>'
 
 def arrow(x1, y1, x2, y2, color=DG, w=3):
@@ -65,6 +105,7 @@ def qmark(x, y, size=90, fill=RED):
     return f'<text x="{x}" y="{y}" text-anchor="middle" font-size="{size}" font-weight="800" fill="{fill}">?</text>'
 
 def svg(name, body, h=H):
+    OUT.mkdir(exist_ok=True)
     OUT.joinpath(name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h}" {FONT}>{body}</svg>')
     print('wrote', name)
 
@@ -256,7 +297,7 @@ svg('cov_10_cascade.svg', b, 470)
 
 # 10b. The five rates: defaults vs your country
 b = t(600, 48, 'FASTR est livré avec des valeurs par défaut. Elles ne sont pas celles de votre pays.', 20, DG, weight=700)
-rates = [('Perte de grossesse', '3 %', 'enquêtes, littérature'), ('Jumeaux', '1,5 %', 'EDS (DHS)'), ('Mortinatalité', '20 ‰', 'ONU IGME'), ('Mortalité néonatale', '39 ‰', 'EDS (DHS), ONU IGME'), ('Mortalité post-néonatale', '28 ‰', 'EDS (DHS), ONU IGME')]
+rates = [('Perte de grossesse', '3 %', 'enquêtes, littérature'), ('Jumeaux', '1,5 %', 'EDS (DHS)'), ('Mortinatalité', '20 ‰', 'ONU IGME'), ('Mortalité néonatale', '30 ‰', 'EDS (DHS), ONU IGME'), ('Mortalité post-néonatale', '20 ‰', 'EDS (DHS), ONU IGME')]
 for i, (name, default, src) in enumerate(rates):
     x = 40 + i*228
     b += f'<rect x="{x}" y="85" width="212" height="300" fill="#FFFFFF" stroke="{DG}" stroke-width="2"/>'
@@ -453,7 +494,7 @@ svg('cov_17_lire_graphique.svg', b, 450)
 b = ''
 screens = [('1', 'Régler', 'Menu Résultats', 'Paramètres par défaut des modules', ['les 5 taux du pays', 'niveau : national, province', 'chaîne : « auto »'], DG),
            ('2', 'Générer', 'Menu Résultats', 'Générer un nouveau paquet', ['cocher les 2 modules de couverture', 'l’ajustement qualité est requis', 'attendre « Prêt », puis épingler'], NAVY),
-           ('3', 'Lire', 'Dans le projet', 'Visualisations', ['Séries temporelles de couverture', 'national, province', 'Couverture (SNIS uniquement)'], G)]
+           ('3', 'Lire', 'Dans un produit', 'Visualisations', ['Séries temporelles de couverture', 'national, province', 'Couverture (HMIS uniquement)'], G)]
 for i, (n, verb, where, title, items, col) in enumerate(screens):
     x = 60 + i*380
     b += f'<rect x="{x}" y="60" width="340" height="360" fill="#FFFFFF" stroke="{col}" stroke-width="2.5"/>'
@@ -607,3 +648,6 @@ for i, x in enumerate(xs):
 b += f'<rect x="150" y="415" width="900" height="40" fill="{TINT}"/>'
 b += t(600, 441, 'Deux enquêtes la même année ? FASTR prend l’EDS (DHS) ; la MICS sert si l’EDS manque.', 14, DG, weight=600)
 svg('cov_23_regles.svg', b, 475)
+
+if _MISSING:
+    print(f'[{LANG}] untranslated:', *sorted(set(_MISSING)), sep='\n  ')

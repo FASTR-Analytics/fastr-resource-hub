@@ -552,3 +552,24 @@ modules:
     - What sets it apart and data ownership
     - Getting started (fill-in)
     duration: 15-20 min
+- id: mc
+  number: mc
+  folder: mc_coverage_step_by_step
+  session: intro
+  name:
+    en: Coverage step by step
+    fr: L'analyse de couverture pas à pas
+    pt: A cobertura passo a passo
+  ai_context:
+    description: A picture-led walk through FASTR coverage estimation for a non-technical
+      audience - why census projections mislead, how the survey share and DHIS2 counts give
+      the denominator, the cascade, the four steps the platform runs (four chains, the five
+      demographic rates set per country, chain choice against UN WPP, coverage and projection),
+      reading a coverage chart, and checks before trusting the result.
+    topics:
+    - What coverage means and why the denominator matters
+    - Survey share and DHIS2 count give the population
+    - The cascade and the five demographic rates
+    - Four chains, chain choice, coverage and projection
+    - Reading a coverage chart and checks
+    duration: 25-30 min

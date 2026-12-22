@@ -1,0 +1,101 @@
+slides:
+- file: mc_1_what_is_coverage.md
+  order: 1
+  variant: full
+  title: "What is coverage?"
+- file: mc_2_two_numbers.md
+  order: 2
+  variant: full
+  title: "Two numbers: one we have, one we must estimate"
+- file: mc_3_what_coverage.md
+  order: 3
+  variant: full
+  title: "4,000 children vaccinated: what coverage?"
+- file: mc_4_census.md
+  order: 4
+  variant: full
+  title: "Where today's number comes from"
+- file: mc_5_people_move.md
+  order: 5
+  variant: full
+  title: "But between two censuses, people move"
+- file: mc_6_misleads.md
+  order: 6
+  variant: full
+  title: "Result: the 5,000 misleads everyone"
+- file: mc_7_fastr_idea.md
+  order: 7
+  variant: full
+  title: "The FASTR idea: combine the survey and DHIS2"
+- file: mc_8_survey.md
+  order: 8
+  variant: full
+  title: "What the survey says: 8 women in 10 come"
+- file: mc_9_dhis2.md
+  order: 9
+  variant: full
+  title: "What DHIS2 says: 8,000 women came"
+- file: mc_10_so_10000.md
+  order: 10
+  variant: full
+  title: "So there were 10,000"
+- file: mc_11_calculation.md
+  order: 11
+  variant: full
+  title: "The same idea, as a calculation"
+- file: mc_12_cascade.md
+  order: 12
+  variant: full
+  title: "From pregnancies to children to vaccinate"
+- file: mc_13_coverage_43.md
+  order: 13
+  variant: full
+  title: "Finally the bottom number: 43% coverage"
+- file: mc_14_four_steps.md
+  order: 14
+  variant: full
+  title: "The platform does this in four steps"
+- file: mc_15_why_services.md
+  order: 15
+  variant: full
+  title: "Step 1: why these four services?"
+- file: mc_16_four_chains.md
+  order: 16
+  variant: full
+  title: "Step 1: four services, so four chains"
+- file: mc_17_between_surveys.md
+  order: 17
+  variant: full
+  title: "Step 1: between two surveys, keep the latest value"
+- file: mc_18_cascade_both_ways.md
+  order: 18
+  variant: full
+  title: "Step 2: the cascade, going down or up"
+- file: mc_19_five_rates.md
+  order: 19
+  variant: full
+  title: "Step 2, continued: set the five rates for your country"
+- file: mc_20_choose_chain.md
+  order: 20
+  variant: full
+  title: "Step 3: keep the chain closest to the UN"
+- file: mc_21_calculate.md
+  order: 21
+  variant: full
+  title: "Step 4: calculate coverage"
+- file: mc_22_projection.md
+  order: 22
+  variant: full
+  title: "Step 4, continued: extend the latest survey"
+- file: mc_23_read_chart.md
+  order: 23
+  variant: full
+  title: "Reading a coverage chart"
+- file: mc_24_in_platform.md
+  order: 24
+  variant: full
+  title: "In the platform: set, generate, read"
+- file: mc_25_before_trusting.md
+  order: 25
+  variant: full
+  title: "Before trusting the result"

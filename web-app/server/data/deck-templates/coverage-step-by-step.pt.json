@@ -1,0 +1,101 @@
+{
+  "id": "coverage-step-by-step",
+  "language": "pt",
+  "name": "A cobertura passo a passo",
+  "draft": true,
+  "config": {
+    "workshop": {
+      "name": "{{NAME}}",
+      "subtitle": "Frequent Assessments and System Tools for Resilience",
+      "country": "",
+      "location": "",
+      "facilitators": "",
+      "language": "pt",
+      "deckType": "workshop",
+      "contact_email": "fastr@usefuldata.com.au",
+      "website": "fastr-analytics.org"
+    },
+    "schedule": {
+      "days": 1,
+      "day_start_times": {
+        "1": "09:00"
+      },
+      "day1": [
+        {
+          "session": "{{NAME}}",
+          "type": "day_title",
+          "slides": [
+            "title_slide.md"
+          ],
+          "duration": 0
+        },
+        {
+          "session": "O que é a cobertura",
+          "slides": [
+            "mc_1_what_is_coverage.md",
+            "mc_2_two_numbers.md"
+          ],
+          "duration": 2
+        },
+        {
+          "session": "O problema, com um exemplo",
+          "slides": [
+            "mc_3_what_coverage.md",
+            "mc_4_census.md",
+            "mc_5_people_move.md",
+            "mc_6_misleads.md"
+          ],
+          "duration": 6
+        },
+        {
+          "session": "Como o FASTR conta",
+          "slides": [
+            "mc_7_fastr_idea.md",
+            "mc_8_survey.md",
+            "mc_9_dhis2.md",
+            "mc_10_so_10000.md",
+            "mc_11_calculation.md",
+            "mc_12_cascade.md",
+            "mc_13_coverage_43.md"
+          ],
+          "duration": 8
+        },
+        {
+          "session": "O que a plataforma faz, por ordem",
+          "slides": [
+            "mc_14_four_steps.md",
+            "mc_15_why_services.md",
+            "mc_16_four_chains.md",
+            "mc_17_between_surveys.md",
+            "mc_18_cascade_both_ways.md",
+            "mc_19_five_rates.md",
+            "mc_20_choose_chain.md",
+            "mc_21_calculate.md",
+            "mc_22_projection.md",
+            "mc_23_read_chart.md",
+            "mc_24_in_platform.md"
+          ],
+          "duration": 12
+        },
+        {
+          "session": "Antes de confiar no resultado",
+          "slides": [
+            "mc_25_before_trusting.md"
+          ],
+          "duration": 3
+        },
+        {
+          "session": "Contacto",
+          "slides": [
+            "closing.md"
+          ],
+          "duration": 1
+        }
+      ]
+    },
+    "content": {
+      "modules": [],
+      "custom_slides": []
+    }
+  }
+}

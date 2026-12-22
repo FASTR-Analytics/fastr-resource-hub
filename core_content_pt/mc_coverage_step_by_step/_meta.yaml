@@ -1,0 +1,101 @@
+slides:
+- file: mc_1_what_is_coverage.md
+  order: 1
+  variant: full
+  title: "O que é a cobertura?"
+- file: mc_2_two_numbers.md
+  order: 2
+  variant: full
+  title: "Dois números: um que temos, outro a estimar"
+- file: mc_3_what_coverage.md
+  order: 3
+  variant: full
+  title: "4 000 crianças vacinadas: que cobertura?"
+- file: mc_4_census.md
+  order: 4
+  variant: full
+  title: "De onde vem o número usado hoje"
+- file: mc_5_people_move.md
+  order: 5
+  variant: full
+  title: "Mas entre dois censos, as pessoas mudam-se"
+- file: mc_6_misleads.md
+  order: 6
+  variant: full
+  title: "Resultado: os 5 000 enganam toda a gente"
+- file: mc_7_fastr_idea.md
+  order: 7
+  variant: full
+  title: "A ideia do FASTR: combinar o inquérito e o DHIS2"
+- file: mc_8_survey.md
+  order: 8
+  variant: full
+  title: "O que diz o inquérito: 8 em cada 10 mulheres vêm"
+- file: mc_9_dhis2.md
+  order: 9
+  variant: full
+  title: "O que diz o DHIS2: vieram 8 000 mulheres"
+- file: mc_10_so_10000.md
+  order: 10
+  variant: full
+  title: "Portanto eram 10 000"
+- file: mc_11_calculation.md
+  order: 11
+  variant: full
+  title: "A mesma ideia, em cálculo"
+- file: mc_12_cascade.md
+  order: 12
+  variant: full
+  title: "Das gravidezes às crianças a vacinar"
+- file: mc_13_coverage_43.md
+  order: 13
+  variant: full
+  title: "Por fim o número de baixo: 43% de cobertura"
+- file: mc_14_four_steps.md
+  order: 14
+  variant: full
+  title: "A plataforma faz isto em quatro passos"
+- file: mc_15_why_services.md
+  order: 15
+  variant: full
+  title: "Passo 1: porquê estes quatro serviços?"
+- file: mc_16_four_chains.md
+  order: 16
+  variant: full
+  title: "Passo 1: quatro serviços, portanto quatro cadeias"
+- file: mc_17_between_surveys.md
+  order: 17
+  variant: full
+  title: "Passo 1: entre dois inquéritos, mantém-se o último valor"
+- file: mc_18_cascade_both_ways.md
+  order: 18
+  variant: full
+  title: "Passo 2: a cascata, para descer ou subir"
+- file: mc_19_five_rates.md
+  order: 19
+  variant: full
+  title: "Passo 2, continuação: definir as cinco taxas para o seu país"
+- file: mc_20_choose_chain.md
+  order: 20
+  variant: full
+  title: "Passo 3: ficar com a cadeia mais próxima da ONU"
+- file: mc_21_calculate.md
+  order: 21
+  variant: full
+  title: "Passo 4: calcular a cobertura"
+- file: mc_22_projection.md
+  order: 22
+  variant: full
+  title: "Passo 4, continuação: prolongar o último inquérito"
+- file: mc_23_read_chart.md
+  order: 23
+  variant: full
+  title: "Ler um gráfico de cobertura"
+- file: mc_24_in_platform.md
+  order: 24
+  variant: full
+  title: "Na plataforma: definir, gerar, ler"
+- file: mc_25_before_trusting.md
+  order: 25
+  variant: full
+  title: "Antes de confiar no resultado"
