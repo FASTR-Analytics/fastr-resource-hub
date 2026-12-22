@@ -9,7 +9,7 @@ paginate: true
 <div class="columns-text-left">
 <div>
 
-A sua instância já contém os indicadores RMNCAH-N prioritários. Pode não ter todos os que os seus relatórios precisam. Todos os indicadores vivem numa **única tabela**: **Dados → HMIS → Indicadores**.
+A sua instância já contém os indicadores SRMNIA-N prioritários. Pode não ter todos os que os seus relatórios precisam. Todos os indicadores vivem numa **única tabela**: **Dados → HMIS → Indicadores**.
 
 | Tipo | O que é | De onde vêm os números |
 |---|---|---|

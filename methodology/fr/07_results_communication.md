@@ -379,19 +379,13 @@ Une feuille de route pour l'utilisation des données est un plan qui décrit com
 <!-- SLIDE:m7c_1 -->
 ## Comprendre votre public : cartographie des utilisateurs
 
-Avant de créer des supports, précisez qui les utilisera et comment.
+Avant de créer des supports, cherchez à savoir qui les utilisera et comment. Cinq questions :
 
-**Cinq questions pour la cartographie des utilisateurs :**
-
-1. **Qui est mon utilisateur final ?** (Chef d'un bureau régional de la santé, autorité sanitaire d'un État, décideur national, responsable de programme ?)
-
-2. **Que doit faire l'utilisateur final avec le rapport ?** (Prendre une décision, en discuter en réunion, allouer des ressources, informer un ministre ?)
-
-3. **Quelles informations l'intéressent le plus ?** (Grandes tendances, analyses détaillées, comparaisons entre États, régions ou districts ?)
-
-4. **Que voulez-vous qu'il fasse de ces informations ?** (Porter une action, intégrer les constats dans de futures discussions, ou simplement être informé ?)
-
-5. **Sous quelle forme souhaite-t-il recevoir les informations ?** (Diaporama, note de synthèse, messages clés, graphiques, cartes, tableaux de bord ?)
+1. **Qui est l'utilisateur final ?** Chef d'un bureau régional de la santé, décideur national, responsable de programme ?
+2. **Que doit-il faire du rapport ?** Prendre une décision, en discuter en réunion, allouer des ressources ?
+3. **Que doit-il savoir avant tout ?** Grandes tendances, résultats détaillés, comparaisons entre régions ou districts ?
+4. **Qu'apprécie-t-il dans les rapports actuels, et que leur reproche-t-il ?** Cartes et tableaux de bord ? Trop de texte, trop de détails techniques ?
+5. **Sous quelle forme veut-il recevoir l'information ?** Diaporama, note courte, messages clés, graphiques, cartes, tableau de bord ?
 
 Des publics différents ont besoin de supports différents, à partir des mêmes données.
 <!-- /SLIDE -->
@@ -415,21 +409,22 @@ Un récit de données place graphiques et chiffres dans une histoire qui aide à
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7d_1a -->
+<!-- _class: compact -->
 ## Des données au récit : exemple
 
 **Les données**
 
-Les volumes de CPN1 de la région du Nord ont chuté de 18 % au T1 2026, la plus forte baisse en trois ans. Penta1 et BCG ont baissé en parallèle de 10 à 12 % sur le même trimestre.
+Au T1 2026, les CPN1 de la région du Nord ont chuté de 18 %, la plus forte baisse en trois ans. Penta1 et BCG ont baissé de 10 à 12 % sur la même période.
 
 **Le résultat seul** *(s'arrête à la description)*
 
-> Les volumes de CPN1 de la région du Nord ont baissé de 18 % au T1 2026, et Penta1 et BCG montrent des baisses similaires.
+> Les CPN1 de la région du Nord ont baissé de 18 % au T1 2026 ; Penta1 et BCG baissent aussi.
 
 **Le récit** *(public : directeur des SSP ; décision : où envoyer les équipes de supervision)*
 
-> Les services de santé maternelle et infantile de la région du Nord ont baissé ensemble ce trimestre. Quand trois indicateurs chutent en même temps, la cause est plus probablement une perturbation des services qu'un problème de qualité des données. Les trois districts à l'origine de la baisse régionale devraient recevoir une visite de supervision avant la fin du T2.
+> Les services de santé maternelle et infantile de la région du Nord ont baissé ensemble ce trimestre. Quand trois indicateurs chutent ensemble, il s'agit plus probablement d'une perturbation des services que d'un problème de données. Les trois districts à l'origine de la baisse devraient recevoir une supervision avant la fin du T2.
 
-Le récit nomme le public, explique pourquoi la baisse est probablement réelle, et se termine par une action précise assortie d'une échéance.
+Le récit nomme le public, dit pourquoi la baisse est probablement réelle et se termine par une action et une échéance.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1 -->
@@ -449,6 +444,7 @@ Les données ne sont utiles que si elles mènent à des décisions et à des act
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1a -->
+<!-- _class: compact -->
 ## Les trois sphères d'influence
 
 Le cadre des trois sphères montre les actions que vous pouvez tirer de vos données.
@@ -477,24 +473,25 @@ Le cadre des trois sphères montre les actions que vous pouvez tirer de vos donn
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1b -->
+<!-- _class: compact -->
 ## Six questions pour passer à l'action
 
-1. **Quel est le problème que vous avez identifié à partir de vos résultats ?**
-   *Par exemple : faible couverture CPN1, taux élevé d'anémie à la première CPN, faible taux de dosage de l'hémoglobine.*
+1. **Quel problème vos résultats ont-ils mis en évidence ?**
+   *Ex. : faible couverture CPN1, anémie fréquente à la première CPN, peu de dosages de l'hémoglobine.*
 
-2. **Quels facteurs contextuels expliquent ces résultats ?**
-   *Par exemple : les tests d'hémoglobine sont souvent en rupture de stock ; les femmes enceintes ne reviennent pas pour les contrôles.*
+2. **Quels facteurs du contexte expliquent ces résultats ?**
+   *Ex. : tests d'hémoglobine souvent en rupture ; les femmes enceintes ne reviennent pas aux contrôles.*
 
-3. **Quelles décisions peut-on prendre à partir de ces résultats ?**
-   *Par exemple : intensifier la sensibilisation communautaire sur le contrôle de l'hémoglobine ; former le personnel au calendrier des tests.*
+3. **Quelles décisions ces résultats permettent-ils ?**
+   *Ex. : renforcer la sensibilisation sur le dosage de l'hémoglobine ; former le personnel au calendrier des tests.*
 
-4. **Quelles contraintes pourraient entraver vos efforts ?**
-   *Par exemple : peu d'hémoglobinomètres et de registres CPN dans les formations sanitaires périphériques ; faible confiance des femmes enceintes de la communauté.*
+4. **Quelles contraintes pourraient bloquer vos efforts ?**
+   *Ex. : peu d'hémoglobinomètres et de registres CPN en périphérie ; faible confiance des femmes enceintes.*
 
-5. **Que pouvez-vous régler vous-même, ou via votre service, sans approbation externe ?**
-   *Par exemple : superviser les formations sanitaires périphériques pour vérifier que le dosage de l'hémoglobine est fait.*
+5. **Que pouvez-vous régler vous-même, sans approbation extérieure ?**
+   *Ex. : superviser les formations sanitaires périphériques pour vérifier que le dosage est fait.*
 
-6. **Quand pouvez-vous entreprendre cette action ? Qui est responsable ? Comment mesurerez-vous la réussite ?**
+6. **Quand agir ? Qui est responsable ? Comment mesurer la réussite ?**
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7f_1 -->

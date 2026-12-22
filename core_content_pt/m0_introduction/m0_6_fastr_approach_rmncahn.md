@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Qual é a abordagem do FASTR à monitorização da utilização dos serviços da RMNCAH-N?
+## Qual é a abordagem do FASTR à monitorização da utilização dos serviços da SRMNIA-N?
 
 <div class="columns-image-right">
 <div>
@@ -18,7 +18,7 @@ Combinar a análise e a visualização com o reforço de capacidades e o apoio �
 </div>
 <div>
 
-![Passos para implementar a monitorização da utilização dos serviços da RMNCAH-N](../../resources/diagrams_pt/steps_to_implement_rmncahn_service_chart.svg)
+![Passos para implementar a monitorização da utilização dos serviços da SRMNIA-N](../../resources/diagrams_pt/steps_to_implement_rmncahn_service_chart.svg)
 
 </div>
 </div>

@@ -414,7 +414,7 @@ DISRUPTIONS_Q = {
                act="Agir à temps",
                items=["Repérer les perturbations", "Prioriser l'essentiel", "Planifier et plaider"]),
     "pt": dict(p=[("Mudanças de financiamento", "O financiamento externo da saúde está a mudar"),
-                  ("O que é afetado?", "Que serviços e zonas de RMNCAH-N estão a mudar"),
+                  ("O que é afetado?", "Que serviços e zonas de SRMNIA-N estão a mudar"),
                   ("FASTR", "Lê os dados do DHIS2 que já recolhe. Sem novos inquéritos.")],
                act="Agir a tempo",
                items=["Detetar precocemente as perturbações", "Dar prioridade ao que é importante",

@@ -7,11 +7,11 @@
 
 </div>
 
-# [FASTR](https://data.gffportal.org/key-theme/FASTR) Monitorização da utilização do serviço RMNCAH-N
+# [FASTR](https://data.gffportal.org/key-theme/FASTR) Monitorização da utilização do serviço SRMNIA-N
 
 **Documentação da metodologia
 
-Esta documentação descreve a abordagem [FASTR](https://data.gffportal.org/key-theme/FASTR) à análise de dados de rotina do HMIS para monitorizar os serviços de saúde e nutrição reprodutiva, materna, neonatal, infantil e do adolescente (RMNCAH-N).
+Esta documentação descreve a abordagem [FASTR](https://data.gffportal.org/key-theme/FASTR) à análise de dados de rotina do HMIS para monitorizar os serviços de saúde e nutrição reprodutiva, materna, neonatal, infantil e do adolescente (SRMNIA-N).
 
 ## Módulos de documentação
 
@@ -35,5 +35,5 @@ Esta documentação descreve a abordagem [FASTR](https://data.gffportal.org/key-
 
 ## Sobre o FASTR
 
-O Fundo de Financiamento Global (GFF) apoia os esforços liderados pelos países para melhorar a produção e utilização atempada de dados para a tomada de decisões através de **Avaliações Frequentes e Ferramentas de Sistema para a Resiliência (FASTR)**. Esta documentação metodológica centra-se na monitorização da utilização dos serviços da RMNCAH-N utilizando dados de rotina do HMIS.
+O Fundo de Financiamento Global (GFF) apoia os esforços liderados pelos países para melhorar a produção e utilização atempada de dados para a tomada de decisões através de **Avaliações Frequentes e Ferramentas de Sistema para a Resiliência (FASTR)**. Esta documentação metodológica centra-se na monitorização da utilização dos serviços da SRMNIA-N utilizando dados de rotina do HMIS.
 

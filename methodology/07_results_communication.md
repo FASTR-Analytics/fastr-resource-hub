@@ -374,21 +374,15 @@ A data use roadmap is a plan for how results will be shared and used.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7c_1 -->
-## Understanding your audience: User mapping
+## Understanding your audience: user mapping
 
-Before creating outputs, clarify who will use them and how.
+Before creating outputs, find out who will use them and how. Five questions:
 
-**Five questions for user mapping:**
-
-1. **Who is my end user?** (Regional health bureau head, state health authority, national policy maker, program manager?)
-
-2. **What does this end user need to accomplish with the report?** (Make a decision, discuss in a meeting, allocate resources, brief a minister?)
-
-3. **What information are they most interested in?** (High-level trends, detailed insights, comparisons across states/regions/districts?)
-
-4. **What do you want them to do with the information?** (Champion an action, integrate findings into future discussions, just be informed?)
-
-5. **How do they want to receive the information?** (Slide deck, briefing note, key messages, charts, maps, dashboards?)
+1. **Who is the end user?** Head of a regional health bureau, national policymaker, program manager?
+2. **What do they need to do with the report?** Make a decision, discuss it in a meeting, allocate resources?
+3. **What do they most need to know?** High-level trends, detailed findings, comparisons across regions or districts?
+4. **What do they like and dislike in current reports?** Maps and scorecards? Too much text, too much technical detail?
+5. **How do they want to receive it?** Slide deck, short brief, key messages, charts, maps, dashboard?
 
 Different audiences need different outputs from the same data.
 <!-- /SLIDE -->
@@ -412,6 +406,7 @@ A data story puts charts and numbers into a narrative that helps people decide w
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7d_1a -->
+<!-- _class: compact -->
 ## From data to story: example
 
 **The data**
@@ -426,7 +421,7 @@ ANC1 volumes in Northern Region dropped 18% in Q1 2026, the steepest fall in thr
 
 > Maternal and child services in Northern Region fell together this quarter. When three indicators drop at once, the cause is more likely a disruption in services than a data quality problem. The three districts driving the regional drop should receive a supervisory visit before Q2 closes.
 
-The story names the audience, explains why the drop is probably real, and ends with a specific action and a deadline.
+The story names the audience, says why the drop is probably real, and ends with an action and a deadline.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1 -->
@@ -446,6 +441,7 @@ Data is useful only when it leads to decisions and actions. Many reports are pro
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1a -->
+<!-- _class: compact -->
 ## Three spheres of influence
 
 The three spheres framework points to the actions you can take from your data.
@@ -474,6 +470,7 @@ The three spheres framework points to the actions you can take from your data.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1b -->
+<!-- _class: compact -->
 ## Six questions to turn results into actions
 
 1. **What is the problem you identified from your findings?**

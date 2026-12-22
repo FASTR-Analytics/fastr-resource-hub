@@ -379,19 +379,13 @@ Um roteiro de utilização dos dados é um plano sobre a forma como os resultado
 <!-- SLIDE:m7c_1 -->
 ## Compreender o público: mapeamento do utilizador
 
-Antes de produzir materiais, esclarecer quem os vai utilizar e como.
+Antes de produzir materiais, saber quem os vai utilizar e como. Cinco perguntas:
 
-**Cinco perguntas para o mapeamento do utilizador:**
-
-1. **Quem é o meu utilizador final?** (Chefe da direção regional de saúde, autoridade estadual de saúde, decisor político nacional, gestor de programa?)
-
-2. **O que precisa este utilizador final de fazer com o relatório?** (Tomar uma decisão, discutir numa reunião, atribuir recursos, informar um ministro?)
-
-3. **Que informação lhe interessa mais?** (Grandes tendências, informação detalhada, comparações entre estados/regiões/distritos?)
-
-4. **O que queremos que faça com a informação?** (Defender uma ação, integrar os resultados em discussões futuras, apenas ficar informado?)
-
-5. **Como quer receber a informação?** (Apresentação de diapositivos, nota informativa, mensagens-chave, gráficos, mapas, painéis de controlo?)
+1. **Quem é o utilizador final?** Chefe da direção regional de saúde, decisor nacional, gestor de programa?
+2. **O que precisa de fazer com o relatório?** Tomar uma decisão, discuti-lo numa reunião, atribuir recursos?
+3. **O que precisa de saber acima de tudo?** Grandes tendências, resultados detalhados, comparações entre regiões ou distritos?
+4. **O que aprecia nos relatórios atuais, e o que não aprecia?** Mapas e scorecards? Texto a mais, detalhe técnico a mais?
+5. **Como quer receber a informação?** Diapositivos, nota breve, mensagens-chave, gráficos, mapas, painel?
 
 Públicos diferentes precisam de produtos diferentes a partir dos mesmos dados.
 <!-- /SLIDE -->
@@ -415,21 +409,22 @@ Uma história de dados insere gráficos e números numa narrativa que ajuda as p
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7d_1a -->
+<!-- _class: compact -->
 ## Dos dados à história: exemplo
 
 **Os dados**
 
-As consultas CPN1 na Região Norte desceram 18% no 1.º trimestre de 2026, a maior queda em três anos. A Penta1 e a BCG desceram em paralelo 10–12% no mesmo trimestre.
+No 1.º trimestre de 2026, as CPN1 na Região Norte desceram 18%, a maior queda em três anos. A Penta1 e a BCG desceram 10–12% no mesmo período.
 
 **Apenas o resultado** *(fica pela descrição)*
 
-> As consultas CPN1 na Região Norte diminuíram 18% no 1.º trimestre de 2026, e a Penta1 e a BCG registaram quedas semelhantes.
+> As CPN1 na Região Norte desceram 18% no 1.º trimestre de 2026; a Penta1 e a BCG também desceram.
 
 **A história** *(público: diretor dos CSP, decisão: para onde enviar as equipas de supervisão)*
 
-> Os serviços materno-infantis da Região Norte desceram em conjunto neste trimestre. Quando três indicadores descem ao mesmo tempo, a causa é mais provavelmente uma perturbação dos serviços do que um problema de qualidade dos dados. Os três distritos que explicam a queda regional devem receber uma visita de supervisão antes do fim do 2.º trimestre.
+> Os serviços materno-infantis da Região Norte desceram em conjunto neste trimestre. Quando três indicadores descem juntos, é mais provável uma perturbação dos serviços do que um problema de dados. Os três distritos que explicam a queda devem receber supervisão antes do fim do 2.º trimestre.
 
-A história identifica o público, explica porque é que a queda é provavelmente real e termina com uma ação concreta e um prazo.
+A história nomeia o público, diz porque é que a queda é provavelmente real e termina com uma ação e um prazo.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1 -->
@@ -449,6 +444,7 @@ Os dados só são úteis quando conduzem a decisões e ações. Muitos relatóri
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1a -->
+<!-- _class: compact -->
 ## Três esferas de influência
 
 O quadro das três esferas aponta para as ações que a equipa pode tomar a partir dos seus dados.
@@ -477,24 +473,25 @@ O quadro das três esferas aponta para as ações que a equipa pode tomar a part
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7e_1b -->
+<!-- _class: compact -->
 ## Seis perguntas para transformar resultados em ações
 
-1. **Que problema identificámos nas nossas constatações?**
-   *p. ex., baixa cobertura de CPN1, taxas elevadas de anemia na primeira consulta pré-natal, baixas taxas de teste de hemoglobina.*
+1. **Que problema mostram os nossos resultados?**
+   *p. ex., baixa cobertura de CPN1, muita anemia na primeira CPN, poucos testes de hemoglobina.*
 
 2. **Que fatores de contexto explicam estes resultados?**
-   *p. ex., os testes de hemoglobina estão muitas vezes em rutura de stock; as grávidas não voltam para as consultas de seguimento.*
+   *p. ex., testes de hemoglobina muitas vezes em rutura; as grávidas não voltam às consultas.*
 
-3. **Que decisões se podem tomar com base nestas constatações?**
+3. **Que decisões se podem tomar?**
    *p. ex., reforçar a educação comunitária sobre o teste de hemoglobina; formar o pessoal sobre o calendário dos testes.*
 
 4. **Que constrangimentos podem bloquear os nossos esforços?**
-   *p. ex., poucos hemoglobinómetros e registos de CPN nas unidades sanitárias de nível inferior; pouca confiança das grávidas na comunidade.*
+   *p. ex., poucos hemoglobinómetros e registos de CPN nas unidades periféricas; pouca confiança das grávidas.*
 
-5. **O que podemos resolver sozinhos, ou através do nosso serviço, sem aprovações externas?**
-   *p. ex., supervisionar as unidades sanitárias de nível inferior para verificar se o teste de hemoglobina é feito.*
+5. **O que podemos resolver sozinhos, sem aprovação externa?**
+   *p. ex., supervisionar as unidades periféricas para verificar se o teste é feito.*
 
-6. **Quando podemos tomar esta ação? Quem é o responsável? Como vamos medir o sucesso?**
+6. **Quando agir? Quem é responsável? Como medir o sucesso?**
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7f_1 -->

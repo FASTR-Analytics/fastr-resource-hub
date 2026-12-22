@@ -4,6 +4,7 @@ theme: fastr
 paginate: true
 ---
 
+<!-- _class: compact -->
 ## From data to story: example
 
 **The data**
@@ -18,4 +19,4 @@ ANC1 volumes in Northern Region dropped 18% in Q1 2026, the steepest fall in thr
 
 > Maternal and child services in Northern Region fell together this quarter. When three indicators drop at once, the cause is more likely a disruption in services than a data quality problem. The three districts driving the regional drop should receive a supervisory visit before Q2 closes.
 
-The story names the audience, explains why the drop is probably real, and ends with a specific action and a deadline.
+The story names the audience, says why the drop is probably real, and ends with an action and a deadline.

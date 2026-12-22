@@ -18,7 +18,7 @@ li { margin-bottom: 6px; font-size: 0.92em; }
 <!--
 No final deste webinar, os participantes serão capazes de:
 1. Compreender a abordagem FASTR e os seus quatro pilares técnicos
-2. Identificar as principais fontes de dados e indicadores RMNCAH-N
+2. Identificar as principais fontes de dados e indicadores SRMNIA-N
 3. Reconhecer como a plataforma analítica apoia a tomada de decisões
 4. Saber o que esperar do workshop e do acompanhamento
 5. Ligar-se à comunidade de prática FASTR

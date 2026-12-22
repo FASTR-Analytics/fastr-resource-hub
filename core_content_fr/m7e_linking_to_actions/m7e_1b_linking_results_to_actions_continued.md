@@ -4,21 +4,22 @@ theme: fastr
 paginate: true
 ---
 
+<!-- _class: compact -->
 ## Six questions pour passer à l'action
 
-1. **Quel est le problème que vous avez identifié à partir de vos résultats ?**
-   *Par exemple : faible couverture CPN1, taux élevé d'anémie à la première CPN, faible taux de dosage de l'hémoglobine.*
+1. **Quel problème vos résultats ont-ils mis en évidence ?**
+   *Ex. : faible couverture CPN1, anémie fréquente à la première CPN, peu de dosages de l'hémoglobine.*
 
-2. **Quels facteurs contextuels expliquent ces résultats ?**
-   *Par exemple : les tests d'hémoglobine sont souvent en rupture de stock ; les femmes enceintes ne reviennent pas pour les contrôles.*
+2. **Quels facteurs du contexte expliquent ces résultats ?**
+   *Ex. : tests d'hémoglobine souvent en rupture ; les femmes enceintes ne reviennent pas aux contrôles.*
 
-3. **Quelles décisions peut-on prendre à partir de ces résultats ?**
-   *Par exemple : intensifier la sensibilisation communautaire sur le contrôle de l'hémoglobine ; former le personnel au calendrier des tests.*
+3. **Quelles décisions ces résultats permettent-ils ?**
+   *Ex. : renforcer la sensibilisation sur le dosage de l'hémoglobine ; former le personnel au calendrier des tests.*
 
-4. **Quelles contraintes pourraient entraver vos efforts ?**
-   *Par exemple : peu d'hémoglobinomètres et de registres CPN dans les formations sanitaires périphériques ; faible confiance des femmes enceintes de la communauté.*
+4. **Quelles contraintes pourraient bloquer vos efforts ?**
+   *Ex. : peu d'hémoglobinomètres et de registres CPN en périphérie ; faible confiance des femmes enceintes.*
 
-5. **Que pouvez-vous régler vous-même, ou via votre service, sans approbation externe ?**
-   *Par exemple : superviser les formations sanitaires périphériques pour vérifier que le dosage de l'hémoglobine est fait.*
+5. **Que pouvez-vous régler vous-même, sans approbation extérieure ?**
+   *Ex. : superviser les formations sanitaires périphériques pour vérifier que le dosage est fait.*
 
-6. **Quand pouvez-vous entreprendre cette action ? Qui est responsable ? Comment mesurerez-vous la réussite ?**
+6. **Quand agir ? Qui est responsable ? Comment mesurer la réussite ?**

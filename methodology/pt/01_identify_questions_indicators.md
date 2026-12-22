@@ -16,7 +16,7 @@ Especificamente, esta secção abrange:
    O que faz um bom indicador FASTR: volume elevado, boa completude, e contagens em vez de percentagens.
 
 3. **Indicadores principais FASTR**  
-   O conjunto principal de indicadores RMNCAH-N e a forma como os países acrescentam os seus.
+   O conjunto principal de indicadores SRMNIA-N e a forma como os países acrescentam os seus.
 
 4. **Preparação para a extração de dados**  
    O que deve ser decidido antes da extração dos dados, descrito no capítulo seguinte.
@@ -147,7 +147,7 @@ Embora possam ser utilizados métodos estatísticos como a imputação para trat
 
 ## Indicadores principais FASTR
 
-A abordagem FASTR centra-se num conjunto central de indicadores RMNCAH-N que representam pontos-chave ao longo da continuidade da saúde e nutrição reprodutiva, materna, neonatal, infantil e do adolescente em países de baixo e médio rendimento. Estes indicadores têm normalmente um maior volume de relatórios e são mais completos e servem como indicadores de padrões mais alargados de prestação de serviços.
+A abordagem FASTR centra-se num conjunto central de indicadores SRMNIA-N que representam pontos-chave ao longo da continuidade da saúde e nutrição reprodutiva, materna, neonatal, infantil e do adolescente em países de baixo e médio rendimento. Estes indicadores têm normalmente um maior volume de relatórios e são mais completos e servem como indicadores de padrões mais alargados de prestação de serviços.
 
 Os indicadores principais são:
 
@@ -227,7 +227,7 @@ Na Nigéria, o FASTR está a permitir a monitorização trimestral do desempenho
 <!-- SLIDE:m1_1a2 -->
 ## Guiné: Acompanhamento do progresso do caso de investimento
 
-<p style="font-size: 0.85em;">A monitorização trimestral da utilização dos serviços do RMNCAH-N ajudou a Guiné a acompanhar o progresso do caso de investimento e a detetar rapidamente os desafios - como esta queda acentuada na imunização no início de 2024.</p>
+<p style="font-size: 0.85em;">A monitorização trimestral da utilização dos serviços da SRMNIA-N ajudou a Guiné a acompanhar o progresso do caso de investimento e a detetar rapidamente os desafios - como esta queda acentuada na imunização no início de 2024.</p>
 
 ![Monitorização da imunização na Guiné h:440](resources/screenshots/country_examples/guinea_immunization.jpeg)
 <!-- /SLIDE -->
@@ -270,7 +270,7 @@ A seleção de indicadores é fundamental para a qualidade e utilidade da análi
 <!-- SLIDE:m1_2 -->
 ## Indicadores principais do FASTR
 
-A abordagem FASTR centra-se num conjunto central de indicadores RMNCAH-N que representam pontos-chave ao longo da continuidade da saúde e nutrição reprodutiva, materna, neonatal, infantil e do adolescente em países de baixo e médio rendimento.
+A abordagem FASTR centra-se num conjunto central de indicadores SRMNIA-N que representam pontos-chave ao longo da continuidade da saúde e nutrição reprodutiva, materna, neonatal, infantil e do adolescente em países de baixo e médio rendimento.
 
 Estes indicadores têm normalmente um maior volume de relatórios e são mais completos, servindo como indicadores de padrões mais alargados de prestação de serviços.
 
@@ -292,7 +292,7 @@ Estes indicadores têm normalmente um maior volume de relatórios e são mais co
 ![Data prep checklist h:280](../resources/screenshots/data_prep_checklist.png)
 
 - A lista de verificação de preparação de dados FASTR foi partilhada com os países
-- A lista de controlo inclui os principais indicadores RMNCAH-N do FASTR
+- A lista de controlo inclui os principais indicadores SRMNIA-N do FASTR
 - Os países acrescentaram indicadores adicionais relevantes para o seu contexto (por exemplo, serviços afectados por mudanças de financiamento, prioridades governamentais)
 - Estes são os indicadores incluídos na análise atual
 - Os países podem continuar a acrescentar indicadores ao longo do tempo, conforme necessário

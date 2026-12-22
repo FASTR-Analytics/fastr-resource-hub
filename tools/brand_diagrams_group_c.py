@@ -149,7 +149,7 @@ MW_8 = {
            ("Savoir", "À quoi s'attendre pour l'atelier et le suivi"),
            ("Rejoindre", "La communauté de pratique FASTR")],
     "pt": [("Compreender", "A abordagem FASTR e os seus quatro pilares técnicos"),
-           ("Identificar", "Principais fontes de dados e indicadores RMNCAH-N"),
+           ("Identificar", "Principais fontes de dados e indicadores SRMNIA-N"),
            ("Reconhecer", "Como é que a plataforma analítica apoia a tomada de decisões"),
            ("Saber", "O que esperar da oficina e do seu seguimento"),
            ("Ligar-se", "À comunidade de prática FASTR")],

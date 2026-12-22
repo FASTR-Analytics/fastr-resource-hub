@@ -14,7 +14,7 @@ Os países em África e não só estão a utilizar o FASTR para reforçar a aná
 **O que os países estão a fazer com o FASTR:**
 
 - **Análises de desempenho** - Análises subnacionais regulares utilizando os resultados do FASTR
-- **Painéis de controlo trimestrais** - Painéis de controlo do RMNCAH-N para monitorização do programa
+- **Painéis de controlo trimestrais** - Painéis de controlo da SRMNIA-N para monitorização do programa
 - **Melhoria da qualidade** - Planos de qualidade dos dados orientados pelos resultados do DQA
 - **Afetação de recursos** - Decisões baseadas em provas sobre onde investir
 

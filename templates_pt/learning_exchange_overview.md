@@ -26,7 +26,7 @@ objectivos do intercâmbio de aprendizagem](../../resources/diagrams/learning_ex
 
 <!--
 No final deste intercâmbio, os participantes serão capazes de:
-- Entender a abordagem FASTR para o monitoramento do serviço RMNCAH-N
+- Entender a abordagem FASTR para o monitoramento do serviço SRMNIA-N
 - Navegar na plataforma de análise e nas suas principais funcionalidades
 - Interpretar as avaliações da qualidade dos dados e as tendências do serviço
 - Utilizar o assistente de IA para explorar dados

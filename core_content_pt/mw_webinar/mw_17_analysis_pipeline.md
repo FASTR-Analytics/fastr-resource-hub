@@ -7,7 +7,7 @@ theme: fastr
 paginate: true
 ---
 
-## Análise da utilização dos serviços RMNCAH-N
+## Análise da utilização dos serviços SRMNIA-N
 
 ![Pipeline de análise](../../resources/diagrams_pt/mw_17_pipeline.svg)
 

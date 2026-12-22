@@ -11,6 +11,6 @@ paginate: true
 
 **A.** Avaliação das unidades de saúde, monitorização dos agentes comunitários de saúde, acompanhamento da cadeia de abastecimento, sistemas de gestão financeira
 
-**Análise da utilização dos serviços RMNCAH-N (HMIS), inquéritos telefónicos às unidades de saúde, inquéritos telefónicos aos agregados familiares/clientes, estudos qualitativos rápidos
+**Análise da utilização dos serviços SRMNIA-N (HMIS), inquéritos telefónicos às unidades de saúde, inquéritos telefónicos aos agregados familiares/clientes, estudos qualitativos rápidos
 
 **Recolha de dados, análise de dados, visualização de dados, divulgação de dados

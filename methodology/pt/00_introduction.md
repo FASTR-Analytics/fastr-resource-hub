@@ -5,21 +5,21 @@
 
 O Fundo de Financiamento Global (GFF) apoia os esforços liderados pelos países para melhorar a produção e utilização atempada de dados para a tomada de decisões, conduzindo, em última análise, a sistemas de cuidados de saúde primários (CSP) mais fortes e a melhores resultados em termos de saúde e nutrição reprodutiva, materna, neonatal, infantil e dos adolescentes (SRMNIA-N). Este conjunto de iniciativas e de apoio técnico é designado por **Frequent Assessments and System Tools for Resilience (FASTR)**.
 
-O FASTR engloba quatro abordagens técnicas: (1) monitorização da utilização dos serviços da RMNCAH-N utilizando dados de rotina do sistema de informação de gestão da saúde (HMIS), (2) inquéritos telefónicos de ciclo rápido nas unidades de saúde, (3) inquéritos telefónicos de alta frequência aos agregados familiares e (4) análises de acompanhamento. **Esta documentação metodológica centra-se especificamente na primeira abordagem: Monitorização da utilização dos serviços da RMNCAH-N.**
+O FASTR engloba quatro abordagens técnicas: (1) monitorização da utilização dos serviços da SRMNIA-N utilizando dados de rotina do sistema de informação de gestão da saúde (HMIS), (2) inquéritos telefónicos de ciclo rápido nas unidades de saúde, (3) inquéritos telefónicos de alta frequência aos agregados familiares e (4) análises de acompanhamento. **Esta documentação metodológica centra-se especificamente na primeira abordagem: Monitorização da utilização dos serviços da SRMNIA-N.**
 
-## Monitorização da utilização de serviços RMNCAH-N
+## Monitorização da utilização de serviços SRMNIA-N
 
 O GFF colabora com os Ministérios da Saúde para efetuar análises de ciclo rápido dos dados de rotina do HMIS. Esta abordagem aborda três objectivos principais:
 
 1. **Avaliar a qualidade dos dados** a nível nacional e subnacional para identificar e resolver problemas de integridade, precisão e consistência
-2. **Acompanhar as mudanças na utilização de serviços** medindo as mudanças mensais nos volumes de serviços de saúde prioritários da RMNCAH-N
+2. **Acompanhar as mudanças na utilização de serviços** medindo as mudanças mensais nos volumes de serviços de saúde prioritários da SRMNIA-N
 3. **Monitorizar o progresso da cobertura**, comparando as tendências de prestação de serviços com os objectivos e referências específicos do país
 
 Estas análises centram-se em indicadores prioritários ligados às reformas nacionais da saúde e aos investimentos do Banco Mundial, com resultados que informam os processos de planeamento nacional e os ciclos de implementação de projectos. Durante a pandemia da COVID-19, o GFF apoiou os Ministérios da Saúde em mais de 20 países para monitorizar o impacto da pandemia nos serviços de saúde essenciais utilizando esta abordagem.
 
-![Passos para implementar a monitorização da utilização dos serviços da RMNCAH-N](resources/diagrams_pt/steps_to_implement_rmncahn_service_chart.svg)
+![Passos para implementar a monitorização da utilização dos serviços da SRMNIA-N](resources/diagrams_pt/steps_to_implement_rmncahn_service_chart.svg)
 
-*Figura 1. Passos para implementar a monitorização da utilização dos serviços da RMNCAH-N*
+*Figura 1. Passos para implementar a monitorização da utilização dos serviços da SRMNIA-N*
 
 ### Porquê a análise de ciclo rápido?
 
@@ -29,7 +29,7 @@ As fontes de dados dos sistemas de saúde existentes são essenciais, mas muitas
 
 ### Como é que funciona?
 
-As abordagens analíticas de ciclo rápido fornecem dados atempados, rigorosos e de alta prioridade que respondem às prioridades específicas de cada país e às necessidades de utilização de dados. Este ciclo contínuo de analisar-aprender-reforçar-agir procura melhorar a utilização sistemática de dados para a tomada de decisões com vista a melhorar os resultados da RMNCAH-N.
+As abordagens analíticas de ciclo rápido fornecem dados atempados, rigorosos e de alta prioridade que respondem às prioridades específicas de cada país e às necessidades de utilização de dados. Este ciclo contínuo de analisar-aprender-reforçar-agir procura melhorar a utilização sistemática de dados para a tomada de decisões com vista a melhorar os resultados da SRMNIA-N.
 
 ![quadro analítico de ciclo rápido FASTR que mostra o ciclo contínuo de analisar, aprender, reforçar e atuar](resources/diagrams/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
 
@@ -37,9 +37,9 @@ As abordagens analíticas de ciclo rápido fornecem dados atempados, rigorosos e
 
 ### Abordagens técnicas
 
-As quatro abordagens técnicas do FASTR, sustentadas pelo reforço das capacidades e pelo apoio à utilização de dados, permitem aos países utilizar a análise de ciclo rápido para reforçar os sistemas de CSP e melhorar os resultados da RMNCAH-N através da análise e utilização atempada e de alta frequência dos dados.
+As quatro abordagens técnicas do FASTR, sustentadas pelo reforço das capacidades e pelo apoio à utilização de dados, permitem aos países utilizar a análise de ciclo rápido para reforçar os sistemas de CSP e melhorar os resultados da SRMNIA-N através da análise e utilização atempada e de alta frequência dos dados.
 
-1. **A análise dos dados de rotina do HMIS** avalia a qualidade dos dados, quantifica as alterações nos volumes dos serviços de saúde prioritários e compara as tendências da cobertura dos serviços com os objectivos nacionais para os indicadores prioritários da RMNCAH-N.
+1. **A análise dos dados de rotina do HMIS** avalia a qualidade dos dados, quantifica as alterações nos volumes dos serviços de saúde prioritários e compara as tendências da cobertura dos serviços com os objectivos nacionais para os indicadores prioritários da SRMNIA-N.
 
 2. **Inquéritos telefónicos de ciclo rápido a unidades de saúde** avaliam o desempenho das unidades de CSP, monitorizam a implementação de reformas, identificam o impacto de choques e acompanham as mudanças ao longo do tempo. O inquérito telefónico é administrado a um painel representativo de amostragem de PHCs durante quatro contactos trimestrais por ano.
 
@@ -90,13 +90,13 @@ A abordagem FASTR à análise de dados de rotina adopta uma abordagem em três v
 2. **Ajustar os problemas com a qualidade dos dados** para melhorar a exatidão da análise
 3. **Analisar os dados para responder a questões políticas prementes específicas do país**, incluindo a identificação de alterações nos volumes de serviços prioritários e tendências na cobertura de serviços em comparação com as prioridades e objectivos do país
 
-Esta abordagem permite identificar os problemas de qualidade dos dados com maior prioridade e os subsequentes ajustamentos analíticos necessários para que os dados possam ser continuamente melhorados enquanto se efectuam as análises adequadas. A avaliação da qualidade dos dados é efectuada por indicador e pode ser desagregada a nível subnacional, uma vez que os dados a nível dos estabelecimentos são utilizados para a análise. Isto é importante para gerar relatórios regulares relevantes para as políticas sobre a qualidade dos dados, o volume de serviços e as estimativas de cobertura, que fornecem um retrato contínuo da utilização dos serviços da RMNCAH-N.
+Esta abordagem permite identificar os problemas de qualidade dos dados com maior prioridade e os subsequentes ajustamentos analíticos necessários para que os dados possam ser continuamente melhorados enquanto se efectuam as análises adequadas. A avaliação da qualidade dos dados é efectuada por indicador e pode ser desagregada a nível subnacional, uma vez que os dados a nível dos estabelecimentos são utilizados para a análise. Isto é importante para gerar relatórios regulares relevantes para as políticas sobre a qualidade dos dados, o volume de serviços e as estimativas de cobertura, que fornecem um retrato contínuo da utilização dos serviços da SRMNIA-N.
 
 ---
 
 ### Concentrar-se num conjunto de indicadores principais
 
-A abordagem do FASTR à análise de dados de rotina centra-se num conjunto central de indicadores RMNCAH-N que caracterizam o continuum dos cuidados de saúde reprodutivos, maternos e infantis, áreas de saúde prioritárias nos países de baixa e média renda. Estes indicadores captam os principais eventos de prestação de serviços, que têm taxas de integralidade mais elevadas e maior volume. Além disso, estes indicadores servem como indicadores de outros serviços e intervenções prestados no mesmo contacto de serviço. Além disso, as consultas externas (OPD) são utilizadas como indicador da utilização geral dos serviços de saúde. Podem ser acrescentados à análise indicadores adicionais, específicos de cada país e de cada programa, para responder às prioridades nacionais.
+A abordagem do FASTR à análise de dados de rotina centra-se num conjunto central de indicadores SRMNIA-N que caracterizam o continuum dos cuidados de saúde reprodutivos, maternos e infantis, áreas de saúde prioritárias nos países de baixa e média renda. Estes indicadores captam os principais eventos de prestação de serviços, que têm taxas de integralidade mais elevadas e maior volume. Além disso, estes indicadores servem como indicadores de outros serviços e intervenções prestados no mesmo contacto de serviço. Além disso, as consultas externas (OPD) são utilizadas como indicador da utilização geral dos serviços de saúde. Podem ser acrescentados à análise indicadores adicionais, específicos de cada país e de cada programa, para responder às prioridades nacionais.
 
 ---
 
@@ -157,7 +157,7 @@ A plataforma de análise FASTR inclui seis módulos automatizados, descritos em 
 | **OPD** | Consultas externas |
 | **Penta** | Vacina pentavalente (difteria, tétano, tosse convulsa, hepatite B, Haemophilus influenzae tipo b) |
 | **CSP** | Cuidados de saúde primários |
-| **RMNCAH-N** | Saúde reprodutiva, materna, neonatal, infantil e do adolescente e nutrição |
+| **SRMNIA-N** | Saúde reprodutiva, materna, neonatal, infantil e do adolescente e nutrição |
 | **SBA** | Parto assistido por pessoal qualificado |
 | | ***Termos técnicos e estatísticos*** |
 | **DQA** | Avaliação da qualidade dos dados |
@@ -208,7 +208,7 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m0_2 -->
 ## O que estamos a tentar alcançar?
 
-A análise de ciclo rápido acelera o progresso dos resultados da RMNCAH-N ao reforçar a disponibilidade e a utilização sistemática e atempada de dados para a tomada de decisões.
+A análise de ciclo rápido acelera o progresso dos resultados da SRMNIA-N ao reforçar a disponibilidade e a utilização sistemática e atempada de dados para a tomada de decisões.
 
 ![w:700](../resources/diagrams/rapid_cycle_analytics.png)
 
@@ -287,7 +287,7 @@ NOTAS DO APRESENTADOR:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m0_6 -->
-## Qual é a abordagem do FASTR à monitorização da utilização dos serviços da RMNCAH-N?
+## Qual é a abordagem do FASTR à monitorização da utilização dos serviços da SRMNIA-N?
 
 <div class="columns-image-right">
 <div>
@@ -301,7 +301,7 @@ Combinar a análise e a visualização com o reforço de capacidades e o apoio �
 </div>
 <div>
 
-![Passos para implementar a monitorização da utilização dos serviços da RMNCAH-N](../resources/diagrams_pt/steps_to_implement_rmncahn_service_chart.svg)
+![Passos para implementar a monitorização da utilização dos serviços da SRMNIA-N](../resources/diagrams_pt/steps_to_implement_rmncahn_service_chart.svg)
 
 </div>
 </div>

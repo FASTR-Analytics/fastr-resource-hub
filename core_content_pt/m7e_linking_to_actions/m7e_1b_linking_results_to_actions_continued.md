@@ -4,21 +4,22 @@ theme: fastr
 paginate: true
 ---
 
+<!-- _class: compact -->
 ## Seis perguntas para transformar resultados em ações
 
-1. **Que problema identificámos nas nossas constatações?**
-   *p. ex., baixa cobertura de CPN1, taxas elevadas de anemia na primeira consulta pré-natal, baixas taxas de teste de hemoglobina.*
+1. **Que problema mostram os nossos resultados?**
+   *p. ex., baixa cobertura de CPN1, muita anemia na primeira CPN, poucos testes de hemoglobina.*
 
 2. **Que fatores de contexto explicam estes resultados?**
-   *p. ex., os testes de hemoglobina estão muitas vezes em rutura de stock; as grávidas não voltam para as consultas de seguimento.*
+   *p. ex., testes de hemoglobina muitas vezes em rutura; as grávidas não voltam às consultas.*
 
-3. **Que decisões se podem tomar com base nestas constatações?**
+3. **Que decisões se podem tomar?**
    *p. ex., reforçar a educação comunitária sobre o teste de hemoglobina; formar o pessoal sobre o calendário dos testes.*
 
 4. **Que constrangimentos podem bloquear os nossos esforços?**
-   *p. ex., poucos hemoglobinómetros e registos de CPN nas unidades sanitárias de nível inferior; pouca confiança das grávidas na comunidade.*
+   *p. ex., poucos hemoglobinómetros e registos de CPN nas unidades periféricas; pouca confiança das grávidas.*
 
-5. **O que podemos resolver sozinhos, ou através do nosso serviço, sem aprovações externas?**
-   *p. ex., supervisionar as unidades sanitárias de nível inferior para verificar se o teste de hemoglobina é feito.*
+5. **O que podemos resolver sozinhos, sem aprovação externa?**
+   *p. ex., supervisionar as unidades periféricas para verificar se o teste é feito.*
 
-6. **Quando podemos tomar esta ação? Quem é o responsável? Como vamos medir o sucesso?**
+6. **Quando agir? Quem é responsável? Como medir o sucesso?**

@@ -9,7 +9,7 @@ paginate: true
 
 ## Objetivo
 
-A análise de ciclo rápido acelera o progresso da RMNCAH-N, reforçando a utilização **sistemática e atempada dos dados** para a tomada de decisões.
+A análise de ciclo rápido acelera o progresso da SRMNIA-N, reforçando a utilização **sistemática e atempada dos dados** para a tomada de decisões.
 
 **O que é o FASTR?
 

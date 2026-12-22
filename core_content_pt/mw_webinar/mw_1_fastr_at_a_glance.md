@@ -10,7 +10,7 @@ paginate: true
 ## FASTR num relance
 
 **Avaliações Frequentes e Ferramentas de Sistema para a Resiliência
-*A abordagem do GFF à análise de ciclo rápido e à utilização de dados para sistemas de CSP mais fortes e melhores resultados da RMNCAH-N*
+*A abordagem do GFF à análise de ciclo rápido e à utilização de dados para sistemas de CSP mais fortes e melhores resultados da SRMNIA-N*
 
 ![Abordagens FASTR](../../resources/diagrams_pt/mw_1_approaches.svg)
 
