@@ -32,7 +32,19 @@ methodology/04_data_quality_assessment.md
 
 ## Quick Start
 
-### Web App (recommended)
+### Deck Builder web app
+
+Live at **<https://fastr-resource-hub.onrender.com>** (team password). Render
+redeploys it from `main` on every push.
+
+It builds workshop decks in English, French and Portuguese:
+- Start from a template: the 1-day workshop, or a short overview talk (what
+  FASTR is, the platform tour, security and costs, coverage step by step)
+- Or describe the deck to the AI, copy a past deck, or start blank
+- Slide library of every module, handouts, and slide editing
+- Export to PowerPoint and PDF
+
+Run it locally:
 
 ```bash
 cd web-app
@@ -40,11 +52,9 @@ cd web-app
 # Open http://localhost:5173
 ```
 
-The web app provides:
-- Content library with all modules and slides
-- Workshop builder with AI-assisted scheduling
-- Export to Markdown, PDF, and PowerPoint
-- Multi-language support (English and French)
+Run it on your own server with Docker (`Dockerfile` and `docker-compose.yml` at
+the repo root): see [`web-app/DEPLOY.md`](web-app/DEPLOY.md). More on the app in
+[`web-app/README.md`](web-app/README.md).
 
 ### To update methodology content
 
@@ -73,8 +83,8 @@ That's it. CI takes over from there:
 - Re-extracts slides into `core_content/`
 - Rebuilds handout PDFs
 - [fastr-analytics.org](https://fastr-analytics.org) picks up the change
-  on its next sync
-- The deck-builder web app redeploys with your changes
+  at its next methodology sync (run by hand in the site repo)
+- The Deck Builder redeploys with your changes
 
 **Power-user shortcut** — if you want to preview the extracted slides
 locally before pushing, you can install Python 3 and run
@@ -108,16 +118,19 @@ sync.
 
 ```
 fastr-resource-hub/
-├── methodology/           # Source content (edit here!) — docs + SLIDE markers
+├── methodology/           # Source content (edit here!) — docs + SLIDE markers (en, fr/, pt/)
 ├── core_content/          # Auto-generated slides (en) — do not hand-edit
 ├── core_content_fr/       # Auto-generated slides (fr)
-├── handouts/              # Participant + facilitator handouts (en/ + fr/), _order.yaml
-├── archived_slides/       # Retired slide content (en/ + fr/)
+├── core_content_pt/       # Auto-generated slides (pt)
+├── handouts/              # Participant + facilitator handouts (en/, fr/, pt/); PDFs in _out/
 ├── modules.yaml           # Module definitions + activity catalog (single source of truth)
 ├── CATALOG.md             # Generated content index (tools/generate_catalog.py)
-├── web-app/               # Deck Builder web application
-├── templates/             # Slide templates (+ templates_fr/)
-├── resources/             # Images, diagrams, backgrounds
+├── web-app/               # Deck Builder web application (deploy: web-app/DEPLOY.md)
+├── Dockerfile             # Deck Builder image (+ docker-compose.yml)
+├── templates/             # Slide templates (+ templates_fr/, templates_pt/)
+├── resources/             # Images, diagrams, backgrounds, screenshots
+├── decks/                 # One-off decks (briefings, country plaidoyers)
+├── archive/               # Retired material (+ archived_slides/)
 └── tools/                 # Extraction, validation, catalog scripts
 ```
 
