@@ -68,7 +68,7 @@ Cada verificação olha para os dados de um ângulo diferente — os valores sã
 
 Só os indicadores com média superior a 100 por mês são verificados, para que as pequenas unidades não sejam sinalizadas por subidas e descidas normais.
 
-![Os valores mensais normais situam-se num intervalo habitual; um mês dispara muito acima e é sinalizado w:100%](../../../resources/diagrams/methodology_outlier.svg)
+![Os valores mensais normais situam-se num intervalo habitual; um mês dispara muito acima e é sinalizado w:100%](../../../resources/diagrams_pt/methodology_outlier.svg)
 
 ---
 
@@ -95,7 +95,7 @@ Só os indicadores com média superior a 100 por mês são verificados, para que
 
 **Como a medimos.** O FASTR começa por determinar a janela em que uma unidade esteve efetivamente ativa para um indicador — do primeiro ao último relatório, pondo de parte longos períodos (6+ meses) mesmo no início ou no fim, quando claramente ainda não estava aberta ou já tinha deixado de reportar. Dentro dessa janela ativa, conta quantos meses têm um número. Uma unidade ativa durante 12 meses que reportou em apenas 9 está **75% completa**. Um espaço em branco conta como em falta — o FASTR não consegue distinguir «não houve serviço» de «ninguém entregou o relatório», por isso trata ambos como uma lacuna.
 
-![Unidades na lateral, meses no topo; as células preenchidas estão reportadas, as em branco em falta — contabilizadas até uma % de completude w:100%](../../../resources/diagrams/completeness_illustration.svg)
+![Unidades na lateral, meses no topo; as células preenchidas estão reportadas, as em branco em falta — contabilizadas até uma % de completude w:100%](../../../resources/diagrams_pt/completeness_illustration.svg)
 
 ---
 
@@ -126,7 +126,7 @@ Numa **única unidade** estes podem quebrar por razões inocentes — os número
 
 A verificação em si é apenas um **rácio**: o FASTR compara cada par no distrito — Penta1 contra Penta3, CPN1 contra CPN4 — e sinaliza qualquer um que caia fora do intervalo plausível. É esse o objetivo: um distrito a reportar mais 3.as doses do que 1.as é impossível na vida real (nenhuma criança recebe uma 3.ª dose sem uma 1.ª), por isso o rácio sinaliza-o como erro.
 
-![Numa unidade, Penta3 pode superar Penta1 porque algumas crianças tiveram a 1.ª dose noutro lado; somado em todo o distrito, Penta1 é maior do que Penta3 como deve ser w:100%](../../../resources/diagrams/district_consistency.svg)
+![Numa unidade, Penta3 pode superar Penta1 porque algumas crianças tiveram a 1.ª dose noutro lado; somado em todo o distrito, Penta1 é maior do que Penta3 como deve ser w:100%](../../../resources/diagrams_pt/district_consistency.svg)
 
 ---
 

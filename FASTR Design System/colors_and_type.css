@@ -334,16 +334,11 @@
   font-size: .9em;
 }
 
-/* Callout boxes — solid border-left rail in matched accent */
-.fastr-callout {
-  padding: 1em;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--fastr-green);
-  border-left: 4px solid var(--fastr-green);
-  background: var(--fastr-light-blue);
-  margin: 1em 0;
-}
-.fastr-callout--warning { border-color: var(--fastr-gold);  background: rgba(216,168,34,.15); border-left-color: var(--fastr-gold); }
-.fastr-callout--error   { border-color: var(--fastr-coral); background: rgba(255,100,98,.15); border-left-color: var(--fastr-coral); }
-.fastr-callout--success { border-color: var(--fastr-green); background: rgba(31,162,156,.12); border-left-color: var(--fastr-green); }
-.fastr-callout--info    { border-color: var(--fastr-blue);  background: rgba(26,144,192,.15); border-left-color: var(--fastr-blue); }
+/* Callouts: no box, no side bar. A note is set apart by space and a bold
+   lead word ("Note:", "Warning:"); the modifier only colours that word. */
+.fastr-callout { margin: 1em 0; padding: 0; }
+.fastr-callout strong:first-child { color: var(--fastr-deep-green); }
+.fastr-callout--warning strong:first-child { color: #8A6A10; }
+.fastr-callout--error   strong:first-child { color: #C53030; }
+.fastr-callout--success strong:first-child { color: var(--fastr-deep-green); }
+.fastr-callout--info    strong:first-child { color: var(--fastr-navy); }

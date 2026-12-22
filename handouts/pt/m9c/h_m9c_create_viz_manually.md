@@ -96,9 +96,9 @@ Estas duas palavras surgem muito. Não são o mesmo:
 - **Filtrar = escolher o que mostrar.** Escolha os indicadores, locais ou meses que quer; só esses aparecem. *Mostrar só CPN1*, ou *só a região Norte*. Como um foco de luz: aponta-o para o que quer ver.
 - **Desagregar = decompor.** Dividir um total nas suas partes para as poder comparar: *uma linha por indicador*, ou *uma barra por distrito*. Nada é ocultado; o total é mostrado nas suas partes.
 
-![Filtrar = escolher o que mostrar: marque CPN1 e só CPN1 aparece h:140](../../../resources/diagrams/m9c_filter.svg)
+![Filtrar = escolher o que mostrar: marque CPN1 e só CPN1 aparece h:140](../../../resources/diagrams_pt/m9c_filter.svg)
 
-![Desagregar "CPN1 por distrito" mostrado de quatro formas — Lines, Grid, Rows, Columns h:195](../../../resources/diagrams/m9c_disaggregate.svg)
+![Desagregar "CPN1 por distrito" mostrado de quatro formas — Lines, Grid, Rows, Columns h:195](../../../resources/diagrams_pt/m9c_disaggregate.svg)
 
 > **Exemplo.** Comece com *total de consultas CPN1, a nível nacional*. **Filtre** para a «região Norte»: agora vê só a CPN1 do Norte. **Desagregue** «por distrito»: o mesmo total dividido numa linha por distrito.
 

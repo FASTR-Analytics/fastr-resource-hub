@@ -9,9 +9,9 @@ Reusable layout patterns extracted from the Dakar workshop deck (April 2026, Day
 
 | Pattern | CSS | Use when |
 |---------|-----|----------|
-| Eyebrow tag | `.eyebrow` | Category label above a title. Letter-spaced caps with a short left-border accent. |
+| Eyebrow tag | `.eyebrow` | Category label above a title, in sentence case: no caps, letter-spacing or side bar. |
 | Data-source pill | `.data-pill` + `.data-pill-{navy\|deep-green\|green\|gold}` | Citing a data source (DHIS2, surveys, HFA, …) at the bottom of a card. |
-| Callout footer | `.callout-footer` | "Key takeaway" sentence at the bottom of a slide. Light-green strip with deep-green left border. |
+| Callout footer | `.callout-footer` | "Key takeaway" sentence at the bottom of a slide. Set apart by space and weight; no box or side bar. |
 | Results chain (4-col) | `.results-chain` + `.rc-col` + `.rc-{navy\|deep-green\|green\|gold}` | INPUT → OUTPUT → OUTCOME → IMPACT flow. Colors progress navy → deep-green → green → gold. |
 | Triangulation row | `.data-pills.triangulation` | 3 source badges in a row under an indicator name. |
 

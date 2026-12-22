@@ -18,7 +18,7 @@ L'analyse et la visualisation, avec le renforcement des capacités et l'appui à
 </div>
 <div>
 
-![Processus de suivi de l'utilisation des services SRMNIA-N](../../resources/diagrams_fr/steps_to_implement_rmncahn_service_chart.png)
+![Processus de suivi de l'utilisation des services SRMNIA-N](../../resources/diagrams_fr/steps_to_implement_rmncahn_service_chart.svg)
 
 </div>
 </div>

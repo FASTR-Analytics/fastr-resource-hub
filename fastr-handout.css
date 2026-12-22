@@ -332,11 +332,7 @@ td:empty {
   display: inline-block;
   font-size: 8.5pt;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--fastr-deep-green);
-  padding-left: 7pt;
-  border-left: 2.5pt solid var(--fastr-deep-green);
   margin: 0.5em 0 0.4em 0;
   line-height: 1.2;
 }
@@ -363,13 +359,11 @@ td:empty {
 
 /* ========================================
    CALLOUT FOOTER
-   Light-green callout strip with left border accent,
-   for the "key takeaway" sentence at the bottom of a section.
+   The "key takeaway" sentence at the bottom of a section:
+   set apart by space and weight, no box or bar.
    ======================================== */
 .callout-footer {
-  background: rgba(31, 154, 156, 0.10);
-  border-left: 3.5pt solid var(--fastr-deep-green);
-  padding: 8pt 10pt;
+  padding: 0;
   margin: 0.6em 0;
   font-size: 10pt;
   font-weight: 600;
@@ -391,13 +385,11 @@ td:empty {
 }
 
 /* ========================================
-   CALLOUT — blockquote as a tip box
+   Tips and notes (blockquotes): plain text set apart by space, no box or bar
    ======================================== */
 blockquote {
-  background: var(--fastr-warm-bg);
-  border-left: 3px solid var(--fastr-lime);
   margin: 1em 0;
-  padding: 10px 14px;
+  padding: 0;
   color: var(--text-dark);
   font-size: 10.5pt;
 }
@@ -568,7 +560,3 @@ section.facilitator .brand-line .rule {
   background: var(--fastr-navy);
 }
 
-section.facilitator blockquote {
-  background: #EAF0F8;
-  border-left-color: var(--fastr-navy);
-}
