@@ -15,7 +15,7 @@ paginate: true
 
 ## Tour de table
 
-Présentez-vous brièvement :
+Présentez-vous brièvement :
 
 - Votre **nom** et **rôle**
 - Votre **pays** et **organisation**

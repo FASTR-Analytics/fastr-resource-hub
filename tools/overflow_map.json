@@ -1,25 +1,19 @@
 {
-  "generatedAt": "2026-12-23T04:48:55.449Z",
+  "generatedAt": "2026-12-23T05:00:07.334Z",
   "theme": "fastr-theme.css",
   "threshold": 8,
   "en": {
     "compact": [
       "m2_1a_extract_counts_not_percentages.md",
-      "m4_2_indicator_completeness.md",
-      "m4_5_overall_dqa_score.md",
-      "m4_s5_dqa_score_summary.md",
-      "mw_6_ai_assistant_intro.md"
+      "m4_2_indicator_completeness.md"
     ],
     "split": [],
     "flag": []
   },
   "fr": {
     "compact": [
-      "m4_5_overall_dqa_score.md",
-      "m4_s2_dqa_rationale_objectives.md",
-      "mp_10_what_sets_it_apart.md",
-      "mp_6_coverage.md",
-      "mw_6_ai_assistant_intro.md"
+      "m9b_2f_explore_modules.md",
+      "mp_10_what_sets_it_apart.md"
     ],
     "split": [],
     "flag": []
@@ -27,11 +21,9 @@
   "pt": {
     "compact": [
       "m4_2_indicator_completeness.md",
-      "m9b_2f_explore_modules.md",
-      "mai_5a_ai_good_prompt_checklist.md",
+      "m9e_2b_creating_disruption_report_ai.md",
       "mp_10_what_sets_it_apart.md",
-      "mp_6_coverage.md",
-      "mw_6_ai_assistant_intro.md"
+      "mp_6_coverage.md"
     ],
     "split": [],
     "flag": []

@@ -6,7 +6,7 @@ paginate: true
 
 ## Ce que produit l'analyse
 
-Chaque fois que de nouvelles données arrivent, elles passent par les mêmes étapes : les résultats se comparent d'un trimestre à l'autre et d'un pays à l'autre.
+Chaque fois que de nouvelles données arrivent, elles passent par les mêmes étapes : les résultats se comparent d'un trimestre à l'autre et d'un pays à l'autre.
 
 ![Les étapes d'analyse FASTR](../../resources/diagrams_fr/analytical_pipeline.svg)
 

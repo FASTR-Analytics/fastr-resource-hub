@@ -21,9 +21,9 @@ paginate: true
 
 ### Ce qu'elle ne fait pas
 
-- Remplacer le DHIS2 : elle s'y connecte
-- Remplacer les enquêtes : elle comble les années entre elles
-- Décider : elle montre où regarder ; le pourquoi et l'action restent au ministère
+- Remplacer le DHIS2 : elle s'y connecte
+- Remplacer les enquêtes : elle comble les années entre elles
+- Décider : elle montre où regarder ; le pourquoi et l'action restent au ministère
 
 </div>
 </div>

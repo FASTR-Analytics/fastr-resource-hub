@@ -9,19 +9,19 @@ paginate: true
 <div class="columns">
 <div>
 
-Le module Évaluation de la qualité des données a signalé les problèmes : valeurs extrêmes, rapports manquants, incohérences internes. Le module Ajustements de la qualité des données prend le relais.
+Le module Évaluation de la qualité des données a signalé les problèmes : valeurs extrêmes, rapports manquants, incohérences internes. Le module Ajustements de la qualité des données prend le relais.
 
 Plutôt que de jeter les valeurs signalées, FASTR les remplace par des estimations tirées de l'historique de chaque formation sanitaire, comme remplacer une lecture de compteur illisible par la moyenne des mois voisins. Les analyses d'utilisation des services et de couverture partent ainsi de données plus propres.
 
 </div>
 <div>
 
-Pour la transparence, FASTR produit **quatre jeux de données parallèles** :
+Pour la transparence, FASTR produit **quatre jeux de données parallèles** :
 
-- **Non ajusté :** valeurs déclarées initiales
-- **Valeurs aberrantes ajustées :** valeurs extrêmes remplacées
-- **Complétude ajustée :** valeurs manquantes imputées
-- **Les deux ajustements :** toutes les corrections appliquées
+- **Non ajusté :** valeurs déclarées initiales
+- **Valeurs aberrantes ajustées :** valeurs extrêmes remplacées
+- **Complétude ajustée :** valeurs manquantes imputées
+- **Les deux ajustements :** toutes les corrections appliquées
 
 Les diapositives suivantes présentent chaque ajustement et sa sortie.
 

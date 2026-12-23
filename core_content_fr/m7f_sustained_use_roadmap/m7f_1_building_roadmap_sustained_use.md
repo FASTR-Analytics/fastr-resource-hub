@@ -8,13 +8,13 @@ paginate: true
 
 | Composante | Questions à se poser |
 |------------|----------------------|
-| **Fréquence** | À quel rythme actualiser et diffuser les analyses ? |
-| **Rôles** | Qui importe les données, prépare les rapports, présente ? |
-| **Réunions** | Quelles réunions existantes utiliser ? |
-| **Assurance qualité** | Qui relit les produits avant diffusion ? |
-| **Rétroaction** | Comment vérifier que les données servent aux décisions ? |
+| **Fréquence** | À quel rythme actualiser et diffuser les analyses ? |
+| **Rôles** | Qui importe les données, prépare les rapports, présente ? |
+| **Réunions** | Quelles réunions existantes utiliser ? |
+| **Assurance qualité** | Qui relit les produits avant diffusion ? |
+| **Rétroaction** | Comment vérifier que les données servent aux décisions ? |
 
-**Objectif :** FASTR fait partie du suivi-évaluation de routine.
+**Objectif :** FASTR fait partie du suivi-évaluation de routine.
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

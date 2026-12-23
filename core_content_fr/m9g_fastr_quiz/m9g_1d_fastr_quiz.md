@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## 3. Quels sont les 4 piliers techniques de FASTR ?
+## 3. Quels sont les 4 piliers techniques de FASTR ?
 
 **A.** Évaluations des formations sanitaires, Suivi des agents de santé communautaires, Suivi de la chaîne d'approvisionnement, Systèmes de gestion financière
 

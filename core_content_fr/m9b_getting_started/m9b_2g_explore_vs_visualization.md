@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Explorer ou une visualisation ?
+## Explorer ou une visualisation ?
 
 <div class="columns">
 <div>
@@ -13,7 +13,7 @@ paginate: true
 
 - Pour **regarder**
 - Toutes les métriques, toutes les vues, d'un coup
-- Des filtres seulement : pas de titre, pas de couleurs, pas de mise en page
+- Des filtres seulement : pas de titre, pas de couleurs, pas de mise en page
 - Rien n'est enregistré, c'est pareil pour tout le monde
 - Ne peut pas aller dans une présentation ni un rapport
 
@@ -31,7 +31,7 @@ paginate: true
 </div>
 </div>
 
-**La règle :** quand une vue d'Explorer répond à votre question, construisez-la comme visualisation. C'est le module suivant.
+**La règle :** quand une vue d'Explorer répond à votre question, construisez-la comme visualisation. C'est le module suivant.
 
 <!--
 PRESENTER NOTES:

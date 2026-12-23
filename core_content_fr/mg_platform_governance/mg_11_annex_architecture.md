@@ -4,12 +4,12 @@ theme: fastr
 paginate: true
 ---
 
-## Annexe technique : architecture
+## Annexe technique : architecture
 
-- **Application web** en TypeScript (SolidJS) ; rien à installer
+- **Application web** en TypeScript (SolidJS) ; rien à installer
 - **Serveur** en TypeScript sur Deno (Hono), avec une base **PostgreSQL** et un cache Valkey, chacun dans son conteneur, pour chaque pays
 - **Analyses** en R, exécutées dans des conteneurs Docker éphémères lancés par le serveur
-- Hébergement chez DigitalOcean ; trafic par nginx, avec un certificat par pays
+- Hébergement chez DigitalOcean ; trafic par nginx, avec un certificat par pays
 
 <!--
 NOTES DU PRÉSENTATEUR :

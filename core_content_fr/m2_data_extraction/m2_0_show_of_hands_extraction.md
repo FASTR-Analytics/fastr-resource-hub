@@ -8,6 +8,6 @@ paginate: true
 
 ![w:120](../../resources/icons/raise-hand.svg)
 
-Extrayez-vous régulièrement des données du DHIS2 ?
+Extrayez-vous régulièrement des données du DHIS2 ?
 
-Si oui, quelles en sont les principales raisons ?
+Si oui, quelles en sont les principales raisons ?

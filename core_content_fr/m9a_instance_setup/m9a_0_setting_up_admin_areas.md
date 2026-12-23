@@ -4,9 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## Activité : Configuration des zones administratives
+## Activité : Configuration des zones administratives
 
-**Dans cette session pratique, nous allons configurer :**
+**Dans cette session pratique, nous allons configurer :**
 
 - Les zones administratives (régions, districts)
 - La structure des formations sanitaires

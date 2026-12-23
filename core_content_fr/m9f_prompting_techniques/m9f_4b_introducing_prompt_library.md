@@ -8,7 +8,7 @@ paginate: true
 
 | Catégorie | Objectif |
 |-----------|----------|
-| **Pour commencer** | Quelles données sont disponibles ? |
+| **Pour commencer** | Quelles données sont disponibles ? |
 | **Qualité des données** | Complétude, valeurs aberrantes, validité |
 | **Analyse** | Tendances, comparaison des régions, priorités |
 | **Analyse approfondie des indicateurs** | Cibler des domaines programmatiques |

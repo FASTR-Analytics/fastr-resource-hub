@@ -5,7 +5,7 @@ paginate: true
 ---
 
 <!-- _class: output -->
-## Détection des perturbations (bayésienne) : quoi regarder
+## Détection des perturbations (bayésienne) : quoi regarder
 
 <div class="output-layout">
 <div class="output-viz">
@@ -15,11 +15,11 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** observé (plein) vs attendu (pointillé) avec une bande grise à 95 %, pour les formations sanitaires qui ont rapporté chaque mois.
+**Ce que vous voyez :** observé (plein) vs attendu (pointillé) avec une bande grise à 95 %, pour les formations sanitaires qui ont rapporté chaque mois.
 
-**Ce que cela montre :** rouge sous la bande, c'est un déficit parmi les formations sanitaires qui rapportent, pas des rapports manquants. Vert au-dessus, c'est un excédent.
+**Ce que cela montre :** rouge sous la bande, c'est un déficit parmi les formations sanitaires qui rapportent, pas des rapports manquants. Vert au-dessus, c'est un excédent.
 
-**Interprétation :** plusieurs mois rouges d'affilée sont le motif sur lequel agir. Regardez d'abord l'écart de rapportage, puis demandez au programme ce qui s'est passé.
+**Interprétation :** plusieurs mois rouges d'affilée sont le motif sur lequel agir. Regardez d'abord l'écart de rapportage, puis demandez au programme ce qui s'est passé.
 
 </div>
 </div>

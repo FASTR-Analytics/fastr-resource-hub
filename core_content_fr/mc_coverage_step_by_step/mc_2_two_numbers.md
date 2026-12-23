@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Deux chiffres : un qu'on a, un qu'il faut estimer
+## Deux chiffres : un qu'on a, un qu'il faut estimer
 
 ![](../../resources/diagrams_fr/cov_22_deux_chiffres.svg)
 

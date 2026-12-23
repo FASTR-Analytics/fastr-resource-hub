@@ -6,9 +6,9 @@ paginate: true
 
 ## Passer des données aux messages clés
 
-Une analyse FASTR produit des dizaines de **résultats** : scores de qualité des données, taux de valeurs aberrantes par district, estimations de couverture, signaux de perturbation. Aucun n'est encore un message.
+Une analyse FASTR produit des dizaines de **résultats** : scores de qualité des données, taux de valeurs aberrantes par district, estimations de couverture, signaux de perturbation. Aucun n'est encore un message.
 
-Un **message clé** est ce qu'on doit décider, faire ou retenir après les avoir vus : le « et alors ? » en une ou deux phrases.
+Un **message clé** est ce qu'on doit décider, faire ou retenir après les avoir vus : le « et alors ? » en une ou deux phrases.
 
 | | Résultat | Message clé |
 |---|---|---|

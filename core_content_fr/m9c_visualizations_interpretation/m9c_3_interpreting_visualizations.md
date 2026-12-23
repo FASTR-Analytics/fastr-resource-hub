@@ -9,7 +9,7 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Activité : Lire une visualisation FASTR
+## Activité : Lire une visualisation FASTR
 
 **Ce que vous apprendrez**
 Un cadre en 6 étapes pour lire n'importe quel graphique FASTR. Les étapes couvrent l'indicateur affiché, la géographie et la période, ce qui est comparé, les valeurs réelles, ce qui ressort, et ce que cela signifie pour la prestation de services.

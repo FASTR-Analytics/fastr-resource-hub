@@ -10,7 +10,7 @@ paginate: true
 
 Chacun suit les règles que vous venez d'apprendre — demande claire, ancrée dans les données de votre pays, format précis — donc vous pouvez copier un prompt et ajuster l'indicateur ou la région pour votre contexte.
 
-**Comment l'ouvrir :** dans la plateforme FASTR, cliquez sur le menu à trois points dans le panneau Assistant IA → **Bibliothèque de prompts** → parcourez les catégories → choisissez-en un → modifiez avant d'envoyer si vous voulez.
+**Comment l'ouvrir :** dans la plateforme FASTR, cliquez sur le menu à trois points dans le panneau Assistant IA → **Bibliothèque de prompts** → parcourez les catégories → choisissez-en un → modifiez avant d'envoyer si vous voulez.
 
 <!--
 PRESENTER NOTES:

@@ -169,8 +169,9 @@ class Svg:
         t = f"<title>{escape(self.title)}</title>" if self.title else ""
         return (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" '
+            # No background: the slide shows through (a white panel reads as a
+            # box on the cream deck background).
             f'width="{self.w}" height="{self.h}" font-family="{FONT}">{t}'
-            f'<rect width="{self.w}" height="{self.h}" fill="{WHITE}"/>'
             + "".join(self.parts) + "</svg>\n")
 
 

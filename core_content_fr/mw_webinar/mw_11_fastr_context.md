@@ -4,9 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## Pourquoi FASTR ?
+## Pourquoi FASTR ?
 
-De nombreux pays font face à des défis communs avec les données de santé :
+De nombreux pays font face à des défis communs avec les données de santé :
 
 - **Données collectées mais sous-utilisées** — Les données de routine restent dans DHIS2 sans orienter les décisions
 - **Cycles analytiques lents** — Les revues annuelles ratent les opportunités d'action rapide

@@ -9,7 +9,7 @@ paginate: true
 - Une copie de la base de chaque pays est prise **toutes les 30 minutes** et conservée 3 jours
 - Des **copies complètes du stockage** sont conservées chaque jour, chaque semaine et chaque mois
 - Une instance pays entière peut être **reconstruite à partir d'une copie**, même dans le pire des cas
-- Les sauvegardes sont faites et conservées **en dehors de l'application** : un problème dans l'application ne peut pas les atteindre
+- Les sauvegardes sont faites et conservées **en dehors de l'application** : un problème dans l'application ne peut pas les atteindre
 
 <!--
 NOTES DU PRÉSENTATEUR :

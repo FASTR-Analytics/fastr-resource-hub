@@ -8,12 +8,12 @@ paginate: true
 
 | Élément | Rôle | Exemple |
 |---|---|---|
-| **Code de l'indicateur** | Valeur par formation sanitaire : oui/non ou nombre | `inf_07d == 1` (véhicule en marche, avec carburant et chauffeur) |
+| **Code de l'indicateur** | Valeur par formation sanitaire : oui/non ou nombre | `inf_07d == 1` (véhicule en marche, avec carburant et chauffeur) |
 | **Code filtre** | Choisit les formations comptées | `inf_07 == 1` (a un véhicule) |
 | **Type** | **Booléen** (oui/non) ou **Numérique** | Booléen |
-| **Agrégation** | Moyenne ou somme | Moyenne : % de formations |
+| **Agrégation** | Moyenne ou somme | Moyenne : % de formations |
 
-Le code s'écrit pour chaque vague, car une question peut changer. Point de départ : un jeu d'indicateurs standard.
+Le code s'écrit pour chaque vague, car une question peut changer. Point de départ : un jeu d'indicateurs standard.
 
 <!--
 PRESENTER NOTES:

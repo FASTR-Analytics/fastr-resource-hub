@@ -9,7 +9,7 @@
 
 L'estimation de la couverture mesure la couverture des services de santé en combinant les volumes de services ajustés issus du système national d'information sanitaire (SNIS), les projections démographiques des Perspectives de la population mondiale des Nations unies (UN WPP) et les données d'enquêtes auprès des ménages. Les données d'enquête proviennent aujourd'hui surtout des Enquêtes démographiques et de santé (EDS) et des enquêtes par grappes à indicateurs multiples (MICS), et d'autres enquêtes représentatives au niveau national peuvent être ajoutées dès qu'elles sont disponibles. Le résultat est la part de la population cible qui a reçu un service de santé donné, une mesure standardisée de la portée des services pour le suivi, la comparaison et les analyses ultérieures.
 
-Le travail est réparti entre deux modules qui s'exécutent toujours l'un après l'autre :
+Le travail est réparti entre deux modules qui s'exécutent toujours l'un après l'autre :
 
 - **Dénominateurs de couverture** (partie 1) construit les populations cibles (dénominateurs) de plusieurs façons, calcule la couverture avec chacune d'elles et retient une seule chaîne de dénominateurs pour toute l'analyse en comparant les chaînes avec UN WPP.
 
@@ -21,27 +21,27 @@ Ensemble, les deux modules transforment les volumes de services administratifs e
 
 La couverture des services de santé est un indicateur central pour évaluer la performance et l'équité du système de santé. Le module Ajustements de la qualité des données produit des volumes de services ajustés, mais ces chiffres seuls ne disent pas dans quelle mesure les services atteignent les personnes auxquelles ils sont destinés. Les estimations de couverture replacent la prestation de services dans son contexte en rapportant les volumes de services aux besoins de la population.
 
-Les modules répondent à quatre difficultés :
+Les modules répondent à quatre difficultés :
 
-- **Sources de données multiples** : les données du SNIS sont combinées avec les données d'enquête et les projections démographiques des Nations unies
+- **Sources de données multiples** : les données du SNIS sont combinées avec les données d'enquête et les projections démographiques des Nations unies
 
-- **Incertitude sur les dénominateurs** : les différentes façons d'estimer les populations cibles donnent des résultats différents, c'est pourquoi plusieurs sont construites et comparées
+- **Incertitude sur les dénominateurs** : les différentes façons d'estimer les populations cibles donnent des résultats différents, c'est pourquoi plusieurs sont construites et comparées
 
-- **Écarts dans le temps** : les enquêtes ont lieu tous les trois à cinq ans ; les modules projettent des estimations pour les années intermédiaires à l'aide des tendances du SNIS
+- **Écarts dans le temps** : les enquêtes ont lieu tous les trois à cinq ans ; les modules projettent des estimations pour les années intermédiaires à l'aide des tendances du SNIS
 
-- **Analyse infranationale** : la couverture peut être suivie aux niveaux national, régional et du district
+- **Analyse infranationale** : la couverture peut être suivie aux niveaux national, régional et du district
 
 ### Points clés
 
 | Composante | Détails |
 |-----------|---------|
 | **Entrées** | Volumes de services du SNIS ajustés (national et infranational) issus du module Ajustements de la qualité des données<br>Données de couverture des enquêtes (EDS, MICS et autres enquêtes) et données démographiques UN WPP, importées par la plateforme sous forme de copies épinglées |
-| **Sorties** | **Dénominateurs de couverture** : populations cibles pour chaque option de dénominateur, couverture avec chaque option, et dénominateur que la chaîne retenue attribue à chaque indicateur<br>**Estimations de couverture** : couverture finale par indicateur et par année, avec côte à côte les valeurs basées sur le SNIS, les valeurs d'enquête et les valeurs d'enquête projetées |
+| **Sorties** | **Dénominateurs de couverture** : populations cibles pour chaque option de dénominateur, couverture avec chaque option, et dénominateur que la chaîne retenue attribue à chaque indicateur<br>**Estimations de couverture** : couverture finale par indicateur et par année, avec côte à côte les valeurs basées sur le SNIS, les valeurs d'enquête et les valeurs d'enquête projetées |
 | **Objectif** | Estimer la couverture des services de santé en rapportant les volumes de services aux populations cibles, ancrée sur les valeurs d'enquête et vérifiée par rapport aux projections démographiques des Nations unies |
 
-> **Rappel : les données d'entrée du SNIS doivent être des effectifs, pas des pourcentages de couverture**
+> **Rappel : les données d'entrée du SNIS doivent être des effectifs, pas des pourcentages de couverture**
 >
-> L'estimation de la couverture consiste à diviser le nombre de services fournis (l'**effectif** qui passe par les modules de qualité des données) par un dénominateur de population cible que la plateforme construit elle-même. Si votre extraction initiale du SNIS contenait des taux de couverture précalculés au lieu d'effectifs de services, ce module n'a rien à calculer : l'effectif est le numérateur, et la plateforme fournit le dénominateur. Voir [Extraction des données](02_data_extraction.md) pour savoir quoi extraire de votre SNIS.
+> L'estimation de la couverture consiste à diviser le nombre de services fournis (l'**effectif** qui passe par les modules de qualité des données) par un dénominateur de population cible que la plateforme construit elle-même. Si votre extraction initiale du SNIS contenait des taux de couverture précalculés au lieu d'effectifs de services, ce module n'a rien à calculer : l'effectif est le numérateur, et la plateforme fournit le dénominateur. Voir [Extraction des données](02_data_extraction.md) pour savoir quoi extraire de votre SNIS.
 
 ---
 
@@ -49,48 +49,48 @@ Les modules répondent à quatre difficultés :
 
 ### Vue d'ensemble des étapes d'analyse
 
-#### Partie 1 : Dénominateurs de couverture
+#### Partie 1 : Dénominateurs de couverture
 
-**Étape 1 : Charger et préparer les sources de données**
+**Étape 1 : Charger et préparer les sources de données**
 Le module charge les volumes ajustés du SNIS, les données d'enquête et les données UN WPP du pays. Les volumes du SNIS sont additionnés des mois aux années, et le nombre de mois rapportés est conservé. Pour chaque année, la valeur d'enquête utilisée pour construire les dénominateurs provient des enquêtes réalisées cette année-là (EDS d'abord, puis les autres enquêtes, puis MICS) et est reportée jusqu'à l'enquête suivante.
 
-**Étape 2 : Calculer plusieurs options de dénominateur**
-Chaque service du SNIS servant de point d'entrée donne sa propre estimation de la population cible. Le volume de services est divisé par la couverture d'enquête de ce service. Par exemple, si 10 000 femmes ont reçu la CPN1 et que l'enquête indique une couverture CPN1 de 80%, le nombre estimé de grossesses est 10 000 ÷ 0,80 = 12 500. À partir de ce point de départ, les taux démographiques (pertes de grossesse, jumeaux, mortinaissances, mortalité néonatale et post-néonatale) donnent les autres populations cibles : accouchements, naissances, naissances vivantes, nourrissons éligibles au DTC et enfants éligibles aux vaccins contre la rougeole. Au niveau national, un autre ensemble de dénominateurs est construit à partir des projections démographiques UN WPP.
+**Étape 2 : Calculer plusieurs options de dénominateur**
+Chaque service du SNIS servant de point d'entrée donne sa propre estimation de la population cible. Le volume de services est divisé par la couverture d'enquête de ce service. Par exemple, si 10 000 femmes ont reçu la CPN1 et que l'enquête indique une couverture CPN1 de 80%, le nombre estimé de grossesses est 10 000 ÷ 0,80 = 12 500. À partir de ce point de départ, les taux démographiques (pertes de grossesse, jumeaux, mortinaissances, mortalité néonatale et post-néonatale) donnent les autres populations cibles : accouchements, naissances, naissances vivantes, nourrissons éligibles au DTC et enfants éligibles aux vaccins contre la rougeole. Au niveau national, un autre ensemble de dénominateurs est construit à partir des projections démographiques UN WPP.
 
-**Étape 3 : Calculer la couverture pour chaque dénominateur**
+**Étape 3 : Calculer la couverture pour chaque dénominateur**
 La couverture est le volume de services divisé par chaque option de dénominateur, de sorte que chaque indicateur reçoit plusieurs estimations de couverture, une par dénominateur.
 
-**Étape 4 : Retenir une chaîne de dénominateurs**
-Au niveau national, le module compare chaque chaîne basée sur le SNIS (CPN1, accouchement, Penta1) avec UN WPP pour les mêmes populations cibles (grossesses, naissances vivantes, nourrissons éligibles au DTC). Pour chaque chaîne, il calcule la médiane des rapports entre les valeurs de la chaîne et les valeurs UN WPP, et retient la chaîne dont le rapport médian est le plus proche de 1.0. La comparaison utilise toutes les années où existent à la fois la valeur de la chaîne et la valeur UN WPP, pour les trois populations cibles ; elle ne se limite donc pas aux années d'enquête. La chaîne BCG n'existe qu'au niveau national et est exclue de ce choix automatique ; elle ne peut être retenue que manuellement. UN WPP sert d'étalon pour la comparaison et n'est jamais lui-même retenu comme dénominateur. Les enquêtes ne servent pas à choisir la chaîne.
+**Étape 4 : Retenir une chaîne de dénominateurs**
+Au niveau national, le module compare chaque chaîne basée sur le SNIS (CPN1, accouchement, Penta1) avec UN WPP pour les mêmes populations cibles (grossesses, naissances vivantes, nourrissons éligibles au DTC). Pour chaque chaîne, il calcule la médiane des rapports entre les valeurs de la chaîne et les valeurs UN WPP, et retient la chaîne dont le rapport médian est le plus proche de 1.0. La comparaison utilise toutes les années où existent à la fois la valeur de la chaîne et la valeur UN WPP, pour les trois populations cibles ; elle ne se limite donc pas aux années d'enquête. La chaîne BCG n'existe qu'au niveau national et est exclue de ce choix automatique ; elle ne peut être retenue que manuellement. UN WPP sert d'étalon pour la comparaison et n'est jamais lui-même retenu comme dénominateur. Les enquêtes ne servent pas à choisir la chaîne.
 
-**Étape 5 : Appliquer la chaîne à chaque indicateur et à chaque zone géographique**
+**Étape 5 : Appliquer la chaîne à chaque indicateur et à chaque zone géographique**
 La chaîne retenue est utilisée pour tous les indicateurs et pour la zone administrative 2 et la zone administrative 3 ainsi que pour le niveau national, de sorte qu'une même source cohérente alimente toutes les zones géographiques. Si aucune valeur UN WPP ne recoupe une chaîne, le module utilise la chaîne accouchement et écrit un avertissement dans le journal d'exécution.
 
-**Étape 6 : Enregistrer les sorties**
+**Étape 6 : Enregistrer les sorties**
 Le module enregistre les populations cibles pour chaque option de dénominateur, la couverture pour chaque option ainsi que la couverture de la chaîne retenue (marquée `best`) et les valeurs d'enquête, et un tableau du dénominateur que la chaîne attribue à chaque indicateur à chaque niveau.
 
-#### Partie 2 : Estimations de couverture
+#### Partie 2 : Estimations de couverture
 
-**Étape 1 : Choisir le dénominateur**
+**Étape 1 : Choisir le dénominateur**
 Le module a un seul paramètre, **Dénominateur à utiliser pour tous les calculs de couverture**. La valeur par défaut, `auto`, conserve la chaîne retenue par le module Dénominateurs de couverture. Les autres options (`anc1`, `delivery`, `bcg`, `penta1`) imposent cette chaîne pour chaque indicateur et chaque niveau géographique.
 
-**Étape 2 : Conserver la chaîne retenue**
+**Étape 2 : Conserver la chaîne retenue**
 Le module conserve les lignes de couverture de la chaîne retenue et met de côté les valeurs d'enquête. On obtient ainsi une valeur de couverture basée sur le SNIS par indicateur, par année et par zone.
 
-**Étape 3 : Trouver l'ancrage d'enquête**
+**Étape 3 : Trouver l'ancrage d'enquête**
 Pour chaque zone et chaque indicateur, la valeur d'enquête la plus récente sert d'ancrage à la projection.
 
-**Étape 4 : Projeter la couverture d'enquête vers l'avant**
-Pour chaque année postérieure à la dernière enquête, la projection est la dernière valeur d'enquête plus la variation de la couverture basée sur le SNIS depuis l'année de l'enquête : dernière valeur d'enquête + (couverture SNIS cette année − couverture SNIS l'année de l'enquête). On conserve ainsi le niveau fixé par l'enquête tout en suivant la tendance observée dans les données du SNIS.
+**Étape 4 : Projeter la couverture d'enquête vers l'avant**
+Pour chaque année postérieure à la dernière enquête, la projection est la dernière valeur d'enquête plus la variation de la couverture basée sur le SNIS depuis l'année de l'enquête : dernière valeur d'enquête + (couverture SNIS cette année − couverture SNIS l'année de l'enquête). On conserve ainsi le niveau fixé par l'enquête tout en suivant la tendance observée dans les données du SNIS.
 
-**Étape 5 : Combiner et enregistrer**
-Chaque ligne de sortie contient trois valeurs côte à côte : la couverture basée sur le SNIS, la valeur d'enquête lorsqu'une enquête a eu lieu cette année-là, et la valeur d'enquête projetée. Un fichier est enregistré par niveau géographique.
+**Étape 5 : Combiner et enregistrer**
+Chaque ligne de sortie contient trois valeurs côte à côte : la couverture basée sur le SNIS, la valeur d'enquête lorsqu'une enquête a eu lieu cette année-là, et la valeur d'enquête projetée. Un fichier est enregistré par niveau géographique.
 
 ### Points de décision clés
 
 **1. Choix de la chaîne de dénominateurs**
 
-Le module Dénominateurs de couverture retient une chaîne en comparant les chaînes basées sur le SNIS avec UN WPP au niveau national, et cette chaîne est utilisée pour chaque indicateur et chaque niveau géographique. Dans le module Estimations de couverture, le paramètre **Dénominateur à utiliser pour tous les calculs de couverture** conserve ce choix (`auto`) ou impose une autre chaîne (`anc1`, `delivery`, `bcg` ou `penta1`). Ce choix détermine si tous les chiffres de couverture reposent, par exemple, sur les visites CPN1 ou sur les doses de Penta1. Lorsque le paramètre est `auto`, la colonne `denominator` de la sortie indique `best` et ne nomme pas la chaîne ; la chaîne utilisée figure dans la sortie du module Dénominateurs de couverture qui donne le dénominateur par indicateur, ainsi que dans son journal d'exécution.
+Le module Dénominateurs de couverture retient une chaîne en comparant les chaînes basées sur le SNIS avec UN WPP au niveau national, et cette chaîne est utilisée pour chaque indicateur et chaque niveau géographique. Dans le module Estimations de couverture, le paramètre **Dénominateur à utiliser pour tous les calculs de couverture** conserve ce choix (`auto`) ou impose une autre chaîne (`anc1`, `delivery`, `bcg` ou `penta1`). Ce choix détermine si tous les chiffres de couverture reposent, par exemple, sur les visites CPN1 ou sur les doses de Penta1. Lorsque le paramètre est `auto`, la colonne `denominator` de la sortie indique `best` et ne nomme pas la chaîne ; la chaîne utilisée figure dans la sortie du module Dénominateurs de couverture qui donne le dénominateur par indicateur, ainsi que dans son journal d'exécution.
 
 **2. Écarts entre les enquêtes**
 
@@ -98,7 +98,7 @@ Les enquêtes auprès des ménages sont réalisées à intervalles irréguliers,
 
 **3. Données nationales et infranationales**
 
-La couverture infranationale nécessite à la fois des volumes du SNIS infranationaux et des valeurs d'enquête infranationales :
+La couverture infranationale nécessite à la fois des volumes du SNIS infranationaux et des valeurs d'enquête infranationales :
 
 - Si les données d'enquête ne contiennent aucune valeur infranationale pour le pays, l'analyse se limite au niveau national. Les fichiers de sortie infranationaux sont tout de même écrits, mais vides.
 
@@ -106,7 +106,7 @@ La couverture infranationale nécessite à la fois des volumes du SNIS infranati
 
 - Si la chaîne BCG est imposée, il n'y a pas de résultats infranationaux, car la chaîne BCG n'est calculée qu'au niveau national.
 
-Deux substitutions d'enquête s'appliquent à tous les niveaux : lorsque l'accouchement assisté par du personnel qualifié (SBA) n'a pas de valeur d'enquête, la valeur de l'accouchement est utilisée, et lorsque les soins postnatals de la mère (`pnc1_mother`) n'en ont pas, la valeur `pnc1` est utilisée.
+Deux substitutions d'enquête s'appliquent à tous les niveaux : lorsque l'accouchement assisté par du personnel qualifié (SBA) n'a pas de valeur d'enquête, la valeur de l'accouchement est utilisée, et lorsque les soins postnatals de la mère (`pnc1_mother`) n'en ont pas, la valeur `pnc1` est utilisée.
 
 **4. Ajustements démographiques**
 
@@ -120,11 +120,11 @@ Les modules combinent les volumes annuels de services du SNIS par zone, les vale
 
 **Construction des dénominateurs**
 
-À partir de la relation entre les volumes de services du SNIS et la couverture des enquêtes, le module déduit des dénominateurs implicites du SNIS : la taille de population cohérente avec les services fournis et la couverture constatée par l'enquête. Les taux démographiques transforment ensuite chacun d'eux en population cible de chacun des autres indicateurs.
+À partir de la relation entre les volumes de services du SNIS et la couverture des enquêtes, le module déduit des dénominateurs implicites du SNIS : la taille de population cohérente avec les services fournis et la couverture constatée par l'enquête. Les taux démographiques transforment ensuite chacun d'eux en population cible de chacun des autres indicateurs.
 
 **Calcul de la couverture**
 
-La couverture est calculée avec chaque option de dénominateur. La chaîne utilisée dans les estimations finales est retenue selon sa proximité avec UN WPP au niveau national. L'écart entre chaque valeur de couverture et la valeur d'enquête est aussi calculé, uniquement pour examen ; il ne joue aucun rôle dans le choix.
+La couverture est calculée avec chaque option de dénominateur. La chaîne utilisée dans les estimations finales est retenue selon sa proximité avec UN WPP au niveau national. L'écart entre chaque valeur de couverture et la valeur d'enquête est aussi calculé, uniquement pour examen ; il ne joue aucun rôle dans le choix.
 
 **Projection dans le temps**
 
@@ -134,7 +134,7 @@ Pour les années postérieures à l'enquête la plus récente, la couverture est
 
 ### Sorties de l'analyse et visualisation
 
-Les estimations de couverture sont présentées à trois niveaux géographiques :
+Les estimations de couverture sont présentées à trois niveaux géographiques :
 
 **1. Couverture calculée à partir des données HMIS (national)**
 
@@ -156,11 +156,11 @@ Couverture à un niveau infranational plus fin (**admin_area_3**), pour un suivi
 
 **Guide d'interprétation**
 
-Les graphiques de couverture présentent jusqu'à trois séries :
+Les graphiques de couverture présentent jusqu'à trois séries :
 
-- **Estimation basée sur des enquêtes (si disponible)** : la valeur de l'EDS, de la MICS ou d'une autre enquête, affichée les années d'enquête
-- **Estimation d'enquête projetée (en l'absence de données d'enquête)** : la dernière valeur d'enquête reportée selon les tendances du SNIS
-- **Couverture calculée à partir des données HMIS** : volume de services divisé par le dénominateur retenu
+- **Estimation basée sur des enquêtes (si disponible)** : la valeur de l'EDS, de la MICS ou d'une autre enquête, affichée les années d'enquête
+- **Estimation d'enquête projetée (en l'absence de données d'enquête)** : la dernière valeur d'enquête reportée selon les tendances du SNIS
+- **Couverture calculée à partir des données HMIS** : volume de services divisé par le dénominateur retenu
 
 La couverture est exprimée en pourcentage. Des valeurs supérieures à 100% signalent un dénominateur trop petit ou une surdéclaration.
 
@@ -194,30 +194,30 @@ Cette section décrit comment les deux modules calculent leurs résultats, à l'
     |---|---|---|---|
     | Dénominateur à utiliser pour tous les calculs de couverture | `DENOMINATOR_CHAIN` | `auto` | `auto`, `anc1`, `delivery`, `bcg`, `penta1` |
 
-    `auto` utilise la chaîne retenue par Dénominateurs de couverture. Toute autre valeur impose cette chaîne pour chaque indicateur et chaque niveau ; `bcg` ne donne que des résultats nationaux. Les niveaux géographiques proviennent de l'exécution de Dénominateurs de couverture : Estimations de couverture traite chaque niveau pour lequel cette exécution a produit des résultats.
+    `auto` utilise la chaîne retenue par Dénominateurs de couverture. Toute autre valeur impose cette chaîne pour chaque indicateur et chaque niveau ; `bcg` ne donne que des résultats nationaux. Les niveaux géographiques proviennent de l'exécution de Dénominateurs de couverture : Estimations de couverture traite chaque niveau pour lequel cette exécution a produit des résultats.
 
 ### Données d'entrée
 
 ??? "Fichiers d'entrée et règles sur les sources d'enquête"
 
-    **Les volumes du SNIS** proviennent d'Ajustements de la qualité des données : `M2_adjusted_data_national.csv` et `M2_adjusted_data_admin_area.csv`. Les effectifs mensuels sont additionnés par année, et le nombre de mois rapportés par année (`nummonth`) est conservé.
+    **Les volumes du SNIS** proviennent d'Ajustements de la qualité des données : `M2_adjusted_data_national.csv` et `M2_adjusted_data_admin_area.csv`. Les effectifs mensuels sont additionnés par année, et le nombre de mois rapportés par année (`nummonth`) est conservé.
 
-    **Les données d'enquête** (`survey_data_unified.csv`) et **les données UN WPP** (`population_estimates_only.csv`) sont des fichiers épinglés avec le module. La plateforme les récupère et les vérifie lorsque le module est installé ou mis à jour, puis les copie dans l'exécution ; rien n'est téléchargé pendant l'exécution du module. Les deux sont filtrés sur le code ISO3 du pays. Les valeurs d'enquête sont des proportions comprises entre 0 et 1. Les années d'enquête de 2000 à l'année en cours sont utilisées.
+    **Les données d'enquête** (`survey_data_unified.csv`) et **les données UN WPP** (`population_estimates_only.csv`) sont des fichiers épinglés avec le module. La plateforme les récupère et les vérifie lorsque le module est installé ou mis à jour, puis les copie dans l'exécution ; rien n'est téléchargé pendant l'exécution du module. Les deux sont filtrés sur le code ISO3 du pays. Les valeurs d'enquête sont des proportions comprises entre 0 et 1. Les années d'enquête de 2000 à l'année en cours sont utilisées.
 
-    **Quelle valeur d'enquête est utilisée.** Deux règles s'appliquent :
+    **Quelle valeur d'enquête est utilisée.** Deux règles s'appliquent :
 
     - Pour les dénominateurs, seules comptent les enquêtes effectivement réalisées une année donnée, dans l'ordre EDS, puis autres enquêtes, puis MICS. Les estimations modélisées (WUENIC, UN IGME, UN WPP ou lignes marquées comme modélisées) sont exclues. La valeur retenue est reportée jusqu'à l'année d'enquête suivante.
     - Pour les points d'enquête affichés à côté des estimations de couverture, l'ordre est EDS, puis MICS, puis autres enquêtes, et les estimations modélisées ne sont utilisées qu'une année sans enquête réelle.
 
-    Les taux de mortalité issus des données d'enquête (néonatale et infantile) suivent une seule source pour toute la série : l'EDS si le pays en a, sinon la source disponible suivante, généralement UN IGME. Ils ne servent qu'aux dénominateurs rougeole UN WPP (voir ci-dessous). La mortalité post-néonatale est la mortalité infantile moins la mortalité néonatale.
+    Les taux de mortalité issus des données d'enquête (néonatale et infantile) suivent une seule source pour toute la série : l'EDS si le pays en a, sinon la source disponible suivante, généralement UN IGME. Ils ne servent qu'aux dénominateurs rougeole UN WPP (voir ci-dessous). La mortalité post-néonatale est la mortalité infantile moins la mortalité néonatale.
 
-    **Variables UN WPP** utilisées : taux brut de natalité (`crudebr_unwpp`), population totale (`poptot_unwpp`) et population de moins d'un an (`totu1pop_unwpp`).
+    **Variables UN WPP** utilisées : taux brut de natalité (`crudebr_unwpp`), population totale (`poptot_unwpp`) et population de moins d'un an (`totu1pop_unwpp`).
 
 ### Calcul des dénominateurs
 
 #### La cascade démographique
 
-Les dénominateurs suivent la séquence biologique qui va de la grossesse à la population cible de chaque service. Avec les taux par défaut, 10 000 grossesses donnent :
+Les dénominateurs suivent la séquence biologique qui va de la grossesse à la population cible de chaque service. Avec les taux par défaut, 10 000 grossesses donnent :
 
 ```
 Grossesses :                                          10,000
@@ -228,11 +228,11 @@ Grossesses :                                          10,000
 → Éligibles à la rougeole 1 (post-néonatale 2%) :      9,290 × (1 − 0.02)         =  9,105
 ```
 
-L'étape des jumeaux augmente le nombre : un accouchement de jumeaux donne deux naissances. Les chaînes qui commencent plus bas dans la cascade (accouchement, BCG, Penta1) parcourent les mêmes étapes en sens inverse pour remonter aux populations antérieures.
+L'étape des jumeaux augmente le nombre : un accouchement de jumeaux donne deux naissances. Les chaînes qui commencent plus bas dans la cascade (accouchement, BCG, Penta1) parcourent les mêmes étapes en sens inverse pour remonter aux populations antérieures.
 
 #### Chaînes construites à partir des services du SNIS
 
-Chaque chaîne part d'un effectif du SNIS divisé par la couverture d'enquête du même service, la couverture étant une proportion comprise entre 0 et 1 :
+Chaque chaîne part d'un effectif du SNIS divisé par la couverture d'enquête du même service, la couverture étant une proportion comprise entre 0 et 1 :
 
 $$
 d_{\text{entry}} = \frac{\text{effectif}_{\text{service}}}{\text{couverture d'enquête}_{\text{service}}}
@@ -253,9 +253,9 @@ Chaque chaîne qui a une valeur de naissances vivantes reçoit aussi des dénomi
 
 ??? "Formules des chaînes basées sur le SNIS"
 
-    Avec PL = taux de perte de grossesse, TW = taux de jumeaux, SB = taux de mortinatalité, NMR = taux de mortalité néonatale et PNMR = taux de mortalité post-néonatale (les paramètres du module) :
+    Avec PL = taux de perte de grossesse, TW = taux de jumeaux, SB = taux de mortinatalité, NMR = taux de mortalité néonatale et PNMR = taux de mortalité post-néonatale (les paramètres du module) :
 
-    **En descendant la cascade** (utilisé par la chaîne CPN1) :
+    **En descendant la cascade** (utilisé par la chaîne CPN1) :
 
     $$
     \text{delivery} = \text{pregnancy} \times (1 - PL)
@@ -269,7 +269,7 @@ Chaque chaîne qui a une valeur de naissances vivantes reçoit aussi des dénomi
     \text{livebirth} = \text{birth} \times (1 - SB)
     $$
 
-    **En remontant la cascade** (utilisé par les chaînes accouchement, SBA, BCG et Penta1) :
+    **En remontant la cascade** (utilisé par les chaînes accouchement, SBA, BCG et Penta1) :
 
     $$
     \text{birth} = \frac{\text{livebirth}}{1 - SB}
@@ -279,7 +279,7 @@ Chaque chaîne qui a une valeur de naissances vivantes reçoit aussi des dénomi
     \text{pregnancy} = \frac{\text{birth} \times (1 - 0.5 \times TW)}{1 - PL}
     $$
 
-    Pour la chaîne Penta1, les naissances vivantes sont d'abord obtenues à partir de la population éligible au DTC :
+    Pour la chaîne Penta1, les naissances vivantes sont d'abord obtenues à partir de la population éligible au DTC :
 
     $$
     \text{livebirth} = \frac{\text{dpt}}{1 - NMR}
@@ -287,7 +287,7 @@ Chaque chaîne qui a une valeur de naissances vivantes reçoit aussi des dénomi
 
     La chaîne naissances vivantes calcule directement les grossesses comme livebirth × (1 − 0.5 × TW) ÷ ((1 − SB) × (1 − PL)), ce qui donne le même résultat, puis les accouchements comme pregnancy × (1 − PL).
 
-    **Populations cibles de la vaccination** (toutes les chaînes du SNIS) :
+    **Populations cibles de la vaccination** (toutes les chaînes du SNIS) :
 
     $$
     \text{dpt} = \text{livebirth} \times (1 - NMR)
@@ -303,7 +303,7 @@ Chaque chaîne qui a une valeur de naissances vivantes reçoit aussi des dénomi
 
 ??? "Formules des dénominateurs UN WPP (national uniquement)"
 
-    Les dénominateurs UN WPP (`dwpp_`) sont construits à partir des projections démographiques au lieu des volumes de services :
+    Les dénominateurs UN WPP (`dwpp_`) sont construits à partir des projections démographiques au lieu des volumes de services :
 
     $$
     d_{\text{wpp-livebirth}} = \frac{\text{taux brut de natalité}}{1000} \times \text{population totale}
@@ -329,7 +329,7 @@ Chaque chaîne qui a une valeur de naissances vivantes reçoit aussi des dénomi
 
 ??? "Dénominateurs de la vitamine A et de la vaccination complète"
 
-    Pour chaque dénominateur de naissances vivantes (de n'importe quelle chaîne, y compris UN WPP) :
+    Pour chaque dénominateur de naissances vivantes (de n'importe quelle chaîne, y compris UN WPP) :
 
     $$
     d_{\text{vitaminA}} = d_{\text{livebirth}} \times (1 - \text{taux de mortalité des moins de 5 ans}) \times 4.5
@@ -355,7 +355,7 @@ Chaque chaîne qui a une valeur de naissances vivantes reçoit aussi des dénomi
 
 La couverture est l'effectif du SNIS divisé par le dénominateur, exprimée en proportion. Les années où l'effectif est nul ne donnent pas de valeur de couverture.
 
-L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesurée avec la chaîne CPN1 est simplement la valeur d'enquête CPN1. Ces lignes (par exemple `danc1_pregnancy` pour `anc1`) sont exclues de la liste des couvertures par dénominateur. Elles restent dans les lignes `best` lorsque la chaîne CPN1 est retenue automatiquement, et elles sont absentes lorsque la chaîne est imposée manuellement.
+L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesurée avec la chaîne CPN1 est simplement la valeur d'enquête CPN1. Ces lignes (par exemple `danc1_pregnancy` pour `anc1`) sont exclues de la liste des couvertures par dénominateur. Elles restent dans les lignes `best` lorsque la chaîne CPN1 est retenue automatiquement, et elles sont absentes lorsque la chaîne est imposée manuellement.
 
 ### Choix de la chaîne
 
@@ -367,7 +367,7 @@ L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesuré
 
     où $D_{c,p,t}$ est le dénominateur national de la chaîne $c$ pour la population cible $p$ l'année $t$, $D_{\text{wpp},p,t}$ la valeur UN WPP correspondante, $c$ l'une des chaînes CPN1, accouchement ou Penta1, et $p$ l'une des populations grossesses, naissances vivantes et éligibles au DTC. Seules comptent les paires où les deux valeurs sont positives, et toutes les années où les deux existent sont regroupées.
 
-    - BCG est exclu parce qu'il n'existe qu'au niveau national ; il peut tout de même être imposé.
+    - BCG est exclu parce qu'il n'existe qu'au niveau national ; il peut tout de même être imposé.
     - UN WPP sert d'étalon et ne peut pas être retenu.
     - S'il n'y a pas de dénominateur UN WPP, ou si aucune chaîne ne recoupe UN WPP, la chaîne accouchement est utilisée et un avertissement est écrit dans le journal d'exécution.
     - L'écart entre chaque valeur de couverture et la valeur d'enquête est calculé uniquement pour examen.
@@ -379,7 +379,7 @@ L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesuré
 
 ??? "Formule de projection"
 
-    Pour chaque zone, indicateur et dénominateur, soit $t_s$ l'année de la dernière enquête et $S_{t_s}$ sa valeur. Pour chaque année $t > t_s$ :
+    Pour chaque zone, indicateur et dénominateur, soit $t_s$ l'année de la dernière enquête et $S_{t_s}$ sa valeur. Pour chaque année $t > t_s$ :
 
     $$
     \hat{C}_t = S_{t_s} + \left(C_{\text{HMIS},t} - C_{\text{HMIS},t_s}\right)
@@ -387,29 +387,29 @@ L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesuré
 
     L'année de l'enquête, la projection est égale à la valeur d'enquête. Les années antérieures à la dernière enquête n'ont pas de projection. Lorsque la couverture du SNIS manque l'année même de l'enquête, la projection se rabat sur la dernière valeur d'enquête plus la somme des variations annuelles du SNIS depuis cette année. Si les données du SNIS ne commencent que quelques années après la dernière enquête, la valeur d'enquête est reportée sur les années manquantes.
 
-    La méthode conserve le niveau de l'enquête et suit la tendance du SNIS. Elle suppose que la tendance du SNIS reflète un changement réel de la couverture ; elle devient donc moins fiable à mesure que l'on s'éloigne de l'année de l'enquête et lorsque la qualité des données du SNIS change.
+    La méthode conserve le niveau de l'enquête et suit la tendance du SNIS. Elle suppose que la tendance du SNIS reflète un changement réel de la couverture ; elle devient donc moins fiable à mesure que l'on s'éloigne de l'année de l'enquête et lorsque la qualité des données du SNIS change.
 
 ### Étapes d'exécution
 
 ??? "Exécution pas à pas des deux modules"
 
-    **Dénominateurs de couverture (`m005`)**, pour le niveau national puis pour chaque niveau infranational qui a des données :
+    **Dénominateurs de couverture (`m005`)**, pour le niveau national puis pour chaque niveau infranational qui a des données :
 
-    1. Charger les volumes du SNIS, les données d'enquête et les données UN WPP ; filtrer sur le pays
+    1. Charger les volumes du SNIS, les données d'enquête et les données UN WPP ; filtrer sur le pays
     2. Vérifier les données d'enquête infranationales et les noms des zones, et abaisser le niveau d'analyse si nécessaire
-    3. Additionner les effectifs du SNIS par année ; préparer les valeurs d'enquête (reportées) et les valeurs UN WPP
+    3. Additionner les effectifs du SNIS par année ; préparer les valeurs d'enquête (reportées) et les valeurs UN WPP
     4. Construire chaque dénominateur, puis les dénominateurs de la vitamine A et de la vaccination complète
     5. Calculer la couverture pour chaque indicateur et chaque dénominateur
     6. Au niveau national, retenir la chaîne automatiquement et l'appliquer à tous les niveaux
     7. Enregistrer les dénominateurs, les résultats combinés et le tableau du dénominateur par indicateur
 
-    **Estimations de couverture (`m006`)**, pour chaque niveau qui a des résultats :
+    **Estimations de couverture (`m006`)**, pour chaque niveau qui a des résultats :
 
-    1. Lire les résultats combinés de Dénominateurs de couverture ; ignorer les niveaux sans lignes
+    1. Lire les résultats combinés de Dénominateurs de couverture ; ignorer les niveaux sans lignes
     2. Conserver les lignes `best` (avec `auto`) ou les lignes de la chaîne imposée
     3. Calculer les variations annuelles de la couverture du SNIS
     4. Projeter vers l'avant la dernière valeur d'enquête
-    5. Combiner la couverture du SNIS, les valeurs d'enquête et les projections ; combler les années manquantes pour que chaque série soit continue
+    5. Combiner la couverture du SNIS, les valeurs d'enquête et les projections ; combler les années manquantes pour que chaque série soit continue
     6. Enregistrer un fichier par niveau, avec un fichier vide pour chaque niveau sans données
 
 ### Fichiers de sortie
@@ -418,17 +418,17 @@ L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesuré
 
     **`M5_denominators_national.csv`, `M5_denominators_admin2.csv`, `M5_denominators_admin3.csv`**
 
-    Colonnes : `admin_area_1`, `admin_area_2` ou `admin_area_3`, `year`, `denominator` (par exemple `danc1_livebirth`), `source_indicator` (par exemple `source_anc1`, `source_wpp`), `target_population` (par exemple `target_livebirth`), `value` (la population estimée). Les lignes commencent en 2016.
+    Colonnes : `admin_area_1`, `admin_area_2` ou `admin_area_3`, `year`, `denominator` (par exemple `danc1_livebirth`), `source_indicator` (par exemple `source_anc1`, `source_wpp`), `target_population` (par exemple `target_livebirth`), `value` (la population estimée). Les lignes commencent en 2016.
 
     **`M5_combined_results_national.csv`, `M5_combined_results_admin2.csv`, `M5_combined_results_admin3.csv`**
 
-    Colonnes : `admin_area_1`, `admin_area_2` ou `admin_area_3`, `year`, `indicator_common_id`, `denominator_best_or_survey`, `value`, `source`, `source_detail`.
+    Colonnes : `admin_area_1`, `admin_area_2` ou `admin_area_3`, `year`, `indicator_common_id`, `denominator_best_or_survey`, `value`, `source`, `source_detail`.
 
     - `denominator_best_or_survey` est un nom de dénominateur (par exemple `ddelivery_livebirth` ou `dwpp_dpt`), `best` (la chaîne retenue) ou `survey` (une valeur d'enquête)
     - `value` est la couverture exprimée en proportion (1 = 100%), ou la valeur d'enquête sur les lignes `survey`
     - `source` et `source_detail` indiquent l'enquête et son nom ou son année sur les lignes `survey` ; ils sont vides sur les autres lignes
 
-    Exemple :
+    Exemple :
 
     ```
     admin_area_1  year  indicator_common_id  denominator_best_or_survey  value
@@ -440,7 +440,7 @@ L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesuré
 
     **`M5_selected_denominator_per_indicator.csv`**
 
-    Colonnes : `indicator_common_id`, `denominator_national`, `denominator_admin2`, `denominator_admin3`. Chaque colonne donne le dénominateur que la chaîne retenue automatiquement attribue à l'indicateur à ce niveau (par exemple `danc1_pregnancy` pour `anc1` lorsque la chaîne CPN1 est retenue), ou `NOT_AVAILABLE`. Ce fichier et le journal d'exécution sont les endroits où la chaîne retenue est enregistrée. Dénominateurs de couverture fait toujours le choix automatique ; une chaîne imposée dans Estimations de couverture ne modifie pas ce fichier.
+    Colonnes : `indicator_common_id`, `denominator_national`, `denominator_admin2`, `denominator_admin3`. Chaque colonne donne le dénominateur que la chaîne retenue automatiquement attribue à l'indicateur à ce niveau (par exemple `danc1_pregnancy` pour `anc1` lorsque la chaîne CPN1 est retenue), ou `NOT_AVAILABLE`. Ce fichier et le journal d'exécution sont les endroits où la chaîne retenue est enregistrée. Dénominateurs de couverture fait toujours le choix automatique ; une chaîne imposée dans Estimations de couverture ne modifie pas ce fichier.
 
 ??? "Sorties d'Estimations de couverture (`m006`)"
 
@@ -456,8 +456,8 @@ L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesuré
     | `coverage_cov` | Couverture calculée à partir des données du SNIS |
     | `coverage_original_estimate` | Valeur d'enquête les années d'enquête |
     | `coverage_avgsurveyprojection` | Valeur d'enquête projetée selon les tendances du SNIS |
-    | `survey_raw_source` | Source d'enquête de la valeur d'enquête (par exemple `dhs`, `mics`) ; vide sur les autres lignes |
-    | `survey_raw_source_detail` | Nom ou année de l'enquête tels qu'indiqués dans les données d'enquête ; vide sur les autres lignes |
+    | `survey_raw_source` | Source d'enquête de la valeur d'enquête (par exemple `dhs`, `mics`) ; vide sur les autres lignes |
+    | `survey_raw_source_detail` | Nom ou année de l'enquête tels qu'indiqués dans les données d'enquête ; vide sur les autres lignes |
 
     Toutes les valeurs de couverture sont des proportions comprises entre 0 et 1, affichées en pourcentage dans la plateforme.
 
@@ -465,11 +465,11 @@ L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesuré
 
 ??? "Garde-fous intégrés aux modules"
 
-    - **Pays** : les données d'enquête et UN WPP sont filtrées sur le code ISO3 du pays. Sans données d'enquête pour le pays, l'exécution se poursuit avec UN WPP seulement, lorsqu'il est disponible.
-    - **Niveau d'analyse** : sans données d'enquête infranationales, l'exécution se limite au niveau national. Pour la zone administrative 3, les noms des zones administratives 3 du SNIS doivent correspondre aux zones infranationales des enquêtes, sinon l'exécution se rabat sur la zone administrative 2.
-    - **Noms des zones** : lorsque les noms des zones administratives 2 du SNIS et des enquêtes ne correspondent pas, la zone administrative 2 est ignorée. Si ce sont les noms des zones administratives 3 du SNIS qui correspondent aux zones des enquêtes, l'analyse s'exécute au niveau de la zone administrative 3.
-    - **Indicateurs manquants** : le journal d'exécution liste les indicateurs attendus qui manquent dans les données du SNIS, et signale les identifiants du SNIS qui ne diffèrent que par la casse ou la ponctuation (par exemple `OPV1`), car les identifiants sont lus par leur nom exact.
-    - **Niveaux vides** : un niveau sans données reçoit tout de même ses fichiers de sortie, vides mais avec les bonnes colonnes.
+    - **Pays** : les données d'enquête et UN WPP sont filtrées sur le code ISO3 du pays. Sans données d'enquête pour le pays, l'exécution se poursuit avec UN WPP seulement, lorsqu'il est disponible.
+    - **Niveau d'analyse** : sans données d'enquête infranationales, l'exécution se limite au niveau national. Pour la zone administrative 3, les noms des zones administratives 3 du SNIS doivent correspondre aux zones infranationales des enquêtes, sinon l'exécution se rabat sur la zone administrative 2.
+    - **Noms des zones** : lorsque les noms des zones administratives 2 du SNIS et des enquêtes ne correspondent pas, la zone administrative 2 est ignorée. Si ce sont les noms des zones administratives 3 du SNIS qui correspondent aux zones des enquêtes, l'analyse s'exécute au niveau de la zone administrative 3.
+    - **Indicateurs manquants** : le journal d'exécution liste les indicateurs attendus qui manquent dans les données du SNIS, et signale les identifiants du SNIS qui ne diffèrent que par la casse ou la ponctuation (par exemple `OPV1`), car les identifiants sont lus par leur nom exact.
+    - **Niveaux vides** : un niveau sans données reçoit tout de même ses fichiers de sortie, vides mais avec les bonnes colonnes.
 
 ??? "Résolution des problèmes courants"
 
@@ -487,7 +487,7 @@ L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesuré
 
 ??? "Contrôles de validation"
 
-    Après une exécution, vérifiez :
+    Après une exécution, vérifiez :
 
     1. Les valeurs de couverture hors de la plage plausible (négatives ou supérieures à 100%)
     2. Les trous dans les séries temporelles
@@ -499,7 +499,7 @@ L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesuré
 
 ---
 
-**Contact** : <fastr@worldbank.org>
+**Contact** : <fastr@worldbank.org>
 
 ---
 
@@ -522,9 +522,9 @@ L'indicateur d'entrée d'une chaîne est circulaire : la couverture CPN1 mesuré
 <!-- SLIDE:m6_5b -->
 ## Estimation de la couverture
 
-Nous avons traité l'utilisation des services — ce qui a été rapporté et où les volumes évoluent. L'estimation de la couverture répond à une autre question : **quelle part de la population cible a effectivement reçu chaque service**.
+Nous avons traité l'utilisation des services — ce qui a été rapporté et où les volumes évoluent. L'estimation de la couverture répond à une autre question : **quelle part de la population cible a effectivement reçu chaque service**.
 
-FASTR construit la couverture en deux parties :
+FASTR construit la couverture en deux parties :
 
 - D'abord, il construit et valide les chaînes de dénominateurs.
 - Ensuite, il applique la chaîne retenue pour calculer la couverture, et projette les valeurs entre les enquêtes.
@@ -555,12 +555,12 @@ Nous utilisons ces estimations pour suivre les tendances récentes et les dispar
 <!-- SLIDE:m6_6c -->
 ## Processus analytique en deux parties
 
-**Partie 1 : Dénominateurs de couverture**
+**Partie 1 : Dénominateurs de couverture**
 
 - Construire les chaînes candidates à partir des volumes SNIS et de la couverture d'enquête à chaque point d'entrée, étendues avec les taux démographiques
 - Retenir la chaîne CPN1, accouchements ou Penta1 dont le ratio médian à UN WPP est le plus proche de 1,0 (BCG seulement manuellement)
 
-**Partie 2 : Estimations de couverture**
+**Partie 2 : Estimations de couverture**
 
 - Appliquer la chaîne retenue à tous les indicateurs
 - Projeter les valeurs d'enquête dans les années post-enquête avec les variations annuelles du SNIS
@@ -585,7 +585,7 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m6_8 -->
 ## Dénominateurs par type de service
 
-Chaque indicateur de santé correspond à une population cible spécifique :
+Chaque indicateur de santé correspond à une population cible spécifique :
 
 | Service | Population cible (dénominateur) |
 |---------|--------------------------------|
@@ -660,14 +660,14 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_11 -->
 ## Dérivation des dénominateurs à partir des points d'entrée
 
-Chaque indicateur SNIS (CPN1, accouchements, BCG, Penta1) sert de **point d'entrée** pour calculer les dénominateurs. De là, la cascade dérive les autres populations dans les deux sens :
+Chaque indicateur SNIS (CPN1, accouchements, BCG, Penta1) sert de **point d'entrée** pour calculer les dénominateurs. De là, la cascade dérive les autres populations dans les deux sens :
 
-- **En aval :** appliquer les taux de mortalité/attrition
-  - *Exemple :* éligible au DTC → éligible à la rougeole1 → éligible à la rougeole2
-- **En amont :** inverser les taux de mortalité (rajouter les décès)
-  - *Exemple :* Penta1 → naissances vivantes → naissances → grossesses
+- **En aval :** appliquer les taux de mortalité/attrition
+  - *Exemple :* éligible au DTC → éligible à la rougeole1 → éligible à la rougeole2
+- **En amont :** inverser les taux de mortalité (rajouter les décès)
+  - *Exemple :* Penta1 → naissances vivantes → naissances → grossesses
 
-On obtient **plusieurs estimations indépendantes du dénominateur** pour chaque population cible. La plateforme en garde une : la chaîne CPN1, accouchements ou Penta1 la plus proche de UN WPP.
+On obtient **plusieurs estimations indépendantes du dénominateur** pour chaque population cible. La plateforme en garde une : la chaîne CPN1, accouchements ou Penta1 la plus proche de UN WPP.
 
 <!--
 PRESENTER NOTES:
@@ -684,14 +684,14 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_13 -->
 ## Sélection du dénominateur
 
-FASTR construit **quatre chaînes de dénominateurs candidates**, une par point d'entrée SNIS (CPN1, accouchements, BCG, Penta1). Pour chaque chaîne, la plateforme :
+FASTR construit **quatre chaînes de dénominateurs candidates**, une par point d'entrée SNIS (CPN1, accouchements, BCG, Penta1). Pour chaque chaîne, la plateforme :
 
-1. **Rétro-calcule la population du point d'entrée** : volume SNIS ÷ dernière couverture d'enquête (ex. volume CPN1 ÷ couverture CPN1 → grossesses)
+1. **Rétro-calcule la population du point d'entrée** : volume SNIS ÷ dernière couverture d'enquête (ex. volume CPN1 ÷ couverture CPN1 → grossesses)
 2. **Étend la chaîne via la cascade démographique** avec les paramètres du pays pour obtenir les autres populations cibles
 
 Les chaînes CPN1, accouchements et Penta1 sont comparées à **UN World Population Prospects (UN WPP)** au niveau national. Celle dont le ratio médian à UN WPP est le plus proche de 1,0 s'applique à tous les indicateurs et niveaux. BCG ne se choisit que manuellement.
 
-**Surcharge utilisateur :** le paramètre **Dénominateur à utiliser pour tous les calculs de couverture** des Estimations de couverture remplace le choix automatique.
+**Surcharge utilisateur :** le paramètre **Dénominateur à utiliser pour tous les calculs de couverture** des Estimations de couverture remplace le choix automatique.
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :
@@ -708,7 +708,7 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_14 -->
-## Sortie de couverture : tendances nationales
+## Sortie de couverture : tendances nationales
 
 <div class="columns-text-left">
 <div>
@@ -718,11 +718,11 @@ NOTES POUR LE PRÉSENTATEUR :
 </div>
 <div>
 
-**Ce que vous voyez :** Couverture dans le temps. Noir = enquête, gris = dérivé du SNIS, rouge = projeté.
+**Ce que vous voyez :** Couverture dans le temps. Noir = enquête, gris = dérivé du SNIS, rouge = projeté.
 
-**Formule :** Couverture % = services / population cible × 100
+**Formule :** Couverture % = services / population cible × 100
 
-**Interprétation :** De grands écarts entre SNIS et enquête signalent un problème de dénominateur. Les valeurs projetées prolongent les enquêtes avec les tendances du SNIS.
+**Interprétation :** De grands écarts entre SNIS et enquête signalent un problème de dénominateur. Les valeurs projetées prolongent les enquêtes avec les tendances du SNIS.
 
 </div>
 </div>
@@ -730,7 +730,7 @@ NOTES POUR LE PRÉSENTATEUR :
 
 <!-- SLIDE:m6_14b -->
 <!-- _class: output -->
-## Sortie de couverture : comparaison infranationale
+## Sortie de couverture : comparaison infranationale
 
 <div class="output-layout">
 <div class="output-viz">
@@ -740,18 +740,18 @@ NOTES POUR LE PRÉSENTATEUR :
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Estimations de couverture par zone infranationale, permettant la comparaison géographique.
+**Ce que vous voyez :** Estimations de couverture par zone infranationale, permettant la comparaison géographique.
 
-**Formule :** Couverture % = (services / population cible) × 100
+**Formule :** Couverture % = (services / population cible) × 100
 
-**Interprétation :** Identifiez les zones à faible couverture pour les prioriser. Une couverture >100% suggère une sous-estimation du dénominateur ou un double-comptage.
+**Interprétation :** Identifiez les zones à faible couverture pour les prioriser. Une couverture >100% suggère une sous-estimation du dénominateur ou un double-comptage.
 
 </div>
 </div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_19 -->
-## Couverture : paramètres
+## Couverture : paramètres
 
 | Paramètre | Description |
 |-----------|-------------|
@@ -779,15 +779,15 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3 -->
-## Qu'est-ce que la couverture ?
+## Qu'est-ce que la couverture ?
 
-En termes simples, la **couverture** vous dit quelle part des personnes qui avaient besoin d'un service l'ont effectivement reçu. C'est un pourcentage : services délivrés divisé par la population cible, multiplié par 100.
+En termes simples, la **couverture** vous dit quelle part des personnes qui avaient besoin d'un service l'ont effectivement reçu. C'est un pourcentage : services délivrés divisé par la population cible, multiplié par 100.
 
 Une couverture élevée signifie que le système atteint la plupart de ceux qu'il devrait. Une couverture faible signifie que des gens qui avaient besoin du service ne l'ont pas eu — soit qu'il n'était pas disponible, pas accessible, ou pas utilisé.
 
 ---
 
-## Couverture : le problème du dénominateur
+## Couverture : le problème du dénominateur
 
 Le numérateur est facile — c'est ce que les formations sanitaires rapportent dans le SNIS. Mais le **dénominateur** (combien de personnes avaient besoin du service) n'est pas dans le SNIS. Sans lui, vous pouvez compter les services délivrés mais vous ne pouvez pas dire quelle part de la population cela représente.
 
@@ -797,7 +797,7 @@ Le numérateur est facile — c'est ce que les formations sanitaires rapportent 
 
 ## Dénominateurs par type de service
 
-Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour chaque service.
+Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour chaque service.
 
 | Service | Population cible (dénominateur) |
 |---|---|
@@ -810,7 +810,7 @@ Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour chaq
 
 ## Comment FASTR déduit le dénominateur
 
-**Exemple.** Une enquête dit que 80% des femmes enceintes reçoivent la CPN1, et le SNIS rapporte 10 000 visites CPN1 : il y a donc environ **10 000 ÷ 0,80 = 12 500 grossesses** sur la période. La cascade démographique donne ensuite les accouchements, naissances vivantes et nourrissons survivants, avec les taux du pays (pertes de grossesse, mort-nés, jumeaux, mortalité infantile).
+**Exemple.** Une enquête dit que 80% des femmes enceintes reçoivent la CPN1, et le SNIS rapporte 10 000 visites CPN1 : il y a donc environ **10 000 ÷ 0,80 = 12 500 grossesses** sur la période. La cascade démographique donne ensuite les accouchements, naissances vivantes et nourrissons survivants, avec les taux du pays (pertes de grossesse, mort-nés, jumeaux, mortalité infantile).
 
 ![La chaîne de calcul des dénominateurs](../resources/diagrams_fr/denominator_cascade_example.svg)
 
@@ -821,14 +821,14 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3c -->
-## Exemple de couverture : CPN4+
+## Exemple de couverture : CPN4+
 
 <div class="columns">
 <div>
 
 **Numérateur** = femmes enceintes ayant fait au moins quatre visites prénatales, rapporté chaque mois dans DHIS2. **Dénominateur** = toutes les grossesses de la population sur la même période.
 
-Le dénominateur est la partie difficile : DHIS2 ne compte pas les grossesses, et sans dénominateur fiable la couverture n'a pas de sens.
+Le dénominateur est la partie difficile : DHIS2 ne compte pas les grossesses, et sans dénominateur fiable la couverture n'a pas de sens.
 
 </div>
 <div>
@@ -848,7 +848,7 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m6_s3f -->
 ## Quatre points d'entrée et un étalon
 
-Quatre chaînes s'ancrent sur un service SNIS de routine dont la couverture est connue par enquête ; les projections de l'ONU servent d'étalon.
+Quatre chaînes s'ancrent sur un service SNIS de routine dont la couverture est connue par enquête ; les projections de l'ONU servent d'étalon.
 
 - **CPN1** → rétro-calcule les grossesses
 - **Accouchement en établissement** → rétro-calcule les naissances vivantes
@@ -869,11 +869,11 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m6_s3ga -->
 ## Utiliser les relations démographiques pour estimer les dénominateurs
 
-À partir d'un point d'entrée (ex. : grossesses issues de la CPN1), on enchaîne des ratios démographiques pour obtenir la population cible de chaque autre service. Chaque flèche de la cascade est un taux du module ; sa valeur par défaut peut être remplacée par des chiffres nationaux (EDS, UN IGME, état civil) :
+À partir d'un point d'entrée (ex. : grossesses issues de la CPN1), on enchaîne des ratios démographiques pour obtenir la population cible de chaque autre service. Chaque flèche de la cascade est un taux du module ; sa valeur par défaut peut être remplacée par des chiffres nationaux (EDS, UN IGME, état civil) :
 
-- Grossesses → naissances vivantes : perte de grossesse, jumeaux, mortinatalité
-- Naissances vivantes → nourrissons éligibles au DTC : mortalité néonatale
-- Éligibles au DTC → éligibles à la rougeole : mortalité post-néonatale
+- Grossesses → naissances vivantes : perte de grossesse, jumeaux, mortinatalité
+- Naissances vivantes → nourrissons éligibles au DTC : mortalité néonatale
+- Éligibles au DTC → éligibles à la rougeole : mortalité post-néonatale
 
 Ainsi, FASTR déduit le dénominateur de tout service d'une seule entrée.
 <!-- /SLIDE -->
@@ -887,7 +887,7 @@ Ainsi, FASTR déduit le dénominateur de tout service d'une seule entrée.
 <!-- SLIDE:m6_s3j -->
 ## Quatre chaînes parallèles, la meilleure gagne
 
-CPN1 n'est pas le seul point d'entrée. FASTR exécute le même calcul rétrospectif à partir de **quatre services différents** :
+CPN1 n'est pas le seul point d'entrée. FASTR exécute le même calcul rétrospectif à partir de **quatre services différents** :
 
 - **CPN1** → estime les grossesses
 - **Accouchement en établissement** → estime les naissances vivantes
@@ -900,17 +900,17 @@ Chaque point d'entrée produit une cascade complète. FASTR compare ensuite les 
 <!-- SLIDE:m6_s3g -->
 ## Comment FASTR estime la couverture
 
-1. **Construire les dénominateurs de plusieurs façons.** Rétro-calculer les populations cibles à partir de chaque point d'entrée SNIS (CPN1, accouchement en établissement, BCG, Penta1) avec la couverture des enquêtes. *Exemple : 10 000 visites CPN1 pour une couverture d'enquête de 80% donnent ~12 500 grossesses.* En parallèle, dériver des dénominateurs des projections démographiques de l'ONU.
+1. **Construire les dénominateurs de plusieurs façons.** Rétro-calculer les populations cibles à partir de chaque point d'entrée SNIS (CPN1, accouchement en établissement, BCG, Penta1) avec la couverture des enquêtes. *Exemple : 10 000 visites CPN1 pour une couverture d'enquête de 80% donnent ~12 500 grossesses.* En parallèle, dériver des dénominateurs des projections démographiques de l'ONU.
 
 2. **Sélectionner la meilleure chaîne.** Comparer, année par année, les chaînes CPN1, accouchements et Penta1 aux dénominateurs projetés par l'ONU. La chaîne dont le ratio médian est le plus proche de 1,0 est retenue pour tous les indicateurs.
 
 3. **Projeter la couverture.** À partir de la dernière valeur d'enquête, appliquer les tendances annuelles du SNIS aux années post-enquête.
 
-> Les enquêtes ancrent le rétro-calcul ; UN WPP arbitre entre les chaînes ; les tendances SNIS prolongent l'estimation.
+> Les enquêtes ancrent le rétro-calcul ; UN WPP arbitre entre les chaînes ; les tendances SNIS prolongent l'estimation.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s4 -->
-## Résultats de couverture : Tendances nationales
+## Résultats de couverture : Tendances nationales
 
 <div class="columns-text-left">
 <div>
@@ -920,11 +920,11 @@ Chaque point d'entrée produit une cascade complète. FASTR compare ensuite les 
 </div>
 <div>
 
-**Ce que vous voyez :** Couverture dans le temps. Noir = enquête, gris = dérivé du SNIS, rouge = projeté.
+**Ce que vous voyez :** Couverture dans le temps. Noir = enquête, gris = dérivé du SNIS, rouge = projeté.
 
-**Formule :** Couverture % = services / population cible × 100
+**Formule :** Couverture % = services / population cible × 100
 
-**Interprétation :** De grands écarts entre SNIS et enquête signalent un problème de dénominateur. Les valeurs projetées prolongent les enquêtes avec les tendances du SNIS.
+**Interprétation :** De grands écarts entre SNIS et enquête signalent un problème de dénominateur. Les valeurs projetées prolongent les enquêtes avec les tendances du SNIS.
 
 </div>
 </div>
@@ -932,7 +932,7 @@ Chaque point d'entrée produit une cascade complète. FASTR compare ensuite les 
 
 <!-- SLIDE:m6_s4b -->
 <!-- _class: output -->
-## Résultats de couverture : Comparaison infranationale
+## Résultats de couverture : Comparaison infranationale
 
 <div class="output-layout">
 <div class="output-viz">
@@ -942,11 +942,11 @@ Chaque point d'entrée produit une cascade complète. FASTR compare ensuite les 
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Estimations de couverture par zone infranationale, permettant une comparaison géographique.
+**Ce que vous voyez :** Estimations de couverture par zone infranationale, permettant une comparaison géographique.
 
-**Formule :** Couverture % = (services / population cible) × 100
+**Formule :** Couverture % = (services / population cible) × 100
 
-**Interprétation :** Identifier les zones à faible couverture pour la priorisation. Une couverture >100% suggère une sous-estimation du dénominateur ou un double comptage.
+**Interprétation :** Identifier les zones à faible couverture pour la priorisation. Une couverture >100% suggère une sous-estimation du dénominateur ou un double comptage.
 
 </div>
 </div>
@@ -966,11 +966,11 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_s6 -->
 ## Ce que FASTR ajoute à DHIS2
 
-DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que vous venez de voir. Trois ajouts :
+DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que vous venez de voir. Trois ajouts :
 
 - **Volumes ajustés pour la qualité.** Valeurs aberrantes et lacunes de reporting sont corrigées avant toute analyse, donc tendances, variations et perturbations reflètent la prestation de services, pas le bruit des données.
 - **Détection des perturbations.** Les volumes de services sont comparés au rythme attendu de chaque indicateur (tendance à long terme + saisonnalité). Les vraies baisses et hausses sont signalées automatiquement, pas le bruit d'un seul mois.
-- **Couverture avec un dénominateur dérivé.** Les dénominateurs sont rétro-calculés à partir des points d'entrée SNIS et comparés à UN World Population Prospects : c'est plus défendable que les seules populations des aires de desserte.
+- **Couverture avec un dénominateur dérivé.** Les dénominateurs sont rétro-calculés à partir des points d'entrée SNIS et comparés à UN World Population Prospects : c'est plus défendable que les seules populations des aires de desserte.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s7 -->
@@ -981,7 +981,7 @@ DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que v
 <div class="columns">
 <div>
 
-**Ce que FASTR peut faire :**
+**Ce que FASTR peut faire :**
 
 - Analyser l'utilisation des services et la couverture par zone infranationale et dans le temps
 - Évaluer la préparation des services des CSP et recueillir vite l'avis des responsables de formations sanitaires
@@ -990,7 +990,7 @@ DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que v
 </div>
 <div>
 
-**Ces données vous permettent de :**
+**Ces données vous permettent de :**
 
 - **Orienter les ressources** vers les programmes, services ou districts en retard
 - **Corriger le cap** quand les programmes n'atteignent pas les résultats prévus
@@ -1004,11 +1004,11 @@ DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que v
 <!-- SLIDE:m6_20 -->
 ## Ce que FASTR ajoute à DHIS2
 
-DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que vous venez de voir. Trois ajouts :
+DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que vous venez de voir. Trois ajouts :
 
 - **Volumes ajustés pour la qualité.** Valeurs aberrantes et lacunes de reporting sont corrigées avant toute analyse, donc tendances, variations et perturbations reflètent la prestation de services, pas le bruit des données.
 - **Détection des perturbations.** Les volumes de services sont comparés au rythme attendu de chaque indicateur (tendance à long terme + saisonnalité). Les vraies baisses et hausses sont signalées automatiquement, pas le bruit d'un seul mois.
-- **Couverture avec un dénominateur dérivé.** Les dénominateurs sont rétro-calculés à partir des points d'entrée SNIS et comparés à UN World Population Prospects : c'est plus défendable que les seules populations des aires de desserte.
+- **Couverture avec un dénominateur dérivé.** Les dénominateurs sont rétro-calculés à partir des points d'entrée SNIS et comparés à UN World Population Prospects : c'est plus défendable que les seules populations des aires de desserte.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_21 -->
@@ -1019,7 +1019,7 @@ DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que v
 <div class="columns">
 <div>
 
-**Ce que FASTR peut faire :**
+**Ce que FASTR peut faire :**
 
 - Analyser l'utilisation des services et la couverture par zone infranationale et dans le temps
 - Évaluer la préparation des services des CSP et recueillir vite l'avis des responsables de formations sanitaires
@@ -1028,7 +1028,7 @@ DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que v
 </div>
 <div>
 
-**Ces données vous permettent de :**
+**Ces données vous permettent de :**
 
 - **Orienter les ressources** vers les programmes, services ou districts en retard
 - **Corriger le cap** quand les programmes n'atteignent pas les résultats prévus

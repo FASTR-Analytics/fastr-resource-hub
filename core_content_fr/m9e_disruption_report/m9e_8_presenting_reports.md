@@ -12,6 +12,6 @@ paginate: true
 
 **Discussion**
 
-- Qu'est-ce qui a bien fonctionné ?
-- Qu'est-ce qui a été difficile ?
+- Qu'est-ce qui a bien fonctionné ?
+- Qu'est-ce qui a été difficile ?
 - Retours sur l'approche

@@ -4,19 +4,19 @@ theme: fastr
 paginate: true
 ---
 
-## L'écran d'accueil : une seule page Produits
+## L'écran d'accueil : une seule page Produits
 
 <div class="columns-image-right">
 <div>
 
-**Produits** : tout ce que le pays a créé, rangé en dossiers. Chaque ligne indique son paquet et sa portée.
+**Produits** : tout ce que le pays a créé, rangé en dossiers. Chaque ligne indique son paquet et sa portée.
 
-**Navigation latérale** :
+**Navigation latérale** :
 
-- **Produits** : là où vous travaillez
-- **Explorer** : un coup d'œil à n'importe quelle analyse, sans rien créer
-- **Résultats** et **Portées** : d'où viennent les chiffres
-- **Données**, **Ressources**, **Utilisateurs** : administration
+- **Produits** : là où vous travaillez
+- **Explorer** : un coup d'œil à n'importe quelle analyse, sans rien créer
+- **Résultats** et **Portées** : d'où viennent les chiffres
+- **Données**, **Ressources**, **Utilisateurs** : administration
 
 </div>
 <div>

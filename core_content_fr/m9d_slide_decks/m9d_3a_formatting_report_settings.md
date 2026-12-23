@@ -9,7 +9,7 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Activité : Configurer les paramètres de votre rapport
+## Activité : Configurer les paramètres de votre rapport
 
 **Ce que vous apprendrez**
 Où régler les options qui s'appliquent à toutes les diapos. Le panneau Paramètres couvre le nom du rapport, la couleur des diapos, les logos et les numéros de page.

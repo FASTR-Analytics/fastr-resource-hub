@@ -11,8 +11,8 @@ paginate: true
 
 **Répondre aux questions sur vos données**
 
-- « Quelles régions ont le plus de valeurs aberrantes ? »
-- « Comment la complétude des rapports a-t-elle évolué ? »
+- « Quelles régions ont le plus de valeurs aberrantes ? »
+- « Comment la complétude des rapports a-t-elle évolué ? »
 - Crée graphiques et explications à la volée
 
 </div>
@@ -20,8 +20,8 @@ paginate: true
 
 **Expliquer la méthodologie**
 
-- « Comment détecte-t-on les valeurs aberrantes ? »
-- « Que signifie ce score de qualité des données ? »
+- « Comment détecte-t-on les valeurs aberrantes ? »
+- « Que signifie ce score de qualité des données ? »
 - S'appuie sur la documentation de la plateforme
 
 </div>

@@ -6,7 +6,7 @@ paginate: true
 
 ## Ajustement des valeurs aberrantes
 
-Chaque valeur signalée est remplacée par une **moyenne mobile** des mois voisins, tirée de l'historique de la formation sanitaire. Sans fenêtre centrée possible, FASTR passe à l'option suivante :
+Chaque valeur signalée est remplacée par une **moyenne mobile** des mois voisins, tirée de l'historique de la formation sanitaire. Sans fenêtre centrée possible, FASTR passe à l'option suivante :
 
 | Méthode | Quand l'appliquer |
 |---|---|

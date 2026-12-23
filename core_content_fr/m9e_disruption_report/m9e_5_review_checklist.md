@@ -34,4 +34,4 @@ paginate: true
 </div>
 </div>
 
-*Lisez toutes les interprétations en équipe — y a-t-il quelque chose qui semble faux ou exagéré ?*
+*Lisez toutes les interprétations en équipe — y a-t-il quelque chose qui semble faux ou exagéré ?*

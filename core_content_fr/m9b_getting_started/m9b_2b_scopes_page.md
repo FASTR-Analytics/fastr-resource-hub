@@ -10,9 +10,9 @@ paginate: true
 <div>
 
 - **Portées → Nouvelle portée**, puis un libellé que l'équipe reconnaîtra.
-- Un onglet par famille (HMIS, FOSA, ICEH) ; décochez **Inclure** pour en écarter une.
-- Limites : **Géographie** (une région), **années**, **modules**, **indicateurs**.
-- **Enregistrer**. Demande un accès non restreint aux données ; les autres voient seulement la liste.
+- Un onglet par famille (HMIS, FOSA, ICEH) ; décochez **Inclure** pour en écarter une.
+- Limites : **Géographie** (une région), **années**, **modules**, **indicateurs**.
+- **Enregistrer**. Demande un accès non restreint aux données ; les autres voient seulement la liste.
 
 </div>
 <div>

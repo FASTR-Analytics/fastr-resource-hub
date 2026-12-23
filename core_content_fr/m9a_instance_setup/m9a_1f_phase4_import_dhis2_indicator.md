@@ -4,17 +4,17 @@ theme: fastr
 paginate: true
 ---
 
-## Indicateurs calculés : formule et règles
+## Indicateurs calculés : formule et règles
 
 <div class="columns-text-left">
 <div>
 
-Cliquez sur **Ajouter un indicateur**, choisissez **Calculé**, puis renseignez :
+Cliquez sur **Ajouter un indicateur**, choisissez **Calculé**, puis renseignez :
 
-- **Formule** : indicateurs et chiffres de population, p. ex. `anc4 / anc1`. **Insérer un indicateur** et **Insérer une population** collent les noms.
-- **Format** : nombre, pourcentage ou taux pour 10 000.
-- **Direction** : **Plus élevé = meilleur** ou **Plus bas = meilleur**.
-- **Cible** (facultative) et **Règle de mise en forme conditionnelle** : seuils, p. ex. 70 et 80, pour les tranches rouge, jaune et verte.
+- **Formule** : indicateurs et chiffres de population, p. ex. `anc4 / anc1`. **Insérer un indicateur** et **Insérer une population** collent les noms.
+- **Format** : nombre, pourcentage ou taux pour 10 000.
+- **Direction** : **Plus élevé = meilleur** ou **Plus bas = meilleur**.
+- **Cible** (facultative) et **Règle de mise en forme conditionnelle** : seuils, p. ex. 70 et 80, pour les tranches rouge, jaune et verte.
 
 Pas de valeurs avant que le module **Utilisation des services** tourne dans un paquet de résultats.
 

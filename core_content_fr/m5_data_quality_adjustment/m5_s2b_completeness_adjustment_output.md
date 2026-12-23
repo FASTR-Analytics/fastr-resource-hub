@@ -15,11 +15,11 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Heatmap montrant dans quelle mesure le volume de services a changé après l'imputation des données manquantes par des moyennes mobiles.
+**Ce que vous voyez :** Heatmap montrant dans quelle mesure le volume de services a changé après l'imputation des données manquantes par des moyennes mobiles.
 
-**Formule :** % de changement = |original - ajusté| / original × 100
+**Formule :** % de changement = |original - ajusté| / original × 100
 
-**Interprétation :** Les valeurs indiquent l'ampleur de la variation, jamais son sens ; le remplissage des mois manquants ajoute du volume. Les ajustements importants indiquent les zones nécessitant une amélioration de la complétude.
+**Interprétation :** Les valeurs indiquent l'ampleur de la variation, jamais son sens ; le remplissage des mois manquants ajoute du volume. Les ajustements importants indiquent les zones nécessitant une amélioration de la complétude.
 
 </div>
 </div>

@@ -9,10 +9,10 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Activité : Interpréter avec l'IA
+## Activité : Interpréter avec l'IA
 
 **Ce que vous apprendrez**
-L'IA décrit un graphique mais ne connaît pas votre contexte : vérifiez chaque affirmation avant d'y mettre votre nom.
+L'IA décrit un graphique mais ne connaît pas votre contexte : vérifiez chaque affirmation avant d'y mettre votre nom.
 
 **Ce que vous pratiquerez**
 - Générer une diapo avec une visualisation de votre choix

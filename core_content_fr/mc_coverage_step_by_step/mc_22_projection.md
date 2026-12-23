@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Étape 4, suite : prolonger la dernière enquête
+## Étape 4, suite : prolonger la dernière enquête
 
 ![](../../resources/diagrams_fr/cov_16_projection.svg)
 

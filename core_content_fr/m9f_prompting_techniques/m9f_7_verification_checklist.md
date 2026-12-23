@@ -19,16 +19,16 @@ Avant de partager ce que l'IA a écrit, relisez-le comme le brouillon d'un coll�
 - La recommandation ou le constat principal
 - Tout ce qui pourrait être faux et *aurait des conséquences* si ça l'était
 
-Vérifiez dans vos données ou la source : une minute par chiffre, en général.
+Vérifiez dans vos données ou la source : une minute par chiffre, en général.
 
 </div>
 <div>
 
 **À faire vérifier par l'IA**
 
-Pour une affirmation liée à un document que vous lui avez donné :
+Pour une affirmation liée à un document que vous lui avez donné :
 
-*« Peux-tu me montrer d'où cela vient dans la source ? Cite le passage. »*
+*« Peux-tu me montrer d'où cela vient dans la source ? Cite le passage. »*
 
 Si l'IA peut le montrer, c'est ancré. Sinon, regardez de plus près.
 

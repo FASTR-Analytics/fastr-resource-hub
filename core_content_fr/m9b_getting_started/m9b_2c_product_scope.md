@@ -10,9 +10,9 @@ paginate: true
 <div>
 
 - Chaque produit est créé avec un paquet et une portée, visibles dans sa ligne sur Produits.
-- Pour les changer : ⋮ → **Paquet de résultats et portée…** → **Sauvegarder**. Chaque figure se refiltre.
+- Pour les changer : ⋮ → **Paquet de résultats et portée…** → **Sauvegarder**. Chaque figure se refiltre.
 - Explorer a les deux mêmes sélecteurs, en haut à droite.
-- Une portée pour une revue régionale ou une période ; les filtres du graphique pour un seul graphique.
+- Une portée pour une revue régionale ou une période ; les filtres du graphique pour un seul graphique.
 
 </div>
 <div>

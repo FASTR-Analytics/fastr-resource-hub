@@ -13,7 +13,7 @@ paginate: true
 
 - Travailler sur la visualisation ouverte, ou insérer n'importe quelle visualisation enregistrée dans une présentation
 - Examiner les données sous-jacentes de tout graphique
-- Modifier les paramètres : type de graphique, filtres, période, niveau de désagrégation
+- Modifier les paramètres : type de graphique, filtres, période, niveau de désagrégation
 - Recevoir une explication de ce que la visualisation représente
 
 </div>
@@ -21,7 +21,7 @@ paginate: true
 
 **Présentations** — construire des diapos à partir de vos résultats
 
-- Générer des diapos de présentation : pages de garde, séparateurs, contenu
+- Générer des diapos de présentation : pages de garde, séparateurs, contenu
 - Intégrer graphiques, tableaux et texte narratif dans les mises en page
 - Transférer des visualisations directement dans les présentations
 - Éditer, réordonner, dupliquer ou supprimer des diapos au besoin

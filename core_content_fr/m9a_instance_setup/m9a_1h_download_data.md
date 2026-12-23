@@ -4,18 +4,18 @@ theme: fastr
 paginate: true
 ---
 
-## Après le lancement : En cours, Historique, Registre
+## Après le lancement : En cours, Historique, Registre
 
 <div class="columns-text-left">
 <div>
 
-L'importation tourne **sur le serveur** : fermez l'onglet ou déconnectez-vous, elle continue.
+L'importation tourne **sur le serveur** : fermez l'onglet ou déconnectez-vous, elle continue.
 
-- Onglet **En cours** : progression de l'importation
-- Onglet **Historique** : fin, paires réussies ou en échec
-- Onglet **Registre** (page Données SNIS) : par indicateur, mois avec données, dernière importation, mois en échec à relancer
+- Onglet **En cours** : progression de l'importation
+- Onglet **Historique** : fin, paires réussies ou en échec
+- Onglet **Registre** (page Données SNIS) : par indicateur, mois avec données, dernière importation, mois en échec à relancer
 
-Ce qui a réussi est gardé. Peu d'échecs : souvent pas de données DHIS2 ce mois-là.
+Ce qui a réussi est gardé. Peu d'échecs : souvent pas de données DHIS2 ce mois-là.
 
 </div>
 <div>
@@ -25,7 +25,7 @@ Ce qui a réussi est gardé. Peu d'échecs : souvent pas de données DHIS2 ce mo
 </div>
 </div>
 
-**Ensuite :** un administrateur génère un paquet de résultats et l'épingle, pour que les produits utilisent les nouvelles données.
+**Ensuite :** un administrateur génère un paquet de résultats et l'épingle, pour que les produits utilisent les nouvelles données.
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

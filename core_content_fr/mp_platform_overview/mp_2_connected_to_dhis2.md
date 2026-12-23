@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Connectée au DHIS2 : plus rien à télécharger à la main
+## Connectée au DHIS2 : plus rien à télécharger à la main
 
 <div class="columns-image-right">
 <div>

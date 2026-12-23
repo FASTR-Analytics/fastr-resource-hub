@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Qu'est-ce que FASTR ?
+## Qu'est-ce que FASTR ?
 
 **Frequent Assessments and System Tools for Resilience**
 

@@ -15,11 +15,11 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Heatmap montrant dans quelle mesure le volume de services a changé après le remplacement des valeurs aberrantes par des moyennes mobiles.
+**Ce que vous voyez :** Heatmap montrant dans quelle mesure le volume de services a changé après le remplacement des valeurs aberrantes par des moyennes mobiles.
 
-**Formule :** % de changement = |original - ajusté| / original × 100
+**Formule :** % de changement = |original - ajusté| / original × 100
 
-**Interprétation :** Les valeurs indiquent l'ampleur de la variation, jamais son sens. Le remplacement des valeurs aberrantes diminue généralement le volume, car la plupart des valeurs signalées sont élevées. Les ajustements importants justifient une investigation de leur source.
+**Interprétation :** Les valeurs indiquent l'ampleur de la variation, jamais son sens. Le remplacement des valeurs aberrantes diminue généralement le volume, car la plupart des valeurs signalées sont élevées. Les ajustements importants justifient une investigation de leur source.
 
 </div>
 </div>

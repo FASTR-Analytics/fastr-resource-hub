@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Ce que dit l'enquête : 8 femmes sur 10 viennent
+## Ce que dit l'enquête : 8 femmes sur 10 viennent
 
 ![](../../resources/diagrams_fr/cov_06_enquete.svg)
 

@@ -9,9 +9,9 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Activité : Vérifier la sortie de l'IA
+## Activité : Vérifier la sortie de l'IA
 
-**Voir le document participant :** *Vérifier la sortie*
+**Voir le document participant :** *Vérifier la sortie*
 
 **~20 min**
 

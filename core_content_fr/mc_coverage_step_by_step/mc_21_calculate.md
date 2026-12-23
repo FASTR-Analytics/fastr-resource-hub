@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Étape 4 : calculer la couverture
+## Étape 4 : calculer la couverture
 
 ![](../../resources/diagrams_fr/cov_15_couverture_annees.svg)
 

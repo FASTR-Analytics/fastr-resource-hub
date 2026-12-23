@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Pourquoi extraire les données du DHIS2 ?
+## Pourquoi extraire les données du DHIS2 ?
 
 **Ajustement de la qualité des données**
 

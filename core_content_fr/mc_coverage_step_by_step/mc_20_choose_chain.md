@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Étape 3 : garder la chaîne la plus proche de l'ONU
+## Étape 3 : garder la chaîne la plus proche de l'ONU
 
 ![](../../resources/diagrams_fr/cov_14_choix_chaine.svg)
 

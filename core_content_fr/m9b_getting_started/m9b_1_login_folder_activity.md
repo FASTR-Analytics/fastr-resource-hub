@@ -4,15 +4,15 @@ theme: fastr
 paginate: true
 ---
 
-## Activité : entrer dans la plateforme et créer votre propre dossier
+## Activité : entrer dans la plateforme et créer votre propre dossier
 
-**Dans cette session pratique, vous allez :**
+**Dans cette session pratique, vous allez :**
 
 - Vous inscrire ou vous connecter à l'URL de la plateforme de votre pays
-- Vous repérer sur l'écran d'accueil : la liste **Produits** et la navigation latérale
+- Vous repérer sur l'écran d'accueil : la liste **Produits** et la navigation latérale
 - Créer **un dossier à votre nom** sur la page Produits (**Nouveau → Nouveau dossier**)
 
-*Deux documents courts : Connexion à la plateforme, Créer un dossier pour votre travail.*
+*Deux documents courts : Connexion à la plateforme, Créer un dossier pour votre travail.*
 
 <!--
 NOTES DU PRÉSENTATEUR :

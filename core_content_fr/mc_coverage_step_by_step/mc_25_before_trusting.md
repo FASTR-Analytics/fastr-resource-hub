@@ -20,9 +20,9 @@ paginate: true
 
 ### Interpréter avec prudence
 
-- Une couverture **au-dessus de 100 %** : dénominateur à revoir
-- Une **petite province** : quelques formations sanitaires suffisent à faire bouger la courbe
-- Un **changement brusque** la même année dans tous les indicateurs : souvent un problème de rapportage, pas de service
+- Une couverture **au-dessus de 100 %** : dénominateur à revoir
+- Une **petite province** : quelques formations sanitaires suffisent à faire bouger la courbe
+- Un **changement brusque** la même année dans tous les indicateurs : souvent un problème de rapportage, pas de service
 
 </div>
 </div>

@@ -6,14 +6,14 @@ paginate: true
 
 ## Des données ajustées à l'analyse
 
-Le module Ajustements de la qualité des données a produit le jeu de données ajustées : valeurs aberrantes remplacées, lacunes comblées.
+Le module Ajustements de la qualité des données a produit le jeu de données ajustées : valeurs aberrantes remplacées, lacunes comblées.
 
-Le module Utilisation des services utilise **un seul comptage**, choisi dans **Paramètres par défaut des modules** avant la génération d'un paquet de résultats : non ajusté, ou ajusté pour les valeurs aberrantes, la complétude ou les deux. Par défaut : ajusté pour les valeurs aberrantes.
+Le module Utilisation des services utilise **un seul comptage**, choisi dans **Paramètres par défaut des modules** avant la génération d'un paquet de résultats : non ajusté, ou ajusté pour les valeurs aberrantes, la complétude ou les deux. Par défaut : ajusté pour les valeurs aberrantes.
 
-Les diapositives suivantes couvrent deux regards sur la prestation de services :
+Les diapositives suivantes couvrent deux regards sur la prestation de services :
 
-- **Utilisation des services** : volumes et indicateurs calculés dans le temps, variation trimestrielle et annuelle, tableau de bord
-- **Détection des perturbations** : un modèle statistique qui signale quand les volumes s'écartent de ce que l'historique de la formation sanitaire prévoit
+- **Utilisation des services** : volumes et indicateurs calculés dans le temps, variation trimestrielle et annuelle, tableau de bord
+- **Détection des perturbations** : un modèle statistique qui signale quand les volumes s'écartent de ce que l'historique de la formation sanitaire prévoit
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

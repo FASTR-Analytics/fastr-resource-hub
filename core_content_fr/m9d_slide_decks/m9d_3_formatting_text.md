@@ -10,10 +10,10 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Activité : Mettre en forme le texte de vos diapositives
+## Activité : Mettre en forme le texte de vos diapositives
 
 **Ce que vous apprendrez**
-L'éditeur de texte a une barre d'outils : un menu de styles pour les titres, gras et italique, listes à puces et numérotées, citation. Aucun symbole à taper.
+L'éditeur de texte a une barre d'outils : un menu de styles pour les titres, gras et italique, listes à puces et numérotées, citation. Aucun symbole à taper.
 
 **Ce que vous pratiquerez**
 - Transformer la première ligne de votre interprétation en titre

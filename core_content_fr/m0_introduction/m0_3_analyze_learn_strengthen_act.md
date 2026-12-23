@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Une approche : analyser, apprendre, renforcer, agir
+## Une approche : analyser, apprendre, renforcer, agir
 
 FASTR catalyse des cycles continus d'analyse, d'apprentissage, de renforcement des systèmes et d'action, afin que des données disponibles à temps orientent les décisions à chaque niveau.
 

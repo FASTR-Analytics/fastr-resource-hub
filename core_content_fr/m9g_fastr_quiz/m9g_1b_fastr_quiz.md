@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## 1. Que signifie FASTR ?
+## 1. Que signifie FASTR ?
 
 **A.** Facility Assessment and Strategic Tracking Registry
 

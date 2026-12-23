@@ -11,7 +11,7 @@ paginate: true
 
 ## Activité: Itératif vs prompt unique
 
-**Voir le document distribué :** *Itératif vs prompt unique*
+**Voir le document distribué :** *Itératif vs prompt unique*
 
 **~30 min**
 

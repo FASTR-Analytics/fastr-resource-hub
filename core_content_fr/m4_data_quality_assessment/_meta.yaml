@@ -18,11 +18,11 @@ slides:
 - file: m4_1e_fastr_vs_dhis2_dqa.md
   order: 1.05
   variant: full
-  title: 'Analyse de la qualité : FASTR vs DHIS2'
+  title: 'Analyse de la qualité : FASTR vs DHIS2'
 - file: m4_1f_fastr_vs_dhis2_dqa_continued.md
   order: 1.06
   variant: full
-  title: 'Analyse de la qualité : FASTR vs DHIS2'
+  title: 'Analyse de la qualité : FASTR vs DHIS2'
 - file: m4_2_indicator_completeness.md
   order: 2.0
   variant: full
@@ -34,7 +34,7 @@ slides:
 - file: m4_2b_indicator_completeness_output.md
   order: 2.02
   variant: full
-  title: 'Sortie : complétude des indicateurs'
+  title: 'Sortie : complétude des indicateurs'
 - file: m4_3_outliers.md
   order: 3.0
   variant: full
@@ -50,7 +50,7 @@ slides:
 - file: m4_3d_outlier_detection_output.md
   order: 3.04
   variant: full
-  title: 'Sortie : détection des valeurs aberrantes'
+  title: 'Sortie : détection des valeurs aberrantes'
 - file: m4_4_internal_consistency.md
   order: 4.0
   variant: full
@@ -58,11 +58,11 @@ slides:
 - file: m4_4b_internal_consistency.md
   order: 4.02
   variant: full
-  title: Pourquoi vérifier au niveau du district ?
+  title: Pourquoi vérifier au niveau du district ?
 - file: m4_4c_internal_consistency_output.md
   order: 4.03
   variant: full
-  title: 'Sortie : cohérence interne'
+  title: 'Sortie : cohérence interne'
 - file: m4_5_overall_dqa_score.md
   order: 5.0
   variant: full
@@ -70,11 +70,11 @@ slides:
 - file: m4_5c_overall_dqa_score_output.md
   order: 5.03
   variant: full
-  title: 'Sortie : score global de qualité des données'
+  title: 'Sortie : score global de qualité des données'
 - file: m4_5d_mean_dqa_score_output.md
   order: 5.04
   variant: full
-  title: 'Sortie : score moyen de qualité des données'
+  title: 'Sortie : score moyen de qualité des données'
 - file: m4_5e_quick_interpretation_guide.md
   order: 5.05
   variant: full
@@ -82,7 +82,7 @@ slides:
 - file: m4_6_dqa_configuration_parameters.md
   order: 6.0
   variant: full
-  title: 'Module AQD : paramètres de configuration'
+  title: 'Module AQD : paramètres de configuration'
 - file: m4_s0_fastr_analytical_pipeline.md
   order: 0.0
   variant: condensed

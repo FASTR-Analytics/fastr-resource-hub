@@ -8,7 +8,7 @@ paginate: true
 
 ## Ce que le DHIS2 seul permet de mesurer
 
-Le SNIS de routine répond déjà à deux questions essentielles : *la couverture des accouchements institutionnels est-elle à la hausse ou à la baisse ? Y a-t-il des hausses significatives au fil du temps ?* Pour le *pourquoi*, il faut une source complémentaire.
+Le SNIS de routine répond déjà à deux questions essentielles : *la couverture des accouchements institutionnels est-elle à la hausse ou à la baisse ? Y a-t-il des hausses significatives au fil du temps ?* Pour le *pourquoi*, il faut une source complémentaire.
 
 | | PRODUIT | RÉSULTAT | IMPACT |
 |---|--------|----------|--------|

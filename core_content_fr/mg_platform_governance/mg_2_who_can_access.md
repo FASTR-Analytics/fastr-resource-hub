@@ -4,12 +4,12 @@ theme: fastr
 paginate: true
 ---
 
-## Qui peut accéder aux données ?
+## Qui peut accéder aux données ?
 
-- Chacun se connecte par un **service de connexion spécialisé** (Clerk) : la plateforme ne stocke jamais de mots de passe
+- Chacun se connecte par un **service de connexion spécialisé** (Clerk) : la plateforme ne stocke jamais de mots de passe
 - Un nouveau compte ne voit rien tant qu'un **administrateur du ministère ne l'a pas approuvé**
-- Quatre permissions fixent ce que chacun peut faire : voir les données, gérer les données, voir les utilisateurs, gérer les utilisateurs
-- Les **portées** limitent un utilisateur à une partie des données, par exemple une région ; chaque dossier et chaque produit a ses propres lecteurs et éditeurs
+- Quatre permissions fixent ce que chacun peut faire : voir les données, gérer les données, voir les utilisateurs, gérer les utilisateurs
+- Les **portées** limitent un utilisateur à une partie des données, par exemple une région ; chaque dossier et chaque produit a ses propres lecteurs et éditeurs
 
 <!--
 NOTES DU PRÉSENTATEUR :

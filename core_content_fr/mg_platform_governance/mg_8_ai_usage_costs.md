@@ -6,8 +6,8 @@ paginate: true
 
 ## Les coûts de l'IA et leur évolution
 
-- Les fonctions d'IA sont **payées à l'usage** : aucune licence fixe
-- Chaque requête est enregistrée avec la **quantité d'IA utilisée**, par utilisateur : la dépense peut être vérifiée et le coût calculé
+- Les fonctions d'IA sont **payées à l'usage** : aucune licence fixe
+- Chaque requête est enregistrée avec la **quantité d'IA utilisée**, par utilisateur : la dépense peut être vérifiée et le coût calculé
 - Des **limites quotidiennes et hebdomadaires** plafonnent l'usage par personne et par pays
 - Le principal facteur est **le nombre de personnes qui utilisent l'assistant, et leur fréquence**, pas le volume de données du pays
 

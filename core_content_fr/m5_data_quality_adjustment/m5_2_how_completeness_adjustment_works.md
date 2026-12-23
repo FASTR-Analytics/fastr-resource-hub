@@ -6,7 +6,7 @@ paginate: true
 
 ## Ajustement de la complétude
 
-Un mois non rapporté ressemble à une chute à zéro dans les données brutes. FASTR comble la lacune à partir de l'historique de la formation sanitaire, dans cet ordre :
+Un mois non rapporté ressemble à une chute à zéro dans les données brutes. FASTR comble la lacune à partir de l'historique de la formation sanitaire, dans cet ordre :
 
 | Méthode | Quand l'appliquer |
 |---|---|

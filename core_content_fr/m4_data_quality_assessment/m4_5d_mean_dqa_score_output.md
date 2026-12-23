@@ -5,7 +5,7 @@ paginate: true
 ---
 
 <!-- _class: output -->
-## Sortie : score moyen de qualité des données
+## Sortie : score moyen de qualité des données
 
 <div class="output-layout">
 <div class="output-viz">
@@ -15,11 +15,11 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Carte de chaleur montrant le score AQD moyen par formation sanitaire-mois, par région et par période.
+**Ce que vous voyez :** Carte de chaleur montrant le score AQD moyen par formation sanitaire-mois, par région et par période.
 
-**Score :** Moyenne entre le score complétude-aberrants et le score de cohérence. Varie de 0 % à 100 %.
+**Score :** Moyenne entre le score complétude-aberrants et le score de cohérence. Varie de 0 % à 100 %.
 
-**Interprétation :** Mesure plus nuancée que le score global. Reflète les progrès partiels — une région peut atteindre 75 % même si tous les contrôles ne passent pas. À utiliser pour suivre l'amélioration dans le temps.
+**Interprétation :** Mesure plus nuancée que le score global. Reflète les progrès partiels — une région peut atteindre 75 % même si tous les contrôles ne passent pas. À utiliser pour suivre l'amélioration dans le temps.
 
 </div>
 </div>

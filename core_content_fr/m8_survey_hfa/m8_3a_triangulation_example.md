@@ -6,7 +6,7 @@ paginate: true
 
 ## Un exemple de triangulation — mortalité maternelle institutionnelle
 
-Pour savoir *« la mortalité maternelle va-t-elle s'améliorer ? »*, il faut trianguler SNIS et enquêtes FOSA avec d'autres sources.
+Pour savoir *« la mortalité maternelle va-t-elle s'améliorer ? »*, il faut trianguler SNIS et enquêtes FOSA avec d'autres sources.
 
 <div class="columns">
 

@@ -8,11 +8,11 @@ paginate: true
 
 Les valeurs aberrantes sont identifiées en évaluant la variation mensuelle de chaque indicateur au sein de la formation sanitaire.
 
-Une valeur aberrante est :
+Une valeur aberrante est :
 
 Une valeur qui s'écarte de plus de **10 fois l'écart absolu médian (MAD)** de la médiane de la formation pour l'indicateur (au-dessus ou au-dessous), **OU** une valeur qui représente **plus de 80 %** du volume de la formation pour cet indicateur sur les 12 mois glissants
 
-**ET** pour laquelle :
+**ET** pour laquelle :
 
 - Le volume est **non manquant**
 - Le volume est **supérieur à 100**

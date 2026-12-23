@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Étape 2 : Inclure le rapport dans votre conversation IA
+## Étape 2 : Inclure le rapport dans votre conversation IA
 
 Une fois le fichier dans vos Ressources, vous pouvez le joindre à n'importe quelle conversation IA pour que l'IA puisse s'y référer.
 
@@ -13,6 +13,6 @@ Une fois le fichier dans vos Ressources, vous pouvez le joindre à n'importe que
 3. Choisissez le fichier du rapport dans la liste
 4. Cliquez sur **Inclure la sélection**
 
-Puis demandez à l'IA :
+Puis demandez à l'IA :
 
 *"Utilise ce rapport comme modèle. Crée un rapport similaire couvrant [période]."*

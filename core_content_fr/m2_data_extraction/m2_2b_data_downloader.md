@@ -8,12 +8,12 @@ paginate: true
 
 Le Data Downloader est une application de bureau permettant d'extraire des données du DHIS2.
 
-**Caractéristiques principales :**
+**Caractéristiques principales :**
 - Connexion à n'importe quelle instance DHIS2
 - Parcourir et sélectionner les éléments de données et les indicateurs
 - Télécharger les données au niveau de la formation sanitaire au format CSV
 - Conserver l'historique des téléchargements
 
-**Télécharger sur GitHub :** https://github.com/worldbank/DHIS2-Downloader/releases/
+**Télécharger sur GitHub :** https://github.com/worldbank/DHIS2-Downloader/releases/
 
 ![demo h:35](../../resources/icons/demo.svg) *Le facilitateur fera une démonstration du Data Downloader*

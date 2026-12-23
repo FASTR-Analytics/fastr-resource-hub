@@ -9,7 +9,7 @@ paginate: true
 <div class="columns">
 <div>
 
-**Privé pour vous :**
+**Privé pour vous :**
 
 - Votre conversation avec l'IA
 - Les questions que vous posez et les réponses que vous recevez
@@ -19,7 +19,7 @@ Les autres membres de l'équipe ne voient pas ce que vous explorez.
 </div>
 <div>
 
-**Partagé avec l'équipe :**
+**Partagé avec l'équipe :**
 
 - Les données sous-jacentes et les paquets de résultats
 - Les visualisations, présentations et rapports enregistrés sur la page Produits

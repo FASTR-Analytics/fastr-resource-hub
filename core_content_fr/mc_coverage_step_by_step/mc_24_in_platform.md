@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Dans la plateforme : régler, générer, lire
+## Dans la plateforme : régler, générer, lire
 
 ![](../../resources/diagrams_fr/cov_18_plateforme.svg)
 

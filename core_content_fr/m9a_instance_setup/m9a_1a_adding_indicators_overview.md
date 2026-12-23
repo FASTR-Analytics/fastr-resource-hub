@@ -4,9 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## Ajouter des indicateurs : une table, quatre types
+## Ajouter des indicateurs : une table, quatre types
 
-Tous les indicateurs sont dans **une seule table** : **Données → SNIS → Indicateurs**.
+Tous les indicateurs sont dans **une seule table** : **Données → SNIS → Indicateurs**.
 
 <div class="columns-text-left">
 <div>
@@ -18,7 +18,7 @@ Tous les indicateurs sont dans **une seule table** : **Données → SNIS → Ind
 | **Somme** | Ses membres |
 | **Calculé** | Une formule (`anc4 / anc1`) |
 
-Lignes **Spécial** (`anc1`, `delivery`, `bcg`…) : à remplir, pas à recréer.
+Lignes **Spécial** (`anc1`, `delivery`, `bcg`…) : à remplir, pas à recréer.
 
 </div>
 <div>

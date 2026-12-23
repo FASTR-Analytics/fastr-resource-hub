@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## 5. Couverture CPN1 — quelle est la population cible ?
+## 5. Couverture CPN1 — quelle est la population cible ?
 
 **A.** Femmes enceintes
 

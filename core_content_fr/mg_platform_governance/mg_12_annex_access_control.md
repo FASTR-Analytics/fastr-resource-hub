@@ -4,12 +4,12 @@ theme: fastr
 paginate: true
 ---
 
-## Annexe technique : connexion et contrôle d'accès
+## Annexe technique : connexion et contrôle d'accès
 
-- Connexion par **Clerk** ; identité vérifiée à chaque requête, avant toute action
-- **Approbation du compte**, puis quatre permissions d'instance : voir les données, gérer les données, voir les utilisateurs, gérer les utilisateurs
+- Connexion par **Clerk** ; identité vérifiée à chaque requête, avant toute action
+- **Approbation du compte**, puis quatre permissions d'instance : voir les données, gérer les données, voir les utilisateurs, gérer les utilisateurs
 - Les **portées** limitent un utilisateur à un ensemble de zones, d'années ou de modules, partout dans la plateforme
-- **Produits et dossiers** : un propriétaire, puis des accès en lecture ou en édition pour des personnes ou des équipes ; un **journal** enregistre les modifications des paramètres, des données et des utilisateurs
+- **Produits et dossiers** : un propriétaire, puis des accès en lecture ou en édition pour des personnes ou des équipes ; un **journal** enregistre les modifications des paramètres, des données et des utilisateurs
 
 <!--
 NOTES DU PRÉSENTATEUR :

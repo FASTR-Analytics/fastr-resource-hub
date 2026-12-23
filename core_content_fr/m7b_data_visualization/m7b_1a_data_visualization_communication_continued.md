@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Exemple : résultat → message clé
+## Exemple : résultat → message clé
 
 Les mêmes données, rédigées pour les analystes ou pour les décideurs.
 

@@ -9,7 +9,7 @@ paginate: true
 <div class="columns">
 <div>
 
-**Votre interprétation du graphique :**
+**Votre interprétation du graphique :**
 
 Sur l'ensemble des districts, les valeurs aberrantes sont très faibles, tous les indicateurs en dessous de 1 % en moyenne, ce qui suggère une qualité de rapportage cohérente.
 

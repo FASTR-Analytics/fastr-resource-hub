@@ -6,7 +6,7 @@ paginate: true
 
 ## Comment fonctionne l'ajustement
 
-Valeurs aberrantes et valeurs manquantes sont remplacées à partir de l'historique de chaque formation sanitaire, dans cet ordre :
+Valeurs aberrantes et valeurs manquantes sont remplacées à partir de l'historique de chaque formation sanitaire, dans cet ordre :
 
 | Priorité | Méthode | Quand l'appliquer |
 |---|---|---|

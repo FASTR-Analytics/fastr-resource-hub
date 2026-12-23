@@ -4,15 +4,15 @@ theme: fastr
 paginate: true
 ---
 
-## Qu'est-ce que la couverture ?
+## Qu'est-ce que la couverture ?
 
-En termes simples, la **couverture** vous dit quelle part des personnes qui avaient besoin d'un service l'ont effectivement reçu. C'est un pourcentage : services délivrés divisé par la population cible, multiplié par 100.
+En termes simples, la **couverture** vous dit quelle part des personnes qui avaient besoin d'un service l'ont effectivement reçu. C'est un pourcentage : services délivrés divisé par la population cible, multiplié par 100.
 
 Une couverture élevée signifie que le système atteint la plupart de ceux qu'il devrait. Une couverture faible signifie que des gens qui avaient besoin du service ne l'ont pas eu — soit qu'il n'était pas disponible, pas accessible, ou pas utilisé.
 
 ---
 
-## Couverture : le problème du dénominateur
+## Couverture : le problème du dénominateur
 
 Le numérateur est facile — c'est ce que les formations sanitaires rapportent dans le SNIS. Mais le **dénominateur** (combien de personnes avaient besoin du service) n'est pas dans le SNIS. Sans lui, vous pouvez compter les services délivrés mais vous ne pouvez pas dire quelle part de la population cela représente.
 
@@ -22,7 +22,7 @@ Le numérateur est facile — c'est ce que les formations sanitaires rapportent 
 
 ## Dénominateurs par type de service
 
-Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour chaque service.
+Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour chaque service.
 
 | Service | Population cible (dénominateur) |
 |---|---|
@@ -35,7 +35,7 @@ Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour chaq
 
 ## Comment FASTR déduit le dénominateur
 
-**Exemple.** Une enquête dit que 80% des femmes enceintes reçoivent la CPN1, et le SNIS rapporte 10 000 visites CPN1 : il y a donc environ **10 000 ÷ 0,80 = 12 500 grossesses** sur la période. La cascade démographique donne ensuite les accouchements, naissances vivantes et nourrissons survivants, avec les taux du pays (pertes de grossesse, mort-nés, jumeaux, mortalité infantile).
+**Exemple.** Une enquête dit que 80% des femmes enceintes reçoivent la CPN1, et le SNIS rapporte 10 000 visites CPN1 : il y a donc environ **10 000 ÷ 0,80 = 12 500 grossesses** sur la période. La cascade démographique donne ensuite les accouchements, naissances vivantes et nourrissons survivants, avec les taux du pays (pertes de grossesse, mort-nés, jumeaux, mortalité infantile).
 
 ![La chaîne de calcul des dénominateurs](../../resources/diagrams_fr/denominator_cascade_example.svg)
 

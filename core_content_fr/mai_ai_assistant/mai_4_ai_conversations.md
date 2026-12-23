@@ -9,15 +9,15 @@ paginate: true
 <div class="columns">
 <div>
 
-L'IA suit un principe de « lire avant de répondre » — elle ne devine jamais.
+L'IA suit un principe de « lire avant de répondre » — elle ne devine jamais.
 
-**Pour les questions sur les données :**
+**Pour les questions sur les données :**
 
 1. Trouve la métrique pertinente
 2. Lit les valeurs réelles
 3. Répond avec une visualisation
 
-**Pour les questions méthodologiques :**
+**Pour les questions méthodologiques :**
 
 1. Consulte la documentation
 2. Lit les détails

@@ -14,7 +14,7 @@ paginate: true
 </div>
 <div>
 
-**Vous gardez le contrôle de :**
+**Vous gardez le contrôle de :**
 
 - Jugement — décider ce qui compte
 - Interprétation — comprendre le contexte

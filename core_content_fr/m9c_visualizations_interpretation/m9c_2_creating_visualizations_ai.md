@@ -9,7 +9,7 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Activité : Construire une visualisation avec l'Assistant IA
+## Activité : Construire une visualisation avec l'Assistant IA
 
 **Ce que vous apprendrez**
 Comment demander un graphique à l'IA, et comment vérifier qu'elle a pris le bon indicateur, la bonne période et les données ajustées avant d'enregistrer.

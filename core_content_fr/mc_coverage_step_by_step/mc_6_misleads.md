@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Résultat : le 5 000 trompe tout le monde
+## Résultat : le 5 000 trompe tout le monde
 
 ![](../../resources/diagrams_fr/cov_04_resultat.svg)
 

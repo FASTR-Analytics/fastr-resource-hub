@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## L'idée de FASTR : combiner l'enquête et DHIS2
+## L'idée de FASTR : combiner l'enquête et DHIS2
 
 ![](../../resources/diagrams_fr/cov_05_idee.svg)
 

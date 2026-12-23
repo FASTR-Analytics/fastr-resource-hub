@@ -5,7 +5,7 @@ paginate: true
 ---
 
 <!-- _class: output -->
-## Résultats de couverture : Comparaison infranationale
+## Résultats de couverture : Comparaison infranationale
 
 <div class="output-layout">
 <div class="output-viz">
@@ -15,11 +15,11 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Estimations de couverture par zone infranationale, permettant une comparaison géographique.
+**Ce que vous voyez :** Estimations de couverture par zone infranationale, permettant une comparaison géographique.
 
-**Formule :** Couverture % = (services / population cible) × 100
+**Formule :** Couverture % = (services / population cible) × 100
 
-**Interprétation :** Identifier les zones à faible couverture pour la priorisation. Une couverture >100% suggère une sous-estimation du dénominateur ou un double comptage.
+**Interprétation :** Identifier les zones à faible couverture pour la priorisation. Une couverture >100% suggère une sous-estimation du dénominateur ou un double comptage.
 
 </div>
 </div>

@@ -4,9 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## Mise en forme : référence rapide
+## Mise en forme : référence rapide
 
-Cliquez dans un bloc de texte : la barre d'outils apparaît au-dessus. Sélectionnez le texte, puis cliquez.
+Cliquez dans un bloc de texte : la barre d'outils apparaît au-dessus. Sélectionnez le texte, puis cliquez.
 
 | Commande de la barre | Ce qu'elle fait |
 |---|---|
@@ -16,7 +16,7 @@ Cliquez dans un bloc de texte : la barre d'outils apparaît au-dessus. Sélectio
 | **"** | Citation d'un rapport ou d'une directive |
 | Flèches d'annulation, ou Ctrl/Cmd+Z | Annuler le dernier changement |
 
-Rien à enregistrer : la présentation est **En direct**, chaque changement va dans l'**Historique**.
+Rien à enregistrer : la présentation est **En direct**, chaque changement va dans l'**Historique**.
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

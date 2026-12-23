@@ -38,7 +38,7 @@ slides:
 - file: mai_6a_ai_capabilities_table_continued.md
   order: 6.01
   variant: full
-  title: Qu'est-ce qu'un bon prompt ?
+  title: Qu'est-ce qu'un bon prompt ?
 - file: mai_8_ai_private_vs_shared.md
   order: 8.0
   variant: full

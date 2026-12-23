@@ -11,7 +11,7 @@ paginate: true
 
 ## Activité: Construire un prompt clair
 
-**Voir le document distribué :** *Construire un prompt clair*
+**Voir le document distribué :** *Construire un prompt clair*
 
 **~15 min**
 

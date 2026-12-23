@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Pourquoi ajuster les valeurs aberrantes ?
+## Pourquoi ajuster les valeurs aberrantes ?
 
 ![Pourquoi ajuster les valeurs aberrantes — avant et après](../../resources/diagrams_fr/outlier_impact.svg)
 

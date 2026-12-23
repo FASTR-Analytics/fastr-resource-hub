@@ -5,7 +5,7 @@ paginate: true
 ---
 
 <!-- _class: output -->
-## Sortie : détection des valeurs aberrantes
+## Sortie : détection des valeurs aberrantes
 
 <div class="output-layout">
 <div class="output-viz">
@@ -15,11 +15,11 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Carte de chaleur montrant la proportion de valeurs signalées comme aberrantes par indicateur et par région.
+**Ce que vous voyez :** Carte de chaleur montrant la proportion de valeurs signalées comme aberrantes par indicateur et par région.
 
-**Formule :** Valeurs aberrantes % = (valeurs signalées / total des valeurs) × 100
+**Formule :** Valeurs aberrantes % = (valeurs signalées / total des valeurs) × 100
 
-**Interprétation :** Des taux élevés peuvent indiquer des erreurs de saisie ou des événements légitimes comme des campagnes. Examinez les registres des formations sanitaires pour distinguer les deux.
+**Interprétation :** Des taux élevés peuvent indiquer des erreurs de saisie ou des événements légitimes comme des campagnes. Examinez les registres des formations sanitaires pour distinguer les deux.
 
 </div>
 </div>

@@ -4,15 +4,15 @@ theme: fastr
 paginate: true
 ---
 
-## Activité : des portées, pas des projets
+## Activité : des portées, pas des projets
 
-**Dans cette session pratique, vous allez :**
+**Dans cette session pratique, vous allez :**
 
-- Créer une portée sur la page **Portées** : une région et une plage d'années, avec un libellé que l'équipe reconnaîtra
-- La rattacher à un produit : menu ⋮ → **Paquet de résultats et portée…**, et voir chaque figure se refiltrer
-- Décider de ce qui va où : une portée limite ce qu'un produit **montre**, **Gérer l'accès** limite qui peut l'**ouvrir**
+- Créer une portée sur la page **Portées** : une région et une plage d'années, avec un libellé que l'équipe reconnaîtra
+- La rattacher à un produit : menu ⋮ → **Paquet de résultats et portée…**, et voir chaque figure se refiltrer
+- Décider de ce qui va où : une portée limite ce qu'un produit **montre**, **Gérer l'accès** limite qui peut l'**ouvrir**
 
-*Les projets ont disparu : leur paquet est passé au produit, leur restriction est devenue une portée, leur équipe est devenue l'accès au dossier.*
+*Les projets ont disparu : leur paquet est passé au produit, leur restriction est devenue une portée, leur équipe est devenue l'accès au dossier.*
 
 <!--
 PRESENTER NOTES:

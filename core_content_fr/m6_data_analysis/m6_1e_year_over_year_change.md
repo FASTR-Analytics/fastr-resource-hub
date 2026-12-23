@@ -15,11 +15,11 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Diagramme à barres des totaux par année civile. Chaque barre porte la variation en pourcentage par rapport à l'année précédente ; les variations au-delà de ±10 % sont colorées en vert (hausse) ou en rouge (baisse). Une dernière année incomplète apparaît comme une forte baisse.
+**Ce que vous voyez :** Diagramme à barres des totaux par année civile. Chaque barre porte la variation en pourcentage par rapport à l'année précédente ; les variations au-delà de ±10 % sont colorées en vert (hausse) ou en rouge (baisse). Une dernière année incomplète apparaît comme une forte baisse.
 
-**Formule :** Variation AA % = (cette année - l'an dernier) / l'an dernier × 100
+**Formule :** Variation AA % = (cette année - l'an dernier) / l'an dernier × 100
 
-**Interprétation :** Les variations signalées appellent un suivi — vrai changement programmatique, problème de données ou événement attendu ?
+**Interprétation :** Les variations signalées appellent un suivi — vrai changement programmatique, problème de données ou événement attendu ?
 
 </div>
 </div>

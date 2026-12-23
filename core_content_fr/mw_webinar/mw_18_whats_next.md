@@ -4,9 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## Et ensuite ?
+## Et ensuite ?
 
-Le prochain atelier portera sur l'utilisation de la **plateforme d'analyse FASTR** pour :
+Le prochain atelier portera sur l'utilisation de la **plateforme d'analyse FASTR** pour :
 - Mettre à jour votre analyse des perturbations
 - Créer des données supplémentaires adaptées aux cas d'usage spécifiques à votre pays
 

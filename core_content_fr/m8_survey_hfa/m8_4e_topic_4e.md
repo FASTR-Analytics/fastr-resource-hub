@@ -10,8 +10,8 @@ paginate: true
 | Paramètre | Par défaut | Effet |
 |---|---|---|
 | **Utiliser les pondérations de l'échantillon pour les calculs** | Désactivé | Toutes les formations sanitaires comptent pareil, même avec des pondérations téléversées |
-| **Comment traiter les réponses « Ne sait pas » (-99) dans les indicateurs binaires** | Traitées comme manquantes | La formation sanitaire est exclue de l'indicateur |
-| **Arrêter le script si un indicateur échoue** | Désactivé | Les indicateurs en échec sont ignorés ; les autres sont calculés |
+| **Comment traiter les réponses « Ne sait pas » (-99) dans les indicateurs binaires** | Traitées comme manquantes | La formation sanitaire est exclue de l'indicateur |
+| **Arrêter le script si un indicateur échoue** | Désactivé | Les indicateurs en échec sont ignorés ; les autres sont calculés |
 
 > Ces réglages sont dans **Paramètres par défaut des modules**. Si l'échantillon est pondéré, activer les pondérations avant de générer.
 

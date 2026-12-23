@@ -12,8 +12,8 @@ paginate: true
 |---|---|---|
 | **1. Définir** | Données → SNIS → Indicateurs | **Ajouter un indicateur** → type **Calculé** → formule (`anc4 / anc1`) |
 | **2. Régler la règle** | Même formulaire, **Analyse et affichage** | **Format**, **Direction**, **Cible**, **Règle de mise en forme conditionnelle** (p. ex. seuils 70 et 80) |
-| **3. Générer** | Résultats → Générer un nouveau paquet de résultats | Cocher **Utilisation des services** ; épingler, y passer les produits (**⋮ → Paquet de résultats et portée…**) |
-| **4. Construire la table** | Produits → **Nouveau → Nouvelle visualisation** | Module **Utilisation des services** → mesure **Valeur de l'indicateur** → préréglage **Tableau de bord** → **Présentation → Mise en forme conditionnelle : Indicateur** |
+| **3. Générer** | Résultats → Générer un nouveau paquet de résultats | Cocher **Utilisation des services** ; épingler, y passer les produits (**⋮ → Paquet de résultats et portée…**) |
+| **4. Construire la table** | Produits → **Nouveau → Nouvelle visualisation** | Module **Utilisation des services** → mesure **Valeur de l'indicateur** → préréglage **Tableau de bord** → **Présentation → Mise en forme conditionnelle : Indicateur** |
 
 </div>
 

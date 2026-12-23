@@ -4,13 +4,13 @@ theme: fastr
 paginate: true
 ---
 
-## Une portée : une tranche nommée des données
+## Une portée : une tranche nommée des données
 
 <div class="columns-image-right">
 <div>
 
-- Une **vue nommée** des données : une région, une plage d'années, des modules ou des indicateurs, par famille (HMIS, FOSA, ICEH).
-- **Toutes les données** est intégrée : tout, sans limite. Le défaut des nouveaux produits.
+- Une **vue nommée** des données : une région, une plage d'années, des modules ou des indicateurs, par famille (HMIS, FOSA, ICEH).
+- **Toutes les données** est intégrée : tout, sans limite. Le défaut des nouveaux produits.
 - La page **Portées** liste chaque portée, ce qu'elle limite et combien de produits la portent.
 - Paquet = *quel calcul*. Portée = *quelle partie on regarde*.
 

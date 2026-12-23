@@ -6,14 +6,14 @@ paginate: true
 
 ## Sélection du dénominateur
 
-FASTR construit **quatre chaînes de dénominateurs candidates**, une par point d'entrée SNIS (CPN1, accouchements, BCG, Penta1). Pour chaque chaîne, la plateforme :
+FASTR construit **quatre chaînes de dénominateurs candidates**, une par point d'entrée SNIS (CPN1, accouchements, BCG, Penta1). Pour chaque chaîne, la plateforme :
 
-1. **Rétro-calcule la population du point d'entrée** : volume SNIS ÷ dernière couverture d'enquête (ex. volume CPN1 ÷ couverture CPN1 → grossesses)
+1. **Rétro-calcule la population du point d'entrée** : volume SNIS ÷ dernière couverture d'enquête (ex. volume CPN1 ÷ couverture CPN1 → grossesses)
 2. **Étend la chaîne via la cascade démographique** avec les paramètres du pays pour obtenir les autres populations cibles
 
 Les chaînes CPN1, accouchements et Penta1 sont comparées à **UN World Population Prospects (UN WPP)** au niveau national. Celle dont le ratio médian à UN WPP est le plus proche de 1,0 s'applique à tous les indicateurs et niveaux. BCG ne se choisit que manuellement.
 
-**Surcharge utilisateur :** le paramètre **Dénominateur à utiliser pour tous les calculs de couverture** des Estimations de couverture remplace le choix automatique.
+**Surcharge utilisateur :** le paramètre **Dénominateur à utiliser pour tous les calculs de couverture** des Estimations de couverture remplace le choix automatique.
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

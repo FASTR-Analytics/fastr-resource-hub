@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Data Downloader : Vue d'ensemble
+## Data Downloader : Vue d'ensemble
 
 <div class="columns">
 <div>

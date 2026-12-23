@@ -6,12 +6,12 @@ paginate: true
 
 ## Processus analytique en deux parties
 
-**Partie 1 : Dénominateurs de couverture**
+**Partie 1 : Dénominateurs de couverture**
 
 - Construire les chaînes candidates à partir des volumes SNIS et de la couverture d'enquête à chaque point d'entrée, étendues avec les taux démographiques
 - Retenir la chaîne CPN1, accouchements ou Penta1 dont le ratio médian à UN WPP est le plus proche de 1,0 (BCG seulement manuellement)
 
-**Partie 2 : Estimations de couverture**
+**Partie 2 : Estimations de couverture**
 
 - Appliquer la chaîne retenue à tous les indicateurs
 - Projeter les valeurs d'enquête dans les années post-enquête avec les variations annuelles du SNIS

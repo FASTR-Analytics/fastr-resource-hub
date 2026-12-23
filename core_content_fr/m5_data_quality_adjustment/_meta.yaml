@@ -18,7 +18,7 @@ slides:
 - file: m5_3_why_adjust_for_outliers.md
   order: 3.0
   variant: full
-  title: Pourquoi ajuster les valeurs aberrantes ?
+  title: Pourquoi ajuster les valeurs aberrantes ?
 - file: m5_3a_how_outlier_adjustment_works.md
   order: 3.01
   variant: full
@@ -42,7 +42,7 @@ slides:
 - file: m5_s1a_why_adjust_for_outliers.md
   order: 1.01
   variant: condensed
-  title: Pourquoi ajuster les valeurs aberrantes ?
+  title: Pourquoi ajuster les valeurs aberrantes ?
 - file: m5_s2_outlier_adjustment_output.md
   order: 2.0
   variant: condensed

@@ -14,11 +14,11 @@ paginate: true
 </div>
 <div>
 
-**Ce que vous voyez :** Totaux par année civile. Chaque barre porte la variation en % par rapport à l'année précédente ; au-delà de ±10 %, elle est verte (hausse) ou rouge (baisse). Une dernière année incomplète apparaît comme une forte baisse.
+**Ce que vous voyez :** Totaux par année civile. Chaque barre porte la variation en % par rapport à l'année précédente ; au-delà de ±10 %, elle est verte (hausse) ou rouge (baisse). Une dernière année incomplète apparaît comme une forte baisse.
 
-**Formule :** Changement annuel % = (cette année – année dernière) / année dernière × 100
+**Formule :** Changement annuel % = (cette année – année dernière) / année dernière × 100
 
-**Interprétation :** Vérifiez chaque variation signalée : vrai changement de programme, problème de données ou événement attendu ?
+**Interprétation :** Vérifiez chaque variation signalée : vrai changement de programme, problème de données ou événement attendu ?
 
 </div>
 </div>

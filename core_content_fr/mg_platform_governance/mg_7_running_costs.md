@@ -6,10 +6,10 @@ paginate: true
 
 ## Ce que coûte le fonctionnement
 
-- **Hébergement dans le cloud** : environ **500 à 800 USD par an** par instance pays
-- **Utilisation de l'IA** : payée à l'usage, croît avec l'activité : environ **350 USD par mois** pour un pays type
-- **Maintenance partagée** (ingénierie, surveillance, sauvegardes) : environ **7 000 à 10 000 USD par pays et par an**, en baisse à mesure que des pays rejoignent
-- **Aucune licence** (logiciel libre) ni frais par utilisateur : au total environ **12 000 USD par an**
+- **Hébergement dans le cloud** : environ **500 à 800 USD par an** par instance pays
+- **Utilisation de l'IA** : payée à l'usage, croît avec l'activité : environ **350 USD par mois** pour un pays type
+- **Maintenance partagée** (ingénierie, surveillance, sauvegardes) : environ **7 000 à 10 000 USD par pays et par an**, en baisse à mesure que des pays rejoignent
+- **Aucune licence** (logiciel libre) ni frais par utilisateur : au total environ **12 000 USD par an**
 
 <!--
 NOTES DU PRÉSENTATEUR :

@@ -73,7 +73,10 @@ const SKIP_CLASS = /^<!--\s*_class:\s*['"]?(title-cover|section-cover|break|lead
 
 const requireWeb = createRequire(path.join(REPO_ROOT, 'web-app', 'package.json'))
 const { Marp } = requireWeb('@marp-team/marp-core')
-const newMarp = () => { const m = new Marp({ inlineSVG: true }); m.themeSet.add(themeText); return m }
+// The app appends its brand layer to every theme (marpService.ts), so measure
+// with it, or slides it pushes down are missed.
+const brandText = fs.readFileSync(path.join(REPO_ROOT, 'web-app', 'server', 'services', 'deckBrand.css'), 'utf8')
+const newMarp = () => { const m = new Marp({ inlineSVG: true }); m.themeSet.add(themeText + '\n' + brandText); return m }
 const wrap = (body) => `---\nmarp: true\ntheme: ${themeName}\npaginate: true\n---\n\n${body}`
 
 // Collect per FILE (not per section). A file can render to several slides; we
@@ -114,7 +117,9 @@ async function measure(bodies) {
   fs.mkdirSync(tmpDir, { recursive: true })
   const tmpFile = path.join(tmpDir, `page-${process.pid}.html`)
   fs.writeFileSync(tmpFile,
-    `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${html}</body></html>`)
+    `<!doctype html><html><head><meta charset="utf-8"><style>${css}
+/* page number hangs past the edge by design: not content */
+section::after{display:none!important}</style></head><body>${html}</body></html>`)
   await page.goto(pathToFileURL(tmpFile).href, { waitUntil: 'networkidle0', timeout: 120000 })
   fs.rmSync(tmpFile, { force: true })
   await page.evaluate(() => document.fonts.ready)

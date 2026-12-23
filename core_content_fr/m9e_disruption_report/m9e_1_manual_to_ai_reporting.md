@@ -13,7 +13,7 @@ paginate: true
 
 Nous expliquerons comment rédiger des prompts et explorerons ensemble les prompts pré-construits.
 
-Une personne pilote : choisissez un membre de l'équipe pour lancer les prompts. Les autres guident et contribuent.
+Une personne pilote : choisissez un membre de l'équipe pour lancer les prompts. Les autres guident et contribuent.
 
 Ensuite, toute l'équipe relit, affine et met en forme le rapport généré.
 

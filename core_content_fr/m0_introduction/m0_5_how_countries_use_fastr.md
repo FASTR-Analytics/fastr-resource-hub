@@ -4,14 +4,14 @@ theme: fastr
 paginate: true
 ---
 
-## Comment les pays utilisent-ils FASTR ?
+## Comment les pays utilisent-ils FASTR ?
 
 FASTR répond à des questions de politique définies par les pays à partir de données de routine et d'enquêtes. Les pays y entrent par des voies différentes selon leurs priorités.
 
 - **Le suivi des perturbations de services** a été le point de départ pour la Sierra Leone, le Burkina Faso, la Zambie et le Libéria, déclenché par des changements dans le financement extérieur.
 - **D'autres priorités analytiques** ont conduit le Nigéria, le Ghana et la RDC à entrer dans FASTR pour d'autres questions, l'analyse des perturbations venant en complément.
 
-Dans tous les cas, FASTR permet aux pays de :
+Dans tous les cas, FASTR permet aux pays de :
 
 - Suivre la continuité et la reprise des services
 - Identifier les disparités géographiques ou par type de service

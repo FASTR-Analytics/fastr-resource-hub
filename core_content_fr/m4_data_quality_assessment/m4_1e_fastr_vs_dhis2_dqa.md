@@ -6,23 +6,23 @@ paginate: true
 
 <!-- _class: compact -->
 
-## Analyse de la qualité : FASTR vs DHIS2
+## Analyse de la qualité : FASTR vs DHIS2
 
 **Objectif de l'évaluation**
 
-- **DHIS2 :** contrôle de routine pour améliorer la qualité dans le temps
-- **FASTR :** contrôle au service d'une question politique urgente
+- **DHIS2 :** contrôle de routine pour améliorer la qualité dans le temps
+- **FASTR :** contrôle au service d'une question politique urgente
 
 **Ajustement de la qualité des données**
 
-- **DHIS2 :** repérer les problèmes et améliorer le rapportage avec les formations sanitaires
-- **FASTR :** ajuster l'analyse pour des estimations les plus robustes possibles
+- **DHIS2 :** repérer les problèmes et améliorer le rapportage avec les formations sanitaires
+- **FASTR :** ajuster l'analyse pour des estimations les plus robustes possibles
 
 **Sélection des indicateurs, mesures et seuils**
 
-- **Indicateurs :** DHIS2 tous ; FASTR ceux d'une analyse
-- **Ponctualité :** dans l'AQD de DHIS2, pas dans FASTR
-- **Complétude :** DHIS2 rapportage et indicateur ; FASTR indicateur seul
+- **Indicateurs :** DHIS2 tous ; FASTR ceux d'une analyse
+- **Ponctualité :** dans l'AQD de DHIS2, pas dans FASTR
+- **Complétude :** DHIS2 rapportage et indicateur ; FASTR indicateur seul
 
 <!--
 NOTES DU PRÉSENTATEUR :

@@ -4,9 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## Activité : Générer un paquet de résultats
+## Activité : Générer un paquet de résultats
 
-**Dans cette session pratique, nous allons :**
+**Dans cette session pratique, nous allons :**
 
 - Passer en revue les modules d'analyse disponibles
 - Vérifier les paramètres dans Paramètres par défaut des modules, puis cocher les modules à exécuter dans l'assistant de génération

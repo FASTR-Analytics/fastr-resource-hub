@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Data Downloader : Dictionnaire de données
+## Data Downloader : Dictionnaire de données
 
 <div class="columns">
 <div>

@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Data Downloader : Connexion
+## Data Downloader : Connexion
 
 ![Écran de connexion Data Downloader](../../resources/screenshots/data_downloader/01_login.png)
 

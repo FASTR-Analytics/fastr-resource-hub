@@ -12,25 +12,25 @@ paginate: true
 <div>
 
 **Pour commencer**
-*« Montre-moi un aperçu des données : quels indicateurs, régions et périodes sont disponibles ? »*
+*« Montre-moi un aperçu des données : quels indicateurs, régions et périodes sont disponibles ? »*
 
 **Qualité des données**
-*« Analyse la complétude des données par formation sanitaire et par période. »*
+*« Analyse la complétude des données par formation sanitaire et par période. »*
 
 **Analyse**
-*« Quelles régions ou indicateurs devrions-nous prioriser pour un appui ? »*
+*« Quelles régions ou indicateurs devrions-nous prioriser pour un appui ? »*
 
 </div>
 <div>
 
 **Analyse par indicateur**
-*« Analyse les perturbations de BCG, Penta1 et Penta3 : réel vs attendu. »*
+*« Analyse les perturbations de BCG, Penta1 et Penta3 : réel vs attendu. »*
 
 **Flux de travail**
-*« Fais une présentation de 5 diapos sur [SUJET] pour [PUBLIC] : situation, tendances, comparaison régionale, recommandations. »*
+*« Fais une présentation de 5 diapos sur [SUJET] pour [PUBLIC] : situation, tendances, comparaison régionale, recommandations. »*
 
 **Rapports**
-*« Génère 3 à 5 messages clés de cette analyse pour la direction générale. »*
+*« Génère 3 à 5 messages clés de cette analyse pour la direction générale. »*
 
 </div>
 </div>

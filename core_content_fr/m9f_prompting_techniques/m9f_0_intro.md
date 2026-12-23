@@ -10,7 +10,7 @@ Dans le module Assistant IA, vous avez appris **ce qu'est l'IA** et comment pens
 
 Dans les activités à venir, vous allez faire travailler l'IA pour vous — sortir un graphique, résumer un constat, ébaucher une diapositive — et apprendre les quelques habitudes qui font la différence entre une réponse utile et une réponse frustrante.
 
-**À la fin, vous saurez :**
+**À la fin, vous saurez :**
 
 - **Demander** d'une façon qui donne une réponse ancrée et précise du premier coup
 - **Itérer** quand le premier essai n'est pas tout à fait juste

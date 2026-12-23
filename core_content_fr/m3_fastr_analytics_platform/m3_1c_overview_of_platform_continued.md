@@ -4,12 +4,12 @@ theme: fastr
 paginate: true
 ---
 
-## Des données au rapport : à la main et avec FASTR
+## Des données au rapport : à la main et avec FASTR
 
 <div class="columns-image-right">
 <div>
 
-À la main, chaque rapport est refait depuis un export DHIS2. Avec FASTR, le rapport est **lié à un paquet de résultats** : passez-le au paquet du nouveau mois et tous les graphiques se mettent à jour.
+À la main, chaque rapport est refait depuis un export DHIS2. Avec FASTR, le rapport est **lié à un paquet de résultats** : passez-le au paquet du nouveau mois et tous les graphiques se mettent à jour.
 
 </div>
 <div>

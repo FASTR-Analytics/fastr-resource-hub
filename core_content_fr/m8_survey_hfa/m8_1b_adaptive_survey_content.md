@@ -7,10 +7,10 @@ paginate: true
 <!-- _class: compact -->
 ## Contenu adaptatif, axé sur la SRMNIA-N
 
-Quatre contacts trimestriels : trois modules chaque trimestre, les sept autres une fois par an.
+Quatre contacts trimestriels : trois modules chaque trimestre, les sept autres une fois par an.
 
-- **Chaque vague :** chocs et résilience, intrants médicaux, infrastructures (questions clés ; module complet en vague 3)
-- **Caractéristiques de la formation sanitaire :** vague 1 ; ensuite, remplaçants seulement
+- **Chaque vague :** chocs et résilience, intrants médicaux, infrastructures (questions clés ; module complet en vague 3)
+- **Caractéristiques de la formation sanitaire :** vague 1 ; ensuite, remplaçants seulement
 
 | Vague 1 | Vague 2 | Vague 3 | Vague 4 |
 |-----------|-----------|-----------|-----------|

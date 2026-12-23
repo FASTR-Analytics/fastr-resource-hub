@@ -10,7 +10,7 @@ slides:
 - file: m3_1c_overview_of_platform_continued.md
   order: 1.03
   variant: full
-  title: 'Des données au rapport : à la main et avec FASTR'
+  title: 'Des données au rapport : à la main et avec FASTR'
 - file: m3_2a_accessing_platform_continued.md
   order: 2.01
   variant: full

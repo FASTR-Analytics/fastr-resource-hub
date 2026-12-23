@@ -18,7 +18,7 @@ L'assistant IA peut interroger les métriques et indicateurs des modules d'analy
 
 ### Visualisation et affichage
 
-L'assistant travaille dans le produit que vous avez ouvert. Dans une visualisation, il change la métrique, le type de graphique, les filtres et la désagrégation et met la figure à jour en direct ; dans une présentation ou un rapport, il construit et modifie des diapositives et du texte, et peut insérer des visualisations enregistrées depuis la page Produits. Sur la page Produits elle-même, il ne peut que lister les produits, puisqu'aucun paquet de résultats n'y est ouvert.
+L'assistant travaille dans le produit que vous avez ouvert. Dans une visualisation, il change la métrique, le type de graphique, les filtres et la désagrégation et met la figure à jour en direct ; dans une présentation ou un rapport, il construit et modifie des diapositives et du texte, et peut insérer des visualisations enregistrées depuis la page Produits. Sur la page Produits elle-même, il ne peut que lister les produits, puisqu'aucun paquet de résultats n'y est ouvert.
 
 ### Connaissances et documentation
 
@@ -30,7 +30,7 @@ L'assistant construit des récits qui combinent visuels et texte, mettant en év
 
 ## Comment ça fonctionne
 
-L'IA suit un principe de « lire avant de répondre » — elle ne devine jamais. Pour les questions sur les données, elle trouve la métrique pertinente, lit les valeurs réelles, et répond avec une visualisation. Pour les questions méthodologiques, elle consulte la documentation, lit les détails, et explique en langage clair.
+L'IA suit un principe de « lire avant de répondre » — elle ne devine jamais. Pour les questions sur les données, elle trouve la métrique pertinente, lit les valeurs réelles, et répond avec une visualisation. Pour les questions méthodologiques, elle consulte la documentation, lit les détails, et explique en langage clair.
 
 ## Confidentialité et partage
 
@@ -44,11 +44,11 @@ Les données sous-jacentes, les paquets de résultats, et chaque visualisation, 
 
 ## Là où l'IA apporte le plus de valeur
 
-L'assistant IA apporte le plus de valeur dans deux domaines : les **visualisations** (explorer, modifier, et comprendre des graphiques) et les **présentations** (assembler des diapos à partir de données et de graphiques sauvegardés). Elle peut aussi interroger les métriques, voir l'état des modules, et aider à comprendre la couverture des données, même si les modules et les paramètres restent gérés directement par les utilisateurs.
+L'assistant IA apporte le plus de valeur dans deux domaines : les **visualisations** (explorer, modifier, et comprendre des graphiques) et les **présentations** (assembler des diapos à partir de données et de graphiques sauvegardés). Elle peut aussi interroger les métriques, voir l'état des modules, et aider à comprendre la couverture des données, même si les modules et les paramètres restent gérés directement par les utilisateurs.
 
 ## Bien formuler ses prompts
 
-Un bon prompt comprend six éléments : (1) un objectif clair, (2) un public défini, (3) une géographie, une période et un périmètre spécifiques, (4) des consignes d'interprétation, (5) un format de sortie, et (6) des garde-fous pour garder l'IA ancrée dans les données. La règle simple : avant d'envoyer un prompt, demandez-vous s'il est évident ce que vous attendez en retour — sinon, ajoutez un détail.
+Un bon prompt comprend six éléments : (1) un objectif clair, (2) un public défini, (3) une géographie, une période et un périmètre spécifiques, (4) des consignes d'interprétation, (5) un format de sortie, et (6) des garde-fous pour garder l'IA ancrée dans les données. La règle simple : avant d'envoyer un prompt, demandez-vous s'il est évident ce que vous attendez en retour — sinon, ajoutez un détail.
 
 ## Quand l'IA aide — et quand elle n'aide pas
 
@@ -80,13 +80,13 @@ L'IA est un accélérateur, pas un décideur. Vous gardez le contrôle du jugeme
 
 La plateforme FASTR inclut un assistant IA, disponible à la demande, pour interpréter les données et rédiger des rapports.
 
-**Contexte :** souvent plus de données que de capacité d'analyse
+**Contexte :** souvent plus de données que de capacité d'analyse
 
 - Le personnel S&E a peu de temps pour des analyses approfondies
 - Les compétences analytiques varient selon les équipes et les régions
 - Tirer un récit des données demande un savoir technique et de terrain
 
-**Ce qu'il fait :** l'assistant IA aide à combler cet écart en :
+**Ce qu'il fait :** l'assistant IA aide à combler cet écart en :
 
 - Expliquant les tendances en langage clair
 - Générant des ébauches de rapports et des messages clés
@@ -101,8 +101,8 @@ La plateforme FASTR inclut un assistant IA, disponible à la demande, pour inter
 
 **Répondre aux questions sur vos données**
 
-- « Quelles régions ont le plus de valeurs aberrantes ? »
-- « Comment la complétude des rapports a-t-elle évolué ? »
+- « Quelles régions ont le plus de valeurs aberrantes ? »
+- « Comment la complétude des rapports a-t-elle évolué ? »
 - Crée graphiques et explications à la volée
 
 </div>
@@ -110,8 +110,8 @@ La plateforme FASTR inclut un assistant IA, disponible à la demande, pour inter
 
 **Expliquer la méthodologie**
 
-- « Comment détecte-t-on les valeurs aberrantes ? »
-- « Que signifie ce score de qualité des données ? »
+- « Comment détecte-t-on les valeurs aberrantes ? »
+- « Que signifie ce score de qualité des données ? »
 - S'appuie sur la documentation de la plateforme
 
 </div>
@@ -137,7 +137,7 @@ La plateforme FASTR inclut un assistant IA, disponible à la demande, pour inter
 
 - Travailler sur la visualisation ouverte, ou insérer n'importe quelle visualisation enregistrée dans une présentation
 - Examiner les données sous-jacentes de tout graphique
-- Modifier les paramètres : type de graphique, filtres, période, niveau de désagrégation
+- Modifier les paramètres : type de graphique, filtres, période, niveau de désagrégation
 - Recevoir une explication de ce que la visualisation représente
 
 </div>
@@ -145,7 +145,7 @@ La plateforme FASTR inclut un assistant IA, disponible à la demande, pour inter
 
 **Présentations** — construire des diapos à partir de vos résultats
 
-- Générer des diapos de présentation : pages de garde, séparateurs, contenu
+- Générer des diapos de présentation : pages de garde, séparateurs, contenu
 - Intégrer graphiques, tableaux et texte narratif dans les mises en page
 - Transférer des visualisations directement dans les présentations
 - Éditer, réordonner, dupliquer ou supprimer des diapos au besoin
@@ -157,16 +157,16 @@ La plateforme FASTR inclut un assistant IA, disponible à la demande, pour inter
 <!-- SLIDE:mai_4a -->
 ## Comment fonctionnent les conversations
 
-**Exemple de conversation :**
+**Exemple de conversation :**
 
-Vous : « Quelles régions ont le plus de problèmes de qualité des données ? »
-IA : *Crée un graphique montrant les scores de qualité par région*
+Vous : « Quelles régions ont le plus de problèmes de qualité des données ? »
+IA : *Crée un graphique montrant les scores de qualité par région*
 
-Vous : « Qu'est-ce qui cause le faible score dans la région Nord ? »
-IA : *Détaille les problèmes : valeurs aberrantes, lacunes de complétude, problèmes de cohérence*
+Vous : « Qu'est-ce qui cause le faible score dans la région Nord ? »
+IA : *Détaille les problèmes : valeurs aberrantes, lacunes de complétude, problèmes de cohérence*
 
-Vous : « Créez un résumé pour mon directeur »
-IA : *Construit une diapositive mettant en évidence les domaines prioritaires pour l'amélioration de la qualité des données*
+Vous : « Créez un résumé pour mon directeur »
+IA : *Construit une diapositive mettant en évidence les domaines prioritaires pour l'amélioration de la qualité des données*
 
 **Pensez à l'IA comme un analyste de données dans votre équipe** — quelqu'un qui peut instantanément extraire des rapports, créer des graphiques et répondre à vos questions sur vos données de santé.
 <!-- /SLIDE -->
@@ -174,24 +174,24 @@ IA : *Construit une diapositive mettant en évidence les domaines prioritaires p
 <!-- SLIDE:mai_6 -->
 ## Conseils pour de meilleures réponses
 
-**Soyez précis sur :**
+**Soyez précis sur :**
 
-- Quel service — « CPN1 » au lieu de « services de soins prénataux »
-- Quelle période — « 12 derniers mois » ou « 2024 »
-- Quel lieu — « Banadir » ou « toutes les régions »
+- Quel service — « CPN1 » au lieu de « services de soins prénataux »
+- Quelle période — « 12 derniers mois » ou « 2024 »
+- Quel lieu — « Banadir » ou « toutes les régions »
 
-**Vous pouvez demander :** graphiques, explications, comparaisons, rapports, tableaux de données
+**Vous pouvez demander :** graphiques, explications, comparaisons, rapports, tableaux de données
 
-**Les questions de suivi fonctionnent très bien :**
+**Les questions de suivi fonctionnent très bien :**
 
-1. Commencez large : « Montrez-moi les scores de qualité par région »
-2. Affinez : « Et pour les indicateurs CPN seulement ? »
-3. Approfondissez : « Pourquoi la région Nord est-elle si basse ? »
-4. Passez à l'action : « Créez une diapositive à ce sujet pour ma présentation »
+1. Commencez large : « Montrez-moi les scores de qualité par région »
+2. Affinez : « Et pour les indicateurs CPN seulement ? »
+3. Approfondissez : « Pourquoi la région Nord est-elle si basse ? »
+4. Passez à l'action : « Créez une diapositive à ce sujet pour ma présentation »
 <!-- /SLIDE -->
 
 <!-- SLIDE:mai_6a -->
-## Qu'est-ce qu'un bon prompt ?
+## Qu'est-ce qu'un bon prompt ?
 
 | Élément | Exemple |
 |---------|---------|
@@ -202,7 +202,7 @@ IA : *Construit une diapositive mettant en évidence les domaines prioritaires p
 | **Format de sortie** | *Trois puces pour diapo, moins de 15 mots chacune* |
 | **Garde-fous** | *Ne pas extrapoler au-delà du graphique* |
 
-**Règle simple :** relisez le prompt avant d'envoyer ; si la réponse attendue n'est pas évidente, ajoutez un détail.
+**Règle simple :** relisez le prompt avant d'envoyer ; si la réponse attendue n'est pas évidente, ajoutez un détail.
 
 <!--
 NOTES POUR LE FACILITATEUR :
@@ -224,9 +224,9 @@ NOTES POUR LE FACILITATEUR :
 <!-- SLIDE:mai_8 -->
 ## Que se passe-t-il quand vous vous déconnectez
 
-| Contenu | Sauvegardé ? | Où |
+| Contenu | Sauvegardé ? | Où |
 |---------|--------------|-------|
-| Votre conversation IA | Temporaire | Dans ce navigateur seulement, visible par vous seul ; perdue si le cache est vidé ou si vous changez de navigateur ou d'appareil |
+| Votre conversation IA | Temporaire | Dans ce navigateur seulement, visible par vous seul ; perdue si le cache est vidé ou si vous changez de navigateur ou d'appareil |
 | Présentations / rapports que vous créez | Permanent | Sur la page Produits, visibles par quiconque y a accès |
 | Visualisations sauvegardées | Permanent | Restent sur la page Produits |
 | Exports téléchargés | Permanent | Sauvegardés sur votre ordinateur |
@@ -243,7 +243,7 @@ NOTES POUR LE FACILITATEUR :
 <div class="columns">
 <div>
 
-**Privé pour vous :**
+**Privé pour vous :**
 
 - Votre conversation avec l'IA
 - Les questions que vous posez et les réponses que vous recevez
@@ -253,7 +253,7 @@ Les autres membres de l'équipe ne voient pas ce que vous explorez.
 </div>
 <div>
 
-**Partagé avec l'équipe :**
+**Partagé avec l'équipe :**
 
 - Les données sous-jacentes et les paquets de résultats
 - Les visualisations, présentations et rapports enregistrés sur la page Produits
@@ -274,7 +274,7 @@ Quiconque a accès à un produit le voit.
 | **Mohamed** (gestionnaire données) | Interroge l'IA sur les lacunes de rapportage, sauvegarde un graphique | Graphique sur la page Produits |
 | **Fatima** (chargée de programme) | Ouvre la présentation d'Amina, utilise le graphique de Mohamed, demande une explication à l'IA | Explication privée |
 
-**Deux personnes peuvent utiliser l'IA pour ajouter à la même présentation en même temps.** Chaque chat reste privé ; chaque IA voit les changements de la présentation, pas la conversation.
+**Deux personnes peuvent utiliser l'IA pour ajouter à la même présentation en même temps.** Chaque chat reste privé ; chaque IA voit les changements de la présentation, pas la conversation.
 
 <!--
 NOTES POUR LE FACILITATEUR :
@@ -288,15 +288,15 @@ NOTES POUR LE FACILITATEUR :
 <div class="columns">
 <div>
 
-L'IA suit un principe de « lire avant de répondre » — elle ne devine jamais.
+L'IA suit un principe de « lire avant de répondre » — elle ne devine jamais.
 
-**Pour les questions sur les données :**
+**Pour les questions sur les données :**
 
 1. Trouve la métrique pertinente
 2. Lit les valeurs réelles
 3. Répond avec une visualisation
 
-**Pour les questions méthodologiques :**
+**Pour les questions méthodologiques :**
 
 1. Consulte la documentation
 2. Lit les détails
@@ -322,7 +322,7 @@ L'IA suit un principe de « lire avant de répondre » — elle ne devine jamais
 </div>
 <div>
 
-**Vous gardez le contrôle de :**
+**Vous gardez le contrôle de :**
 
 - Jugement — décider ce qui compte
 - Interprétation — comprendre le contexte
@@ -344,7 +344,7 @@ L'IA interprète et explique. Vous décidez et agissez.
 <div class="columns">
 <div>
 
-**Votre interprétation du graphique :**
+**Votre interprétation du graphique :**
 
 Sur l'ensemble des districts, les valeurs aberrantes sont très faibles, tous les indicateurs en dessous de 1 % en moyenne, ce qui suggère une qualité de rapportage cohérente.
 
@@ -365,11 +365,11 @@ Sur l'ensemble des districts, les valeurs aberrantes sont très faibles, tous le
 <div class="columns">
 <div>
 
-**Votre interprétation du graphique :**
+**Votre interprétation du graphique :**
 
 Plusieurs perturbations soutenues entre 2023 et 2025, avec un service en dessous des niveaux attendus pendant les périodes ombrées en rouge.
 
-**Interprétation IA du graphique :**
+**Interprétation IA du graphique :**
 
 En août 2023, les volumes ont chuté significativement sous les niveaux attendus (12 % de déficit). La perturbation s'est intensifiée de janvier à mai 2025, février 2025 montrant l'écart le plus important à 10 100 cas (20 % sous l'attendu).
 
@@ -386,4 +386,4 @@ En août 2023, les volumes ont chuté significativement sous les niveaux attendu
 
 ---
 
-**Contact** : <fastr@worldbank.org>
+**Contact** : <fastr@worldbank.org>

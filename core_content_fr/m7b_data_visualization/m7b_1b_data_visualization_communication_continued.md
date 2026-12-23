@@ -7,10 +7,10 @@ paginate: true
 ## Choisir le bon format de rapport
 
 ### Points à considérer
-- **Public** : qui utilisera le rapport ?
-- **Objectif** : informer, convaincre, résumer ou analyser ?
-- **Niveau de détail** : un court résumé ou une analyse complète ?
-- **Accès** : comment le public recevra-t-il le rapport et l'utilisera-t-il ?
+- **Public** : qui utilisera le rapport ?
+- **Objectif** : informer, convaincre, résumer ou analyser ?
+- **Niveau de détail** : un court résumé ou une analyse complète ?
+- **Accès** : comment le public recevra-t-il le rapport et l'utilisera-t-il ?
 
 | Public | Format |
 |--------|--------|

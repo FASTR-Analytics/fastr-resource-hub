@@ -14,11 +14,11 @@ paginate: true
 </div>
 <div>
 
-**Ce que vous voyez :** Graphique linéaire des volumes de services dans le temps, par indicateur.
+**Ce que vous voyez :** Graphique linéaire des volumes de services dans le temps, par indicateur.
 
-**Ce que cela représente :** Nombre de services délivrés chaque mois ou trimestre.
+**Ce que cela représente :** Nombre de services délivrés chaque mois ou trimestre.
 
-**Interprétation :** Repérez les tendances globales et les chutes ou pics soudains à vérifier.
+**Interprétation :** Repérez les tendances globales et les chutes ou pics soudains à vérifier.
 
 </div>
 </div>

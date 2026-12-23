@@ -12,9 +12,9 @@ paginate: true
 
 **Chaque produit lit un paquet et une portée.** Une présentation, un rapport ou une visualisation les affiche sur sa ligne de la page Produits et dans le bouton en haut de son éditeur.
 
-- Nouveau mois de données ? → nouveau paquet → produits basculés
-- Pour changer le paquet ou la portée d'un produit : son **menu ⋮ → Paquet de résultats et portée…**
-- Pour voir les paquets : l'entrée **Résultats** de la navigation latérale
+- Nouveau mois de données ? → nouveau paquet → produits basculés
+- Pour changer le paquet ou la portée d'un produit : son **menu ⋮ → Paquet de résultats et portée…**
+- Pour voir les paquets : l'entrée **Résultats** de la navigation latérale
 
 <!--
 NOTES PRÉSENTATEUR :

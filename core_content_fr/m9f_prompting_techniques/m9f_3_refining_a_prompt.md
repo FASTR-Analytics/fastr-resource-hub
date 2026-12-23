@@ -11,7 +11,7 @@ paginate: true
 
 ## Activité: Affiner votre prompt (en autonomie)
 
-**Voir le document distribué :** *Affiner votre prompt*
+**Voir le document distribué :** *Affiner votre prompt*
 
 **~20 min**
 

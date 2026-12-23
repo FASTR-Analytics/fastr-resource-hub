@@ -6,9 +6,9 @@ paginate: true
 
 ## Ce que l'assistant IA peut voir, et ne peut pas voir
 
-- L'IA est **Claude, d'Anthropic** ; la clé d'accès reste sur le serveur et chaque requête passe par la plateforme
-- Elle agit par les mêmes actions que l'utilisateur : elle **ne peut jamais voir ni faire plus que l'utilisateur** qu'elle aide
-- Elle lit les résultats calculés, les mêmes chiffres qu'un utilisateur voit ; elle **ne peut ni exécuter de code ni interroger la base**
+- L'IA est **Claude, d'Anthropic** ; la clé d'accès reste sur le serveur et chaque requête passe par la plateforme
+- Elle agit par les mêmes actions que l'utilisateur : elle **ne peut jamais voir ni faire plus que l'utilisateur** qu'elle aide
+- Elle lit les résultats calculés, les mêmes chiffres qu'un utilisateur voit ; elle **ne peut ni exécuter de code ni interroger la base**
 - Chaque requête est **enregistrée**, avec une limite quotidienne par utilisateur et une limite hebdomadaire par pays
 
 <!--

@@ -5,12 +5,12 @@
 
 ## Vue d'ensemble
 
-Une analyse FASTR part d'une question à laquelle quelqu'un a besoin d'une réponse, et d'indicateurs qui permettent d'y répondre. Ce chapitre explique comment une équipe choisit les questions prioritaires de politique et de programme, et comment elle sélectionne les indicateurs de l'analyse. Le but est une analyse qui répond à un vrai besoin, que les données permettent de mener et qui correspond aux priorités nationales. Le chapitre traite quatre points :
+Une analyse FASTR part d'une question à laquelle quelqu'un a besoin d'une réponse, et d'indicateurs qui permettent d'y répondre. Ce chapitre explique comment une équipe choisit les questions prioritaires de politique et de programme, et comment elle sélectionne les indicateurs de l'analyse. Le but est une analyse qui répond à un vrai besoin, que les données permettent de mener et qui correspond aux priorités nationales. Le chapitre traite quatre points :
 
-1. **Définir les questions prioritaires :** comment formuler une question prioritaire pertinente, à laquelle on peut répondre, et qui correspond aux stratégies nationales et aux décisions à prendre
-2. **Sélectionner les indicateurs :** ce qui fait un bon indicateur FASTR (un volume élevé, une bonne complétude, et des volumes plutôt que des pourcentages)
-3. **Indicateurs de base du FASTR :** l'ensemble des indicateurs SRMNIA-N de base, et la manière dont les pays ajoutent les leurs
-4. **Préparer l'extraction des données :** ce qu'il faut décider avant l'extraction des données, décrite au chapitre suivant
+1. **Définir les questions prioritaires :** comment formuler une question prioritaire pertinente, à laquelle on peut répondre, et qui correspond aux stratégies nationales et aux décisions à prendre
+2. **Sélectionner les indicateurs :** ce qui fait un bon indicateur FASTR (un volume élevé, une bonne complétude, et des volumes plutôt que des pourcentages)
+3. **Indicateurs de base du FASTR :** l'ensemble des indicateurs SRMNIA-N de base, et la manière dont les pays ajoutent les leurs
+4. **Préparer l'extraction des données :** ce qu'il faut décider avant l'extraction des données, décrite au chapitre suivant
 
 ---
 
@@ -18,26 +18,26 @@ Une analyse FASTR part d'une question à laquelle quelqu'un a besoin d'une répo
 
 Les données de routine sont plus utiles quand la question est claire. Une question prioritaire donne sa direction à une analyse FASTR. Elle garantit que les résultats sont utiles aux décideurs et peuvent mener à des actions.
 
-Une bonne question prioritaire a cinq caractéristiques :
+Une bonne question prioritaire a cinq caractéristiques :
 
-- **Elle porte sur un sujet prioritaire :** le sujet intéresse clairement les décideurs politiques et les gestionnaires de programmes
-- **Elle est pertinente :** elle est assez importante pour justifier une analyse et éclairer une décision
-- **Elle est ancrée dans la réalité actuelle :** elle est liée aux difficultés, aux réformes ou aux chocs qui touchent la prestation des services aujourd'hui
-- **Elle compte pour des personnes précises :** elle porte sur un sujet qui importe à des personnes ou à des groupes précis qui planifient ou mettent en œuvre les services
-- **On peut y répondre :** les données, les méthodes et le temps disponibles suffisent pour y répondre
+- **Elle porte sur un sujet prioritaire :** le sujet intéresse clairement les décideurs politiques et les gestionnaires de programmes
+- **Elle est pertinente :** elle est assez importante pour justifier une analyse et éclairer une décision
+- **Elle est ancrée dans la réalité actuelle :** elle est liée aux difficultés, aux réformes ou aux chocs qui touchent la prestation des services aujourd'hui
+- **Elle compte pour des personnes précises :** elle porte sur un sujet qui importe à des personnes ou à des groupes précis qui planifient ou mettent en œuvre les services
+- **On peut y répondre :** les données, les méthodes et le temps disponibles suffisent pour y répondre
 
 ### Vérifier la pertinence
 
-Six questions aident une équipe à décider si une question est prioritaire :
+Six questions aident une équipe à décider si une question est prioritaire :
 
-- **Qui** est le public visé ?
-- **Que** ce public a-t-il besoin ou envie de savoir ?
-- **Quand** a-t-il besoin de l'information ?
-- **Quelle période ou quel événement** l'intéresse ?
-- **Pourquoi** a-t-il besoin de cette information ?
-- **Comment** utilisera-t-il les résultats ?
+- **Qui** est le public visé ?
+- **Que** ce public a-t-il besoin ou envie de savoir ?
+- **Quand** a-t-il besoin de l'information ?
+- **Quelle période ou quel événement** l'intéresse ?
+- **Pourquoi** a-t-il besoin de cette information ?
+- **Comment** utilisera-t-il les résultats ?
 
-### Quand peut-on répondre à une question ?
+### Quand peut-on répondre à une question ?
 
 On peut répondre à une question quand trois conditions sont remplies.
 
@@ -63,37 +63,37 @@ Le cadre PICO est une méthode courante, en santé publique et en recherche fond
 
 ---
 
-## Sélection des indicateurs : qu'est-ce qui fait un bon indicateur FASTR ?
+## Sélection des indicateurs : qu'est-ce qui fait un bon indicateur FASTR ?
 
-Le choix des indicateurs détermine la qualité et l'utilité d'une analyse FASTR. Les indicateurs se choisissent selon cinq critères :
+Le choix des indicateurs détermine la qualité et l'utilité d'une analyse FASTR. Les indicateurs se choisissent selon cinq critères :
 
-- **Pertinence :** l'indicateur correspond aux questions prioritaires et aux objectifs politiques
-- **Volume :** les formations sanitaires déclarent l'indicateur en nombres assez élevés pour permettre une analyse fiable
-- **Complétude :** la plupart des formations sanitaires déclarent l'indicateur, mois après mois
-- **Fréquence :** l'indicateur est déclaré assez souvent (en général tous les mois) pour une analyse en cycle rapide, c'est-à-dire une analyse répétée tous les quelques mois pour que les résultats restent à jour
-- **Type :** l'indicateur est un nombre de services fournis
+- **Pertinence :** l'indicateur correspond aux questions prioritaires et aux objectifs politiques
+- **Volume :** les formations sanitaires déclarent l'indicateur en nombres assez élevés pour permettre une analyse fiable
+- **Complétude :** la plupart des formations sanitaires déclarent l'indicateur, mois après mois
+- **Fréquence :** l'indicateur est déclaré assez souvent (en général tous les mois) pour une analyse en cycle rapide, c'est-à-dire une analyse répétée tous les quelques mois pour que les résultats restent à jour
+- **Type :** l'indicateur est un nombre de services fournis
 
-### Pourquoi choisir des indicateurs à volume élevé ?
+### Pourquoi choisir des indicateurs à volume élevé ?
 
-L'un des principaux atouts de l'approche FASTR est l'ajustement des problèmes de qualité des données. Les indicateurs à volume élevé s'y prêtent mieux, pour trois raisons :
+L'un des principaux atouts de l'approche FASTR est l'ajustement des problèmes de qualité des données. Les indicateurs à volume élevé s'y prêtent mieux, pour trois raisons :
 
-- **Les valeurs aberrantes pèsent moins :** une valeur aberrante est une valeur très éloignée de ce que la formation sanitaire déclare d'habitude. Quand les nombres sont petits, une seule valeur peut beaucoup modifier la tendance
-- **Les estimations sont plus stables :** les volumes élevés réduisent la variation aléatoire, ce qui permet de détecter les tendances de façon plus fiable
-- **Les vraies anomalies sont plus faciles à repérer :** avec des volumes élevés, il est plus facile de distinguer une vraie valeur aberrante d'une variation normale d'un mois à l'autre
+- **Les valeurs aberrantes pèsent moins :** une valeur aberrante est une valeur très éloignée de ce que la formation sanitaire déclare d'habitude. Quand les nombres sont petits, une seule valeur peut beaucoup modifier la tendance
+- **Les estimations sont plus stables :** les volumes élevés réduisent la variation aléatoire, ce qui permet de détecter les tendances de façon plus fiable
+- **Les vraies anomalies sont plus faciles à repérer :** avec des volumes élevés, il est plus facile de distinguer une vraie valeur aberrante d'une variation normale d'un mois à l'autre
 
 Les indicateurs de volume peuvent aussi être vérifiés et ajustés en continu avant que les proportions ou la couverture ne soient calculées séparément à partir d'eux.
 
-### Pourquoi choisir des indicateurs à complétude élevée ?
+### Pourquoi choisir des indicateurs à complétude élevée ?
 
-La complétude est la part des rapports attendus que les formations sanitaires envoient réellement. Les indicateurs à complétude élevée sont préférés parce que :
+La complétude est la part des rapports attendus que les formations sanitaires envoient réellement. Les indicateurs à complétude élevée sont préférés parce que :
 
-- **Les données sont plus fiables :** des données plus complètes réduisent les biais et donnent une image plus fidèle de la prestation des services
-- **L'analyse est cohérente :** une complétude élevée permet des comparaisons justes dans le temps et entre zones
-- **Les résultats risquent moins d'induire en erreur :** avec des données incomplètes, une baisse des rapports peut ressembler à une baisse de l'utilisation des services alors que rien n'a vraiment changé
+- **Les données sont plus fiables :** des données plus complètes réduisent les biais et donnent une image plus fidèle de la prestation des services
+- **L'analyse est cohérente :** une complétude élevée permet des comparaisons justes dans le temps et entre zones
+- **Les résultats risquent moins d'induire en erreur :** avec des données incomplètes, une baisse des rapports peut ressembler à une baisse de l'utilisation des services alors que rien n'a vraiment changé
 
-Des méthodes statistiques comme l'imputation peuvent combler les lacunes des données incomplètes. L'imputation estime une valeur manquante à partir des valeurs voisines ; elle repose donc sur des hypothèses sur les valeurs manquantes. Voir [Ajustement de la qualité des données](05_data_quality_adjustment.md) pour plus de détails.
+Des méthodes statistiques comme l'imputation peuvent combler les lacunes des données incomplètes. L'imputation estime une valeur manquante à partir des valeurs voisines ; elle repose donc sur des hypothèses sur les valeurs manquantes. Voir [Ajustement de la qualité des données](05_data_quality_adjustment.md) pour plus de détails.
 
-### Pourquoi choisir des indicateurs de volume ?
+### Pourquoi choisir des indicateurs de volume ?
 
 **Limites des indicateurs de proportion**
 
@@ -103,7 +103,7 @@ Des méthodes statistiques comme l'imputation peuvent combler les lacunes des do
 
 **La mortalité est un événement rare**
 
-- Les décès sont en général déclarés en petit nombre ; les indicateurs de mortalité se prêtent donc mal à des ajustements fréquents
+- Les décès sont en général déclarés en petit nombre ; les indicateurs de mortalité se prêtent donc mal à des ajustements fréquents
 - Il vaut en général mieux analyser ces indicateurs avec des données annuelles qu'avec des données mensuelles ou trimestrielles
 
 ---
@@ -112,7 +112,7 @@ Des méthodes statistiques comme l'imputation peuvent combler les lacunes des do
 
 L'approche FASTR utilise un ensemble d'indicateurs SRMNIA-N de base. SRMNIA-N désigne la santé reproductive, maternelle, néonatale, infantile et des adolescents, et la nutrition. Les indicateurs de base marquent des étapes clés de ce continuum de soins dans les pays à revenu faible et intermédiaire. Ils ont en général des volumes et une complétude plus élevés que les autres indicateurs, et ils servent d'indicateurs indirects (des repères qui représentent un ensemble plus large) de la prestation des services en général.
 
-Les indicateurs de base sont :
+Les indicateurs de base sont :
 
 - 1ère visite prénatale (CPN1)
 - 4ème visite prénatale (CPN4)
@@ -150,11 +150,11 @@ Avant l'extraction, l'équipe vérifie comment chaque indicateur retenu est sais
 -->
 
 <!-- SLIDE:m1_1 -->
-## Qu'est-ce qu'un cas d'utilisation des données ?
+## Qu'est-ce qu'un cas d'utilisation des données ?
 
 Un cas d'utilisation des données est un scénario spécifique dans lequel les données sont utilisées pour atteindre un objectif particulier ou résoudre un problème.
 
-**Pourquoi est-il important de définir un cas d'utilisation des données ?**
+**Pourquoi est-il important de définir un cas d'utilisation des données ?**
 
 - Conduit à de meilleurs résultats en alignant les efforts liés aux données sur les objectifs organisationnels
 - Guide la prise de décision en fournissant un cadre clair pour l'analyse
@@ -162,7 +162,7 @@ Un cas d'utilisation des données est un scénario spécifique dans lequel les d
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a -->
-## Nigeria : Suivi trimestriel des performances
+## Nigeria : Suivi trimestriel des performances
 
 Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de l'Initiative nationale de renouvellement du secteur de la santé -- et contribue au renforcement des systèmes en parallèle.
 
@@ -183,7 +183,7 @@ Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de 
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a2 -->
-## Guinée : suivi des progrès du dossier d'investissement
+## Guinée : suivi des progrès du dossier d'investissement
 
 Le suivi trimestriel de l'utilisation des services SRMNIA-N a aidé la Guinée à suivre son dossier d'investissement et à repérer vite les problèmes, comme cette forte baisse de la vaccination début 2024.
 
@@ -191,7 +191,7 @@ Le suivi trimestriel de l'utilisation des services SRMNIA-N a aidé la Guinée �
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a3 -->
-## Éthiopie : Suivi des résultats des programmes gouvernementaux
+## Éthiopie : Suivi des résultats des programmes gouvernementaux
 
 L'Éthiopie utilise l'analyse FASTR des données du SNIS pour suivre les résultats prioritaires d'un programme gouvernemental soutenu par la Banque mondiale et le GFF.
 
@@ -199,32 +199,32 @@ L'Éthiopie utilise l'analyse FASTR des données du SNIS pour suivre les résult
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a4 -->
-## Ghana : Évaluation mensuelle de la qualité et retour aux régions
+## Ghana : Évaluation mensuelle de la qualité et retour aux régions
 
 <div class="columns">
 <div>
 
 **Évaluation mensuelle de la qualité et retour aux régions**
 
-- Question : Comment FASTR peut-il donner à chaque région un contrôle qualité mensuel automatique, avec un retour utile ?
-- Audience : directions régionales de santé, agents d'information sanitaire, équipes de suivi
-- Résultat : tableaux de bord mensuels de qualité des données par région, avec des pistes d'amélioration
+- Question : Comment FASTR peut-il donner à chaque région un contrôle qualité mensuel automatique, avec un retour utile ?
+- Audience : directions régionales de santé, agents d'information sanitaire, équipes de suivi
+- Résultat : tableaux de bord mensuels de qualité des données par région, avec des pistes d'amélioration
 
 </div>
 <div>
 
 **Suivi de la mise en œuvre de la politique de gratuité des SSP**
 
-- Question : La gratuité des soins de santé primaires a-t-elle augmenté l'utilisation des formations sanitaires dans les régions ?
-- Audience : Direction de la PPMED et directeurs régionaux de la santé
-- Résultat : Note trimestrielle de tendance comparant les volumes de services avant et après la politique
+- Question : La gratuité des soins de santé primaires a-t-elle augmenté l'utilisation des formations sanitaires dans les régions ?
+- Audience : Direction de la PPMED et directeurs régionaux de la santé
+- Résultat : Note trimestrielle de tendance comparant les volumes de services avant et après la politique
 
 </div>
 </div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b -->
-## Quel est notre cas d'utilisation commun des données qui sera au centre de cet atelier ?
+## Quel est notre cas d'utilisation commun des données qui sera au centre de cet atelier ?
 
 <div class="columns">
 <div>
@@ -237,11 +237,11 @@ Suite à d'importants changements dans la disponibilité des ressources provenan
 </div>
 <div>
 
-**Questions clés qui se posent :**
+**Questions clés qui se posent :**
 
-- Quelle est l'ampleur des coupes, et quel effet ont-elles sur la prestation de services ?
-- Quelle est la meilleure façon de prioriser les ressources restantes ?
-- Quelles autres adaptations peuvent protéger et renforcer la prestation de services essentiels pour les femmes, les enfants et les adolescents ?
+- Quelle est l'ampleur des coupes, et quel effet ont-elles sur la prestation de services ?
+- Quelle est la meilleure façon de prioriser les ressources restantes ?
+- Quelles autres adaptations peuvent protéger et renforcer la prestation de services essentiels pour les femmes, les enfants et les adolescents ?
 
 </div>
 </div>
@@ -254,13 +254,13 @@ FASTR s'intéresse à la **prestation de services** — la qualité des données
 
 La cartographie des ressources et le suivi des dépenses (**RMET**) s'intéressent à **l'argent** — les ressources disponibles par rapport aux besoins, le financement des programmes, l'alignement des investissements sur les priorités et leur allocation équitable, et l'efficacité de l'exécution des budgets engagés. En général chaque année.
 
-Réunis, ils appuient la priorisation et l'adaptation, en répondant à une question centrale : **la disponibilité des financements correspond-elle à la performance des programmes ?**
+Réunis, ils appuient la priorisation et l'adaptation, en répondant à une question centrale : **la disponibilité des financements correspond-elle à la performance des programmes ?**
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b3 -->
 ## Trianguler FASTR et RMET
 
-Les résultats de FASTR et de RMET donnent une image cohérente de la prestation de services et peuvent être triangulés pour cerner les causes profondes plausibles des perturbations des systèmes de santé — mais seulement si quatre éléments sont alignés de manière intentionnelle :
+Les résultats de FASTR et de RMET donnent une image cohérente de la prestation de services et peuvent être triangulés pour cerner les causes profondes plausibles des perturbations des systèmes de santé — mais seulement si quatre éléments sont alignés de manière intentionnelle :
 
 - **Périodes** — les analyses couvrent des périodes comparables
 - **Désagrégation** — les données sont ventilées de la même façon (géographie, service)
@@ -269,27 +269,27 @@ Les résultats de FASTR et de RMET donnent une image cohérente de la prestation
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b4 -->
-## Activité : identifiez vos cas d'utilisation
+## Activité : identifiez vos cas d'utilisation
 
-Pensez aux décisions que votre équipe prend souvent. Quelles questions restent sans réponse dans vos données ?
+Pensez aux décisions que votre équipe prend souvent. Quelles questions restent sans réponse dans vos données ?
 
-**Discussion guidée, en petit groupe :**
+**Discussion guidée, en petit groupe :**
 
-- Vos 2 à 3 priorités de santé du moment (pays, région ou district) ?
-- Quelles questions de données reviennent le plus en réunion de revue ?
-- Dans les données DHIS2, que regardez-vous en premier, et pourquoi ?
-- Que décideriez-vous autrement avec une analyse meilleure ou plus rapide ?
-- Quels décideurs ont besoin des résultats de votre équipe ?
+- Vos 2 à 3 priorités de santé du moment (pays, région ou district) ?
+- Quelles questions de données reviennent le plus en réunion de revue ?
+- Dans les données DHIS2, que regardez-vous en premier, et pourquoi ?
+- Que décideriez-vous autrement avec une analyse meilleure ou plus rapide ?
+- Quels décideurs ont besoin des résultats de votre équipe ?
 
-**Remue-méninges ouvert, 5 minutes :** listez autant de cas d'utilisation que possible, sans trier ni juger. Pensez suivi, évaluation, planification et redevabilité.
+**Remue-méninges ouvert, 5 minutes :** listez autant de cas d'utilisation que possible, sans trier ni juger. Pensez suivi, évaluation, planification et redevabilité.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b5 -->
-## Activité : développez vos cas d'utilisation
+## Activité : développez vos cas d'utilisation
 
 En petit groupe, choisissez 1 à 2 cas d'utilisation du remue-méninges et développez chacun avec ce cadre, le plus précisément possible.
 
-**Pour chaque cas d'utilisation, définissez :**
+**Pour chaque cas d'utilisation, définissez :**
 
 - **Question de politique** — la question précise, en une phrase
 - **Pourquoi c'est important** — la décision ou l'action qui en dépend
@@ -298,19 +298,19 @@ En petit groupe, choisissez 1 à 2 cas d'utilisation du remue-méninges et déve
 - **Format du résultat** — note, tableau de bord ou fiche de score
 - **Calendrier** — pour quand, et à quelle fréquence la mettre à jour
 
-**Conseils :** partez d'une vraie décision à prendre ; soyez assez précis pour commencer demain ; restez réaliste avec vos données et outils ; pensez à qui portera les résultats.
+**Conseils :** partez d'une vraie décision à prendre ; soyez assez précis pour commencer demain ; restez réaliste avec vos données et outils ; pensez à qui portera les résultats.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1c -->
-## Qu'est-ce qu'un bon indicateur pour FASTR ?
+## Qu'est-ce qu'un bon indicateur pour FASTR ?
 
-La sélection des indicateurs est essentielle à la qualité et à l'utilité de l'analyse FASTR. Les indicateurs doivent être choisis en fonction des critères suivants :
+La sélection des indicateurs est essentielle à la qualité et à l'utilité de l'analyse FASTR. Les indicateurs doivent être choisis en fonction des critères suivants :
 
-- **Pertinence** - Cet indicateur fournit-il des données qui correspondent à nos questions et objectifs prioritaires ?
-- **Volume** - Cet indicateur est-il collecté en grand nombre, ce qui améliore la robustesse de l'analyse ?
-- **Complétude** - L'indicateur présente-t-il un taux de complétude élevé parmi les formations sanitaires déclarantes ?
-- **Fréquence** - L'indicateur est-il rapporté assez fréquemment (par exemple, tous les mois) pour permettre une analyse en cycle rapide ?
-- **Type** - Cet indicateur est-il un décompte des services fournis ?
+- **Pertinence** - Cet indicateur fournit-il des données qui correspondent à nos questions et objectifs prioritaires ?
+- **Volume** - Cet indicateur est-il collecté en grand nombre, ce qui améliore la robustesse de l'analyse ?
+- **Complétude** - L'indicateur présente-t-il un taux de complétude élevé parmi les formations sanitaires déclarantes ?
+- **Fréquence** - L'indicateur est-il rapporté assez fréquemment (par exemple, tous les mois) pour permettre une analyse en cycle rapide ?
+- **Type** - Cet indicateur est-il un décompte des services fournis ?
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_2 -->
@@ -360,9 +360,9 @@ Ces indicateurs font généralement l'objet d'un plus grand nombre de rapports e
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3 -->
-## Pourquoi se concentrer sur les indicateurs à volume élevé ?
+## Pourquoi se concentrer sur les indicateurs à volume élevé ?
 
-L'un des principaux atouts de l'approche FASTR est sa capacité à ajuster pour les problèmes de qualité des données. Les indicateurs à volume élevé sont mieux adaptés à ce processus parce que :
+L'un des principaux atouts de l'approche FASTR est sa capacité à ajuster pour les problèmes de qualité des données. Les indicateurs à volume élevé sont mieux adaptés à ce processus parce que :
 
 **Sensibilité réduite aux valeurs aberrantes**
 Dans les indicateurs à faible volume, les points de données individuels peuvent affecter les tendances de manière disproportionnée.
@@ -375,9 +375,9 @@ Des effectifs plus importants permettent de distinguer plus facilement les véri
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3a -->
-## Pourquoi privilégier la complétude ?
+## Pourquoi privilégier la complétude ?
 
-Les indicateurs à complétude élevée sont préférés parce qu'ils :
+Les indicateurs à complétude élevée sont préférés parce qu'ils :
 
 **Améliorent la fiabilité des données**
 Des données plus complètes réduisent les biais et donnent une image plus fidèle de la prestation de services.
@@ -392,7 +392,7 @@ L'imputation peut combler les données incomplètes, mais elle repose sur des hy
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3b -->
-## Pourquoi se concentrer sur les indicateurs de comptage ?
+## Pourquoi se concentrer sur les indicateurs de comptage ?
 
 **Limites des indicateurs de proportion**
 
@@ -408,4 +408,4 @@ L'imputation peut combler les données incomplètes, mais elle repose sur des hy
 
 ---
 
-**Contact** : <fastr@worldbank.org>
+**Contact** : <fastr@worldbank.org>

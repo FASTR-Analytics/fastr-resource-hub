@@ -4,9 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## Activité : Construire un tableau de bord
+## Activité : Construire un tableau de bord
 
-**Dans cette séance pratique, nous allons :**
+**Dans cette séance pratique, nous allons :**
 
 - Transformer deux questions de programme en indicateurs calculés avec des seuils
 - Générer un paquet de résultats qui inclut Valeurs des indicateurs

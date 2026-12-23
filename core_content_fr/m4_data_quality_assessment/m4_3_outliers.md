@@ -10,7 +10,7 @@ La présence de valeurs aberrantes permet de déterminer si un point de données
 
 Les valeurs aberrantes peuvent être le résultat de changements dans les activités programmatiques (comme une campagne intensifiée) ou peuvent être des problèmes de qualité des données.
 
-Pour l'analyse FASTR, nous identifions les valeurs très éloignées du volume habituel de services déclaré par la formation sanitaire. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100.
+Pour l'analyse FASTR, nous identifions les valeurs très éloignées du volume habituel de services déclaré par la formation sanitaire. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100.
 
 <!--
 PRESENTER NOTES:

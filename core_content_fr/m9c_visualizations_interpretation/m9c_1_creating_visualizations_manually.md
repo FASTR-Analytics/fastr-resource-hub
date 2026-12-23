@@ -9,7 +9,7 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Activité : Créez votre première visualisation
+## Activité : Créez votre première visualisation
 
 **Ce que vous apprendrez**
 Ce que filtre et désagrégation changent dans un graphique, et quand préférer un préréglage à Personnalisé.

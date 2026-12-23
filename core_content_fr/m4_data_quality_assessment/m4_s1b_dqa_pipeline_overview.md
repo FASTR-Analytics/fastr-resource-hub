@@ -6,7 +6,7 @@ paginate: true
 
 ## Approche FASTR de la qualité des données
 
-FASTR adopte une approche multidimensionnelle : **la qualité des données ne doit pas être un obstacle à leur utilisation**.
+FASTR adopte une approche multidimensionnelle : **la qualité des données ne doit pas être un obstacle à leur utilisation**.
 
 - Évaluer la qualité des données au niveau des formations sanitaires
 - Privilégier les indicateurs à haut volume, aux estimations plus stables

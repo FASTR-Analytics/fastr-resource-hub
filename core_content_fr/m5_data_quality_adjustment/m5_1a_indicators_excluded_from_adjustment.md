@@ -6,10 +6,10 @@ paginate: true
 
 ## Indicateurs exclus de l'ajustement
 
-Certains indicateurs sont exclus du processus d'ajustement :
+Certains indicateurs sont exclus du processus d'ajustement :
 
-- **Indicateurs de mortalité et de mortinaissance** (décès maternels, décès néonatals, décès d'enfants de moins de 5 ans, mortinaissances) : Ils représentent des événements discrets pour lesquels le lissage ou l'imputation ne sont pas appropriés
-- **Indicateurs de faible volume** : Les indicateurs qui ne dépassent jamais 100 événements déclarés au cours d'un mois donné sont exclus de l'ajustement
+- **Indicateurs de mortalité et de mortinaissance** (décès maternels, décès néonatals, décès d'enfants de moins de 5 ans, mortinaissances) : Ils représentent des événements discrets pour lesquels le lissage ou l'imputation ne sont pas appropriés
+- **Indicateurs de faible volume** : Les indicateurs qui ne dépassent jamais 100 événements déclarés au cours d'un mois donné sont exclus de l'ajustement
 
 <!--
 PRESENTER NOTES:

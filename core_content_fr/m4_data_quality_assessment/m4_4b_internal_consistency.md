@@ -6,12 +6,12 @@ paginate: true
 
 <!-- _class: two-panel -->
 
-## Pourquoi vérifier au niveau du district ?
+## Pourquoi vérifier au niveau du district ?
 
 <div class="panel-layout">
 <div>
 
-Les patients utilisent souvent plusieurs formations sanitaires d'un même district :
+Les patients utilisent souvent plusieurs formations sanitaires d'un même district :
 
 - Une femme fait sa **CPN1** au poste de santé voisin et sa **CPN4** au centre de santé
 - Un enfant reçoit **Penta1** au dispensaire local et **Penta3** à l'hôpital de district

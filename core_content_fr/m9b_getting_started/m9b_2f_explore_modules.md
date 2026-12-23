@@ -9,12 +9,12 @@ paginate: true
 <div class="columns-image-right">
 <div>
 
-Le menu **module** a deux groupes :
+Le menu **module** a deux groupes :
 
-- **Résultats principaux** : Utilisation des services
-- **Analyses complémentaires** : Évaluation de la qualité des données, Ajustements de la qualité des données, Détection des perturbations, Dénominateurs de couverture, Estimations de couverture
+- **Résultats principaux** : Utilisation des services
+- **Analyses complémentaires** : Évaluation de la qualité des données, Ajustements de la qualité des données, Détection des perturbations, Dénominateurs de couverture, Estimations de couverture
 
-**Estimations de couverture → Couverture dans le temps** : un graphique par indicateur, gris pour la routine, noir pour les enquêtes, rouge pour la projection.
+**Estimations de couverture → Couverture dans le temps** : un graphique par indicateur, gris pour la routine, noir pour les enquêtes, rouge pour la projection.
 
 </div>
 <div>

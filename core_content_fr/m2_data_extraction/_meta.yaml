@@ -6,7 +6,7 @@ slides:
 - file: m2_1_why_extract_data.md
   order: 1.0
   variant: full
-  title: Pourquoi extraire les données du DHIS2 ?
+  title: Pourquoi extraire les données du DHIS2 ?
 - file: m2_1a_extract_counts_not_percentages.md
   order: 1.01
   variant: full
@@ -18,7 +18,7 @@ slides:
 - file: m2_1d_why_extract_data_continued.md
   order: 1.04
   variant: full
-  title: Combien de données ?
+  title: Combien de données ?
 - file: m2_2_tools_for_data_extraction.md
   order: 2.0
   variant: full
@@ -34,24 +34,24 @@ slides:
 - file: m2_2c_data_downloader_login.md
   order: 2.03
   variant: full
-  title: 'Data Downloader : Connexion'
+  title: 'Data Downloader : Connexion'
 - file: m2_2d_data_downloader_overview.md
   order: 2.04
   variant: full
-  title: 'Data Downloader : Vue d''ensemble'
+  title: 'Data Downloader : Vue d''ensemble'
 - file: m2_2e_data_downloader_history.md
   order: 2.05
   variant: full
-  title: 'Data Downloader : Historique des téléchargements'
+  title: 'Data Downloader : Historique des téléchargements'
 - file: m2_2f_data_downloader_dictionary.md
   order: 2.06
   variant: full
-  title: 'Data Downloader : Dictionnaire de données'
+  title: 'Data Downloader : Dictionnaire de données'
 - file: m2_2g_data_downloader_facility_list.md
   order: 2.07
   variant: full
-  title: 'Data Downloader : liste des formations sanitaires'
+  title: 'Data Downloader : liste des formations sanitaires'
 - file: m2_2h_data_downloader_facility_map.md
   order: 2.08
   variant: full
-  title: 'Data Downloader : carte des formations sanitaires'
+  title: 'Data Downloader : carte des formations sanitaires'

@@ -11,7 +11,7 @@ paginate: true
 
 ## Activité: Explorer avec l'Assistant IA
 
-**Voir le document distribué :** *Explorer avec l'Assistant IA*
+**Voir le document distribué :** *Explorer avec l'Assistant IA*
 
 **~20 min**
 

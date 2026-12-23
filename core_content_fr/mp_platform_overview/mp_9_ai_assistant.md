@@ -11,7 +11,7 @@ paginate: true
 
 Un panneau **IA** répond à des questions sur les données, construit ou modifie des graphiques, et rédige une interprétation et un premier jet de rapport.
 
-Il travaille uniquement à partir des résultats calculés dans la plateforme : **il n'invente aucun chiffre**. L'équipe relit et décide.
+Il travaille uniquement à partir des résultats calculés dans la plateforme : **il n'invente aucun chiffre**. L'équipe relit et décide.
 
 </div>
 <div>

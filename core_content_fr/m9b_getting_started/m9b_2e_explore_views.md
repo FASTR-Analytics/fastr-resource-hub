@@ -4,14 +4,14 @@ theme: fastr
 paginate: true
 ---
 
-## Trois vues : Tableau, Dans le temps, Carte
+## Trois vues : Tableau, Dans le temps, Carte
 
 <div class="columns-image-right">
 <div>
 
-- **Tableau** : une ligne par zone, une colonne par indicateur. Filtres pour le niveau, les indicateurs et la période. **Télécharger** l'enregistre dans un fichier.
-- **Dans le temps** : un petit graphique par indicateur, par **Mois**, **Trimestre** ou **Année**, au niveau choisi.
-- **Carte** : un indicateur, un niveau, une période, coloré par zone. Nécessite les fichiers de limites administratives de votre instance.
+- **Tableau** : une ligne par zone, une colonne par indicateur. Filtres pour le niveau, les indicateurs et la période. **Télécharger** l'enregistre dans un fichier.
+- **Dans le temps** : un petit graphique par indicateur, par **Mois**, **Trimestre** ou **Année**, au niveau choisi.
+- **Carte** : un indicateur, un niveau, une période, coloré par zone. Nécessite les fichiers de limites administratives de votre instance.
 
 </div>
 <div>

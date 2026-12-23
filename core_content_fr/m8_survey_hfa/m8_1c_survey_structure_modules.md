@@ -38,7 +38,7 @@ paginate: true
 - Principales lacunes des services
 - Effet des chocs ou réformes sur les services
 - Plus fréquent et utile aux décideurs que les enquêtes classiques
-- **100 % adaptable** : les pays ajoutent, retirent ou déplacent des modules
+- **100 % adaptable** : les pays ajoutent, retirent ou déplacent des modules
 
 </div>
 

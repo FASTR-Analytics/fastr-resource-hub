@@ -6,13 +6,13 @@ paginate: true
 
 ## L'assistant IA contrôle le jeu d'indicateurs, vous le vérifiez
 
-La colonne **Vérification** indique où en est chaque indicateur :
+La colonne **Vérification** indique où en est chaque indicateur :
 
-1. **Vérification par l'IA requise** : indicateur nouveau ou modifié depuis le dernier contrôle.
-2. **Vérification humaine requise** : l'IA l'a contrôlé et indique s'il faut l'**examiner de près** ou faire une **vérification rapide**, avec une note sur ce qu'elle a modifié.
-3. **Vérifié** : une personne l'a vérifié.
+1. **Vérification par l'IA requise** : indicateur nouveau ou modifié depuis le dernier contrôle.
+2. **Vérification humaine requise** : l'IA l'a contrôlé et indique s'il faut l'**examiner de près** ou faire une **vérification rapide**, avec une note sur ce qu'elle a modifié.
+3. **Vérifié** : une personne l'a vérifié.
 
-**Demander à l'IA de vérifier** envoie l'ensemble du jeu à l'assistant : il corrige des indicateurs, en ajoute pour les questions non utilisées et met le jeu en ordre. **Vérifier les modifications de l'IA** vous fait ensuite parcourir ses changements un par un.
+**Demander à l'IA de vérifier** envoie l'ensemble du jeu à l'assistant : il corrige des indicateurs, en ajoute pour les questions non utilisées et met le jeu en ordre. **Vérifier les modifications de l'IA** vous fait ensuite parcourir ses changements un par un.
 
 <!--
 PRESENTER NOTES:

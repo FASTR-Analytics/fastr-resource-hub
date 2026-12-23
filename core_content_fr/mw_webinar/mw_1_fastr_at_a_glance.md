@@ -11,7 +11,7 @@ paginate: true
 
 ![Approches FASTR](../../resources/diagrams_fr/mw_1_approaches.svg)
 
-Cycle continu : **analyser** → **apprendre** → **renforcer** → **agir**
+Cycle continu : **analyser** → **apprendre** → **renforcer** → **agir**
 
 <!--
 Quatre approches techniques :

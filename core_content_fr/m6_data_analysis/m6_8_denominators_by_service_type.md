@@ -6,7 +6,7 @@ paginate: true
 
 ## Dénominateurs par type de service
 
-Chaque indicateur de santé correspond à une population cible spécifique :
+Chaque indicateur de santé correspond à une population cible spécifique :
 
 | Service | Population cible (dénominateur) |
 |---------|--------------------------------|

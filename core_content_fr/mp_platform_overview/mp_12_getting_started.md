@@ -21,9 +21,9 @@ paginate: true
 
 ### Prochaines étapes
 
-- [Instance prête, avec le DHIS2 du pays connecté : date]
-- [Démonstration sur les données du pays : date]
-- [Formation : dates et participants]
+- [Instance prête, avec le DHIS2 du pays connecté : date]
+- [Démonstration sur les données du pays : date]
+- [Formation : dates et participants]
 
 </div>
 </div>

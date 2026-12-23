@@ -9,7 +9,7 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Activité : Ajouter une visualisation à une diapo avec l'IA
+## Activité : Ajouter une visualisation à une diapo avec l'IA
 
 **Ce que vous apprendrez**
 Comment demander à l'IA de placer un graphique précis sur une diapo précise. L'IA ne choisit pas toujours le graphique que vous aviez en tête, vous vérifiez le résultat avant de le garder.

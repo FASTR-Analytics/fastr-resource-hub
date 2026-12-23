@@ -9,10 +9,10 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Activité : Rédiger une interprétation pour un graphique
+## Activité : Rédiger une interprétation pour un graphique
 
 **Ce que vous apprendrez**
-Une structure en trois parties pour toute interprétation. Le titre énonce la conclusion. « Ce que vous voyez » liste les faits. « Ce que cela signifie » nomme l'implication et la personne qui doit agir.
+Une structure en trois parties pour toute interprétation. Le titre énonce la conclusion. « Ce que vous voyez » liste les faits. « Ce que cela signifie » nomme l'implication et la personne qui doit agir.
 
 **Ce que vous pratiquerez**
 - Rédiger une interprétation en trois parties d'un graphique de votre choix

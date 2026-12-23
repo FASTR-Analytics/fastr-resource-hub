@@ -12,8 +12,8 @@ paginate: true
 ### Sécurité
 
 - Chaque pays a sa **propre instance**, sans accès entre pays
-- Des **totaux agrégés** seulement, les mêmes que dans le DHIS2 ; aucune donnée individuelle de patient
-- Les comptes sont approuvés par les administrateurs du ministère ; une **portée** peut limiter un utilisateur à une région
+- Des **totaux agrégés** seulement, les mêmes que dans le DHIS2 ; aucune donnée individuelle de patient
+- Les comptes sont approuvés par les administrateurs du ministère ; une **portée** peut limiter un utilisateur à une région
 - Un journal enregistre qui a modifié quoi
 
 </div>
@@ -21,8 +21,8 @@ paginate: true
 
 ### Coût et appropriation
 
-- Logiciel **libre** : ni licence, ni frais par utilisateur
-- Rien à installer : un navigateur suffit
+- Logiciel **libre** : ni licence, ni frais par utilisateur
+- Rien à installer : un navigateur suffit
 - Les administrateurs du ministère gèrent les utilisateurs, les imports de données et les paquets de résultats
 
 </div>

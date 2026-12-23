@@ -4,15 +4,15 @@ theme: fastr
 paginate: true
 ---
 
-## Séance pratique : ajouter des indicateurs en équipe
+## Séance pratique : ajouter des indicateurs en équipe
 
 Nous avons préparé un tableur d'indicateurs DHIS2 déjà repérés et sélectionnés pour la plateforme, ceux dont vous avez besoin pour reproduire vos rapports et bulletins. Il a un onglet par groupe de travail.
 
-**Comment nous travaillons : un écran à la fois.** Pour éviter les doublons, les indicateurs sont ajoutés depuis un seul ordinateur, écran partagé, et chaque groupe prend son tour.
+**Comment nous travaillons : un écran à la fois.** Pour éviter les doublons, les indicateurs sont ajoutés depuis un seul ordinateur, écran partagé, et chaque groupe prend son tour.
 
-1. **À tour de rôle** : le facilitateur partage son écran ; chaque groupe mène à son tour
-2. **Ajoutez vos indicateurs** : ouvrez l'onglet de votre groupe, ajoutez vos indicateurs comme montré, puis passez la main
-3. **Une seule importation** : quand tous les groupes ont fini, lancez une importation DHIS2 depuis cet ordinateur, puis générez un paquet de résultats
+1. **À tour de rôle** : le facilitateur partage son écran ; chaque groupe mène à son tour
+2. **Ajoutez vos indicateurs** : ouvrez l'onglet de votre groupe, ajoutez vos indicateurs comme montré, puis passez la main
+3. **Une seule importation** : quand tous les groupes ont fini, lancez une importation DHIS2 depuis cet ordinateur, puis générez un paquet de résultats
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

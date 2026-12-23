@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Quelle est l'approche FASTR pour le suivi de l'utilisation des services SRMNIA-N ?
+## Quelle est l'approche FASTR pour le suivi de l'utilisation des services SRMNIA-N ?
 
 <div class="columns-image-right">
 <div>

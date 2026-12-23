@@ -2,15 +2,15 @@ slides:
 - file: m0_1_what_is_fastr.md
   order: 1.0
   variant: full
-  title: Qu'est-ce que FASTR ?
+  title: Qu'est-ce que FASTR ?
 - file: m0_2_what_are_we_trying_to_achieve.md
   order: 2.0
   variant: full
-  title: Qu'essayons-nous d'accomplir ?
+  title: Qu'essayons-nous d'accomplir ?
 - file: m0_3_analyze_learn_strengthen_act.md
   order: 3.0
   variant: full
-  title: 'Une approche : analyser, apprendre, renforcer, agir'
+  title: 'Une approche : analyser, apprendre, renforcer, agir'
 - file: m0_4_four_complementary_pillars.md
   order: 4.0
   variant: full
@@ -18,12 +18,11 @@ slides:
 - file: m0_5_how_countries_use_fastr.md
   order: 5.0
   variant: full
-  title: Comment les pays utilisent-ils FASTR ?
+  title: Comment les pays utilisent-ils FASTR ?
 - file: m0_6_fastr_approach_rmncahn.md
   order: 6.0
   variant: full
-  title: Quelle est l'approche FASTR pour le suivi de l'utilisation des services SRMNIA-N
-    ?
+  title: Quelle est l'approche FASTR pour le suivi de l'utilisation des services SRMNIA-N ?
 - file: m0_7_from_analysis_to_action.md
   order: 7.0
   variant: full

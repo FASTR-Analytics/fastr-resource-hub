@@ -11,7 +11,7 @@ paginate: true
 <div class="columns">
 <div>
 
-**Ce que FASTR peut faire :**
+**Ce que FASTR peut faire :**
 
 - Analyser l'utilisation des services et la couverture par zone infranationale et dans le temps
 - Évaluer la préparation des services des CSP et recueillir vite l'avis des responsables de formations sanitaires
@@ -20,7 +20,7 @@ paginate: true
 </div>
 <div>
 
-**Ces données vous permettent de :**
+**Ces données vous permettent de :**
 
 - **Orienter les ressources** vers les programmes, services ou districts en retard
 - **Corriger le cap** quand les programmes n'atteignent pas les résultats prévus

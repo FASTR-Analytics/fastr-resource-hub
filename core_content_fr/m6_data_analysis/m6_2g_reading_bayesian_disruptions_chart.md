@@ -15,11 +15,11 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** le volume observé (ligne pleine), le volume attendu (ligne pointillée) et la bande de crédibilité à 95 % (grise).
+**Ce que vous voyez :** le volume observé (ligne pleine), le volume attendu (ligne pointillée) et la bande de crédibilité à 95 % (grise).
 
-**Ce que cela montre :** rouge là où l'observé passe sous la bande, un déficit ; vert là où il passe au-dessus, un excédent. Dans la bande, c'est la variation normale.
+**Ce que cela montre :** rouge là où l'observé passe sous la bande, un déficit ; vert là où il passe au-dessus, un excédent. Dans la bande, c'est la variation normale.
 
-**Interprétation :** une plage rouge signifie que les formations sanitaires qui ont rapporté ont délivré moins que prévu. Demandez ce qui s'est passé ces mois-là : ruptures de stock, grèves, insécurité, campagne ailleurs.
+**Interprétation :** une plage rouge signifie que les formations sanitaires qui ont rapporté ont délivré moins que prévu. Demandez ce qui s'est passé ces mois-là : ruptures de stock, grèves, insécurité, campagne ailleurs.
 
 </div>
 </div>

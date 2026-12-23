@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Qu'essayons-nous d'accomplir ?
+## Qu'essayons-nous d'accomplir ?
 
 Les analyses à cycle rapide accélèrent les progrès de la SRMNIA-N en renforçant la disponibilité et l'utilisation systématique et rapide des données pour la prise de décisions stratégiques.
 

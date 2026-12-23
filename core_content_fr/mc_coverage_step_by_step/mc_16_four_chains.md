@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Étape 1 : quatre services, donc quatre chaînes
+## Étape 1 : quatre services, donc quatre chaînes
 
 ![](../../resources/diagrams_fr/cov_13_quatre_chaines.svg)
 

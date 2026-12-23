@@ -9,13 +9,13 @@ paginate: true
 <div class="columns">
 <div>
 
-**Sphère de contrôle :** ce que vous décidez vous-même.
+**Sphère de contrôle :** ce que vous décidez vous-même.
 *Recherche des perdus de vue, revue des registres, activités avancées.*
 
-**Sphère d'influence :** ce sur quoi vous pouvez agir sans décider seul.
+**Sphère d'influence :** ce sur quoi vous pouvez agir sans décider seul.
 *Mobiliser les partenaires, obtenir la logistique, plaider pour des politiques.*
 
-**Sphère de préoccupation :** ce qui échappe à votre contrôle.
+**Sphère de préoccupation :** ce qui échappe à votre contrôle.
 *Politique nationale, financement extérieur, démographie. À noter comme contexte.*
 
 </div>

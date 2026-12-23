@@ -11,7 +11,7 @@ paginate: true
 
 ## Activité: Utiliser un rapport précédent comme modèle
 
-**Voir le document distribué :** *Utiliser un rapport précédent comme modèle*
+**Voir le document distribué :** *Utiliser un rapport précédent comme modèle*
 
 **~10 min**
 

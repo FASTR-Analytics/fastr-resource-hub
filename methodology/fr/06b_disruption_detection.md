@@ -5,19 +5,19 @@
 
 ## Contexte et objectif
 
-En termes simples, le module pose deux questions sur chaque formation sanitaire, chaque mois. D'abord, la formation sanitaire a-t-elle envoyé son rapport ? Ensuite, quand elle a rapporté, combien de services a-t-elle délivrés par rapport à ce qu'elle délivre habituellement à cette période de l'année ? Un total national ou de district peut baisser parce que certaines formations sanitaires n'ont pas rapporté, ou parce que celles qui ont rapporté ont délivré moins de services, et seul le second cas est une perturbation des services. Pour séparer les deux, le module compare chaque mois les chiffres rapportés aux chiffres attendus pour les mêmes formations sanitaires seulement : une formation sanitaire qui n'a pas rapporté est retirée des deux côtés. Un mois est signalé quand le chiffre rapporté est nettement en dessous ou au-dessus de l'attendu, et ce signalement invite à chercher ce qui s'est passé ce mois-là.
+En termes simples, le module pose deux questions sur chaque formation sanitaire, chaque mois. D'abord, la formation sanitaire a-t-elle envoyé son rapport ? Ensuite, quand elle a rapporté, combien de services a-t-elle délivrés par rapport à ce qu'elle délivre habituellement à cette période de l'année ? Un total national ou de district peut baisser parce que certaines formations sanitaires n'ont pas rapporté, ou parce que celles qui ont rapporté ont délivré moins de services, et seul le second cas est une perturbation des services. Pour séparer les deux, le module compare chaque mois les chiffres rapportés aux chiffres attendus pour les mêmes formations sanitaires seulement : une formation sanitaire qui n'a pas rapporté est retirée des deux côtés. Un mois est signalé quand le chiffre rapporté est nettement en dessous ou au-dessus de l'attendu, et ce signalement invite à chercher ce qui s'est passé ce mois-là.
 
 ### Objectif du module
 
 Le module Détection des perturbations identifie les mois où le volume d'un service de santé a été anormalement bas ou anormalement haut par rapport à ce que les formations sanitaires ayant rapporté ce mois-là délivrent habituellement. Il remplace la méthode par cartes de contrôle et régression par panel que FASTR utilisait jusqu'en 2026, décrite brièvement à la fin de cette page.
 
-Le module ajuste un modèle bayésien en deux parties sur des données mensuelles au niveau des formations sanitaires. Une partie modélise si chaque formation sanitaire rapporte un mois donné. L'autre modélise la quantité de service qu'une formation sanitaire délivre quand elle rapporte. Séparer ces deux questions est l'idée centrale : une baisse du total national peut venir de formations sanitaires devenues silencieuses, de formations qui délivrent moins, ou des deux, et seule la seconde est une perturbation de service.
+Le module ajuste un modèle bayésien en deux parties sur des données mensuelles au niveau des formations sanitaires. Une partie modélise si chaque formation sanitaire rapporte un mois donné. L'autre modélise la quantité de service qu'une formation sanitaire délivre quand elle rapporte. Séparer ces deux questions est l'idée centrale : une baisse du total national peut venir de formations sanitaires devenues silencieuses, de formations qui délivrent moins, ou des deux, et seule la seconde est une perturbation de service.
 
 Pour chaque indicateur, mois et zone géographique, le module produit un volume observé, un volume attendu, un intervalle de crédibilité à 95 % autour de cette attente, et un signalement quand le volume observé sort de l'intervalle.
 
 ### Raison d'être de l'analyse
 
-Les volumes de services agrégés bougent pour de nombreuses raisons : saisonnalité, tendance de long terme, ouvertures et fermetures de formations sanitaires, formations qui cessent de soumettre leurs rapports pendant quelques mois, et vrais changements dans la prestation de services. Les approches antérieures modélisaient directement la série agrégée, si bien qu'un mois où un dixième des formations sanitaires n'a pas rapporté ressemblait à un mois où chaque formation a délivré un dixième de moins.
+Les volumes de services agrégés bougent pour de nombreuses raisons : saisonnalité, tendance de long terme, ouvertures et fermetures de formations sanitaires, formations qui cessent de soumettre leurs rapports pendant quelques mois, et vrais changements dans la prestation de services. Les approches antérieures modélisaient directement la série agrégée, si bien qu'un mois où un dixième des formations sanitaires n'a pas rapporté ressemblait à un mois où chaque formation a délivré un dixième de moins.
 
 Modéliser au niveau des formations sanitaires résout ce problème. Le volume attendu d'un mois est construit uniquement à partir des formations sanitaires qui ont effectivement rapporté ce mois-là, de sorte qu'observé et attendu sont comparés sur le même ensemble de formations sanitaires. Une lacune de rapportage ne crée pas de fausse perturbation, et une vraie baisse parmi les formations sanitaires qui rapportent n'est pas masquée par l'arrivée d'un nouveau rapporteur.
 
@@ -43,11 +43,11 @@ Le modèle a été développé par Mustapha Wasseja et intégré à la plateform
 
 Le module tourne une fois par indicateur au niveau des formations sanitaires, puis agrège les résultats à chaque niveau administratif. Aucun modèle séparé n'est ajusté par province ou district.
 
-1. **Charger les données ajustées.** Les comptages mensuels par formation sanitaire viennent du module Ajustements de la qualité des données. Le comptage utilisé est soit le comptage non ajusté, soit le comptage ajusté pour les valeurs aberrantes. Les comptages imputés pour la complétude sont volontairement refusés : ce module modélise lui-même les lacunes de rapportage et doit donc les voir dans les données.
+1. **Charger les données ajustées.** Les comptages mensuels par formation sanitaire viennent du module Ajustements de la qualité des données. Le comptage utilisé est soit le comptage non ajusté, soit le comptage ajusté pour les valeurs aberrantes. Les comptages imputés pour la complétude sont volontairement refusés : ce module modélise lui-même les lacunes de rapportage et doit donc les voir dans les données.
 
 2. **Construire la grille formation sanitaire × mois.** Pour chaque indicateur, chaque formation sanitaire est appariée à chaque mois de la période. Une cellule est marquée comme rapportée quand une valeur est présente, et comme non rapportée sinon. Les mois antérieurs au tout premier rapport d'une formation sanitaire sont exclus par défaut, pour qu'une formation ouverte en cours de période ne soit pas comptée comme silencieuse avant d'exister.
 
-3. **Appliquer la politique des zéros.** Certaines instances SNIS enregistrent un zéro explicite quand une formation sanitaire a rapporté une activité nulle ; d'autres remplissent automatiquement un zéro quand rien n'a été soumis. Une règle configurable décide quels zéros sont de vrais rapports et lesquels sont reclassés comme manquants.
+3. **Appliquer la politique des zéros.** Certaines instances SNIS enregistrent un zéro explicite quand une formation sanitaire a rapporté une activité nulle ; d'autres remplissent automatiquement un zéro quand rien n'a été soumis. Une règle configurable décide quels zéros sont de vrais rapports et lesquels sont reclassés comme manquants.
 
 4. **Ajuster le modèle de rapportage (partie 1).** Un modèle de Bernoulli sur la grille complète estime, pour chaque formation sanitaire et chaque mois, la probabilité qu'elle rapporte. Le modèle comprend une tendance linéaire, des termes de saisonnalité de Fourier et un effet aléatoire par formation sanitaire.
 
@@ -73,11 +73,11 @@ La saisonnalité est représentée par des paires de termes sinus et cosinus. Le
 
 **Politique des zéros**
 
-Cinq réglages sont disponibles. `all` traite chaque zéro comme un vrai rapport d'activité nulle ; c'est le défaut. `none` traite chaque zéro comme manquant. `auto` garde un zéro comme réel seulement si la formation sanitaire a soumis au moins un autre indicateur ce mois-là, et `strict` exige en plus que cet autre indicateur soit supérieur à zéro, pour les systèmes qui remplissent des zéros sur tous les indicateurs à la fois. `detect` choisit entre `all`, `auto` et `strict` d'après la part et la structure des zéros dans les données.
+Cinq réglages sont disponibles. `all` traite chaque zéro comme un vrai rapport d'activité nulle ; c'est le défaut. `none` traite chaque zéro comme manquant. `auto` garde un zéro comme réel seulement si la formation sanitaire a soumis au moins un autre indicateur ce mois-là, et `strict` exige en plus que cet autre indicateur soit supérieur à zéro, pour les systèmes qui remplissent des zéros sur tous les indicateurs à la fois. `detect` choisit entre `all`, `auto` et `strict` d'après la part et la structure des zéros dans les données.
 
 **Formations sanitaires nouvelles et fermées**
 
-Les mois antérieurs au premier rapport sont exclus par défaut. Une fenêtre de grâce pour fermeture présumée peut aussi être fixée : les mois de grille au-delà de N mois après le dernier rapport d'une formation sanitaire sont exclus, tandis que les N premiers mois de silence comptent toujours comme non-rapportage, pour qu'un vrai effondrement du rapportage reste visible. Désactivée par défaut, parce qu'un silence en fin de série est ambigu.
+Les mois antérieurs au premier rapport sont exclus par défaut. Une fenêtre de grâce pour fermeture présumée peut aussi être fixée : les mois de grille au-delà de N mois après le dernier rapport d'une formation sanitaire sont exclus, tandis que les N premiers mois de silence comptent toujours comme non-rapportage, pour qu'un vrai effondrement du rapportage reste visible. Désactivée par défaut, parce qu'un silence en fin de série est ambigu.
 
 **Intervalles de crédibilité aux niveaux fins**
 
@@ -90,15 +90,15 @@ La plateforme propose une mesure à graphique en bande par niveau administratif,
 | Mesure | Fichier de sortie | Visualisations prédéfinies |
 |--------|-------------------|----------------------------|
 | Détection bayésienne — observé vs attendu avec IC à 95%, National | `M11_disruptions_analysis_admin_area_1.csv` | Graphique des perturbations par indicateur |
-| Même mesure, Zone administrative 2 | `M11_disruptions_analysis_admin_area_2.csv` | Graphique des perturbations par indicateur et Zone administrative 2 ; pour une Zone administrative 2 ; pour un indicateur par Zone administrative 2 |
-| Même mesure, Zone administrative 3 | `M11_disruptions_analysis_admin_area_3.csv` | Graphique des perturbations par indicateur et Zone administrative 3 pour une Zone administrative 2 ; pour une Zone administrative 3 |
-| Même mesure, Zone administrative 4 | `M11_disruptions_analysis_admin_area_4.csv` | Graphique des perturbations par indicateur et Zone administrative 4 pour une Zone administrative 3 ; pour une Zone administrative 4 |
-| Différence entre les services observés et attendus (%) | `M11_disruptions_analysis.csv` | Tableaux « Perturbation des services » par Zone administrative 2, 3 et 4 ; cartes des perturbations par Zone administrative 2 et 3 |
-| Services observés et attendus | `M11_disruptions_analysis.csv` | Aucune ; pour des tableaux et graphiques personnalisés |
+| Même mesure, Zone administrative 2 | `M11_disruptions_analysis_admin_area_2.csv` | Graphique des perturbations par indicateur et Zone administrative 2 ; pour une Zone administrative 2 ; pour un indicateur par Zone administrative 2 |
+| Même mesure, Zone administrative 3 | `M11_disruptions_analysis_admin_area_3.csv` | Graphique des perturbations par indicateur et Zone administrative 3 pour une Zone administrative 2 ; pour une Zone administrative 3 |
+| Même mesure, Zone administrative 4 | `M11_disruptions_analysis_admin_area_4.csv` | Graphique des perturbations par indicateur et Zone administrative 4 pour une Zone administrative 3 ; pour une Zone administrative 4 |
+| Différence entre les services observés et attendus (%) | `M11_disruptions_analysis.csv` | Tableaux « Perturbation des services » par Zone administrative 2, 3 et 4 ; cartes des perturbations par Zone administrative 2 et 3 |
+| Services observés et attendus | `M11_disruptions_analysis.csv` | Aucune ; pour des tableaux et graphiques personnalisés |
 
-Le graphique des perturbations montre le volume observé en ligne noire pleine et le volume attendu en ligne noire pointillée, sur une bande grise pour l'intervalle de crédibilité à 95 %. Là où la ligne observée dépasse la bande, la zone entre les deux est ombrée en vert ; là où elle tombe sous la bande, elle est ombrée en rouge. Pour les indicateurs où une hausse est défavorable, comme les décès, les couleurs peuvent être inversées avec l'option du graphique **Inverser rouge/vert pour excédent/déficit**, désactivée par défaut.
+Le graphique des perturbations montre le volume observé en ligne noire pleine et le volume attendu en ligne noire pointillée, sur une bande grise pour l'intervalle de crédibilité à 95 %. Là où la ligne observée dépasse la bande, la zone entre les deux est ombrée en vert ; là où elle tombe sous la bande, elle est ombrée en rouge. Pour les indicateurs où une hausse est défavorable, comme les décès, les couleurs peuvent être inversées avec l'option du graphique **Inverser rouge/vert pour excédent/déficit**, désactivée par défaut.
 
-La différence en pourcentage est (observé − attendu) / attendu, additionnés sur les zones et les mois affichés. Ses tableaux et cartes prédéfinis portent par défaut sur le dernier trimestre et sont colorés à 5 %, 10 % et 20 % en dessous ou au-dessus de l'attendu. Ces paliers de couleur sont des seuils fixes : seul le graphique des perturbations montre si un écart sort de l'intervalle de crédibilité.
+La différence en pourcentage est (observé − attendu) / attendu, additionnés sur les zones et les mois affichés. Ses tableaux et cartes prédéfinis portent par défaut sur le dernier trimestre et sont colorés à 5 %, 10 % et 20 % en dessous ou au-dessus de l'attendu. Ces paliers de couleur sont des seuils fixes : seul le graphique des perturbations montre si un écart sort de l'intervalle de crédibilité.
 
 ---
 
@@ -119,13 +119,13 @@ Les paramètres se règlent dans **Résultats → Paramètres par défaut des mo
 
 ### Spécifications des entrées
 
-**`M2_adjusted_data.csv`** (du module Ajustements de la qualité des données) : une ligne par formation sanitaire, indicateur et mois, avec les colonnes de comptage ajusté. Seules les colonnes clés et la colonne de comptage choisie sont lues, car le fichier peut dépasser 80 millions de lignes.
+**`M2_adjusted_data.csv`** (du module Ajustements de la qualité des données) : une ligne par formation sanitaire, indicateur et mois, avec les colonnes de comptage ajusté. Seules les colonnes clés et la colonne de comptage choisie sont lues, car le fichier peut dépasser 80 millions de lignes.
 
-**`hmis_ISO3.csv`** : utilisé uniquement pour retrouver les niveaux administratifs de chaque formation sanitaire. Le module détecte la colonne `admin_area_N` la plus profonde présente et produit des agrégations jusqu'à ce niveau.
+**`hmis_ISO3.csv`** : utilisé uniquement pour retrouver les niveaux administratifs de chaque formation sanitaire. Le module détecte la colonne `admin_area_N` la plus profonde présente et produit des agrégations jusqu'à ce niveau.
 
 ### Spécifications des sorties
 
-Les quatre fichiers par niveau partagent les mêmes colonnes, avec une ou plusieurs colonnes de zone en tête :
+Les quatre fichiers par niveau partagent les mêmes colonnes, avec une ou plusieurs colonnes de zone en tête :
 
 | Colonne | Signification |
 |---------|---------------|
@@ -146,7 +146,7 @@ Les quatre fichiers par niveau partagent les mêmes colonnes, avec une ou plusie
 
 Les niveaux qui n'existent pas dans les données du pays reçoivent un fichier vide avec les mêmes colonnes.
 
-Un cinquième fichier, `M11_disruptions_analysis.csv`, est au niveau le plus fin des données du pays (zone administrative 4, ou zone administrative 3 en l'absence de zone administrative 4). Il ne contient que les colonnes qui peuvent s'additionner : `observed`, `expected`, `expected_full`, `expected_as`, `gap_reporting`, `gap_service` et `n_facilities`. La plateforme l'additionne à n'importe quel niveau pour les deux mesures qui ne sont pas liées à un niveau. Les bornes de crédibilité, les signalements et `mean_p` restent dans les fichiers par niveau, parce qu'ils sont calculés pour chaque niveau et ne peuvent pas être additionnés à partir d'un niveau plus fin.
+Un cinquième fichier, `M11_disruptions_analysis.csv`, est au niveau le plus fin des données du pays (zone administrative 4, ou zone administrative 3 en l'absence de zone administrative 4). Il ne contient que les colonnes qui peuvent s'additionner : `observed`, `expected`, `expected_full`, `expected_as`, `gap_reporting`, `gap_service` et `n_facilities`. La plateforme l'additionne à n'importe quel niveau pour les deux mesures qui ne sont pas liées à un niveau. Les bornes de crédibilité, les signalements et `mean_p` restent dans les fichiers par niveau, parce qu'ils sont calculés pour chaque niveau et ne peuvent pas être additionnés à partir d'un niveau plus fin.
 
 ### Modèle statistique
 
@@ -172,7 +172,7 @@ avec son propre effet aléatoire par formation sanitaire $v_f$ et un paramètre 
 
 **A priori et ajustement.** Les deux effets aléatoires par formation sanitaire utilisent un a priori de complexité pénalisée sur leur précision, avec $P(\sigma > 1) = 0{,}01$. Les deux modèles sont ajustés par approximation de Laplace emboîtée intégrée (INLA), qui fournit les marginales a posteriori sans échantillonnage par chaînes de Markov et rend un modèle par formation sanitaire faisable sur des dizaines de milliers de formations sanitaires.
 
-**Base de référence attendue et intervalle.** Pour une zone $A$ et un mois $t$, avec $R_{A,t}$ l'ensemble des formations sanitaires de $A$ ayant rapporté en $t$ :
+**Base de référence attendue et intervalle.** Pour une zone $A$ et un mois $t$, avec $R_{A,t}$ l'ensemble des formations sanitaires de $A$ ayant rapporté en $t$ :
 
 $$
 \text{attendu}_{A,t} = \sum_{f \in R_{A,t}} \tilde\mu_{f,t}
@@ -191,17 +191,17 @@ et les deux écarts en découlent comme défini dans le tableau des sorties. Les
 
 ### Interprétation
 
-- Un mois avec `flag_deficit = 1` signifie que les formations sanitaires qui ont rapporté ont délivré moins que la borne inférieure du volume attendu, une fois pris en compte la tendance, la saisonnalité et les différences entre formations sanitaires. Comme l'observé et l'attendu portent sur les mêmes formations sanitaires, le signalement n'est pas dû à des formations sanitaires devenues silencieuses. C'est un signal à examiner, pas la preuve d'une baisse : l'intervalle décrit l'incertitude sur le volume attendu, pas la fourchette dans laquelle les comptages rapportés tombent normalement, si bien qu'une variation ordinaire d'un mois à l'autre peut aussi produire un signalement.
+- Un mois avec `flag_deficit = 1` signifie que les formations sanitaires qui ont rapporté ont délivré moins que la borne inférieure du volume attendu, une fois pris en compte la tendance, la saisonnalité et les différences entre formations sanitaires. Comme l'observé et l'attendu portent sur les mêmes formations sanitaires, le signalement n'est pas dû à des formations sanitaires devenues silencieuses. C'est un signal à examiner, pas la preuve d'une baisse : l'intervalle décrit l'incertitude sur le volume attendu, pas la fourchette dans laquelle les comptages rapportés tombent normalement, si bien qu'une variation ordinaire d'un mois à l'autre peut aussi produire un signalement.
 - Un mois avec `flag_surplus = 1` est le cas inverse, par exemple une campagne ou un rattrapage.
 - Un mois dans la bande n'est pas signalé et ne doit pas être lu comme un signal, même si le total brut a bougé.
-- Un grand `gap_reporting` à côté d'un petit `gap_service` signifie que le manque dans le total brut tient surtout à des rapports manquants : un problème de qualité des données plutôt que de service.
+- Un grand `gap_reporting` à côté d'un petit `gap_service` signifie que le manque dans le total brut tient surtout à des rapports manquants : un problème de qualité des données plutôt que de service.
 - `mean_p` suit la complétude du rapportage telle que le modèle la voit.
 
-Les derniers mois de la série méritent de la prudence pour une autre raison : les rapports tardifs arrivent après l'analyse, si bien que les valeurs observées les plus récentes peuvent être révisées à la hausse dans un paquet ultérieur.
+Les derniers mois de la série méritent de la prudence pour une autre raison : les rapports tardifs arrivent après l'analyse, si bien que les valeurs observées les plus récentes peuvent être révisées à la hausse dans un paquet ultérieur.
 
 ### Notes d'utilisation
 
-- **Temps d'exécution et mémoire.** Chaque indicateur ajuste deux modèles au niveau des formations sanitaires. Sur un grand réseau, une exécution prend plusieurs heures. L'intervalle par somme marginale, par défaut, est le choix pratique pour les paquets de routine ; les tirages conjoints sont à réserver à une analyse ciblée de quelques indicateurs.
+- **Temps d'exécution et mémoire.** Chaque indicateur ajuste deux modèles au niveau des formations sanitaires. Sur un grand réseau, une exécution prend plusieurs heures. L'intervalle par somme marginale, par défaut, est le choix pratique pour les paquets de routine ; les tirages conjoints sont à réserver à une analyse ciblée de quelques indicateurs.
 - **Robustesse.** Un indicateur qui ne converge pas ou dont les données sont dégénérées est ignoré avec un message dans le journal de génération, et l'exécution continue. Les sorties sont écrites après chaque indicateur.
 - **Choisir la politique des zéros.** Regardez la part de zéros dans les données ajustées et si les mois de formation sanitaire entièrement à zéro couvrent beaucoup d'indicateurs à la fois. Si les zéros sont rares, `all` convient. Si le système remplit des zéros en bloc, utilisez `strict` ou laissez `detect` choisir.
 - **Lien avec les modules de qualité des données.** Parce que le module modélise lui-même le rapportage, il doit recevoir des comptages qui contiennent encore les lacunes de rapportage. Le faire tourner sur des comptages imputés pour la complétude ferait paraître chaque mois entièrement rapporté et supprimerait l'information dont la partie 1 a besoin.
@@ -215,7 +215,7 @@ Les derniers mois de la série méritent de la prudence pour une autre raison : 
 
 ## Méthode antérieure (cartes de contrôle, utilisée jusqu'en 2026)
 
-Jusqu'en 2026, FASTR détectait les perturbations par des cartes de contrôle et une régression par panel appliquées aux volumes de services additionnés par province ou par district. Cette méthode a été remplacée par le modèle bayésien décrit ci-dessus parce qu'elle modélisait le total de la zone et non chaque formation sanitaire. Les rapports manquants étaient comblés puis modélisés avec le reste, si bien qu'un mois où certaines formations sanitaires n'avaient pas rapporté pouvait ressembler à une baisse des services, et les écarts étaient jugés par rapport à des seuils fixes plutôt que par rapport à l'incertitude du modèle. Les résultats des deux méthodes ne sont pas directement comparables : les chiffres de perturbation des rapports produits avec la méthode antérieure ne doivent pas être mis côte à côte avec ceux du module Détection des perturbations. Le code de la méthode antérieure reste dans l'historique du dépôt [FASTR-Analytics/modules](https://github.com/FASTR-Analytics/modules), comme module `m003`.
+Jusqu'en 2026, FASTR détectait les perturbations par des cartes de contrôle et une régression par panel appliquées aux volumes de services additionnés par province ou par district. Cette méthode a été remplacée par le modèle bayésien décrit ci-dessus parce qu'elle modélisait le total de la zone et non chaque formation sanitaire. Les rapports manquants étaient comblés puis modélisés avec le reste, si bien qu'un mois où certaines formations sanitaires n'avaient pas rapporté pouvait ressembler à une baisse des services, et les écarts étaient jugés par rapport à des seuils fixes plutôt que par rapport à l'incertitude du modèle. Les résultats des deux méthodes ne sont pas directement comparables : les chiffres de perturbation des rapports produits avec la méthode antérieure ne doivent pas être mis côte à côte avec ceux du module Détection des perturbations. Le code de la méthode antérieure reste dans l'historique du dépôt [FASTR-Analytics/modules](https://github.com/FASTR-Analytics/modules), comme module `m003`.
 
 | | Méthode antérieure | Méthode bayésienne |
 |---|---|---|
@@ -244,7 +244,7 @@ Jusqu'en 2026, FASTR détectait les perturbations par des cartes de contrôle et
 
 <!-- SLIDE:m6_2e -->
 <!-- _class: output -->
-## Version bayésienne : deux questions par formation sanitaire
+## Version bayésienne : deux questions par formation sanitaire
 
 <div class="output-layout">
 <div class="output-viz">
@@ -254,11 +254,11 @@ Jusqu'en 2026, FASTR détectait les perturbations par des cartes de contrôle et
 </div>
 <div class="output-text">
 
-**Question 1 :** cette formation sanitaire a-t-elle rapporté ce mois-ci ? Posée pour chaque formation sanitaire et chaque mois.
+**Question 1 :** cette formation sanitaire a-t-elle rapporté ce mois-ci ? Posée pour chaque formation sanitaire et chaque mois.
 
-**Question 2 :** quand elle rapporte, combien délivre-t-elle ? Posée seulement pour les mois avec un rapport.
+**Question 2 :** quand elle rapporte, combien délivre-t-elle ? Posée seulement pour les mois avec un rapport.
 
-**Pourquoi les séparer :** un total bas peut venir de formations sanitaires silencieuses ou de formations qui délivrent moins. Seul le second cas est une perturbation de service.
+**Pourquoi les séparer :** un total bas peut venir de formations sanitaires silencieuses ou de formations qui délivrent moins. Seul le second cas est une perturbation de service.
 
 </div>
 </div>
@@ -312,11 +312,11 @@ NOTES POUR LE PRÉSENTATEUR :
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** le volume observé (ligne pleine), le volume attendu (ligne pointillée) et la bande de crédibilité à 95 % (grise).
+**Ce que vous voyez :** le volume observé (ligne pleine), le volume attendu (ligne pointillée) et la bande de crédibilité à 95 % (grise).
 
-**Ce que cela montre :** rouge là où l'observé passe sous la bande, un déficit ; vert là où il passe au-dessus, un excédent. Dans la bande, c'est la variation normale.
+**Ce que cela montre :** rouge là où l'observé passe sous la bande, un déficit ; vert là où il passe au-dessus, un excédent. Dans la bande, c'est la variation normale.
 
-**Interprétation :** une plage rouge signifie que les formations sanitaires qui ont rapporté ont délivré moins que prévu. Demandez ce qui s'est passé ces mois-là : ruptures de stock, grèves, insécurité, campagne ailleurs.
+**Interprétation :** une plage rouge signifie que les formations sanitaires qui ont rapporté ont délivré moins que prévu. Demandez ce qui s'est passé ces mois-là : ruptures de stock, grèves, insécurité, campagne ailleurs.
 
 </div>
 </div>
@@ -332,7 +332,7 @@ NOTES POUR LE PRÉSENTATEUR :
 
 <!-- SLIDE:m6_2h -->
 <!-- _class: output -->
-## Écart de rapportage ou écart de service ?
+## Écart de rapportage ou écart de service ?
 
 <div class="output-layout">
 <div class="output-viz">
@@ -342,11 +342,11 @@ NOTES POUR LE PRÉSENTATEUR :
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** trois barres pour une zone et un mois : l'attendu si toutes les formations sanitaires avaient rapporté, l'attendu vu qui rapporte d'habitude, et l'observé.
+**Ce que vous voyez :** trois barres pour une zone et un mois : l'attendu si toutes les formations sanitaires avaient rapporté, l'attendu vu qui rapporte d'habitude, et l'observé.
 
-**Ce que cela montre :** la première marche est **l'écart de rapportage**, des rapports manquants. La seconde est **l'écart de service**, un vrai changement de prestation.
+**Ce que cela montre :** la première marche est **l'écart de rapportage**, des rapports manquants. La seconde est **l'écart de service**, un vrai changement de prestation.
 
-**Interprétation :** un grand écart de rapportage est un problème de données à régler avec les formations sanitaires. Un grand écart de service est une question pour le programme.
+**Interprétation :** un grand écart de rapportage est un problème de données à régler avec les formations sanitaires. Un grand écart de service est une question pour le programme.
 
 </div>
 </div>
@@ -360,16 +360,16 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_2i -->
-## Perturbations : paramètres
+## Perturbations : paramètres
 
 Réglés dans Résultats → Paramètres par défaut des modules, pour les paquets générés ensuite.
 
 | Paramètre | Description |
 |-----------|-------------|
 | **Variable de comptage** | Ajusté pour les valeurs aberrantes (défaut) ou non ajusté |
-| **Termes de saisonnalité de Fourier (K)** | Défaut 2 ; 3–4 pour les campagnes |
-| **Tirages a posteriori** | Défaut non ; oui est bien plus lent |
-| **Traitement des zéros** | Défaut all ; aussi none, auto / strict, detect |
+| **Termes de saisonnalité de Fourier (K)** | Défaut 2 ; 3–4 pour les campagnes |
+| **Tirages a posteriori** | Défaut non ; oui est bien plus lent |
+| **Traitement des zéros** | Défaut all ; aussi none, auto / strict, detect |
 | **Exclure les mois avant le premier rapport** | Défaut oui |
 | **Grâce de fermeture (mois)** | Défaut 0 (désactivé) |
 
@@ -387,7 +387,7 @@ NOTES POUR LE PRÉSENTATEUR :
 
 <!-- SLIDE:m6_s2c -->
 <!-- _class: output -->
-## Détection des perturbations (bayésienne) : quoi regarder
+## Détection des perturbations (bayésienne) : quoi regarder
 
 <div class="output-layout">
 <div class="output-viz">
@@ -397,11 +397,11 @@ NOTES POUR LE PRÉSENTATEUR :
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** observé (plein) vs attendu (pointillé) avec une bande grise à 95 %, pour les formations sanitaires qui ont rapporté chaque mois.
+**Ce que vous voyez :** observé (plein) vs attendu (pointillé) avec une bande grise à 95 %, pour les formations sanitaires qui ont rapporté chaque mois.
 
-**Ce que cela montre :** rouge sous la bande, c'est un déficit parmi les formations sanitaires qui rapportent, pas des rapports manquants. Vert au-dessus, c'est un excédent.
+**Ce que cela montre :** rouge sous la bande, c'est un déficit parmi les formations sanitaires qui rapportent, pas des rapports manquants. Vert au-dessus, c'est un excédent.
 
-**Interprétation :** plusieurs mois rouges d'affilée sont le motif sur lequel agir. Regardez d'abord l'écart de rapportage, puis demandez au programme ce qui s'est passé.
+**Interprétation :** plusieurs mois rouges d'affilée sont le motif sur lequel agir. Regardez d'abord l'écart de rapportage, puis demandez au programme ce qui s'est passé.
 
 </div>
 </div>

@@ -6,10 +6,10 @@ paginate: true
 
 ## Valeurs observées et valeurs reportées
 
-Une question n'est pas forcément posée à chaque vague. Les résultats existent en deux versions :
+Une question n'est pas forcément posée à chaque vague. Les résultats existent en deux versions :
 
-- **Observées** : uniquement les vagues où l'indicateur a été mesuré
-- **Avec valeurs reportées** : une vague sans aucune valeur reprend les valeurs de la vague mesurée précédente (ou de la suivante, pour un manque avant la première vague)
+- **Observées** : uniquement les vagues où l'indicateur a été mesuré
+- **Avec valeurs reportées** : une vague sans aucune valeur reprend les valeurs de la vague mesurée précédente (ou de la suivante, pour un manque avant la première vague)
 
 Les valeurs reportées ne sont pas de nouvelles données. Le signaler dans la légende de toute figure qui les utilise.
 

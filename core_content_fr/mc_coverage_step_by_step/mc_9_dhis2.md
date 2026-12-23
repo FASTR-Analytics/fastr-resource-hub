@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Ce que dit DHIS2 : 8 000 femmes sont venues
+## Ce que dit DHIS2 : 8 000 femmes sont venues
 
 ![](../../resources/diagrams_fr/cov_07_dhis2.svg)
 

@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Couverture : paramètres
+## Couverture : paramètres
 
 | Paramètre | Description |
 |-----------|-------------|

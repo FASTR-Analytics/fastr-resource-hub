@@ -18,7 +18,7 @@ paginate: true
 </div>
 <div>
 
-**Pourquoi des volumes ?**
+**Pourquoi des volumes ?**
 
 - Un pourcentage plafonne à 100 et masque le volume et les valeurs aberrantes.
 - Des pourcentages de formations sanitaires de tailles différentes ne s'additionnent pas.

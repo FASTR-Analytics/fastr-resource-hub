@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Combien de données ?
+## Combien de données ?
 
 **Analyse FASTR initiale**
 
@@ -14,5 +14,5 @@ paginate: true
 **Mise à jour régulière de l'analyse FASTR**
 
 - Partez de la base existante et ajoutez les mois récents manquants (en général trois pour une analyse trimestrielle)
-- Reprenez aussi les trois mois précédents : les données récentes changent souvent (rapports tardifs, ajustements de qualité)
+- Reprenez aussi les trois mois précédents : les données récentes changent souvent (rapports tardifs, ajustements de qualité)
 - Si les données historiques ont pu beaucoup changer, retéléchargez une période plus longue

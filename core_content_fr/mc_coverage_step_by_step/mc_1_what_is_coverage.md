@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## La couverture, c'est quoi ?
+## La couverture, c'est quoi ?
 
 ![](../../resources/diagrams_fr/cov_21_couverture_def.svg)
 

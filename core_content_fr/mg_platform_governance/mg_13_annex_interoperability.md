@@ -4,12 +4,12 @@ theme: fastr
 paginate: true
 ---
 
-## Annexe technique : données entrantes et sortantes
+## Annexe technique : données entrantes et sortantes
 
-- **DHIS2** : les données sont importées par l'API web du DHIS2, qui ne demande qu'un accès en lecture ; rien n'est réécrit dans le DHIS2
-- **Fichiers** : les données d'enquêtes et d'autres jeux de données peuvent être téléversés en CSV
-- **Exports** : graphiques, présentations et rapports se téléchargent en PowerPoint, PDF ou Word ; les tableaux en CSV
-- **Outils d'IA extérieurs** : une connexion en lecture seule (MCP) au paquet de résultats épinglé, avec le compte de l'utilisateur
+- **DHIS2** : les données sont importées par l'API web du DHIS2, qui ne demande qu'un accès en lecture ; rien n'est réécrit dans le DHIS2
+- **Fichiers** : les données d'enquêtes et d'autres jeux de données peuvent être téléversés en CSV
+- **Exports** : graphiques, présentations et rapports se téléchargent en PowerPoint, PDF ou Word ; les tableaux en CSV
+- **Outils d'IA extérieurs** : une connexion en lecture seule (MCP) au paquet de résultats épinglé, avec le compte de l'utilisateur
 
 <!--
 NOTES DU PRÉSENTATEUR :

@@ -4,14 +4,14 @@ theme: fastr
 paginate: true
 ---
 
-## Perturbations : ce que le volume aurait dû être
+## Perturbations : ce que le volume aurait dû être
 
 <div class="columns-image-right">
 <div>
 
 Pour chaque service, la plateforme estime le volume attendu à partir de l'historique de chaque établissement, de la tendance et de la saison, et signale les mois nettement au-dessus ou en dessous.
 
-Elle ne compare que les établissements qui ont rapporté : un manque de rapports n'est pas pris pour une baisse des services.
+Elle ne compare que les établissements qui ont rapporté : un manque de rapports n'est pas pris pour une baisse des services.
 
 Un tableau de bord montre ce qui a été déclaré. FASTR dit si c'est anormal, depuis quand, de combien et où.
 

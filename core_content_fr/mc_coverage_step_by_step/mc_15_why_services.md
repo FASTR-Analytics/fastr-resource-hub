@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Étape 1 : pourquoi ces quatre services ?
+## Étape 1 : pourquoi ces quatre services ?
 
 ![](../../resources/diagrams_fr/cov_20_pourquoi_services.svg)
 

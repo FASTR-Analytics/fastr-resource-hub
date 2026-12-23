@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Pourquoi se concentrer sur les indicateurs de comptage ?
+## Pourquoi se concentrer sur les indicateurs de comptage ?
 
 **Limites des indicateurs de proportion**
 

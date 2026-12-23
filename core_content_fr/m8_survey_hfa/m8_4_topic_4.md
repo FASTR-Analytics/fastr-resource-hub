@@ -4,11 +4,11 @@ theme: fastr
 paginate: true
 ---
 
-## Les enquêtes FOSA dans la plateforme : des fichiers d'enquête aux résultats
+## Les enquêtes FOSA dans la plateforme : des fichiers d'enquête aux résultats
 
 ![Des fichiers d'enquête aux résultats](../../resources/diagrams_fr/hfa_platform_flow.svg)
 
-Chaque vague d'enquête passe par les mêmes cinq étapes. Les étapes de paramétrage demandent la permission **Configurer les données** ; toute personne qui a accès à la plateforme peut explorer les résultats.
+Chaque vague d'enquête passe par les mêmes cinq étapes. Les étapes de paramétrage demandent la permission **Configurer les données** ; toute personne qui a accès à la plateforme peut explorer les résultats.
 
 <!--
 PRESENTER NOTES:

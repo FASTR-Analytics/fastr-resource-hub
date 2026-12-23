@@ -4,16 +4,16 @@ theme: fastr
 paginate: true
 ---
 
-## Perturbations : paramètres
+## Perturbations : paramètres
 
 Réglés dans Résultats → Paramètres par défaut des modules, pour les paquets générés ensuite.
 
 | Paramètre | Description |
 |-----------|-------------|
 | **Variable de comptage** | Ajusté pour les valeurs aberrantes (défaut) ou non ajusté |
-| **Termes de saisonnalité de Fourier (K)** | Défaut 2 ; 3–4 pour les campagnes |
-| **Tirages a posteriori** | Défaut non ; oui est bien plus lent |
-| **Traitement des zéros** | Défaut all ; aussi none, auto / strict, detect |
+| **Termes de saisonnalité de Fourier (K)** | Défaut 2 ; 3–4 pour les campagnes |
+| **Tirages a posteriori** | Défaut non ; oui est bien plus lent |
+| **Traitement des zéros** | Défaut all ; aussi none, auto / strict, detect |
 | **Exclure les mois avant le premier rapport** | Défaut oui |
 | **Grâce de fermeture (mois)** | Défaut 0 (désactivé) |
 

@@ -13,7 +13,7 @@ paginate: true
 | ❌ | Résultats CPN1, CPN4 et CPN1 précoce |
 | ✅ | Les CPN1 restent stables, mais les CPN4 affichent un déficit persistant |
 
-**Chaque interprétation doit répondre à trois questions :**
+**Chaque interprétation doit répondre à trois questions :**
 
 - Ce que vous **voyez** dans le graphique (tendance, chiffres)
 - Ce que cela **signifie** pour le programme

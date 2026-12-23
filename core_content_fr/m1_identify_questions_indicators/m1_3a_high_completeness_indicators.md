@@ -4,9 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-## Pourquoi privilégier la complétude ?
+## Pourquoi privilégier la complétude ?
 
-Les indicateurs à complétude élevée sont préférés parce qu'ils :
+Les indicateurs à complétude élevée sont préférés parce qu'ils :
 
 **Améliorent la fiabilité des données**
 Des données plus complètes réduisent les biais et donnent une image plus fidèle de la prestation de services.

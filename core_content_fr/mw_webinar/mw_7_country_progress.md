@@ -8,7 +8,7 @@ paginate: true
 
 Des pays à travers l'Afrique et au-delà utilisent FASTR pour renforcer l'analyse des données de santé de routine.
 
-**Ce que les pays font avec FASTR :**
+**Ce que les pays font avec FASTR :**
 
 - **Revues de performance** — Revues infranationales régulières avec les productions FASTR
 - **Tableaux de bord trimestriels** — Tableaux de bord SRMNIA-N pour le suivi des programmes

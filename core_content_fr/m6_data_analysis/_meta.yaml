@@ -26,7 +26,7 @@ slides:
 - file: m6_2e_bayesian_two_questions_per_facility.md
   order: 2.05
   variant: full
-  title: 'Version bayésienne : deux questions par formation sanitaire'
+  title: 'Version bayésienne : deux questions par formation sanitaire'
 - file: m6_2f_bayesian_expected_volume.md
   order: 2.06
   variant: full
@@ -38,11 +38,11 @@ slides:
 - file: m6_2h_reporting_gap_vs_service_gap.md
   order: 2.08
   variant: full
-  title: Écart de rapportage ou écart de service ?
+  title: Écart de rapportage ou écart de service ?
 - file: m6_2i_disruption_detection_configuration_parameters.md
   order: 2.09
   variant: full
-  title: 'Perturbations : paramètres'
+  title: 'Perturbations : paramètres'
 - file: m6_5b_coverage_section_opener.md
   order: 5.02
   variant: full
@@ -86,15 +86,15 @@ slides:
 - file: m6_14_coverage_output_national.md
   order: 14.0
   variant: full
-  title: 'Sortie de couverture : tendances nationales'
+  title: 'Sortie de couverture : tendances nationales'
 - file: m6_14b_coverage_output_subnational.md
   order: 14.02
   variant: full
-  title: 'Sortie de couverture : comparaison infranationale'
+  title: 'Sortie de couverture : comparaison infranationale'
 - file: m6_19_coverage_configuration_parameters.md
   order: 19.0
   variant: full
-  title: 'Couverture : paramètres'
+  title: 'Couverture : paramètres'
 - file: m6_20_fastr_pipeline_adds_on_top_of_dhis2.md
   order: 20.0
   variant: full
@@ -110,7 +110,7 @@ slides:
 - file: m6_s0b_what_is_service_utilization.md
   order: 0.02
   variant: condensed
-  title: Qu'est-ce que l'utilisation des services ?
+  title: Qu'est-ce que l'utilisation des services ?
 - file: m6_s0c_indicator_directionality.md
   order: 0.03
   variant: condensed
@@ -130,19 +130,19 @@ slides:
 - file: m6_s2_utilization_detecting_changes.md
   order: 2.0
   variant: condensed
-  title: 'Utilisation des services : détecter les changements'
+  title: 'Utilisation des services : détecter les changements'
 - file: m6_s2c_bayesian_disruption_what_to_look_at.md
   order: 2.03
   variant: condensed
-  title: 'Détection des perturbations (bayésienne) : quoi regarder'
+  title: 'Détection des perturbations (bayésienne) : quoi regarder'
 - file: m6_s3_coverage_methods.md
   order: 3.0
   variant: condensed
-  title: Qu'est-ce que la couverture ?
+  title: Qu'est-ce que la couverture ?
 - file: m6_s3c_coverage_example.md
   order: 3.03
   variant: condensed
-  title: 'Exemple de couverture : CPN4+'
+  title: 'Exemple de couverture : CPN4+'
 - file: m6_s3f_five_denominator_options.md
   order: 3.06
   variant: condensed
@@ -166,11 +166,11 @@ slides:
 - file: m6_s4_coverage_interpretation.md
   order: 4.0
   variant: condensed
-  title: 'Résultats de couverture : Tendances nationales'
+  title: 'Résultats de couverture : Tendances nationales'
 - file: m6_s4b_coverage_interpretation.md
   order: 4.02
   variant: condensed
-  title: 'Résultats de couverture : Comparaison infranationale'
+  title: 'Résultats de couverture : Comparaison infranationale'
 - file: m6_s6_fastr_value_beyond_dhis2.md
   order: 6.0
   variant: condensed

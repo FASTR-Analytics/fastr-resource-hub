@@ -5,7 +5,7 @@ paginate: true
 ---
 
 <!-- _class: output -->
-## Version bayésienne : deux questions par formation sanitaire
+## Version bayésienne : deux questions par formation sanitaire
 
 <div class="output-layout">
 <div class="output-viz">
@@ -15,11 +15,11 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Question 1 :** cette formation sanitaire a-t-elle rapporté ce mois-ci ? Posée pour chaque formation sanitaire et chaque mois.
+**Question 1 :** cette formation sanitaire a-t-elle rapporté ce mois-ci ? Posée pour chaque formation sanitaire et chaque mois.
 
-**Question 2 :** quand elle rapporte, combien délivre-t-elle ? Posée seulement pour les mois avec un rapport.
+**Question 2 :** quand elle rapporte, combien délivre-t-elle ? Posée seulement pour les mois avec un rapport.
 
-**Pourquoi les séparer :** un total bas peut venir de formations sanitaires silencieuses ou de formations qui délivrent moins. Seul le second cas est une perturbation de service.
+**Pourquoi les séparer :** un total bas peut venir de formations sanitaires silencieuses ou de formations qui délivrent moins. Seul le second cas est une perturbation de service.
 
 </div>
 </div>

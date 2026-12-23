@@ -8,9 +8,9 @@ paginate: true
 
 Les valeurs aberrantes sont des valeurs très éloignées du volume habituel d'une formation sanitaire, le plus souvent anormalement **élevées**. Elles viennent d'erreurs de saisie ou de vrais changements programmatiques (ex. campagnes).
 
-**Note :** le contrôle mesure l'écart à la médiane dans les deux sens : une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100. La plupart des mois bas sont sous ce seuil.
+**Note :** le contrôle mesure l'écart à la médiane dans les deux sens : une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100. La plupart des mois bas sont sous ce seuil.
 
-**Comment les valeurs aberrantes sont identifiées :** Pour chaque formation et indicateur, on évalue la variation des rapports mensuels. Une valeur est signalée si elle s'écarte nettement du schéma habituel de la formation (seuils statistiques basés sur l'écart absolu médian).
+**Comment les valeurs aberrantes sont identifiées :** Pour chaque formation et indicateur, on évalue la variation des rapports mensuels. Une valeur est signalée si elle s'écarte nettement du schéma habituel de la formation (seuils statistiques basés sur l'écart absolu médian).
 
 <!--
 PRESENTER NOTES:

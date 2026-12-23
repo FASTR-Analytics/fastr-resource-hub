@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Data Downloader : liste des formations sanitaires
+## Data Downloader : liste des formations sanitaires
 
 <div class="columns">
 <div>

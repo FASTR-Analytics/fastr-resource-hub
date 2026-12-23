@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Étape 3 : importer les données, quatre étapes
+## Étape 3 : importer les données, quatre étapes
 
 **Données → SNIS → Données → Importations**, puis **Nouvelle importation DHIS2**.
 

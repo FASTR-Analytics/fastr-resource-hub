@@ -8,7 +8,7 @@ paginate: true
 
 ## Sondage Zoom
 
-**Quelle est la meilleure description de votre expérience avec les produits FASTR dans votre pays ?**
+**Quelle est la meilleure description de votre expérience avec les produits FASTR dans votre pays ?**
 
 - A. Je ne connais pas encore FASTR
 - B. Je connais FASTR mais je n'ai pas encore utilisé les outils

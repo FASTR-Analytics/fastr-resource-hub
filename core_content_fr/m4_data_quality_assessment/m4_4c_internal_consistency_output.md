@@ -5,7 +5,7 @@ paginate: true
 ---
 
 <!-- _class: output -->
-## Sortie : cohérence interne
+## Sortie : cohérence interne
 
 <div class="output-layout">
 <div class="output-viz">
@@ -15,11 +15,11 @@ paginate: true
 </div>
 <div class="output-text">
 
-**Ce que vous voyez :** Carte de chaleur montrant le pourcentage de districts où les paires d'indicateurs respectent les relations attendues (par ex. CPN1 ≥ CPN4).
+**Ce que vous voyez :** Carte de chaleur montrant le pourcentage de districts où les paires d'indicateurs respectent les relations attendues (par ex. CPN1 ≥ CPN4).
 
-**Formule :** Cohérence % = (districts respectant le critère / total des districts) × 100
+**Formule :** Cohérence % = (districts respectant le critère / total des districts) × 100
 
-**Interprétation :** Une faible cohérence peut indiquer des problèmes de flux de données, des doubles comptages, ou un sous-rapportage systématique au niveau du district.
+**Interprétation :** Une faible cohérence peut indiquer des problèmes de flux de données, des doubles comptages, ou un sous-rapportage systématique au niveau du district.
 
 </div>
 </div>

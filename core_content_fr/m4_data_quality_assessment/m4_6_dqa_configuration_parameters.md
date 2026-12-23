@@ -4,14 +4,14 @@ theme: fastr
 paginate: true
 ---
 
-## Module AQD : paramètres de configuration
+## Module AQD : paramètres de configuration
 
-- **Seuil de proportion pour la détection des valeurs aberrantes** : part du volume au-delà de laquelle une formation sanitaire-mois est aberrante
-- **Seuil de comptage minimum pour considération** : volume minimum pour qu'une formation sanitaire-mois puisse être aberrante
-- **Nombre de MADs** : aberrante si à plus de X écarts absolus médians (MAD) de la médiane de la formation pour l'indicateur
-- **Indicateurs soumis à l'AQD** : évalués pour les valeurs aberrantes et la complétude, inclus dans le score AQD
-- **Paires de cohérence utilisées** : paires d'indicateurs testées (fourchettes de ratios fixées dans le module)
-- **Niveau administratif utilisé pour joindre les établissements à la cohérence géographique correspondante** : niveau où la cohérence est évaluée (admin_area_3 par défaut)
+- **Seuil de proportion pour la détection des valeurs aberrantes** : part du volume au-delà de laquelle une formation sanitaire-mois est aberrante
+- **Seuil de comptage minimum pour considération** : volume minimum pour qu'une formation sanitaire-mois puisse être aberrante
+- **Nombre de MADs** : aberrante si à plus de X écarts absolus médians (MAD) de la médiane de la formation pour l'indicateur
+- **Indicateurs soumis à l'AQD** : évalués pour les valeurs aberrantes et la complétude, inclus dans le score AQD
+- **Paires de cohérence utilisées** : paires d'indicateurs testées (fourchettes de ratios fixées dans le module)
+- **Niveau administratif utilisé pour joindre les établissements à la cohérence géographique correspondante** : niveau où la cohérence est évaluée (admin_area_3 par défaut)
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

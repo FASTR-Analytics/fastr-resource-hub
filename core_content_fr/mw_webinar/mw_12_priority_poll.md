@@ -6,9 +6,9 @@ paginate: true
 
 <!-- _class: engagement -->
 
-## Sondage Zoom : vos priorités pour cet atelier
+## Sondage Zoom : vos priorités pour cet atelier
 
-Classez A–D de la plus importante à la moins importante :
+Classez A–D de la plus importante à la moins importante :
 
 | | Priorité |
 |---|---|

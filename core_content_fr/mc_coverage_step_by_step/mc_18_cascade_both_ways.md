@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Étape 2 : la cascade, pour descendre ou remonter
+## Étape 2 : la cascade, pour descendre ou remonter
 
 ![](../../resources/diagrams_fr/cov_19_cascade_calcul.svg)
 

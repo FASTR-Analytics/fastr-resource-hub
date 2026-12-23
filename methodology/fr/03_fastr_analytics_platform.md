@@ -17,11 +17,11 @@ La plateforme offre des fonctionnalités complètes de gestion des données. Les
 
 ### Analyse des données
 
-Les capacités d'analyse sont fournies par des modules : évaluation de la qualité des données, ajustements de la qualité des données, détection des perturbations, utilisation des services, détection des perturbations, dénominateurs de couverture et estimations de couverture. Un administrateur choisit les modules et génère un **paquet de résultats**, un ensemble versionné de résultats déjà calculés pour toute l'instance. Un paquet est épinglé comme référence ; un nouveau mois de données donne un nouveau paquet. Les utilisateurs n'exécutent jamais d'analyses eux-mêmes : ils lisent des paquets.
+Les capacités d'analyse sont fournies par des modules : évaluation de la qualité des données, ajustements de la qualité des données, détection des perturbations, utilisation des services, détection des perturbations, dénominateurs de couverture et estimations de couverture. Un administrateur choisit les modules et génère un **paquet de résultats**, un ensemble versionné de résultats déjà calculés pour toute l'instance. Un paquet est épinglé comme référence ; un nouveau mois de données donne un nouveau paquet. Les utilisateurs n'exécutent jamais d'analyses eux-mêmes : ils lisent des paquets.
 
 ### Assistant IA
 
-Un assistant IA intégré aide les utilisateurs à comprendre et à interpréter leurs données. L'assistant peut expliquer les résultats des modules, décrire les tendances et les schémas des données, fournir des informations sur les visualisations et aider à générer du contenu narratif pour les rapports. L'assistant fonctionne dans un produit ouvert (une visualisation, une présentation ou un rapport) : il lit les données de ce produit, met ses figures à jour en direct et rédige du texte. Les utilisateurs posent leurs questions en langage naturel et reçoivent des conseils contextuels sur l'analyse et l'interprétation.
+Un assistant IA intégré aide les utilisateurs à comprendre et à interpréter leurs données. L'assistant peut expliquer les résultats des modules, décrire les tendances et les schémas des données, fournir des informations sur les visualisations et aider à générer du contenu narratif pour les rapports. L'assistant fonctionne dans un produit ouvert (une visualisation, une présentation ou un rapport) : il lit les données de ce produit, met ses figures à jour en direct et rédige du texte. Les utilisateurs posent leurs questions en langage naturel et reçoivent des conseils contextuels sur l'analyse et l'interprétation.
 
 ### Visualisation
 
@@ -29,7 +29,7 @@ La plateforme offre des outils de visualisation robustes pour présenter les ré
 
 ### Partage des résultats
 
-Tout ce qu'un utilisateur crée est un **produit** sur une seule page Produits partagée :
+Tout ce qu'un utilisateur crée est un **produit** sur une seule page Produits partagée :
 
 - **Visualisations** — un graphique, une carte ou un tableau enregistré, avec ses propres filtres et son style. Construit une fois, rangé dans un dossier, copié dans les présentations et les rapports.
 - **Présentations** — des diapositives qui combinent visualisations et texte, conçues pour les réunions et les ateliers en direct. Présentées depuis la plateforme ou téléchargées.
@@ -39,9 +39,9 @@ Pour un coup d'œil rapide sans rien créer, la page **Explorer** montre chaque 
 
 ### Collaboration
 
-Toute l'équipe du pays travaille sur une seule page Produits, organisée en dossiers. Chaque produit s'enregistre tout seul pendant qu'on le modifie et l'équipe voit les changements en direct. L'accès se règle par produit, comme pour un document partagé : un propriétaire, des éditeurs et des lecteurs, plus un accès général pour tous les autres membres de l'instance. L'accès peut aussi être réglé d'un coup pour tout le contenu d'un dossier.
+Toute l'équipe du pays travaille sur une seule page Produits, organisée en dossiers. Chaque produit s'enregistre tout seul pendant qu'on le modifie et l'équipe voit les changements en direct. L'accès se règle par produit, comme pour un document partagé : un propriétaire, des éditeurs et des lecteurs, plus un accès général pour tous les autres membres de l'instance. L'accès peut aussi être réglé d'un coup pour tout le contenu d'un dossier.
 
-## À qui s'adresse cette application ?
+## À qui s'adresse cette application ?
 
 ### Analystes de données
 
@@ -63,14 +63,14 @@ L'**instance** est l'espace de travail du pays au sein de la plateforme. Chaque 
 
 ### Produits, dossiers et portées
 
-Les utilisateurs travaillent sur la page **Produits** : une seule liste pour toute l'instance, organisée en **dossiers** imbriquables, qui contient chaque visualisation, présentation et rapport. Chaque produit lit un **paquet de résultats** (quel calcul) à travers une **portée** (quelle partie des données : une région, une plage d'années, un ensemble de modules ou d'indicateurs). La portée intégrée **Toutes les données** couvre tout ; les portées nommées sont créées une fois sur la page Portées et partagées par toute l'équipe.
+Les utilisateurs travaillent sur la page **Produits** : une seule liste pour toute l'instance, organisée en **dossiers** imbriquables, qui contient chaque visualisation, présentation et rapport. Chaque produit lit un **paquet de résultats** (quel calcul) à travers une **portée** (quelle partie des données : une région, une plage d'années, un ensemble de modules ou d'indicateurs). La portée intégrée **Toutes les données** couvre tout ; les portées nommées sont créées une fois sur la page Portées et partagées par toute l'équipe.
 
 ![Produits, dossiers et portées au sein d'une instance](resources/diagrams_fr/products_folders_scopes.svg)
 
 
 ### Flux de données
 
-La plateforme suit un flux de données structuré : **Importation des données → Paquet de résultats → Produits**. Un administrateur importe les données des formations sanitaires au niveau de l'instance et en génère un paquet de résultats. Les utilisateurs construisent ensuite des produits qui lisent le paquet : une visualisation montre une métrique sous forme de graphique, de carte ou de tableau ; les présentations et les rapports assemblent des visualisations et du texte. Une portée sur chaque produit restreint ce qu'il montre. La page Explorer se tient à côté de ce flux, pour un coup d'œil rapide à n'importe quel résultat calculé.
+La plateforme suit un flux de données structuré : **Importation des données → Paquet de résultats → Produits**. Un administrateur importe les données des formations sanitaires au niveau de l'instance et en génère un paquet de résultats. Les utilisateurs construisent ensuite des produits qui lisent le paquet : une visualisation montre une métrique sous forme de graphique, de carte ou de tableau ; les présentations et les rapports assemblent des visualisations et du texte. Une portée sur chaque produit restreint ce qu'il montre. La page Explorer se tient à côté de ce flux, pour un coup d'œil rapide à n'importe quel résultat calculé.
 
 ![Le rapport mensuel à la main et avec FASTR](resources/diagrams_fr/workflow_manual_vs_fastr.svg)
 
@@ -79,7 +79,7 @@ La plateforme suit un flux de données structuré : **Importation des données �
 
 ### Langues prises en charge
 
-L'application est disponible en anglais, en français et en portugais. Chaque instance pays a une langue par défaut, et chaque utilisateur peut changer de langue avec le bouton de la barre du haut ; ce choix est conservé dans son navigateur.
+L'application est disponible en anglais, en français et en portugais. Chaque instance pays a une langue par défaut, et chaque utilisateur peut changer de langue avec le bouton de la barre du haut ; ce choix est conservé dans son navigateur.
 
 ### Configuration requise pour le navigateur
 
@@ -95,15 +95,15 @@ Une **instance** est l'espace de travail du pays au sein de la plateforme. C'est
 
 ### Produits et dossiers
 
-Un **produit** est tout ce qu'un utilisateur crée et conserve : une visualisation, une présentation ou un rapport. Tous les produits vivent sur la seule page Produits, dans des **dossiers** qui peuvent être imbriqués (un dossier pays avec un sous-dossier par personne, par exemple). La ligne de chaque produit indique son type, son paquet de résultats, sa portée et sa date de dernière modification. Le menu d'un produit permet de le déplacer dans un dossier, de le dupliquer, de changer son paquet et sa portée, ou de gérer qui peut l'ouvrir.
+Un **produit** est tout ce qu'un utilisateur crée et conserve : une visualisation, une présentation ou un rapport. Tous les produits vivent sur la seule page Produits, dans des **dossiers** qui peuvent être imbriqués (un dossier pays avec un sous-dossier par personne, par exemple). La ligne de chaque produit indique son type, son paquet de résultats, sa portée et sa date de dernière modification. Le menu d'un produit permet de le déplacer dans un dossier, de le dupliquer, de changer son paquet et sa portée, ou de gérer qui peut l'ouvrir.
 
 ### Paquets de résultats
 
-Un **paquet de résultats** est un ensemble versionné de résultats calculés pour l'instance : un administrateur choisit les modules, génère le paquet et en épingle un comme référence. Les paquets sont immuables ; quand de nouvelles données sont importées, un nouveau paquet est généré et les produits y sont déplacés. Les produits lisent des paquets ; personne n'exécute d'analyse dans un produit.
+Un **paquet de résultats** est un ensemble versionné de résultats calculés pour l'instance : un administrateur choisit les modules, génère le paquet et en épingle un comme référence. Les paquets sont immuables ; quand de nouvelles données sont importées, un nouveau paquet est généré et les produits y sont déplacés. Les produits lisent des paquets ; personne n'exécute d'analyse dans un produit.
 
 ### Portées
 
-Une **portée** est une vue nommée des données de l'instance à travers laquelle un produit lit. Par famille de données (SNIS, HFA, ICEH), elle peut tout inclure ou limiter la géographie à une région, les années, les modules et les indicateurs. La portée intégrée **Toutes les données** ne limite rien et ne peut être ni modifiée ni supprimée. Les utilisateurs ayant un accès non restreint aux données créent les portées sur la page Portées ; tout utilisateur approuvé voit la liste et en choisit une en créant un produit ou dans Explorer. Une portée est indépendante du paquet de résultats : le paquet dit quel calcul, la portée dit quelle partie en est montrée.
+Une **portée** est une vue nommée des données de l'instance à travers laquelle un produit lit. Par famille de données (SNIS, HFA, ICEH), elle peut tout inclure ou limiter la géographie à une région, les années, les modules et les indicateurs. La portée intégrée **Toutes les données** ne limite rien et ne peut être ni modifiée ni supprimée. Les utilisateurs ayant un accès non restreint aux données créent les portées sur la page Portées ; tout utilisateur approuvé voit la liste et en choisit une en créant un produit ou dans Explorer. Une portée est indépendante du paquet de résultats : le paquet dit quel calcul, la portée dit quelle partie en est montrée.
 
 ### Structure
 
@@ -125,14 +125,14 @@ Les données de l'évaluation des formations sanitaires (HFA) contiennent des in
 
 ### Indicateurs
 
-Les **indicateurs** sont des mesures de santé quantifiables utilisées au sein de la plateforme. Tous les indicateurs de l'instance figurent dans une seule table, et chacun a l'un de quatre types :
+Les **indicateurs** sont des mesures de santé quantifiables utilisées au sein de la plateforme. Tous les indicateurs de l'instance figurent dans une seule table, et chacun a l'un de quatre types :
 
-- **Élément DHIS2** : un élément de données ou indicateur DHIS2, récupéré par une importation DHIS2.
-- **Téléversé** : des valeurs fournies dans un fichier CSV.
-- **Somme** : la somme d'autres indicateurs.
-- **Calculé** : une formule portant sur d'autres indicateurs et des chiffres de population, en général un numérateur divisé par un dénominateur. Par exemple, les visites CPN1 divisées par la population cible de femmes enceintes donnent une estimation de la couverture CPN1. Les indicateurs calculés peuvent être affichés en pourcentage, en nombre ou en taux pour 10 000, et acceptent des seuils de couleur.
+- **Élément DHIS2** : un élément de données ou indicateur DHIS2, récupéré par une importation DHIS2.
+- **Téléversé** : des valeurs fournies dans un fichier CSV.
+- **Somme** : la somme d'autres indicateurs.
+- **Calculé** : une formule portant sur d'autres indicateurs et des chiffres de population, en général un numérateur divisé par un dénominateur. Par exemple, les visites CPN1 divisées par la population cible de femmes enceintes donnent une estimation de la couverture CPN1. Les indicateurs calculés peuvent être affichés en pourcentage, en nombre ou en taux pour 10 000, et acceptent des seuils de couleur.
 
-Les indicateurs calculés sont calculés par le module Utilisation des services lors de la génération d'un paquet de résultats ; une définition modifiée prend donc effet dans le paquet suivant. Les dénominateurs basés sur la population nécessitent le téléchargement d’un fichier CSV de population au niveau de l’instance avant de pouvoir être utilisés.
+Les indicateurs calculés sont calculés par le module Utilisation des services lors de la génération d'un paquet de résultats ; une définition modifiée prend donc effet dans le paquet suivant. Les dénominateurs basés sur la population nécessitent le téléchargement d’un fichier CSV de population au niveau de l’instance avant de pouvoir être utilisés.
 
 ### Ensembles de données et versions
 
@@ -140,19 +140,19 @@ Un **ensemble de données** est un recueil de données de santé, qu'il s'agisse
 
 ### Modules
 
-Les **modules** sont les méthodes d'analyse intégrées à la plateforme : évaluation de la qualité des données, ajustements de la qualité des données, utilisation des services, détection des perturbations, dénominateurs de couverture et estimations de couverture. Chaque module prend en entrée un ensemble de données ou les résultats d'un autre module et produit des tableaux de résultats. Certains modules dépendent d'autres : les estimations de couverture ont d'abord besoin des dénominateurs de couverture.
+Les **modules** sont les méthodes d'analyse intégrées à la plateforme : évaluation de la qualité des données, ajustements de la qualité des données, utilisation des services, détection des perturbations, dénominateurs de couverture et estimations de couverture. Chaque module prend en entrée un ensemble de données ou les résultats d'un autre module et produit des tableaux de résultats. Certains modules dépendent d'autres : les estimations de couverture ont d'abord besoin des dénominateurs de couverture.
 
-Les modules s'exécutent quand un administrateur génère un paquet de résultats, avec les réglages choisis à ce moment-là (**Paramètres par défaut des modules** sur la page Résultats). La plateforme affiche les modules par leur libellé ; dans un produit ou dans Explorer, l'utilisateur choisit un module puis l'une de ses métriques.
+Les modules s'exécutent quand un administrateur génère un paquet de résultats, avec les réglages choisis à ce moment-là (**Paramètres par défaut des modules** sur la page Résultats). La plateforme affiche les modules par leur libellé ; dans un produit ou dans Explorer, l'utilisateur choisit un module puis l'une de ses métriques.
 
 ### Visualisations
 
-Les **visualisations** sont des représentations visuelles des données générées à partir des résultats des modules. La plateforme prend en charge trois principaux types de visualisation : les graphiques (notamment les histogrammes, les graphiques linéaires et les diagrammes circulaires), les cartes (visualisations géographiques présentant les données par zone administrative) et les tableaux (affichages de données sous forme de tableaux).
+Les **visualisations** sont des représentations visuelles des données générées à partir des résultats des modules. La plateforme prend en charge trois principaux types de visualisation : les graphiques (notamment les histogrammes, les graphiques linéaires et les diagrammes circulaires), les cartes (visualisations géographiques présentant les données par zone administrative) et les tableaux (affichages de données sous forme de tableaux).
 
-Une visualisation se construit à partir d'une métrique (le résultat d'un module) avec un préréglage ou un type personnalisé : tableau, série temporelle, graphique en barres, camembert ou carte. Elle peut être filtrée sur un sous-ensemble (une période, une zone, un indicateur) et désagrégée (une ligne, une rangée, une colonne ou un graphique par zone, indicateur ou type de formation sanitaire). Les utilisateurs peuvent personnaliser l'apparence et le style, télécharger la figure et en insérer des copies dans les présentations et les rapports. Une visualisation est un produit : elle a une ligne sur la page Produits, s'enregistre toute seule pendant qu'on la modifie et conserve un historique de versions à restaurer.
+Une visualisation se construit à partir d'une métrique (le résultat d'un module) avec un préréglage ou un type personnalisé : tableau, série temporelle, graphique en barres, camembert ou carte. Elle peut être filtrée sur un sous-ensemble (une période, une zone, un indicateur) et désagrégée (une ligne, une rangée, une colonne ou un graphique par zone, indicateur ou type de formation sanitaire). Les utilisateurs peuvent personnaliser l'apparence et le style, télécharger la figure et en insérer des copies dans les présentations et les rapports. Une visualisation est un produit : elle a une ligne sur la page Produits, s'enregistre toute seule pendant qu'on la modifie et conserve un historique de versions à restaurer.
 
 ### Explorer
 
-**Explorer** est la page pour regarder avant de construire. Elle montre chaque analyse d'un paquet de résultats, module par module, sous forme de tableau, de série de petits graphiques dans le temps ou de carte, avec des filtres par niveau, indicateurs et période. Rien dans Explorer n'est enregistré ni partagé ; quand une vue répond à une question, l'utilisateur la construit comme visualisation. Explorer remplace les tableaux de bord des versions précédentes.
+**Explorer** est la page pour regarder avant de construire. Elle montre chaque analyse d'un paquet de résultats, module par module, sous forme de tableau, de série de petits graphiques dans le temps ou de carte, avec des filtres par niveau, indicateurs et période. Rien dans Explorer n'est enregistré ni partagé ; quand une vue répond à une question, l'utilisateur la construit comme visualisation. Explorer remplace les tableaux de bord des versions précédentes.
 
 ### Présentations
 
@@ -160,7 +160,7 @@ Les **présentations** sont des diapositives conçues pour des ateliers en direc
 
 ### Rapports
 
-Les **rapports** sont des documents narratifs détaillés qui combinent une analyse écrite avec des figures en direct provenant de la plateforme. L'éditeur fonctionne comme un traitement de texte : les utilisateurs rédigent des commentaires, intègrent des visualisations qui se mettent à jour quand le paquet change, et ajoutent des images, des tableaux et des éléments de page. Les rapports se téléchargent ou s'envoient par e-mail pour les parties prenantes qui lisent un document de bout en bout. Utilisez une présentation lorsque le document sera projeté lors d'une réunion ; utilisez un rapport lorsqu'il sera lu sur un bureau ou dans une boîte de réception.
+Les **rapports** sont des documents narratifs détaillés qui combinent une analyse écrite avec des figures en direct provenant de la plateforme. L'éditeur fonctionne comme un traitement de texte : les utilisateurs rédigent des commentaires, intègrent des visualisations qui se mettent à jour quand le paquet change, et ajoutent des images, des tableaux et des éléments de page. Les rapports se téléchargent ou s'envoient par e-mail pour les parties prenantes qui lisent un document de bout en bout. Utilisez une présentation lorsque le document sera projeté lors d'une réunion ; utilisez un rapport lorsqu'il sera lu sur un bureau ou dans une boîte de réception.
 
 ### Désagrégation
 
@@ -168,9 +168,9 @@ Les **rapports** sont des documents narratifs détaillés qui combinent une anal
 
 ### Utilisateurs, autorisations et accès
 
-Chaque compte doit être **approuvé** par un administrateur avant de voir quoi que ce soit. Les **administrateurs globaux** gèrent l'instance : les utilisateurs, les importations de données, les paquets de résultats et chaque produit. Les autres utilisateurs détiennent des autorisations réglées sur la page Utilisateurs : consulter ou configurer les utilisateurs, consulter ou configurer les données.
+Chaque compte doit être **approuvé** par un administrateur avant de voir quoi que ce soit. Les **administrateurs globaux** gèrent l'instance : les utilisateurs, les importations de données, les paquets de résultats et chaque produit. Les autres utilisateurs détiennent des autorisations réglées sur la page Utilisateurs : consulter ou configurer les utilisateurs, consulter ou configurer les données.
 
-Deux autres réglages décident de ce qu'un utilisateur voit. L'**accès aux données** est soit non restreint (toutes les portées), soit limité à une liste de portées accordées par un administrateur ; un utilisateur restreint ne voit que les données couvertes par ces portées, partout sur la plateforme. L'**accès aux produits** fonctionne comme pour un document partagé : chaque produit a un propriétaire, des droits par utilisateur comme éditeur ou lecteur, et un accès général pour tous les autres membres de l'instance (restreint, tout le monde peut consulter, ou tout le monde peut modifier). Les dossiers n'ont pas d'accès propre, mais l'accès peut être réglé d'un coup pour tout leur contenu.
+Deux autres réglages décident de ce qu'un utilisateur voit. L'**accès aux données** est soit non restreint (toutes les portées), soit limité à une liste de portées accordées par un administrateur ; un utilisateur restreint ne voit que les données couvertes par ces portées, partout sur la plateforme. L'**accès aux produits** fonctionne comme pour un document partagé : chaque produit a un propriétaire, des droits par utilisateur comme éditeur ou lecteur, et un accès général pour tous les autres membres de l'instance (restreint, tout le monde peut consulter, ou tout le monde peut modifier). Les dossiers n'ont pas d'accès propre, mais l'accès peut être réglé d'un coup pour tout leur contenu.
 
 ### Scores de qualité des données
 
@@ -253,12 +253,12 @@ Son interface simple offre des options souples pour visualiser et exporter les r
 <!-- /SLIDE -->
 
 <!-- SLIDE:m3_1c -->
-## Des données au rapport : à la main et avec FASTR
+## Des données au rapport : à la main et avec FASTR
 
 <div class="columns-image-right">
 <div>
 
-À la main, chaque rapport est refait depuis un export DHIS2. Avec FASTR, le rapport est **lié à un paquet de résultats** : passez-le au paquet du nouveau mois et tous les graphiques se mettent à jour.
+À la main, chaque rapport est refait depuis un export DHIS2. Avec FASTR, le rapport est **lié à un paquet de résultats** : passez-le au paquet du nouveau mois et tous les graphiques se mettent à jour.
 
 </div>
 <div>
@@ -281,7 +281,7 @@ PRESENTER NOTES:
 
 Chaque pays dispose de sa propre **instance** de la plateforme d'analyse FASTR.
 
-Une instance contient :
+Une instance contient :
 
 - Tous les utilisateurs enregistrés et leurs comptes
 - La structure administrative partagée (régions, districts, formations sanitaires)
@@ -298,9 +298,9 @@ Une instance contient :
 
 Les **administrateurs globaux** gèrent les utilisateurs, les données, les paquets de résultats, et sont propriétaires de chaque produit. Les autres utilisateurs détiennent des autorisations réglées sur la page Utilisateurs (consulter ou configurer les utilisateurs, consulter ou configurer les données).
 
-**Accès aux données** : non restreint, ou limité aux portées accordées par un administrateur. Un utilisateur restreint ne voit que ces données, partout.
+**Accès aux données** : non restreint, ou limité aux portées accordées par un administrateur. Un utilisateur restreint ne voit que ces données, partout.
 
-**Accès aux produits**, comme pour un document partagé : un propriétaire, des éditeurs, des lecteurs, et un accès général pour tous les autres (restreint / tout le monde peut consulter / tout le monde peut modifier). Réglé dans **Gérer l'accès**, par produit ou pour tout un dossier.
+**Accès aux produits**, comme pour un document partagé : un propriétaire, des éditeurs, des lecteurs, et un accès général pour tous les autres (restreint / tout le monde peut consulter / tout le monde peut modifier). Réglé dans **Gérer l'accès**, par produit ou pour tout un dossier.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m3_2c -->
@@ -314,15 +314,15 @@ Les **administrateurs globaux** gèrent les utilisateurs, les données, les paqu
 </div>
 <div>
 
-Une seule page **Produits** pour le pays : chaque visualisation, présentation et rapport, rangés en **dossiers**.
+Une seule page **Produits** pour le pays : chaque visualisation, présentation et rapport, rangés en **dossiers**.
 
 Chaque produit lit un **paquet de résultats** (quel calcul) à travers une **portée** (quelle partie des données).
 
-**Questions clés à la configuration :**
+**Questions clés à la configuration :**
 
-- Quel paquet est épinglé ?
-- De quelles portées l'équipe a-t-elle besoin ?
-- Qui peut ouvrir ou modifier quoi ?
+- Quel paquet est épinglé ?
+- De quelles portées l'équipe a-t-elle besoin ?
+- Qui peut ouvrir ou modifier quoi ?
 
 </div>
 </div>
@@ -330,4 +330,4 @@ Chaque produit lit un **paquet de résultats** (quel calcul) à travers une **po
 
 ---
 
-**Contact** : <FASTR@worldbank.org>
+**Contact** : <FASTR@worldbank.org>

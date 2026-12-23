@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## 4 000 enfants vaccinés : quelle couverture ?
+## 4 000 enfants vaccinés : quelle couverture ?
 
 ![](../../resources/diagrams_fr/cov_01_question.svg)
 

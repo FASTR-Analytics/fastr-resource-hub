@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Étape 2, suite : régler les cinq taux pour votre pays
+## Étape 2, suite : régler les cinq taux pour votre pays
 
 ![](../../resources/diagrams_fr/cov_10b_taux_pays.svg)
 

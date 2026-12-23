@@ -9,10 +9,10 @@ paginate: true
 
 ![h:90](../../resources/icons/hands_on.svg)
 
-## Activité : Finaliser vos diapositives
+## Activité : Finaliser vos diapositives
 
 **Ce que vous apprendrez**
-Les diapos générées par l'IA demandent presque toujours du nettoyage : texte et graphiques sont souvent à redimensionner et repositionner.
+Les diapos générées par l'IA demandent presque toujours du nettoyage : texte et graphiques sont souvent à redimensionner et repositionner.
 
 **Ce que vous pratiquerez**
 - Revoir une diapo contre les données

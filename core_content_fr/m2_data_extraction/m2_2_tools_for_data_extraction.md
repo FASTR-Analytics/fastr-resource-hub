@@ -9,11 +9,11 @@ paginate: true
 <div class="columns">
 <div>
 
-Nous proposons deux outils pour l'extraction en masse des données DHIS2 : un Data Downloader convivial et une fonction d'importation directe au sein de la plateforme analytique FASTR.
+Nous proposons deux outils pour l'extraction en masse des données DHIS2 : un Data Downloader convivial et une fonction d'importation directe au sein de la plateforme analytique FASTR.
 
 Le Data Downloader fournit une interface simplifiée pour télécharger les données DHIS2. Cet outil est particulièrement utile pour explorer les métadonnées DHIS2 et télécharger des indicateurs nécessitant des dimensions désagrégées.
 
-Le Data Downloader est disponible à l'adresse : https://github.com/worldbank/DHIS2-Downloader/releases/
+Le Data Downloader est disponible à l'adresse : https://github.com/worldbank/DHIS2-Downloader/releases/
 
 </div>
 <div>

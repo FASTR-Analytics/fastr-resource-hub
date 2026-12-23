@@ -6,7 +6,7 @@ paginate: true
 
 ## Quatre chaînes parallèles, la meilleure gagne
 
-CPN1 n'est pas le seul point d'entrée. FASTR exécute le même calcul rétrospectif à partir de **quatre services différents** :
+CPN1 n'est pas le seul point d'entrée. FASTR exécute le même calcul rétrospectif à partir de **quatre services différents** :
 
 - **CPN1** → estime les grossesses
 - **Accouchement en établissement** → estime les naissances vivantes

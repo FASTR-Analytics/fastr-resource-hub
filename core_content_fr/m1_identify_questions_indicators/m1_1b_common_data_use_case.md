@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Quel est notre cas d'utilisation commun des données qui sera au centre de cet atelier ?
+## Quel est notre cas d'utilisation commun des données qui sera au centre de cet atelier ?
 
 <div class="columns">
 <div>
@@ -17,11 +17,11 @@ Suite à d'importants changements dans la disponibilité des ressources provenan
 </div>
 <div>
 
-**Questions clés qui se posent :**
+**Questions clés qui se posent :**
 
-- Quelle est l'ampleur des coupes, et quel effet ont-elles sur la prestation de services ?
-- Quelle est la meilleure façon de prioriser les ressources restantes ?
-- Quelles autres adaptations peuvent protéger et renforcer la prestation de services essentiels pour les femmes, les enfants et les adolescents ?
+- Quelle est l'ampleur des coupes, et quel effet ont-elles sur la prestation de services ?
+- Quelle est la meilleure façon de prioriser les ressources restantes ?
+- Quelles autres adaptations peuvent protéger et renforcer la prestation de services essentiels pour les femmes, les enfants et les adolescents ?
 
 </div>
 </div>

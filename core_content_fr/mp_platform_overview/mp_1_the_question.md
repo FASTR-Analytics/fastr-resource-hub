@@ -8,7 +8,7 @@ paginate: true
 
 Les formations sanitaires déclarent leurs activités chaque mois dans le DHIS2.
 
-**Comment transformer ces données, chaque trimestre, en décisions de programme, sans attendre la prochaine enquête auprès des ménages ?**
+**Comment transformer ces données, chaque trimestre, en décisions de programme, sans attendre la prochaine enquête auprès des ménages ?**
 
 La plateforme FASTR fait le travail situé entre les données brutes du DHIS2 et le rapport.
 

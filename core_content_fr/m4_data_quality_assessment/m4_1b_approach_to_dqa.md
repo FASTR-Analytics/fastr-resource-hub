@@ -9,7 +9,7 @@ paginate: true
 <div class="columns">
 <div>
 
-**Défi :** Les données de routine des formations sanitaires peuvent présenter des limites de qualité :
+**Défi :** Les données de routine des formations sanitaires peuvent présenter des limites de qualité :
 - Valeurs hors des fourchettes plausibles
 - Lacunes de rapportage qui réduisent la complétude
 - Incohérences entre indicateurs liés
@@ -17,7 +17,7 @@ paginate: true
 </div>
 <div>
 
-**Conséquences :** Ces limites affectent la prise de décision :
+**Conséquences :** Ces limites affectent la prise de décision :
 - Tendances de prestation de services mal évaluées
 - Zones à cibler mal identifiées
 - Ressources mal réparties

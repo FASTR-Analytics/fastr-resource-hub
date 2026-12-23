@@ -6,9 +6,9 @@ paginate: true
 
 <!-- _class: two-panel -->
 
-## Pourquoi croiser SNIS et enquêtes FOSA ?
+## Pourquoi croiser SNIS et enquêtes FOSA ?
 
-Le SNIS montre les services fournis ; l'enquête FOSA, ceux qui *pouvaient* l'être. Ensemble, ils expliquent pourquoi un chiffre a bougé.
+Le SNIS montre les services fournis ; l'enquête FOSA, ceux qui *pouvaient* l'être. Ensemble, ils expliquent pourquoi un chiffre a bougé.
 
 <div class="panel-layout">
 
@@ -17,7 +17,7 @@ Le SNIS montre les services fournis ; l'enquête FOSA, ceux qui *pouvaient* l'ê
 ### SNIS — DHIS2
 *Routine, mensuel*
 
-- Mesure le **volume** : visites, doses, accouchements
+- Mesure le **volume** : visites, doses, accouchements
 - Détecte les changements dès qu'ils surviennent
 - N'explique **pas** pourquoi ils se produisent
 
@@ -28,7 +28,7 @@ Le SNIS montre les services fournis ; l'enquête FOSA, ceux qui *pouvaient* l'ê
 ### Enquête FOSA — par téléphone
 *Trimestrielle*
 
-- Mesure la **capacité opérationnelle** : personnel, intrants, infrastructures
+- Mesure la **capacité opérationnelle** : personnel, intrants, infrastructures
 - Repère les manques, formation par formation
 - Ne dit **pas** s'ils ont affecté les services
 

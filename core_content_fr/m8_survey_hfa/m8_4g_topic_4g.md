@@ -6,16 +6,16 @@ paginate: true
 
 ## Où consulter les résultats FOSA
 
-Dans **Explorer**, l'onglet **FOSA** propose quatre vues :
+Dans **Explorer**, l'onglet **FOSA** propose quatre vues :
 
-- **Indicateurs par vague d'enquête** : chaque indicateur au fil des vagues, valeurs observées ou avec valeurs reportées
-- **Indicateurs par zone** : une vague, sous forme de tableau ou de carte
-- **Indicateurs par élément de variante** : la ventilation de certains indicateurs, comme la stratégie de vaccination
-- **Taux de « ne sait pas » et de valeurs manquantes** : le degré de complétude de chaque indicateur
+- **Indicateurs par vague d'enquête** : chaque indicateur au fil des vagues, valeurs observées ou avec valeurs reportées
+- **Indicateurs par zone** : une vague, sous forme de tableau ou de carte
+- **Indicateurs par élément de variante** : la ventilation de certains indicateurs, comme la stratégie de vaccination
+- **Taux de « ne sait pas » et de valeurs manquantes** : le degré de complétude de chaque indicateur
 
 Les mêmes résultats servent à faire des graphiques, des tableaux avec le nombre de formations sanitaires dans les en-têtes de colonnes, et des diapositives dans les rapports.
 
-> Les résultats FOSA sont des estimations ponctuelles tirées d'un échantillon : de petites différences entre zones ou entre vagues peuvent ne pas être réelles.
+> Les résultats FOSA sont des estimations ponctuelles tirées d'un échantillon : de petites différences entre zones ou entre vagues peuvent ne pas être réelles.
 
 <!--
 PRESENTER NOTES:

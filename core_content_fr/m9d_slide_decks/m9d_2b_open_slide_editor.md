@@ -9,7 +9,7 @@ paginate: true
 
 ![h:90](../../resources/icons/demo.svg)
 
-## Démo : Comment éditer une diapositive
+## Démo : Comment éditer une diapositive
 
 **Ce que vous verrez**
 Les cinq étapes pour éditer une diapo dans FASTR. Vous ouvrez l'éditeur, ajoutez un bloc visualisation, séparez la diapo en zone graphique et zone texte, redimensionnez chaque zone, et enregistrez.

@@ -6,7 +6,7 @@ paginate: true
 
 ## Quatre points d'entrée et un étalon
 
-Quatre chaînes s'ancrent sur un service SNIS de routine dont la couverture est connue par enquête ; les projections de l'ONU servent d'étalon.
+Quatre chaînes s'ancrent sur un service SNIS de routine dont la couverture est connue par enquête ; les projections de l'ONU servent d'étalon.
 
 - **CPN1** → rétro-calcule les grossesses
 - **Accouchement en établissement** → rétro-calcule les naissances vivantes

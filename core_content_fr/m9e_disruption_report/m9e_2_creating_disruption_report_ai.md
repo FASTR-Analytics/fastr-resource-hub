@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Activité : Créer un rapport sur les perturbations avec l'assistant IA
+## Activité : Créer un rapport sur les perturbations avec l'assistant IA
 
 **Suivez ces étapes pour configurer et lancer la génération du rapport. Un membre de l'équipe prend le rôle de pilote.**
 

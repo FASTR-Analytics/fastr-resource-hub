@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Qu'est-ce qu'un bon prompt ?
+## Qu'est-ce qu'un bon prompt ?
 
 | Élément | Exemple |
 |---------|---------|
@@ -15,7 +15,7 @@ paginate: true
 | **Format de sortie** | *Trois puces pour diapo, moins de 15 mots chacune* |
 | **Garde-fous** | *Ne pas extrapoler au-delà du graphique* |
 
-**Règle simple :** relisez le prompt avant d'envoyer ; si la réponse attendue n'est pas évidente, ajoutez un détail.
+**Règle simple :** relisez le prompt avant d'envoyer ; si la réponse attendue n'est pas évidente, ajoutez un détail.
 
 <!--
 NOTES POUR LE FACILITATEUR :

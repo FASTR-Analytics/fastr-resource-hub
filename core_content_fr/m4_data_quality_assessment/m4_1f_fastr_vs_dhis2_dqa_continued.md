@@ -6,13 +6,13 @@ paginate: true
 
 <!-- _class: compact -->
 
-## Analyse de la qualité : FASTR vs DHIS2
+## Analyse de la qualité : FASTR vs DHIS2
 
 **Sélection des indicateurs, mesures et seuils (suite)**
 
-- **Cohérence interne :** l'AQD de DHIS2 a quatre mesures : valeurs aberrantes, cohérence dans le temps, cohérence entre indicateurs liés, et concordance avec les registres (visite sur site). FASTR retient les valeurs aberrantes et les indicateurs liés, vérifiables à distance.
-- **Valeurs aberrantes :** FASTR utilise les MAD, DHIS2 les écarts-types. FASTR cherche les valeurs TRÈS aberrantes à ajuster ; DHIS2 signale des valeurs à suivre dans la formation sanitaire.
-- **Enquêtes et population :** l'AQD de DHIS2 peut les vérifier ; FASTR les utilise dans l'analyse de couverture.
+- **Cohérence interne :** l'AQD de DHIS2 a quatre mesures : valeurs aberrantes, cohérence dans le temps, cohérence entre indicateurs liés, et concordance avec les registres (visite sur site). FASTR retient les valeurs aberrantes et les indicateurs liés, vérifiables à distance.
+- **Valeurs aberrantes :** FASTR utilise les MAD, DHIS2 les écarts-types. FASTR cherche les valeurs TRÈS aberrantes à ajuster ; DHIS2 signale des valeurs à suivre dans la formation sanitaire.
+- **Enquêtes et population :** l'AQD de DHIS2 peut les vérifier ; FASTR les utilise dans l'analyse de couverture.
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

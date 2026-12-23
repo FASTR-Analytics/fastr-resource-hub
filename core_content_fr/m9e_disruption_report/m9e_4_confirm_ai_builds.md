@@ -16,4 +16,4 @@ Quand l'équipe valide les regroupements, confirmez dans le chat. L'IA construit
 
 **4. Revue en équipe** — Vérifiez en équipe et signalez ce qu'il faut ajuster
 
-*Conseil : comptez 5 à 10 minutes, plus si la connexion est faible. Ne cliquez sur aucune diapositive avant la fin, cela interromprait la génération.*
+*Conseil : comptez 5 à 10 minutes, plus si la connexion est faible. Ne cliquez sur aucune diapositive avant la fin, cela interromprait la génération.*

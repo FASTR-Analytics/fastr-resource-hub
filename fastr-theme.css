@@ -190,6 +190,10 @@ section > ol,
 section > h3,
 section > blockquote { max-width: var(--text-w); }
 section > p { margin: 0 0 16px; }   /* 12 pt after a paragraph */
+/* No lone word or mark on a last line: titles split into even lines,
+   text avoids a one-word last line. */
+h1, h2, h3 { text-wrap: balance; }
+p, li, td, th, blockquote { text-wrap: pretty; }
 
 h4, h5, h6 {
   color: var(--text-dark);

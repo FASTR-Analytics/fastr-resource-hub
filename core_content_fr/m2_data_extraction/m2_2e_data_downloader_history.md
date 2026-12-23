@@ -4,7 +4,7 @@ theme: fastr
 paginate: true
 ---
 
-## Data Downloader : Historique des téléchargements
+## Data Downloader : Historique des téléchargements
 
 <div class="columns">
 <div>
