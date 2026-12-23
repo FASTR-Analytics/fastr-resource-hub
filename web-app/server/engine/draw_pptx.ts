@@ -13,6 +13,8 @@ import type { El, SlideLayout, TableEl, TextEl } from './layout.js'
 import type { Line } from './measure.js'
 import type { Theme } from './theme.js'
 import { fillSvgFallbacks } from '../services/pptxGenerator.js'
+import { addDiagram } from '../services/pptxDiagram.js'
+import { DIAGRAM_SRC, naturalSize } from './read_markdown.js'
 
 const IN = (px: number) => px / 96
 const PT = (px: number) => px * 0.75
@@ -105,11 +107,15 @@ function addChrome(slide: PptxGenJS.Slide, t: Theme, c: Chrome, dark = false) {
   }
 }
 
-function addEl(slide: PptxGenJS.Slide, t: Theme, e: El, fill: string) {
+function addEl(pptx: PptxGenJS, slide: PptxGenJS.Slide, t: Theme, e: El, fill: string) {
   switch (e.type) {
     case 'text': return addText(slide, t, e)
     case 'table': return addTable(slide, t, e, fill)
     case 'image':
+      if (e.src.startsWith(DIAGRAM_SRC)) {
+        addDiagram(pptx, slide, JSON.parse(e.src.slice(DIAGRAM_SRC.length)), { x: IN(e.x), y: IN(e.y), w: IN(e.w), h: IN(e.h) }, t.fonts.family)
+        return
+      }
       slide.addImage({ path: e.src, x: IN(e.x), y: IN(e.y), w: IN(e.w), h: IN(e.h), altText: e.alt || 'Slide picture', objectName: e.kind } as PptxGenJS.ImageProps)
       if (e.outline) slide.addShape('rect', { x: IN(e.x), y: IN(e.y), w: IN(e.w), h: IN(e.h), fill: { type: 'none' } as never, line: { color: '000000', width: 0.5 }, objectName: 'picture outline' } as never)
       return
@@ -137,9 +143,19 @@ export async function writePptx(t: Theme, layouts: SlideLayout[], outFile: strin
     const slide = pptx.addSlide()
     const fill = l.fill ?? t.colors.background
     slide.background = { color: fill }
-    if (l.slide.background) slide.addImage({ path: l.slide.background, x: 0, y: 0, w: IN(t.page.w), h: IN(t.page.h), sizing: { type: 'cover', w: IN(t.page.w), h: IN(t.page.h) }, altText: 'Background' } as PptxGenJS.ImageProps)
+    if (l.slide.background) {
+      const nat = naturalSize(l.slide.background)
+      if (l.slide.backgroundFit === 'contain' && nat) {
+        // Shown whole, centred (pptxgenjs's own 'contain' sizing crops wrongly).
+        const k = Math.min(t.page.w / nat.width, t.page.h / nat.height)
+        const w = nat.width * k, h = nat.height * k
+        slide.addImage({ path: l.slide.background, x: IN((t.page.w - w) / 2), y: IN((t.page.h - h) / 2), w: IN(w), h: IN(h), altText: 'Imported page' } as PptxGenJS.ImageProps)
+      } else {
+        slide.addImage({ path: l.slide.background, x: 0, y: 0, w: IN(t.page.w), h: IN(t.page.h), sizing: { type: 'cover', w: IN(t.page.w), h: IN(t.page.h) }, altText: 'Background' } as PptxGenJS.ImageProps)
+      }
+    }
     if (meta.chrome !== false) addChrome(slide, t, l.chrome, l.dark)
-    for (const e of l.els) addEl(slide, t, e, fill)
+    for (const e of l.els) addEl(pptx, slide, t, e, fill)
     if (l.slide.notes && meta.notes !== false) slide.addNotes(l.slide.notes.replace(/^PRESENTER NOTES:\s*/i, ''))
   }
   await pptx.writeFile({ fileName: outFile })
@@ -151,6 +167,7 @@ export async function writePptx(t: Theme, layouts: SlideLayout[], outFile: strin
  * Two fixes to pptxgenjs's slide XML, on every slide:
  * - it writes the paragraph properties (<a:pPr>) again before every run of a
  *   paragraph; only one is allowed, first in the paragraph, so later ones go;
+ * - arrowheads get the large size, as on screen;
  * - it cannot colour bullets: <a:buClr> is added in the place the schema
  *   requires (before the bullet size, font and character).
  */
@@ -171,7 +188,10 @@ async function tidySlides(file: string, layouts: SlideLayout[]) {
           : pPr)
       return `<a:p>${body}</a:p>`
     })
-    if (out !== xml) zip.file(name, out)
+    // pptxgenjs writes arrowheads at PowerPoint's default (small) size; the
+    // screen drawing's arrowheads match the large size.
+    const sized = out.replace(/<a:(headEnd|tailEnd) type="(triangle|arrow|stealth)"\/>/g, '<a:$1 type="$2" w="lg" len="lg"/>')
+    if (sized !== xml) zip.file(name, sized)
   }
   fs.writeFileSync(file, await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }))
 }

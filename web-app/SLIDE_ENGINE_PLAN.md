@@ -20,8 +20,8 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 
 ## 1. Finish what the engine draws
 
-- [ ] **Diagrams from the diagram editor.** `expandDiagrams` puts an inline `<svg>` in the Markdown; the reader must take it as a picture (today its labels would turn into loose text). Decide: picture (SVG with PNG fallback) or native shapes as `pptxDiagram.ts` does now.
-- [ ] **Imported decks** (`external_*`, PDF pages as pictures) and imported modules (`imported_*`): check they come through as full-slide pictures.
+- [x] **Diagrams from the diagram editor**: read from the stored JSON (the drawn SVG copy is ignored); screen draws the SVG, PowerPoint gets native editable shapes (`pptxDiagram.ts`). Text in diagram boxes no longer re-wraps in PowerPoint (also fixes today's export); arrowheads written at the large size. Tests in `server/engine/diagram.test.ts`.
+- [x] **Imported PDF decks** (`external-slide`): a `page` slide, the page shown whole and centred, no running head or footer (today Marp draws them over the page). Imported modules (`imported_*`) are ordinary Markdown slides and need nothing special.
 - [ ] **Slides too long for one slide**: split into "(continued)" slides, as the old export does. Today only the agenda splits.
 - [ ] **Slide number as PowerPoint's slide-number field**, as the old export does, so numbers update when slides move. None on covers, sections and breaks.
 - [ ] **Slide classes not handled yet:** `split-panel`, `two-panel`, `bg-green`, `bg-purple`, `dense-table`, `spacious`, the day recap and day end slides, and the deck builder's PLACEHOLDER slide. Decide the look of each; most can map to an existing kind.
@@ -58,6 +58,12 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 - [ ] Diagrams with text too small at slide size, and diagram titles that repeat the slide title (fix the builders; Ashley's original figures are never restyled).
 - [ ] Screenshots too wide to read (the engine flags them as `pic-shot`): crop or replace.
 - [ ] The 28 slides with inline styles or `<style>` blocks: rewrite as plain content.
+- [ ] **Icons** (Claire, 23 December 2026: they look random). `resources/icons/` has 15 files from different sources: 6 PNG and 9 SVG, with different line weights, fills and colours (coffee, lunch, email, globe and hands-on are PNG). `hands_on.svg` alone is on 57 slides across EN/FR/PT; 84 slide files use an icon in all.
+  - Redraw one set in one style: GFF palette, one stroke weight, same canvas and padding, SVG only.
+  - Use an icon only where it carries meaning (activity, demo, break, lunch); drop the decorative ones from slides.
+  - The engine places them all the same way (one size, same position); check the result on a contact sheet.
+  - Ashley's original figures are not icons and stay as they are.
+  - One icon sits inside a sentence (FR "DHIS2 Data Downloader", `demo.svg`); the engine drops it. Move it out of the sentence or remove it.
 
 ## 7. Later
 
@@ -73,6 +79,8 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 - [ ] Delete a deck's asset folder when the deck is deleted; delete old export files on a schedule.
 - [ ] Use the system Chrome in place of Puppeteer's download.
 - [ ] Uploads and exports are lost when Render restarts (no persistent disk on the free plan): decide where they live.
+
+- [ ] **Diagram colours:** dark text on the teal box fill is 3.68:1. That passes for large text only; diagram text set to small (14 px) fails. Either darken the teal fill, or allow small text only on the pale fills.
 
 ## Decisions for Claire
 

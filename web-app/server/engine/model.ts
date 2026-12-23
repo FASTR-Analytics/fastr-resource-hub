@@ -51,7 +51,8 @@ export type Block = z.infer<typeof Block>
 export const LayoutHint = z.enum(['picture-left', 'picture-right', 'columns', 'columns-3', 'stack'])
 export type LayoutHint = z.infer<typeof LayoutHint>
 
-export const SlideKind = z.enum(['content', 'centered', 'cover', 'section', 'break', 'agenda', 'activity'])
+// page: an imported page shown whole (a PDF page as a picture), nothing added.
+export const SlideKind = z.enum(['content', 'centered', 'cover', 'section', 'break', 'agenda', 'activity', 'page'])
 export type SlideKind = z.infer<typeof SlideKind>
 
 export const Chrome = z.object({
@@ -72,6 +73,7 @@ export const Slide = z.object({
   groups: z.array(z.array(Block)).optional(),
   hint: LayoutHint.optional(),
   background: z.string().optional(),
+  backgroundFit: z.enum(['cover', 'contain']).optional(), // cover (default) fills and crops; contain shows it whole
   // Pictures the author pinned to a spot on the slide (cover logos), in px.
   pinned: z.array(z.object({ src: z.string(), x: z.number(), y: z.number(), w: z.number(), h: z.number() })).optional(),
   notes: z.string().optional(),

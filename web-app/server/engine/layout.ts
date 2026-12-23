@@ -6,7 +6,7 @@
 import type { Block, Chrome, Run, Slide } from './model.js'
 import { type Theme, grid } from './theme.js'
 import { type Line, measureText } from './measure.js'
-import { layoutActivity, layoutAgenda, layoutBreak, layoutCentered, layoutCover, layoutSection } from './kinds.js'
+import { layoutActivity, layoutAgenda, layoutBreak, layoutCentered, layoutPage, layoutCover, layoutSection } from './kinds.js'
 
 // ── Positioned elements ──────────────────────────────────────────────────────
 
@@ -315,6 +315,7 @@ export function layoutDeck(t: Theme, slides: Slide[]): SlideLayout[] {
       case 'agenda': return layoutAgenda(t, s)
       case 'activity': return [layoutActivity(t, s)]
       case 'centered': return [layoutCentered(t, s)]
+      case 'page': return [layoutPage(t, s)]
       default: return [layoutSlide(t, s)]
     }
   })

@@ -6,7 +6,7 @@
  * where the diagram routes them.
  *
  * Text uses the line breaks the slide drawing uses (shared fitText), so a
- * word is never split, and diamonds and circles do not re-wrap at all.
+ * word is never split, and PowerPoint never re-wraps it.
  */
 import type PptxGenJS from 'pptxgenjs'
 import {
@@ -66,9 +66,8 @@ function addNode(pptx: PptxGenJS, slide: PptxGenJS.Slide, n: DNode,
     ellipse: pptx.ShapeType.ellipse, text: pptx.ShapeType.rect,
   }[n.shape]
   const borderPx = isText || n.border === 'none' ? 0 : n.border === 'thick' ? 3 : 1.25
-  // Diamonds and circles keep the slide's line breaks exactly; boxes may
-  // re-wrap if someone edits the text in PowerPoint.
-  const noWrap = n.shape === 'diamond' || n.shape === 'ellipse'
+  // Every shape keeps the slide drawing's line breaks exactly (no wrapping,
+  // no inset), so PowerPoint shows the same lines as the screen and PDF.
   const runs = lines.map((l, i) => ({ text: l, options: { breakLine: i < lines.length - 1 } }))
   slide.addText(runs.length ? runs : '', {
     shape,
@@ -77,7 +76,7 @@ function addNode(pptx: PptxGenJS, slide: PptxGenJS.Slide, n: DNode,
     line: borderPx ? { color: '00413C', width: s.PT(borderPx) } : { type: 'none' },
     fontFace: s.fontFace, fontSize: s.PT(px), color: hex(isText ? INK : textColor(n.fill)),
     align: 'center', valign: 'middle', lineSpacingMultiple: 1.0,
-    margin: noWrap ? 0 : s.PT(10), wrap: !noWrap,
+    margin: 0, wrap: false,
     objectName: `diagram ${n.shape} ${n.id}`,
   } as any)
 }

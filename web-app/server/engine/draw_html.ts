@@ -6,6 +6,8 @@
 import path from 'path'
 import { pathToFileURL } from 'url'
 import type { Chrome } from './model.js'
+import { diagramToSvg } from '../shared/diagram.js'
+import { DIAGRAM_SRC } from './read_markdown.js'
 import type { El, SlideLayout, TextEl, TextStyleOut } from './layout.js'
 import type { Line } from './measure.js'
 import { type Theme, repoRoot } from './theme.js'
@@ -58,6 +60,9 @@ function elHtml(t: Theme, e: El, opt: HtmlOptions): string {
   switch (e.type) {
     case 'text': return textHtml(t, e)
     case 'image': {
+      if (e.src.startsWith(DIAGRAM_SRC)) {
+        return `<div style="position:absolute;left:${px(e.x)};top:${px(e.y)};width:${px(e.w)};height:${px(e.h)}">${diagramToSvg(JSON.parse(e.src.slice(DIAGRAM_SRC.length)))}</div>`
+      }
       const src = opt.imageUrl ? opt.imageUrl(e.src) : pathToFileURL(e.src).href
       return `<img src="${esc(src)}" alt="${esc(e.alt)}" style="position:absolute;left:${px(e.x)};top:${px(e.y)};width:${px(e.w)};height:${px(e.h)};${e.outline ? 'outline:0.67px solid #000;' : ''}">`
     }
@@ -103,7 +108,7 @@ function chromeHtml(t: Theme, c: Chrome, dark = false): string {
 
 export function slideHtml(t: Theme, l: SlideLayout, opt: HtmlOptions = {}): string {
   const s = l.slide
-  const bg = s.background ? `<img src="${esc(opt.imageUrl ? opt.imageUrl(s.background) : pathToFileURL(s.background).href)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` : ''
+  const bg = s.background ? `<img src="${esc(opt.imageUrl ? opt.imageUrl(s.background) : pathToFileURL(s.background).href)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${s.backgroundFit ?? 'cover'}">` : ''
   const body = l.els.map(e => elHtml(t, e, opt)).join('')
   return `<section class="slide" data-id="${esc(s.id)}" style="position:relative;width:${t.page.w}px;height:${t.page.h}px;overflow:hidden;background:${hex(l.fill ?? t.colors.background)}">${bg}${chromeHtml(t, l.chrome, l.dark)}${body}</section>`
 }

@@ -9,6 +9,7 @@ import path from 'path'
 import MarkdownIt from 'markdown-it'
 import { imageSize } from 'image-size'
 import type { Block, ImageKind, LayoutHint, Run, Slide, SlideKind } from './model.js'
+import { CANVAS, DRAWN_RE, normalizeDiagram } from '../shared/diagram.js'
 
 type Token = ReturnType<MarkdownIt['parse']>[number]
 
@@ -74,6 +75,7 @@ function splitSlides(body: string): string[] {
 const KIND_BY_CLASS: Record<string, SlideKind> = {
   'title-cover': 'cover', 'section-cover': 'section', section: 'section', break: 'break',
   agenda: 'agenda', 'activity-pointer': 'activity', centered: 'centered', lead: 'section',
+  'external-slide': 'page',
 }
 const HINT_BY_CLASS: Record<string, LayoutHint> = {
   'columns-text-left': 'picture-left', 'output-layout': 'picture-left', 'columns-image-right': 'picture-right',
@@ -81,8 +83,20 @@ const HINT_BY_CLASS: Record<string, LayoutHint> = {
 }
 const CONTAINER = new Set(Object.keys(HINT_BY_CLASS))
 
+/** Src of a diagram picture: the diagram's JSON after this prefix. */
+export const DIAGRAM_SRC = 'diagram:'
+
 function readSlide(src: string, id: string, opt: ReadOptions): Slide | null {
   const dropped: string[] = []
+  // Diagrams from the diagram editor: the stored JSON in a comment, plus the
+  // drawn copy that expandDiagrams adds. The JSON becomes a picture; the
+  // drawn copy goes (it would read as loose text).
+  src = src.replace(DRAWN_RE, '').replace(/<!--\s*fastr-diagram\s*([\s\S]*?)-->/g, (_, json: string) => {
+    let d = null
+    try { d = normalizeDiagram(JSON.parse(json)) } catch { /* dropped below */ }
+    if (!d) { dropped.push('diagram that could not be read'); return '' }
+    return `\n\n![Diagram](${DIAGRAM_SRC}${encodeURIComponent(JSON.stringify(d))})\n\n`
+  })
   const classes = [...src.matchAll(/<!--\s*_?class:\s*([^>]*?)\s*-->/g)].flatMap(m => m[1].split(/\s+/))
   const kind = classes.map(c => KIND_BY_CLASS[c]).find(Boolean) ?? 'content'
   const notes = [...src.matchAll(/<!--([\s\S]*?)-->/g)]
@@ -91,7 +105,12 @@ function readSlide(src: string, id: string, opt: ReadOptions): Slide | null {
     .join('\n\n') || undefined
   let text = src.replace(/<!--[\s\S]*?-->/g, '')
   let background: string | undefined
-  text = text.replace(/!\[bg[^\]]*\]\(([^)]+)\)/g, (_, p) => { background = resolveSrc(p, opt.baseDir); return '' })
+  let backgroundFit: 'contain' | undefined
+  text = text.replace(/!\[bg([^\]]*)\]\(([^)]+)\)/g, (_, words: string, p: string) => {
+    background = resolveSrc(p, opt.baseDir)
+    if (/\b(contain|fit)\b/.test(words)) backgroundFit = 'contain'
+    return ''
+  })
   if (!text.trim() && !background) return null
 
   const tokens = md.parse(text, {})
@@ -101,7 +120,7 @@ function readSlide(src: string, id: string, opt: ReadOptions): Slide | null {
   return {
     id, kind, title: st.title, blocks: st.blocks,
     groups: st.groups && st.groups.filter(g => g.length).length > 1 ? st.groups.filter(g => g.length) : undefined,
-    hint: st.hint, background, notes, chrome: {}, dropped,
+    hint: st.hint, background, ...(backgroundFit ? { backgroundFit } : {}), notes, chrome: {}, dropped,
     ...(st.pinned.length ? { pinned: st.pinned } : {}),
   }
 }
@@ -389,6 +408,11 @@ export function naturalSize(file: string): { width: number; height: number } | n
 }
 
 function addImage(st: State, src: string, alt: string) {
+  if (src.startsWith(DIAGRAM_SRC)) {
+    const json = decodeURIComponent(src.slice(DIAGRAM_SRC.length))
+    emit(st, { type: 'image', src: DIAGRAM_SRC + json, alt: alt || 'Diagram', kind: 'diagram', width: CANVAS.w, height: CANVAS.h })
+    return
+  }
   const file = resolveSrc(src, st.opt.baseDir)
   const kind = imageKind(file)
   const size = naturalSize(file)

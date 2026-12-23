@@ -55,6 +55,12 @@ function result(t: Theme, s: Slide, els: El[], fill: string, chrome: boolean, is
   return { slide: s, fill, chrome: chrome ? s.chrome : {}, dark, els, chosen: NONE, candidates: [NONE], issues }
 }
 
+// ── Imported page: the page picture alone, shown whole; no running head ─────
+
+export function layoutPage(t: Theme, s: Slide): SlideLayout {
+  return result(t, s, [], t.colors.background, false)
+}
+
 // ── Cover: picture or deep green; title and lines left, sitting on the bottom ─
 
 export function layoutCover(t: Theme, s: Slide): SlideLayout {
