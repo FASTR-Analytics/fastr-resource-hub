@@ -304,9 +304,15 @@ La sélection des indicateurs est essentielle à la qualité et à l'utilité de
 <!-- SLIDE:m1_2 -->
 ## Indicateurs de base du FASTR
 
+<div class="columns">
+<div>
+
 L'approche FASTR se concentre sur un ensemble d'indicateurs SRMNIA-N qui représentent des points clés du continuum de la santé reproductive, maternelle, néonatale, infantile et adolescente et de la nutrition dans les pays à revenu faible et intermédiaire.
 
 Ces indicateurs font généralement l'objet d'un plus grand nombre de rapports et d'une plus grande complétude, et servent d'indicateurs pour des modèles plus larges de prestation de services.
+
+</div>
+<div>
 
 - 1ère visite prénatale (CPN1)
 - 4ème visite prénatale (CPN4)
@@ -316,19 +322,29 @@ Ces indicateurs font généralement l'objet d'un plus grand nombre de rapports e
 - Pentavalent 1ère dose
 - Pentavalent 3ème dose
 - Consultations externes
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_2a -->
-<!-- _class: columns-image-right -->
-
 ## Des indicateurs adaptés au contexte de chaque pays
 
-![Liste de contrôle de préparation des données h:240](../resources/screenshots/data_prep_checklist.png)
+<div class="columns-image-right">
+<div>
 
 - Les pays ont reçu la liste de contrôle FASTR de préparation des données, avec les indicateurs SRMNIA-N de base
 - Ils ont ajouté des indicateurs utiles dans leur contexte (par ex. services touchés par les changements de financement, priorités du gouvernement)
 - Ce sont les indicateurs de l'analyse actuelle
 - Les pays peuvent en ajouter d'autres au fil du temps
+
+</div>
+<div>
+
+![Liste de contrôle de préparation des données](../resources/screenshots/data_prep_checklist.png)
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3 -->

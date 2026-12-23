@@ -6,9 +6,15 @@ paginate: true
 
 ## Indicadores principais do FASTR
 
+<div class="columns">
+<div>
+
 A abordagem FASTR centra-se num conjunto central de indicadores SRMNIA-N que representam pontos-chave ao longo da continuidade da saúde e nutrição reprodutiva, materna, neonatal, infantil e do adolescente em países de baixo e médio rendimento.
 
 Estes indicadores têm normalmente um maior volume de relatórios e são mais completos, servindo como indicadores de padrões mais alargados de prestação de serviços.
+
+</div>
+<div>
 
 - Cliente pré-natal 1ª visita
 - Cliente pré-natal 4ª consulta
@@ -18,3 +24,6 @@ Estes indicadores têm normalmente um maior volume de relatórios e são mais co
 - Pentavalente 1ª dose
 - 3ª dose de Pentavalente
 - Consultas em ambulatório
+
+</div>
+</div>

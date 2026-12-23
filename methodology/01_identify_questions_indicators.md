@@ -300,9 +300,15 @@ Indicator selection is critical to the quality and usefulness of FASTR analysis.
 <!-- SLIDE:m1_2 -->
 ## FASTR core indicators
 
+<div class="columns">
+<div>
+
 The FASTR approach focuses on a core set of RMNCAH-N indicators that represent key points along the reproductive, maternal, newborn, child, and adolescent health and nutrition continuum in low- and middle-income countries.
 
 These indicators typically have higher reporting volumes and completeness and serve as proxies for broader service delivery patterns.
+
+</div>
+<div>
 
 - Antenatal client 1st visit
 - Antenatal client 4th visit
@@ -312,19 +318,29 @@ These indicators typically have higher reporting volumes and completeness and se
 - Pentavalent 1st dose
 - Pentavalent 3rd dose
 - Outpatient visits
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_2a -->
-<!-- _class: columns-image-right -->
-
 ## Countries chose indicators that fit their context and priorities
 
-![Data prep checklist h:280](../resources/screenshots/data_prep_checklist.png)
+<div class="columns-image-right">
+<div>
 
 - Countries received the FASTR data preparation checklist, which lists the core RMNCAH-N indicators
 - They added indicators that matter in their context (e.g., services affected by funding shifts, government priorities)
 - These are the indicators in the current analysis
 - Countries can add more indicators over time
+
+</div>
+<div>
+
+![Data prep checklist](../resources/screenshots/data_prep_checklist.png)
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_3 -->
