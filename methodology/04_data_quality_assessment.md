@@ -1152,7 +1152,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 <!-- SLIDE:m4_0 -->
 ## FASTR analytical pipeline
 
-![Analytical pipeline w:1000](../resources/diagrams/analytical_pipeline.svg)
+![Analytical pipeline](../resources/diagrams/analytical_pipeline.svg)
 
 FASTR runs through six modules: **Data quality assessment**, **Data quality adjustments**, **Service utilization**, **Disruption detection**, **Coverage denominators** and **Coverage estimates**. They assess data quality, adjust for the issues found, analyze service volumes, detect disruptions, build target-population denominators, then estimate coverage.
 
@@ -1440,7 +1440,7 @@ FASTR checks whether indicators with a predictable relationship show that relati
 </div>
 <div>
 
-![Consistency illustration h:280](../resources/diagrams/consistency_illustration.svg)
+![Consistency illustration](../resources/diagrams/consistency_illustration.svg)
 
 </div>
 </div>
@@ -1610,7 +1610,7 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_s0 -->
 ## FASTR analytical pipeline
 
-![Analytical pipeline w:1000](../resources/diagrams/analytical_pipeline.svg)
+![Analytical pipeline](../resources/diagrams/analytical_pipeline.svg)
 
 FASTR runs through six modules: **Data quality assessment**, **Data quality adjustments**, **Service utilization**, **Disruption detection**, **Coverage denominators** and **Coverage estimates**. They assess data quality, adjust for the issues found, analyze service volumes, detect disruptions, build target-population denominators, then estimate coverage.
 

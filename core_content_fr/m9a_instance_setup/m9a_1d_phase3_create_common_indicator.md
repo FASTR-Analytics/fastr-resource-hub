@@ -19,7 +19,7 @@ Cliquez sur **Enregistrer**. Répétez les étapes 1 et 2 jusqu'à couvrir toute
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/indicateurs_v2/04_nommer.png)
+![](../../resources/screenshots/indicateurs_v2/04_nommer.png)
 
 </div>
 </div>

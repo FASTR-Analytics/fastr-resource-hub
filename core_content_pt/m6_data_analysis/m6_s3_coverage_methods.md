@@ -16,7 +16,7 @@ Uma cobertura elevada significa que o sistema está a chegar à maioria das pess
 
 O numerador é fácil — é o que as unidades sanitárias reportam no DHIS2. Mas o **denominador** (quantas pessoas precisavam do serviço) não está no DHIS2. Sem ele, é possível contar os serviços prestados, mas não dizer que proporção da população isso representa.
 
-![Equação da cobertura h:280](../../resources/diagrams_pt/coverage_equation.svg)
+![Equação da cobertura](../../resources/diagrams_pt/coverage_equation.svg)
 
 ---
 

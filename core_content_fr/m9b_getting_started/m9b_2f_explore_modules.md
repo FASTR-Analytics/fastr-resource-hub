@@ -19,7 +19,7 @@ Le menu **module** a deux groupes :
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/platform_v2_fr/13e_explore_coverage_table.png)
+![](../../resources/screenshots/platform_v2_fr/13e_explore_coverage_table.png)
 
 </div>
 </div>

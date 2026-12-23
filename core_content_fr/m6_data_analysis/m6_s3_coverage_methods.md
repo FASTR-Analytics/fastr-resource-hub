@@ -16,7 +16,7 @@ Une couverture élevée signifie que le système atteint la plupart de ceux qu'i
 
 Le numérateur est facile — c'est ce que les formations sanitaires rapportent dans le SNIS. Mais le **dénominateur** (combien de personnes avaient besoin du service) n'est pas dans le SNIS. Sans lui, vous pouvez compter les services délivrés mais vous ne pouvez pas dire quelle part de la population cela représente.
 
-![Équation de couverture h:280](../../resources/diagrams_fr/coverage_equation.svg)
+![Équation de couverture](../../resources/diagrams_fr/coverage_equation.svg)
 
 ---
 

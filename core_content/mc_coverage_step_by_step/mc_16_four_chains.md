@@ -6,7 +6,7 @@ paginate: true
 
 ## Step 1: four services, so four chains
 
-![w:1084](../../resources/diagrams/cov_13_quatre_chaines.svg)
+![](../../resources/diagrams/cov_13_quatre_chaines.svg)
 
 <!--
 PRESENTER NOTES:

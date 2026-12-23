@@ -6,7 +6,7 @@ paginate: true
 
 ## La même idée, écrite en calcul
 
-![w:1120](../../resources/diagrams_fr/cov_09_division.svg)
+![](../../resources/diagrams_fr/cov_09_division.svg)
 
 <!--
 NOTES DU PRÉSENTATEUR :

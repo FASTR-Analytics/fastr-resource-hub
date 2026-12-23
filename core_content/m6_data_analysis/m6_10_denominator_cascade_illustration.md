@@ -8,7 +8,7 @@ paginate: true
 
 The survey says 80% of pregnant women receive ANC1 and the HMIS reports 10,000 ANC1 visits, so 10,000 ÷ 0.80 ≈ 12,500 pregnancies. FASTR then walks the cascade, applying one rate per step. Each rate is a module setting with a default the country can replace.
 
-![Denominator cascade example h:320](../../resources/diagrams/denominator_cascade_example.svg)
+![Denominator cascade example](../../resources/diagrams/denominator_cascade_example.svg)
 
 <!--
 PRESENTER NOTES:

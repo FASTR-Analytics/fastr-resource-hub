@@ -33,12 +33,8 @@ describe('measuring text with Poppins widths', () => {
     expect(lineCount('one two three', 24, 100)).toBe(1)
     expect(lineCount('aaaa bbbb cccc dddd', 24, textWidth('aaaa bbbb', 24) + 0.01)).toBe(2)
   })
-  it('text-only lines hold 60 to 75 characters', () => {
-    for (const size of [TYPE.body, TYPE.lead]) {
-      const avg = textWidth('The quick brown fox jumps over the lazy dog. ', size) / 45
-      const perLine = spanW(textCols(size)) / avg
-      expect(perLine).toBeGreaterThanOrEqual(60); expect(perLine).toBeLessThanOrEqual(75)
-    }
+  it('text-only lines span the full 12 columns', () => {
+    for (const size of [TYPE.body, TYPE.lead]) expect(textCols(size)).toBe(12)
   })
   it('rowsFor gives whole rows that hold the height', () => {
     expect(rowsFor(spanH(3))).toBe(3)

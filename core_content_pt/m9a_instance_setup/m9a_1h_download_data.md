@@ -20,7 +20,7 @@ O que teve sucesso é mantido. Poucas falhas: muitas vezes, sem dados DHIS2 ness
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/m9a_setup/24_ledger.png)
+![](../../resources/screenshots/m9a_setup/24_ledger.png)
 
 </div>
 </div>

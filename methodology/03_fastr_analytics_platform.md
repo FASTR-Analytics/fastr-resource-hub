@@ -203,10 +203,22 @@ It imports data from various sources, including DHIS2, and its built-in statisti
 
 Its user-friendly interface offers flexible options for visualizing and exporting results.
 
-<div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+<div class="columns-3">
+<div>
 
-![h:180](../resources/screenshots/platform_v2_en/01_home_products.png) ![h:180](../resources/screenshots/platform_v2_en/16_data.png) ![h:180](../resources/screenshots/platform_v2_en/11_visualization_editor.png)
+![](../resources/screenshots/platform_v2_en/01_home_products.png)
 
+</div>
+<div>
+
+![](../resources/screenshots/platform_v2_en/16_data.png)
+
+</div>
+<div>
+
+![](../resources/screenshots/platform_v2_en/11_visualization_editor.png)
+
+</div>
 </div>
 <!-- /SLIDE -->
 
@@ -240,7 +252,7 @@ Its user-friendly interface offers flexible options for visualizing and exportin
 <!-- SLIDE:m3_1c -->
 ## From data to report: by hand and with FASTR
 
-![Monthly reporting by hand and with FASTR w:580](../resources/diagrams/workflow_manual_vs_fastr.svg)
+![Monthly reporting by hand and with FASTR](../resources/diagrams/workflow_manual_vs_fastr.svg)
 
 By hand, each report is rebuilt from a DHIS2 export. With FASTR, a report is **linked to a results package**: switch it to the new month's package and every chart refreshes.
 

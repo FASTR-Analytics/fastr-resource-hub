@@ -527,7 +527,7 @@ Splitting the two parts lets the denominator chain be reviewed and overridden in
 <!-- SLIDE:m6_6 -->
 ## Service coverage estimation
 
-![Coverage equation h:180](../resources/diagrams/coverage_equation.svg)
+![Coverage equation](../resources/diagrams/coverage_equation.svg)
 
 **Coverage** = services delivered ÷ target population
 
@@ -571,7 +571,7 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_7 -->
 ## Service coverage example
 
-![Coverage example ANC4+ h:420](../resources/diagrams/coverage_example_anc4.svg)
+![Coverage example ANC4+](../resources/diagrams/coverage_example_anc4.svg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_8 -->
@@ -635,7 +635,7 @@ At provincial level, we use all default values!
 
 The survey says 80% of pregnant women receive ANC1 and the HMIS reports 10,000 ANC1 visits, so 10,000 ÷ 0.80 ≈ 12,500 pregnancies. FASTR then walks the cascade, applying one rate per step. Each rate is a module setting with a default the country can replace.
 
-![Denominator cascade example h:320](../resources/diagrams/denominator_cascade_example.svg)
+![Denominator cascade example](../resources/diagrams/denominator_cascade_example.svg)
 
 <!--
 PRESENTER NOTES:
@@ -727,7 +727,7 @@ PRESENTER NOTES:
 <div class="output-layout">
 <div class="output-viz">
 
-![Coverage subnational h:320](../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
+![Coverage subnational](../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
 
 </div>
 <div class="output-text">
@@ -787,7 +787,7 @@ A high coverage means the system is reaching most of who it should. A low covera
 
 The numerator is easy — it's what facilities report in DHIS2. But the **denominator** (how many people needed the service) is not in DHIS2. Without it, you can count services delivered but you cannot say what share of the population that represents.
 
-![Coverage equation h:280](../resources/diagrams/coverage_equation.svg)
+![Coverage equation](../resources/diagrams/coverage_equation.svg)
 
 ---
 
@@ -933,7 +933,7 @@ Each entry point produces a complete cascade. FASTR then compares the ANC1, deli
 <div class="output-layout">
 <div class="output-viz">
 
-![Coverage subnational h:320](../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
+![Coverage subnational](../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
 
 </div>
 <div class="output-text">

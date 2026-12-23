@@ -4,12 +4,9 @@ theme: fastr
 paginate: true
 ---
 
-<!-- _class: two-panel -->
-
 ## The FASTR approach to rapid health facility assessment
 
-<div class="panel-layout">
-
+<div class="columns">
 <div>
 
 We design and implement **quarterly telephone surveys** of primary health facilities.
@@ -19,11 +16,9 @@ These produce regular analyses of primary healthcare performance, availability, 
 These results inform decision-making and concrete actions to strengthen the health system.
 
 </div>
-
 <div>
 
-![HFA survey cycle h:380](../../resources/diagrams/hfa_survey_cycle.svg)
+![HFA survey cycle](../../resources/diagrams/hfa_survey_cycle.svg)
 
 </div>
-
 </div>

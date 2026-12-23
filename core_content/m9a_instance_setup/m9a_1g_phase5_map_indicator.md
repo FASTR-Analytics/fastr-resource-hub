@@ -21,7 +21,7 @@ paginate: true
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/m9a_setup/29_wizard_review_launch.png)
+![](../../resources/screenshots/m9a_setup/29_wizard_review_launch.png)
 
 </div>
 </div>

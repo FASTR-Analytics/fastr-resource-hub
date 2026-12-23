@@ -18,7 +18,7 @@ The Data Downloader is available at: https://github.com/worldbank/DHIS2-Download
 </div>
 <div>
 
-![Data Downloader h:380](../../resources/screenshots/data_downloader.png)
+![Data Downloader](../../resources/screenshots/data_downloader.png)
 
 </div>
 </div>

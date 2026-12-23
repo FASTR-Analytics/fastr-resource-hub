@@ -10,7 +10,7 @@ paginate: true
 <div class="output-layout">
 <div class="output-viz">
 
-![Variation du volume de services h:300](../../resources/default_outputs/Module3_1_Change_in_service_volume.png)
+![Variation du volume de services](../../resources/default_outputs/Module3_1_Change_in_service_volume.png)
 
 </div>
 <div class="output-text">

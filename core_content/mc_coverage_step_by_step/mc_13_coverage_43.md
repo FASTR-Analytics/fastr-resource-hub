@@ -6,7 +6,7 @@ paginate: true
 
 ## Finally the bottom number: 43% coverage
 
-![w:1120](../../resources/diagrams/cov_11_couverture.svg)
+![](../../resources/diagrams/cov_11_couverture.svg)
 
 <!--
 PRESENTER NOTES:

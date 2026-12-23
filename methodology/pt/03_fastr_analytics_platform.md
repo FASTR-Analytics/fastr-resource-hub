@@ -206,10 +206,22 @@ Importa dados de várias fontes, incluindo o DHIS2, e os seus métodos estatíst
 
 A sua interface intuitiva oferece opções flexíveis para visualizar e exportar resultados.
 
-<div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+<div class="columns-3">
+<div>
 
-![h:180](../resources/screenshots/platform_v2_en/01_home_products.png) ![h:180](../resources/screenshots/platform_v2_en/16_data.png) ![h:180](../resources/screenshots/platform_v2_en/11_visualization_editor.png)
+![](../resources/screenshots/platform_v2_en/01_home_products.png)
 
+</div>
+<div>
+
+![](../resources/screenshots/platform_v2_en/16_data.png)
+
+</div>
+<div>
+
+![](../resources/screenshots/platform_v2_en/11_visualization_editor.png)
+
+</div>
 </div>
 <!-- /SLIDE -->
 

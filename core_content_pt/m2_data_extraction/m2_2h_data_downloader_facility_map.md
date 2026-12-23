@@ -9,7 +9,7 @@ paginate: true
 <div class="columns">
 <div>
 
-![Mapa de recursos do Data Downloader h:380](../../resources/screenshots/data_downloader/06_facility_map.png)
+![Mapa de recursos do Data Downloader](../../resources/screenshots/data_downloader/06_facility_map.png)
 
 </div>
 <div>

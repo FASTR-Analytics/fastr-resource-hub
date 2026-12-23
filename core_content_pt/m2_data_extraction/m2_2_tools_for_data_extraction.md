@@ -18,7 +18,7 @@ O descarregador de dados está disponível em: https://github.com/worldbank/DHIS
 </div>
 <div>
 
-![Data Downloader h:380](../../resources/screenshots/data_downloader.png)
+![Data Downloader](../../resources/screenshots/data_downloader.png)
 
 </div>
 </div>

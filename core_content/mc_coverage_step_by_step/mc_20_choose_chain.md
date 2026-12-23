@@ -6,7 +6,7 @@ paginate: true
 
 ## Step 3: keep the chain closest to the UN
 
-![w:1120](../../resources/diagrams/cov_14_choix_chaine.svg)
+![](../../resources/diagrams/cov_14_choix_chaine.svg)
 
 <!--
 PRESENTER NOTES:

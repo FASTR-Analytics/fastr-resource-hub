@@ -21,7 +21,7 @@ paginate: true
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/dhis2_import_v2/08_wizard_lancer.png)
+![](../../resources/screenshots/dhis2_import_v2/08_wizard_lancer.png)
 
 </div>
 </div>

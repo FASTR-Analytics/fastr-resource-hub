@@ -6,7 +6,7 @@ paginate: true
 
 ## Passo 1: porquê estes quatro serviços?
 
-![w:1105](../../resources/diagrams_pt/cov_20_pourquoi_services.svg)
+![](../../resources/diagrams_pt/cov_20_pourquoi_services.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

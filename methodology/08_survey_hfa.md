@@ -397,12 +397,9 @@ Burkina Faso
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_0 -->
-<!-- _class: two-panel -->
-
 ## The FASTR approach to rapid health facility assessment
 
-<div class="panel-layout">
-
+<div class="columns">
 <div>
 
 We design and implement **quarterly telephone surveys** of primary health facilities.
@@ -412,13 +409,11 @@ These produce regular analyses of primary healthcare performance, availability, 
 These results inform decision-making and concrete actions to strengthen the health system.
 
 </div>
-
 <div>
 
-![HFA survey cycle h:380](../resources/diagrams/hfa_survey_cycle.svg)
+![HFA survey cycle](../resources/diagrams/hfa_survey_cycle.svg)
 
 </div>
-
 </div>
 <!-- /SLIDE -->
 
@@ -539,7 +534,7 @@ PRESENTER NOTES:
 <!-- SLIDE:m8_4 -->
 ## HFA in the platform: from survey files to results
 
-![From survey files to results w:1180](../resources/diagrams/hfa_platform_flow.svg)
+![From survey files to results](../resources/diagrams/hfa_platform_flow.svg)
 
 Each survey round goes through the same five steps. The setup steps need the **Configure data** permission; anyone with access can explore the results.
 

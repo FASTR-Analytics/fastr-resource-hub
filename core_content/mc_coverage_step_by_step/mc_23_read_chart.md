@@ -6,7 +6,7 @@ paginate: true
 
 ## Reading a coverage chart
 
-![w:1120](../../resources/diagrams/cov_17_lire_graphique.svg)
+![](../../resources/diagrams/cov_17_lire_graphique.svg)
 
 <!--
 PRESENTER NOTES:

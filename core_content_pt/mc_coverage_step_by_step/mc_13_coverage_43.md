@@ -6,7 +6,7 @@ paginate: true
 
 ## Por fim o número de baixo: 43% de cobertura
 
-![w:1120](../../resources/diagrams_pt/cov_11_couverture.svg)
+![](../../resources/diagrams_pt/cov_11_couverture.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

@@ -8,7 +8,7 @@ paginate: true
 
 ## Format et granularité des données
 
-![h:200 Data format wide](../../resources/screenshots/data_format_wide.png)
+![Data format wide](../../resources/screenshots/data_format_wide.png)
 
 - Téléchargez les données de chaque **indicateur d'intérêt**, au **niveau de la formation sanitaire**, **par mois**, sur la **période d'intérêt**
 - Enregistrez-les en format long : chaque ligne est une seule observation ou mesure (voir l'exemple)

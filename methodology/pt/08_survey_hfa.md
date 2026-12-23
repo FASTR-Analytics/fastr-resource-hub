@@ -403,12 +403,9 @@ Burkina Faso
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_0 -->
-<!-- _class: two-panel -->
-
 ## A abordagem FASTR para a avaliação rápida das unidades sanitárias
 
-<div class="panel-layout">
-
+<div class="columns">
 <div>
 
 Concebemos e implementamos **inquéritos telefónicos trimestrais** a unidades de cuidados de saúde primários.
@@ -418,13 +415,11 @@ Estes inquéritos produzem análises regulares do desempenho dos cuidados primá
 Os resultados orientam a tomada de decisão e ações concretas para reforçar o sistema de saúde.
 
 </div>
-
 <div>
 
-![Ciclo do inquérito HFA h:380](../resources/diagrams_pt/hfa_survey_cycle.svg)
+![Ciclo do inquérito HFA](../resources/diagrams_pt/hfa_survey_cycle.svg)
 
 </div>
-
 </div>
 <!-- /SLIDE -->
 
@@ -543,7 +538,7 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m8_4 -->
 ## O HFA na plataforma: dos ficheiros do inquérito aos resultados
 
-![Dos ficheiros do inquérito aos resultados w:1180](../resources/diagrams_pt/hfa_platform_flow.svg)
+![Dos ficheiros do inquérito aos resultados](../resources/diagrams_pt/hfa_platform_flow.svg)
 
 Cada ronda do inquérito passa pelas mesmas cinco etapas. As etapas de configuração exigem a permissão **Configurar os dados**; qualquer pessoa com acesso pode explorar os resultados.
 

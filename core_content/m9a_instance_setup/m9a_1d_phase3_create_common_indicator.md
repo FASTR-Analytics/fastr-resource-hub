@@ -19,7 +19,7 @@ Click **Save**. Repeat steps 1 and 2 until your whole list is covered.
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/indicators_v2_en/04_name.png)
+![](../../resources/screenshots/indicators_v2_en/04_name.png)
 
 </div>
 </div>

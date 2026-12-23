@@ -9,7 +9,7 @@ paginate: true
 <div class="columns">
 <div>
 
-![Data Downloader dictionary h:380](../../resources/screenshots/data_downloader/04_dictionary.png)
+![Data Downloader dictionary](../../resources/screenshots/data_downloader/04_dictionary.png)
 
 </div>
 <div>

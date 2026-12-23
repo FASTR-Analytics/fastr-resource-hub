@@ -10,7 +10,7 @@ paginate: true
 <div class="output-layout">
 <div class="output-viz">
 
-![Coverage subnational h:320](../../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
+![Coverage subnational](../../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
 
 </div>
 <div class="output-text">

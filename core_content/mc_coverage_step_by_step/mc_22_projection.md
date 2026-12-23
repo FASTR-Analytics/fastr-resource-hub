@@ -6,7 +6,7 @@ paginate: true
 
 ## Step 4, continued: extend the latest survey
 
-![w:1120](../../resources/diagrams/cov_16_projection.svg)
+![](../../resources/diagrams/cov_16_projection.svg)
 
 <!--
 PRESENTER NOTES:

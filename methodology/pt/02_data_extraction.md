@@ -252,7 +252,7 @@ NOTAS DO APRESENTADOR:
 
 ## Formato e granularidade dos dados
 
-![h:200 Formato de dados largo](resources/screenshots/data_format_wide.png)
+![Formato de dados largo](resources/screenshots/data_format_wide.png)
 
 - Descarregar os dados de cada **indicador de interesse**, ao nível das **instalações**, **por mês**, para o **período de interesse**
 - Guardar em formato longo: cada linha é uma única observação ou medição (ver exemplo)
@@ -296,7 +296,7 @@ O descarregador de dados está disponível em: https://github.com/worldbank/DHIS
 </div>
 <div>
 
-![Data Downloader h:380](../resources/screenshots/data_downloader.png)
+![Data Downloader](../resources/screenshots/data_downloader.png)
 
 </div>
 </div>
@@ -332,7 +332,7 @@ O Data Downloader é uma aplicação de ambiente de trabalho para extrair dados 
 <!-- SLIDE:m2_2c -->
 ## Descarregador de dados: Iniciar sessão
 
-![Ecrã de início de sessão do Descarregador de Dados h:450](../resources/screenshots/data_downloader/01_login.png)
+![Ecrã de início de sessão do Descarregador de Dados](../resources/screenshots/data_downloader/01_login.png)
 
 <!--
 NOTAS DO APRESENTADOR:
@@ -347,7 +347,7 @@ NOTAS DO APRESENTADOR:
 <div class="columns">
 <div>
 
-![Visão geral do downloader de dados h:380](../resources/screenshots/data_downloader/02_overview.png)
+![Visão geral do downloader de dados](../resources/screenshots/data_downloader/02_overview.png)
 
 </div>
 <div>
@@ -369,7 +369,7 @@ NOTAS DO APRESENTADOR:
 <div class="columns">
 <div>
 
-![Histórico do Data Downloader h:380](../resources/screenshots/data_downloader/03_history.png)
+![Histórico do Data Downloader](../resources/screenshots/data_downloader/03_history.png)
 
 </div>
 <div>
@@ -391,7 +391,7 @@ NOTAS DO APRESENTADOR:
 <div class="columns">
 <div>
 
-![Dicionário do descarregador de dados h:380](../resources/screenshots/data_downloader/04_dictionary.png)
+![Dicionário do descarregador de dados](../resources/screenshots/data_downloader/04_dictionary.png)
 
 </div>
 <div>
@@ -413,7 +413,7 @@ NOTAS DO APRESENTADOR:
 <div class="columns">
 <div>
 
-![Lista de recursos do Data Downloader h:380](../resources/screenshots/data_downloader/05_facility_list.png)
+![Lista de recursos do Data Downloader](../resources/screenshots/data_downloader/05_facility_list.png)
 
 </div>
 <div>
@@ -435,7 +435,7 @@ NOTAS DO APRESENTADOR:
 <div class="columns">
 <div>
 
-![Mapa de recursos do Data Downloader h:380](../resources/screenshots/data_downloader/06_facility_map.png)
+![Mapa de recursos do Data Downloader](../resources/screenshots/data_downloader/06_facility_map.png)
 
 </div>
 <div>

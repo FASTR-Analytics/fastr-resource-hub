@@ -10,7 +10,7 @@ paginate: true
 <div class="output-layout">
 <div class="output-viz">
 
-![Bayesian disruptions chart h:300](../../resources/diagrams/disruption_bayes_chart.svg)
+![Bayesian disruptions chart](../../resources/diagrams/disruption_bayes_chart.svg)
 
 </div>
 <div class="output-text">

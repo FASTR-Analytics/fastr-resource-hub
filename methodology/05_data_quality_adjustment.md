@@ -902,7 +902,7 @@ The next slides walk through each adjustment and its output.
 
 A single extreme value — say a 10× reporting spike caused by a data-entry error — can distort the underlying service trend for an entire facility. The chart shows the same data before and after outlier adjustment: the spike is removed, the underlying pattern is preserved.
 
-![Outlier impact h:340](../resources/diagrams/outlier_impact.svg)
+![Outlier impact](../resources/diagrams/outlier_impact.svg)
 
 <!--
 PRESENTER NOTES:

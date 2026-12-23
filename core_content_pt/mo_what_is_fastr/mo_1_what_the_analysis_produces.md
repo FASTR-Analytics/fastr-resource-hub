@@ -8,7 +8,7 @@ paginate: true
 
 Sempre que chegam novos dados, passam pelas mesmas etapas, por isso os resultados podem ser comparados de um trimestre para o outro e de um país para outro.
 
-![As etapas de análise do FASTR w:1000](../../resources/diagrams_pt/analytical_pipeline.svg)
+![As etapas de análise do FASTR](../../resources/diagrams_pt/analytical_pipeline.svg)
 
 Cada resultado está disponível para o país no seu conjunto e para cada região e distrito.
 

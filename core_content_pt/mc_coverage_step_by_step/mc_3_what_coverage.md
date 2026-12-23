@@ -6,7 +6,7 @@ paginate: true
 
 ## 4 000 crianças vacinadas: que cobertura?
 
-![w:1120](../../resources/diagrams_pt/cov_01_question.svg)
+![](../../resources/diagrams_pt/cov_01_question.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

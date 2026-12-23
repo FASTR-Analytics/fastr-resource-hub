@@ -248,7 +248,7 @@ PRESENTER NOTES:
 
 ## Data format and granularity
 
-![h:200 Data format wide](resources/screenshots/data_format_wide.png)
+![Data format wide](resources/screenshots/data_format_wide.png)
 
 - Data should be downloaded for each **indicator of interest**, at **facility level**, and **monthly** for the **period of interest**
 - Data should be saved in long format meaning each row represents a single observation or measurement (see example)
@@ -292,7 +292,7 @@ The Data Downloader is available at: https://github.com/worldbank/DHIS2-Download
 </div>
 <div>
 
-![Data Downloader h:380](../resources/screenshots/data_downloader.png)
+![Data Downloader](../resources/screenshots/data_downloader.png)
 
 </div>
 </div>
@@ -303,9 +303,9 @@ The Data Downloader is available at: https://github.com/worldbank/DHIS2-Download
 
 The **FASTR analytics platform** can import data directly from DHIS2. This is often the easiest approach once the indicators have been chosen.
 
-![h:185 Direct import feature](resources/screenshots/platform/direct_import_1.png)
+![Direct import feature](resources/screenshots/platform/direct_import_1.png)
 
-![h:185 Direct import interface](resources/screenshots/platform/direct_import_2.png)
+![Direct import interface](resources/screenshots/platform/direct_import_2.png)
 
 <!-- /SLIDE -->
 
@@ -328,7 +328,7 @@ The Data Downloader is a desktop application for extracting data from DHIS2.
 <!-- SLIDE:m2_2c -->
 ## Data Downloader: Login
 
-![Data Downloader login screen h:450](../resources/screenshots/data_downloader/01_login.png)
+![Data Downloader login screen](../resources/screenshots/data_downloader/01_login.png)
 
 <!--
 PRESENTER NOTES:
@@ -343,7 +343,7 @@ PRESENTER NOTES:
 <div class="columns">
 <div>
 
-![Data Downloader overview h:380](../resources/screenshots/data_downloader/02_overview.png)
+![Data Downloader overview](../resources/screenshots/data_downloader/02_overview.png)
 
 </div>
 <div>
@@ -365,7 +365,7 @@ PRESENTER NOTES:
 <div class="columns">
 <div>
 
-![Data Downloader history h:380](../resources/screenshots/data_downloader/03_history.png)
+![Data Downloader history](../resources/screenshots/data_downloader/03_history.png)
 
 </div>
 <div>
@@ -387,7 +387,7 @@ PRESENTER NOTES:
 <div class="columns">
 <div>
 
-![Data Downloader dictionary h:380](../resources/screenshots/data_downloader/04_dictionary.png)
+![Data Downloader dictionary](../resources/screenshots/data_downloader/04_dictionary.png)
 
 </div>
 <div>
@@ -409,7 +409,7 @@ PRESENTER NOTES:
 <div class="columns">
 <div>
 
-![Data Downloader facility list h:380](../resources/screenshots/data_downloader/05_facility_list.png)
+![Data Downloader facility list](../resources/screenshots/data_downloader/05_facility_list.png)
 
 </div>
 <div>
@@ -431,7 +431,7 @@ PRESENTER NOTES:
 <div class="columns">
 <div>
 
-![Data Downloader facility map h:380](../resources/screenshots/data_downloader/06_facility_map.png)
+![Data Downloader facility map](../resources/screenshots/data_downloader/06_facility_map.png)
 
 </div>
 <div>

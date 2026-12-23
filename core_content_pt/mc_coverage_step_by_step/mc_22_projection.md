@@ -6,7 +6,7 @@ paginate: true
 
 ## Passo 4, continuação: prolongar o último inquérito
 
-![w:1120](../../resources/diagrams_pt/cov_16_projection.svg)
+![](../../resources/diagrams_pt/cov_16_projection.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

@@ -8,7 +8,7 @@ paginate: true
 
 Each time new data arrive, they go through the same steps, so results can be compared from one quarter to the next and from one country to another.
 
-![The FASTR analysis steps w:1000](../../resources/diagrams/analytical_pipeline.svg)
+![The FASTR analysis steps](../../resources/diagrams/analytical_pipeline.svg)
 
 Every result is available for the country as a whole and for each region and district.
 

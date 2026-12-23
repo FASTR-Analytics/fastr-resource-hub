@@ -210,7 +210,7 @@ NOTES DU PRÉSENTATEUR :
 
 Les analyses à cycle rapide accélèrent les progrès de la SRMNIA-N en renforçant la disponibilité et l'utilisation systématique et rapide des données pour la prise de décisions stratégiques.
 
-![w:700](../resources/diagrams_fr/rapid_cycle_analytics.png)
+![](../resources/diagrams_fr/rapid_cycle_analytics.png)
 
 <!--
 NOTES DU PRÉSENTATEUR :

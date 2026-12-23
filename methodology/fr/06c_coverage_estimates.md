@@ -535,7 +535,7 @@ Diviser en deux parties permet de revoir et surcharger la chaîne de dénominate
 <!-- SLIDE:m6_6 -->
 ## Estimation de la couverture des services
 
-![Équation de la couverture h:180](../resources/diagrams_fr/coverage_equation.svg)
+![Équation de la couverture](../resources/diagrams_fr/coverage_equation.svg)
 
 **Couverture** = services fournis ÷ population cible
 
@@ -579,7 +579,7 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m6_7 -->
 ## Exemple de couverture des services
 
-![Exemple de couverture CPN4+ h:420](../resources/diagrams_fr/coverage_example_anc4.svg)
+![Exemple de couverture CPN4+](../resources/diagrams_fr/coverage_example_anc4.svg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_8 -->
@@ -643,7 +643,7 @@ Au niveau provincial, nous utilisons toutes les valeurs par défaut !
 
 L'enquête dit que 80% des femmes enceintes reçoivent la CPN1 et le SNIS rapporte 10 000 visites CPN1, donc 10 000 ÷ 0,80 ≈ 12 500 grossesses. FASTR parcourt ensuite la cascade, avec un taux par étape. Chaque taux est un paramètre du module, avec une valeur par défaut que le pays peut remplacer.
 
-![Exemple de cascade de dénominateurs h:320](../resources/diagrams_fr/denominator_cascade_example.svg)
+![Exemple de cascade de dénominateurs](../resources/diagrams_fr/denominator_cascade_example.svg)
 
 <!--
 PRESENTER NOTES:
@@ -735,7 +735,7 @@ NOTES POUR LE PRÉSENTATEUR :
 <div class="output-layout">
 <div class="output-viz">
 
-![Couverture infranationale h:320](../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
+![Couverture infranationale](../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
 
 </div>
 <div class="output-text">
@@ -791,7 +791,7 @@ Une couverture élevée signifie que le système atteint la plupart de ceux qu'i
 
 Le numérateur est facile — c'est ce que les formations sanitaires rapportent dans le SNIS. Mais le **dénominateur** (combien de personnes avaient besoin du service) n'est pas dans le SNIS. Sans lui, vous pouvez compter les services délivrés mais vous ne pouvez pas dire quelle part de la population cela représente.
 
-![Équation de couverture h:280](../resources/diagrams_fr/coverage_equation.svg)
+![Équation de couverture](../resources/diagrams_fr/coverage_equation.svg)
 
 ---
 
@@ -937,7 +937,7 @@ Chaque point d'entrée produit une cascade complète. FASTR compare ensuite les 
 <div class="output-layout">
 <div class="output-viz">
 
-![Couverture infranationale h:320](../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
+![Couverture infranationale](../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
 
 </div>
 <div class="output-text">

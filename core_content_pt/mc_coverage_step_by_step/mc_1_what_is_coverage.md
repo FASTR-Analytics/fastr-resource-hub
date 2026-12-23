@@ -6,7 +6,7 @@ paginate: true
 
 ## O que é a cobertura?
 
-![w:1120](../../resources/diagrams_pt/cov_21_couverture_def.svg)
+![](../../resources/diagrams_pt/cov_21_couverture_def.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

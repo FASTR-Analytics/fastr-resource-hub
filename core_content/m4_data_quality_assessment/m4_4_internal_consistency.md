@@ -26,7 +26,7 @@ FASTR checks whether indicators with a predictable relationship show that relati
 </div>
 <div>
 
-![Consistency illustration h:280](../../resources/diagrams/consistency_illustration.svg)
+![Consistency illustration](../../resources/diagrams/consistency_illustration.svg)
 
 </div>
 </div>

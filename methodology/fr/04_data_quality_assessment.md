@@ -1155,7 +1155,7 @@ FAC001,202402,penta1,52,Country_A,Province_A,District_A
 <!-- SLIDE:m4_0 -->
 ## Pipeline analytique FASTR
 
-![Pipeline analytique w:1000](../resources/diagrams_fr/analytical_pipeline.svg)
+![Pipeline analytique](../resources/diagrams_fr/analytical_pipeline.svg)
 
 FASTR comprend six modules : **Évaluation de la qualité des données**, **Ajustements de la qualité des données**, **Utilisation des services**, **Détection des perturbations**, **Dénominateurs de couverture** et **Estimations de couverture**. Ils évaluent la qualité des données, ajustent les problèmes détectés, analysent les volumes de services, détectent les perturbations, construisent les dénominateurs de population cible, puis estiment la couverture.
 
@@ -1440,7 +1440,7 @@ FASTR vérifie si les indicateurs liés par une relation prévisible la montrent
 </div>
 <div>
 
-![Illustration de cohérence h:280](../resources/diagrams_fr/consistency_illustration.svg)
+![Illustration de cohérence](../resources/diagrams_fr/consistency_illustration.svg)
 
 </div>
 </div>
@@ -1605,7 +1605,7 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m4_s0 -->
 ## Pipeline analytique FASTR
 
-![Pipeline analytique w:1000](../resources/diagrams_fr/analytical_pipeline.svg)
+![Pipeline analytique](../resources/diagrams_fr/analytical_pipeline.svg)
 
 FASTR comprend six modules : **Évaluation de la qualité des données**, **Ajustements de la qualité des données**, **Utilisation des services**, **Détection des perturbations**, **Dénominateurs de couverture** et **Estimations de couverture**. Ils évaluent la qualité des données, ajustent les problèmes détectés, analysent les volumes de services, détectent les perturbations, construisent les dénominateurs de population cible, puis estiment la couverture.
 

@@ -6,7 +6,7 @@ paginate: true
 
 ## But between two censuses, people move
 
-![w:1120](../../resources/diagrams/cov_03_deplacements.svg)
+![](../../resources/diagrams/cov_03_deplacements.svg)
 
 <!--
 PRESENTER NOTES:

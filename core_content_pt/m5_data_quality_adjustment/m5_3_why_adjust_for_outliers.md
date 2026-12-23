@@ -8,7 +8,7 @@ paginate: true
 
 Um único valor extremo, como um pico de 10× por erro de digitação, pode distorcer a tendência de toda a unidade sanitária. Antes e depois do ajuste: o pico desaparece, o padrão mantém-se.
 
-![Outlier impact h:340](../../resources/diagrams_pt/outlier_impact.svg)
+![Outlier impact](../../resources/diagrams_pt/outlier_impact.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

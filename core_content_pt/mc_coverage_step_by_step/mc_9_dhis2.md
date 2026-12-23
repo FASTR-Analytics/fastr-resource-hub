@@ -6,7 +6,7 @@ paginate: true
 
 ## O que diz o DHIS2: vieram 8 000 mulheres
 
-![w:1120](../../resources/diagrams_pt/cov_07_dhis2.svg)
+![](../../resources/diagrams_pt/cov_07_dhis2.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

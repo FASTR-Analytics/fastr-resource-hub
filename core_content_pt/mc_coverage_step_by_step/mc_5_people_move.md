@@ -6,7 +6,7 @@ paginate: true
 
 ## Mas entre dois censos, as pessoas mudam-se
 
-![w:1120](../../resources/diagrams_pt/cov_03_deplacements.svg)
+![](../../resources/diagrams_pt/cov_03_deplacements.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

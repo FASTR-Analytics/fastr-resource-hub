@@ -10,7 +10,7 @@ paginate: true
 <div class="output-layout">
 <div class="output-viz">
 
-![Reporting gap vs service gap h:300](../../resources/diagrams/disruption_bayes_gaps.svg)
+![Reporting gap vs service gap](../../resources/diagrams/disruption_bayes_gaps.svg)
 
 </div>
 <div class="output-text">

@@ -6,7 +6,7 @@ paginate: true
 
 ## Where today's number comes from
 
-![w:1120](../../resources/diagrams/cov_02_recensement.svg)
+![](../../resources/diagrams/cov_02_recensement.svg)
 
 <!--
 PRESENTER NOTES:

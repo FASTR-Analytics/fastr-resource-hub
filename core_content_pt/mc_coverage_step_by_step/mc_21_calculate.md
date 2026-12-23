@@ -6,7 +6,7 @@ paginate: true
 
 ## Passo 4: calcular a cobertura
 
-![w:1120](../../resources/diagrams_pt/cov_15_couverture_annees.svg)
+![](../../resources/diagrams_pt/cov_15_couverture_annees.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

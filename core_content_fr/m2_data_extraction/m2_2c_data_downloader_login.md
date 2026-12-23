@@ -6,7 +6,7 @@ paginate: true
 
 ## Data Downloader : Connexion
 
-![Écran de connexion Data Downloader h:450](../../resources/screenshots/data_downloader/01_login.png)
+![Écran de connexion Data Downloader](../../resources/screenshots/data_downloader/01_login.png)
 
 <!--
 PRESENTER NOTES:

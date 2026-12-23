@@ -10,7 +10,7 @@ paginate: true
 <div class="output-layout">
 <div class="output-viz">
 
-![Deux questions par formation sanitaire w:640](../../resources/diagrams_fr/disruption_bayes_two_questions.svg)
+![Deux questions par formation sanitaire](../../resources/diagrams_fr/disruption_bayes_two_questions.svg)
 
 </div>
 <div class="output-text">

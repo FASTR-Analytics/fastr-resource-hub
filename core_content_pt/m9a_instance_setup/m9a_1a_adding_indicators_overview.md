@@ -23,7 +23,7 @@ Linhas **Especial** (`anc1`, `delivery`, `bcg`…): preencher, não recriar.
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/indicators_v2_en/02_indicator_list.png)
+![](../../resources/screenshots/indicators_v2_en/02_indicator_list.png)
 
 </div>
 </div>

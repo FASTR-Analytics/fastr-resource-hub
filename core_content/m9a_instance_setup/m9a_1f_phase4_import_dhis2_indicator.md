@@ -21,7 +21,7 @@ No values until the **Service utilization** module runs in a results package.
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/indicateurs_v2/07_creer_calcule.png)
+![](../../resources/screenshots/indicateurs_v2/07_creer_calcule.png)
 
 </div>
 </div>

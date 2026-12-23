@@ -10,7 +10,7 @@ paginate: true
 <div class="output-layout">
 <div class="output-viz">
 
-![Lacuna de reporte vs lacuna de serviço h:300](../../resources/diagrams_pt/disruption_bayes_gaps.svg)
+![Lacuna de reporte vs lacuna de serviço](../../resources/diagrams_pt/disruption_bayes_gaps.svg)
 
 </div>
 <div class="output-text">

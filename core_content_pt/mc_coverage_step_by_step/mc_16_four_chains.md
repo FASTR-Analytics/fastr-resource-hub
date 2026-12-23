@@ -6,7 +6,7 @@ paginate: true
 
 ## Passo 1: quatro serviços, portanto quatro cadeias
 
-![w:1084](../../resources/diagrams_pt/cov_13_quatre_chaines.svg)
+![](../../resources/diagrams_pt/cov_13_quatre_chaines.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

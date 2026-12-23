@@ -8,7 +8,7 @@ paginate: true
 
 ## Formato e granularidade dos dados
 
-![h:200 Formato de dados largo](../../resources/screenshots/data_format_wide.png)
+![Formato de dados largo](../../resources/screenshots/data_format_wide.png)
 
 - Descarregar os dados de cada **indicador de interesse**, ao nível das **instalações**, **por mês**, para o **período de interesse**
 - Guardar em formato longo: cada linha é uma única observação ou medição (ver exemplo)

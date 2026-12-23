@@ -6,7 +6,7 @@ paginate: true
 
 ## Estimativa da cobertura dos serviços
 
-![Equação da cobertura h:180](../../resources/diagrams_pt/coverage_equation.svg)
+![Equação da cobertura](../../resources/diagrams_pt/coverage_equation.svg)
 
 **Cobertura** = serviços prestados ÷ população-alvo
 

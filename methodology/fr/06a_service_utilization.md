@@ -243,7 +243,7 @@ La mesure principale est le **pourcentage de variation d'une année sur l'autre*
 <div class="output-layout">
 <div class="output-viz">
 
-![Variation du volume de services h:300](../resources/default_outputs/Module3_1_Change_in_service_volume.png)
+![Variation du volume de services](../resources/default_outputs/Module3_1_Change_in_service_volume.png)
 
 </div>
 <div class="output-text">

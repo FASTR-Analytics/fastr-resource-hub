@@ -18,7 +18,7 @@ Le Data Downloader est disponible à l'adresse : https://github.com/worldbank/DH
 </div>
 <div>
 
-![Data Downloader h:380](../../resources/screenshots/data_downloader.png)
+![Data Downloader](../../resources/screenshots/data_downloader.png)
 
 </div>
 </div>

@@ -6,7 +6,7 @@ paginate: true
 
 ## Ce que dit l'enquête : 8 femmes sur 10 viennent
 
-![w:1120](../../resources/diagrams_fr/cov_06_enquete.svg)
+![](../../resources/diagrams_fr/cov_06_enquete.svg)
 
 <!--
 NOTES DU PRÉSENTATEUR :

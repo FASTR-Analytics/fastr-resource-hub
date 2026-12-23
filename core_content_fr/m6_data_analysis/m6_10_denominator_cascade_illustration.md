@@ -8,7 +8,7 @@ paginate: true
 
 L'enquête dit que 80% des femmes enceintes reçoivent la CPN1 et le SNIS rapporte 10 000 visites CPN1, donc 10 000 ÷ 0,80 ≈ 12 500 grossesses. FASTR parcourt ensuite la cascade, avec un taux par étape. Chaque taux est un paramètre du module, avec une valeur par défaut que le pays peut remplacer.
 
-![Exemple de cascade de dénominateurs h:320](../../resources/diagrams_fr/denominator_cascade_example.svg)
+![Exemple de cascade de dénominateurs](../../resources/diagrams_fr/denominator_cascade_example.svg)
 
 <!--
 PRESENTER NOTES:

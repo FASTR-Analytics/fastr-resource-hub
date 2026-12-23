@@ -151,7 +151,9 @@ export function textHeight(blocks: TextBlock[], body: number, width: number): nu
   return h
 }
 
-export const MAX_LINE_CHARS = 75
+// Body text spans the full 12 columns (Claire, 2026-12-23): a 9-column
+// measure left a blank strip beside short intros and full-width pictures.
+export const MAX_LINE_CHARS = 110
 
 /** Widest whole-column span whose lines hold at most MAX_LINE_CHARS
  *  characters of ordinary text at `size` points. */

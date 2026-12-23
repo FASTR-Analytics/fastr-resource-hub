@@ -10,7 +10,7 @@ paginate: true
 <div class="output-layout">
 <div class="output-viz">
 
-![Écart de rapportage vs écart de service h:300](../../resources/diagrams_fr/disruption_bayes_gaps.svg)
+![Écart de rapportage vs écart de service](../../resources/diagrams_fr/disruption_bayes_gaps.svg)
 
 </div>
 <div class="output-text">

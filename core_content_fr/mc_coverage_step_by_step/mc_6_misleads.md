@@ -6,7 +6,7 @@ paginate: true
 
 ## Résultat : le 5 000 trompe tout le monde
 
-![w:1120](../../resources/diagrams_fr/cov_04_resultat.svg)
+![](../../resources/diagrams_fr/cov_04_resultat.svg)
 
 <!--
 NOTES DU PRÉSENTATEUR :

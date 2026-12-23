@@ -26,7 +26,7 @@ O FASTR verifica se os indicadores com uma relação previsível a mostram nos d
 </div>
 <div>
 
-![Ilustração de consistência h:280](../../resources/diagrams_pt/consistency_illustration.svg)
+![Ilustração de consistência](../../resources/diagrams_pt/consistency_illustration.svg)
 
 </div>
 </div>

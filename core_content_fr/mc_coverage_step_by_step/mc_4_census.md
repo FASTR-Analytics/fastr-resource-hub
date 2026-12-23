@@ -6,7 +6,7 @@ paginate: true
 
 ## D'où vient le chiffre qu'on utilise aujourd'hui
 
-![w:1120](../../resources/diagrams_fr/cov_02_recensement.svg)
+![](../../resources/diagrams_fr/cov_02_recensement.svg)
 
 <!--
 NOTES DU PRÉSENTATEUR :

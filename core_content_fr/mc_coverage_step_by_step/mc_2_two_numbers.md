@@ -6,7 +6,7 @@ paginate: true
 
 ## Deux chiffres : un qu'on a, un qu'il faut estimer
 
-![w:1120](../../resources/diagrams_fr/cov_22_deux_chiffres.svg)
+![](../../resources/diagrams_fr/cov_22_deux_chiffres.svg)
 
 <!--
 NOTES DU PRÉSENTATEUR :

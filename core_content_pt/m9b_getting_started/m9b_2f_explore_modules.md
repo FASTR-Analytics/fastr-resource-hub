@@ -19,7 +19,7 @@ Cada módulo muda a lista de métricas e a vista. **Coverage estimates → Cover
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/platform_v2_en/13e_explore_coverage_table.png)
+![](../../resources/screenshots/platform_v2_en/13e_explore_coverage_table.png)
 
 </div>
 </div>

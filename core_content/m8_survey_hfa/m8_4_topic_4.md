@@ -6,7 +6,7 @@ paginate: true
 
 ## HFA in the platform: from survey files to results
 
-![From survey files to results w:1180](../../resources/diagrams/hfa_platform_flow.svg)
+![From survey files to results](../../resources/diagrams/hfa_platform_flow.svg)
 
 Each survey round goes through the same five steps. The setup steps need the **Configure data** permission; anyone with access can explore the results.
 

@@ -240,7 +240,7 @@ The primary metric is **year-over-year percent change**, which quantifies shifts
 <div class="output-layout">
 <div class="output-viz">
 
-![Change in service volume h:300](../resources/default_outputs/Module3_1_Change_in_service_volume.png)
+![Change in service volume](../resources/default_outputs/Module3_1_Change_in_service_volume.png)
 
 </div>
 <div class="output-text">

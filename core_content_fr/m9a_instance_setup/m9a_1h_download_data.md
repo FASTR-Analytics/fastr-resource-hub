@@ -20,7 +20,7 @@ Ce qui a réussi est gardé. Peu d'échecs : souvent pas de données DHIS2 ce mo
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/dhis2_import_v2/09_resultats.png)
+![](../../resources/screenshots/dhis2_import_v2/09_resultats.png)
 
 </div>
 </div>

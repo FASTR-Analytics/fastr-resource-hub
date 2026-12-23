@@ -243,7 +243,7 @@ A principal métrica é a **variação percentual anual**, que quantifica as mud
 <div class="output-layout">
 <div class="output-viz">
 
-![Variação do volume de serviços h:300](../resources/default_outputs/Module3_1_Change_in_service_volume.png)
+![Variação do volume de serviços](../resources/default_outputs/Module3_1_Change_in_service_volume.png)
 
 </div>
 <div class="output-text">

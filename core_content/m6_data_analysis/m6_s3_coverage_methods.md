@@ -16,7 +16,7 @@ A high coverage means the system is reaching most of who it should. A low covera
 
 The numerator is easy — it's what facilities report in DHIS2. But the **denominator** (how many people needed the service) is not in DHIS2. Without it, you can count services delivered but you cannot say what share of the population that represents.
 
-![Coverage equation h:280](../../resources/diagrams/coverage_equation.svg)
+![Coverage equation](../../resources/diagrams/coverage_equation.svg)
 
 ---
 

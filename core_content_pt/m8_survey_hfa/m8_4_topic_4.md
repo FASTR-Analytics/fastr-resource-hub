@@ -6,7 +6,7 @@ paginate: true
 
 ## O HFA na plataforma: dos ficheiros do inquérito aos resultados
 
-![Dos ficheiros do inquérito aos resultados w:1180](../../resources/diagrams_pt/hfa_platform_flow.svg)
+![Dos ficheiros do inquérito aos resultados](../../resources/diagrams_pt/hfa_platform_flow.svg)
 
 Cada ronda do inquérito passa pelas mesmas cinco etapas. As etapas de configuração exigem a permissão **Configurar os dados**; qualquer pessoa com acesso pode explorar os resultados.
 

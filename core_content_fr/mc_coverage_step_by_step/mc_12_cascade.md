@@ -6,7 +6,7 @@ paginate: true
 
 ## Des grossesses aux enfants à vacciner
 
-![w:1120](../../resources/diagrams_fr/cov_10_cascade.svg)
+![](../../resources/diagrams_fr/cov_10_cascade.svg)
 
 <!--
 NOTES DU PRÉSENTATEUR :

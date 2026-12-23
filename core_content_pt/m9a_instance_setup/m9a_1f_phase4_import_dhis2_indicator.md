@@ -21,7 +21,7 @@ Sem valores até o módulo **Utilização dos serviços** correr num pacote de r
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/indicateurs_v2/07_creer_calcule.png)
+![](../../resources/screenshots/indicateurs_v2/07_creer_calcule.png)
 
 </div>
 </div>

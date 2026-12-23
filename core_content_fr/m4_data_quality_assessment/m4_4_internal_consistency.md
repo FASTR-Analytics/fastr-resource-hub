@@ -23,7 +23,7 @@ FASTR vérifie si les indicateurs liés par une relation prévisible la montrent
 </div>
 <div>
 
-![Illustration de cohérence h:280](../../resources/diagrams_fr/consistency_illustration.svg)
+![Illustration de cohérence](../../resources/diagrams_fr/consistency_illustration.svg)
 
 </div>
 </div>

@@ -6,7 +6,7 @@ paginate: true
 
 ## In the platform: set, generate, read
 
-![w:1120](../../resources/diagrams/cov_18_plateforme.svg)
+![](../../resources/diagrams/cov_18_plateforme.svg)
 
 <!--
 PRESENTER NOTES:

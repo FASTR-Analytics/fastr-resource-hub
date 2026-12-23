@@ -6,7 +6,7 @@ paginate: true
 
 ## Mais entre deux recensements, les gens bougent
 
-![w:1120](../../resources/diagrams_fr/cov_03_deplacements.svg)
+![](../../resources/diagrams_fr/cov_03_deplacements.svg)
 
 <!--
 NOTES DU PRÉSENTATEUR :

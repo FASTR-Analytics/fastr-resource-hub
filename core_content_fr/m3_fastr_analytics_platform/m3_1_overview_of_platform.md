@@ -12,8 +12,20 @@ Elle importe des données de plusieurs sources, dont le DHIS2, et ses méthodes 
 
 Son interface simple offre des options souples pour visualiser et exporter les résultats.
 
-<div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+<div class="columns-3">
+<div>
 
-![h:180](../../resources/screenshots/platform_v2_fr/01_home_products.png) ![h:180](../../resources/screenshots/platform_v2_fr/16_data.png) ![h:180](../../resources/screenshots/platform_v2_fr/11_visualization_editor.png)
+![](../../resources/screenshots/platform_v2_fr/01_home_products.png)
 
+</div>
+<div>
+
+![](../../resources/screenshots/platform_v2_fr/16_data.png)
+
+</div>
+<div>
+
+![](../../resources/screenshots/platform_v2_fr/11_visualization_editor.png)
+
+</div>
 </div>

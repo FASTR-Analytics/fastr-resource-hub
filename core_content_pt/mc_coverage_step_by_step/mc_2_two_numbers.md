@@ -6,7 +6,7 @@ paginate: true
 
 ## Dois números: um que temos, outro a estimar
 
-![w:1120](../../resources/diagrams_pt/cov_22_deux_chiffres.svg)
+![](../../resources/diagrams_pt/cov_22_deux_chiffres.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

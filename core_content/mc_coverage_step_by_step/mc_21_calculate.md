@@ -6,7 +6,7 @@ paginate: true
 
 ## Step 4: calculate coverage
 
-![w:1120](../../resources/diagrams/cov_15_couverture_annees.svg)
+![](../../resources/diagrams/cov_15_couverture_annees.svg)
 
 <!--
 PRESENTER NOTES:

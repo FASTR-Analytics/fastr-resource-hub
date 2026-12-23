@@ -530,7 +530,7 @@ A separação das duas partes permite que a cadeia de denominadores seja revista
 <!-- SLIDE:m6_6 -->
 ## Estimativa da cobertura dos serviços
 
-![Equação da cobertura h:180](../resources/diagrams_pt/coverage_equation.svg)
+![Equação da cobertura](../resources/diagrams_pt/coverage_equation.svg)
 
 **Cobertura** = serviços prestados ÷ população-alvo
 
@@ -574,7 +574,7 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m6_7 -->
 ## Exemplo de cobertura dos serviços
 
-![Exemplo de cobertura CPN4+ h:420](../resources/diagrams_pt/coverage_example_anc4.svg)
+![Exemplo de cobertura CPN4+](../resources/diagrams_pt/coverage_example_anc4.svg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_8 -->
@@ -638,7 +638,7 @@ A nível provincial, usamos todos os valores predefinidos!
 
 O inquérito indica que 80% das grávidas recebem CPN1 e o HMIS reporta 10.000 consultas CPN1, portanto 10.000 ÷ 0,80 ≈ 12.500 gravidezes. O FASTR percorre depois a cascata, com uma taxa por etapa. Cada taxa é um parâmetro do módulo com um valor predefinido que o país pode substituir.
 
-![Exemplo da cascata de denominadores h:320](../resources/diagrams_pt/denominator_cascade_example.svg)
+![Exemplo da cascata de denominadores](../resources/diagrams_pt/denominator_cascade_example.svg)
 
 <!--
 NOTAS DO APRESENTADOR:
@@ -731,7 +731,7 @@ NOTAS DO APRESENTADOR:
 <div class="output-layout">
 <div class="output-viz">
 
-![Cobertura subnacional h:320](../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
+![Cobertura subnacional](../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
 
 </div>
 <div class="output-text">
@@ -791,7 +791,7 @@ Uma cobertura elevada significa que o sistema está a chegar à maioria das pess
 
 O numerador é fácil — é o que as unidades sanitárias reportam no DHIS2. Mas o **denominador** (quantas pessoas precisavam do serviço) não está no DHIS2. Sem ele, é possível contar os serviços prestados, mas não dizer que proporção da população isso representa.
 
-![Equação da cobertura h:280](../resources/diagrams_pt/coverage_equation.svg)
+![Equação da cobertura](../resources/diagrams_pt/coverage_equation.svg)
 
 ---
 
@@ -937,7 +937,7 @@ Cada ponto de entrada produz uma cascata completa. O FASTR compara as cadeias CP
 <div class="output-layout">
 <div class="output-viz">
 
-![Cobertura subnacional h:320](../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
+![Cobertura subnacional](../resources/default_outputs/Module4_2_Coverage_HMIS_Admin2.png)
 
 </div>
 <div class="output-text">

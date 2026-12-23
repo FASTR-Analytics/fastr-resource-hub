@@ -6,7 +6,7 @@ paginate: true
 
 ## Dans la plateforme : régler, générer, lire
 
-![w:1120](../../resources/diagrams_fr/cov_18_plateforme.svg)
+![](../../resources/diagrams_fr/cov_18_plateforme.svg)
 
 <!--
 NOTES DU PRÉSENTATEUR :

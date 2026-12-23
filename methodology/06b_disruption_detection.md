@@ -246,7 +246,7 @@ Until 2026, FASTR detected disruptions with control charts and panel regression 
 <div class="output-layout">
 <div class="output-viz">
 
-![Two questions per facility w:640](../resources/diagrams/disruption_bayes_two_questions.svg)
+![Two questions per facility](../resources/diagrams/disruption_bayes_two_questions.svg)
 
 </div>
 <div class="output-text">
@@ -304,7 +304,7 @@ PRESENTER NOTES:
 <div class="output-layout">
 <div class="output-viz">
 
-![Bayesian disruptions chart h:300](../resources/diagrams/disruption_bayes_chart.svg)
+![Bayesian disruptions chart](../resources/diagrams/disruption_bayes_chart.svg)
 
 </div>
 <div class="output-text">
@@ -334,7 +334,7 @@ PRESENTER NOTES:
 <div class="output-layout">
 <div class="output-viz">
 
-![Reporting gap vs service gap h:300](../resources/diagrams/disruption_bayes_gaps.svg)
+![Reporting gap vs service gap](../resources/diagrams/disruption_bayes_gaps.svg)
 
 </div>
 <div class="output-text">
@@ -389,7 +389,7 @@ PRESENTER NOTES:
 <div class="output-layout">
 <div class="output-viz">
 
-![Bayesian disruptions chart h:300](../resources/diagrams/disruption_bayes_chart.svg)
+![Bayesian disruptions chart](../resources/diagrams/disruption_bayes_chart.svg)
 
 </div>
 <div class="output-text">

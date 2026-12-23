@@ -6,7 +6,7 @@ paginate: true
 
 ## La plateforme fait cela en quatre étapes
 
-![w:1120](../../resources/diagrams_fr/cov_12_quatre_etapes.svg)
+![](../../resources/diagrams_fr/cov_12_quatre_etapes.svg)
 
 <!--
 NOTES DU PRÉSENTATEUR :

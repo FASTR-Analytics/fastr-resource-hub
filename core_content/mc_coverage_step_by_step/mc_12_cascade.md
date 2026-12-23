@@ -6,7 +6,7 @@ paginate: true
 
 ## From pregnancies to children to vaccinate
 
-![w:1120](../../resources/diagrams/cov_10_cascade.svg)
+![](../../resources/diagrams/cov_10_cascade.svg)
 
 <!--
 PRESENTER NOTES:

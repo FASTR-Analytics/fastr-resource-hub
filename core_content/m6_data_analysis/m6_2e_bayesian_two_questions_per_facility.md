@@ -10,7 +10,7 @@ paginate: true
 <div class="output-layout">
 <div class="output-viz">
 
-![Two questions per facility w:640](../../resources/diagrams/disruption_bayes_two_questions.svg)
+![Two questions per facility](../../resources/diagrams/disruption_bayes_two_questions.svg)
 
 </div>
 <div class="output-text">

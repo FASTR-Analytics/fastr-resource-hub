@@ -12,8 +12,20 @@ It imports data from various sources, including DHIS2, and its built-in statisti
 
 Its user-friendly interface offers flexible options for visualizing and exporting results.
 
-<div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+<div class="columns-3">
+<div>
 
-![h:180](../../resources/screenshots/platform_v2_en/01_home_products.png) ![h:180](../../resources/screenshots/platform_v2_en/16_data.png) ![h:180](../../resources/screenshots/platform_v2_en/11_visualization_editor.png)
+![](../../resources/screenshots/platform_v2_en/01_home_products.png)
 
+</div>
+<div>
+
+![](../../resources/screenshots/platform_v2_en/16_data.png)
+
+</div>
+<div>
+
+![](../../resources/screenshots/platform_v2_en/11_visualization_editor.png)
+
+</div>
 </div>

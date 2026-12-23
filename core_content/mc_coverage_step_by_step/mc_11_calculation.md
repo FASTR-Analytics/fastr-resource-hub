@@ -6,7 +6,7 @@ paginate: true
 
 ## The same idea, as a calculation
 
-![w:1120](../../resources/diagrams/cov_09_division.svg)
+![](../../resources/diagrams/cov_09_division.svg)
 
 <!--
 PRESENTER NOTES:

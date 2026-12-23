@@ -21,7 +21,7 @@ Four controls at the top:
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/platform_v2_en/13_explore.png)
+![](../../resources/screenshots/platform_v2_en/13_explore.png)
 
 </div>
 </div>

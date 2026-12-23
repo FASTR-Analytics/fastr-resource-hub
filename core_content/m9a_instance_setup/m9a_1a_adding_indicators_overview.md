@@ -23,7 +23,7 @@ All indicators live in **one table**: **Data → HMIS → Indicators**.
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/indicators_v2_en/02_indicator_list.png)
+![](../../resources/screenshots/indicators_v2_en/02_indicator_list.png)
 
 </div>
 </div>

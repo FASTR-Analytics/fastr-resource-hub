@@ -249,7 +249,7 @@ Jusqu'en 2026, FASTR détectait les perturbations par des cartes de contrôle et
 <div class="output-layout">
 <div class="output-viz">
 
-![Deux questions par formation sanitaire w:640](../resources/diagrams_fr/disruption_bayes_two_questions.svg)
+![Deux questions par formation sanitaire](../resources/diagrams_fr/disruption_bayes_two_questions.svg)
 
 </div>
 <div class="output-text">
@@ -307,7 +307,7 @@ NOTES POUR LE PRÉSENTATEUR :
 <div class="output-layout">
 <div class="output-viz">
 
-![Graphique bayésien des perturbations h:300](../resources/diagrams_fr/disruption_bayes_chart.svg)
+![Graphique bayésien des perturbations](../resources/diagrams_fr/disruption_bayes_chart.svg)
 
 </div>
 <div class="output-text">
@@ -337,7 +337,7 @@ NOTES POUR LE PRÉSENTATEUR :
 <div class="output-layout">
 <div class="output-viz">
 
-![Écart de rapportage vs écart de service h:300](../resources/diagrams_fr/disruption_bayes_gaps.svg)
+![Écart de rapportage vs écart de service](../resources/diagrams_fr/disruption_bayes_gaps.svg)
 
 </div>
 <div class="output-text">
@@ -392,7 +392,7 @@ NOTES POUR LE PRÉSENTATEUR :
 <div class="output-layout">
 <div class="output-viz">
 
-![Graphique bayésien des perturbations h:300](../resources/diagrams_fr/disruption_bayes_chart.svg)
+![Graphique bayésien des perturbations](../resources/diagrams_fr/disruption_bayes_chart.svg)
 
 </div>
 <div class="output-text">

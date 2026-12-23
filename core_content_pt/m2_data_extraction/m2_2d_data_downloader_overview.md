@@ -9,7 +9,7 @@ paginate: true
 <div class="columns">
 <div>
 
-![Visão geral do downloader de dados h:380](../../resources/screenshots/data_downloader/02_overview.png)
+![Visão geral do downloader de dados](../../resources/screenshots/data_downloader/02_overview.png)
 
 </div>
 <div>

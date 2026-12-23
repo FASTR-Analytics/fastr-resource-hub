@@ -16,7 +16,7 @@ paginate: true
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/platform_v2_fr/13b_explore_over_time.png)
+![](../../resources/screenshots/platform_v2_fr/13b_explore_over_time.png)
 
 </div>
 </div>

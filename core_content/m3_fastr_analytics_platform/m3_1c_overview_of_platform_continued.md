@@ -6,7 +6,7 @@ paginate: true
 
 ## From data to report: by hand and with FASTR
 
-![Monthly reporting by hand and with FASTR w:580](../../resources/diagrams/workflow_manual_vs_fastr.svg)
+![Monthly reporting by hand and with FASTR](../../resources/diagrams/workflow_manual_vs_fastr.svg)
 
 By hand, each report is rebuilt from a DHIS2 export. With FASTR, a report is **linked to a results package**: switch it to the new month's package and every chart refreshes.
 

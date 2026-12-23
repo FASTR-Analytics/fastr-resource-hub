@@ -6,7 +6,7 @@ paginate: true
 
 ## Service coverage estimation
 
-![Coverage equation h:180](../../resources/diagrams/coverage_equation.svg)
+![Coverage equation](../../resources/diagrams/coverage_equation.svg)
 
 **Coverage** = services delivered ÷ target population
 

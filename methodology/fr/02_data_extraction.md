@@ -253,7 +253,7 @@ NOTES DU PRÉSENTATEUR :
 
 ## Format et granularité des données
 
-![h:200 Data format wide](resources/screenshots/data_format_wide.png)
+![Data format wide](resources/screenshots/data_format_wide.png)
 
 - Téléchargez les données de chaque **indicateur d'intérêt**, au **niveau de la formation sanitaire**, **par mois**, sur la **période d'intérêt**
 - Enregistrez-les en format long : chaque ligne est une seule observation ou mesure (voir l'exemple)
@@ -297,7 +297,7 @@ Le Data Downloader est disponible à l'adresse : https://github.com/worldbank/DH
 </div>
 <div>
 
-![Data Downloader h:380](../resources/screenshots/data_downloader.png)
+![Data Downloader](../resources/screenshots/data_downloader.png)
 
 </div>
 </div>
@@ -333,7 +333,7 @@ Le Data Downloader est une application de bureau permettant d'extraire des donn�
 <!-- SLIDE:m2_2c -->
 ## Data Downloader : Connexion
 
-![Écran de connexion Data Downloader h:450](../resources/screenshots/data_downloader/01_login.png)
+![Écran de connexion Data Downloader](../resources/screenshots/data_downloader/01_login.png)
 
 <!--
 PRESENTER NOTES:
@@ -348,7 +348,7 @@ PRESENTER NOTES:
 <div class="columns">
 <div>
 
-![Data Downloader overview h:380](../resources/screenshots/data_downloader/02_overview.png)
+![Data Downloader overview](../resources/screenshots/data_downloader/02_overview.png)
 
 </div>
 <div>
@@ -370,7 +370,7 @@ PRESENTER NOTES:
 <div class="columns">
 <div>
 
-![Data Downloader history h:380](../resources/screenshots/data_downloader/03_history.png)
+![Data Downloader history](../resources/screenshots/data_downloader/03_history.png)
 
 </div>
 <div>
@@ -392,7 +392,7 @@ PRESENTER NOTES:
 <div class="columns">
 <div>
 
-![Data Downloader dictionary h:380](../resources/screenshots/data_downloader/04_dictionary.png)
+![Data Downloader dictionary](../resources/screenshots/data_downloader/04_dictionary.png)
 
 </div>
 <div>
@@ -414,7 +414,7 @@ PRESENTER NOTES:
 <div class="columns">
 <div>
 
-![Data Downloader facility list h:380](../resources/screenshots/data_downloader/05_facility_list.png)
+![Data Downloader facility list](../resources/screenshots/data_downloader/05_facility_list.png)
 
 </div>
 <div>
@@ -436,7 +436,7 @@ PRESENTER NOTES:
 <div class="columns">
 <div>
 
-![Data Downloader facility map h:380](../resources/screenshots/data_downloader/06_facility_map.png)
+![Data Downloader facility map](../resources/screenshots/data_downloader/06_facility_map.png)
 
 </div>
 <div>

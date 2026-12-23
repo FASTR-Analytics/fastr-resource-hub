@@ -8,7 +8,7 @@ paginate: true
 
 O inquérito indica que 80% das grávidas recebem CPN1 e o HMIS reporta 10.000 consultas CPN1, portanto 10.000 ÷ 0,80 ≈ 12.500 gravidezes. O FASTR percorre depois a cascata, com uma taxa por etapa. Cada taxa é um parâmetro do módulo com um valor predefinido que o país pode substituir.
 
-![Exemplo da cascata de denominadores h:320](../../resources/diagrams_pt/denominator_cascade_example.svg)
+![Exemplo da cascata de denominadores](../../resources/diagrams_pt/denominator_cascade_example.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

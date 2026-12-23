@@ -28,10 +28,11 @@ h1, h2 {
   color: #00413C;
   font-size: 48px;
   font-weight: 700;
-  line-height: 1.15;
+  /* Each title line takes one grid row (row + gap) and one row follows, so
+     the body starts on row 3 after one line and row 4 after two. */
+  line-height: 50.9px;
   letter-spacing: 0;
-  min-height: 86.2px;
-  margin: 0 0 15.6px;
+  margin: 0 0 50.9px;
   border: none;
   padding: 0;
   width: auto;
@@ -122,7 +123,7 @@ section table td {
 /* Long slides: the PowerPoint export splits them over two slides; the
    preview keeps one slide and steps the body down to 16 pt instead. */
 section.compact { font-size: 21.3px; padding: 62.4px; }
-section.compact h2 { margin-bottom: 15.6px; }
+section.compact h2 { margin-bottom: 50.9px; }
 section.compact h3 { font-size: 28px; margin: 12px 0 6px; }
 section.compact li { margin-bottom: 6px; }
 section.compact p { margin: 0 0 10px; }

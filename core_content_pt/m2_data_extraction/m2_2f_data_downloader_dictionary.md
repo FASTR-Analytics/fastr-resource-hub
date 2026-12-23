@@ -9,7 +9,7 @@ paginate: true
 <div class="columns">
 <div>
 
-![Dicionário do descarregador de dados h:380](../../resources/screenshots/data_downloader/04_dictionary.png)
+![Dicionário do descarregador de dados](../../resources/screenshots/data_downloader/04_dictionary.png)
 
 </div>
 <div>

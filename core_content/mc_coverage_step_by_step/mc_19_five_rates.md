@@ -6,7 +6,7 @@ paginate: true
 
 ## Step 2, continued: set the five rates for your country
 
-![w:1120](../../resources/diagrams/cov_10b_taux_pays.svg)
+![](../../resources/diagrams/cov_10b_taux_pays.svg)
 
 <!--
 PRESENTER NOTES:

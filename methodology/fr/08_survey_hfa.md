@@ -285,12 +285,9 @@ Burkina Faso
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_0 -->
-<!-- _class: two-panel -->
-
 ## L'approche FASTR pour l'évaluation rapide des formations sanitaires
 
-<div class="panel-layout">
-
+<div class="columns">
 <div>
 
 Nous concevons et mettons en œuvre des **enquêtes téléphoniques trimestrielles** auprès des formations sanitaires de soins primaires.
@@ -300,13 +297,11 @@ Ces enquêtes produisent des analyses régulières de la performance, de la disp
 Les résultats éclairent les décisions et orientent les actions concrètes pour renforcer le système de santé.
 
 </div>
-
 <div>
 
-![Cycle d'enquête FOSA h:380](../resources/diagrams_fr/hfa_survey_cycle.svg)
+![Cycle d'enquête FOSA](../resources/diagrams_fr/hfa_survey_cycle.svg)
 
 </div>
-
 </div>
 <!-- /SLIDE -->
 
@@ -544,7 +539,7 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m8_4 -->
 ## Les enquêtes FOSA dans la plateforme : des fichiers d'enquête aux résultats
 
-![Des fichiers d'enquête aux résultats w:1180](../resources/diagrams_fr/hfa_platform_flow.svg)
+![Des fichiers d'enquête aux résultats](../resources/diagrams_fr/hfa_platform_flow.svg)
 
 Chaque vague d'enquête passe par les mêmes cinq étapes. Les étapes de paramétrage demandent la permission **Configurer les données** ; toute personne qui a accès à la plateforme peut explorer les résultats.
 

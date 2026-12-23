@@ -210,7 +210,7 @@ NOTAS DO APRESENTADOR:
 
 A análise de ciclo rápido acelera o progresso dos resultados da SRMNIA-N ao reforçar a disponibilidade e a utilização sistemática e atempada de dados para a tomada de decisões.
 
-![w:700](../resources/diagrams/rapid_cycle_analytics.png)
+![](../resources/diagrams/rapid_cycle_analytics.png)
 
 <!--
 NOTAS DO APRESENTADOR:

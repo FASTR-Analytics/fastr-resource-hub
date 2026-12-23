@@ -6,7 +6,7 @@ paginate: true
 
 ## Étape 2, suite : régler les cinq taux pour votre pays
 
-![w:1120](../../resources/diagrams_fr/cov_10b_taux_pays.svg)
+![](../../resources/diagrams_fr/cov_10b_taux_pays.svg)
 
 <!--
 NOTES DU PRÉSENTATEUR :

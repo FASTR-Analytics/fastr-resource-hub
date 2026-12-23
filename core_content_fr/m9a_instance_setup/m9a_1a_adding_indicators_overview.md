@@ -23,7 +23,7 @@ Lignes **Spécial** (`anc1`, `delivery`, `bcg`…) : à remplir, pas à recréer
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/indicateurs_v2/02_liste_indicateurs.png)
+![](../../resources/screenshots/indicateurs_v2/02_liste_indicateurs.png)
 
 </div>
 </div>

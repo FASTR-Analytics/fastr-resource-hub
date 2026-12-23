@@ -207,7 +207,7 @@ PRESENTER NOTES:
 
 Rapid-cycle analytics accelerate progress on RMNCAH-N outcomes by strengthening the availability and systematic, timely use of data for decision-making.
 
-![w:700](../resources/diagrams/rapid_cycle_analytics.png)
+![](../resources/diagrams/rapid_cycle_analytics.png)
 
 <!--
 PRESENTER NOTES:

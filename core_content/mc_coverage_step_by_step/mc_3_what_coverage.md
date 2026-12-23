@@ -6,7 +6,7 @@ paginate: true
 
 ## 4,000 children vaccinated: what coverage?
 
-![w:1120](../../resources/diagrams/cov_01_question.svg)
+![](../../resources/diagrams/cov_01_question.svg)
 
 <!--
 PRESENTER NOTES:

@@ -6,7 +6,7 @@ paginate: true
 
 ## The FASTR idea: combine the survey and DHIS2
 
-![w:1120](../../resources/diagrams/cov_05_idee.svg)
+![](../../resources/diagrams/cov_05_idee.svg)
 
 <!--
 PRESENTER NOTES:

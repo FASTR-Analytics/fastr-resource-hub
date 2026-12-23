@@ -6,7 +6,7 @@ paginate: true
 
 ## What is coverage?
 
-![w:1120](../../resources/diagrams/cov_21_couverture_def.svg)
+![](../../resources/diagrams/cov_21_couverture_def.svg)
 
 <!--
 PRESENTER NOTES:

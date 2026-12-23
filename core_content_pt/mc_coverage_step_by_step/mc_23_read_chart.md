@@ -6,7 +6,7 @@ paginate: true
 
 ## Ler um gráfico de cobertura
 
-![w:1120](../../resources/diagrams_pt/cov_17_lire_graphique.svg)
+![](../../resources/diagrams_pt/cov_17_lire_graphique.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

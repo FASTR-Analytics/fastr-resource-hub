@@ -17,7 +17,7 @@ paginate: true
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/platform_v2_fr/03b_product_package_scope_dialog.png)
+![](../../resources/screenshots/platform_v2_fr/03b_product_package_scope_dialog.png)
 
 </div>
 </div>

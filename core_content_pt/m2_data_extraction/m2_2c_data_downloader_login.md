@@ -6,7 +6,7 @@ paginate: true
 
 ## Descarregador de dados: Iniciar sessão
 
-![Ecrã de início de sessão do Descarregador de Dados h:450](../../resources/screenshots/data_downloader/01_login.png)
+![Ecrã de início de sessão do Descarregador de Dados](../../resources/screenshots/data_downloader/01_login.png)
 
 <!--
 NOTAS DO APRESENTADOR:

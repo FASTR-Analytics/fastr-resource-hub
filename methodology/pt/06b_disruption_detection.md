@@ -250,7 +250,7 @@ Até 2026, a FASTR detetava perturbações com cartas de controlo e regressão e
 <div class="output-layout">
 <div class="output-viz">
 
-![Duas perguntas por unidade w:640](../resources/diagrams_pt/disruption_bayes_two_questions.svg)
+![Duas perguntas por unidade](../resources/diagrams_pt/disruption_bayes_two_questions.svg)
 
 </div>
 <div class="output-text">
@@ -308,7 +308,7 @@ NOTAS DO APRESENTADOR:
 <div class="output-layout">
 <div class="output-viz">
 
-![Gráfico bayesiano de perturbações h:300](../resources/diagrams_pt/disruption_bayes_chart.svg)
+![Gráfico bayesiano de perturbações](../resources/diagrams_pt/disruption_bayes_chart.svg)
 
 </div>
 <div class="output-text">
@@ -338,7 +338,7 @@ NOTAS PARA O APRESENTADOR:
 <div class="output-layout">
 <div class="output-viz">
 
-![Lacuna de reporte vs lacuna de serviço h:300](../resources/diagrams_pt/disruption_bayes_gaps.svg)
+![Lacuna de reporte vs lacuna de serviço](../resources/diagrams_pt/disruption_bayes_gaps.svg)
 
 </div>
 <div class="output-text">
@@ -393,7 +393,7 @@ NOTAS DO APRESENTADOR:
 <div class="output-layout">
 <div class="output-viz">
 
-![Gráfico bayesiano de perturbações h:300](../resources/diagrams_pt/disruption_bayes_chart.svg)
+![Gráfico bayesiano de perturbações](../resources/diagrams_pt/disruption_bayes_chart.svg)
 
 </div>
 <div class="output-text">

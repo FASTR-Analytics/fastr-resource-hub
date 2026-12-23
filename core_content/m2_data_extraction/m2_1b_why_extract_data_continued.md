@@ -8,7 +8,7 @@ paginate: true
 
 ## Data format and granularity
 
-![h:200 Data format wide](../../resources/screenshots/data_format_wide.png)
+![Data format wide](../../resources/screenshots/data_format_wide.png)
 
 - Data should be downloaded for each **indicator of interest**, at **facility level**, and **monthly** for the **period of interest**
 - Data should be saved in long format meaning each row represents a single observation or measurement (see example)

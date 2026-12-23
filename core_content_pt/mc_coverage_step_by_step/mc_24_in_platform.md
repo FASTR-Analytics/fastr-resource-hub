@@ -6,7 +6,7 @@ paginate: true
 
 ## Na plataforma: definir, gerar, ler
 
-![w:1120](../../resources/diagrams_pt/cov_18_plateforme.svg)
+![](../../resources/diagrams_pt/cov_18_plateforme.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

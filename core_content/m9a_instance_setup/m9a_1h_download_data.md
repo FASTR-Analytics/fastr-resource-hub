@@ -20,7 +20,7 @@ Nothing that succeeded is rolled back. A few failures usually mean no DHIS2 data
 </div>
 <div>
 
-![w:100%](../../resources/screenshots/m9a_setup/24_ledger.png)
+![](../../resources/screenshots/m9a_setup/24_ledger.png)
 
 </div>
 </div>

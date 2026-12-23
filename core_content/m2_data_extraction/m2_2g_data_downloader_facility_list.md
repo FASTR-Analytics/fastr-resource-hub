@@ -9,7 +9,7 @@ paginate: true
 <div class="columns">
 <div>
 
-![Data Downloader facility list h:380](../../resources/screenshots/data_downloader/05_facility_list.png)
+![Data Downloader facility list](../../resources/screenshots/data_downloader/05_facility_list.png)
 
 </div>
 <div>

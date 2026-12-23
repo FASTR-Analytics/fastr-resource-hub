@@ -6,7 +6,7 @@ paginate: true
 
 ## De onde vem o número usado hoje
 
-![w:1120](../../resources/diagrams_pt/cov_02_recensement.svg)
+![](../../resources/diagrams_pt/cov_02_recensement.svg)
 
 <!--
 NOTAS DO APRESENTADOR:
