@@ -35,7 +35,8 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 
 ## 2. Fonts
 
-- [ ] **Embed Poppins in the PowerPoint file**, so it matches on computers without Poppins. pptxgenjs cannot; add it after writing. Test on a computer without Poppins installed (PowerPoint on Windows and Mac, Keynote, Google Slides).
+- [x] **Poppins inside the PowerPoint file** (`server/engine/embed_fonts.ts`): regular, bold, italic and bold italic as uncompressed EOT parts, about 0.7 MB per file. Tested in PowerPoint for Mac with a renamed copy no computer has: PowerPoint used the embedded font and matched the screen; without it, it fell back to Calibri.
+- [ ] Check the embedded font in PowerPoint for Windows, Keynote (it opened the file but would not export by script) and Google Slides.
 - [ ] Check the PDF embeds Poppins (`pdffonts`).
 
 ## 3. Connect it to the app

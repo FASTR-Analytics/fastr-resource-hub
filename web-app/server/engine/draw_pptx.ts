@@ -6,12 +6,14 @@
  * text wraps by itself in a box a hair wider than measured.
  */
 import fs from 'fs'
+import path from 'path'
 import JSZip from 'jszip'
 import PptxGenJS from 'pptxgenjs'
 import type { Chrome } from './model.js'
 import type { El, SlideLayout, TableEl, TextEl } from './layout.js'
 import type { Line } from './measure.js'
-import type { Theme } from './theme.js'
+import { type Theme, repoRoot } from './theme.js'
+import { embedFonts } from './embed_fonts.js'
 import { fillSvgFallbacks } from '../services/pptxGenerator.js'
 import { addDiagram } from '../services/pptxDiagram.js'
 import { DIAGRAM_SRC, naturalSize } from './read_markdown.js'
@@ -134,6 +136,8 @@ export interface PptxMeta {
   chrome?: boolean
   notes?: boolean
   svgFallbacks?: boolean
+  /** Poppins inside the file, for computers without it (on by default). */
+  embedFonts?: boolean
 }
 
 export async function writePptx(t: Theme, layouts: SlideLayout[], outFile: string, meta: PptxMeta = {}): Promise<void> {
@@ -162,7 +166,7 @@ export async function writePptx(t: Theme, layouts: SlideLayout[], outFile: strin
     if (l.slide.notes && meta.notes !== false) slide.addNotes(l.slide.notes.replace(/^PRESENTER NOTES:\s*/i, ''))
   }
   await pptx.writeFile({ fileName: outFile })
-  await tidySlides(outFile, layouts)
+  await tidySlides(outFile, layouts, meta.embedFonts !== false ? t : undefined)
   if (meta.svgFallbacks !== false) await fillSvgFallbacks(outFile)
 }
 
@@ -175,7 +179,7 @@ export async function writePptx(t: Theme, layouts: SlideLayout[], outFile: strin
  * - it cannot colour bullets: <a:buClr> is added in the place the schema
  *   requires (before the bullet size, font and character).
  */
-async function tidySlides(file: string, layouts: SlideLayout[]) {
+async function tidySlides(file: string, layouts: SlideLayout[], embedFrom?: Theme) {
   const zip = await JSZip.loadAsync(fs.readFileSync(file))
   for (let i = 0; i < layouts.length; i++) {
     const name = `ppt/slides/slide${i + 1}.xml`
@@ -201,6 +205,10 @@ async function tidySlides(file: string, layouts: SlideLayout[]) {
     const unique = out.replace(/<p:cNvPr id="(\d+)"/g, (m0, id: string) => seen.has(id) ? `<p:cNvPr id="${next++}"` : (seen.add(id), m0))
     const sized = unique.replace(/<a:(headEnd|tailEnd) type="(triangle|arrow|stealth)"\/>/g, '<a:$1 type="$2" w="lg" len="lg"/>')
     if (sized !== xml) zip.file(name, sized)
+  }
+  if (embedFrom) {
+    const f = embedFrom.fonts, at = (k: string) => f.files[k] ? path.join(repoRoot(), f.dir, f.files[k]) : undefined
+    await embedFonts(zip, f.family, { regular: at('400')!, bold: at('700'), italic: at('400i'), boldItalic: at('700i') })
   }
   fs.writeFileSync(file, await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }))
 }
