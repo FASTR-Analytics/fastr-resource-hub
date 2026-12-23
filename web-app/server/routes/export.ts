@@ -123,7 +123,7 @@ router.post('/:id/slides', async (req, res) => {
 
     // Track cumulative session number across all days
     let sessionNumber = 0
-    const { buildSessionMarkdownWithSources } = await import('../services/deckBuilder.js')
+    const { buildSessionMarkdownWithSources, sessionChrome } = await import('../services/deckBuilder.js')
 
     // Pre-fetch workshop-scoped custom slides so each per-session build can
     // resolve `custom_slides/{filename}` refs without per-slide DB queries.
@@ -170,7 +170,10 @@ svg[data-marpit-svg] { display: block; width: 100%; height: 100%; }`
         const built = await buildSessionMarkdownWithSources(session, config, day, isContentSession ? sessionNumber : undefined, effectiveLang, customSlideMap)
 
         if (!built) continue
-        const { markdown: sessionMarkdown, chunks } = built
+        const { chunks } = built
+        // Same running head and footer as the exported deck (buildMarkdown).
+        // Directives only: they add no slide, so the provenance count holds.
+        const sessionMarkdown = sessionChrome(session, day, numDays, isContentSession ? sessionNumber : undefined, config, effectiveLang, isContentSession) + built.markdown
 
         // One provenance entry per expected rendered slide. If the expected
         // count disagrees with what Marp actually renders, mark the whole

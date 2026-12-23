@@ -195,7 +195,7 @@ function formatDayDate(startDate: string | undefined, dayNumber: number, locale:
  *  kicker (topic, top-left) + locator (Day x/y · Session n, top-right) + footer
  *  (FASTR · country · the date of this day). Persists until the next session
  *  overrides it; covers suppress it via CSS. */
-function sessionChrome(
+export function sessionChrome(
   session: Session,
   day: number,
   numDays: number,
