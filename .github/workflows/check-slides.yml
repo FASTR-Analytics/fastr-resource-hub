@@ -58,4 +58,8 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Check slides
+        # web-app/.puppeteerrc.cjs keeps Chrome in web-app/.cache; the check
+        # runs from the repo root, so point Puppeteer there.
+        env:
+          PUPPETEER_CACHE_DIR: ${{ github.workspace }}/web-app/.cache/puppeteer
         run: node tools/check_slides.mjs --checks=cut-off,overlap,orphan,long-title,small-text,narrow
