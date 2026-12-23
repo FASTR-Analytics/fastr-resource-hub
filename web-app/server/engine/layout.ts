@@ -3,14 +3,15 @@
  * each one with the real font, score it, keep the best. The result is a list
  * of positioned elements that every renderer draws the same way.
  */
-import type { Block, Run, Slide } from './model.js'
+import type { Block, Chrome, Run, Slide } from './model.js'
 import { type Theme, grid } from './theme.js'
 import { type Line, measureText } from './measure.js'
+import { layoutActivity, layoutAgenda, layoutBreak, layoutCentered, layoutCover, layoutSection } from './kinds.js'
 
 // ── Positioned elements ──────────────────────────────────────────────────────
 
-export interface TextStyleOut { size: number; weight: number; italic?: boolean; color: string; lineHeight: number }
-export interface TextEl { type: 'text'; x: number; y: number; w: number; lines: Line[]; natural?: boolean; style: TextStyleOut; role: string; marker?: { text: string; x: number; color: string } }
+export interface TextStyleOut { size: number; weight: number; italic?: boolean; color: string; lineHeight: number; boldColor?: string; italicColor?: string }
+export interface TextEl { type: 'text'; x: number; y: number; w: number; lines: Line[]; natural?: boolean; style: TextStyleOut; role: string; align?: 'left' | 'center'; marker?: { text: string; x: number; color: string } }
 export interface ImageEl { type: 'image'; x: number; y: number; w: number; h: number; src: string; kind: string; outline: boolean; alt: string; natW: number }
 export interface RuleEl { type: 'rule'; x: number; y: number; w: number; weight: number; color: string }
 export interface TableEl {
@@ -30,6 +31,12 @@ export interface Scored {
 }
 export interface SlideLayout {
   slide: Slide
+  /** Slide colour; the theme background when not set. */
+  fill?: string
+  /** Running head and footer to draw (none on covers and breaks). */
+  chrome: Chrome
+  /** Light running head and footer, for dark slides. */
+  dark?: boolean
   els: El[]
   chosen: Scored
   candidates: Scored[]
@@ -41,7 +48,7 @@ export interface SlideLayout {
 interface Flow { els: El[]; h: number; lineChars: number[]; minSize: number }
 
 function bodyStyle(t: Theme, size: number): TextStyleOut {
-  return { size, weight: t.type.body.weight, color: t.colors.ink, lineHeight: size * t.type.body.lineHeightRatio }
+  return { size, weight: t.type.body.weight, color: t.colors.ink, lineHeight: size * t.type.body.lineHeightRatio, italicColor: t.colors.em }
 }
 
 function flowBlocks(t: Theme, blocks: Block[], x: number, y0: number, w: number, size: number, imageMaxH: number): Flow {
@@ -50,8 +57,10 @@ function flowBlocks(t: Theme, blocks: Block[], x: number, y0: number, w: number,
   let y = y0
   let prevAfter = 0
   let minSize = size
-  const scale = size / t.type.body.size
-  const gapP = t.spacing.paragraph
+  const compact = size < t.type.body.size
+  const cs = t.spacing.compact
+  const gapP = compact ? cs.paragraph : t.spacing.paragraph
+  const gapLi = compact ? cs.listItem : t.spacing.listItem
   const place = (h: number, before: number, after: number) => { y += els.length || y > y0 ? Math.max(prevAfter, before) : 0; const top = y; y += h; prevAfter = after; return top }
   const chars = (lines: Line[]) => lines.forEach(l => lineChars.push(l.frags.reduce((n, f) => n + f.text.length, 0)))
 
@@ -67,14 +76,15 @@ function flowBlocks(t: Theme, blocks: Block[], x: number, y0: number, w: number,
       }
       case 'subhead': {
         const s = t.type.subhead
-        const st: TextStyleOut = { size: s.size * scale, weight: s.weight, color: s.color, lineHeight: s.lineHeight * scale }
+        const hs = compact ? cs.subheadSize : s.size
+        const st: TextStyleOut = { size: hs, weight: s.weight, color: s.color, lineHeight: s.lineHeight * (hs / s.size) }
         const m = measureText(t, b.runs, st, w, { wrap: 'balance', lineHeight: st.lineHeight })
-        const top = place(m.h, s.before, s.after)
+        const top = place(m.h, compact ? cs.subheadBefore : s.before, compact ? cs.subheadAfter : s.after)
         els.push({ type: 'text', x, y: top, w, lines: m.lines, natural: m.natural, style: st, role: 'subhead' })
         break
       }
       case 'quote': {
-        const st = { ...bodyStyle(t, size), italic: true }
+        const st = { ...bodyStyle(t, size), italic: true, color: t.colors.quote, italicColor: undefined }
         for (const p of b.paragraphs) {
           const m = measureText(t, p, st, w, { wrap: 'pretty', lineHeight: st.lineHeight })
           const top = place(m.h, 0, gapP)
@@ -89,7 +99,7 @@ function flowBlocks(t: Theme, blocks: Block[], x: number, y0: number, w: number,
         b.items.forEach((it, k) => {
           const ix = x + indent * (it.depth + 1)
           const m = measureText(t, it.runs, st, w - indent * (it.depth + 1), { wrap: 'pretty', lineHeight: st.lineHeight })
-          const top = place(m.h, k === 0 ? 0 : t.spacing.listItem, k === b.items.length - 1 ? gapP : t.spacing.listItem)
+          const top = place(m.h, k === 0 ? 0 : gapLi, k === b.items.length - 1 ? gapP : gapLi)
           els.push({
             type: 'text', x: ix, y: top, w: w - indent * (it.depth + 1), lines: m.lines, natural: m.natural, style: st, role: 'list',
             marker: { text: b.ordered ? `${k + 1}.` : it.depth ? '–' : '•', x: ix - indent, color: t.colors.accent },
@@ -109,7 +119,7 @@ function flowBlocks(t: Theme, blocks: Block[], x: number, y0: number, w: number,
       }
       case 'image': {
         // A picture inside a text column: full column width, capped height.
-        const k = Math.min(w / b.width, imageMaxH / b.height, b.kind === 'icon' ? 90 / b.height : Infinity)
+        const k = Math.min(w / b.width, imageMaxH / b.height, b.wantW ? b.wantW / b.width : b.kind === 'icon' ? 90 / b.height : Infinity)
         const iw = b.width * k, ih = b.height * k
         const top = place(ih, 0, gapP)
         els.push({ type: 'image', x: x + (b.kind === 'icon' ? 0 : (w - iw) / 2), y: top, w: iw, h: ih, src: b.src, kind: b.kind, outline: b.kind === 'screenshot' && t.pictures.outlineScreenshots, alt: b.alt, natW: b.width })
@@ -120,14 +130,14 @@ function flowBlocks(t: Theme, blocks: Block[], x: number, y0: number, w: number,
   return { els, h: y - y0, lineChars, minSize }
 }
 
-function layoutTable(t: Theme, b: Extract<Block, { type: 'table' }>, x: number, w: number, size: number): { el: TableEl; h: number } {
+export function layoutTable(t: Theme, b: Extract<Block, { type: 'table' }>, x: number, w: number, size: number): { el: TableEl; h: number } {
   const padX = t.spacing.tableCellX, padY = t.spacing.tableCellY
   const rows = b.header.length ? [b.header, ...b.rows] : b.rows
   const nCols = Math.max(...rows.map(r => r.length))
   const lh = size * 1.3
   const styleFor = (r: number, c: number, cell: Run[]): TextStyleOut => {
     const head = b.header.length > 0 && r === 0
-    return { size, weight: head ? 700 : 400, color: head ? t.colors.tableHead : t.colors.ink, lineHeight: lh, italic: false, ...(cell.length && cell.every(rn => rn.bold) ? { weight: 700 } : {}) }
+    return { size, weight: head ? 700 : 400, color: head ? t.colors.tableHead : t.colors.ink, lineHeight: lh, italic: false, italicColor: t.colors.em, ...(cell.length && cell.every(rn => rn.bold) ? { weight: 700 } : {}) }
   }
   // Column widths like a browser's auto table at 100% width: natural
   // (one-line) widths, shrunk towards the longest word when too wide.
@@ -204,17 +214,22 @@ function stack(t: Theme, blocks: Block[], r: Region, size: number): Built | null
   const imgs = picturesIn(blocks)
   if (!imgs.length) return null
   const text = blocks.filter(b => !imgs.includes(b as never))
-  const f = flowBlocks(t, text, r.x, r.y, r.w, size, r.h)
+  // Pictures go where the author put them: above the text when they come first.
+  const picsFirst = blocks.indexOf(imgs[0]) < blocks.findIndex(b => !imgs.includes(b as never))
+  const probe = flowBlocks(t, text, r.x, r.y, r.w, size, r.h)
   const gap = text.length ? t.spacing.paragraph : 0
-  const top = r.y + f.h + gap
-  const h = r.y + r.h - top
-  if (h < 60) return { name: 'stack', els: f.els, fits: false, size, parts: {} }
+  const h = r.h - probe.h - gap
+  if (h < 60) return { name: 'stack', els: probe.els, fits: false, size, parts: {} }
   const n = imgs.length
   const cw = (r.w - (n - 1) * t.grid.colGap) / n
   const placed = imgs.map((img, i) => {
-    const box = { x: r.x + i * (cw + t.grid.colGap), y: top, w: cw, h }
+    const box = { x: r.x + i * (cw + t.grid.colGap), y: r.y, w: cw, h }
     return { img, box, drawn: fitImage(img, box) }
   })
+  const picH = Math.max(...placed.map(p => p.drawn.h))
+  const top = picsFirst ? r.y : r.y + probe.h + gap
+  for (const p of placed) { p.box.y = top; p.drawn.y = top }
+  const f = picsFirst ? flowBlocks(t, text, r.x, r.y + picH + gap, r.w, size, r.h) : probe
   // Pictures take the room they need, not more: no stretching past natural size for screenshots.
   for (const p of placed) if (p.img.kind === 'screenshot' && p.drawn.w > p.img.width) { const k = p.img.width / p.drawn.w; p.drawn.w *= k; p.drawn.h *= k; p.drawn.x = p.box.x + (p.box.w - p.drawn.w) / 2 }
   const els = [...f.els, ...placed.map(p => imageEl(t, p.img, p.drawn))]
@@ -290,7 +305,23 @@ function score(b: Built, t: Theme, hintName: string | undefined): Scored {
 
 // ── Slide ────────────────────────────────────────────────────────────────────
 
+/** Lays out a whole deck; a slide may become several (a long agenda). */
+export function layoutDeck(t: Theme, slides: Slide[]): SlideLayout[] {
+  return slides.flatMap(s => {
+    switch (s.kind) {
+      case 'cover': return [layoutCover(t, s)]
+      case 'section': return [layoutSection(t, s)]
+      case 'break': return [layoutBreak(t, s)]
+      case 'agenda': return layoutAgenda(t, s)
+      case 'activity': return [layoutActivity(t, s)]
+      case 'centered': return [layoutCentered(t, s)]
+      default: return [layoutSlide(t, s)]
+    }
+  })
+}
+
 export function layoutSlide(t: Theme, slide: Slide): SlideLayout {
+  if (slide.kind !== 'content') return layoutDeck(t, [slide])[0]
   const g = grid(t)
   const els: El[] = []
   const issues: Issue[] = []
@@ -303,8 +334,11 @@ export function layoutSlide(t: Theme, slide: Slide): SlideLayout {
   const bodyTop = slide.title.length ? g.top + title.lines.length * ts.lineHeight + g.row : g.top
   const region: Region = { x: g.left, y: bodyTop, w: g.innerW, h: g.bottom - bodyTop }
 
-  const hintName = slide.hint === 'picture-left' ? 'picture-left' : slide.hint === 'picture-right' ? 'picture-right' : slide.hint === 'columns' || slide.hint === 'columns-3' ? 'columns' : slide.hint === 'stack' ? 'stack' : undefined
   const blocks = slide.blocks.filter(b => !(b.type === 'image' && b.kind === 'icon' && slide.kind === 'activity'))
+  // Text split into columns with no picture: the author asked for columns,
+  // whatever the class says.
+  const hintName = slide.groups && !picturesIn(blocks).length ? 'columns'
+    : slide.hint === 'picture-left' ? 'picture-left' : slide.hint === 'picture-right' ? 'picture-right' : slide.hint === 'columns' || slide.hint === 'columns-3' ? 'columns' : slide.hint === 'stack' ? 'stack' : undefined
   const built: Built[] = []
   for (const size of t.type.steps) {
     const tries: (Built | null)[] = []
@@ -317,13 +351,17 @@ export function layoutSlide(t: Theme, slide: Slide): SlideLayout {
       if (!picturesIn(blocks).length) tries.push(textOnly(t, blocks, region, size))
     }
     built.push(...tries.filter((x): x is Built => x !== null))
-    if (built.some(b => b.fits)) break
+    // Stop at the first size where something fits, unless the author's own
+    // layout does not fit yet: then try it at the next size too.
+    const authorFits = !hintName || built.some(b => b.fits && b.name.startsWith(hintName))
+    if (built.some(b => b.fits) && authorFits) break
   }
   const scored = built.map(b => score(b, t, hintName))
   // Prefer the author's layout when it is within 0.1 of the best.
   let best = scored.reduce((a, b) => (b.score < a.score ? b : a))
   const hinted = hintName ? scored.filter(s => s.name.startsWith(hintName) && s.fits).sort((a, b) => a.score - b.score)[0] : undefined
-  if (hinted && hinted.score - best.score < 0.1) best = hinted
+  // The author's layout wins unless another is clearly better.
+  if (hinted && hinted.score - best.score < 0.5) best = hinted
   const chosen = built[scored.indexOf(best)]
   els.push(...chosen.els)
 
@@ -332,5 +370,5 @@ export function layoutSlide(t: Theme, slide: Slide): SlideLayout {
   if ((best.parts.shot ?? 0) > 0) issues.push({ rule: 'pic-shot', detail: 'screenshot drawn under 45% of its size' })
   if ((best.parts.fill ?? 0) > 0.1) issues.push({ rule: 'pic-space', detail: 'picture fills under 60% of its space' })
   for (const d of slide.dropped) issues.push({ rule: 'dropped', detail: d })
-  return { slide, els, chosen: best, candidates: scored, issues }
+  return { slide, chrome: slide.chrome, els, chosen: best, candidates: scored, issues }
 }

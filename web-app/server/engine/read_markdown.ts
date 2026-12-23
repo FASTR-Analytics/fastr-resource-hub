@@ -12,7 +12,8 @@ import type { Block, ImageKind, LayoutHint, Run, Slide, SlideKind } from './mode
 
 type Token = ReturnType<MarkdownIt['parse']>[number]
 
-const md = new MarkdownIt({ html: true, breaks: false, linkify: false })
+// Marp turns a line break inside a paragraph into a real break; so do we.
+const md = new MarkdownIt({ html: true, breaks: true, linkify: false })
 
 export interface ReadOptions {
   /** Folder that relative picture paths are resolved against. */
@@ -21,10 +22,40 @@ export interface ReadOptions {
 }
 
 export function readSlides(markdown: string, opt: ReadOptions): Slide[] {
-  const body = markdown.replace(/^﻿?---\n[\s\S]*?\n---\n/, '')
-  return splitSlides(body)
-    .map((src, i) => readSlide(src, `${opt.idPrefix ?? 'slide'}#${i}`, opt))
-    .filter((s): s is Slide => s !== null)
+  const front = /^\ufeff?---\n([\s\S]*?)\n---\n/.exec(markdown)
+  const body = front ? markdown.slice(front[0].length) : markdown
+  // Marp directives: `header`/`footer`/`paginate` carry over to the slides
+  // that follow; `_header` etc. apply to one slide only.
+  const carried: Record<string, string> = {}
+  if (front) for (const m of front[1].matchAll(/^(header|footer|paginate):\s*(.*)$/gm)) carried[m[1]] = unquote(m[2])
+  const out: Slide[] = []
+  splitSlides(body).forEach((src, i) => {
+    const local: Record<string, string> = {}
+    for (const m of src.matchAll(/<!--\s*(_?)(header|footer|paginate)\s*:\s*([\s\S]*?)\s*-->/g)) {
+      if (m[1]) local[m[2]] = unquote(m[3]); else carried[m[2]] = unquote(m[3])
+    }
+    const d = { ...carried, ...local }
+    const slide = readSlide(src, `${opt.idPrefix ?? 'slide'}#${i}`, opt)
+    if (!slide) return
+    slide.chrome = { ...readHeader(d.header ?? ''), ...(d.footer ? { footer: decode(stripTags(d.footer)) } : {}), ...(d.paginate === 'true' ? { page: i + 1 } : {}) }
+    out.push(slide)
+  })
+  return out
+}
+
+function unquote(v: string): string {
+  const t = v.trim()
+  return /^(['"]).*\1$/s.test(t) ? t.slice(1, -1) : t
+}
+const stripTags = (h: string) => h.replace(/<[^>]+>/g, '')
+
+/** The deck builder's running head: `<span class="kick">…</span><span class="loc">…</span>`. */
+function readHeader(h: string): { kicker?: string; locator?: string } {
+  if (!h.trim()) return {}
+  const kick = /<span class="kick">([\s\S]*?)<\/span>/.exec(h)?.[1]
+  const loc = /<span class="loc">([\s\S]*?)<\/span>/.exec(h)?.[1]
+  if (kick === undefined && loc === undefined) return { kicker: decode(stripTags(h)).trim() }
+  return { ...(kick?.trim() ? { kicker: decode(stripTags(kick)).trim() } : {}), ...(loc?.trim() ? { locator: decode(stripTags(loc)).trim() } : {}) }
 }
 
 function splitSlides(body: string): string[] {
@@ -42,7 +73,7 @@ function splitSlides(body: string): string[] {
 
 const KIND_BY_CLASS: Record<string, SlideKind> = {
   'title-cover': 'cover', 'section-cover': 'section', section: 'section', break: 'break',
-  agenda: 'agenda', 'activity-pointer': 'activity',
+  agenda: 'agenda', 'activity-pointer': 'activity', centered: 'centered', lead: 'section',
 }
 const HINT_BY_CLASS: Record<string, LayoutHint> = {
   'columns-text-left': 'picture-left', 'output-layout': 'picture-left', 'columns-image-right': 'picture-right',
@@ -64,13 +95,14 @@ function readSlide(src: string, id: string, opt: ReadOptions): Slide | null {
   if (!text.trim() && !background) return null
 
   const tokens = md.parse(text, {})
-  const st: State = { title: [], blocks: [], groups: null, hint: undefined, dropped, opt, divStack: [], containerDepth: -1 }
+  const st: State = { title: [], blocks: [], groups: null, hint: undefined, dropped, opt, divStack: [], containerDepth: -1, pinned: [], pin: null }
   walk(tokens, st)
   for (const c of classes) if (!st.hint && HINT_BY_CLASS[c]) st.hint = HINT_BY_CLASS[c]
   return {
     id, kind, title: st.title, blocks: st.blocks,
     groups: st.groups && st.groups.filter(g => g.length).length > 1 ? st.groups.filter(g => g.length) : undefined,
     hint: st.hint, background, notes, chrome: {}, dropped,
+    ...(st.pinned.length ? { pinned: st.pinned } : {}),
   }
 }
 
@@ -83,6 +115,9 @@ interface State {
   opt: ReadOptions
   divStack: string[]        // class of each open <div>
   containerDepth: number    // index in divStack of the open layout container, or -1
+  pinned: NonNullable<Slide['pinned']>
+  // An open `position:absolute` div: its pictures are pinned, not flowed.
+  pin: { depth: number; style: Record<string, number>; imgs: { src: string; h: number; w: number }[] } | null
 }
 
 function emit(st: State, b: Block) {
@@ -206,7 +241,7 @@ function inlineRuns(inline: Token, st: State): Run[] {
     switch (c.type) {
       case 'text': push(c.content); break
       case 'code_inline': push(c.content, { code: true }); break
-      case 'softbreak': push(' '); break
+      case 'softbreak': push('\n'); break  // breaks: true, as in Marp
       case 'hardbreak': push('\n'); break
       case 'strong_open': bold++; break
       case 'strong_close': bold--; break
@@ -233,34 +268,60 @@ function inlineRuns(inline: Token, st: State): Run[] {
   return runs.filter(r => r.text)
 }
 
+function styleNums(attrs: string): Record<string, number> & { abs?: number } {
+  const style = /style="([^"]*)"/.exec(attrs)?.[1] ?? ''
+  const out: Record<string, number> = {}
+  for (const m of style.matchAll(/([a-z-]+)\s*:\s*(-?[\d.]+)px/g)) out[m[1]] = +m[2]
+  if (/position\s*:\s*absolute/.test(style)) out.abs = 1
+  return out
+}
+
 function htmlBlock(html: string, st: State) {
   // Walk tags in order: layout containers and their child divs set groups;
-  // <img> becomes a picture; loose text becomes a paragraph.
-  const re = /<(\/?)(div|img|p|span|br)\b([^>]*)>|([^<]+)/gi
+  // <img> becomes a picture; loose text becomes a paragraph tagged with the
+  // class of the div around it.
+  const re = /<(\/?)(div|img|p|span|br|b|strong|i|em)\b([^>]*)>|([^<]+)/gi
   let m: RegExpExecArray | null
-  let loose = ''
+  let loose: Run[] = []
+  let bold = 0, italic = 0
+  const role = () => [...st.divStack].reverse().find(c => c && !CONTAINER.has(c))?.split(/\s+/)[0]
   const flushLoose = () => {
-    const txt = loose.replace(/\s+/g, ' ').trim()
-    if (txt) emit(st, { type: 'paragraph', runs: [{ text: decode(txt) }] })
-    loose = ''
+    const runs = loose.map(r => ({ ...r, text: r.text.replace(/\s+/g, ' ') }))
+    if (runs.length) { runs[0].text = runs[0].text.replace(/^\s+/, ''); runs[runs.length - 1].text = runs[runs.length - 1].text.replace(/\s+$/, '') }
+    const kept = runs.filter(r => r.text)
+    if (kept.length) { const r = role(); emit(st, { type: 'paragraph', runs: kept, ...(r ? { role: r } : {}) }) }
+    loose = []
   }
   while ((m = re.exec(html))) {
     const [, close, tag, attrs, text] = m
-    if (text !== undefined) { loose += text; continue }
+    if (text !== undefined) {
+      if (text.trim() || loose.length) loose.push({ text: decode(text), ...(bold ? { bold: true } : {}), ...(italic ? { italic: true } : {}) })
+      continue
+    }
     const t = tag.toLowerCase()
+    if (t === 'b' || t === 'strong') { bold += close ? -1 : 1; continue }
+    if (t === 'i' || t === 'em') { italic += close ? -1 : 1; continue }
     if (t === 'img') {
       flushLoose()
       const src = /src="([^"]+)"/.exec(attrs)?.[1]
-      if (src) addImage(st, src, /alt="([^"]*)"/.exec(attrs)?.[1] ?? '')
+      if (!src) continue
+      if (st.pin) {
+        const file = resolveSrc(src, st.opt.baseDir), size = naturalSize(file)
+        if (!size) { st.dropped.push(`picture not found ${src}`); continue }
+        const h = styleNums(attrs).height ?? size.height
+        st.pin.imgs.push({ src: file, h, w: size.width * (h / size.height) })
+      } else addImage(st, src, /alt="([^"]*)"/.exec(attrs)?.[1] ?? '')
       continue
     }
-    if (t === 'br') { loose += ' '; continue }
+    if (t === 'br') { loose.push({ text: '\n' }); continue }
     if (t !== 'div') continue
     flushLoose()
     if (!close) {
       const cls = /class="([^"]+)"/.exec(attrs)?.[1] ?? ''
-      if (/style=/.test(attrs)) st.dropped.push('inline style')
+      const nums = styleNums(attrs)
       st.divStack.push(cls)
+      if (nums.abs && !st.pin) { st.pin = { depth: st.divStack.length - 1, style: nums, imgs: [] }; continue }
+      if (/style=/.test(attrs) && !st.pin) st.dropped.push('inline style')
       const container = cls.split(/\s+/).find(c => CONTAINER.has(c))
       if (container && st.containerDepth < 0) {
         st.containerDepth = st.divStack.length - 1
@@ -270,12 +331,28 @@ function htmlBlock(html: string, st: State) {
         st.groups!.push([])
       }
     } else {
+      if (st.pin && st.divStack.length - 1 === st.pin.depth) placePinned(st)
       if (st.divStack.length - 1 === st.containerDepth) st.containerDepth = -1
       st.divStack.pop()
     }
   }
   flushLoose()
 }
+
+/** A pinned row of pictures (flex row, centred vertically), at the div's top/bottom/left/right. */
+function placePinned(st: State) {
+  const p = st.pin!
+  st.pin = null
+  if (!p.imgs.length) return
+  const gap = p.style.gap ?? 0
+  const rowH = Math.max(...p.imgs.map(i => i.h))
+  const rowW = p.imgs.reduce((a, i) => a + i.w, 0) + gap * (p.imgs.length - 1)
+  const { w: W, h: H } = PAGE
+  let x = p.style.left ?? (p.style.right !== undefined ? W - p.style.right - rowW : 0)
+  const y = p.style.top ?? (p.style.bottom !== undefined ? H - p.style.bottom - rowH : 0)
+  for (const i of p.imgs) { st.pinned.push({ src: i.src, x, y: y + (rowH - i.h) / 2, w: i.w, h: i.h }); x += i.w + gap }
+}
+const PAGE = { w: 1280, h: 720 }
 
 function decode(s: string): string {
   return s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
@@ -317,6 +394,7 @@ function addImage(st: State, src: string, alt: string) {
   const size = naturalSize(file)
   if (!size) { st.dropped.push(`picture not found ${src}`); return }
   // Marp size tokens in the alt text (w:600, h:90, bg) are layout, not words.
+  const want = /\b(?:w|width):\s*(\d+)(?:px)?\b/.exec(alt)
   const cleanAlt = alt.replace(/\b(w|h|width|height):\s*\d+(px|%)?/g, '').replace(/\bbg\b/, '').trim()
-  emit(st, { type: 'image', src: file, alt: cleanAlt, kind, ...size })
+  emit(st, { type: 'image', src: file, alt: cleanAlt, kind, ...size, ...(want ? { wantW: +want[1] } : {}) })
 }

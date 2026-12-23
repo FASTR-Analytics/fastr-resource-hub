@@ -20,7 +20,8 @@ export type ImageKind = z.infer<typeof ImageKind>
 
 export const Block = z.discriminatedUnion('type', [
   z.object({ type: z.literal('subhead'), runs: z.array(Run) }),
-  z.object({ type: z.literal('paragraph'), runs: z.array(Run) }),
+  // `role`: the class of the author's <div> around it (break slides: kind, back).
+  z.object({ type: z.literal('paragraph'), runs: z.array(Run), role: z.string().optional() }),
   z.object({ type: z.literal('quote'), paragraphs: z.array(z.array(Run)) }),
   z.object({
     type: z.literal('list'),
@@ -40,6 +41,7 @@ export const Block = z.discriminatedUnion('type', [
     kind: ImageKind,
     width: z.number(),        // natural size in px
     height: z.number(),
+    wantW: z.number().optional(),  // width the author asked for (![w:200])
   }),
 ])
 export type Block = z.infer<typeof Block>
@@ -49,7 +51,7 @@ export type Block = z.infer<typeof Block>
 export const LayoutHint = z.enum(['picture-left', 'picture-right', 'columns', 'columns-3', 'stack'])
 export type LayoutHint = z.infer<typeof LayoutHint>
 
-export const SlideKind = z.enum(['content', 'cover', 'section', 'break', 'agenda', 'activity'])
+export const SlideKind = z.enum(['content', 'centered', 'cover', 'section', 'break', 'agenda', 'activity'])
 export type SlideKind = z.infer<typeof SlideKind>
 
 export const Chrome = z.object({
@@ -70,6 +72,8 @@ export const Slide = z.object({
   groups: z.array(z.array(Block)).optional(),
   hint: LayoutHint.optional(),
   background: z.string().optional(),
+  // Pictures the author pinned to a spot on the slide (cover logos), in px.
+  pinned: z.array(z.object({ src: z.string(), x: z.number(), y: z.number(), w: z.number(), h: z.number() })).optional(),
   notes: z.string().optional(),
   chrome: Chrome.default({}),
   // Whatever the reader could not turn into blocks, kept for the report.

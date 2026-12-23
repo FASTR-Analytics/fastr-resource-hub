@@ -35,7 +35,9 @@ function lineHtml(t: Theme, line: Line, st: TextStyleOut): string {
   return line.frags.map(f => {
     const css: string[] = []
     if (f.run.bold && st.weight < 700) css.push('font-weight:700')
+    if (f.run.bold && st.boldColor) css.push(`color:${hex(st.boldColor)}`)
     if (f.run.italic && !st.italic) css.push('font-style:italic')
+    if (f.run.italic && st.italicColor) css.push(`color:${hex(st.italicColor)}`)
     if (f.run.code) css.push(`font-family:ui-monospace,Menlo,monospace;font-size:${px(st.size * 0.9)}`)
     if (f.run.link) css.push(`color:${hex(t.colors.link)};text-decoration:underline`)
     const text = esc(f.text)
@@ -46,7 +48,8 @@ function lineHtml(t: Theme, line: Line, st: TextStyleOut): string {
 function textHtml(t: Theme, e: TextEl): string {
   const st = e.style
   const base = `position:absolute;left:${px(e.x)};width:${px(e.w + 2)};height:${px(st.lineHeight)};line-height:${px(st.lineHeight)};font-size:${px(st.size)};font-weight:${st.weight};${st.italic ? 'font-style:italic;' : ''}color:${hex(st.color)};white-space:pre`
-  const lines = e.lines.map((l, i) => `<div class="ln" style="${base};top:${px(e.y + i * st.lineHeight)}">${lineHtml(t, l, st)}</div>`).join('')
+  const left = (l: Line) => (e.align === 'center' ? `left:${px(e.x + (e.w - l.w) / 2)};` : '')
+  const lines = e.lines.map((l, i) => `<div class="ln" style="${base};${left(l)}top:${px(e.y + i * st.lineHeight)}">${lineHtml(t, l, st)}</div>`).join('')
   const marker = e.marker ? `<div style="${base};left:${px(e.marker.x)};top:${px(e.y)};color:${hex(e.marker.color)};width:auto">${esc(e.marker.text)}</div>` : ''
   return marker + lines
 }
@@ -80,8 +83,10 @@ function elHtml(t: Theme, e: El, opt: HtmlOptions): string {
   }
 }
 
-function chromeHtml(t: Theme, c: Chrome): string {
-  const ch = t.type.chrome, m = t.grid.margin
+function chromeHtml(t: Theme, c: Chrome, dark = false): string {
+  const ch = dark ? { ...t.type.chrome, color: t.kinds.activity.chromeColor, kickerColor: t.kinds.activity.chromeColor } : t.type.chrome
+  const ruleColor = dark ? t.kinds.activity.ruleColor : t.colors.rule
+  const m = t.grid.margin
   const base = `position:absolute;font-size:${px(ch.size)};color:${hex(ch.color)};white-space:nowrap`
   let out = ''
   if (c.kicker || c.locator) {
@@ -89,7 +94,7 @@ function chromeHtml(t: Theme, c: Chrome): string {
     out += `<div style="${base};right:${px(m)};top:0;height:${px(t.chrome.headerH)};line-height:${px(t.chrome.headerH)}">${esc(c.locator ?? '')}</div>`
   }
   if (c.footer || c.page) {
-    out += `<div style="position:absolute;left:${px(m)};right:${px(m)};top:${px(t.chrome.footerTop)};border-top:1px solid ${hex(t.colors.rule)}"></div>`
+    out += `<div style="position:absolute;left:${px(m)};right:${px(m)};top:${px(t.chrome.footerTop)};border-top:1px solid ${hex(ruleColor)}"></div>`
     out += `<div style="${base};left:${px(m)};top:${px(t.chrome.footerTop)};height:${px(t.chrome.footerH)};line-height:${px(t.chrome.footerH)}">${esc(c.footer ?? '')}</div>`
     if (c.page) out += `<div style="${base};right:${px(m)};top:${px(t.chrome.footerTop)};height:${px(t.chrome.footerH)};line-height:${px(t.chrome.footerH)}">${c.page}</div>`
   }
@@ -100,7 +105,7 @@ export function slideHtml(t: Theme, l: SlideLayout, opt: HtmlOptions = {}): stri
   const s = l.slide
   const bg = s.background ? `<img src="${esc(opt.imageUrl ? opt.imageUrl(s.background) : pathToFileURL(s.background).href)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` : ''
   const body = l.els.map(e => elHtml(t, e, opt)).join('')
-  return `<section class="slide" data-id="${esc(s.id)}" style="position:relative;width:${t.page.w}px;height:${t.page.h}px;overflow:hidden;background:${hex(t.colors.background)}">${bg}${chromeHtml(t, s.chrome)}${body}</section>`
+  return `<section class="slide" data-id="${esc(s.id)}" style="position:relative;width:${t.page.w}px;height:${t.page.h}px;overflow:hidden;background:${hex(l.fill ?? t.colors.background)}">${bg}${chromeHtml(t, l.chrome, l.dark)}${body}</section>`
 }
 
 export function deckHtml(t: Theme, layouts: SlideLayout[], opt: HtmlOptions = {}): string {

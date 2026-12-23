@@ -9,6 +9,13 @@ import { z } from 'zod'
 
 const TypeStyle = z.object({ size: z.number(), weight: z.number(), color: z.string() })
 
+// Text on the special slide kinds: size and line height (ratio) in px, space
+// before/after in px, optional maximum width.
+const KText = z.object({
+  size: z.number(), weight: z.number(), color: z.string(), lh: z.number(),
+  before: z.number().default(0), after: z.number().default(0), maxW: z.number().optional(),
+})
+
 export const Theme = z.object({
   name: z.string(),
   page: z.object({ w: z.number(), h: z.number() }),
@@ -26,10 +33,23 @@ export const Theme = z.object({
   spacing: z.object({
     paragraph: z.number(), listItem: z.number(), listIndent: z.number(), orderedIndent: z.number(),
     tableCellY: z.number(), tableCellX: z.number(), tableRowMin: z.number(), columnBlockGap: z.number(),
+    // Tighter spacing used with the smaller text step (the app's `compact` slides).
+    compact: z.object({ paragraph: z.number(), listItem: z.number(), subheadSize: z.number(), subheadBefore: z.number(), subheadAfter: z.number() }),
   }),
   colors: z.record(z.string()),
   chrome: z.object({ headerH: z.number(), footerTop: z.number(), footerH: z.number() }),
   pictures: z.object({ minFill: z.number(), minScreenshotScale: z.number(), outlineScreenshots: z.boolean() }),
+  kinds: z.object({
+    cover: z.object({ fill: z.string(), padBottom: z.number(), title: KText, lead: KText, text: KText }),
+    section: z.object({ fill: z.string(), title: KText, text: KText }),
+    centered: z.object({ title: KText, text: KText }),
+    break: z.object({ fill: z.string(), kind: KText, title: KText, back: KText }),
+    agenda: z.object({ lead: KText, cell: KText, padY: z.number(), padX: z.number(), cols: z.array(z.number()), firstColColor: z.string() }),
+    activity: z.object({
+      fill: z.string(), title: KText, text: KText, item: z.number(), indent: z.number(),
+      strongColor: z.string(), emColor: z.string(), markerColor: z.string(), chromeColor: z.string(), ruleColor: z.string(),
+    }),
+  }),
 })
 export type Theme = z.infer<typeof Theme>
 
