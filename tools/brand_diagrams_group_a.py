@@ -496,12 +496,12 @@ def from_analysis_to_action(t):
     W, m, n, gap = 900, 30, 4, 44
     bw = (W - 2 * m - (n - 1) * gap) / n
     bh = max(box_height(bw, a, b, 18, 14, pad=14) for a, b in t["steps"])
-    y = 80
+    # No visible heading: the slide says it already. "head" stays as the
+    # SVG <title> for screen readers.
+    y = 20
     loop_y = y + bh + 44
-    H = round(loop_y + 46)
+    H = round(loop_y + 30)
     s = Svg(W, H, t["head"])
-    s.block(W / 2, 36, t["head"], W - 2 * m, size=17, weight="600", fill=DEEP,
-            anchor="middle", valign="middle")
     xs = [m + i * (bw + gap) for i in range(n)]
     for i, (a, b) in enumerate(t["steps"]):
         last = i == n - 1

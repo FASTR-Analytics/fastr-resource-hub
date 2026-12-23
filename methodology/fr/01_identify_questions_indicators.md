@@ -166,12 +166,10 @@ Un cas d'utilisation des données est un scénario spécifique dans lequel les d
 
 Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de l'Initiative nationale de renouvellement du secteur de la santé -- et contribue au renforcement des systèmes en parallèle.
 
-<div class="columns">
+<div class="columns-text-left">
 <div>
 
-![Exemple FASTR Nigeria 1 h:165](resources/screenshots/country_examples/nigeria_example_1.png)
-
-![Exemple FASTR Nigeria 2 h:165](resources/screenshots/country_examples/nigeria_example_2.png)
+![Exemple FASTR Nigeria 2](resources/screenshots/country_examples/nigeria_example_2.png)
 
 </div>
 <div>

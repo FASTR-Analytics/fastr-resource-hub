@@ -6,18 +6,9 @@ paginate: true
 
 ## Uma abordagem: analisar, aprender, reforçar, agir
 
-<div class="columns-image-right">
-<div>
-
 O FASTR catalisa ciclos contínuos de análise, aprendizagem, fortalecimento do sistema e ação, para que os dados oportunos orientem a tomada de decisões a todos os níveis.
 
-</div>
-<div>
-
-![Abordagem analítica de ciclo rápido do FASTR w:560](../../resources/diagrams_pt/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
-
-</div>
-</div>
+![Abordagem analítica de ciclo rápido do FASTR](../../resources/diagrams_pt/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

@@ -162,12 +162,10 @@ A data use case is a specific scenario where data is utilized to achieve a parti
 
 In Nigeria, FASTR is enabling quarterly performance monitoring for the National Health Sector Renewal Initiative -- and informing systems-strengthening efforts along the way.
 
-<div class="columns">
+<div class="columns-text-left">
 <div>
 
-![Nigeria FASTR example 1 h:165](resources/screenshots/country_examples/nigeria_example_1.png)
-
-![Nigeria FASTR example 2 h:165](resources/screenshots/country_examples/nigeria_example_2.png)
+![Nigeria FASTR example 2](resources/screenshots/country_examples/nigeria_example_2.png)
 
 </div>
 <div>

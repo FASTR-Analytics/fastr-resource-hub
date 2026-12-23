@@ -6,18 +6,9 @@ paginate: true
 
 ## An approach: analyze, learn, strengthen, act
 
-<div class="columns-image-right">
-<div>
-
 FASTR catalyzes continuous cycles of analysis, learning, system strengthening, and action, so that timely data drives decision-making at every level.
 
-</div>
-<div>
-
-![FASTR rapid-cycle analytics approach w:560](../../resources/diagrams/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
-
-</div>
-</div>
+![FASTR rapid-cycle analytics approach](../../resources/diagrams/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
 
 <!--
 PRESENTER NOTES:

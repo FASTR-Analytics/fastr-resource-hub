@@ -493,6 +493,19 @@ section > p > img:only-child:not([src*="/icons/"]):not([style*="height"]):not([s
   object-position: left top;
 }
 
+/* Screenshots get a thin outline (deckBrand.css). The outline follows the
+   element's box, so the box must be the picture itself, not the space it
+   sits in: shrink to the picture, no larger than the space. */
+section > p > img[src*="/screenshots/"]:only-child:not([style*="height"]):not([style*="width"]),
+.columns img[src*="/screenshots/"],
+.columns-text-left img[src*="/screenshots/"],
+.columns-image-right img[src*="/screenshots/"] {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
 /* Inline icons - no shadow/border */
 img.icon {
   box-shadow: none;

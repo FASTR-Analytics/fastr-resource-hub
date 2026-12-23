@@ -224,18 +224,9 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m0_3 -->
 ## Uma abordagem: analisar, aprender, reforçar, agir
 
-<div class="columns-image-right">
-<div>
-
 O FASTR catalisa ciclos contínuos de análise, aprendizagem, fortalecimento do sistema e ação, para que os dados oportunos orientem a tomada de decisões a todos os níveis.
 
-</div>
-<div>
-
-![Abordagem analítica de ciclo rápido do FASTR w:560](../resources/diagrams_pt/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
-
-</div>
-</div>
+![Abordagem analítica de ciclo rápido do FASTR](../resources/diagrams_pt/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
 
 <!--
 NOTAS DO APRESENTADOR:
@@ -322,7 +313,7 @@ NOTAS DO APRESENTADOR:
 
 Os resultados do FASTR, quer sejam pontuações DQA, tendências de utilização de serviços ou estimativas de cobertura, são **pontos de partida, não pontos finais**. Desencadeiam a investigação e informam as decisões.
 
-![w:600](../resources/diagrams_pt/from_analysis_to_action.svg)
+![](../resources/diagrams_pt/from_analysis_to_action.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

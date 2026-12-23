@@ -221,18 +221,9 @@ PRESENTER NOTES:
 <!-- SLIDE:m0_3 -->
 ## An approach: analyze, learn, strengthen, act
 
-<div class="columns-image-right">
-<div>
-
 FASTR catalyzes continuous cycles of analysis, learning, system strengthening, and action, so that timely data drives decision-making at every level.
 
-</div>
-<div>
-
-![FASTR rapid-cycle analytics approach w:560](../resources/diagrams/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
-
-</div>
-</div>
+![FASTR rapid-cycle analytics approach](../resources/diagrams/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
 
 <!--
 PRESENTER NOTES:
@@ -319,7 +310,7 @@ PRESENTER NOTES:
 
 FASTR outputs, whether DQA scores, service use trends, or coverage estimates, are **starting points, not endpoints**. They trigger investigation and inform decisions.
 
-![w:600](../resources/diagrams/from_analysis_to_action.svg)
+![](../resources/diagrams/from_analysis_to_action.svg)
 
 <!--
 PRESENTER NOTES:
