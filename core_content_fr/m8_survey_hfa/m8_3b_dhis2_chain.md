@@ -10,7 +10,7 @@ paginate: true
 
 Le SNIS de routine répond déjà à deux questions essentielles : *la couverture des accouchements institutionnels est-elle à la hausse ou à la baisse ? Y a-t-il des hausses significatives au fil du temps ?* Pour le *pourquoi*, il faut une source complémentaire.
 
-| | PRODUIT | RÉSULTAT | IMPACT |
+| | Produit | Résultat | Impact |
 |---|--------|----------|--------|
 | **Indicateur** | **Nombre d'accouchements en établissement** | **% d'accouchements en établissement** | **Mortalité maternelle institutionnelle** |
 | **Analyse** | Analyse de l'utilisation des services | Estimation de couverture | Triangulation multi-sources |

@@ -2,11 +2,11 @@ slides:
 - file: m9b_0_home_screen.md
   order: 0.0
   variant: full
-  title: 'L''écran d''accueil : une seule page Produits'
+  title: 'L''écran d''accueil : une seule page Produits'
 - file: m9b_1_login_folder_activity.md
   order: 1.0
   variant: full
-  title: 'Activité : entrer dans la plateforme et créer votre propre dossier'
+  title: 'Activité : entrer dans la plateforme et créer votre propre dossier'
 - file: m9b_2_results_packages_concept.md
   order: 2.0
   variant: full
@@ -14,7 +14,7 @@ slides:
 - file: m9b_2a_scope_concept.md
   order: 2.01
   variant: full
-  title: 'Une portée : une tranche nommée des données'
+  title: 'Une portée : une tranche nommée des données'
 - file: m9b_2b_scopes_page.md
   order: 2.02
   variant: full
@@ -26,11 +26,11 @@ slides:
 - file: m9b_2d_explore_overview.md
   order: 2.04
   variant: full
-  title: 'Explorer : regarder avant de construire'
+  title: 'Explorer : regarder avant de construire'
 - file: m9b_2e_explore_views.md
   order: 2.05
   variant: full
-  title: 'Trois vues : Tableau, Dans le temps, Carte'
+  title: 'Trois vues : Tableau, Dans le temps, Carte'
 - file: m9b_2f_explore_modules.md
   order: 2.06
   variant: full
@@ -38,8 +38,8 @@ slides:
 - file: m9b_2g_explore_vs_visualization.md
   order: 2.07
   variant: full
-  title: Explorer ou une visualisation ?
+  title: Explorer ou une visualisation ?
 - file: m9b_3_explore_activity.md
   order: 3.0
   variant: full
-  title: 'Activité : jeter un premier regard avec Explorer'
+  title: 'Activité : jeter un premier regard avec Explorer'

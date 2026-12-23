@@ -10,7 +10,7 @@ paginate: true
 
 With HFA data you can answer *why* a service delivery number moved.
 
-| | INPUT | OUTPUT | OUTCOME | IMPACT |
+| | Input | Output | Outcome | Impact |
 |---|-------|--------|---------|--------|
 | **Indicator** | **EmONC operational capacity** | **Number of institutional deliveries** | **Institutional delivery coverage** | **Institutional maternal mortality** |
 | **What it captures** | Medicines, qualified staff, equipment | Service utilization | Coverage estimation | Multi-source triangulation |

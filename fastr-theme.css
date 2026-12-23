@@ -285,7 +285,10 @@ pre code {
    margin (no left padding), as in the PowerPoint export. */
 section table {
   border-collapse: collapse;
-  width: 100%;
+  /* Marp's default theme makes tables display:block + max-content width,
+     so they shrink to their text; tables fill the text width instead. */
+  display: table;
+  width: 100% !important;
   margin: 0 0 16px;
   font-size: var(--type-small);
   line-height: 1.25;
@@ -312,7 +315,7 @@ section table td {
   vertical-align: middle;
 }
 /* Marp's default theme stripes every other row; the grid uses rules only. */
-section table tr { background: none !important; }
+section table tr { background: none !important; border: none !important; }
 
 /* ========================================
    BLOCKQUOTES
@@ -982,31 +985,8 @@ section.two-panel h2 {
 /* Use: <!-- _class: dense-table --> */
 /* Readable minimum font size for data tables */
 
-section.dense-table {
-  font-size: 16px;
-  padding: var(--grid-m);
-}
-
-section.dense-table h2 {
-  margin-bottom: 0.3em;
-}
-
-section.dense-table table {
-  font-size: 0.7em;
-  width: 100%;
-}
-
-section.dense-table th {
-  background: var(--fastr-deep-green) !important;
-  color: white !important;
-  border-bottom: none !important;
-  font-size: 0.95em;
-}
-
 section.dense-table td {
   vertical-align: top;
-  padding: 0.4em 0.6em;
-  line-height: 1.3;
 }
 
 /* ========================================

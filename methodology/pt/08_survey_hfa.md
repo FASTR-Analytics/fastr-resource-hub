@@ -507,7 +507,7 @@ NOTAS DO APRESENTADOR:
 
 Só com o HMIS de rotina já se responde a perguntas essenciais: *A cobertura dos partos institucionais está a subir ou a descer? Os partos aumentam de forma significativa?* Para o *porquê*, é precisa outra fonte.
 
-| | PRODUTO | RESULTADO | IMPACTO |
+| | Produto | Resultado | Impacto |
 |---|--------|---------|--------|
 | **Indicador** | **Número de partos institucionais** | **% de partos institucionais** | **Mortalidade materna institucional** |
 | **Análise** | Análise da utilização dos serviços | Estimativa da cobertura | Triangulação de várias fontes |
@@ -519,7 +519,7 @@ Só com o HMIS de rotina já se responde a perguntas essenciais: *A cobertura do
 
 ## A cadeia de resultados completa com o HFA
 
-| | INSUMOS | PRODUTO | RESULTADO | IMPACTO |
+| | Insumos | Produto | Resultado | Impacto |
 |---|-------|--------|---------|--------|
 | **Indicador** | **Capacidade operacional em CONEm** | **Número de partos institucionais** | **Cobertura dos partos institucionais** | **Mortalidade materna institucional** |
 | **O que mede** | Medicamentos, pessoal qualificado, equipamento | Utilização dos serviços | Estimativa da cobertura | Triangulação de várias fontes |

@@ -10,23 +10,23 @@ slides:
 - file: m9e_2_creating_disruption_report_ai.md
   order: 2.0
   variant: full
-  title: 'Activité : Créer un rapport sur les perturbations avec l''assistant IA'
+  title: 'Activité : Créer un rapport sur les perturbations avec l''assistant IA'
 - file: m9e_2a_alternative_approach.md
   order: 2.01
   variant: full
-  title: 'Approche alternative : Travailler sans prompt personnalisé'
+  title: 'Approche alternative : Travailler sans prompt personnalisé'
 - file: m9e_2ab_alternative_approach.md
   order: 2.0102
   variant: full
-  title: 'Étape 1 : Télécharger le rapport dans vos Ressources'
+  title: 'Étape 1 : Télécharger le rapport dans vos Ressources'
 - file: m9e_2ac_alternative_approach.md
   order: 2.0103
   variant: full
-  title: 'Étape 2 : Inclure le rapport dans votre conversation IA'
+  title: 'Étape 2 : Inclure le rapport dans votre conversation IA'
 - file: m9e_2b_creating_disruption_report_ai.md
   order: 2.02
   variant: full
-  title: 'Comprendre le prompt : que fait-il ?'
+  title: 'Comprendre le prompt : que fait-il ?'
 - file: m9e_2c_creating_disruption_report_ai.md
   order: 2.03
   variant: full
@@ -54,15 +54,15 @@ slides:
 - file: m9e_6_refine_disruption_report.md
   order: 6.0
   variant: full
-  title: 'Activité : Affiner votre rapport de perturbations'
+  title: 'Activité : Affiner votre rapport de perturbations'
 - file: m9e_6b_refine_disruption_report.md
   order: 6.02
   variant: full
-  title: 'Liste de vérification : Prompt 2 & Prompt 3'
+  title: 'Liste de vérification : Prompt 2 & Prompt 3'
 - file: m9e_7_peer_review_checklist.md
   order: 7.0
   variant: full
-  title: 'Revue par les pairs : retour sur le rapport de perturbations'
+  title: 'Revue par les pairs : retour sur le rapport de perturbations'
 - file: m9e_8_presenting_reports.md
   order: 8.0
   variant: full

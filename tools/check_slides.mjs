@@ -13,6 +13,7 @@
  *   long-title   a title on three lines or more
  *   small-text   text drawn under 16 px (body 24 px, tables 18.7 px)
  *   lopsided     two columns where one is under a third of the other's height
+ *   narrow       a table using under 80% of the width it has
  *   pic-space    a picture covering under 60% of its space
  *   pic-shot     a screenshot drawn under 45% of its size
  *   pic-text     a diagram whose smallest text is drawn under 12 px
@@ -247,6 +248,12 @@ section.measuring::after, section.measuring > header, section.measuring > footer
       const [lo, hi] = [Math.min(...hs), Math.max(...hs)]
       if (hi > 200 && lo < hi / 3) r.lopsided = `columns ${Math.round(hs[0])} px and ${Math.round(hs[1])} px tall`
     }
+    // tables that don't use the width they have
+    r.narrow = []
+    for (const t of sec.querySelectorAll('table')) {
+      const row = t.querySelector('tr'), tw = row ? row.getBoundingClientRect().width : t.getBoundingClientRect().width, pw = t.parentElement.getBoundingClientRect().width
+      if (pw > 0 && tw < 0.8 * pw) r.narrow.push(`table ${Math.round(tw)} px wide in ${Math.round(pw)} px`)
+    }
     // pictures
     r.pics = []
     for (const img of sec.querySelectorAll('img')) {
@@ -290,6 +297,7 @@ section.measuring::after, section.measuring > header, section.measuring > footer
       if (r.titleLines >= 3) add(f, k, 'long-title', `title on ${r.titleLines} lines`)
       if (r.minFont && r.minFont.px < MIN_TEXT) add(f, k, 'small-text', `${r.minFont.px} px: "${r.minFont.text}"`)
       if (r.lopsided) add(f, k, 'lopsided', r.lopsided)
+      for (const o of r.narrow) add(f, k, 'narrow', o)
       const slideText = f.raw.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ')
       for (const p of r.pics) {
         const abs = p.src.startsWith('file:') ? decodeURIComponent(new URL(p.src).pathname) : path.resolve(REPO_ROOT, f.dir, f.folder, p.src)
@@ -321,10 +329,10 @@ section.measuring::after, section.measuring > header, section.measuring > footer
 await browser.close()
 
 // ── Report ────────────────────────────────────────────────────────────────
-const ORDER = ['cut-off', 'overlap', 'orphan', 'long-title', 'small-text', 'lopsided', 'pic-space', 'pic-shot', 'pic-text', 'pic-heading', 'pic-panel', 'markup']
+const ORDER = ['cut-off', 'overlap', 'orphan', 'long-title', 'small-text', 'lopsided', 'narrow', 'pic-space', 'pic-shot', 'pic-text', 'pic-heading', 'pic-panel', 'markup']
 const LABEL = {
   'cut-off': 'Cut off', overlap: 'Overlapping', orphan: 'Lone word or punctuation on a line', 'long-title': 'Title on three lines',
-  'small-text': 'Text under 16 px', lopsided: 'Lopsided columns', 'pic-space': 'Picture small in its space',
+  'small-text': 'Text under 16 px', lopsided: 'Lopsided columns', narrow: 'Table not using the width', 'pic-space': 'Picture small in its space',
   'pic-shot': 'Screenshot shrunk too much', 'pic-text': 'Diagram text too small', 'pic-heading': 'Diagram heading repeats the slide',
   'pic-panel': 'Diagram on a white panel', markup: 'Hand-set sizes or custom styling',
 }

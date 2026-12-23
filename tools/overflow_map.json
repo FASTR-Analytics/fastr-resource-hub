@@ -1,18 +1,23 @@
 {
-  "generatedAt": "2026-12-23T05:00:07.334Z",
+  "generatedAt": "2026-12-23T06:17:41.583Z",
   "theme": "fastr-theme.css",
   "threshold": 8,
   "en": {
     "compact": [
       "m2_1a_extract_counts_not_percentages.md",
-      "m4_2_indicator_completeness.md"
+      "m4_2_indicator_completeness.md",
+      "m6_19_coverage_configuration_parameters.md",
+      "m9f_4b_introducing_prompt_library.md"
     ],
     "split": [],
     "flag": []
   },
   "fr": {
     "compact": [
+      "m6_19_coverage_configuration_parameters.md",
+      "m7b_1b_data_visualization_communication_continued.md",
       "m9b_2f_explore_modules.md",
+      "m9f_4b_introducing_prompt_library.md",
       "mp_10_what_sets_it_apart.md"
     ],
     "split": [],
@@ -21,7 +26,9 @@
   "pt": {
     "compact": [
       "m4_2_indicator_completeness.md",
+      "m6_19_coverage_configuration_parameters.md",
       "m9e_2b_creating_disruption_report_ai.md",
+      "m9f_4b_introducing_prompt_library.md",
       "mp_10_what_sets_it_apart.md",
       "mp_6_coverage.md"
     ],

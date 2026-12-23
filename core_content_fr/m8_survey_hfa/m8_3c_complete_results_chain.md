@@ -8,7 +8,7 @@ paginate: true
 
 ## La chaîne de résultats avec les enquêtes FOSA
 
-| | INTRANT | PRODUIT | RÉSULTAT | IMPACT |
+| | Intrant | Produit | Résultat | Impact |
 |---|-------|--------|----------|--------|
 | **Indicateur** | **Capacité opérationnelle SONU** | **Nombre d'accouchements en établissement** | **Couverture des accouchements institutionnels** | **Mortalité maternelle institutionnelle** |
 | **Ce qui est mesuré** | Médicaments, personnel qualifié, équipement | Utilisation des services | Estimation de couverture | Triangulation multi-sources |

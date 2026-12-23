@@ -8,7 +8,7 @@ paginate: true
 
 ## A cadeia de resultados completa com o HFA
 
-| | INSUMOS | PRODUTO | RESULTADO | IMPACTO |
+| | Insumos | Produto | Resultado | Impacto |
 |---|-------|--------|---------|--------|
 | **Indicador** | **Capacidade operacional em CONEm** | **Número de partos institucionais** | **Cobertura dos partos institucionais** | **Mortalidade materna institucional** |
 | **O que mede** | Medicamentos, pessoal qualificado, equipamento | Utilização dos serviços | Estimativa da cobertura | Triangulação de várias fontes |
