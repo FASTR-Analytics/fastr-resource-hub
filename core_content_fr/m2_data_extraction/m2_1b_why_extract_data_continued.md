@@ -10,9 +10,9 @@ paginate: true
 
 ![h:200 Data format wide](../../resources/screenshots/data_format_wide.png)
 
-- Les données doivent être téléchargées pour chaque **indicateur d'intérêt**, au **niveau de la formation sanitaire**, et **mensuellement** pour la **période d'intérêt**
-- Les données doivent être sauvegardées en format long, ce qui signifie que chaque ligne représente une observation ou une mesure unique (voir l'exemple)
-- Les données doivent être enregistrées au format .csv et peuvent être enregistrées dans un seul fichier .csv ou dans plusieurs fichiers .csv qui seront combinés lors du téléchargement vers la plateforme d'analyse
+- Téléchargez les données de chaque **indicateur d'intérêt**, au **niveau de la formation sanitaire**, **par mois**, sur la **période d'intérêt**
+- Enregistrez-les en format long : chaque ligne est une seule observation ou mesure (voir l'exemple)
+- Enregistrez-les en .csv, en un seul fichier ou en plusieurs, combinés au chargement sur la plateforme d'analyse
 
 <!--
 PRESENTER NOTES:

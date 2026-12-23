@@ -6,16 +6,16 @@ paginate: true
 
 ## O assistente de IA
 
-A plataforma FASTR inclui um assistente de IA que fornece suporte sob demanda para interpretação de dados e geração de relatórios.
+A plataforma FASTR inclui um assistente de IA, disponível a qualquer momento, para interpretar dados e redigir relatórios.
 
-**Contexto:** Muitos sistemas de saúde têm mais dados do que capacidade para os analisar
+**Contexto:** muitas vezes, mais dados do que capacidade de análise
 
-- A equipa de M&A tem muitas vezes tempo limitado para uma análise aprofundada
+- A equipa de M&A tem pouco tempo para análises aprofundadas
 - As competências analíticas variam entre equipas e regiões
-- Transformar os dados em informações narrativas requer conhecimentos técnicos e contextuais
+- Contar a história dos dados exige saber técnico e do contexto
 
-**O que faz:** O assistente de IA ajuda a colmatar esta lacuna ao
+**O que faz:** o assistente de IA ajuda a colmatar esta lacuna ao
 
 - Explicar tendências e padrões numa linguagem simples
 - Gerar rascunhos de relatórios e mensagens-chave
-- Respondendo a perguntas sobre os dados ou a metodologia
+- Responder a perguntas sobre os dados ou a metodologia

@@ -1176,40 +1176,49 @@ section.spacious p {
    ======================================== */
 section.activity-pointer,
 section[data-class~="activity-pointer"] {
-  background-color: #ffffff;
+  /* A hands-on moment: the whole slide turns deep green so it reads as a
+     change of mode, not another teaching slide. Type only, on the grid. */
+  background: var(--fastr-deep-green);
+  color: #ffffff;
 }
+section.activity-pointer::after,
+section[data-class~="activity-pointer"]::after { color: rgba(255, 255, 255, 0.7); }
 
 .activity-pointer {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: var(--grid-cg);
+  align-content: start;
   text-align: left;
-  height: 100%;
-  gap: 0.6em;
 }
+/* Two columns when the slide has a practice list: learn left, practice right. */
+.activity-pointer:has(ul) { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; }
 
-.activity-pointer img {
-  height: 90px;
-  width: auto;
-  margin-bottom: 0.4em;
-}
+.activity-pointer img { display: none; }
 
 .activity-pointer h2 {
-  color: var(--fastr-deep-green);
-  font-size: 38px;
-  margin: 0 0 0.3em 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  color: #ffffff;
+  font-size: 56px;
+  line-height: 1.12;
+  max-width: 100%;
+  margin: 0 0 1em 0;
   border-bottom: none;
 }
 
-.activity-pointer p {
-  font-size: 22px;
-  color: var(--text-dark);
-  margin: 0.2em 0;
+.activity-pointer p,
+.activity-pointer li {
+  font-size: 28px;
+  line-height: 1.4;
+  color: #ffffff;
+  margin: 0 0 0.6em 0;
 }
+.activity-pointer strong { color: var(--fastr-tint-2, #CAE6E9); font-weight: 600; }
+.activity-pointer em { color: rgba(255, 255, 255, 0.75); }
 
-.activity-pointer p:last-child {
-  color: var(--text-medium);
-  font-size: 16px;
-  margin-top: 1em;
-}
+.activity-pointer:has(ul) h2 + p { grid-column: 1; grid-row: 2 / span 2; padding-right: 1em; }
+.activity-pointer:has(ul) h2 + p + p { grid-column: 2; grid-row: 2; margin-bottom: 0.3em; }
+.activity-pointer:has(ul) ul { grid-column: 2; grid-row: 3; margin: 0; padding-left: 1.1em; }
+.activity-pointer li::marker { color: var(--fastr-tint-2, #CAE6E9); }
+.activity-pointer li { margin-bottom: 0.25em; }

@@ -4,22 +4,21 @@ theme: fastr
 paginate: true
 ---
 
-<!-- _class: output -->
 ## Variation trimestrielle
 
-<div class="output-layout">
-<div class="output-viz">
+<div class="columns-text-left">
+<div>
 
-![Variation trimestrielle h:300](../../resources/default_outputs/Module3_QoQ_change.png)
+![Variation trimestrielle](../../resources/default_outputs/Module3_QoQ_change.png)
 
 </div>
-<div class="output-text">
+<div>
 
-**Ce que vous voyez :** Diagramme à barres des totaux trimestriels. Chaque barre porte la variation en pourcentage par rapport au trimestre précédent ; les variations au-delà de ±10 % sont colorées en vert (hausse) ou en rouge (baisse).
+**Ce que vous voyez :** Totaux trimestriels. Chaque barre porte la variation en % par rapport au trimestre précédent ; au-delà de ±10 %, elle est verte (hausse) ou rouge (baisse).
 
-**Formule :** Variation trimestrielle % = (trimestre en cours – trimestre précédent) / trimestre précédent × 100
+**Formule :** Variation TT % = (trimestre actuel – trimestre précédent) / trimestre précédent × 100
 
-**Interprétation :** Les variations signalées nécessitent un suivi — s'agit-il d'un changement réel du programme, d'un problème de données ou d'un événement attendu ?
+**Interprétation :** Vérifiez chaque variation signalée : vrai changement de programme, problème de données ou événement attendu ?
 
 </div>
 </div>

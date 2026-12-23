@@ -8,7 +8,7 @@ paginate: true
 
 FASTR combines four rigorous, rapid, low-cost methods for monitoring primary health care, backed by capacity strengthening and data-use support.
 
-![Four FASTR technical approaches w:800](../../resources/diagrams/Technical-Rapid-cycle-analytics--V3.svg)
+![Four FASTR technical approaches](../../resources/diagrams/Technical-Rapid-cycle-analytics--V3.svg)
 
 <!--
 PRESENTER NOTES:

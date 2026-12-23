@@ -194,19 +194,19 @@ The primary metric is **year-over-year percent change**, which quantifies shifts
 <!-- SLIDE:m6_1c -->
 ## Service utilization output
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Number of services reported h:300](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
+![Number of services reported](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**What you see:** Line chart showing absolute service volumes over time by indicator.
+**What you see:** Line chart of service volumes over time, by indicator.
 
-**What it shows:** Count of services delivered each month/quarter.
+**What it shows:** Count of services delivered each month or quarter.
 
-**Interpretation:** Look for overall trends (increasing/decreasing) and sudden drops or spikes that may need investigation.
+**Interpretation:** Look for overall trends, and for sudden drops or spikes that need follow-up.
 
 </div>
 </div>
@@ -215,19 +215,19 @@ The primary metric is **year-over-year percent change**, which quantifies shifts
 <!-- SLIDE:m6_1d -->
 ## Quarter-on-quarter change
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Quarter-on-quarter change h:300](../resources/default_outputs/Module3_QoQ_change.png)
+![Quarter-on-quarter change](../resources/default_outputs/Module3_QoQ_change.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**What you see:** Bar chart of quarterly totals. Each bar is labeled with the percent change from the previous quarter; changes beyond ±10% are colored green (rise) or red (fall).
+**What you see:** Quarterly totals. Each bar shows the percent change from the previous quarter; changes beyond ±10% are green (rise) or red (fall).
 
-**Formula:** QoQ change % = (current quarter – previous quarter) / previous quarter × 100
+**Formula:** QoQ change % = (this quarter – last quarter) / last quarter × 100
 
-**Interpretation:** Flagged changes require follow-up — is this a real program change, data issue, or expected event?
+**Interpretation:** Follow up flagged changes: real program change, data issue, or expected event?
 
 </div>
 </div>
@@ -300,16 +300,26 @@ FASTR computes service utilization from HMIS data, broken down by indicator, geo
 <!-- SLIDE:m6_s2 -->
 ## Service utilization: detecting changes
 
-Service volumes naturally go up and down — more malaria cases in the rainy season, for example. How do you tell a **normal variation** from a **real disruption**?
+Service volumes naturally go up and down: more malaria cases in the rainy season, for example. How do you tell a **normal variation** from a **real disruption**?
+
+<div class="columns">
+<div>
 
 **FASTR learns the normal rhythm** of each indicator in each area:
+
 - Long-term trend (are services growing or shrinking?)
 - Seasonality (which months are usually higher?)
+
+</div>
+<div>
 
 Then it compares **observed volumes** to **expected volumes**:
 
 - **Below** expected → potential disruption (stockout? strike? conflict?)
 - **Above** expected → unusual increase (vaccination campaign? new program?)
+
+</div>
+</div>
 
 The module measures **how many services were lost or gained** and over what period.
 <!-- /SLIDE -->
@@ -318,43 +328,42 @@ The module measures **how many services were lost or gained** and over what peri
 <!-- SLIDE:m6_s1 -->
 ## Service utilization analysis
 
-Service utilization analysis tracks how many health services are being delivered over time, identifying trends, anomalies, and comparisons across areas.
+Service utilization analysis tracks how many health services are delivered over time, to spot trends and anomalies and compare areas.
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Number of services reported h:300](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
+![Number of services reported](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**What you see:** Line chart showing absolute service volumes over time by indicator.
+**What you see:** Line chart of service volumes over time, by indicator.
 
-**What it shows:** Count of services delivered each month/quarter.
+**What it shows:** Count of services delivered each month or quarter.
 
-**Interpretation:** Look for overall trends (increasing/decreasing) and sudden drops or spikes that may need investigation.
+**Interpretation:** Look for overall trends, and for sudden drops or spikes that need follow-up.
 
 </div>
 </div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s1b -->
-<!-- _class: output -->
 ## Year-over-year change output
 
-<div class="output-layout">
-<div class="output-viz">
+<div class="columns-text-left">
+<div>
 
-![Change in service volume h:300](../resources/default_outputs/Module3_1_Change_in_service_volume.png)
+![Change in service volume](../resources/default_outputs/Module3_1_Change_in_service_volume.png)
 
 </div>
-<div class="output-text">
+<div>
 
-**What you see:** Bar chart of calendar-year totals. Each bar is labeled with the percent change from the previous year; changes beyond ±10% are colored green (rise) or red (fall). An incomplete latest year shows as a large drop.
+**What you see:** Calendar-year totals. Each bar shows the percent change from the previous year; changes beyond ±10% are green (rise) or red (fall). An incomplete latest year shows as a large drop.
 
-**Formula:** YoY change % = (this year - last year) / last year × 100
+**Formula:** YoY change % = (this year – last year) / last year × 100
 
-**Interpretation:** Flagged changes require follow-up - is this a real program change, data issue, or expected event?
+**Interpretation:** Follow up flagged changes: real program change, data issue, or expected event?
 
 </div>
 </div>
@@ -386,19 +395,19 @@ A 15% rise in postnatal care is good news; the same rise in maternal deaths is n
 <!-- SLIDE:m6_s1a -->
 ## Quarter-on-quarter change
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Quarter-on-quarter change h:300](../resources/default_outputs/Module3_QoQ_change.png)
+![Quarter-on-quarter change](../resources/default_outputs/Module3_QoQ_change.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**What you see:** Bar chart of quarterly totals. Each bar is labeled with the percent change from the previous quarter; changes beyond ±10% are colored green (rise) or red (fall).
+**What you see:** Quarterly totals. Each bar shows the percent change from the previous quarter; changes beyond ±10% are green (rise) or red (fall).
 
-**Formula:** QoQ change % = (current quarter – previous quarter) / previous quarter × 100
+**Formula:** QoQ change % = (this quarter – last quarter) / last quarter × 100
 
-**Interpretation:** Flagged changes require follow-up — is this a real program change, data issue, or expected event?
+**Interpretation:** Follow up flagged changes: real program change, data issue, or expected event?
 
 </div>
 </div>

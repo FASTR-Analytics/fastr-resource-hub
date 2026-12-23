@@ -6,11 +6,11 @@ paginate: true
 
 ## FASTR analytics platform
 
-The **FASTR analytics platform** is a web-based tool designed to support data quality assessment, adjustment, and analysis for routine health data.
+The **FASTR analytics platform** is a web-based tool to assess the quality of routine health data, adjust it, and analyze it.
 
-It allows users to upload and analyze data from various sources, including DHIS2, with built-in statistical methods to generate an adjusted dataset and run priority analyses on selected indicators.
+It imports data from various sources, including DHIS2, and its built-in statistical methods produce an adjusted dataset and priority analyses on selected indicators.
 
-The platform provides a user-friendly interface for running analyses and offers flexible options for visualizing and exporting results.
+Its user-friendly interface offers flexible options for visualizing and exporting results.
 
 <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
 

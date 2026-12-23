@@ -6,15 +6,25 @@ paginate: true
 
 ## Utilisation des services : détecter les changements
 
-Les volumes de services montent et descendent naturellement — plus de cas de paludisme en saison des pluies, par exemple. Comment distinguer une **variation normale** d'une **vraie perturbation** ?
+Les volumes varient naturellement (plus de paludisme en saison des pluies, par exemple). Comment distinguer une **variation normale** d'une **vraie perturbation** ?
+
+<div class="columns">
+<div>
 
 **FASTR apprend le rythme normal** de chaque indicateur dans chaque zone :
-- Tendance à long terme (les services augmentent-ils ou diminuent-ils ?)
-- Saisonnalité (quels mois sont habituellement plus élevés ?)
+
+- Tendance à long terme (hausse ou baisse des services ?)
+- Saisonnalité (quels mois sont d'habitude plus élevés ?)
+
+</div>
+<div>
 
 Puis il compare les **volumes observés** aux **volumes attendus** :
 
-- **En dessous** de l'attendu → perturbation potentielle (rupture de stock ? grève ? conflit ?)
-- **Au-dessus** de l'attendu → hausse inhabituelle (campagne de vaccination ? nouveau programme ?)
+- **En dessous** → perturbation possible (rupture de stock ? grève ? conflit ?)
+- **Au-dessus** → hausse inhabituelle (campagne de vaccination ? nouveau programme ?)
 
-Le module mesure **combien de services ont été perdus ou gagnés** et sur quelle durée.
+</div>
+</div>
+
+Le module mesure **les services perdus ou gagnés**, et sur quelle durée.

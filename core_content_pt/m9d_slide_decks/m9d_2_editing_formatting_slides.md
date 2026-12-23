@@ -15,13 +15,13 @@ paginate: true
 ## Atividade: Editar e finalizar os seus diapositivos
 
 **O que vai aprender**
-Os diapositivos gerados por IA precisam normalmente de ser limpos. O texto e os gráficos precisam frequentemente de ser redimensionados e reposicionados antes de o diapositivo estar pronto para ser apresentado.
+Os diapositivos gerados por IA precisam normalmente de limpeza: texto e gráficos a redimensionar e reposicionar antes de apresentar.
 
 **O que vai praticar**
-- Rever um diapositivo em relação aos dados
+- Rever um diapositivo face aos dados
 - Redimensionar caixas de texto apertadas
 - Redimensionar e reposicionar o gráfico
-- Ajustar o espaçamento até o diapositivo ficar bem legível
+- Ajustar o espaçamento até ficar legível
 
 </div>
 

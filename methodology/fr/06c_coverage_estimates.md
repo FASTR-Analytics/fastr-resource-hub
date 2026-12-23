@@ -660,14 +660,14 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_11 -->
 ## Dérivation des dénominateurs à partir des points d'entrée
 
-Chaque indicateur SNIS (CPN1, accouchements, BCG, Penta1) sert de **point d'entrée** pour calculer les dénominateurs. À partir de n'importe quel point d'entrée, la cascade dérive les autres populations dans les deux sens :
+Chaque indicateur SNIS (CPN1, accouchements, BCG, Penta1) sert de **point d'entrée** pour calculer les dénominateurs. De là, la cascade dérive les autres populations dans les deux sens :
 
-- **En aval :** Appliquer les taux de mortalité/attrition pour descendre dans la cascade
-  - *Exemple :* Éligible au DTC → Éligible à la rougeole1 → Éligible à la rougeole2
-- **En amont :** Inverser les taux de mortalité (rajouter les décès) pour remonter dans la cascade
-  - *Exemple :* Penta1 → Naissances vivantes → Naissances → Grossesses
+- **En aval :** appliquer les taux de mortalité/attrition
+  - *Exemple :* éligible au DTC → éligible à la rougeole1 → éligible à la rougeole2
+- **En amont :** inverser les taux de mortalité (rajouter les décès)
+  - *Exemple :* Penta1 → naissances vivantes → naissances → grossesses
 
-Cela nous donne **plusieurs estimations de dénominateurs indépendantes** pour chaque population cible. La plateforme garde ensuite une seule chaîne en comparant les chaînes CPN1, accouchements et Penta1 à UN WPP.
+On obtient **plusieurs estimations indépendantes du dénominateur** pour chaque population cible. La plateforme en garde une : la chaîne CPN1, accouchements ou Penta1 la plus proche de UN WPP.
 
 <!--
 PRESENTER NOTES:
@@ -710,19 +710,19 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m6_14 -->
 ## Sortie de couverture : tendances nationales
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Couverture nationale h:320](../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
+![Couverture nationale](../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**Ce que vous voyez :** Graphique linéaire de la couverture dans le temps. Noir = enquête, Gris = dérivé SNIS, Rouge = projeté.
+**Ce que vous voyez :** Couverture dans le temps. Noir = enquête, gris = dérivé du SNIS, rouge = projeté.
 
-**Formule :** Couverture % = (services / population cible) × 100
+**Formule :** Couverture % = services / population cible × 100
 
-**Interprétation :** Comparez les valeurs SNIS et enquête — les écarts importants suggèrent des problèmes de dénominateur. Les valeurs projetées étendent les enquêtes en utilisant les tendances SNIS.
+**Interprétation :** De grands écarts entre SNIS et enquête signalent un problème de dénominateur. Les valeurs projetées prolongent les enquêtes avec les tendances du SNIS.
 
 </div>
 </div>
@@ -799,29 +799,20 @@ Le numérateur est facile — c'est ce que les formations sanitaires rapportent 
 
 Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour chaque service.
 
-<div style="font-size: 0.85em;">
-
 | Service | Population cible (dénominateur) |
 |---|---|
 | **CPN1, CPN4** | Femmes enceintes sur la période |
-| **Accouchement assisté** | Naissances vivantes |
-| **Soins postnatals — mère** | Naissances vivantes |
-| **BCG (à la naissance)** | Naissances vivantes |
+| **Accouchement assisté, BCG (à la naissance), soins postnatals (mère), PNC1 (nouveau-né)** | Naissances vivantes |
 | **PENTA1, PENTA3** | Nourrissons survivants dans la cohorte d'âge éligible |
 | **Rougeole 1 (9 mois)** | Nourrissons survivants âgés de 9 à 12 mois |
-| **PNC1 — nouveau-né** | Naissances vivantes |
-
-</div>
 
 ---
 
 ## Comment FASTR déduit le dénominateur
 
-**Exemple.** Une enquête dit que 80% des femmes enceintes reçoivent la CPN1. Le SNIS rapporte 10 000 visites CPN1. Il y a donc environ **10 000 ÷ 0,80 = 12 500 grossesses** sur la période.
+**Exemple.** Une enquête dit que 80% des femmes enceintes reçoivent la CPN1, et le SNIS rapporte 10 000 visites CPN1 : il y a donc environ **10 000 ÷ 0,80 = 12 500 grossesses** sur la période. La cascade démographique donne ensuite les accouchements, naissances vivantes et nourrissons survivants, avec les taux du pays (pertes de grossesse, mort-nés, jumeaux, mortalité infantile).
 
-La cascade démographique donne ensuite les accouchements, naissances vivantes et nourrissons survivants, avec les taux du pays (pertes de grossesse, mort-nés, jumeaux, mortalité infantile).
-
-![La chaîne de calcul des dénominateurs h:320](../resources/diagrams_fr/denominator_cascade_example.svg)
+![La chaîne de calcul des dénominateurs](../resources/diagrams_fr/denominator_cascade_example.svg)
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :
@@ -832,11 +823,20 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m6_s3c -->
 ## Exemple de couverture : CPN4+
 
-**Numérateur** = femmes enceintes ayant fait au moins quatre visites prénatales, pris directement dans DHIS2. **Dénominateur** = nombre total de grossesses dans la population sur la même période.
+<div class="columns">
+<div>
 
-Le numérateur est facile : les formations sanitaires le rapportent chaque mois. Le dénominateur est la partie difficile : DHIS2 ne compte pas les grossesses, et sans dénominateur défendable le pourcentage de couverture n'a pas de sens.
+**Numérateur** = femmes enceintes ayant fait au moins quatre visites prénatales, rapporté chaque mois dans DHIS2. **Dénominateur** = toutes les grossesses de la population sur la même période.
 
-![Formule de couverture pour CPN4+ h:280](../resources/diagrams_fr/coverage_example_anc4.svg)
+Le dénominateur est la partie difficile : DHIS2 ne compte pas les grossesses, et sans dénominateur fiable la couverture n'a pas de sens.
+
+</div>
+<div>
+
+![Formule de couverture pour CPN4+](../resources/diagrams_fr/coverage_example_anc4.svg)
+
+</div>
+</div>
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :
@@ -869,13 +869,13 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m6_s3ga -->
 ## Utiliser les relations démographiques pour estimer les dénominateurs
 
-Une fois qu'on a un point d'entrée — par exemple, le nombre de grossesses dérivé de CPN1 — on peut enchaîner des ratios démographiques pour calculer la population cible de chaque autre service. Chaque flèche de la cascade est un taux fixé dans le module, avec une valeur par défaut que l'on peut remplacer par des chiffres nationaux (EDS, UN IGME, statistiques d'état civil) :
+À partir d'un point d'entrée (ex. : grossesses issues de la CPN1), on enchaîne des ratios démographiques pour obtenir la population cible de chaque autre service. Chaque flèche de la cascade est un taux du module ; sa valeur par défaut peut être remplacée par des chiffres nationaux (EDS, UN IGME, état civil) :
 
-- Grossesses → naissances vivantes utilise les taux de perte de grossesse, de jumeaux et de mortinatalité
-- Naissances vivantes → nourrissons éligibles au DTC utilise la mortalité néonatale
-- Nourrissons éligibles au DTC → enfants éligibles à la rougeole utilise la mortalité post-néonatale
+- Grossesses → naissances vivantes : perte de grossesse, jumeaux, mortinatalité
+- Naissances vivantes → nourrissons éligibles au DTC : mortalité néonatale
+- Éligibles au DTC → éligibles à la rougeole : mortalité post-néonatale
 
-Combinez la chaîne et FASTR peut déduire le dénominateur de n'importe quel service à partir d'une seule entrée.
+Ainsi, FASTR déduit le dénominateur de tout service d'une seule entrée.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3h -->
@@ -910,22 +910,21 @@ Chaque point d'entrée produit une cascade complète. FASTR compare ensuite les 
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s4 -->
-<!-- _class: output -->
 ## Résultats de couverture : Tendances nationales
 
-<div class="output-layout">
-<div class="output-viz">
+<div class="columns-text-left">
+<div>
 
-![Couverture nationale h:320](../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
+![Couverture nationale](../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
 
 </div>
-<div class="output-text">
+<div>
 
-**Ce que vous voyez :** Graphique linéaire montrant la couverture au fil du temps. Noir = enquête, Gris = dérivé du SNIS, Rouge = projeté.
+**Ce que vous voyez :** Couverture dans le temps. Noir = enquête, gris = dérivé du SNIS, rouge = projeté.
 
-**Formule :** Couverture % = (services / population cible) × 100
+**Formule :** Couverture % = services / population cible × 100
 
-**Interprétation :** Comparer les valeurs SNIS et d'enquête - des écarts importants suggèrent des problèmes de dénominateur. Les valeurs projetées étendent les enquêtes en utilisant les tendances SNIS.
+**Interprétation :** De grands écarts entre SNIS et enquête signalent un problème de dénominateur. Les valeurs projetées prolongent les enquêtes avec les tendances du SNIS.
 
 </div>
 </div>
@@ -979,11 +978,17 @@ DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que v
 
 > "FASTR ne vous donnera pas toutes les réponses, mais il peut vous dire **où chercher**."
 
+<div class="columns">
+<div>
+
 **Ce que FASTR peut faire :**
 
 - Analyser l'utilisation des services et la couverture par zone infranationale et dans le temps
 - Évaluer la préparation des services des CSP et recueillir vite l'avis des responsables de formations sanitaires
 - Repérer les "signaux d'alerte" à suivre rapidement
+
+</div>
+<div>
 
 **Ces données vous permettent de :**
 
@@ -991,6 +996,9 @@ DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que v
 - **Corriger le cap** quand les programmes n'atteignent pas les résultats prévus
 - **Identifier les déviants positifs** pour en tirer des leçons
 - **Comprendre les causes profondes** en croisant avec d'autres sources de données
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_20 -->
@@ -1008,11 +1016,17 @@ DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que v
 
 > "FASTR ne vous donnera pas toutes les réponses, mais il peut vous dire **où chercher**."
 
+<div class="columns">
+<div>
+
 **Ce que FASTR peut faire :**
 
 - Analyser l'utilisation des services et la couverture par zone infranationale et dans le temps
 - Évaluer la préparation des services des CSP et recueillir vite l'avis des responsables de formations sanitaires
 - Repérer les "signaux d'alerte" à suivre rapidement
+
+</div>
+<div>
 
 **Ces données vous permettent de :**
 
@@ -1020,4 +1034,7 @@ DHIS2 contient les données ; chaque trimestre, FASTR en tire les analyses que v
 - **Corriger le cap** quand les programmes n'atteignent pas les résultats prévus
 - **Identifier les déviants positifs** pour en tirer des leçons
 - **Comprendre les causes profondes** en croisant avec d'autres sources de données
+
+</div>
+</div>
 <!-- /SLIDE -->

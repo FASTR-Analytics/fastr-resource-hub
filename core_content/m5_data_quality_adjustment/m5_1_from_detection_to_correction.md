@@ -6,15 +6,24 @@ paginate: true
 
 ## From detection to correction
 
-The Data quality assessment module flagged the data-quality problems — extreme values, missing reports, internal inconsistencies. The Data quality adjustments module picks up from there.
+<div class="columns">
+<div>
 
-Rather than discarding the flagged values, FASTR replaces them with reasonable estimates from each facility's own historical patterns — like replacing an illegible meter reading with the average of the neighboring months — so the service-utilization and coverage analyses downstream work from cleaner data.
+The Data quality assessment module flagged the problems: extreme values, missing reports, internal inconsistencies. The Data quality adjustments module picks up from there.
 
-To support transparency, FASTR produces **four parallel datasets**:
+Rather than discard flagged values, FASTR replaces them with estimates from each facility's own history, like replacing an illegible meter reading with the average of the neighboring months. Service utilization and coverage analyses then work from cleaner data.
 
-- **Unadjusted** — original reported values
-- **Outliers adjusted** — extreme values replaced
-- **Completeness adjusted** — missing values imputed
-- **Both adjusted** — all corrections applied
+</div>
+<div>
+
+For transparency, FASTR produces **four parallel datasets**:
+
+- **Unadjusted:** original reported values
+- **Outliers adjusted:** extreme values replaced
+- **Completeness adjusted:** missing values imputed
+- **Both adjusted:** all corrections applied
 
 The next slides walk through each adjustment and its output.
+
+</div>
+</div>

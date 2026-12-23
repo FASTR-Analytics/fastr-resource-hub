@@ -6,19 +6,19 @@ paginate: true
 
 ## Variação trimestral
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Mudança de um trimestre para outro h:300](../../resources/default_outputs/Module3_QoQ_change.png)
+![Mudança de um trimestre para outro](../../resources/default_outputs/Module3_QoQ_change.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**O que você vê:** Gráfico de barras dos totais trimestrais. Cada barra indica a variação percentual em relação ao trimestre anterior; as variações superiores a ±10% são coloridas a verde (aumento) ou a vermelho (queda).
+**O que você vê:** Totais trimestrais. Cada barra indica a variação % em relação ao trimestre anterior; acima de ±10%, fica verde (aumento) ou vermelha (queda).
 
-**Fórmula:** Variação QoQ % = (trimestre atual - trimestre anterior) / trimestre anterior × 100
+**Fórmula:** Variação QoQ % = (trimestre atual – trimestre anterior) / trimestre anterior × 100
 
-**Interpretação:** As alterações assinaladas requerem acompanhamento - trata-se de uma alteração real do programa, de um problema de dados ou de um evento esperado?
+**Interpretação:** Acompanhe as alterações assinaladas: alteração real do programa, problema de dados ou evento esperado?
 
 </div>
 </div>

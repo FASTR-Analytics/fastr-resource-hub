@@ -79,19 +79,19 @@ A IA é um acelerador, não um decisor. O utilizador mantém o controlo da avali
 <!-- SLIDE:mai_1 -->
 ## O assistente de IA
 
-A plataforma FASTR inclui um assistente de IA que fornece suporte sob demanda para interpretação de dados e geração de relatórios.
+A plataforma FASTR inclui um assistente de IA, disponível a qualquer momento, para interpretar dados e redigir relatórios.
 
-**Contexto:** Muitos sistemas de saúde têm mais dados do que capacidade para os analisar
+**Contexto:** muitas vezes, mais dados do que capacidade de análise
 
-- A equipa de M&A tem muitas vezes tempo limitado para uma análise aprofundada
+- A equipa de M&A tem pouco tempo para análises aprofundadas
 - As competências analíticas variam entre equipas e regiões
-- Transformar os dados em informações narrativas requer conhecimentos técnicos e contextuais
+- Contar a história dos dados exige saber técnico e do contexto
 
-**O que faz:** O assistente de IA ajuda a colmatar esta lacuna ao
+**O que faz:** o assistente de IA ajuda a colmatar esta lacuna ao
 
 - Explicar tendências e padrões numa linguagem simples
 - Gerar rascunhos de relatórios e mensagens-chave
-- Respondendo a perguntas sobre os dados ou a metodologia
+- Responder a perguntas sobre os dados ou a metodologia
 <!-- /SLIDE -->
 
 <!-- SLIDE:mai_3 -->
@@ -177,18 +177,18 @@ AI: *Cria um diapositivo que destaca as áreas prioritárias para a melhoria da 
 
 **Seja específico sobre:**
 
-- Qual o serviço - "CPN1" em vez de "serviços de cuidados pré-natais"
-- Qual o período de tempo - "últimos 12 meses" ou "2024"
-- Qual a localização - "Banadir" ou "todas as regiões"
+- O serviço: "CPN1" em vez de "serviços de cuidados pré-natais"
+- O período: "últimos 12 meses" ou "2024"
+- O local: "Banadir" ou "todas as regiões"
 
-**Pode pedir:** Gráficos, explicações, comparações, relatórios, quadros de dados
+**Pode pedir:** gráficos, explicações, comparações, relatórios, quadros de dados
 
-**As perguntas de seguimento são ótimas**
+**As perguntas de seguimento funcionam muito bem:**
 
-1. Começar de forma abrangente: "Mostre-me os resultados da qualidade dos dados por região"
-2. Reduzir: "E que tal apenas indicadores de CPN?"
+1. Começar em geral: "Mostre a qualidade dos dados por região"
+2. Restringir: "E só os indicadores de CPN?"
 3. Ir mais fundo: "Porque é que a região Norte é tão baixa?"
-4. Tomar medidas: "Criar um diapositivo sobre isto para a minha apresentação"
+4. Agir: "Crie um diapositivo sobre isto para a apresentação"
 <!-- /SLIDE -->
 
 <!-- SLIDE:mai_6a -->

@@ -4,20 +4,27 @@ theme: fastr
 paginate: true
 ---
 
-<!-- _class: compact -->
-
 ## Complétude de l'indicateur
+
+<div class="columns">
+<div>
 
 **Ce qui est mesuré :** La mesure dans laquelle les formations sanitaires rapportent les indicateurs de base choisis
 
 **Pourquoi c'est important :** Plus elle est élevée et stable, plus les données et les tendances sont fiables.
 
-**Distinction clé :** Complétude de l'indicateur ≠ Complétude du rapportage. Elle porte sur des éléments de données précis, pas seulement sur l'envoi du formulaire mensuel.
+**Distinction clé :** Complétude de l'indicateur ≠ complétude du rapportage. Elle porte sur des éléments de données précis, pas seulement sur l'envoi du formulaire.
 
-**Définition FASTR :** Le pourcentage de formations sanitaires déclarantes chaque mois parmi celles censées déclarer.
-- Une formation sanitaire est considérée comme "déclarante" si une valeur non manquante est enregistrée pour l'indicateur et le mois
-- Elle est censée déclarer si elle a déclaré un volume pour cet indicateur au moins une fois dans la période analysée
-- Six mois consécutifs ou plus sans déclaration au début ou à la fin de sa période : elle est classée **inactive**, pas incomplète (pas encore ouverte, ou fermée)
+</div>
+<div>
+
+**Définition FASTR :** Le pourcentage de formations déclarantes chaque mois parmi celles censées déclarer.
+- **Déclarante :** valeur non manquante pour l'indicateur et le mois
+- **Censée déclarer :** a déclaré un volume pour cet indicateur au moins une fois dans la période analysée
+- Six mois ou plus sans déclaration au début ou à la fin de sa période : **inactive**, pas incomplète (pas encore ouverte, ou fermée)
+
+</div>
+</div>
 
 <!--
 **Notes :**

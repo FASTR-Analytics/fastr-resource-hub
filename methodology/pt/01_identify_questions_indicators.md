@@ -165,57 +165,62 @@ Um caso de utilização de dados é um cenário específico em que os dados são
 
 Na Nigéria, o FASTR está a permitir a monitorização trimestral do desempenho da Iniciativa Nacional de Renovação do Setor da Saúde - e a informar os esforços de reforço dos sistemas ao longo do caminho.
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1;">
+<div class="columns">
+<div>
 
-![Nigéria FASTR exemplo 1 h:230](resources/screenshots/country_examples/nigeria_example_1.png)
+![Nigéria FASTR exemplo 1 h:165](resources/screenshots/country_examples/nigeria_example_1.png)
 
-</div>
-<div style="flex: 1;">
-
-![Nigéria FASTR exemplo 2 h:230](resources/screenshots/country_examples/nigeria_example_2.png)
+![Nigéria FASTR exemplo 2 h:165](resources/screenshots/country_examples/nigeria_example_2.png)
 
 </div>
-</div>
+<div>
 
-<div style="font-size: 0.65em;">
-
- Não se trata de puxar por um indicador que não nos dará boas informações. Trata-se de utilizar este processo FASTR para tomar melhores decisões e reestruturar o sistema."
+> "Parte do processo FASTR deve abrir conversas sérias que levem a melhorias no sistema. Não se trata de puxar por um indicador que não nos dará boas informações. Trata-se de utilizar este processo FASTR para tomar melhores decisões e reestruturar o sistema."
 >
-- **Dr. Anthony Adoghe**, Diretor de M&A, Ministério Federal da Saúde e da Segurança Social
+> — **Dr. Anthony Adoghe**, Diretor de M&A, Ministério Federal da Saúde e da Segurança Social
 
+</div>
 </div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a2 -->
 ## Guiné: acompanhamento do caso de investimento
 
-<p style="font-size: 0.85em;">A monitorização trimestral da utilização dos serviços SRMNIA-N ajudou a Guiné a acompanhar o seu caso de investimento e a detetar cedo os problemas, como esta forte queda da vacinação no início de 2024.</p>
+A monitorização trimestral da utilização dos serviços SRMNIA-N ajudou a Guiné a acompanhar o seu caso de investimento e a detetar cedo os problemas, como esta forte queda da vacinação no início de 2024.
 
-![Monitorização da vacinação na Guiné h:380](resources/screenshots/country_examples/guinea_immunization.jpeg)
+![Monitorização da vacinação na Guiné](resources/screenshots/country_examples/guinea_immunization.jpeg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a3 -->
 ## Etiópia: Monitorização dos resultados do programa do governo
 
-<p style="font-size: 0.85em;">A Etiópia utiliza a análise FASTR dos dados do HMIS para acompanhar os resultados prioritários de um programa do governo apoiado pelo Banco Mundial e pelo GFF.</p>
+A Etiópia utiliza a análise FASTR dos dados do HMIS para acompanhar os resultados prioritários de um programa do governo apoiado pelo Banco Mundial e pelo GFF.
 
-![Monitorização FASTR da Etiópia h:380](resources/screenshots/country_examples/ethiopia_example.png)
+![Monitorização FASTR da Etiópia](resources/screenshots/country_examples/ethiopia_example.png)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b -->
 ## Qual é o nosso caso comum de utilização de dados que será o foco deste workshop?
+
+<div class="columns">
+<div>
 
 Após grandes mudanças na disponibilidade de recursos de fontes externas, muitos países estão a sofrer reduções abruptas e dramáticas no financiamento
 
 - Resultando em lacunas críticas nos programas e sistemas
 - Levando a efeitos potencialmente graves na prestação de serviços e nos resultados de saúde para mulheres, crianças e adolescentes
 
+</div>
+<div>
+
 **Principais questões que se colocam**
 
 - Qual é a magnitude dos cortes e que efeito estão a ter na prestação de serviços?
 - Qual é a melhor forma de dar prioridade aos recursos restantes?
 - Que outras adaptações podem salvaguardar e reforçar a prestação de serviços essenciais às mulheres, crianças e adolescentes?
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1c -->
@@ -313,14 +318,14 @@ A imputação pode preencher dados incompletos, mas exige pressupostos sobre os 
 
 **Limitações dos indicadores de proporção**
 
-- As proporções limitam a capacidade de ajustar numeradores e denominadores separadamente para questões de qualidade de dados
-- Os numeradores e denominadores podem ser afectados por diferentes fontes de erro
-- Separar as contagens da estimativa do denominador permite um ajustamento mais transparente e flexível
+- As proporções impedem ajustar numerador e denominador separadamente para a qualidade dos dados
+- Numerador e denominador podem ter fontes de erro diferentes
+- Separar as contagens do cálculo do denominador torna o ajustamento mais transparente e flexível
 
 **A mortalidade como um acontecimento raro**
 
-- Os indicadores de mortalidade são tipicamente de baixa frequência e não se adequam bem ao ajustamento
-- Estes indicadores são geralmente melhor analisados utilizando dados anuais em vez de mensais ou trimestrais
+- Os óbitos são pouco frequentes e adequam-se mal ao ajustamento
+- É melhor analisá-los com dados anuais em vez de mensais ou trimestrais
 <!-- /SLIDE -->
 
 ---

@@ -875,24 +875,33 @@ Para o gráfico de comparação (resultado 4):
 <!-- SLIDE:m5_1 -->
 ## Da deteção à correção
 
-O módulo Avaliação da qualidade dos dados assinalou os problemas de qualidade dos dados - valores extremos, relatórios em falta, inconsistências internas. O módulo Ajustes da qualidade dos dados continua a partir daí.
+<div class="columns">
+<div>
 
-O FASTR substitui os valores assinalados por estimativas razoáveis a partir dos padrões históricos de cada unidade sanitária, para que as análises de utilização de serviços e de cobertura a jusante funcionem com dados mais limpos.
+O módulo Avaliação da qualidade dos dados assinalou os problemas: valores extremos, relatórios em falta, inconsistências internas. O módulo Ajustes da qualidade dos dados continua a partir daí.
+
+Em vez de descartar os valores assinalados, o FASTR substitui-os por estimativas a partir do histórico de cada unidade sanitária, como substituir uma leitura de contador ilegível pela média dos meses vizinhos. As análises de utilização de serviços e de cobertura partem assim de dados mais limpos.
+
+</div>
+<div>
 
 Para apoiar a transparência, o FASTR produz **quatro conjuntos de dados paralelos**:
 
-- **Não ajustados** - valores originais comunicados
-- **Outliers ajustados** - valores extremos substituídos
-- **Completude ajustada** - valores em falta imputados
-- **Ajustados** - todas as correções aplicadas
+- **Não ajustados:** valores originais comunicados
+- **Outliers ajustados:** valores extremos substituídos
+- **Completude ajustada:** valores em falta imputados
+- **Ajustados:** todas as correções aplicadas
 
-Os próximos slides apresentam cada ajuste e seu resultado.
+Os próximos slides apresentam cada ajuste e o seu resultado.
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_3 -->
 ## Por que ajustar para outliers?
 
-Um único valor extremo - digamos, um pico de 10× no relatório causado por um erro de entrada de dados - pode distorcer a tendência de serviço subjacente para toda uma unidade sanitária. O gráfico mostra os mesmos dados antes e depois do ajuste de outliers: o pico é removido, o padrão subjacente é preservado.
+Um único valor extremo, como um pico de 10× por erro de digitação, pode distorcer a tendência de toda a unidade sanitária. Antes e depois do ajuste: o pico desaparece, o padrão mantém-se.
 
 ![Outlier impact h:340](../resources/diagrams_pt/outlier_impact.svg)
 
@@ -1030,21 +1039,22 @@ NOTAS DO APRESENTADOR:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_s2 -->
+<!-- _class: output -->
 ## Saída do ajuste de outlier
 
-<div style="display: flex; gap: 1em; align-items: flex-start;">
-<div style="flex: 1.2;">
+<div class="output-layout">
+<div class="output-viz">
 
-![Outlier adjustment](../resources/default_outputs/Default_1._Percent_change_in_volume_due_to_outlier_adjustment.png)
+![Ajuste de outliers](../resources/default_outputs/Default_1._Percent_change_in_volume_due_to_outlier_adjustment.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div class="output-text">
 
-**O que você vê:** Mapa de calor mostrando o quanto o volume de serviço mudou após a substituição de outliers por médias móveis.
+**O que vê:** Mapa de calor que mostra quanto o volume de serviços mudou após substituir os outliers por médias móveis.
 
 **Fórmula:** % de alteração = |original - ajustado| / original × 100
 
-**Interpretação:** Os valores mostram a dimensão da alteração, nunca o seu sentido. A substituição de outliers normalmente reduz o volume, pois a maioria dos valores assinalados é elevada. Ajustes grandes justificam uma investigação sobre a sua origem.
+**Interpretação:** Os valores mostram a dimensão da alteração, nunca o seu sentido. Substituir outliers normalmente reduz o volume, pois a maioria dos valores assinalados é elevada. Ajustes grandes justificam investigar a sua origem.
 
 </div>
 </div>
@@ -1071,18 +1081,27 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m5_s0 -->
 ## Da deteção à correção
 
-O módulo Avaliação da qualidade dos dados assinalou os problemas de qualidade dos dados - valores extremos, relatórios em falta, inconsistências internas. O módulo Ajustes da qualidade dos dados continua a partir daí.
+<div class="columns">
+<div>
 
-O FASTR substitui os valores assinalados por estimativas razoáveis a partir dos padrões históricos de cada unidade sanitária, para que as análises de utilização de serviços e de cobertura a jusante funcionem com dados mais limpos.
+O módulo Avaliação da qualidade dos dados assinalou os problemas: valores extremos, relatórios em falta, inconsistências internas. O módulo Ajustes da qualidade dos dados continua a partir daí.
+
+Em vez de descartar os valores assinalados, o FASTR substitui-os por estimativas a partir do histórico de cada unidade sanitária, como substituir uma leitura de contador ilegível pela média dos meses vizinhos. As análises de utilização de serviços e de cobertura partem assim de dados mais limpos.
+
+</div>
+<div>
 
 Para apoiar a transparência, o FASTR produz **quatro conjuntos de dados paralelos**:
 
-- **Não ajustados** - valores originais comunicados
-- **Outliers ajustados** - valores extremos substituídos
-- **Completude ajustada** - valores em falta imputados
-- **Ajustados** - todas as correções aplicadas
+- **Não ajustados:** valores originais comunicados
+- **Outliers ajustados:** valores extremos substituídos
+- **Completude ajustada:** valores em falta imputados
+- **Ajustados:** todas as correções aplicadas
 
-Os próximos slides apresentam cada ajuste e seu resultado.
+Os próximos slides apresentam cada ajuste e o seu resultado.
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_s0a -->

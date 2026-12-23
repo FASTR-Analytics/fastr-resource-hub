@@ -16,7 +16,7 @@ paginate: true
 
 - Shocks and resilience *(every quarter)*
 - Medical supplies *(every quarter)*
-- Infrastructure *(key interruptions every quarter; full module once a year)*
+- Infrastructure *(partly every quarter)*
 - Facility characteristics
 - Service availability
 - Financing
@@ -46,6 +46,7 @@ paginate: true
 
 <!--
 PRESENTER NOTES:
+- Infrastructure: the key interruptions are asked every quarter; the full module runs once a year.
 - Questions are drawn from the WHO PHCMFI framework and harmonized with the HHFA, SARA, SPA, and SDI facility-assessment tools. The result is a modular instrument that countries adapt to their context.
 - Optional modules include emergency preparedness, immunization (with Gavi), ANC operational capacity, and delivery/EmONC operational capacity.
 - Modules can be added, dropped, or sequenced to fit local priorities.

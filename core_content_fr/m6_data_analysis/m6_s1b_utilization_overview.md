@@ -4,22 +4,21 @@ theme: fastr
 paginate: true
 ---
 
-<!-- _class: output -->
 ## Résultat de la variation d'une année sur l'autre
 
-<div class="output-layout">
-<div class="output-viz">
+<div class="columns-text-left">
+<div>
 
-![Changement du volume de service h:300](../../resources/default_outputs/Module3_1_Change_in_service_volume.png)
+![Changement du volume de service](../../resources/default_outputs/Module3_1_Change_in_service_volume.png)
 
 </div>
-<div class="output-text">
+<div>
 
-**Ce que vous voyez :** Diagramme à barres des totaux par année civile. Chaque barre porte la variation en pourcentage par rapport à l'année précédente ; les variations au-delà de ±10 % sont colorées en vert (hausse) ou en rouge (baisse). Une dernière année incomplète apparaît comme une forte baisse.
+**Ce que vous voyez :** Totaux par année civile. Chaque barre porte la variation en % par rapport à l'année précédente ; au-delà de ±10 %, elle est verte (hausse) ou rouge (baisse). Une dernière année incomplète apparaît comme une forte baisse.
 
-**Formule :** Changement annuel % = (cette année - année dernière) / année dernière × 100
+**Formule :** Changement annuel % = (cette année – année dernière) / année dernière × 100
 
-**Interprétation :** Les changements signalés nécessitent un suivi - s'agit-il d'un vrai changement de programme, d'un problème de données ou d'un événement attendu ?
+**Interprétation :** Vérifiez chaque variation signalée : vrai changement de programme, problème de données ou événement attendu ?
 
 </div>
 </div>

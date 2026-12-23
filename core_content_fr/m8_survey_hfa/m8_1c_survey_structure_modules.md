@@ -16,7 +16,7 @@ paginate: true
 
 - Chocs et résilience *(chaque trimestre)*
 - Intrants médicaux *(chaque trimestre)*
-- Infrastructures *(interruptions clés chaque trimestre ; complet une fois par an)*
+- Infrastructures *(en partie chaque trimestre)*
 - Caractéristiques de la formation sanitaire
 - Disponibilité des services
 - Financement
@@ -46,6 +46,7 @@ paginate: true
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :
+- Infrastructures : les interruptions clés sont posées chaque trimestre ; le module complet une fois par an.
 - Ce que l'outil apporte : aperçu actualisé des performances des soins de santé primaires ; capacité opérationnelle des formations sanitaires de soins primaires ; lacunes principales dans la prestation des services.
 - Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outils HHFA, SARA, SPA et SDI d'évaluation des formations sanitaires. Le résultat est un instrument modulaire que les pays adaptent à leur contexte.
 - Modules optionnels disponibles : préparation et réponse aux urgences, vaccination (avec Gavi), capacité opérationnelle CPN, capacité opérationnelle accouchements/SONU.

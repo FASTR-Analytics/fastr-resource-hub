@@ -254,9 +254,9 @@ NOTAS DO APRESENTADOR:
 
 ![h:200 Formato de dados largo](resources/screenshots/data_format_wide.png)
 
-- Os dados devem ser descarregados para cada **indicador de interesse**, ao nível das **instalações**, e **mensalmente** para o **período de interesse**
-- Os dados devem ser guardados em formato longo, o que significa que cada linha representa uma única observação ou medição (ver exemplo)
-- Os dados devem ser guardados em formato .csv e podem ser guardados num único ficheiro .csv ou em vários ficheiros .csv que serão combinados quando forem carregados para a plataforma de análise
+- Descarregar os dados de cada **indicador de interesse**, ao nível das **instalações**, **por mês**, para o **período de interesse**
+- Guardar em formato longo: cada linha é uma única observação ou medição (ver exemplo)
+- Guardar em .csv, num único ficheiro ou em vários, combinados no carregamento para a plataforma de análise
 
 <!--
 NOTAS DO APRESENTADOR:
@@ -271,14 +271,14 @@ NOTAS DO APRESENTADOR:
 
 **Análise inicial FASTR**
 
-- Descarregar cerca de cinco anos de dados históricos, o suficiente para avaliar bem as tendências ao longo do tempo
-- O período exato depende da disponibilidade dos dados, da estabilidade das definições dos indicadores e do sistema de dados de rotina do país
+- Descarregar cerca de cinco anos de dados históricos, o suficiente para avaliar bem as tendências
+- O período exato depende dos dados disponíveis, da estabilidade das definições dos indicadores e do sistema de dados de rotina do país
 
 **Atualização de rotina da análise FASTR**
 
-- Partir da base de dados existente e descarregar os meses recentes ainda não incluídos (normalmente três meses numa análise trimestral)
-- Incluir também os três meses anteriores, pois os dados recentes mudam muitas vezes com relatórios tardios ou ajustes da qualidade dos dados
-- Se houver razões para crer que os dados históricos mudaram muito, pode voltar a descarregar um período mais longo
+- Partir da base existente e juntar os meses recentes em falta (normalmente três numa análise trimestral)
+- Incluir também os três meses anteriores: os dados recentes mudam muitas vezes (relatórios tardios, ajustes de qualidade)
+- Se os dados históricos puderem ter mudado muito, voltar a descarregar um período mais longo
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_2 -->
@@ -307,9 +307,9 @@ O descarregador de dados está disponível em: https://github.com/worldbank/DHIS
 
 A **plataforma de análise FASTR** pode importar dados diretamente do DHIS2. É muitas vezes a abordagem mais simples, depois de escolhidos os indicadores.
 
-![h:185 Função de importação direta](resources/screenshots/platform/direct_import_1.png)
+![Função de importação direta](resources/screenshots/platform/direct_import_1.png)
 
-![h:185 Interface de importação direta](resources/screenshots/platform/direct_import_2.png)
+![Interface de importação direta](resources/screenshots/platform/direct_import_2.png)
 
 <!-- /SLIDE -->
 

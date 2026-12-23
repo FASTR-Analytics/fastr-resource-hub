@@ -313,14 +313,14 @@ Les résultats éclairent les décisions et orientent les actions concrètes pou
 <!-- SLIDE:m8_1 -->
 ## Pourquoi des enquêtes FOSA rapides ?
 
-Les données SNIS de routine mesurent le *volume* des services fournis, mais n'expliquent pas *pourquoi* un chiffre a bougé. Les **enquêtes FOSA** (formations sanitaires) — enquêtes téléphoniques à cycle rapide auprès d'un panel de formations sanitaires de soins primaires — comblent cet écart. Elles permettent aux pays de :
+Le SNIS mesure le *volume* des services, mais n'explique pas *pourquoi* un chiffre a bougé. Les **enquêtes FOSA** (formations sanitaires), menées par téléphone auprès d'un panel de structures de soins primaires, comblent cet écart. Elles permettent de :
 
-- **Évaluer en continu la capacité opérationnelle** des soins primaires et repérer les obstacles à des soins de qualité, avec des boucles de rétroaction vers les actions de renforcement à chaque niveau
-- **Suivre la mise en œuvre des réformes** au fil de l'eau, avec les éléments nécessaires pour corriger le tir ou étendre la mise en œuvre
-- **Saisir les effets des chocs** — épidémies, catastrophes naturelles, violences — et mesurer la résilience du système en quasi-temps réel
+- **Évaluer en continu la capacité opérationnelle** des soins primaires, repérer les obstacles à la qualité et orienter le renforcement à chaque niveau
+- **Suivre les réformes** au fil de l'eau, pour corriger le tir ou les étendre
+- **Saisir les effets des chocs** (épidémies, catastrophes, violences) et mesurer la résilience du système en quasi-temps réel
 - **Suivre la performance du système de santé** dans le temps
 
-> Les enquêtes téléphoniques complètent les données du SNIS par des informations sur la capacité opérationnelle et le contexte, que le rapportage de routine ne fournit pas.
+> Elles complètent le SNIS par la capacité opérationnelle et le contexte, absents du rapportage de routine.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1a -->
@@ -379,7 +379,7 @@ NOTES POUR LE PRÉSENTATEUR :
 
 - Chocs et résilience *(chaque trimestre)*
 - Intrants médicaux *(chaque trimestre)*
-- Infrastructures *(interruptions clés chaque trimestre ; complet une fois par an)*
+- Infrastructures *(en partie chaque trimestre)*
 - Caractéristiques de la formation sanitaire
 - Disponibilité des services
 - Financement
@@ -409,6 +409,7 @@ NOTES POUR LE PRÉSENTATEUR :
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :
+- Infrastructures : les interruptions clés sont posées chaque trimestre ; le module complet une fois par an.
 - Ce que l'outil apporte : aperçu actualisé des performances des soins de santé primaires ; capacité opérationnelle des formations sanitaires de soins primaires ; lacunes principales dans la prestation des services.
 - Les questions sont issues du cadre PHCMFI de l'OMS et harmonisées avec les outils HHFA, SARA, SPA et SDI d'évaluation des formations sanitaires. Le résultat est un instrument modulaire que les pays adaptent à leur contexte.
 - Modules optionnels disponibles : préparation et réponse aux urgences, vaccination (avec Gavi), capacité opérationnelle CPN, capacité opérationnelle accouchements/SONU.

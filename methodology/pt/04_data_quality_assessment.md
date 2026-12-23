@@ -1547,11 +1547,11 @@ Valores atípicos, completude e consistência dão uma pontuação global de AQD
 </div>
 <div class="output-text">
 
-**O que vê:** Mapa de calor que mostra a percentagem de unidades sanitárias-mês que passam **todos** os controlos de qualidade, por região e período.
+**O que vê:** Mapa de calor da percentagem de unidades sanitárias-mês que passam **todos** os controlos de qualidade, por região e período.
 
-**Pontuação:** Binária - cada combinação unidade sanitária-mês é adequada (passa em todas as verificações) ou não. A percentagem reflecte a parte que passa.
+**Pontuação:** Binária: cada unidade sanitária-mês é adequada (passa todos os controlos) ou não. A percentagem é a parte que passa.
 
-**Interpretação:** Uma medida rigorosa. Pontuações baixas indicam que muitas combinações unidade sanitária-mês falham pelo menos uma verificação. Utilize esta medida para identificar regiões e indicadores que necessitam de melhorar a qualidade dos dados.
+**Interpretação:** Uma medida rigorosa. Pontuações baixas indicam que muitas unidades sanitárias-mês falham pelo menos um controlo. Use-a para identificar regiões e indicadores a melhorar.
 
 </div>
 </div>
@@ -1665,11 +1665,17 @@ A avaliação sistemática suporta ajustes direcionados, melhorando a utilidade 
 <!-- SLIDE:m4_s3 -->
 ## Completude do indicador
 
+<div class="columns">
+<div>
+
 As unidades sanitárias que deveriam notificar um indicador fazem-no? Olha-se para os elementos de dados, não apenas para o envio do formulário mensal.
 
 **Definição:** Percentagem de unidades sanitárias que notificam em cada mês, entre as que deveriam notificar.
-- "Notifica": valor não em falta para o indicador nesse mês
-- "Deveria notificar": notificou algum volume desse indicador pelo menos uma vez no período analisado
+- **Notifica:** valor não em falta para o indicador nesse mês
+- **Deveria notificar:** notificou algum volume desse indicador pelo menos uma vez no período analisado
+
+</div>
+<div>
 
 Uma completude mais elevada e estável aumenta a fiabilidade dos dados.
 
@@ -1678,8 +1684,11 @@ Uma completude mais elevada e estável aumenta a fiabilidade dos dados.
 **Notas sobre a completude:**
 
 - Uma completude elevada não significa que o HMIS cubra todos os serviços: alguns são prestados fora das unidades sanitárias e algumas unidades não notificam.
-- Se o DHIS2 não guardar os zeros, a completude pode ser subestimada quando muitas unidades sanitárias têm volumes baixos.
+- Se o DHIS2 não guardar os zeros, a completude pode ser subestimada quando muitas unidades têm volumes baixos.
 
+</div>
+
+</div>
 </div>
 <!-- /SLIDE -->
 
@@ -1860,11 +1869,11 @@ NOTAS DO APRESENTADOR:
 </div>
 <div class="output-text">
 
-**O que vê:** Mapa de calor que mostra a percentagem de unidades sanitárias-mês que passam **todos** os controlos de qualidade, por região e período.
+**O que vê:** Mapa de calor da percentagem de unidades sanitárias-mês que passam **todos** os controlos de qualidade, por região e período.
 
-**Pontuação:** Binária - cada combinação unidade sanitária-mês é adequada (passa em todas as verificações) ou não. A percentagem reflecte a parte que passa.
+**Pontuação:** Binária: cada unidade sanitária-mês é adequada (passa todos os controlos) ou não. A percentagem é a parte que passa.
 
-**Interpretação:** Uma medida rigorosa. Pontuações baixas indicam que muitas combinações unidade sanitária-mês falham pelo menos uma verificação. Utilize esta medida para identificar regiões e indicadores que necessitam de melhorar a qualidade dos dados.
+**Interpretação:** Uma medida rigorosa. Pontuações baixas indicam que muitas unidades sanitárias-mês falham pelo menos um controlo. Use-a para identificar regiões e indicadores a melhorar.
 
 </div>
 </div>

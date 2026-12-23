@@ -257,24 +257,20 @@ Before drawing conclusions from FASTR outputs, ask:
 
 Four traps come up most often when reading FASTR outputs. Each can turn a useful chart into a misleading message.
 
-<div style="display: flex; gap: 2em;">
-<div style="flex: 1;">
+<div class="columns">
+<div>
 
 **Averages that hide differences**
 National averages can hide large regional differences. Always look at subnational patterns.
-
-<br/>
 
 **Completeness ≠ representativeness**
 High reporting completeness doesn't mean the data covers all services (private sector, informal care).
 
 </div>
-<div style="flex: 1;">
+<div>
 
 **Missing context**
 A pattern means little without its context. Consider seasonality, policy changes and external shocks.
-
-<br/>
 
 **Over-interpreting noise**
 Short-term ups and downs may be normal variation. Focus on sustained trends and large changes.
@@ -288,24 +284,20 @@ Short-term ups and downs may be normal variation. Focus on sustained trends and 
 
 Each FASTR module needs its own checks before you draw a conclusion from its charts.
 
-<div style="display: flex; gap: 2em;">
-<div style="flex: 1;">
+<div class="columns">
+<div>
 
 **Data quality assessment**
 Low scores may reflect how data is entered, not the quality of services. Find which part (completeness, outliers, consistency) drives the score.
-
-<br/>
 
 **Service utilization**
 Tell seasonal patterns apart from real disruptions. Comparing with the same period last year separates program changes from normal variation.
 
 </div>
-<div style="flex: 1;">
+<div>
 
 **Coverage estimates**
 Coverage above 100% means the HMIS numbers and the population estimate do not match. Check whether the denominator fits the population the facilities serve.
-
-<br/>
 
 **Across all modules**
 Look at patterns at several geographic levels. Subnational breakdowns often show what national figures hide.
@@ -409,6 +401,9 @@ PRESENTER NOTES:
 <!-- SLIDE:m7d_1a -->
 ## From data to story: example
 
+<div class="columns">
+<div>
+
 **The data**
 
 ANC1 volumes in Northern Region dropped 18% in Q1 2026, the steepest fall in three years. Penta1 and BCG dropped 10–12% over the same quarter.
@@ -417,9 +412,15 @@ ANC1 volumes in Northern Region dropped 18% in Q1 2026, the steepest fall in thr
 
 > ANC1 volumes in Northern Region declined 18% in Q1 2026, with Penta1 and BCG showing similar drops.
 
+</div>
+<div>
+
 **The story** *(audience: Director of PHC, decision: where to send supervisory teams)*
 
 > Maternal and child services in Northern Region fell together this quarter. When three indicators drop at once, a service disruption is more likely than a data quality problem. The three districts driving the drop should receive a supervisory visit before Q2 closes.
+
+</div>
+</div>
 
 The story names the audience, says why the drop is probably real, and ends with an action and a deadline.
 <!-- /SLIDE -->
@@ -477,22 +478,31 @@ PRESENTER NOTES:
 <!-- SLIDE:m7e_1b -->
 ## Six questions to turn results into actions
 
-1. **What is the problem you identified from your findings?**
-   *e.g., low ANC1 coverage, high anemia rates at the first ANC visit, low hemoglobin testing rates.*
+<div class="columns">
+<div>
 
-2. **What contextual factors are driving these results?**
-   *e.g., hemoglobin tests are often out of stock; pregnant women don't return for follow-up checks.*
+1. **What problem did your findings show?**
+   *e.g., low ANC1 coverage, high anemia at the first ANC visit, low hemoglobin testing.*
 
-3. **What decisions can be taken based on these findings?**
-   *e.g., step up community education on hemoglobin checks; train staff on the testing schedule.*
+2. **What contextual factors drive these results?**
+   *e.g., hemoglobin tests often out of stock; pregnant women don't return for follow-up.*
+
+3. **What decisions can these findings support?**
+   *e.g., more community education on hemoglobin checks; train staff on the testing schedule.*
+
+</div>
+<div>
 
 4. **What constraints might block your efforts?**
-   *e.g., few hemoglobin meters and ANC registers at lower-level facilities; low trust among pregnant women in the community.*
+   *e.g., few hemoglobin meters and ANC registers at lower-level facilities; low trust among pregnant women.*
 
-5. **What can you fix yourself, or through your service, without external approvals?**
+5. **What can you fix yourself, without external approvals?**
    *e.g., supervise lower-level facilities to check that hemoglobin testing is done.*
 
-6. **When can you take this action? Who is responsible? How will you measure success?**
+6. **When can you act? Who is responsible? How will you measure success?**
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7f_1 -->
@@ -519,21 +529,30 @@ PRESENTER NOTES:
 <!-- SLIDE:m7f_1a -->
 ## Peer review on action plans
 
+<div class="columns">
+<div>
+
 **Pair up** with another country team.
 
-**Swap action plans.** Read the other team's plan as if you might be asked to deliver it.
-
-**Use this checklist as you read:**
-
-- [ ] Is the action **specific**: is it clear what gets done, by whom, by when?
-- [ ] Is it in the team's **sphere of control or influence**, not just concern?
-- [ ] Does it have a **measure of success** that someone could check next quarter?
-- [ ] Is the **owner named**: a person or role, not just a department?
-- [ ] Are **constraints acknowledged**: what could block delivery?
+**Swap action plans.** Read the other team's plan as if you had to deliver it.
 
 **Prepare feedback:** two things that are clear and actionable, and two suggestions to make the plan stronger.
 
-**Report back:** Each pair shares their strongest action and one suggestion they received.
+**Report back:** each pair shares their strongest action and one suggestion they received.
+
+</div>
+<div>
+
+**Use this checklist as you read:**
+
+- [ ] Is the action **specific**: what gets done, by whom, by when?
+- [ ] Is it in the team's **sphere of control or influence**, not just concern?
+- [ ] Does it have a **measure of success** someone could check next quarter?
+- [ ] Is the **owner named**: a person or role, not just a department?
+- [ ] Are **constraints acknowledged**: what could block delivery?
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 ---

@@ -6,19 +6,19 @@ paginate: true
 
 ## Coverage output: National trends
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Coverage national h:320](../../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
+![Coverage national](../../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**What you see:** Line chart showing coverage over time. Black = survey, Gray = HMIS-derived, Red = projected.
+**What you see:** Coverage over time. Black = survey, gray = HMIS-derived, red = projected.
 
-**Formula:** Coverage % = (services / target population) × 100
+**Formula:** Coverage % = services / target population × 100
 
-**Interpretation:** Compare HMIS and survey values - large gaps suggest denominator issues. Projected values extend surveys using HMIS trends.
+**Interpretation:** Large gaps between HMIS and survey values suggest denominator issues. Projected values extend surveys using HMIS trends.
 
 </div>
 </div>

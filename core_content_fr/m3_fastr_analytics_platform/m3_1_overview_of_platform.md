@@ -6,11 +6,11 @@ paginate: true
 
 ## Plateforme d'analyse FASTR
 
-La **plateforme d'analyse FASTR** est un outil en ligne conçu pour faciliter l'évaluation de la qualité, l'ajustement et l'analyse des données de santé courantes.
+La **plateforme d'analyse FASTR** est un outil en ligne pour évaluer la qualité des données de santé de routine, les ajuster et les analyser.
 
-Elle permet aux utilisateurs de télécharger et d'analyser des données provenant de diverses sources, y compris DHIS2, grâce à des méthodes statistiques intégrées permettant de générer un ensemble de données ajustées et d'effectuer des analyses prioritaires sur des indicateurs sélectionnés.
+Elle importe des données de plusieurs sources, dont le DHIS2, et ses méthodes statistiques intégrées produisent des données ajustées et des analyses prioritaires sur les indicateurs choisis.
 
-La plateforme offre une interface conviviale pour effectuer des analyses et propose des options flexibles pour visualiser et exporter les résultats.
+Son interface simple offre des options souples pour visualiser et exporter les résultats.
 
 <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
 

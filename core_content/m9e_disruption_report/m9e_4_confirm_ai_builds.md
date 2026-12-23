@@ -6,14 +6,14 @@ paginate: true
 
 ## Confirm and the AI builds your slides
 
-Once your team agrees on the indicator groupings, type your confirmation in the chat. The AI will then generate the full report — one slide at a time — directly into your slide deck.
+Once your team agrees on the groupings, confirm in the chat. The AI then builds the report in your deck, one slide at a time.
 
-**1. You confirm** — Reply to the AI with your final groupings, any changes, and exclusions
+**1. You confirm** — Reply with your groupings, changes and exclusions
 
-**2. AI builds slides** — Cover page, methodology, indicator selection, then one analysis slide per group
+**2. AI builds slides** — Cover, methodology, indicator selection, then one analysis slide per group
 
-**3. Each slide includes** — A disruption chart showing actual vs. expected service volumes (right) and a written interpretation of the trends (left)
+**3. Each slide includes** — A disruption chart of actual vs. expected service volumes (right) and a written interpretation (left)
 
-**4. Review together** — Check the slides in your deck as a team and flag anything to adjust
+**4. Review together** — Check as a team and flag anything to adjust
 
-*Tip: The AI will take 5–10 minutes to generate all slides. If your internet connection is poor, it may take longer. Please let it complete the full slide generation before clicking on any slide — this will interrupt the process. It is best to wait until all slides are created, then review and edit.*
+*Tip: Allow 5–10 minutes, longer on a poor connection. Do not click any slide before it finishes: that interrupts the process.*

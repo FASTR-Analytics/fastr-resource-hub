@@ -8,11 +8,11 @@ paginate: true
 
 **Limites des indicateurs de proportion**
 
-- Les proportions limitent la possibilité d'ajuster séparément les numérateurs et les dénominateurs pour les problèmes de qualité des données
-- Les numérateurs et les dénominateurs peuvent être affectés par différentes sources d'erreur
-- Séparer les comptes de l'estimation du dénominateur permet des ajustements plus transparents et plus souples
+- Les proportions empêchent d'ajuster séparément numérateur et dénominateur pour la qualité des données
+- Numérateur et dénominateur ont chacun leurs sources d'erreur
+- Séparer les comptes du calcul du dénominateur rend l'ajustement plus transparent et plus souple
 
 **La mortalité en tant qu'événement rare**
 
-- Les indicateurs de mortalité sont généralement de faible fréquence et ne se prêtent pas à des ajustements
-- Il est généralement préférable d'analyser ces indicateurs en utilisant des données annuelles plutôt que mensuelles ou trimestrielles
+- Les décès sont peu fréquents et se prêtent mal à l'ajustement
+- Mieux vaut les analyser par année plutôt que par mois ou trimestre

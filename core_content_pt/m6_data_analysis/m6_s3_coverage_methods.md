@@ -24,29 +24,20 @@ O numerador é fácil — é o que as unidades sanitárias reportam no DHIS2. Ma
 
 O denominador não é um número único: é um grupo diferente para cada serviço.
 
-<div style="font-size: 0.85em;">
-
 | Serviço | População-alvo (denominador) |
 |---|---|
 | **CPN1, CPN4** | Mulheres grávidas no período |
-| **Parto assistido por pessoal qualificado** | Nados-vivos |
-| **Cuidados pós-natais — mãe** | Nados-vivos |
-| **BCG (ao nascer)** | Nados-vivos |
+| **Parto assistido por pessoal qualificado, BCG (ao nascer), cuidados pós-natais (mãe), PNC1 (recém-nascido)** | Nados-vivos |
 | **PENTA1, PENTA3** | Lactentes sobreviventes elegíveis pela idade |
 | **Sarampo 1 (9 meses)** | Lactentes sobreviventes com 9–12 meses de idade |
-| **PNC1 — recém-nascido** | Nados-vivos |
-
-</div>
 
 ---
 
 ## Como o FASTR deduz o denominador
 
-**Exemplo.** Um inquérito indica que 80% das mulheres grávidas recebem CPN1. O HMIS reporta 10.000 consultas CPN1. Há, portanto, cerca de **10.000 ÷ 0,80 = 12.500 gravidezes** nesse período.
+**Exemplo.** Um inquérito indica que 80% das mulheres grávidas recebem CPN1, e o HMIS reporta 10.000 consultas CPN1: há, portanto, cerca de **10.000 ÷ 0,80 = 12.500 gravidezes** nesse período. A cascata demográfica dá depois os partos, os nados-vivos e os lactentes sobreviventes, com as taxas do país (perdas de gravidez, nados-mortos, gémeos, mortalidade infantil).
 
-A cascata demográfica dá depois os partos, os nados-vivos e os lactentes sobreviventes, com as taxas do país (perdas de gravidez, nados-mortos, gémeos, mortalidade infantil).
-
-![A cadeia de cálculo do denominador h:320](../../resources/diagrams_pt/denominator_cascade_example.svg)
+![A cadeia de cálculo do denominador](../../resources/diagrams_pt/denominator_cascade_example.svg)
 
 <!--
 NOTAS DO APRESENTADOR:

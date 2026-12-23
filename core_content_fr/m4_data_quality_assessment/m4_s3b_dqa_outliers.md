@@ -6,16 +6,15 @@ paginate: true
 
 ## Détection des valeurs aberrantes
 
-Les valeurs aberrantes sont des valeurs très éloignées du volume de rapportage habituel d'une formation sanitaire, le plus souvent des valeurs anormalement **élevées**. Elles peuvent résulter d'erreurs de saisie de données ou de véritables changements programmatiques (ex. campagnes).
+Les valeurs aberrantes sont des valeurs très éloignées du volume habituel d'une formation sanitaire, le plus souvent anormalement **élevées**. Elles viennent d'erreurs de saisie ou de vrais changements programmatiques (ex. campagnes).
 
-**Note :** le contrôle mesure l'écart à la médiane dans les deux sens : une valeur anormalement basse peut donc aussi être signalée, mais seulement si le nombre reste supérieur à 100. La plupart des mois bas sont sous ce seuil et ne sont pas signalés.
+**Note :** le contrôle mesure l'écart à la médiane dans les deux sens : une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100. La plupart des mois bas sont sous ce seuil.
 
-**Comment les valeurs aberrantes sont identifiées :** Pour chaque formation sanitaire et indicateur, nous évaluons la variation au sein de la formation des rapports mensuels. Une valeur est signalée si elle s'écarte significativement du schéma typique de la formation sanitaire (en utilisant des seuils statistiques basés sur l'écart absolu médian).
-
-*Le MAD (écart absolu médian, median absolute deviation en anglais) mesure la dispersion d'un jeu de données : c'est la médiane des écarts absolus par rapport à la médiane. Robuste face aux valeurs aberrantes, il exprime la variabilité dans les unités d'origine.*
+**Comment les valeurs aberrantes sont identifiées :** Pour chaque formation et indicateur, on évalue la variation des rapports mensuels. Une valeur est signalée si elle s'écarte nettement du schéma habituel de la formation (seuils statistiques basés sur l'écart absolu médian).
 
 <!--
 PRESENTER NOTES:
+- Le MAD (écart absolu médian, median absolute deviation en anglais) mesure la dispersion d'un jeu de données : c'est la médiane des écarts absolus par rapport à la médiane. Robuste face aux valeurs aberrantes, il exprime la variabilité dans les unités d'origine
 - La présence de valeurs aberrantes examine si un point de données dans une série de valeurs est extrême (anormalement élevé ou bas) par rapport aux autres de la série
 - Les valeurs aberrantes peuvent résulter de changements dans les activités programmatiques (comme une campagne intensifiée) ou peuvent être des problèmes de qualité des données
 - Pour l'analyse FASTR, les valeurs aberrantes sont les valeurs très éloignées du volume habituel de services déclaré par la formation sanitaire. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100

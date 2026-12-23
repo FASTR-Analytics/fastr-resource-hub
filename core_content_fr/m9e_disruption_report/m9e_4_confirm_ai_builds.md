@@ -6,14 +6,14 @@ paginate: true
 
 ## Confirmez, l'IA construit les diapos
 
-Une fois que votre équipe est d'accord sur les regroupements d'indicateurs, tapez votre confirmation dans le chat. L'IA génère alors le rapport complet, une diapositive à la fois, dans votre présentation.
+Quand l'équipe valide les regroupements, confirmez dans le chat. L'IA construit alors le rapport, une diapositive à la fois.
 
-**1. Vous confirmez** — Répondez à l'IA avec vos regroupements finaux, les modifications et les exclusions
+**1. Vous confirmez** — Répondez avec vos regroupements, modifications et exclusions
 
-**2. L'IA construit les diapositives** — Page de couverture, méthodologie, sélection des indicateurs, puis une diapositive d'analyse par groupe
+**2. L'IA construit les diapositives** — Couverture, méthodologie, sélection des indicateurs, puis une diapositive d'analyse par groupe
 
-**3. Chaque diapositive comprend** — Un graphique de perturbation montrant les volumes de services réels vs attendus (à droite) et une interprétation écrite des tendances (à gauche)
+**3. Chaque diapositive comprend** — Un graphique des volumes réels vs attendus (à droite) et une interprétation écrite (à gauche)
 
-**4. Revue en équipe** — Vérifiez les diapositives dans votre présentation en équipe et signalez tout ce qui doit être ajusté
+**4. Revue en équipe** — Vérifiez en équipe et signalez ce qu'il faut ajuster
 
-*Conseil : L'IA prendra 5 à 10 minutes pour générer toutes les diapositives. Si votre connexion internet est faible, cela peut prendre plus de temps. Ne cliquez sur aucune diapositive avant la fin : cela interromprait la génération.*
+*Conseil : comptez 5 à 10 minutes, plus si la connexion est faible. Ne cliquez sur aucune diapositive avant la fin, cela interromprait la génération.*

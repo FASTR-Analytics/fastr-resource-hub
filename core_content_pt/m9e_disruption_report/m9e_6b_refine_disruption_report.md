@@ -12,7 +12,7 @@ paginate: true
 
 **Prompt 2: Análise regional**
 
-- [ ] O diapositivo de resumo inclui todas as áreas subnacionais
+- [ ] O resumo inclui todas as áreas subnacionais
 - [ ] Um diapositivo por área subnacional, nenhuma em falta
 - [ ] Nomes das áreas bem escritos
 - [ ] As interpretações referem a área certa
@@ -20,8 +20,8 @@ paginate: true
 **Prompt 3: Avaliação da qualidade dos dados**
 
 - [ ] Anexo com o número certo (1 ou 2)
-- [ ] Diapositivos de completude, valores atípicos e consistência presentes
+- [ ] Diapositivos de completude, atípicos e consistência presentes
 - [ ] As cores fazem sentido (verde = bom, vermelho = preocupação)
 - [ ] Áreas ou indicadores com baixa qualidade de dados assinalados
 
-**Final:** Leiam todas as interpretações em equipa: algo parece errado ou exagerado?
+**Final:** Leiam as interpretações em equipa: algo parece errado ou exagerado?

@@ -251,7 +251,7 @@ NOTES DU PRÉSENTATEUR :
 
 FASTR combine quatre méthodes rigoureuses, rapides et peu coûteuses de suivi des soins de santé primaires, avec le renforcement des capacités et l'appui à l'utilisation des données.
 
-![Quatre approches techniques FASTR w:800](../resources/diagrams_fr/Technical-Rapid-cycle-analytics--V3.svg)
+![Quatre approches techniques FASTR](../resources/diagrams_fr/Technical-Rapid-cycle-analytics--V3.svg)
 
 <!--
 NOTES DU PRÉSENTATEUR :

@@ -4,22 +4,21 @@ theme: fastr
 paginate: true
 ---
 
-<!-- _class: output -->
 ## Year-over-year change output
 
-<div class="output-layout">
-<div class="output-viz">
+<div class="columns-text-left">
+<div>
 
-![Change in service volume h:300](../../resources/default_outputs/Module3_1_Change_in_service_volume.png)
+![Change in service volume](../../resources/default_outputs/Module3_1_Change_in_service_volume.png)
 
 </div>
-<div class="output-text">
+<div>
 
-**What you see:** Bar chart of calendar-year totals. Each bar is labeled with the percent change from the previous year; changes beyond ±10% are colored green (rise) or red (fall). An incomplete latest year shows as a large drop.
+**What you see:** Calendar-year totals. Each bar shows the percent change from the previous year; changes beyond ±10% are green (rise) or red (fall). An incomplete latest year shows as a large drop.
 
-**Formula:** YoY change % = (this year - last year) / last year × 100
+**Formula:** YoY change % = (this year – last year) / last year × 100
 
-**Interpretation:** Flagged changes require follow-up - is this a real program change, data issue, or expected event?
+**Interpretation:** Follow up flagged changes: real program change, data issue, or expected event?
 
 </div>
 </div>

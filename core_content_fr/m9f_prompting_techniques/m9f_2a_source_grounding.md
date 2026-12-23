@@ -6,15 +6,15 @@ paginate: true
 
 ## Donnez à l'IA les bons documents
 
-Par défaut, l'IA puise dans tout ce qu'elle se rappelle — y compris des choses dépassées ou pas adaptées à votre contexte. Lui dire quels documents utiliser est la façon la plus simple d'obtenir une réponse fiable.
+Par défaut, l'IA puise dans tout ce qu'elle se rappelle, même si c'est dépassé ou inadapté à votre contexte. Lui dire quels documents utiliser est le plus simple pour avoir une réponse fiable.
 
 **Trois phrases à glisser dans n'importe quel prompt :**
 
-- *« Utilise uniquement les données et documents que je t'ai fournis pour répondre. »*
-- *« Si la réponse n'est pas dans ce que j'ai donné, dis-le — ne complète pas avec autre chose. »*
-- *« Cite la source quand c'est possible, et dis-moi d'où vient l'information. »*
+- *« Réponds uniquement avec les données et documents fournis. »*
+- *« Si la réponse n'est pas dans ce que j'ai fourni, dis-le, sans compléter. »*
+- *« Cite la source quand c'est possible et dis-moi d'où elle vient. »*
 
-**Dans FASTR, vous êtes déjà couvert·e pour les données de votre pays.** L'Assistant IA ne regarde que les données de votre pays — pas internet, pas d'autres pays. Quand vous amenez un document extérieur (un PDF que vous chargez, un extrait que vous collez), la même idée s'applique : pointez l'IA dessus et demandez-lui de citer.
+**Dans FASTR, les données de votre pays sont déjà couvertes.** L'Assistant IA ne regarde que les données de votre pays, ni internet ni d'autres pays. Pour un document extérieur (PDF chargé, extrait collé), même idée : pointez l'IA dessus et demandez-lui de citer.
 
 <!--
 PRESENTER NOTES:

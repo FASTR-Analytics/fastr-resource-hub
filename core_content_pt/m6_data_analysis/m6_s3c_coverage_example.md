@@ -6,11 +6,20 @@ paginate: true
 
 ## Exemplo de cobertura: CPN4+
 
-**Numerador** = mulheres grávidas com quatro ou mais consultas pré-natais, retirado diretamente do DHIS2. **Denominador** = número total de gravidezes na população no mesmo período.
+<div class="columns">
+<div>
 
-O numerador é fácil: as unidades sanitárias reportam-no todos os meses. O denominador é a parte difícil: o DHIS2 não contém uma contagem de gravidezes, e sem um denominador defensável a percentagem de cobertura não tem significado.
+**Numerador** = mulheres grávidas com quatro ou mais consultas pré-natais, reportado todos os meses no DHIS2. **Denominador** = todas as gravidezes da população no mesmo período.
 
-![Fórmula da cobertura para CPN4+ h:280](../../resources/diagrams_pt/coverage_example_anc4.svg)
+O denominador é a parte difícil: o DHIS2 não conta as gravidezes e, sem um denominador fiável, a cobertura não tem significado.
+
+</div>
+<div>
+
+![Fórmula da cobertura para CPN4+](../../resources/diagrams_pt/coverage_example_anc4.svg)
+
+</div>
+</div>
 
 <!--
 NOTAS DO APRESENTADOR:

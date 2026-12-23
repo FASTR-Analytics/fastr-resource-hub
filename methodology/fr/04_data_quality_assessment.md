@@ -1179,17 +1179,24 @@ FASTR adopte une approche multidimensionnelle : **la qualité des données ne do
 <!-- SLIDE:m4_1b -->
 ## Raison d'être de l'évaluation de la qualité des données
 
+<div class="columns">
+<div>
+
 **Défi :** Les données de routine des formations sanitaires peuvent présenter des limites de qualité :
-- Les valeurs rapportées peuvent se situer en dehors des fourchettes plausibles
-- Les lacunes dans les rapports affectent la complétude des données
-- Il existe des incohérences entre les indicateurs connexes
+- Valeurs hors des fourchettes plausibles
+- Lacunes de rapportage qui réduisent la complétude
+- Incohérences entre indicateurs liés
 
-&nbsp;
+</div>
+<div>
 
-**Conséquences :** Les limites de la qualité des données affectent la prise de décision
-- Évaluations inexactes des tendances en matière de prestation de services
-- Mauvaise identification des domaines nécessitant une intervention
-- Affectation sous-optimale des ressources
+**Conséquences :** Ces limites affectent la prise de décision :
+- Tendances de prestation de services mal évaluées
+- Zones à cibler mal identifiées
+- Ressources mal réparties
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_1a -->
@@ -1263,20 +1270,27 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_2 -->
-<!-- _class: compact -->
-
 ## Complétude de l'indicateur
+
+<div class="columns">
+<div>
 
 **Ce qui est mesuré :** La mesure dans laquelle les formations sanitaires rapportent les indicateurs de base choisis
 
 **Pourquoi c'est important :** Plus elle est élevée et stable, plus les données et les tendances sont fiables.
 
-**Distinction clé :** Complétude de l'indicateur ≠ Complétude du rapportage. Elle porte sur des éléments de données précis, pas seulement sur l'envoi du formulaire mensuel.
+**Distinction clé :** Complétude de l'indicateur ≠ complétude du rapportage. Elle porte sur des éléments de données précis, pas seulement sur l'envoi du formulaire.
 
-**Définition FASTR :** Le pourcentage de formations sanitaires déclarantes chaque mois parmi celles censées déclarer.
-- Une formation sanitaire est considérée comme "déclarante" si une valeur non manquante est enregistrée pour l'indicateur et le mois
-- Elle est censée déclarer si elle a déclaré un volume pour cet indicateur au moins une fois dans la période analysée
-- Six mois consécutifs ou plus sans déclaration au début ou à la fin de sa période : elle est classée **inactive**, pas incomplète (pas encore ouverte, ou fermée)
+</div>
+<div>
+
+**Définition FASTR :** Le pourcentage de formations déclarantes chaque mois parmi celles censées déclarer.
+- **Déclarante :** valeur non manquante pour l'indicateur et le mois
+- **Censée déclarer :** a déclaré un volume pour cet indicateur au moins une fois dans la période analysée
+- Six mois ou plus sans déclaration au début ou à la fin de sa période : **inactive**, pas incomplète (pas encore ouverte, ou fermée)
+
+</div>
+</div>
 
 <!--
 **Notes :**
@@ -1348,13 +1362,11 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_3c -->
 ## Méthodologie de détection des valeurs aberrantes
 
-Les valeurs aberrantes sont identifiées en évaluant la variation au sein de la formation sanitaire des rapports mensuels pour chaque indicateur.
+Les valeurs aberrantes sont identifiées en évaluant la variation mensuelle de chaque indicateur au sein de la formation sanitaire.
 
-Une valeur aberrante est définie comme :
+Une valeur aberrante est :
 
-Une valeur qui s'écarte de plus de **10 fois l'écart absolu médian (MAD)** de la valeur médiane de la formation sanitaire pour l'indicateur (au-dessus ou au-dessous), **OU** une valeur qui représente **plus de 80 %** du volume de la formation sanitaire pour cet indicateur sur les 12 mois glissants
-
-*Le MAD (écart absolu médian, median absolute deviation en anglais) mesure la dispersion d'un jeu de données : c'est la médiane des écarts absolus par rapport à la médiane. Robuste face aux valeurs aberrantes, il exprime la variabilité dans les unités d'origine.*
+Une valeur qui s'écarte de plus de **10 fois l'écart absolu médian (MAD)** de la médiane de la formation pour l'indicateur (au-dessus ou au-dessous), **OU** une valeur qui représente **plus de 80 %** du volume de la formation pour cet indicateur sur les 12 mois glissants
 
 **ET** pour laquelle :
 
@@ -1363,6 +1375,7 @@ Une valeur qui s'écarte de plus de **10 fois l'écart absolu médian (MAD)** de
 
 <!--
 PRESENTER NOTES:
+- Le MAD (écart absolu médian, median absolute deviation en anglais) mesure la dispersion d'un jeu de données : c'est la médiane des écarts absolus par rapport à la médiane. Robuste face aux valeurs aberrantes, il exprime la variabilité dans les unités d'origine
 - Pour l'analyse FASTR, la période considérée pour identifier les valeurs aberrantes en utilisant l'approche MAD couvre l'ensemble du jeu de données. Cela signifie que si le jeu de données comprend cinq ans de données, la valeur médiane pour chaque indicateur sera calculée sur l'ensemble de la période de cinq ans
 - Pour l'analyse FASTR, l'approche proportionnelle utilise une fenêtre glissante de 12 mois : le nombre de chaque mois est comparé au total de ce mois et des 11 mois précédents. Au début des données, lorsqu'il y a moins de mois, le total ne couvre que les mois disponibles
 - La règle du MAD mesure l'écart à la médiane dans les deux sens : un mois très inférieur au niveau habituel de la formation sanitaire peut donc aussi être signalé. Le seuil de 100 écarte la plupart des mois bas : un mois bas n'est signalé que dans les formations sanitaires dont le volume habituel est élevé
@@ -1572,12 +1585,12 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_6 -->
 ## Module AQD : paramètres de configuration
 
-- **Seuil de proportion pour la détection des valeurs aberrantes** : seuil de contribution proportionnelle pour signaler une formation sanitaire-mois comme aberrante
-- **Seuil de comptage minimum pour considération** : volume minimum pour qu'une formation sanitaire-mois soit considérée comme aberrante
-- **Nombre de MADs** : une valeur est aberrante si elle s'écarte de plus de X écarts absolus médians (MAD) de la médiane de la formation sanitaire pour l'indicateur
-- **Indicateurs soumis à l'AQD** : indicateurs évalués pour les valeurs aberrantes et la complétude, inclus dans le score AQD
-- **Paires de cohérence utilisées** : paires d'indicateurs utilisées pour la cohérence (fourchettes de ratios fixées dans le module)
-- **Niveau administratif utilisé pour joindre les établissements à la cohérence géographique correspondante** : niveau administratif où la cohérence est évaluée (admin_area_3 par défaut)
+- **Seuil de proportion pour la détection des valeurs aberrantes** : part du volume au-delà de laquelle une formation sanitaire-mois est aberrante
+- **Seuil de comptage minimum pour considération** : volume minimum pour qu'une formation sanitaire-mois puisse être aberrante
+- **Nombre de MADs** : aberrante si à plus de X écarts absolus médians (MAD) de la médiane de la formation pour l'indicateur
+- **Indicateurs soumis à l'AQD** : évalués pour les valeurs aberrantes et la complétude, inclus dans le score AQD
+- **Paires de cohérence utilisées** : paires d'indicateurs testées (fourchettes de ratios fixées dans le module)
+- **Niveau administratif utilisé pour joindre les établissements à la cohérence géographique correspondante** : niveau où la cohérence est évaluée (admin_area_3 par défaut)
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :
@@ -1644,15 +1657,19 @@ L'évaluation systématique permet des ajustements ciblés, améliorant l'utilit
 <!-- /SLIDE -->
 
 <!-- SLIDE:m4_s3 -->
-<!-- _class: compact -->
-
 ## Complétude de l'indicateur
+
+<div class="columns">
+<div>
 
 Les formations censées déclarer un indicateur le font-elles ? On regarde les éléments de données, pas seulement l'envoi du formulaire mensuel.
 
 **Définition :** Pourcentage de formations sanitaires déclarantes chaque mois par rapport à celles censées déclarer.
-- « Déclarante » : valeur non manquante pour l'indicateur ce mois-là
-- « Censée déclarer » : a déclaré un volume pour cet indicateur au moins une fois dans la période analysée
+- **Déclarante :** valeur non manquante pour l'indicateur ce mois-là
+- **Censée déclarer :** a déclaré un volume pour cet indicateur au moins une fois dans la période analysée
+
+</div>
+<div>
 
 Une complétude plus élevée et stable améliore la fiabilité des données.
 
@@ -1663,6 +1680,9 @@ Une complétude plus élevée et stable améliore la fiabilité des données.
 - Une complétude élevée ne veut pas dire que le SNIS couvre tous les services : certains sont fournis ailleurs, et des formations ne déclarent pas.
 - Si DHIS2 ne stocke pas les zéros, la complétude peut être sous-estimée quand beaucoup de formations ont de faibles volumes.
 
+</div>
+
+</div>
 </div>
 <!-- /SLIDE -->
 
@@ -1699,16 +1719,15 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_s3b -->
 ## Détection des valeurs aberrantes
 
-Les valeurs aberrantes sont des valeurs très éloignées du volume de rapportage habituel d'une formation sanitaire, le plus souvent des valeurs anormalement **élevées**. Elles peuvent résulter d'erreurs de saisie de données ou de véritables changements programmatiques (ex. campagnes).
+Les valeurs aberrantes sont des valeurs très éloignées du volume habituel d'une formation sanitaire, le plus souvent anormalement **élevées**. Elles viennent d'erreurs de saisie ou de vrais changements programmatiques (ex. campagnes).
 
-**Note :** le contrôle mesure l'écart à la médiane dans les deux sens : une valeur anormalement basse peut donc aussi être signalée, mais seulement si le nombre reste supérieur à 100. La plupart des mois bas sont sous ce seuil et ne sont pas signalés.
+**Note :** le contrôle mesure l'écart à la médiane dans les deux sens : une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100. La plupart des mois bas sont sous ce seuil.
 
-**Comment les valeurs aberrantes sont identifiées :** Pour chaque formation sanitaire et indicateur, nous évaluons la variation au sein de la formation des rapports mensuels. Une valeur est signalée si elle s'écarte significativement du schéma typique de la formation sanitaire (en utilisant des seuils statistiques basés sur l'écart absolu médian).
-
-*Le MAD (écart absolu médian, median absolute deviation en anglais) mesure la dispersion d'un jeu de données : c'est la médiane des écarts absolus par rapport à la médiane. Robuste face aux valeurs aberrantes, il exprime la variabilité dans les unités d'origine.*
+**Comment les valeurs aberrantes sont identifiées :** Pour chaque formation et indicateur, on évalue la variation des rapports mensuels. Une valeur est signalée si elle s'écarte nettement du schéma habituel de la formation (seuils statistiques basés sur l'écart absolu médian).
 
 <!--
 PRESENTER NOTES:
+- Le MAD (écart absolu médian, median absolute deviation en anglais) mesure la dispersion d'un jeu de données : c'est la médiane des écarts absolus par rapport à la médiane. Robuste face aux valeurs aberrantes, il exprime la variabilité dans les unités d'origine
 - La présence de valeurs aberrantes examine si un point de données dans une série de valeurs est extrême (anormalement élevé ou bas) par rapport aux autres de la série
 - Les valeurs aberrantes peuvent résulter de changements dans les activités programmatiques (comme une campagne intensifiée) ou peuvent être des problèmes de qualité des données
 - Pour l'analyse FASTR, les valeurs aberrantes sont les valeurs très éloignées du volume habituel de services déclaré par la formation sanitaire. La plupart des valeurs signalées sont anormalement élevées ; une valeur anormalement basse peut aussi être signalée, mais seulement si le nombre reste supérieur à 100

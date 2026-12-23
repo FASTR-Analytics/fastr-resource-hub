@@ -15,12 +15,12 @@ paginate: true
 ## Atividade: Adicionar uma visualização a um slide usando IA
 
 **O que vai aprender**
-Como pedir à IA para colocar um gráfico específico num diapositivo específico. A IA nem sempre escolhe o gráfico que pretendia, pelo que deve verificar o resultado antes de o manter.
+Como pedir à IA um gráfico específico num diapositivo específico. A IA nem sempre escolhe o gráfico certo: verifique antes de o manter.
 
 **O que vai praticar**
-- Pedir à IA para adicionar uma visualização a um diapositivo de destino
-- Confirmar que escolheu o gráfico, o período e os dados ajustados corretos
-- Aperfeiçoar o aviso se não tiver escolhido
+- Pedir à IA uma visualização num diapositivo
+- Confirmar o gráfico, o período e os dados ajustados
+- Melhorar o prompt se a escolha estiver errada
 - Guardar a apresentação
 
 </div>

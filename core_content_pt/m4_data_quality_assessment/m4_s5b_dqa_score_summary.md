@@ -15,11 +15,11 @@ paginate: true
 </div>
 <div class="output-text">
 
-**O que vê:** Mapa de calor que mostra a percentagem de unidades sanitárias-mês que passam **todos** os controlos de qualidade, por região e período.
+**O que vê:** Mapa de calor da percentagem de unidades sanitárias-mês que passam **todos** os controlos de qualidade, por região e período.
 
-**Pontuação:** Binária - cada combinação unidade sanitária-mês é adequada (passa em todas as verificações) ou não. A percentagem reflecte a parte que passa.
+**Pontuação:** Binária: cada unidade sanitária-mês é adequada (passa todos os controlos) ou não. A percentagem é a parte que passa.
 
-**Interpretação:** Uma medida rigorosa. Pontuações baixas indicam que muitas combinações unidade sanitária-mês falham pelo menos uma verificação. Utilize esta medida para identificar regiões e indicadores que necessitam de melhorar a qualidade dos dados.
+**Interpretação:** Uma medida rigorosa. Pontuações baixas indicam que muitas unidades sanitárias-mês falham pelo menos um controlo. Use-a para identificar regiões e indicadores a melhorar.
 
 </div>
 </div>

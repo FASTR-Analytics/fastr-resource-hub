@@ -162,46 +162,45 @@ A data use case is a specific scenario where data is utilized to achieve a parti
 
 In Nigeria, FASTR is enabling quarterly performance monitoring for the National Health Sector Renewal Initiative -- and informing systems-strengthening efforts along the way.
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1;">
+<div class="columns">
+<div>
 
-![Nigeria FASTR example 1 h:230](resources/screenshots/country_examples/nigeria_example_1.png)
+![Nigeria FASTR example 1 h:165](resources/screenshots/country_examples/nigeria_example_1.png)
 
-</div>
-<div style="flex: 1;">
-
-![Nigeria FASTR example 2 h:230](resources/screenshots/country_examples/nigeria_example_2.png)
+![Nigeria FASTR example 2 h:165](resources/screenshots/country_examples/nigeria_example_2.png)
 
 </div>
-</div>
-
-<div style="font-size: 0.65em;">
+<div>
 
 > "Part of the FASTR process should open up serious conversations that will lead to improvements in the system. It's not about pulling an indicator that will not get us good information. It is about using this FASTR process to make better decisions and re-engineer the system."
 >
 > — **Dr. Anthony Adoghe**, Director of M&E, Federal Ministry of Health and Social Welfare
 
 </div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a2 -->
 ## Guinea: tracking investment case progress
 
-<p style="font-size: 0.85em;">Quarterly monitoring of RMNCAH-N service use has helped Guinea track its investment case and spot problems quickly, such as this sharp drop in immunization at the start of 2024.</p>
+Quarterly monitoring of RMNCAH-N service use has helped Guinea track its investment case and spot problems quickly, such as this sharp drop in immunization at the start of 2024.
 
-![Guinea immunization monitoring h:380](resources/screenshots/country_examples/guinea_immunization.jpeg)
+![Guinea immunization monitoring](resources/screenshots/country_examples/guinea_immunization.jpeg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a3 -->
 ## Ethiopia: Monitoring government program results
 
-<p style="font-size: 0.85em;">Ethiopia uses FASTR analysis of HMIS data to monitor the results prioritized in a government program supported by the World Bank and the GFF.</p>
+Ethiopia uses FASTR analysis of HMIS data to monitor the results prioritized in a government program supported by the World Bank and the GFF.
 
-![Ethiopia FASTR monitoring h:380](resources/screenshots/country_examples/ethiopia_example.png)
+![Ethiopia FASTR monitoring](resources/screenshots/country_examples/ethiopia_example.png)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a4 -->
 ## Ghana: Monthly quality assessment and feedback
+
+<div class="columns">
+<div>
 
 **Monthly quality assessment and feedback to regions**
 
@@ -209,26 +208,41 @@ In Nigeria, FASTR is enabling quarterly performance monitoring for the National 
 - Audience: Regional health directorates, health information officers, monitoring teams
 - Output: Monthly regional data quality scorecards with improvement recommendations
 
+</div>
+<div>
+
 **Monitoring Free PHC policy implementation**
 
 - Question: Has Free Primary Healthcare increased facility utilization across regions?
 - Audience: PPMED leadership and regional health directors
 - Output: Quarterly trend brief comparing pre- and post-policy service volumes
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b -->
 ## What is our common data use case that will be the focus of this workshop?
+
+<div class="columns">
+<div>
 
 Following large shifts in resource availability from external sources, many countries are experiencing abrupt and dramatic reductions in financing
 
 - Resulting in critical gaps in programs and systems
 - Leading to potentially severe effects on service delivery and health outcomes for women, children and adolescents
 
+</div>
+<div>
+
 **Key questions arising:**
 
 - What is the magnitude of the cuts, and what effect are they having on service delivery?
 - What is the optimal way to prioritize remaining resources?
 - What other adaptations can safeguard and strengthen essential service delivery for women, children and adolescents?
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b2 -->
@@ -255,34 +269,34 @@ Findings from FASTR and RMET give a cohesive picture of service delivery and can
 <!-- SLIDE:m1_1b4 -->
 ## Activity: identify your use cases
 
-Think about the decisions your team makes regularly. What questions do you keep asking but struggle to answer with data?
+Think about the decisions your team makes often. Which questions does your data leave unanswered?
 
 **Guided discussion, in your small group:**
 
-- What are the top 2–3 health priorities in your country, region, or district right now?
-- What data questions come up most often in your review meetings?
-- When you receive DHIS2 data, what do you look at first, and why?
+- What are your top 2–3 health priorities right now (country, region, or district)?
+- What data questions come up most in review meetings?
+- In DHIS2 data, what do you look at first, and why?
 - What would you decide differently with better or faster analysis?
-- Who are the key decision-makers who need analytical outputs from your team?
+- Which decision-makers need your team's results?
 
-**Open brainstorm — 5 minutes:** list as many potential use cases as you can. Do not filter or judge yet — think broadly about monitoring, evaluation, planning, and accountability.
+**Open brainstorm, 5 minutes:** list as many use cases as you can, without filtering or judging. Think monitoring, evaluation, planning, and accountability.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b5 -->
 ## Activity: develop your use cases
 
-In your small group, select 1–2 use cases from your brainstorm and develop each one using this framework. Be as specific as possible.
+In your small group, pick 1–2 use cases from the brainstorm and develop each with this framework, as specifically as possible.
 
 **For each use case, define:**
 
 - **Policy question** — the specific question, in one sentence
-- **Why it matters** — the decision or action that depends on this analysis
-- **Target audience** — who will receive and act on the output
-- **Data required** — the indicators and data sources you will use
-- **Output format** — a brief, a dashboard, or a scorecard
-- **Timeline** — when the analysis is needed, and how often to update it
+- **Why it matters** — the decision or action that depends on it
+- **Target audience** — who receives the output and acts on it
+- **Data required** — the indicators and data sources
+- **Output format** — brief, dashboard, or scorecard
+- **Timeline** — when it is needed, and how often to update it
 
-**Tips for strong use cases:** start with a real decision someone needs to make; be specific enough to start the analysis tomorrow; keep it feasible with the data and tools you have; and think about who will champion the findings.
+**Tips:** start from a real decision; be specific enough to start tomorrow; stay realistic with your data and tools; think about who will champion the findings.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1c -->

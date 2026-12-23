@@ -6,19 +6,19 @@ paginate: true
 
 ## Sortie de couverture : tendances nationales
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Couverture nationale h:320](../../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
+![Couverture nationale](../../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**Ce que vous voyez :** Graphique linéaire de la couverture dans le temps. Noir = enquête, Gris = dérivé SNIS, Rouge = projeté.
+**Ce que vous voyez :** Couverture dans le temps. Noir = enquête, gris = dérivé du SNIS, rouge = projeté.
 
-**Formule :** Couverture % = (services / population cible) × 100
+**Formule :** Couverture % = services / population cible × 100
 
-**Interprétation :** Comparez les valeurs SNIS et enquête — les écarts importants suggèrent des problèmes de dénominateur. Les valeurs projetées étendent les enquêtes en utilisant les tendances SNIS.
+**Interprétation :** De grands écarts entre SNIS et enquête signalent un problème de dénominateur. Les valeurs projetées prolongent les enquêtes avec les tendances du SNIS.
 
 </div>
 </div>

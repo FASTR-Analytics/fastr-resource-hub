@@ -874,18 +874,27 @@ For the comparison chart (output 4):
 <!-- SLIDE:m5_1 -->
 ## From detection to correction
 
-The Data quality assessment module flagged the data-quality problems — extreme values, missing reports, internal inconsistencies. The Data quality adjustments module picks up from there.
+<div class="columns">
+<div>
 
-Rather than discarding the flagged values, FASTR replaces them with reasonable estimates from each facility's own historical patterns — like replacing an illegible meter reading with the average of the neighboring months — so the service-utilization and coverage analyses downstream work from cleaner data.
+The Data quality assessment module flagged the problems: extreme values, missing reports, internal inconsistencies. The Data quality adjustments module picks up from there.
 
-To support transparency, FASTR produces **four parallel datasets**:
+Rather than discard flagged values, FASTR replaces them with estimates from each facility's own history, like replacing an illegible meter reading with the average of the neighboring months. Service utilization and coverage analyses then work from cleaner data.
 
-- **Unadjusted** — original reported values
-- **Outliers adjusted** — extreme values replaced
-- **Completeness adjusted** — missing values imputed
-- **Both adjusted** — all corrections applied
+</div>
+<div>
+
+For transparency, FASTR produces **four parallel datasets**:
+
+- **Unadjusted:** original reported values
+- **Outliers adjusted:** extreme values replaced
+- **Completeness adjusted:** missing values imputed
+- **Both adjusted:** all corrections applied
 
 The next slides walk through each adjustment and its output.
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_3 -->
@@ -1029,15 +1038,16 @@ PRESENTER NOTES:
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_s2 -->
+<!-- _class: output -->
 ## Outlier adjustment output
 
-<div style="display: flex; gap: 1em; align-items: flex-start;">
-<div style="flex: 1.2;">
+<div class="output-layout">
+<div class="output-viz">
 
 ![Outlier adjustment](../resources/default_outputs/Default_1._Percent_change_in_volume_due_to_outlier_adjustment.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div class="output-text">
 
 **What you see:** Heatmap showing how much service volume changed after replacing outliers with rolling averages.
 
@@ -1070,18 +1080,27 @@ PRESENTER NOTES:
 <!-- SLIDE:m5_s0 -->
 ## From detection to correction
 
-The Data quality assessment module flagged the data-quality problems — extreme values, missing reports, internal inconsistencies. The Data quality adjustments module picks up from there.
+<div class="columns">
+<div>
 
-Rather than discarding the flagged values, FASTR replaces them with reasonable estimates from each facility's own historical patterns — like replacing an illegible meter reading with the average of the neighboring months — so the service-utilization and coverage analyses downstream work from cleaner data.
+The Data quality assessment module flagged the problems: extreme values, missing reports, internal inconsistencies. The Data quality adjustments module picks up from there.
 
-To support transparency, FASTR produces **four parallel datasets**:
+Rather than discard flagged values, FASTR replaces them with estimates from each facility's own history, like replacing an illegible meter reading with the average of the neighboring months. Service utilization and coverage analyses then work from cleaner data.
 
-- **Unadjusted** — original reported values
-- **Outliers adjusted** — extreme values replaced
-- **Completeness adjusted** — missing values imputed
-- **Both adjusted** — all corrections applied
+</div>
+<div>
+
+For transparency, FASTR produces **four parallel datasets**:
+
+- **Unadjusted:** original reported values
+- **Outliers adjusted:** extreme values replaced
+- **Completeness adjusted:** missing values imputed
+- **Both adjusted:** all corrections applied
 
 The next slides walk through each adjustment and its output.
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m5_s0a -->

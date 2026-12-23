@@ -6,15 +6,24 @@ paginate: true
 
 ## Da deteção à correção
 
-O módulo Avaliação da qualidade dos dados assinalou os problemas de qualidade dos dados - valores extremos, relatórios em falta, inconsistências internas. O módulo Ajustes da qualidade dos dados continua a partir daí.
+<div class="columns">
+<div>
 
-O FASTR substitui os valores assinalados por estimativas razoáveis a partir dos padrões históricos de cada unidade sanitária, para que as análises de utilização de serviços e de cobertura a jusante funcionem com dados mais limpos.
+O módulo Avaliação da qualidade dos dados assinalou os problemas: valores extremos, relatórios em falta, inconsistências internas. O módulo Ajustes da qualidade dos dados continua a partir daí.
+
+Em vez de descartar os valores assinalados, o FASTR substitui-os por estimativas a partir do histórico de cada unidade sanitária, como substituir uma leitura de contador ilegível pela média dos meses vizinhos. As análises de utilização de serviços e de cobertura partem assim de dados mais limpos.
+
+</div>
+<div>
 
 Para apoiar a transparência, o FASTR produz **quatro conjuntos de dados paralelos**:
 
-- **Não ajustados** - valores originais comunicados
-- **Outliers ajustados** - valores extremos substituídos
-- **Completude ajustada** - valores em falta imputados
-- **Ajustados** - todas as correções aplicadas
+- **Não ajustados:** valores originais comunicados
+- **Outliers ajustados:** valores extremos substituídos
+- **Completude ajustada:** valores em falta imputados
+- **Ajustados:** todas as correções aplicadas
 
-Os próximos slides apresentam cada ajuste e seu resultado.
+Os próximos slides apresentam cada ajuste e o seu resultado.
+
+</div>
+</div>

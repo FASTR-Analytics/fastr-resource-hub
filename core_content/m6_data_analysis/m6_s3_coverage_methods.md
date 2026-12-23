@@ -24,29 +24,20 @@ The numerator is easy — it's what facilities report in DHIS2. But the **denomi
 
 The denominator is not one number: it is a different group for every service.
 
-<div style="font-size: 0.85em;">
-
 | Service | Target population (denominator) |
 |---|---|
 | **ANC1, ANC4** | Pregnant women in the period |
-| **Skilled delivery** | Live births |
-| **Postnatal care — mother** | Live births |
-| **BCG (at birth)** | Live births |
+| **Skilled delivery, BCG (at birth), postnatal care (mother), PNC1 (newborn)** | Live births |
 | **PENTA1, PENTA3** | Surviving infants in the age-eligible cohort |
 | **Measles 1 (9 months)** | Surviving infants aged 9–12 months |
-| **PNC1 — newborn** | Live births |
-
-</div>
 
 ---
 
 ## How FASTR deduces the denominator
 
-**Example.** A survey says 80% of pregnant women receive ANC1. The HMIS reports 10,000 ANC1 visits. So there are roughly **10,000 ÷ 0.80 = 12,500 pregnancies** in that period.
+**Example.** A survey says 80% of pregnant women receive ANC1, and the HMIS reports 10,000 ANC1 visits: so there are about **10,000 ÷ 0.80 = 12,500 pregnancies** in that period. The demographic cascade then gives deliveries, live births and surviving infants, using country rates for pregnancy loss, stillbirths, twins and infant mortality.
 
-The demographic cascade then gives deliveries, live births and surviving infants, using country rates for pregnancy loss, stillbirths, twins and infant mortality.
-
-![The denominator calculation chain h:320](../../resources/diagrams/denominator_cascade_example.svg)
+![The denominator calculation chain](../../resources/diagrams/denominator_cascade_example.svg)
 
 <!--
 PRESENTER NOTES:

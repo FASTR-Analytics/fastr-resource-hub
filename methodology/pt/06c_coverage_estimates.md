@@ -655,14 +655,14 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m6_11 -->
 ## Derivar denominadores a partir dos pontos de entrada
 
-Cada indicador HMIS (CPN1, partos, BCG, Penta1) serve de **ponto de entrada** para calcular denominadores. A partir de qualquer ponto de entrada, a cascata deriva outras populações nos dois sentidos:
+Cada indicador HMIS (CPN1, partos, BCG, Penta1) serve de **ponto de entrada** para calcular denominadores. A partir daí, a cascata deriva as outras populações nos dois sentidos:
 
-- **Para a frente:** aplicar taxas de mortalidade/perda para descer na cascata
+- **Para a frente:** aplicar taxas de mortalidade/perda
   - *Exemplo:* elegíveis para a DPT → elegíveis para Sarampo1 → elegíveis para Sarampo2
-- **Para trás:** inverter as taxas de mortalidade (voltar a somar as mortes) para subir na cascata
+- **Para trás:** inverter as taxas de mortalidade (voltar a somar as mortes)
   - *Exemplo:* Penta1 → nados-vivos → nascimentos → gravidezes
 
-Isto dá-nos **várias estimativas independentes do denominador** para cada população-alvo. A plataforma mantém depois uma cadeia, comparando as cadeias CPN1, parto e Penta1 com o WPP da ONU.
+Isto dá **várias estimativas independentes do denominador** para cada população-alvo. A plataforma mantém uma: a cadeia CPN1, parto ou Penta1 mais próxima do WPP da ONU.
 
 <!--
 NOTAS DO APRESENTADOR:
@@ -706,19 +706,19 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m6_14 -->
 ## Resultado da cobertura: tendências nacionais
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Cobertura nacional h:320](../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
+![Cobertura nacional](../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**O que se vê:** gráfico de linhas que mostra a cobertura ao longo do tempo. Preto = inquérito, Cinzento = derivado do HMIS, Vermelho = projetado.
+**O que se vê:** Cobertura ao longo do tempo. Preto = inquérito, cinzento = derivado do HMIS, vermelho = projetado.
 
-**Fórmula:** % de cobertura = (serviços / população-alvo) × 100
+**Fórmula:** % de cobertura = serviços / população-alvo × 100
 
-**Interpretação:** compare os valores do HMIS e dos inquéritos — grandes diferenças sugerem problemas de denominador. Os valores projetados prolongam os inquéritos usando as tendências do HMIS.
+**Interpretação:** Grandes diferenças entre HMIS e inquérito sugerem problemas de denominador. Os valores projetados prolongam os inquéritos com as tendências do HMIS.
 
 </div>
 </div>
@@ -799,29 +799,20 @@ O numerador é fácil — é o que as unidades sanitárias reportam no DHIS2. Ma
 
 O denominador não é um número único: é um grupo diferente para cada serviço.
 
-<div style="font-size: 0.85em;">
-
 | Serviço | População-alvo (denominador) |
 |---|---|
 | **CPN1, CPN4** | Mulheres grávidas no período |
-| **Parto assistido por pessoal qualificado** | Nados-vivos |
-| **Cuidados pós-natais — mãe** | Nados-vivos |
-| **BCG (ao nascer)** | Nados-vivos |
+| **Parto assistido por pessoal qualificado, BCG (ao nascer), cuidados pós-natais (mãe), PNC1 (recém-nascido)** | Nados-vivos |
 | **PENTA1, PENTA3** | Lactentes sobreviventes elegíveis pela idade |
 | **Sarampo 1 (9 meses)** | Lactentes sobreviventes com 9–12 meses de idade |
-| **PNC1 — recém-nascido** | Nados-vivos |
-
-</div>
 
 ---
 
 ## Como o FASTR deduz o denominador
 
-**Exemplo.** Um inquérito indica que 80% das mulheres grávidas recebem CPN1. O HMIS reporta 10.000 consultas CPN1. Há, portanto, cerca de **10.000 ÷ 0,80 = 12.500 gravidezes** nesse período.
+**Exemplo.** Um inquérito indica que 80% das mulheres grávidas recebem CPN1, e o HMIS reporta 10.000 consultas CPN1: há, portanto, cerca de **10.000 ÷ 0,80 = 12.500 gravidezes** nesse período. A cascata demográfica dá depois os partos, os nados-vivos e os lactentes sobreviventes, com as taxas do país (perdas de gravidez, nados-mortos, gémeos, mortalidade infantil).
 
-A cascata demográfica dá depois os partos, os nados-vivos e os lactentes sobreviventes, com as taxas do país (perdas de gravidez, nados-mortos, gémeos, mortalidade infantil).
-
-![A cadeia de cálculo do denominador h:320](../resources/diagrams_pt/denominator_cascade_example.svg)
+![A cadeia de cálculo do denominador](../resources/diagrams_pt/denominator_cascade_example.svg)
 
 <!--
 NOTAS DO APRESENTADOR:
@@ -832,11 +823,20 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m6_s3c -->
 ## Exemplo de cobertura: CPN4+
 
-**Numerador** = mulheres grávidas com quatro ou mais consultas pré-natais, retirado diretamente do DHIS2. **Denominador** = número total de gravidezes na população no mesmo período.
+<div class="columns">
+<div>
 
-O numerador é fácil: as unidades sanitárias reportam-no todos os meses. O denominador é a parte difícil: o DHIS2 não contém uma contagem de gravidezes, e sem um denominador defensável a percentagem de cobertura não tem significado.
+**Numerador** = mulheres grávidas com quatro ou mais consultas pré-natais, reportado todos os meses no DHIS2. **Denominador** = todas as gravidezes da população no mesmo período.
 
-![Fórmula da cobertura para CPN4+ h:280](../resources/diagrams_pt/coverage_example_anc4.svg)
+O denominador é a parte difícil: o DHIS2 não conta as gravidezes e, sem um denominador fiável, a cobertura não tem significado.
+
+</div>
+<div>
+
+![Fórmula da cobertura para CPN4+](../resources/diagrams_pt/coverage_example_anc4.svg)
+
+</div>
+</div>
 
 <!--
 NOTAS DO APRESENTADOR:
@@ -869,13 +869,13 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m6_s3ga -->
 ## Usar as relações demográficas para estimar os denominadores
 
-Quando se tem um ponto de entrada — por exemplo, o número de gravidezes a partir da CPN1 — é possível encadear rácios demográficos para calcular a população-alvo de todos os outros serviços. Cada seta da cascata é uma taxa definida no módulo, com um valor predefinido que pode ser substituído por números nacionais (DHS, UN IGME, estatísticas vitais):
+A partir de um ponto de entrada (por exemplo, as gravidezes obtidas da CPN1), encadeiam-se rácios demográficos para obter a população-alvo de cada outro serviço. Cada seta da cascata é uma taxa do módulo; o valor predefinido pode ser substituído por números nacionais (DHS, UN IGME, estatísticas vitais):
 
-- Gravidezes → nados-vivos usa as taxas de perda de gravidez, de gémeos e de nados-mortos
-- Nados-vivos → lactentes elegíveis para a DPT usa a mortalidade neonatal
-- Lactentes elegíveis para a DPT → crianças elegíveis para o sarampo usa a mortalidade pós-neonatal
+- Gravidezes → nados-vivos: perda de gravidez, gémeos, nados-mortos
+- Nados-vivos → lactentes elegíveis para a DPT: mortalidade neonatal
+- Elegíveis para a DPT → elegíveis para o sarampo: mortalidade pós-neonatal
 
-Combinando a cadeia, o FASTR consegue deduzir o denominador de qualquer serviço a partir de qualquer dado de entrada.
+Com a cadeia, o FASTR deduz o denominador de qualquer serviço a partir de um único dado de entrada.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3h -->
@@ -887,14 +887,14 @@ Combinando a cadeia, o FASTR consegue deduzir o denominador de qualquer serviço
 <!-- SLIDE:m6_s3j -->
 ## Quatro cadeias paralelas, vence a que melhor se ajusta
 
-A CPN1 não é o único ponto de entrada. O FASTR faz o mesmo cálculo retroativo a partir de **quatro serviços diferentes**:
+O FASTR faz o mesmo cálculo retroativo a partir de **quatro serviços**:
 
 - **CPN1** → estima as gravidezes
 - **Parto institucional** → estima os nados-vivos
 - **BCG** → estima os nados-vivos *(apenas nacional)*
 - **Penta1** → estima os lactentes elegíveis para a DPT
 
-Cada ponto de entrada produz uma cascata completa. O FASTR compara depois as cadeias CPN1, parto e Penta1 com as Perspectivas da População Mundial das Nações Unidas e **mantém a cadeia cujo rácio mediano está mais próximo de 1,0**. A BCG fica fora desta escolha automática e só pode ser escolhida manualmente. A cadeia selecionada é depois aplicada de forma uniforme a todos os indicadores, para que as estimativas de cobertura em todo o país sejam internamente coerentes.
+Cada ponto de entrada produz uma cascata completa. O FASTR compara as cadeias CPN1, parto e Penta1 com o WPP da ONU e **mantém a de rácio mediano mais próximo de 1,0**. A BCG fica fora desta escolha automática; só pode ser escolhida manualmente. A cadeia escolhida aplica-se a todos os indicadores, para estimativas coerentes no país.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s3g -->
@@ -912,19 +912,19 @@ Cada ponto de entrada produz uma cascata completa. O FASTR compara depois as cad
 <!-- SLIDE:m6_s4 -->
 ## Resultado da cobertura: tendências nacionais
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Cobertura nacional h:320](../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
+![Cobertura nacional](../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**O que se vê:** gráfico de linhas que mostra a cobertura ao longo do tempo. Preto = inquérito, Cinzento = derivado do HMIS, Vermelho = projetado.
+**O que se vê:** Cobertura ao longo do tempo. Preto = inquérito, cinzento = derivado do HMIS, vermelho = projetado.
 
-**Fórmula:** % de cobertura = (serviços / população-alvo) × 100
+**Fórmula:** % de cobertura = serviços / população-alvo × 100
 
-**Interpretação:** compare os valores do HMIS e dos inquéritos - grandes diferenças sugerem problemas de denominador. Os valores projetados prolongam os inquéritos usando as tendências do HMIS.
+**Interpretação:** Grandes diferenças entre HMIS e inquérito sugerem problemas de denominador. Os valores projetados prolongam os inquéritos com as tendências do HMIS.
 
 </div>
 </div>
@@ -984,11 +984,17 @@ NOTAS DO APRESENTADOR:
 
 > "O FASTR não lhe dará todas as respostas, mas pode dizer-lhe **onde procurar**."
 
+<div class="columns">
+<div>
+
 **O que o FASTR pode fazer:**
 
 - Analisar a utilização dos serviços e a cobertura por área subnacional e ao longo do tempo
 - Avaliar a prontidão dos serviços de cuidados primários e obter retorno rápido dos gestores das unidades sanitárias
 - Identificar "sinais de alerta" que pedem acompanhamento imediato
+
+</div>
+<div>
 
 **Estes dados permitem-lhe:**
 
@@ -996,6 +1002,9 @@ NOTAS DO APRESENTADOR:
 - **Corrigir o rumo** quando os programas não atingem os resultados pretendidos
 - **Identificar desvios positivos** com que aprender
 - **Compreender as causas profundas** cruzando com outras fontes de dados
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_20 -->
@@ -1019,11 +1028,17 @@ NOTAS DO APRESENTADOR:
 
 > "O FASTR não lhe dará todas as respostas, mas pode dizer-lhe **onde procurar**."
 
+<div class="columns">
+<div>
+
 **O que o FASTR pode fazer:**
 
 - Analisar a utilização dos serviços e a cobertura por área subnacional e ao longo do tempo
 - Avaliar a prontidão dos serviços de cuidados primários e obter retorno rápido dos gestores das unidades sanitárias
 - Identificar "sinais de alerta" que pedem acompanhamento imediato
+
+</div>
+<div>
 
 **Estes dados permitem-lhe:**
 
@@ -1031,4 +1046,7 @@ NOTAS DO APRESENTADOR:
 - **Corrigir o rumo** quando os programas não atingem os resultados pretendidos
 - **Identificar desvios positivos** com que aprender
 - **Compreender as causas profundas** cruzando com outras fontes de dados
+
+</div>
+</div>
 <!-- /SLIDE -->

@@ -260,24 +260,20 @@ Antes de tirar conclusões dos resultados FASTR, perguntar:
 
 Quatro armadilhas surgem com mais frequência na leitura dos resultados FASTR. Cada uma pode transformar um gráfico útil numa mensagem enganadora.
 
-<div style="display: flex; gap: 2em;">
-<div style="flex: 1;">
+<div class="columns">
+<div>
 
 **Médias que escondem diferenças**
 As médias nacionais podem esconder grandes diferenças regionais. Analisar sempre os padrões subnacionais.
-
-<br/>
 
 **Completude ≠ representatividade**
 Uma completude elevada dos relatórios não significa que os dados abranjam todos os serviços (setor privado, cuidados informais).
 
 </div>
-<div style="flex: 1;">
+<div>
 
 **Falta de contexto**
 Um padrão significa pouco sem o seu contexto. Ter em conta a sazonalidade, as mudanças de política e os choques externos.
-
-<br/>
 
 **Sobreinterpretar o ruído**
 As subidas e descidas de curto prazo podem ser variação normal. Dar atenção às tendências sustentadas e às grandes mudanças.
@@ -291,24 +287,20 @@ As subidas e descidas de curto prazo podem ser variação normal. Dar atenção 
 
 Cada módulo FASTR exige as suas próprias verificações antes de se tirar conclusões.
 
-<div style="display: flex; gap: 2em;">
-<div style="flex: 1;">
+<div class="columns">
+<div>
 
 **Avaliação da qualidade dos dados**
 Uma pontuação baixa pode refletir a introdução dos dados, e não a qualidade dos serviços. Identificar a componente em causa (completude, valores atípicos, consistência).
-
-<br/>
 
 **Utilização dos serviços**
 Distinguir padrões sazonais de perturbações reais. Comparar com o mesmo período do ano anterior isola as mudanças no programa.
 
 </div>
-<div style="flex: 1;">
+<div>
 
 **Estimativas de cobertura**
 Uma cobertura acima de 100% indica que o HMIS e a estimativa da população não coincidem. Verificar se o denominador corresponde à população servida.
-
-<br/>
 
 **Em todos os módulos**
 Analisar os padrões a vários níveis geográficos. A desagregação subnacional mostra muitas vezes o que os números nacionais escondem.
@@ -379,15 +371,15 @@ Um roteiro de utilização dos dados é um plano sobre a forma como os resultado
 <!-- SLIDE:m7c_1 -->
 ## Compreender o público: mapeamento do utilizador
 
-Antes de produzir materiais, saber quem os vai utilizar e como. Cinco perguntas:
+Quem vai usar os materiais, e como? Cinco perguntas:
 
 1. **Quem é o utilizador final?** Chefe da direção regional de saúde, decisor nacional, gestor de programa?
-2. **O que precisa de fazer com o relatório?** Tomar uma decisão, discuti-lo numa reunião, atribuir recursos?
+2. **O que vai fazer com o relatório?** Decidir, discutir, atribuir recursos?
 3. **O que precisa de saber acima de tudo?** Grandes tendências, resultados detalhados, comparações entre regiões ou distritos?
-4. **O que aprecia nos relatórios atuais, e o que não aprecia?** Mapas e scorecards? Texto a mais, detalhe técnico a mais?
+4. **O que aprecia ou não nos relatórios atuais?** Mapas e scorecards? Texto ou detalhe técnico a mais?
 5. **Como quer receber a informação?** Diapositivos, nota breve, mensagens-chave, gráficos, mapas, painel?
 
-Públicos diferentes precisam de produtos diferentes a partir dos mesmos dados.
+Mesmos dados, produtos diferentes para cada público.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7d_1 -->
@@ -412,6 +404,9 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m7d_1a -->
 ## Dos dados à história: exemplo
 
+<div class="columns">
+<div>
+
 **Os dados**
 
 No 1.º trimestre de 2026, as CPN1 na Região Norte desceram 18%, a maior queda em três anos; a Penta1 e a BCG, 10–12%.
@@ -420,9 +415,15 @@ No 1.º trimestre de 2026, as CPN1 na Região Norte desceram 18%, a maior queda 
 
 > As CPN1 na Região Norte desceram 18% no 1.º trimestre de 2026; a Penta1 e a BCG também desceram.
 
+</div>
+<div>
+
 **A história** *(público: diretor dos CSP, decisão: onde enviar as equipas de supervisão)*
 
 > Os serviços materno-infantis da Região Norte desceram em conjunto neste trimestre. Quando três indicadores descem juntos, uma perturbação dos serviços é mais provável do que um problema de dados. Os três distritos que explicam a queda devem receber supervisão antes do fim do 2.º trimestre.
+
+</div>
+</div>
 
 A história nomeia o público, diz porque a queda é provavelmente real e acaba com uma ação e um prazo.
 <!-- /SLIDE -->
@@ -480,14 +481,20 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m7e_1b -->
 ## Seis perguntas para passar à ação
 
-1. **Que problema mostram os nossos resultados?**
+<div class="columns">
+<div>
+
+1. **Que problema mostram os resultados?**
    *p. ex., baixa cobertura de CPN1, muita anemia na primeira CPN, poucos testes de hemoglobina.*
 
-2. **Que fatores de contexto explicam estes resultados?**
+2. **Que fatores explicam estes resultados?**
    *p. ex., testes de hemoglobina muitas vezes em rutura; as grávidas não voltam às consultas.*
 
 3. **Que decisões se podem tomar?**
    *p. ex., reforçar a sensibilização sobre o teste de hemoglobina; formar o pessoal no calendário dos testes.*
+
+</div>
+<div>
 
 4. **Que constrangimentos podem bloquear os nossos esforços?**
    *p. ex., poucos hemoglobinómetros e registos de CPN na periferia; pouca confiança das grávidas.*
@@ -496,6 +503,9 @@ NOTAS DO APRESENTADOR:
    *p. ex., supervisionar as unidades periféricas para verificar se o teste é feito.*
 
 6. **Quando agir? Quem é responsável? Como medir o sucesso?**
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7f_1 -->
@@ -522,21 +532,30 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m7f_1a -->
 ## Revisão pelos pares dos planos de ação
 
+<div class="columns">
+<div>
+
 **Formar pares** com a equipa de outro país.
 
 **Trocar os planos de ação.** Ler o plano da outra equipa como se tivéssemos de o executar.
 
-**Usar esta lista de verificação durante a leitura:**
-
-- [ ] A ação é **específica**: é claro o que é feito, por quem e até quando?
-- [ ] Está na **esfera de controlo ou de influência** da equipa, e não apenas na de preocupação?
-- [ ] Tem uma **medida de sucesso** verificável no próximo trimestre?
-- [ ] O **responsável está identificado**: uma pessoa ou função, e não apenas um departamento?
-- [ ] Os **constrangimentos estão reconhecidos**: o que pode impedir a execução?
-
 **Preparar comentários:** duas coisas claras e acionáveis, e duas sugestões para melhorar o plano.
 
 **Partilhar:** cada par apresenta a sua ação mais forte e uma sugestão que recebeu.
+
+</div>
+<div>
+
+**Usar esta lista durante a leitura:**
+
+- [ ] A ação é **específica**: o que é feito, por quem e até quando?
+- [ ] Está na **esfera de controlo ou de influência**, e não só na de preocupação?
+- [ ] Tem uma **medida de sucesso** verificável no próximo trimestre?
+- [ ] O **responsável está identificado**: pessoa ou função, não só um departamento?
+- [ ] Os **constrangimentos estão reconhecidos**: o que pode impedir a execução?
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 ---

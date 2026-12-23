@@ -166,73 +166,87 @@ Un cas d'utilisation des données est un scénario spécifique dans lequel les d
 
 Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de l'Initiative nationale de renouvellement du secteur de la santé -- et contribue au renforcement des systèmes en parallèle.
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1;">
+<div class="columns">
+<div>
 
-![Exemple FASTR Nigeria 1 h:230](resources/screenshots/country_examples/nigeria_example_1.png)
+![Exemple FASTR Nigeria 1 h:165](resources/screenshots/country_examples/nigeria_example_1.png)
 
-</div>
-<div style="flex: 1;">
-
-![Exemple FASTR Nigeria 2 h:230](resources/screenshots/country_examples/nigeria_example_2.png)
+![Exemple FASTR Nigeria 2 h:165](resources/screenshots/country_examples/nigeria_example_2.png)
 
 </div>
-</div>
-
-<div style="font-size: 0.65em;">
+<div>
 
 > "Le processus FASTR devrait ouvrir des conversations sérieuses qui mèneront à des améliorations du système. Il ne s'agit pas de sélectionner un indicateur qui ne nous donnera pas de bonnes informations. Il s'agit d'utiliser ce processus FASTR pour prendre de meilleures décisions et réorganiser le système."
 >
 > — **Dr. Anthony Adoghe**, Directeur du suivi-évaluation, Ministère fédéral de la Santé et de la Protection sociale
 
 </div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a2 -->
 ## Guinée : suivi des progrès du dossier d'investissement
 
-<p style="font-size: 0.85em;">Le suivi trimestriel de l'utilisation des services SRMNIA-N a aidé la Guinée à suivre son dossier d'investissement et à repérer vite les problèmes, comme cette forte baisse de la vaccination début 2024.</p>
+Le suivi trimestriel de l'utilisation des services SRMNIA-N a aidé la Guinée à suivre son dossier d'investissement et à repérer vite les problèmes, comme cette forte baisse de la vaccination début 2024.
 
-![Suivi de la vaccination en Guinée h:380](resources/screenshots/country_examples/guinea_immunization.jpeg)
+![Suivi de la vaccination en Guinée](resources/screenshots/country_examples/guinea_immunization.jpeg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a3 -->
 ## Éthiopie : Suivi des résultats des programmes gouvernementaux
 
-<p style="font-size: 0.85em;">L'Éthiopie utilise l'analyse FASTR des données du SNIS pour suivre les résultats prioritaires d'un programme gouvernemental soutenu par la Banque mondiale et le GFF.</p>
+L'Éthiopie utilise l'analyse FASTR des données du SNIS pour suivre les résultats prioritaires d'un programme gouvernemental soutenu par la Banque mondiale et le GFF.
 
-![Suivi FASTR Éthiopie h:380](resources/screenshots/country_examples/ethiopia_example.png)
+![Suivi FASTR Éthiopie](resources/screenshots/country_examples/ethiopia_example.png)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a4 -->
 ## Ghana : Évaluation mensuelle de la qualité et retour aux régions
 
+<div class="columns">
+<div>
+
 **Évaluation mensuelle de la qualité et retour aux régions**
 
-- Question : Comment FASTR peut-il donner à chaque région une évaluation mensuelle automatisée de la qualité des données, avec un retour exploitable ?
-- Audience : Directions régionales de la santé, responsables de l'information sanitaire, équipes de suivi
-- Résultat : Tableaux de bord régionaux mensuels de qualité des données, avec des recommandations d'amélioration
+- Question : Comment FASTR peut-il donner à chaque région un contrôle qualité mensuel automatique, avec un retour utile ?
+- Audience : directions régionales de santé, agents d'information sanitaire, équipes de suivi
+- Résultat : tableaux de bord mensuels de qualité des données par région, avec des pistes d'amélioration
+
+</div>
+<div>
 
 **Suivi de la mise en œuvre de la politique de gratuité des SSP**
 
 - Question : La gratuité des soins de santé primaires a-t-elle augmenté l'utilisation des formations sanitaires dans les régions ?
 - Audience : Direction de la PPMED et directeurs régionaux de la santé
 - Résultat : Note trimestrielle de tendance comparant les volumes de services avant et après la politique
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b -->
 ## Quel est notre cas d'utilisation commun des données qui sera au centre de cet atelier ?
+
+<div class="columns">
+<div>
 
 Suite à d'importants changements dans la disponibilité des ressources provenant de sources externes, de nombreux pays connaissent des réductions abruptes et importantes de leur financement
 
 - Entraînant des lacunes critiques dans les programmes et les systèmes
 - Conduisant à des effets potentiellement graves sur la prestation de services et les résultats de santé pour les femmes, les enfants et les adolescents
 
+</div>
+<div>
+
 **Questions clés qui se posent :**
 
 - Quelle est l'ampleur des coupes, et quel effet ont-elles sur la prestation de services ?
 - Quelle est la meilleure façon de prioriser les ressources restantes ?
 - Quelles autres adaptations peuvent protéger et renforcer la prestation de services essentiels pour les femmes, les enfants et les adolescents ?
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b2 -->
@@ -259,34 +273,34 @@ Les résultats de FASTR et de RMET donnent une image cohérente de la prestation
 <!-- SLIDE:m1_1b4 -->
 ## Activité : identifiez vos cas d'utilisation
 
-Pensez aux décisions que votre équipe prend régulièrement. Quelles questions revenez-vous poser sans parvenir à y répondre avec les données ?
+Pensez aux décisions que votre équipe prend souvent. Quelles questions restent sans réponse dans vos données ?
 
 **Discussion guidée, en petit groupe :**
 
-- Quelles sont les 2 à 3 priorités de santé principales dans votre pays, région ou district en ce moment ?
-- Quelles questions de données reviennent le plus souvent dans vos réunions de revue ?
-- Quand vous recevez les données DHIS2, que regardez-vous en premier, et pourquoi ?
-- Que décideriez-vous différemment avec une analyse meilleure ou plus rapide ?
-- Qui sont les décideurs clés qui ont besoin des résultats analytiques de votre équipe ?
+- Vos 2 à 3 priorités de santé du moment (pays, région ou district) ?
+- Quelles questions de données reviennent le plus en réunion de revue ?
+- Dans les données DHIS2, que regardez-vous en premier, et pourquoi ?
+- Que décideriez-vous autrement avec une analyse meilleure ou plus rapide ?
+- Quels décideurs ont besoin des résultats de votre équipe ?
 
-**Remue-méninges ouvert — 5 minutes :** listez autant de cas d'utilisation potentiels que possible. Ne filtrez pas et ne jugez pas encore — pensez largement au suivi, à l'évaluation, à la planification et à la redevabilité.
+**Remue-méninges ouvert, 5 minutes :** listez autant de cas d'utilisation que possible, sans trier ni juger. Pensez suivi, évaluation, planification et redevabilité.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b5 -->
 ## Activité : développez vos cas d'utilisation
 
-En petit groupe, sélectionnez 1 à 2 cas d'utilisation issus de votre remue-méninges et développez chacun à l'aide de ce cadre. Soyez aussi précis que possible.
+En petit groupe, choisissez 1 à 2 cas d'utilisation du remue-méninges et développez chacun avec ce cadre, le plus précisément possible.
 
 **Pour chaque cas d'utilisation, définissez :**
 
 - **Question de politique** — la question précise, en une phrase
-- **Pourquoi c'est important** — la décision ou l'action qui dépend de cette analyse
-- **Audience cible** — qui recevra le résultat et agira dessus
-- **Données requises** — les indicateurs et sources de données que vous utiliserez
-- **Format du résultat** — une note, un tableau de bord ou une fiche de score
-- **Calendrier** — quand l'analyse est nécessaire, et à quelle fréquence la mettre à jour
+- **Pourquoi c'est important** — la décision ou l'action qui en dépend
+- **Audience cible** — qui reçoit le résultat et agit
+- **Données requises** — les indicateurs et sources de données
+- **Format du résultat** — note, tableau de bord ou fiche de score
+- **Calendrier** — pour quand, et à quelle fréquence la mettre à jour
 
-**Conseils pour de bons cas d'utilisation :** partez d'une vraie décision que quelqu'un doit prendre ; soyez assez précis pour commencer l'analyse dès demain ; restez réaliste avec les données et outils dont vous disposez ; et pensez à qui portera l'utilisation des résultats.
+**Conseils :** partez d'une vraie décision à prendre ; soyez assez précis pour commencer demain ; restez réaliste avec vos données et outils ; pensez à qui portera les résultats.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1c -->
@@ -384,14 +398,14 @@ L'imputation peut combler les données incomplètes, mais elle repose sur des hy
 
 **Limites des indicateurs de proportion**
 
-- Les proportions limitent la possibilité d'ajuster séparément les numérateurs et les dénominateurs pour les problèmes de qualité des données
-- Les numérateurs et les dénominateurs peuvent être affectés par différentes sources d'erreur
-- Séparer les comptes de l'estimation du dénominateur permet des ajustements plus transparents et plus souples
+- Les proportions empêchent d'ajuster séparément numérateur et dénominateur pour la qualité des données
+- Numérateur et dénominateur ont chacun leurs sources d'erreur
+- Séparer les comptes du calcul du dénominateur rend l'ajustement plus transparent et plus souple
 
 **La mortalité en tant qu'événement rare**
 
-- Les indicateurs de mortalité sont généralement de faible fréquence et ne se prêtent pas à des ajustements
-- Il est généralement préférable d'analyser ces indicateurs en utilisant des données annuelles plutôt que mensuelles ou trimestrielles
+- Les décès sont peu fréquents et se prêtent mal à l'ajustement
+- Mieux vaut les analyser par année plutôt que par mois ou trimestre
 <!-- /SLIDE -->
 
 ---

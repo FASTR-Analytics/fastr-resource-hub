@@ -6,15 +6,15 @@ paginate: true
 
 ## D'où viennent les chiffres d'un produit
 
-**Les données vivent au niveau de l'instance.** Les administrateurs les importent depuis DHIS2, une fois pour tout le pays.
+**Les données vivent au niveau de l'instance.** Les administrateurs les importent de DHIS2, une fois pour tout le pays.
 
-**Les analyses sont calculées dans un paquet de résultats.** Un administrateur sélectionne les modules et génère un paquet : un ensemble versionné de résultats déjà calculés. Un paquet est **épinglé** comme référence.
+**Les analyses sont calculées dans un paquet de résultats.** Un administrateur choisit les modules et génère un paquet versionné de résultats calculés. Un paquet est **épinglé** comme référence.
 
-**Chaque produit lit un paquet et une portée.** Une présentation, un rapport ou une visualisation les affiche dans sa ligne sur la page Produits, et dans le bouton en haut de son éditeur.
+**Chaque produit lit un paquet et une portée.** Une présentation, un rapport ou une visualisation les affiche sur sa ligne de la page Produits et dans le bouton en haut de son éditeur.
 
-- Un nouveau mois de données ? → nouveau paquet → les produits y sont basculés
+- Nouveau mois de données ? → nouveau paquet → produits basculés
 - Pour changer le paquet ou la portée d'un produit : son **menu ⋮ → Paquet de résultats et portée…**
-- Pour voir les paquets eux-mêmes : l'entrée **Résultats** de la navigation latérale
+- Pour voir les paquets : l'entrée **Résultats** de la navigation latérale
 
 <!--
 NOTES PRÉSENTATEUR :

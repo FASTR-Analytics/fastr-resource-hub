@@ -197,19 +197,19 @@ La mesure principale est le **pourcentage de variation d'une année sur l'autre*
 <!-- SLIDE:m6_1c -->
 ## Sortie de l'utilisation des services
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Nombre de services déclarés h:300](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
+![Nombre de services déclarés](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**Ce que vous voyez :** Graphique linéaire montrant les volumes de services absolus dans le temps par indicateur.
+**Ce que vous voyez :** Graphique linéaire des volumes de services dans le temps, par indicateur.
 
-**Ce que cela représente :** Nombre de services délivrés chaque mois/trimestre.
+**Ce que cela représente :** Nombre de services délivrés chaque mois ou trimestre.
 
-**Interprétation :** Repérez les tendances globales (croissance/baisse) et les chutes ou pics soudains qui nécessitent une investigation.
+**Interprétation :** Repérez les tendances globales et les chutes ou pics soudains à vérifier.
 
 </div>
 </div>
@@ -218,19 +218,19 @@ La mesure principale est le **pourcentage de variation d'une année sur l'autre*
 <!-- SLIDE:m6_1d -->
 ## Variation trimestre par trimestre
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Variation trimestre par trimestre h:300](../resources/default_outputs/Module3_QoQ_change.png)
+![Variation trimestre par trimestre](../resources/default_outputs/Module3_QoQ_change.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**Ce que vous voyez :** Diagramme à barres des totaux trimestriels. Chaque barre porte la variation en pourcentage par rapport au trimestre précédent ; les variations au-delà de ±10 % sont colorées en vert (hausse) ou en rouge (baisse).
+**Ce que vous voyez :** Totaux trimestriels. Chaque barre porte la variation en % par rapport au trimestre précédent ; au-delà de ±10 %, elle est verte (hausse) ou rouge (baisse).
 
 **Formule :** Variation TT % = (trimestre actuel – trimestre précédent) / trimestre précédent × 100
 
-**Interprétation :** Les variations signalées appellent un suivi — s'agit-il d'un vrai changement programmatique, d'un problème de données ou d'un événement attendu ?
+**Interprétation :** Vérifiez chaque variation signalée : vrai changement de programme, problème de données ou événement attendu ?
 
 </div>
 </div>
@@ -299,63 +299,70 @@ FASTR calcule l'utilisation des services à partir des données SNIS, ventilées
 <!-- SLIDE:m6_s2 -->
 ## Utilisation des services : détecter les changements
 
-Les volumes de services montent et descendent naturellement — plus de cas de paludisme en saison des pluies, par exemple. Comment distinguer une **variation normale** d'une **vraie perturbation** ?
+Les volumes varient naturellement (plus de paludisme en saison des pluies, par exemple). Comment distinguer une **variation normale** d'une **vraie perturbation** ?
+
+<div class="columns">
+<div>
 
 **FASTR apprend le rythme normal** de chaque indicateur dans chaque zone :
-- Tendance à long terme (les services augmentent-ils ou diminuent-ils ?)
-- Saisonnalité (quels mois sont habituellement plus élevés ?)
+
+- Tendance à long terme (hausse ou baisse des services ?)
+- Saisonnalité (quels mois sont d'habitude plus élevés ?)
+
+</div>
+<div>
 
 Puis il compare les **volumes observés** aux **volumes attendus** :
 
-- **En dessous** de l'attendu → perturbation potentielle (rupture de stock ? grève ? conflit ?)
-- **Au-dessus** de l'attendu → hausse inhabituelle (campagne de vaccination ? nouveau programme ?)
+- **En dessous** → perturbation possible (rupture de stock ? grève ? conflit ?)
+- **Au-dessus** → hausse inhabituelle (campagne de vaccination ? nouveau programme ?)
 
-Le module mesure **combien de services ont été perdus ou gagnés** et sur quelle durée.
+</div>
+</div>
+
+Le module mesure **les services perdus ou gagnés**, et sur quelle durée.
 <!-- /SLIDE -->
 
 
 <!-- SLIDE:m6_s1 -->
 ## Analyse de l'utilisation des services
 
-L'analyse de l'utilisation des services suit le nombre de services de santé fournis au fil du temps, identifiant les tendances, les anomalies et les comparaisons entre les zones.
+L'analyse de l'utilisation des services suit le nombre de services de santé fournis dans le temps, pour repérer tendances et anomalies et comparer les zones.
 
-<!-- _class: output -->
+<div class="columns-text-left">
+<div>
 
-<div class="output-layout">
-<div class="output-viz">
-
-![Nombre de services déclarés h:300](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
+![Nombre de services déclarés](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
 
 </div>
-<div class="output-text">
+<div>
 
-**Ce que vous voyez :** Graphique linéaire montrant les volumes de services absolus au fil du temps par indicateur.
+**Ce que vous voyez :** Graphique linéaire des volumes de services dans le temps, par indicateur.
 
-**Ce qu'il montre :** Comptage des services fournis chaque mois/trimestre.
+**Ce que cela représente :** Nombre de services délivrés chaque mois ou trimestre.
 
-**Interprétation :** Recherchez les tendances globales (augmentation/diminution) et les baisses ou pics soudains qui peuvent nécessiter une investigation.
+**Interprétation :** Repérez les tendances globales et les chutes ou pics soudains à vérifier.
 
 </div>
 </div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s1b -->
-<!-- _class: output -->
 ## Résultat de la variation d'une année sur l'autre
 
-<div class="output-layout">
-<div class="output-viz">
+<div class="columns-text-left">
+<div>
 
-![Changement du volume de service h:300](../resources/default_outputs/Module3_1_Change_in_service_volume.png)
+![Changement du volume de service](../resources/default_outputs/Module3_1_Change_in_service_volume.png)
 
 </div>
-<div class="output-text">
+<div>
 
-**Ce que vous voyez :** Diagramme à barres des totaux par année civile. Chaque barre porte la variation en pourcentage par rapport à l'année précédente ; les variations au-delà de ±10 % sont colorées en vert (hausse) ou en rouge (baisse). Une dernière année incomplète apparaît comme une forte baisse.
+**Ce que vous voyez :** Totaux par année civile. Chaque barre porte la variation en % par rapport à l'année précédente ; au-delà de ±10 %, elle est verte (hausse) ou rouge (baisse). Une dernière année incomplète apparaît comme une forte baisse.
 
-**Formule :** Changement annuel % = (cette année - année dernière) / année dernière × 100
+**Formule :** Changement annuel % = (cette année – année dernière) / année dernière × 100
 
-**Interprétation :** Les changements signalés nécessitent un suivi - s'agit-il d'un vrai changement de programme, d'un problème de données ou d'un événement attendu ?
+**Interprétation :** Vérifiez chaque variation signalée : vrai changement de programme, problème de données ou événement attendu ?
 
 </div>
 </div>
@@ -385,22 +392,21 @@ Une hausse de 15 % des consultations postnatales est une bonne nouvelle ; la mê
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s1a -->
-<!-- _class: output -->
 ## Variation trimestrielle
 
-<div class="output-layout">
-<div class="output-viz">
+<div class="columns-text-left">
+<div>
 
-![Variation trimestrielle h:300](../resources/default_outputs/Module3_QoQ_change.png)
+![Variation trimestrielle](../resources/default_outputs/Module3_QoQ_change.png)
 
 </div>
-<div class="output-text">
+<div>
 
-**Ce que vous voyez :** Diagramme à barres des totaux trimestriels. Chaque barre porte la variation en pourcentage par rapport au trimestre précédent ; les variations au-delà de ±10 % sont colorées en vert (hausse) ou en rouge (baisse).
+**Ce que vous voyez :** Totaux trimestriels. Chaque barre porte la variation en % par rapport au trimestre précédent ; au-delà de ±10 %, elle est verte (hausse) ou rouge (baisse).
 
-**Formule :** Variation trimestrielle % = (trimestre en cours – trimestre précédent) / trimestre précédent × 100
+**Formule :** Variation TT % = (trimestre actuel – trimestre précédent) / trimestre précédent × 100
 
-**Interprétation :** Les variations signalées nécessitent un suivi — s'agit-il d'un changement réel du programme, d'un problème de données ou d'un événement attendu ?
+**Interprétation :** Vérifiez chaque variation signalée : vrai changement de programme, problème de données ou événement attendu ?
 
 </div>
 </div>

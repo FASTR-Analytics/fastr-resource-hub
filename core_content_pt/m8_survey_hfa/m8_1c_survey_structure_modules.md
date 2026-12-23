@@ -16,7 +16,7 @@ paginate: true
 
 - Choques e resiliência *(todos os trimestres)*
 - Insumos médicos *(todos os trimestres)*
-- Infraestruturas *(interrupções-chave a cada trimestre; completo uma vez por ano)*
+- Infraestruturas *(em parte todos os trimestres)*
 - Características da unidade
 - Disponibilidade de serviços
 - Financiamento
@@ -25,7 +25,7 @@ paginate: true
 - Recursos humanos e dotação de pessoal
 - Liderança e coordenação
 
-*Os módulos sem indicação são aplicados uma vez por ano.*
+*Sem indicação: uma vez por ano.*
 
 </div>
 
@@ -46,6 +46,7 @@ paginate: true
 
 <!--
 NOTAS DO APRESENTADOR:
+- Infraestruturas: as interrupções-chave são perguntadas todos os trimestres; o módulo completo uma vez por ano.
 - As perguntas provêm do quadro PHCMFI da OMS e estão harmonizadas com as ferramentas de avaliação de unidades HHFA, SARA, SPA e SDI. O resultado é um instrumento modular que os países adaptam ao seu contexto.
 - O que a ferramenta oferece: retrato atualizado do desempenho dos cuidados de saúde primários; capacidade operacional das unidades de cuidados de saúde primários; principais lacunas na prestação de serviços.
 - Os módulos opcionais incluem preparação para emergências, vacinação (com a Gavi), capacidade operacional em CPN e capacidade operacional em partos e cuidados obstétricos e neonatais de emergência (CONEm).

@@ -8,13 +8,13 @@ paginate: true
 
 **Os dados vivem ao nível da instância.** Os administradores importam-nos do DHIS2, uma vez para todo o país.
 
-**As análises são calculadas num pacote de resultados.** Um administrador escolhe os módulos e gera um pacote: um conjunto versionado de resultados já calculados. Um pacote fica **fixado** como referência.
+**As análises são calculadas num pacote de resultados.** Um administrador escolhe os módulos e gera um pacote versionado de resultados calculados. Um pacote fica **fixado** como referência.
 
-**Cada produto lê um pacote e um âmbito.** Uma apresentação, um relatório ou uma visualização mostram-nos na sua linha na página Produtos, e no botão no topo do seu editor.
+**Cada produto lê um pacote e um âmbito.** Uma apresentação, um relatório ou uma visualização mostram-nos na sua linha da página Produtos e no botão no topo do editor.
 
-- Um novo mês de dados? → novo pacote → os produtos são movidos para ele
+- Novo mês de dados? → novo pacote → produtos movidos para ele
 - Para mudar o pacote ou o âmbito de um produto: o seu **menu ⋮ → Pacote de resultados e âmbito…**
-- Para ver os próprios pacotes: a entrada **Resultados** na navegação lateral
+- Para ver os pacotes: a entrada **Resultados** na navegação lateral
 
 <!--
 NOTAS DO APRESENTADOR:

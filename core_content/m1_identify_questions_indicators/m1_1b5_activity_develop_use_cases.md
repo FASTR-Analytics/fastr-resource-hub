@@ -6,15 +6,15 @@ paginate: true
 
 ## Activity: develop your use cases
 
-In your small group, select 1–2 use cases from your brainstorm and develop each one using this framework. Be as specific as possible.
+In your small group, pick 1–2 use cases from the brainstorm and develop each with this framework, as specifically as possible.
 
 **For each use case, define:**
 
 - **Policy question** — the specific question, in one sentence
-- **Why it matters** — the decision or action that depends on this analysis
-- **Target audience** — who will receive and act on the output
-- **Data required** — the indicators and data sources you will use
-- **Output format** — a brief, a dashboard, or a scorecard
-- **Timeline** — when the analysis is needed, and how often to update it
+- **Why it matters** — the decision or action that depends on it
+- **Target audience** — who receives the output and acts on it
+- **Data required** — the indicators and data sources
+- **Output format** — brief, dashboard, or scorecard
+- **Timeline** — when it is needed, and how often to update it
 
-**Tips for strong use cases:** start with a real decision someone needs to make; be specific enough to start the analysis tomorrow; keep it feasible with the data and tools you have; and think about who will champion the findings.
+**Tips:** start from a real decision; be specific enough to start tomorrow; stay realistic with your data and tools; think about who will champion the findings.

@@ -8,15 +8,15 @@ paginate: true
 
 **Seja específico sobre:**
 
-- Qual o serviço - "CPN1" em vez de "serviços de cuidados pré-natais"
-- Qual o período de tempo - "últimos 12 meses" ou "2024"
-- Qual a localização - "Banadir" ou "todas as regiões"
+- O serviço: "CPN1" em vez de "serviços de cuidados pré-natais"
+- O período: "últimos 12 meses" ou "2024"
+- O local: "Banadir" ou "todas as regiões"
 
-**Pode pedir:** Gráficos, explicações, comparações, relatórios, quadros de dados
+**Pode pedir:** gráficos, explicações, comparações, relatórios, quadros de dados
 
-**As perguntas de seguimento são ótimas**
+**As perguntas de seguimento funcionam muito bem:**
 
-1. Começar de forma abrangente: "Mostre-me os resultados da qualidade dos dados por região"
-2. Reduzir: "E que tal apenas indicadores de CPN?"
+1. Começar em geral: "Mostre a qualidade dos dados por região"
+2. Restringir: "E só os indicadores de CPN?"
 3. Ir mais fundo: "Porque é que a região Norte é tão baixa?"
-4. Tomar medidas: "Criar um diapositivo sobre isto para a minha apresentação"
+4. Agir: "Crie um diapositivo sobre isto para a apresentação"

@@ -15,13 +15,13 @@ paginate: true
 ## Atividade: Crie sua primeira visualização
 
 **O que você aprenderá**
-O que a filtragem e a desagregação fazem com um gráfico e quando usar uma predefinição em vez da opção Personalizar.
+Como filtrar e desagregar um gráfico, e quando preferir uma predefinição a Personalizar.
 
 **O que vai praticar**
-- Criar uma série temporal de volumes mensais de CPN1
-- Construir o mesmo para o BCG
+- Criar uma série temporal mensal de CPN1
+- Fazer o mesmo para o BCG
 - Criar um gráfico para um indicador à sua escolha
-- Cada um fica na sua própria pasta (não existe Guardar: as edições são armazenadas em direto)
+- Guardar cada gráfico na sua pasta (gravação automática)
 
 </div>
 

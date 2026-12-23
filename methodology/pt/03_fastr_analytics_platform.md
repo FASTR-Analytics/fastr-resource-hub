@@ -200,11 +200,11 @@ A plataforma avalia automaticamente a integridade e a precisão dos dados, geran
 <!-- SLIDE:m3_1 -->
 ## Plataforma analítica FASTR
 
-A **plataforma analítica FASTR** é uma ferramenta baseada na web concebida para apoiar a avaliação da qualidade, o ajuste e a análise de dados de saúde de rotina.
+A **plataforma analítica FASTR** é uma ferramenta web para avaliar a qualidade dos dados de saúde de rotina, ajustá-los e analisá-los.
 
-Permite aos utilizadores carregar e analisar dados de várias fontes, incluindo o DHIS2, com métodos estatísticos integrados para gerar um conjunto de dados ajustado e realizar análises prioritárias sobre indicadores selecionados.
+Importa dados de várias fontes, incluindo o DHIS2, e os seus métodos estatísticos integrados produzem um conjunto de dados ajustado e análises prioritárias sobre os indicadores escolhidos.
 
-A plataforma oferece uma interface intuitiva para a realização de análises e disponibiliza opções flexíveis para a visualização e exportação de resultados.
+A sua interface intuitiva oferece opções flexíveis para visualizar e exportar resultados.
 
 <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
 
@@ -243,9 +243,18 @@ A plataforma oferece uma interface intuitiva para a realização de análises e 
 <!-- SLIDE:m3_1c -->
 ## Dos dados ao relatório: à mão e com o FASTR
 
-![O relatório mensal à mão e com o FASTR w:580](../resources/diagrams_pt/workflow_manual_vs_fastr.svg)
+<div class="columns-image-right">
+<div>
 
 À mão, cada relatório é refeito a partir de uma exportação do DHIS2. Com o FASTR, o relatório está **ligado a um pacote de resultados**: basta passá-lo para o pacote do novo mês e todos os gráficos se atualizam.
+
+</div>
+<div>
+
+![O relatório mensal à mão e com o FASTR](../resources/diagrams_pt/workflow_manual_vs_fastr.svg)
+
+</div>
+</div>
 
 <!--
 PRESENTER NOTES:

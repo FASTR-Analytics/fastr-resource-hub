@@ -28,6 +28,10 @@ import path from 'node:path'
 const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const args = process.argv.slice(2)
 const themeCss = args.find(a => !a.startsWith('--')) || 'fastr-theme.css'
+// --only=a.md,b.md measures just those files; --dry prints without writing the map.
+const onlyArg = args.find(a => a.startsWith('--only='))
+const ONLY = onlyArg ? new Set(onlyArg.slice(7).split(',').filter(Boolean)) : null
+const DRY = args.includes('--dry') || !!ONLY
 const threshold = Number((args.find(a => a.startsWith('--threshold=')) || '--threshold=8').split('=')[1])
 const themePath = path.resolve(REPO_ROOT, themeCss)
 const themeText = fs.readFileSync(themePath, 'utf8')
@@ -84,6 +88,7 @@ for (const { lang, dir } of LANGS) {
       if (!f.endsWith('.md')) continue
       const body = stripFrontmatter(fs.readFileSync(path.join(folderPath, f), 'utf8'))
       if (!body || SKIP_CLASS.test(body)) continue
+      if (ONLY && !ONLY.has(f)) continue
       // Ground-truth section count = how many slide <svg> elements Marp renders
       // (match the opening tag, not CSS references to the attribute).
       const sections = (newMarp().render(wrap(body)).html.match(/<svg[^>]*data-marpit-svg/g) || []).length
@@ -102,10 +107,16 @@ async function measure(bodies) {
   const { html, css } = newMarp().render(wrap(bodies.join('\n\n---\n\n')))
   const page = await browser.newPage()
   await page.setViewport({ width: 1280, height: 720 })
-  await page.setContent(
-    `<!doctype html><html><head><style>${css}</style></head><body>${html}</body></html>`,
-    { waitUntil: 'networkidle0', timeout: 120000 }
-  )
+  // Load from a file two folders below the repo root so the slides' relative
+  // picture paths (../../resources/...) resolve and pictures take their real
+  // height; setContent on about:blank leaves them unloaded and zero-height.
+  const tmpDir = path.join(REPO_ROOT, '.measure_tmp', 'deck')
+  fs.mkdirSync(tmpDir, { recursive: true })
+  const tmpFile = path.join(tmpDir, `page-${process.pid}.html`)
+  fs.writeFileSync(tmpFile,
+    `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${html}</body></html>`)
+  await page.goto(pathToFileURL(tmpFile).href, { waitUntil: 'networkidle0', timeout: 120000 })
+  fs.rmSync(tmpFile, { force: true })
   await page.evaluate(() => document.fonts.ready)
   await new Promise(r => setTimeout(r, 150))
   const over = await page.$$eval('svg[data-marpit-svg] foreignObject > section', (secs) =>
@@ -156,7 +167,8 @@ files.forEach((f, i) => {
 })
 for (const { lang } of LANGS) for (const k of ['compact', 'split', 'flag']) map[lang][k].sort()
 
-fs.writeFileSync(path.join(REPO_ROOT, 'tools', 'overflow_map.json'), JSON.stringify(map, null, 2) + '\n')
+if (!DRY) fs.writeFileSync(path.join(REPO_ROOT, 'tools', 'overflow_map.json'), JSON.stringify(map, null, 2) + '\n')
+else console.log('(check only: overflow_map.json not written)')
 
 // Non-silent report.
 console.log(`\nmeasured ${files.length} files / ${totalSections} slides · theme ${path.basename(themePath)} · threshold ${threshold}px`)
@@ -173,4 +185,4 @@ const show = (title, v) => {
 show('compact (auto-applied at build)', 'compact')
 show('split (needs restructuring · tier 2)', 'split')
 show('flag (image/diagram · manual)', 'flag')
-console.log(`\nwrote tools/overflow_map.json\n`)
+if (!DRY) console.log(`\nwrote tools/overflow_map.json\n`)

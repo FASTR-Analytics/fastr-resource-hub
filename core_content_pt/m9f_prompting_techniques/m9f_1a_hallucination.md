@@ -8,6 +8,9 @@ paginate: true
 
 ## Quando a IA inventa coisas
 
+<div class="columns">
+<div>
+
 Uma resposta segura nem sempre é uma resposta correta. A IA tenta ser útil e, quando não sabe algo, muitas vezes **preenche com uma resposta plausível** em vez de dizer "não sei": um número, um nome, uma data.
 
 **O que merece uma segunda leitura:**
@@ -16,9 +19,15 @@ Uma resposta segura nem sempre é uma resposta correta. A IA tenta ser útil e, 
 - Um valor arredondado ("cerca de um milhão", "quase metade") que devia ser exato
 - Um nome, uma data ou uma citação que não reconhece
 
+</div>
+<div>
+
 **Uma verificação simples:** pergunte à IA *"de onde veio isto?"* e confirme nos seus dados ou num documento que carregou. Se a IA não o mostrar, trate-o como um rascunho por confirmar.
 
 O seu papel não é policiar a IA: é **trazer o discernimento** que a IA não tem.
+
+</div>
+</div>
 
 <!--
 NOTAS DO APRESENTADOR:

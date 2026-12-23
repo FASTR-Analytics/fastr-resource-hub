@@ -10,10 +10,10 @@ paginate: true
 
 - [ ] Formatar o relatório (tipos de letra, cores, disposição)
 - [ ] Discutir o público-alvo e ajustar a linguagem
-- [ ] Acrescentar secções sobre temas ou áreas subnacionais importantes para os decisores
+- [ ] Acrescentar secções sobre temas ou áreas subnacionais-chave
 
-Com o relatório principal pronto, pode pedir à IA para acrescentar uma ou ambas as secções seguintes.
+Com o relatório pronto, a IA pode acrescentar uma ou ambas as secções:
 
-**Para a análise regional:** Selecione o prompt **"Standardized Report Generation - Prompt 2: Regional Disruptions Analysis"** na biblioteca de prompts. Gera um diapositivo por região com os volumes de serviços reais vs. esperados.
+**Para a análise regional:** prompt **"Standardized Report Generation - Prompt 2: Regional Disruptions Analysis"** da biblioteca: um diapositivo por região, volumes reais vs. esperados.
 
-**Para a avaliação da qualidade dos dados:** Selecione o prompt **"Standardized Report Generation - Prompt 3: Data Quality Assessment"** na biblioteca de prompts. Acrescenta um anexo com visualizações e interpretação da avaliação da qualidade dos dados.
+**Para a avaliação da qualidade dos dados:** prompt **"Standardized Report Generation - Prompt 3: Data Quality Assessment"** da biblioteca: um anexo com visualizações e interpretação.

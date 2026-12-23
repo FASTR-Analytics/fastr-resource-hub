@@ -702,19 +702,19 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_14 -->
 ## Coverage output: National trends
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Coverage national h:320](../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
+![Coverage national](../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**What you see:** Line chart showing coverage over time. Black = survey, Gray = HMIS-derived, Red = projected.
+**What you see:** Coverage over time. Black = survey, gray = HMIS-derived, red = projected.
 
-**Formula:** Coverage % = (services / target population) × 100
+**Formula:** Coverage % = services / target population × 100
 
-**Interpretation:** Compare HMIS and survey values — large gaps suggest denominator issues. Projected values extend surveys using HMIS trends.
+**Interpretation:** Large gaps between HMIS and survey values suggest denominator issues. Projected values extend surveys using HMIS trends.
 
 </div>
 </div>
@@ -795,29 +795,20 @@ The numerator is easy — it's what facilities report in DHIS2. But the **denomi
 
 The denominator is not one number: it is a different group for every service.
 
-<div style="font-size: 0.85em;">
-
 | Service | Target population (denominator) |
 |---|---|
 | **ANC1, ANC4** | Pregnant women in the period |
-| **Skilled delivery** | Live births |
-| **Postnatal care — mother** | Live births |
-| **BCG (at birth)** | Live births |
+| **Skilled delivery, BCG (at birth), postnatal care (mother), PNC1 (newborn)** | Live births |
 | **PENTA1, PENTA3** | Surviving infants in the age-eligible cohort |
 | **Measles 1 (9 months)** | Surviving infants aged 9–12 months |
-| **PNC1 — newborn** | Live births |
-
-</div>
 
 ---
 
 ## How FASTR deduces the denominator
 
-**Example.** A survey says 80% of pregnant women receive ANC1. The HMIS reports 10,000 ANC1 visits. So there are roughly **10,000 ÷ 0.80 = 12,500 pregnancies** in that period.
+**Example.** A survey says 80% of pregnant women receive ANC1, and the HMIS reports 10,000 ANC1 visits: so there are about **10,000 ÷ 0.80 = 12,500 pregnancies** in that period. The demographic cascade then gives deliveries, live births and surviving infants, using country rates for pregnancy loss, stillbirths, twins and infant mortality.
 
-The demographic cascade then gives deliveries, live births and surviving infants, using country rates for pregnancy loss, stillbirths, twins and infant mortality.
-
-![The denominator calculation chain h:320](../resources/diagrams/denominator_cascade_example.svg)
+![The denominator calculation chain](../resources/diagrams/denominator_cascade_example.svg)
 
 <!--
 PRESENTER NOTES:
@@ -828,11 +819,20 @@ PRESENTER NOTES:
 <!-- SLIDE:m6_s3c -->
 ## Service coverage example: ANC4+
 
-**Numerator** = pregnant women with four or more antenatal visits, taken directly from DHIS2. **Denominator** = total pregnancies in the population over the same period.
+<div class="columns">
+<div>
 
-The numerator is easy: facilities report it every month. The denominator is the hard part: DHIS2 holds no count of pregnancies, and without a defensible denominator the coverage percentage is meaningless.
+**Numerator** = pregnant women with four or more antenatal visits, reported by facilities to DHIS2 every month. **Denominator** = all pregnancies in the population over the same period.
 
-![Coverage formula for ANC4+ h:280](../resources/diagrams/coverage_example_anc4.svg)
+The denominator is the hard part: DHIS2 holds no count of pregnancies, and without a sound denominator the coverage percentage means nothing.
+
+</div>
+<div>
+
+![Coverage formula for ANC4+](../resources/diagrams/coverage_example_anc4.svg)
+
+</div>
+</div>
 
 <!--
 PRESENTER NOTES:
@@ -908,19 +908,19 @@ Each entry point produces a complete cascade. FASTR then compares the ANC1, deli
 <!-- SLIDE:m6_s4 -->
 ## Coverage output: National trends
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Coverage national h:320](../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
+![Coverage national](../resources/default_outputs/Module4_1_Coverage_HMIS_National.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**What you see:** Line chart showing coverage over time. Black = survey, Gray = HMIS-derived, Red = projected.
+**What you see:** Coverage over time. Black = survey, gray = HMIS-derived, red = projected.
 
-**Formula:** Coverage % = (services / target population) × 100
+**Formula:** Coverage % = services / target population × 100
 
-**Interpretation:** Compare HMIS and survey values - large gaps suggest denominator issues. Projected values extend surveys using HMIS trends.
+**Interpretation:** Large gaps between HMIS and survey values suggest denominator issues. Projected values extend surveys using HMIS trends.
 
 </div>
 </div>
@@ -979,11 +979,17 @@ PRESENTER NOTES:
 
 > "FASTR will not give you all the answers, but it can tell you **where to look**."
 
+<div class="columns">
+<div>
+
 **What FASTR can do:**
 
 - Analyze service use and coverage trends across subnational areas and over time
 - Assess service readiness of PHCs and get timely feedback from facility managers
 - Identify 'red flags' or signals that need prompt follow-up
+
+</div>
+<div>
 
 **This data allows you to:**
 
@@ -991,6 +997,9 @@ PRESENTER NOTES:
 - **Make course corrections** when programs aren't achieving intended results
 - **Identify positive deviants** to learn from
 - **Understand root causes** by triangulating with other data sources
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_20 -->
@@ -1013,11 +1022,17 @@ PRESENTER NOTES:
 
 > "FASTR will not give you all the answers, but it can tell you **where to look**."
 
+<div class="columns">
+<div>
+
 **What FASTR can do:**
 
 - Analyze service use and coverage trends across subnational areas and over time
 - Assess service readiness of PHCs and get timely feedback from facility managers
 - Identify 'red flags' or signals that need prompt follow-up
+
+</div>
+<div>
 
 **This data allows you to:**
 
@@ -1025,4 +1040,7 @@ PRESENTER NOTES:
 - **Make course corrections** when programs aren't achieving intended results
 - **Identify positive deviants** to learn from
 - **Understand root causes** by triangulating with other data sources
+
+</div>
+</div>
 <!-- /SLIDE -->

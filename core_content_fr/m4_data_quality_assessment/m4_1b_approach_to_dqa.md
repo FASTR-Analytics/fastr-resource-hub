@@ -6,14 +6,21 @@ paginate: true
 
 ## Raison d'être de l'évaluation de la qualité des données
 
+<div class="columns">
+<div>
+
 **Défi :** Les données de routine des formations sanitaires peuvent présenter des limites de qualité :
-- Les valeurs rapportées peuvent se situer en dehors des fourchettes plausibles
-- Les lacunes dans les rapports affectent la complétude des données
-- Il existe des incohérences entre les indicateurs connexes
+- Valeurs hors des fourchettes plausibles
+- Lacunes de rapportage qui réduisent la complétude
+- Incohérences entre indicateurs liés
 
-&nbsp;
+</div>
+<div>
 
-**Conséquences :** Les limites de la qualité des données affectent la prise de décision
-- Évaluations inexactes des tendances en matière de prestation de services
-- Mauvaise identification des domaines nécessitant une intervention
-- Affectation sous-optimale des ressources
+**Conséquences :** Ces limites affectent la prise de décision :
+- Tendances de prestation de services mal évaluées
+- Zones à cibler mal identifiées
+- Ressources mal réparties
+
+</div>
+</div>

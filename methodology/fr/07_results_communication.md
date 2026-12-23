@@ -260,24 +260,20 @@ Avant de tirer des conclusions à partir des résultats FASTR, posez-vous les qu
 
 Quatre pièges reviennent le plus souvent quand on lit les résultats FASTR. Chacun peut faire d'un graphique utile un message trompeur.
 
-<div style="display: flex; gap: 2em;">
-<div style="flex: 1;">
+<div class="columns">
+<div>
 
 **Des moyennes qui masquent les écarts**
 Les moyennes nationales peuvent masquer de grands écarts entre régions. Examinez toujours les tendances infranationales.
-
-<br/>
 
 **Complétude ≠ représentativité**
 Une complétude élevée des rapports ne signifie pas que les données couvrent tous les services (secteur privé, soins informels).
 
 </div>
-<div style="flex: 1;">
+<div>
 
 **Manque de contexte**
 Une tendance a peu de sens sans son contexte. Tenez compte de la saisonnalité, des changements de politique et des chocs externes.
-
-<br/>
 
 **Surinterpréter le bruit**
 Les hausses et baisses de court terme peuvent être des variations normales. Concentrez-vous sur les tendances durables et les grands changements.
@@ -291,24 +287,20 @@ Les hausses et baisses de court terme peuvent être des variations normales. Con
 
 Chaque module FASTR demande ses propres vérifications avant de conclure.
 
-<div style="display: flex; gap: 2em;">
-<div style="flex: 1;">
+<div class="columns">
+<div>
 
 **Évaluation de la qualité des données**
 Un score faible peut refléter la saisie des données, pas la qualité des services. Repérez la composante en cause (complétude, valeurs aberrantes, cohérence).
-
-<br/>
 
 **Utilisation des services**
 Distinguez variations saisonnières et vraies perturbations. Comparer avec la même période de l'année précédente isole les changements du programme.
 
 </div>
-<div style="flex: 1;">
+<div>
 
 **Estimations de la couverture**
 Une couverture supérieure à 100 % signale un écart entre le SNIS et l'estimation de population. Vérifiez que le dénominateur correspond à la population desservie.
-
-<br/>
 
 **Tous modules confondus**
 Examinez les tendances à plusieurs niveaux géographiques. La ventilation infranationale montre souvent ce que les chiffres nationaux masquent.
@@ -379,15 +371,15 @@ Une feuille de route pour l'utilisation des données est un plan qui décrit com
 <!-- SLIDE:m7c_1 -->
 ## Comprendre votre public : cartographie des utilisateurs
 
-Avant de créer des supports, cherchez à savoir qui les utilisera et comment. Cinq questions :
+Qui utilisera vos supports, et comment ? Cinq questions :
 
 1. **Qui est l'utilisateur final ?** Chef d'un bureau régional de la santé, décideur national, responsable de programme ?
-2. **Que doit-il faire du rapport ?** Prendre une décision, en discuter en réunion, allouer des ressources ?
+2. **Que fera-t-il du rapport ?** Décider, en débattre, allouer des fonds ?
 3. **Que doit-il savoir avant tout ?** Grandes tendances, résultats détaillés, comparaisons entre régions ou districts ?
-4. **Qu'apprécie-t-il dans les rapports actuels, et que leur reproche-t-il ?** Cartes et tableaux de bord ? Trop de texte, trop de détails techniques ?
-5. **Sous quelle forme veut-il recevoir l'information ?** Diaporama, note courte, messages clés, graphiques, cartes, tableau de bord ?
+4. **Qu'aime-t-il ou non dans les rapports actuels ?** Cartes et tableaux de bord ? Trop de texte ou de détails techniques ?
+5. **Sous quelle forme veut-il le recevoir ?** Diaporama, note courte, messages clés, graphiques, cartes, tableau de bord ?
 
-Des publics différents ont besoin de supports différents, à partir des mêmes données.
+Mêmes données, supports différents selon le public.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7d_1 -->
@@ -412,6 +404,9 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m7d_1a -->
 ## Des données au récit : exemple
 
+<div class="columns">
+<div>
+
 **Les données**
 
 Au T1 2026, les CPN1 de la région du Nord ont chuté de 18 %, la plus forte baisse en trois ans ; Penta1 et BCG, de 10 à 12 %.
@@ -420,9 +415,15 @@ Au T1 2026, les CPN1 de la région du Nord ont chuté de 18 %, la plus forte bai
 
 > Les CPN1 de la région du Nord ont baissé de 18 % au T1 2026 ; Penta1 et BCG baissent aussi.
 
+</div>
+<div>
+
 **Le récit** *(public : directeur des SSP ; décision : où envoyer les équipes de supervision)*
 
 > Les services de santé maternelle et infantile du Nord ont baissé ensemble ce trimestre. Quand trois indicateurs chutent à la fois, une perturbation des services est plus probable qu'un problème de données. Les trois districts à l'origine de la baisse devraient être supervisés avant la fin du T2.
+
+</div>
+</div>
 
 Le récit nomme le public, dit pourquoi la baisse est sans doute réelle et finit par une action et une échéance.
 <!-- /SLIDE -->
@@ -481,14 +482,20 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m7e_1b -->
 ## Six questions pour passer à l'action
 
-1. **Quel problème vos résultats ont-ils mis en évidence ?**
+<div class="columns">
+<div>
+
+1. **Quel problème avez-vous identifié ?**
    *Ex. : faible couverture CPN1, anémie fréquente à la première CPN, peu de dosages de l'hémoglobine.*
 
-2. **Quels facteurs du contexte expliquent ces résultats ?**
+2. **Quels facteurs expliquent ces résultats ?**
    *Ex. : tests d'hémoglobine souvent en rupture ; les femmes enceintes ne reviennent pas aux contrôles.*
 
-3. **Quelles décisions ces résultats permettent-ils ?**
+3. **Quelles décisions en découlent ?**
    *Ex. : renforcer la sensibilisation sur le dosage de l'hémoglobine ; former le personnel au calendrier des tests.*
+
+</div>
+<div>
 
 4. **Quelles contraintes pourraient bloquer vos efforts ?**
    *Ex. : peu d'hémoglobinomètres et de registres CPN en périphérie ; faible confiance des femmes enceintes.*
@@ -497,6 +504,9 @@ NOTES POUR LE PRÉSENTATEUR :
    *Ex. : superviser les formations sanitaires périphériques pour vérifier que le dosage est fait.*
 
 6. **Quand agir ? Qui est responsable ? Comment mesurer la réussite ?**
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7f_1 -->
@@ -523,21 +533,30 @@ NOTES POUR LE PRÉSENTATEUR :
 <!-- SLIDE:m7f_1a -->
 ## Revue par les pairs des plans d'action
 
+<div class="columns">
+<div>
+
 **Formez des binômes** avec une autre équipe pays.
 
-**Échangez vos plans d'action.** Lisez celui de l'autre équipe comme si l'on pouvait vous demander de le mettre en œuvre.
-
-**Utilisez cette liste pendant la lecture :**
-
-- [ ] L'action est-elle **précise** : sait-on ce qui sera fait, par qui et pour quand ?
-- [ ] Relève-t-elle de la **sphère de contrôle ou d'influence** de l'équipe, et pas seulement de la préoccupation ?
-- [ ] A-t-elle une **mesure de réussite** que l'on pourra vérifier au trimestre suivant ?
-- [ ] Le **responsable est-il nommé** : une personne ou une fonction, pas seulement un service ?
-- [ ] Les **contraintes sont-elles prises en compte** : qu'est-ce qui pourrait bloquer la mise en œuvre ?
+**Échangez vos plans d'action.** Lisez celui de l'autre équipe comme si vous deviez le mettre en œuvre.
 
 **Préparez vos retours :** deux points clairs et applicables, et deux suggestions pour renforcer le plan.
 
 **Restitution :** chaque binôme présente son action la plus solide et une suggestion reçue.
+
+</div>
+<div>
+
+**Utilisez cette liste pendant la lecture :**
+
+- [ ] L'action est-elle **précise** : quoi, par qui, pour quand ?
+- [ ] Relève-t-elle de la **sphère de contrôle ou d'influence**, pas seulement de la préoccupation ?
+- [ ] A-t-elle une **mesure de réussite** vérifiable au trimestre suivant ?
+- [ ] Le **responsable est-il nommé** : une personne ou une fonction, pas un service ?
+- [ ] Les **contraintes sont-elles prises en compte** : qu'est-ce qui pourrait bloquer ?
+
+</div>
+</div>
 <!-- /SLIDE -->
 
 ---

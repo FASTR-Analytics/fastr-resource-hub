@@ -197,19 +197,19 @@ A principal métrica é a **variação percentual anual**, que quantifica as mud
 <!-- SLIDE:m6_1c -->
 ## Produção de utilização de serviços
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Número de serviços reportados h:300](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
+![Número de serviços reportados](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**O que você vê:** Gráfico de linhas mostrando volumes absolutos de serviços ao longo do tempo por indicador.
+**O que você vê:** Gráfico de linhas dos volumes de serviços ao longo do tempo, por indicador.
 
-**O que ele mostra:** Contagem de serviços prestados a cada mês/trimestre.
+**O que ele mostra:** Contagem de serviços prestados a cada mês ou trimestre.
 
-**Interpretação:** Procure tendências gerais (aumento/diminuição) e quedas ou picos repentinos que possam necessitar de investigação.
+**Interpretação:** Procure tendências gerais e quedas ou picos repentinos a investigar.
 
 </div>
 </div>
@@ -218,19 +218,19 @@ A principal métrica é a **variação percentual anual**, que quantifica as mud
 <!-- SLIDE:m6_1d -->
 ## Variação trimestral em relação ao trimestre anterior
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Mudança de um trimestre para outro h:300](../resources/default_outputs/Module3_QoQ_change.png)
+![Mudança de um trimestre para outro](../resources/default_outputs/Module3_QoQ_change.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**O que você vê:** Gráfico de barras dos totais trimestrais. Cada barra indica a variação percentual em relação ao trimestre anterior; as variações superiores a ±10% são coloridas a verde (aumento) ou a vermelho (queda).
+**O que você vê:** Totais trimestrais. Cada barra indica a variação % em relação ao trimestre anterior; acima de ±10%, fica verde (aumento) ou vermelha (queda).
 
-**Fórmula:** Variação QoQ % = (trimestre atual - trimestre anterior) / trimestre anterior × 100
+**Fórmula:** Variação QoQ % = (trimestre atual – trimestre anterior) / trimestre anterior × 100
 
-**Interpretação:** As alterações assinaladas requerem acompanhamento - trata-se de uma alteração real do programa, de um problema de dados ou de um evento esperado?
+**Interpretação:** Acompanhe as alterações assinaladas: alteração real do programa, problema de dados ou evento esperado?
 
 </div>
 </div>
@@ -303,16 +303,26 @@ O FASTR calcula a utilização dos serviços a partir dos dados do HMIS, discrim
 <!-- SLIDE:m6_s2 -->
 ## Utilização de serviços: detectando mudanças
 
-Os volumes de serviços sobem e descem naturalmente - mais casos de malária na estação das chuvas, por exemplo. Como é que se distingue uma **variação normal** de uma **perturbação real**?
+Os volumes de serviços sobem e descem naturalmente: mais casos de malária na estação das chuvas, por exemplo. Como distinguir uma **variação normal** de uma **perturbação real**?
+
+<div class="columns">
+<div>
 
 **O FASTR aprende o ritmo normal** de cada indicador em cada área:
-- Tendência a longo prazo (os serviços estão a crescer ou a diminuir?)
-- Sazonalidade (que meses são normalmente mais elevados?)
+
+- Tendência a longo prazo (os serviços crescem ou diminuem?)
+- Sazonalidade (que meses são normalmente mais altos?)
+
+</div>
+<div>
 
 Depois compara os **volumes observados** com os **volumes esperados**:
 
-- **abaixo** do esperado → potencial perturbação (rutura de stock? greve? conflito?)
-- **Acima** do esperado → aumento invulgar (campanha de vacinação? novo programa?)
+- **Abaixo** → potencial perturbação (rutura de stock? greve? conflito?)
+- **Acima** → aumento invulgar (campanha de vacinação? novo programa?)
+
+</div>
+</div>
 
 O módulo mede **quantos serviços foram perdidos ou ganhos** e durante que período.
 <!-- /SLIDE -->
@@ -321,43 +331,42 @@ O módulo mede **quantos serviços foram perdidos ou ganhos** e durante que per�
 <!-- SLIDE:m6_s1 -->
 ## Análise da utilização de serviços
 
-A análise da utilização de serviços acompanha o número de serviços de saúde que estão a ser prestados ao longo do tempo, identificando tendências, anomalias e comparações entre áreas.
+A análise da utilização de serviços acompanha o número de serviços de saúde prestados ao longo do tempo, para identificar tendências e anomalias e comparar áreas.
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Número de serviços comunicados h:300](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
+![Número de serviços comunicados](../resources/default_outputs/Module3_5_Number_of_services_reported.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**O que você vê:** Gráfico de linhas mostrando volumes absolutos de serviços ao longo do tempo por indicador.
+**O que você vê:** Gráfico de linhas dos volumes de serviços ao longo do tempo, por indicador.
 
-**O que ele mostra:** Contagem de serviços prestados a cada mês/trimestre.
+**O que ele mostra:** Contagem de serviços prestados a cada mês ou trimestre.
 
-**Interpretação:** Procure tendências gerais (aumento/diminuição) e quedas ou picos repentinos que possam necessitar de investigação.
+**Interpretação:** Procure tendências gerais e quedas ou picos repentinos a investigar.
 
 </div>
 </div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m6_s1b -->
-<!-- _class: output -->
 ## Variação anual
 
-<div class="output-layout">
-<div class="output-viz">
+<div class="columns-text-left">
+<div>
 
-![Variação do volume de serviços h:300](../resources/default_outputs/Module3_1_Change_in_service_volume.png)
+![Variação do volume de serviços](../resources/default_outputs/Module3_1_Change_in_service_volume.png)
 
 </div>
-<div class="output-text">
+<div>
 
-**O que você vê:** Gráfico de barras dos totais por ano civil. Cada barra indica a variação percentual em relação ao ano anterior; as variações superiores a ±10% são coloridas a verde (aumento) ou a vermelho (queda). Um último ano incompleto aparece como uma grande queda.
+**O que você vê:** Totais por ano civil. Cada barra indica a variação % em relação ao ano anterior; acima de ±10%, fica verde (aumento) ou vermelha (queda). Um último ano incompleto aparece como uma grande queda.
 
-**Fórmula:** Variação anual % = (este ano - ano passado) / ano passado × 100
+**Fórmula:** Variação anual % = (este ano – ano passado) / ano passado × 100
 
-**Interpretação:** As alterações assinaladas requerem acompanhamento - trata-se de uma alteração real do programa, de um problema de dados ou de um evento esperado?
+**Interpretação:** Acompanhe as alterações assinaladas: alteração real do programa, problema de dados ou evento esperado?
 
 </div>
 </div>
@@ -389,19 +398,19 @@ Um aumento de 15% nos cuidados pós-natais é uma boa notícia; o mesmo aumento 
 <!-- SLIDE:m6_s1a -->
 ## Variação trimestral
 
-<div style="display: flex; gap: 1em;">
-<div style="flex: 1.2;">
+<div class="columns-text-left">
+<div>
 
-![Mudança de um trimestre para outro h:300](../resources/default_outputs/Module3_QoQ_change.png)
+![Mudança de um trimestre para outro](../resources/default_outputs/Module3_QoQ_change.png)
 
 </div>
-<div style="flex: 1; font-size: 0.85em;">
+<div>
 
-**O que você vê:** Gráfico de barras dos totais trimestrais. Cada barra indica a variação percentual em relação ao trimestre anterior; as variações superiores a ±10% são coloridas a verde (aumento) ou a vermelho (queda).
+**O que você vê:** Totais trimestrais. Cada barra indica a variação % em relação ao trimestre anterior; acima de ±10%, fica verde (aumento) ou vermelha (queda).
 
-**Fórmula:** Variação QoQ % = (trimestre atual - trimestre anterior) / trimestre anterior × 100
+**Fórmula:** Variação QoQ % = (trimestre atual – trimestre anterior) / trimestre anterior × 100
 
-**Interpretação:** As alterações assinaladas requerem acompanhamento - trata-se de uma alteração real do programa, de um problema de dados ou de um evento esperado?
+**Interpretação:** Acompanhe as alterações assinaladas: alteração real do programa, problema de dados ou evento esperado?
 
 </div>
 </div>

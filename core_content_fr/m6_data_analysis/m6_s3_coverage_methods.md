@@ -24,29 +24,20 @@ Le numérateur est facile — c'est ce que les formations sanitaires rapportent 
 
 Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour chaque service.
 
-<div style="font-size: 0.85em;">
-
 | Service | Population cible (dénominateur) |
 |---|---|
 | **CPN1, CPN4** | Femmes enceintes sur la période |
-| **Accouchement assisté** | Naissances vivantes |
-| **Soins postnatals — mère** | Naissances vivantes |
-| **BCG (à la naissance)** | Naissances vivantes |
+| **Accouchement assisté, BCG (à la naissance), soins postnatals (mère), PNC1 (nouveau-né)** | Naissances vivantes |
 | **PENTA1, PENTA3** | Nourrissons survivants dans la cohorte d'âge éligible |
 | **Rougeole 1 (9 mois)** | Nourrissons survivants âgés de 9 à 12 mois |
-| **PNC1 — nouveau-né** | Naissances vivantes |
-
-</div>
 
 ---
 
 ## Comment FASTR déduit le dénominateur
 
-**Exemple.** Une enquête dit que 80% des femmes enceintes reçoivent la CPN1. Le SNIS rapporte 10 000 visites CPN1. Il y a donc environ **10 000 ÷ 0,80 = 12 500 grossesses** sur la période.
+**Exemple.** Une enquête dit que 80% des femmes enceintes reçoivent la CPN1, et le SNIS rapporte 10 000 visites CPN1 : il y a donc environ **10 000 ÷ 0,80 = 12 500 grossesses** sur la période. La cascade démographique donne ensuite les accouchements, naissances vivantes et nourrissons survivants, avec les taux du pays (pertes de grossesse, mort-nés, jumeaux, mortalité infantile).
 
-La cascade démographique donne ensuite les accouchements, naissances vivantes et nourrissons survivants, avec les taux du pays (pertes de grossesse, mort-nés, jumeaux, mortalité infantile).
-
-![La chaîne de calcul des dénominateurs h:320](../../resources/diagrams_fr/denominator_cascade_example.svg)
+![La chaîne de calcul des dénominateurs](../../resources/diagrams_fr/denominator_cascade_example.svg)
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

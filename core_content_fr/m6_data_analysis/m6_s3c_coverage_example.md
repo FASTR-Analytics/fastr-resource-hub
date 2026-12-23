@@ -6,11 +6,20 @@ paginate: true
 
 ## Exemple de couverture : CPN4+
 
-**Numérateur** = femmes enceintes ayant fait au moins quatre visites prénatales, pris directement dans DHIS2. **Dénominateur** = nombre total de grossesses dans la population sur la même période.
+<div class="columns">
+<div>
 
-Le numérateur est facile : les formations sanitaires le rapportent chaque mois. Le dénominateur est la partie difficile : DHIS2 ne compte pas les grossesses, et sans dénominateur défendable le pourcentage de couverture n'a pas de sens.
+**Numérateur** = femmes enceintes ayant fait au moins quatre visites prénatales, rapporté chaque mois dans DHIS2. **Dénominateur** = toutes les grossesses de la population sur la même période.
 
-![Formule de couverture pour CPN4+ h:280](../../resources/diagrams_fr/coverage_example_anc4.svg)
+Le dénominateur est la partie difficile : DHIS2 ne compte pas les grossesses, et sans dénominateur fiable la couverture n'a pas de sens.
+
+</div>
+<div>
+
+![Formule de couverture pour CPN4+](../../resources/diagrams_fr/coverage_example_anc4.svg)
+
+</div>
+</div>
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

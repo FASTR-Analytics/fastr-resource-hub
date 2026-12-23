@@ -10,9 +10,9 @@ paginate: true
 
 ![h:200 Formato de dados largo](../../resources/screenshots/data_format_wide.png)
 
-- Os dados devem ser descarregados para cada **indicador de interesse**, ao nível das **instalações**, e **mensalmente** para o **período de interesse**
-- Os dados devem ser guardados em formato longo, o que significa que cada linha representa uma única observação ou medição (ver exemplo)
-- Os dados devem ser guardados em formato .csv e podem ser guardados num único ficheiro .csv ou em vários ficheiros .csv que serão combinados quando forem carregados para a plataforma de análise
+- Descarregar os dados de cada **indicador de interesse**, ao nível das **instalações**, **por mês**, para o **período de interesse**
+- Guardar em formato longo: cada linha é uma única observação ou medição (ver exemplo)
+- Guardar em .csv, num único ficheiro ou em vários, combinados no carregamento para a plataforma de análise
 
 <!--
 NOTAS DO APRESENTADOR:

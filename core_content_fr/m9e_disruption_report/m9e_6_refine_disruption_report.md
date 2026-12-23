@@ -6,12 +6,12 @@ paginate: true
 
 ## Activité : Affiner votre rapport de perturbations
 
-- [ ] Appliquez la mise en forme à votre rapport (polices, couleurs, disposition)
-- [ ] Discutez de votre public cible et adaptez le langage en conséquence
-- [ ] Ajoutez des sections supplémentaires pour les sujets ou zones infranationales importants pour les décideurs
+- [ ] Mettez en forme le rapport (polices, couleurs, disposition)
+- [ ] Discutez du public cible et adaptez le langage
+- [ ] Ajoutez des sections sur les sujets ou zones infranationales clés pour les décideurs
 
-Une fois le rapport de base prêt, vous pouvez demander à l'IA d'ajouter l'une ou les deux sections suivantes.
+Le rapport de base prêt, l'IA peut ajouter l'une ou les deux sections :
 
-**Pour l'analyse régionale :** Sélectionnez le prompt **"Standardized Report Generation - Prompt 2: Regional Disruptions Analysis"** dans la bibliothèque de prompts. Cela génère une diapositive par région montrant les volumes de services réels vs attendus.
+**Pour l'analyse régionale :** prompt **"Standardized Report Generation - Prompt 2: Regional Disruptions Analysis"** de la bibliothèque : une diapositive par région, volumes réels vs attendus.
 
-**Pour l'évaluation de la qualité des données :** Sélectionnez le prompt **"Standardized Report Generation - Prompt 3: Data Quality Assessment"** dans la bibliothèque de prompts. Cela ajoute une annexe avec des visualisations et une interprétation de l'Assurance Qualité des Données (AQD).
+**Pour l'évaluation de la qualité des données :** prompt **"Standardized Report Generation - Prompt 3: Data Quality Assessment"** de la bibliothèque : une annexe de visualisations et d'interprétation de l'Assurance Qualité des Données (AQD).

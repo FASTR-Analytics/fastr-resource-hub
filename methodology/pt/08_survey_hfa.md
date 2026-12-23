@@ -249,14 +249,14 @@ Os resultados do inquérito devem servir para:
 <!-- SLIDE:m8_1 -->
 ## Porquê inquéritos HFA de ciclo rápido
 
-Os dados de rotina do HMIS captam o *volume* de serviços prestados, mas não explicam *porque é que* um número mudou. Os inquéritos telefónicos de ciclo rápido de **avaliação das unidades sanitárias (HFA)**, feitos a um painel de unidades de cuidados primários, colmatam essa lacuna. Permitem aos países:
+O HMIS capta o *volume* de serviços, mas não explica *porque é que* um número mudou. Os inquéritos telefónicos rápidos de **avaliação das unidades sanitárias (HFA)**, feitos a um painel de unidades de cuidados primários, colmatam essa lacuna. Permitem aos países:
 
-- **Avaliar continuamente a prontidão** dos cuidados primários e identificar os obstáculos a cuidados de qualidade, com ciclos de retorno para as ações de reforço a todos os níveis
-- **Acompanhar a implementação das reformas** à medida que acontece, com a informação necessária para corrigir o rumo ou alargar a implementação
-- **Captar os efeitos dos choques** — epidemias, catástrofes naturais, violência — e medir a resiliência do sistema em tempo quase real
+- **Avaliar continuamente a prontidão** dos cuidados primários e os obstáculos à qualidade, para orientar o reforço a todos os níveis
+- **Acompanhar as reformas** em tempo real, para corrigir o rumo ou alargá-las
+- **Captar os efeitos dos choques** (epidemias, catástrofes, violência) e medir a resiliência do sistema em tempo quase real
 - **Acompanhar o desempenho do sistema de saúde** ao longo do tempo
 
-> Os inquéritos telefónicos complementam os dados do HMIS com a informação de prontidão, capacidade e contexto que o reporte de rotina não capta.
+> Juntam ao HMIS a prontidão, a capacidade e o contexto que o reporte de rotina não capta.
 <!-- /SLIDE -->
 
 <!-- SLIDE:m8_1a -->
@@ -313,7 +313,7 @@ NOTAS DO APRESENTADOR:
 
 - Choques e resiliência *(todos os trimestres)*
 - Insumos médicos *(todos os trimestres)*
-- Infraestruturas *(interrupções-chave a cada trimestre; completo uma vez por ano)*
+- Infraestruturas *(em parte todos os trimestres)*
 - Características da unidade
 - Disponibilidade de serviços
 - Financiamento
@@ -322,7 +322,7 @@ NOTAS DO APRESENTADOR:
 - Recursos humanos e dotação de pessoal
 - Liderança e coordenação
 
-*Os módulos sem indicação são aplicados uma vez por ano.*
+*Sem indicação: uma vez por ano.*
 
 </div>
 
@@ -343,6 +343,7 @@ NOTAS DO APRESENTADOR:
 
 <!--
 NOTAS DO APRESENTADOR:
+- Infraestruturas: as interrupções-chave são perguntadas todos os trimestres; o módulo completo uma vez por ano.
 - As perguntas provêm do quadro PHCMFI da OMS e estão harmonizadas com as ferramentas de avaliação de unidades HHFA, SARA, SPA e SDI. O resultado é um instrumento modular que os países adaptam ao seu contexto.
 - O que a ferramenta oferece: retrato atualizado do desempenho dos cuidados de saúde primários; capacidade operacional das unidades de cuidados de saúde primários; principais lacunas na prestação de serviços.
 - Os módulos opcionais incluem preparação para emergências, vacinação (com a Gavi), capacidade operacional em CPN e capacidade operacional em partos e cuidados obstétricos e neonatais de emergência (CONEm).

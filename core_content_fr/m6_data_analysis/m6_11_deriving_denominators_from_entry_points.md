@@ -6,14 +6,14 @@ paginate: true
 
 ## Dérivation des dénominateurs à partir des points d'entrée
 
-Chaque indicateur SNIS (CPN1, accouchements, BCG, Penta1) sert de **point d'entrée** pour calculer les dénominateurs. À partir de n'importe quel point d'entrée, la cascade dérive les autres populations dans les deux sens :
+Chaque indicateur SNIS (CPN1, accouchements, BCG, Penta1) sert de **point d'entrée** pour calculer les dénominateurs. De là, la cascade dérive les autres populations dans les deux sens :
 
-- **En aval :** Appliquer les taux de mortalité/attrition pour descendre dans la cascade
-  - *Exemple :* Éligible au DTC → Éligible à la rougeole1 → Éligible à la rougeole2
-- **En amont :** Inverser les taux de mortalité (rajouter les décès) pour remonter dans la cascade
-  - *Exemple :* Penta1 → Naissances vivantes → Naissances → Grossesses
+- **En aval :** appliquer les taux de mortalité/attrition
+  - *Exemple :* éligible au DTC → éligible à la rougeole1 → éligible à la rougeole2
+- **En amont :** inverser les taux de mortalité (rajouter les décès)
+  - *Exemple :* Penta1 → naissances vivantes → naissances → grossesses
 
-Cela nous donne **plusieurs estimations de dénominateurs indépendantes** pour chaque population cible. La plateforme garde ensuite une seule chaîne en comparant les chaînes CPN1, accouchements et Penta1 à UN WPP.
+On obtient **plusieurs estimations indépendantes du dénominateur** pour chaque population cible. La plateforme en garde une : la chaîne CPN1, accouchements ou Penta1 la plus proche de UN WPP.
 
 <!--
 PRESENTER NOTES:
