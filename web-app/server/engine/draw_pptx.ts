@@ -63,12 +63,14 @@ function addTable(slide: PptxGenJS.Slide, t: Theme, e: TableEl) {
   const rows: PptxGenJS.TableRow[] = e.cells.map((row, r) => row.map(cell => {
     const head = e.hasHeader && r === 0
     return {
-      text: runsFor(t, cell.lines, cell.natural ?? false, { bold: cell.style.weight >= 600, italic: false, color: cell.style.color }),
+      // An empty cell still needs one (empty) paragraph, or PowerPoint asks to repair the file.
+      text: cell.lines.length ? runsFor(t, cell.lines, cell.natural ?? false, { bold: cell.style.weight >= 600, italic: false, color: cell.style.color }) : [{ text: ' ', options: { color: cell.style.color } }],
       options: {
         fontFace: t.fonts.family, fontSize: PT(cell.style.size), color: cell.style.color,
         valign: 'middle', align: 'left', lineSpacing: PT(cell.style.lineHeight),
         // pptxgenjs 3.12 reads table cell margins in points.
-        margin: [PT(e.padY), PT(e.padX), PT(e.padY), 0],
+        // Right padding gives back SLACK px so PowerPoint's rounding never wraps a word that fits.
+        margin: [PT(e.padY), PT(Math.max(0, e.padX - SLACK)), PT(e.padY), 0],
         border: [
           { type: 'none' }, { type: 'none' },
           { type: 'solid', pt: head ? 1.5 : 0.5, color: head ? t.colors.tableHead : t.colors.hairline },
@@ -107,7 +109,14 @@ function addEl(slide: PptxGenJS.Slide, t: Theme, e: El) {
   }
 }
 
-export interface PptxMeta { title?: string; author?: string }
+export interface PptxMeta {
+  title?: string
+  author?: string
+  /** Switches for isolating problems; all on by default. */
+  chrome?: boolean
+  notes?: boolean
+  svgFallbacks?: boolean
+}
 
 export async function writePptx(t: Theme, layouts: SlideLayout[], outFile: string, meta: PptxMeta = {}): Promise<void> {
   const pptx = new PptxGenJS()
@@ -119,10 +128,10 @@ export async function writePptx(t: Theme, layouts: SlideLayout[], outFile: strin
     const slide = pptx.addSlide()
     slide.background = { color: t.colors.background }
     if (l.slide.background) slide.addImage({ path: l.slide.background, x: 0, y: 0, w: IN(t.page.w), h: IN(t.page.h), altText: 'Background' } as PptxGenJS.ImageProps)
-    addChrome(slide, t, l.slide.chrome)
+    if (meta.chrome !== false) addChrome(slide, t, l.slide.chrome)
     for (const e of l.els) addEl(slide, t, e)
-    if (l.slide.notes) slide.addNotes(l.slide.notes.replace(/^PRESENTER NOTES:\s*/i, ''))
+    if (l.slide.notes && meta.notes !== false) slide.addNotes(l.slide.notes.replace(/^PRESENTER NOTES:\s*/i, ''))
   }
   await pptx.writeFile({ fileName: outFile })
-  await fillSvgFallbacks(outFile)
+  if (meta.svgFallbacks !== false) await fillSvgFallbacks(outFile)
 }
