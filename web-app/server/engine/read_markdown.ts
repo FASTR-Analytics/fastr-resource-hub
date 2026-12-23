@@ -170,7 +170,8 @@ function walk(tokens: Token[], st: State) {
       case 'bullet_list_open':
       case 'ordered_list_open': {
         const end = closeIndex(tokens, i)
-        emit(st, { type: 'list', ordered: t.type === 'ordered_list_open', items: listItems(tokens.slice(i + 1, end), st) })
+        const start = Number(t.attrGet('start') ?? 1)
+        emit(st, { type: 'list', ordered: t.type === 'ordered_list_open', ...(start !== 1 ? { start } : {}), items: listItems(tokens.slice(i + 1, end), st) })
         i = end
         break
       }

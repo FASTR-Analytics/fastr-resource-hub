@@ -103,7 +103,10 @@ function addChrome(slide: PptxGenJS.Slide, t: Theme, c: Chrome, dark = false) {
   if (c.footer || c.page) {
     slide.addShape('line', { x: IN(m), y: IN(t.chrome.footerTop), w: IN(w), h: 0, line: { color: dark ? t.kinds.activity.ruleColor : t.colors.rule, width: 0.75 } })
     if (c.footer) slide.addText(c.footer, { ...box, x: IN(m), y: IN(t.chrome.footerTop), w: IN(w * 0.8), h: IN(t.chrome.footerH), color: ch.color, objectName: 'footer' })
-    if (c.page) slide.addText(String(c.page), { ...box, x: IN(m + w * 0.8), y: IN(t.chrome.footerTop), w: IN(w * 0.2), h: IN(t.chrome.footerH), color: ch.color, align: 'right', objectName: 'slide number' })
+    // A slide-number field, not typed text: PowerPoint renumbers when slides
+    // are moved, added or deleted. It shows the slide's place in the file,
+    // which is what chrome.page holds.
+    if (c.page) slide.slideNumber = { ...box, x: IN(m + w * 0.8), y: IN(t.chrome.footerTop), w: IN(w * 0.2), h: IN(t.chrome.footerH), color: ch.color, align: 'right' } as PptxGenJS.SlideNumberProps
   }
 }
 
@@ -168,6 +171,7 @@ export async function writePptx(t: Theme, layouts: SlideLayout[], outFile: strin
  * - it writes the paragraph properties (<a:pPr>) again before every run of a
  *   paragraph; only one is allowed, first in the paragraph, so later ones go;
  * - arrowheads get the large size, as on screen;
+ * - shape ids are made unique on each slide (tables can repeat one);
  * - it cannot colour bullets: <a:buClr> is added in the place the schema
  *   requires (before the bullet size, font and character).
  */
@@ -190,7 +194,12 @@ async function tidySlides(file: string, layouts: SlideLayout[]) {
     })
     // pptxgenjs writes arrowheads at PowerPoint's default (small) size; the
     // screen drawing's arrowheads match the large size.
-    const sized = out.replace(/<a:(headEnd|tailEnd) type="(triangle|arrow|stealth)"\/>/g, '<a:$1 type="$2" w="lg" len="lg"/>')
+    // pptxgenjs can give a table the same shape id as a text box; ids must
+    // be unique on a slide (PowerPoint may ask to repair the file).
+    const seen = new Set<string>()
+    let next = Math.max(0, ...[...out.matchAll(/<p:cNvPr id="(\d+)"/g)].map(m => +m[1])) + 1
+    const unique = out.replace(/<p:cNvPr id="(\d+)"/g, (m0, id: string) => seen.has(id) ? `<p:cNvPr id="${next++}"` : (seen.add(id), m0))
+    const sized = unique.replace(/<a:(headEnd|tailEnd) type="(triangle|arrow|stealth)"\/>/g, '<a:$1 type="$2" w="lg" len="lg"/>')
     if (sized !== xml) zip.file(name, sized)
   }
   fs.writeFileSync(file, await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }))

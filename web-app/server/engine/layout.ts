@@ -5,7 +5,8 @@
  */
 import type { Block, Chrome, Run, Slide } from './model.js'
 import { type Theme, grid } from './theme.js'
-import { type Line, measureText } from './measure.js'
+import { type Line, measureText, textWidth } from './measure.js'
+import { layoutWithSplit } from './split.js'
 import { layoutActivity, layoutAgenda, layoutBreak, layoutCentered, layoutPage, layoutCover, layoutSection } from './kinds.js'
 
 // ── Positioned elements ──────────────────────────────────────────────────────
@@ -95,14 +96,20 @@ function flowBlocks(t: Theme, blocks: Block[], x: number, y0: number, w: number,
       }
       case 'list': {
         const st = bodyStyle(t, size)
-        const indent = (b.ordered ? t.spacing.orderedIndent : t.spacing.listIndent) * size
+        // Numbers get room for the widest one ("20." needs more than "9.").
+        const last = (b.start ?? 1) - 1 + b.items.filter(it => !it.depth).length
+        const indent = b.ordered
+          ? Math.max(t.spacing.orderedIndent * size, textWidth(t, `${last}.`, st) + 0.35 * size)
+          : t.spacing.listIndent * size
+        let num = (b.start ?? 1) - 1   // top-level items only are numbered
         b.items.forEach((it, k) => {
+          if (it.depth === 0) num++
           const ix = x + indent * (it.depth + 1)
           const m = measureText(t, it.runs, st, w - indent * (it.depth + 1), { wrap: 'pretty', lineHeight: st.lineHeight })
           const top = place(m.h, k === 0 ? 0 : gapLi, k === b.items.length - 1 ? gapP : gapLi)
           els.push({
             type: 'text', x: ix, y: top, w: w - indent * (it.depth + 1), lines: m.lines, natural: m.natural, style: st, role: 'list',
-            marker: { text: b.ordered ? `${k + 1}.` : it.depth ? '–' : '•', x: ix - indent, color: t.colors.accent },
+            marker: { text: b.ordered && !it.depth ? `${num}.` : it.depth ? '–' : '•', x: ix - indent, color: t.colors.accent },
           })
           chars(m.lines)
         })
@@ -307,7 +314,7 @@ function score(b: Built, t: Theme, hintName: string | undefined): Scored {
 
 /** Lays out a whole deck; a slide may become several (a long agenda). */
 export function layoutDeck(t: Theme, slides: Slide[]): SlideLayout[] {
-  return slides.flatMap(s => {
+  const out = slides.flatMap(s => {
     switch (s.kind) {
       case 'cover': return [layoutCover(t, s)]
       case 'section': return [layoutSection(t, s)]
@@ -316,9 +323,12 @@ export function layoutDeck(t: Theme, slides: Slide[]): SlideLayout[] {
       case 'activity': return [layoutActivity(t, s)]
       case 'centered': return [layoutCentered(t, s)]
       case 'page': return [layoutPage(t, s)]
-      default: return [layoutSlide(t, s)]
+      default: return layoutWithSplit(t, s)
     }
   })
+  // Page numbers follow the slides as drawn: a split slide adds pages.
+  out.forEach((l, i) => { if (l.chrome.page) l.chrome = { ...l.chrome, page: i + 1 } })
+  return out
 }
 
 export function layoutSlide(t: Theme, slide: Slide): SlideLayout {

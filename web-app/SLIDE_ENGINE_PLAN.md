@@ -14,6 +14,8 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 - [x] Engine core: reader, Poppins measurement (matches Chrome within 0.07 px), layout scoring, HTML drawing, PowerPoint drawing.
 - [x] Slide kinds: content, cover (with logos), section, break, agenda (long days continue on a second slide), activity, centred.
 - [x] Running head, footer and page number from the deck builder's directives.
+- [x] Numbered lists: only top-level items are numbered, the author's start number is kept, and two-digit numbers get room.
+- [x] PowerPoint: shape ids made unique on each slide (pptxgenjs repeated one on tables).
 - [x] PowerPoint: opens without the repair prompt; every measured line written with its own break, so PowerPoint never re-wraps; teal bullets and correct numbering; table padding fixed; one paragraph-properties element per paragraph.
 - [x] Colours meet WCAG AA; italic words now `#0C716B` (`#1FA29C` failed at 2.95:1). Test: `server/engine/contrast.test.ts`.
 - [x] Whole decks through `buildMarkdown`: `npx tsx scripts/engine_deck.ts <workshop-id>`. Sierra Leone (84 slides, EN) and Mauritania (119, FR): nothing cut off, both open in PowerPoint, PowerPoint's PDF matches the screen line for line.
@@ -22,8 +24,8 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 
 - [x] **Diagrams from the diagram editor**: read from the stored JSON (the drawn SVG copy is ignored); screen draws the SVG, PowerPoint gets native editable shapes (`pptxDiagram.ts`). Text in diagram boxes no longer re-wraps in PowerPoint (also fixes today's export); arrowheads written at the large size. Tests in `server/engine/diagram.test.ts`.
 - [x] **Imported PDF decks** (`external-slide`): a `page` slide, the page shown whole and centred, no running head or footer (today Marp draws them over the page). Imported modules (`imported_*`) are ordinary Markdown slides and need nothing special.
-- [ ] **Slides too long for one slide**: split into "(continued)" slides, as the old export does. Today only the agenda splits.
-- [ ] **Slide number as PowerPoint's slide-number field**, as the old export does, so numbers update when slides move. None on covers, sections and breaks.
+- [x] **Slides too long for one slide** (`server/engine/split.ts`): when no layout fits even at the smaller text step, the body is cut between whole pieces (block, list item with its sub-items, table row with the header repeated), shared evenly, titled "(1/2)", "(2/2)" like the agenda; numbering continues. Tests in `split.test.ts`.
+- [x] **Slide number as PowerPoint's slide-number field**; page numbers follow the slides as drawn (a split slide adds pages). None on covers, sections and breaks.
 - [ ] **Slide classes not handled yet:** `split-panel`, `two-panel`, `bg-green`, `bg-purple`, `dense-table`, `spacious`, the day recap and day end slides, and the deck builder's PLACEHOLDER slide. Decide the look of each; most can map to an existing kind.
 - [ ] **Deck themes.** The app has three (`classic`, `2026`, `minimal` in `services/themeTokens.ts`); the engine has only `themes/fastr.json`. Write a theme file for each one still in use, or retire the unused ones.
 - [ ] **Smaller things:** code blocks, nested numbered lists, pictures inside list items, links in tables, the `--` that should be an en dash.

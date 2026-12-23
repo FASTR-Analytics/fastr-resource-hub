@@ -26,6 +26,7 @@ export const Block = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('list'),
     ordered: z.boolean(),
+    start: z.number().int().optional(), // first number of a numbered list (default 1)
     // Each item is one paragraph at a nesting depth (0 = top level).
     items: z.array(z.object({ runs: z.array(Run), depth: z.number().int().min(0) })),
   }),
