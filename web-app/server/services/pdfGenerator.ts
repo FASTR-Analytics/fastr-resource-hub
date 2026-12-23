@@ -2,6 +2,7 @@ import { spawn } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import puppeteer from 'puppeteer'
 import { THEMES } from './themeTokens.js'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -15,6 +16,22 @@ const REPO_ROOT = process.env.NODE_ENV === 'production'
 // All deck theme CSS files — Marp CLI gets the full set via --theme-set and
 // the deck's frontmatter picks which registered theme applies.
 const ALL_THEME_FILES = [...new Set(Object.values(THEMES).map(t => t.cssFile))]
+
+/**
+ * Marp only looks for an installed Chrome/Edge/Firefox unless CHROME_PATH is
+ * set. Hosts without a system browser (Render's Node runtime) have only the
+ * Chrome that Puppeteer downloads, so point Marp at that one.
+ */
+export function browserEnv(): Record<string, string> {
+  if (process.env.CHROME_PATH) return {}
+  try {
+    const chrome = puppeteer.executablePath()
+    if (chrome && fs.existsSync(chrome)) return { CHROME_PATH: chrome }
+  } catch {
+    // No Puppeteer browser: let Marp search the system as before
+  }
+  return {}
+}
 
 /**
  * Generate PDF from markdown using Marp CLI
@@ -66,6 +83,7 @@ export async function generatePDF(mdPath: string, pdfPath: string): Promise<void
     const marpProcess = spawn(marpPath, args, {
       cwd: REPO_ROOT,
       stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...process.env, ...browserEnv() },
     })
 
     let stdout = ''

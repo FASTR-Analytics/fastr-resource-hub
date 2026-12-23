@@ -27,3 +27,4 @@ web-app/data
 web-app/dist
 web-app/.logs
 web-app/client/dist
+web-app/.cache
