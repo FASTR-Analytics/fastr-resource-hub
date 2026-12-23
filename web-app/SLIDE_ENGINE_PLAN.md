@@ -1,0 +1,88 @@
+# Slide engine plan
+
+One layout for every output. The engine (`server/engine/`) reads a deck's Markdown, measures every line in Poppins, chooses a layout on the 12-column grid, and draws the screen preview, the PDF and the PowerPoint from that one result. It replaces Marp and the hand-written PowerPoint writer (`services/pptxGenerator.ts`).
+
+**Rule (Claire, 23 December 2026): the preview in the app and the PowerPoint must look the same.**
+
+Status as of 23 December 2026. Tick items here as they are done; add new ones where they belong.
+
+## Done
+
+- [x] Theme stands alone: Marp's built-in style removed from `fastr-theme.css`; all slides re-checked, nothing cut off.
+- [x] Slide check on every push that touches slides or the theme (`.github/workflows/check-slides.yml`).
+- [x] Poppins font files in `resources/fonts/poppins/` (OFL licence).
+- [x] Engine core: reader, Poppins measurement (matches Chrome within 0.07 px), layout scoring, HTML drawing, PowerPoint drawing.
+- [x] Slide kinds: content, cover (with logos), section, break, agenda (long days continue on a second slide), activity, centred.
+- [x] Running head, footer and page number from the deck builder's directives.
+- [x] PowerPoint: opens without the repair prompt; every measured line written with its own break, so PowerPoint never re-wraps; teal bullets and correct numbering; table padding fixed; one paragraph-properties element per paragraph.
+- [x] Colours meet WCAG AA; italic words now `#0C716B` (`#1FA29C` failed at 2.95:1). Test: `server/engine/contrast.test.ts`.
+- [x] Whole decks through `buildMarkdown`: `npx tsx scripts/engine_deck.ts <workshop-id>`. Sierra Leone (84 slides, EN) and Mauritania (119, FR): nothing cut off, both open in PowerPoint, PowerPoint's PDF matches the screen line for line.
+
+## 1. Finish what the engine draws
+
+- [ ] **Diagrams from the diagram editor.** `expandDiagrams` puts an inline `<svg>` in the Markdown; the reader must take it as a picture (today its labels would turn into loose text). Decide: picture (SVG with PNG fallback) or native shapes as `pptxDiagram.ts` does now.
+- [ ] **Imported decks** (`external_*`, PDF pages as pictures) and imported modules (`imported_*`): check they come through as full-slide pictures.
+- [ ] **Slides too long for one slide**: split into "(continued)" slides, as the old export does. Today only the agenda splits.
+- [ ] **Slide number as PowerPoint's slide-number field**, as the old export does, so numbers update when slides move. None on covers, sections and breaks.
+- [ ] **Slide classes not handled yet:** `split-panel`, `two-panel`, `bg-green`, `bg-purple`, `dense-table`, `spacious`, the day recap and day end slides, and the deck builder's PLACEHOLDER slide. Decide the look of each; most can map to an existing kind.
+- [ ] **Deck themes.** The app has three (`classic`, `2026`, `minimal` in `services/themeTokens.ts`); the engine has only `themes/fastr.json`. Write a theme file for each one still in use, or retire the unused ones.
+- [ ] **Smaller things:** code blocks, nested numbered lists, pictures inside list items, links in tables, the `--` that should be an en dash.
+- [ ] **Report** (`server/engine/report.ts`): one list per deck of what was chosen and every rule broken; feeds the export warnings in `deckPreflight.ts`.
+- [ ] **Unit tests:** measurement against Chrome on sample strings, grid edges, scoring order, reader round trip (no text lost on any library slide).
+
+## 2. Fonts
+
+- [ ] **Embed Poppins in the PowerPoint file**, so it matches on computers without Poppins. pptxgenjs cannot; add it after writing. Test on a computer without Poppins installed (PowerPoint on Windows and Mac, Keynote, Google Slides).
+- [ ] Check the PDF embeds Poppins (`pdffonts`).
+
+## 3. Connect it to the app
+
+- [ ] Switch `SLIDE_ENGINE=v2` (default off) in `routes/export.ts`: PowerPoint from `draw_pptx.ts`; PDF by Chrome printing the engine's HTML.
+- [ ] Preview in the workspace from the engine's HTML (fonts served from `/resources/fonts`), behind the same switch.
+- [ ] Preflight uses the engine report.
+- [ ] Compare old and new on three past decks (Kenya, Niger, Mauritania): contact sheets side by side for Claire.
+
+## 4. Every slide
+
+- [ ] Run all library slides in EN, FR and PT through the engine; fix the reader and the scoring until the report lists nothing serious.
+- [ ] `tools/check_slides.mjs` and the CI workflow read the engine report in place of the browser check.
+
+## 5. Make it the default and remove the old path
+
+- [ ] `SLIDE_ENGINE=v2` on by default; one release with both paths available.
+- [ ] Remove Marp (`services/marpService.ts`, `@marp-team/*`), the old PowerPoint parsing (`parseMarkdown`, `detectSlideType`, `isIconImage`…), the LibreOffice round trip, `tools/overflow_map.json`, `tools/measure_overflow.mjs`, and `deckBrand.css` once nothing uses it.
+- [ ] Update `ARCHITECTURE.md`, `README.md` and `DEPLOY.md`.
+
+## 6. Content the engine cannot fix
+
+- [ ] Diagrams with text too small at slide size, and diagram titles that repeat the slide title (fix the builders; Ashley's original figures are never restyled).
+- [ ] Screenshots too wide to read (the engine flags them as `pic-shot`): crop or replace.
+- [ ] The 28 slides with inline styles or `<style>` blocks: rewrite as plain content.
+
+## 7. Later
+
+- [ ] Own PowerPoint writer (jszip + XML) in place of pptxgenjs, which needed three fixes after writing. About 3 to 5 weeks, after step 5.
+- [ ] Package the engine for other clients: one theme file per brand, no FASTR inside the engine.
+
+## 8. Other items from the architecture review (not the engine)
+
+- [ ] Login hardening: two small changes, details with Tim (not written here: this repository is public).
+- [ ] Move the AI model id to config and update it; spot-check the AI outputs.
+- [ ] `npm audit fix` for the non-breaking server fixes; plan the breaking ones (zod 4, image-size 2, puppeteer 26) with tests.
+- [ ] Upgrade mammoth (DOCX import) and the Anthropic SDK.
+- [ ] Delete a deck's asset folder when the deck is deleted; delete old export files on a schedule.
+- [ ] Use the system Chrome in place of Puppeteer's download.
+- [ ] Uploads and exports are lost when Render restarts (no persistent disk on the free plan): decide where they live.
+
+## Decisions for Claire
+
+- [ ] **Output slides** ("Sortie du score…", heatmap plus text): the engine sometimes puts the picture above the text because it comes out much larger; today it is always on the left. Keep the engine's choice, or always follow the author's layout so all output slides look alike?
+- [ ] **Line breaks in PowerPoint** are fixed so the file matches the screen. If someone retypes a paragraph in PowerPoint, the old line ends stay until removed. Acceptable?
+- [ ] **Deck themes:** which of `classic`, `2026`, `minimal` are still used?
+- [ ] **PLACEHOLDER slides:** keep the large faded word, or something plainer?
+
+## How the work is checked
+
+- `npm run build` and `npx vitest run` pass.
+- `scripts/engine_deck.ts` on a past deck: nothing cut off; the .pptx opens in PowerPoint without the repair prompt; PowerPoint's own PDF matches the engine's screen render slide for slide.
+- Contact sheets for Claire on each big change.
