@@ -154,7 +154,8 @@ for (const f of files) {
 
 // ── Render and measure ────────────────────────────────────────────────────
 const puppeteer = (await import(pathToFileURL(requireWeb.resolve('puppeteer').replace('/lib/cjs/', '/lib/esm/')).href)).default
-const browser = await puppeteer.launch()
+// GitHub's Ubuntu runners block Chrome's sandbox, so CI runs without it.
+const browser = await puppeteer.launch(process.env.CI ? { args: ['--no-sandbox', '--disable-setuid-sandbox'] } : {})
 const tmpDir = path.join(REPO_ROOT, '.measure_tmp', 'deck')
 fs.mkdirSync(tmpDir, { recursive: true })
 const sheetDir = path.join(REPO_ROOT, 'outputs', 'slide_check')

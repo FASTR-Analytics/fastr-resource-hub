@@ -1,24 +1,29 @@
 {
-  "generatedAt": "2026-12-23T06:17:41.583Z",
+  "generatedAt": "2026-12-23T07:01:07.347Z",
   "theme": "fastr-theme.css",
   "threshold": 8,
   "en": {
     "compact": [
       "m2_1a_extract_counts_not_percentages.md",
       "m4_2_indicator_completeness.md",
+      "m4_5_overall_dqa_score.md",
+      "m4_s5_dqa_score_summary.md",
       "m6_19_coverage_configuration_parameters.md",
-      "m9f_4b_introducing_prompt_library.md"
+      "m9f_4b_introducing_prompt_library.md",
+      "mw_6_ai_assistant_intro.md"
     ],
     "split": [],
     "flag": []
   },
   "fr": {
     "compact": [
+      "m4_5_overall_dqa_score.md",
+      "m4_s2_dqa_rationale_objectives.md",
       "m6_19_coverage_configuration_parameters.md",
-      "m7b_1b_data_visualization_communication_continued.md",
       "m9b_2f_explore_modules.md",
       "m9f_4b_introducing_prompt_library.md",
-      "mp_10_what_sets_it_apart.md"
+      "mp_10_what_sets_it_apart.md",
+      "mw_6_ai_assistant_intro.md"
     ],
     "split": [],
     "flag": []
@@ -27,10 +32,13 @@
     "compact": [
       "m4_2_indicator_completeness.md",
       "m6_19_coverage_configuration_parameters.md",
+      "m7b_1a_data_visualization_communication_continued.md",
+      "m8_3a_triangulation_example.md",
       "m9e_2b_creating_disruption_report_ai.md",
       "m9f_4b_introducing_prompt_library.md",
       "mp_10_what_sets_it_apart.md",
-      "mp_6_coverage.md"
+      "mp_6_coverage.md",
+      "mw_6_ai_assistant_intro.md"
     ],
     "split": [],
     "flag": []

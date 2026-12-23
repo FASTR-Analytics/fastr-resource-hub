@@ -20,6 +20,7 @@ resources/
 ├── diagrams_fr/       # brand diagrams (FR mirror)
 ├── diagrams_pt/       # brand diagrams (PT mirror)
 ├── icons/             # 9 on-brand deep-green SVG icons (hands_on, demo, thought, …)
+├── fonts/poppins/     # Poppins TTFs (8 weights/styles, SIL OFL 1.1): slide font for screen, PDF and PowerPoint
 ├── logos/             # FASTR + GFF + World Bank logos
 ├── screenshots/       # platform screenshots used in handouts and slide decks
 └── Report_Instructions_File.{docx,md,pdf} + _FR.{docx,md,pdf}  # standalone reference doc

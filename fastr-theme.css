@@ -6,8 +6,11 @@
 */
 
 /* @theme fastr */
+/* @size 16:9 1280px 720px */
 
-@import 'default';
+/* The theme stands alone: Marp's built-in 'default' theme is not imported,
+   because its rules (block tables, row stripes, heading sizes) kept
+   overriding ours. The few basics it gave are below. */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
@@ -97,6 +100,23 @@
   --type-small: 21.3333px;
   --type-chrome: 13.3333px;
 }
+
+
+/* Base (formerly from Marp's default theme) */
+section {
+  width: 1280px;
+  height: 720px;
+  box-sizing: border-box;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+section *, section *::before, section *::after { box-sizing: border-box; }
+section[data-marpit-pagination]::after { content: attr(data-marpit-pagination); }
+section img { max-width: 100%; }
+section p, section ul, section ol, section table, section blockquote, section pre { margin-top: 0; }
+section code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+section pre { white-space: pre-wrap; }
+section a { color: inherit; }
 
 section {
   background-color: var(--bg-white);
