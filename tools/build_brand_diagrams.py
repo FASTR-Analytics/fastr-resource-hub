@@ -386,52 +386,59 @@ def _pfs_strings():
 
 @diagram
 def products_folders_scopes(t):
-    W, m = 1000, 30
+    # Drawn narrow with large type: on a slide it sits in 7 of 12 columns,
+    # so its text must stay close to the size of the slide text beside it.
+    W, m = 740, 24
     s = Svg(W, 10, t["title"])
-    s.text(m, m + 14, t["title"], 22, "600", DEEP)
+    s.text(m, m + 14, t["title"], 24, "600", DEEP)
     # left: the Products page. Folders are plain text; each product is a
     # document, so it keeps a hairline frame.
-    px, py, pw = m, m + 62, 580
-    s.text(px, py + 12, t["products"], 17, "600", DEEP)
-    s.line(px, py + 32, px + pw, py + 32, RULE, 1)
-    y = py + 32
+    px, py, pw = m, m + 60, 400
+    s.text(px, py + 12, t["products"], 19, "600", DEEP)
+    s.line(px, py + 34, px + pw, py + 34, RULE, 1)
+    y = py + 34
 
     def folder(y, name):
-        s.text(px, y + 16, name, 15, "600", MID)
-        s.text(px + pw, y + 16, t["folder"], 13, fill=GREY, anchor="end")
-        return y + 36
+        s.text(px, y + 18, name, 17, "600", MID)
+        s.text(px + pw, y + 18, t["folder"], 14, fill=GREY, anchor="end")
+        return y + 40
 
     def product(y, name, typ, chip_pkg, chip_scope):
-        x, w, h = px + 24, pw - 24, 74
+        x, w, h = px + 20, pw - 20, 80
         s.rect(x, y, w, h, WHITE, RULE, 1)
-        s.text(x + 18, y + 24, name, 15, "600", DEEP)
-        s.text(x + w - 18, y + 24, typ, 13, fill=GREY, anchor="end")
-        s.text(x + 18, y + 52, chip_pkg, 14, "500", MID)
-        s.text(x + 18 + text_width(chip_pkg, 14, "500") + 24, y + 52, chip_scope, 14, "500", BLUE)
-        return y + h + 12
+        assert text_width(name, 17, "600") + text_width(typ, 14) + 44 < w, (name, typ)
+        assert text_width(chip_pkg, 16, "500") + 20 + text_width(chip_scope, 16, "500") + 28 < w, chip_scope
+        s.text(x + 14, y + 26, name, 17, "600", DEEP)
+        s.text(x + w - 14, y + 26, typ, 14, fill=GREY, anchor="end")
+        s.text(x + 14, y + 56, chip_pkg, 16, "500", MID)
+        s.text(x + 14 + text_width(chip_pkg, 16, "500") + 20, y + 56, chip_scope, 16, "500", BLUE)
+        return y + h + 10
 
-    y = folder(y + 10, t["f1"])
+    y = folder(y + 8, t["f1"])
     y = product(y, t["p1"], t["p1t"], t["chip1"], t["chip2"])
     y = product(y, t["p2"], t["p2t"], t["chip1"], t["chip3"])
-    y = folder(y + 6, t["f2"])
+    y = folder(y + 4, t["f2"])
     y = product(y, t["p3"], t["p3t"], t["chip1"], t["chip2"])
-    bottom = y - 12
+    bottom = y - 10
     # right: packages and scopes as plain lists under a heading
-    rx = px + pw + 60
+    rx = px + pw + 32
     rw = W - m - rx
 
     def listing(y, head, rows, col):
-        s.text(rx, y + 12, head, 17, "600", col)
-        s.line(rx, y + 32, rx + rw, y + 32, RULE, 1)
+        assert text_width(head, 19, "600") < rw, head
+        s.text(rx, y + 12, head, 19, "600", col)
+        s.line(rx, y + 34, rx + rw, y + 34, RULE, 1)
         for i, r in enumerate(rows):
-            yy = y + 32 + i * 44
-            s.text(rx, yy + 22, r, 15, "600" if i == 0 else "400", DEEP if i == 0 else INK)
-            s.line(rx, yy + 44, rx + rw, yy + 44, RULE, 1)
+            assert text_width(r, 17, "600" if i == 0 else "400") < rw, r
+            yy = y + 34 + i * 46
+            s.text(rx, yy + 23, r, 17, "600" if i == 0 else "400", DEEP if i == 0 else INK)
+            s.line(rx, yy + 46, rx + rw, yy + 46, RULE, 1)
 
     listing(py, t["packages"], [t["pk1"], t["pk2"]], MID)
-    listing(bottom - 32 - 2 * 44, t["scopes"], [t["sc1"], t["sc2"]], BLUE)
-    s.text(m, bottom + 44, t["caption"], 16, "600", DEEP)
-    s.h = round(bottom + 44 + 34)
+    listing(bottom - 34 - 2 * 46, t["scopes"], [t["sc1"], t["sc2"]], BLUE)
+    assert text_width(t["caption"], 18, "600") < W - 2 * m, t["caption"]
+    s.text(m, bottom + 42, t["caption"], 18, "600", DEEP)
+    s.h = round(bottom + 42 + 30)
     return s.render()
 
 

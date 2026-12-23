@@ -6,20 +6,13 @@ paginate: true
 
 ## Products, folders and scopes
 
-<style scoped>
-.container { display: flex; gap: 1rem; }
-.container .img-col { flex: 2; }
-.container .img-col img { width: 100%; height: auto; }
-.container .text-col { flex: 1; font-size: 0.85em; }
-</style>
-
-<div class="container">
-<div class="img-col">
+<div class="columns-text-left">
+<div>
 
 ![Products, folders and scopes within an instance](../../resources/diagrams/products_folders_scopes.svg)
 
 </div>
-<div class="text-col">
+<div>
 
 One **Products** page for the country: every visualization, slide deck and report, in **folders**.
 

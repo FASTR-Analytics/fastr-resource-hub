@@ -294,20 +294,13 @@ Os **administradores globais** gerem utilizadores, dados e pacotes de resultados
 <!-- SLIDE:m3_2c -->
 ## Produtos, pastas e âmbitos
 
-<style scoped>
-.container { display: flex; gap: 1rem; }
-.container .img-col { flex: 2; }
-.container .img-col img { width: 100%; height: auto; }
-.container .text-col { flex: 1; font-size: 0.85em; }
-</style>
-
-<div class="container">
-<div class="img-col">
+<div class="columns-text-left">
+<div>
 
 ![Produtos, pastas e âmbitos dentro da instância](../resources/diagrams_pt/products_folders_scopes.svg)
 
 </div>
-<div class="text-col">
+<div>
 
 Uma única página **Produtos** para o país: todas as visualizações, apresentações e relatórios, em **pastas**.
 
