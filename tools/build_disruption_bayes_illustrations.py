@@ -13,7 +13,10 @@ get_style_from_po/_6_disruptions_v2.ts): band #e2e2e2, lines #000000.
 Usage: python3 tools/build_disruption_bayes_illustrations.py
 """
 import math
+import os
 import pathlib
+import shutil
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'resources'
 DG, G, LG, TINT = '#0A544F', '#0C716B', '#1FA29C', '#E8F4F3'
@@ -65,58 +68,70 @@ def clinic(x, y, w=70, h=50, col=DG, dim=False):
     return o
 
 
+def wrap(s, n):
+    lines, cur, words = [], '', []
+    for w_ in s.split():  # keep French ' ?', ' :', ' !' on the same line as the word before
+        if words and w_ in ('?', ':', '!', ';'): words[-1] += ' ' + w_
+        else: words.append(w_)
+    for w_ in words:
+        if cur and len(cur + ' ' + w_) > n: lines.append(cur); cur = w_
+        else: cur = (cur + ' ' + w_).strip()
+    lines.append(cur)
+    return lines
+
+
 def svg(path, body, h):
-    path.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h}" {FONT}>{body}</svg>')
+    text = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h}" {FONT}>{body}</svg>'
+    fd, tmp = tempfile.mkstemp(dir=path.parent, suffix='.svg')
+    with os.fdopen(fd, 'w') as f: f.write(text)
+    if path.exists(): shutil.copymode(path, tmp)
+    else: os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
 
 
 def two_questions(L):
     b = ''
     # left: grid of facilities x months, some cells empty
     cols, rows = 6, 3
-    x0, y0, cw, ch = 130, 90, 84, 80
+    x0, y0, cw, ch = 140, 70, 82, 80
     pattern = [[1, 1, 0, 1, 1, 1], [1, 0, 0, 1, 1, 0], [1, 1, 1, 1, 0, 1]]
     for r in range(rows):
-        b += t(x0 - 12, y0 + r * ch + 50, f'{L["fac"]} {r+1}', 12, MUTED, anchor='end')
+        b += t(x0 - 14, y0 + r * ch + 51, f'{L["fac"]} {r+1}', 13, MUTED, anchor='end')
         for c in range(cols):
             x, y = x0 + c * cw, y0 + r * ch
-            if r == 0: b += t(x + 35, y0 - 16, f'{L["month"]} {c+1}', 11, MUTED)
-            b += clinic(x, y + 24, 70, 44, DG, dim=not pattern[r][c])
-    ly = y0 + rows * ch + 22
-    b += f'<rect x="{x0+120}" y="{ly-8}" width="16" height="16" fill="#FFFFFF" stroke="{DG}" stroke-width="2"/>' + t(x0 + 144, ly + 5, L['rep'], 12, INK, anchor='start')
-    b += f'<rect x="{x0+300}" y="{ly-8}" width="16" height="16" fill="#F3F5F5" stroke="{GREY}" stroke-width="2"/>' + t(x0 + 324, ly + 5, L['norep'], 12, INK, anchor='start')
-    # right: two question cards
+            if r == 0: b += t(x + 34, y0 - 14, f'{L["month"]} {c+1}', 13, MUTED)
+            b += clinic(x, y + 24, 68, 44, DG, dim=not pattern[r][c])
+    ly = y0 + rows * ch + 28
+    b += f'<g transform="translate({x0},{ly - 2}) scale(0.4)">' + clinic(0, 0, 68, 44, DG) + '</g>' + t(x0 + 38, ly + 13, L['rep'], 13, INK, anchor='start')
+    b += f'<g transform="translate({x0 + 200},{ly - 2}) scale(0.4)">' + clinic(0, 0, 68, 44, DG, dim=True) + '</g>' + t(x0 + 238, ly + 13, L['norep'], 13, INK, anchor='start')
+    # right: the two questions as plain text, heading in the question's colour
+    qx, y = 660, y0 - 14
     for i, (q, qb, col) in enumerate(((L['q1'], L['q1b'], NAVY), (L['q2'], L['q2b'], DG))):
-        y = 70 + i * 150
-        b += f'<rect x="640" y="{y}" width="500" height="120" fill="#FFFFFF" stroke="{col}" stroke-width="2"/>'
-        b += f'<rect x="640" y="{y}" width="500" height="40" fill="{col}"/><rect x="640" y="{y+22}" width="500" height="18" fill="{col}"/>'
-        b += t(890, y + 26, q, 15, '#FFFFFF', weight=700)
-        words, lines, cur = qb.split(), [], ''
-        for w_ in words:
-            if len(cur + ' ' + w_) > 62: lines.append(cur); cur = w_
-            else: cur = (cur + ' ' + w_).strip()
-        lines.append(cur)
-        for k, ln in enumerate(lines[:3]): b += t(890, y + 64 + k * 20, ln, 13, INK)
-    # the 'why' line wraps onto two lines so longer translations stay inside the band
-    words, lines, cur = L['why'].split(), [], ''
-    for w_ in words:
-        if cur and len(cur + ' ' + w_) > 96: lines.append(cur); cur = w_
-        else: cur = (cur + ' ' + w_).strip()
-    lines.append(cur)
-    b += f'<rect x="60" y="384" width="1080" height="{28 + 22 * len(lines)}" fill="{TINT}"/>'
-    for k, ln in enumerate(lines): b += t(600, 408 + k * 22, ln, 14, DG, weight=600)
-    return b, 400 + 28 + 22 * len(lines)
+        if i: y += 34
+        for ln in wrap(q, 56):
+            y += 24; b += t(qx, y, ln, 18, col, anchor='start', weight=700)
+        y += 6
+        for ln in wrap(qb, 62):
+            y += 22; b += t(qx, y, ln, 15, INK, anchor='start')
+    # the 'why' sentence: plain text under a hairline, aligned with the grid
+    top = max(ly + 44, y + 36)
+    b += f'<line x1="60" y1="{top}" x2="1140" y2="{top}" stroke="{GREY}" stroke-width="1"/>'
+    yy = top + 12
+    for ln in wrap(L['why'], 112):
+        yy += 24; b += t(60, yy, ln, 16, DG, anchor='start', weight=600)
+    return b, yy + 26
 
 
 def chart(L):
-    b = t(600, 36, L['cap'], 16, INK, weight=600)
-    x0, y0, xw, yh = 110, 360, 900, 260
+    x0, y0, xw, yh = 120, 380, 1020, 260
+    b = t(60, 34, L['cap'], 18, INK, anchor='start', weight=600)
     n = 24
     def X(i): return x0 + i * xw / (n - 1)
     def Y(v): return y0 - (v - 400) / 800 * yh
     for v in (400, 600, 800, 1000, 1200):
         b += f'<line x1="{x0}" y1="{Y(v)}" x2="{x0+xw}" y2="{Y(v)}" stroke="#EEF0F0" stroke-width="1"/>'
-        b += t(x0 - 12, Y(v) + 5, f'{v}', 12, MUTED, anchor='end')
-    b += t(x0 - 12, y0 - yh - 14, L['vol'], 12, MUTED, anchor='end')
+        b += t(x0 - 12, Y(v) + 5, f'{v}', 13, MUTED, anchor='end')
+    b += t(60, y0 - yh - 22, L['vol'], 13, MUTED, anchor='start')
     exp = [800 + 60 * math.sin(2 * math.pi * i / 12) + 6 * i for i in range(n)]
     obs = []
     for i, e in enumerate(exp):
@@ -129,8 +144,6 @@ def chart(L):
     b += f'<polygon points="{band}" fill="{BAND}"/>'
     # shading where observed outside band
     for i in range(n - 1):
-        for j in (i, i + 1):
-            pass
         if obs[i] < lo[i] and obs[i + 1] < lo[i + 1]:
             b += f'<polygon points="{X(i):.0f},{Y(lo[i]):.0f} {X(i+1):.0f},{Y(lo[i+1]):.0f} {X(i+1):.0f},{Y(obs[i+1]):.0f} {X(i):.0f},{Y(obs[i]):.0f}" fill="{RED}" opacity="0.45"/>'
         if obs[i] > hi[i] and obs[i + 1] > hi[i + 1]:
@@ -141,50 +154,40 @@ def chart(L):
     b += '<polyline points="' + ' '.join(f'{X(i):.0f},{Y(exp[i]):.0f}' for i in range(n)) + f'" fill="none" stroke="{BLACK}" stroke-width="2.5" stroke-dasharray="8,6"/>'
     b += '<polyline points="' + ' '.join(f'{X(i):.0f},{Y(obs[i]):.0f}' for i in range(n)) + f'" fill="none" stroke="{BLACK}" stroke-width="3"/>'
     b += f'<line x1="{x0}" y1="{y0}" x2="{x0+xw}" y2="{y0}" stroke="{INK}" stroke-width="1.5"/>'
-    for i in range(0, n, 3): b += t(X(i), y0 + 22, f'{L["month"]} {i+1}', 11, MUTED)
-    # annotations
-    b += f'<rect x="{X(8)-6}" y="{Y(hi[8])-30}" width="200" height="24" fill="{REDBG}" stroke="{RED}"/>'
-    b += t(X(8) + 94, Y(hi[8]) - 13, L['below'], 12, RED, weight=700)
-    b += f'<rect x="{X(16)}" y="{Y(obs[18])-34}" width="220" height="24" fill="{GREENBG}" stroke="{GREEN}"/>'
-    b += t(X(16) + 110, Y(obs[18]) - 17, L['above'], 12, GREEN, weight=700)
-    b += f'<rect x="{X(1)}" y="{Y(lo[1])+6}" width="230" height="24" fill="#FFFFFF" stroke="{MUTED}"/>'
-    b += t(X(1) + 115, Y(lo[1]) + 23, L['inside'], 12, MUTED, weight=600)
+    for i in range(0, n, 3): b += t(X(i), y0 + 24, f'{L["month"]} {i+1}', 13, MUTED)
+    # annotations: plain coloured text next to each feature
+    b += t(X(9) + 14, Y(min(obs[8:12])) + 4, L['below'], 14, RED, anchor='start', weight=700)
+    b += t(X(18) - 16, Y(obs[18]) + 6, L['above'], 14, GREEN, anchor='end', weight=700)
+    b += t(X(0), Y(lo[1]) + 26, L['inside'], 14, MUTED, anchor='start', weight=600)
     # legend
-    lx, ly = 120, 410
-    b += f'<line x1="{lx}" y1="{ly}" x2="{lx+40}" y2="{ly}" stroke="{BLACK}" stroke-width="3"/>'; b += t(lx + 50, ly + 5, L['obs'], 13, INK, anchor='start')
-    b += f'<line x1="{lx+200}" y1="{ly}" x2="{lx+240}" y2="{ly}" stroke="{BLACK}" stroke-width="2.5" stroke-dasharray="8,6"/>'; b += t(lx + 250, ly + 5, L['exp'], 13, INK, anchor='start')
-    b += f'<rect x="{lx+400}" y="{ly-9}" width="40" height="18" fill="{BAND}"/>'; b += t(lx + 450, ly + 5, L['band'], 13, INK, anchor='start')
-    return b, 440
+    lx, ly = 60, y0 + 66
+    b += f'<line x1="{lx}" y1="{ly}" x2="{lx+40}" y2="{ly}" stroke="{BLACK}" stroke-width="3"/>'; b += t(lx + 52, ly + 5, L['obs'], 14, INK, anchor='start')
+    b += f'<line x1="{lx+200}" y1="{ly}" x2="{lx+240}" y2="{ly}" stroke="{BLACK}" stroke-width="2.5" stroke-dasharray="8,6"/>'; b += t(lx + 252, ly + 5, L['exp'], 14, INK, anchor='start')
+    b += f'<rect x="{lx+400}" y="{ly-9}" width="40" height="18" fill="{BAND}"/>'; b += t(lx + 452, ly + 5, L['band'], 14, INK, anchor='start')
+    return b, ly + 30
 
 
 def gaps(L):
     b = ''
     bars = [(L['full'], 1000, GREY, '#FFFFFF'), (L['asx'], 860, LG, LG), (L['ob'], 700, DG, DG)]
-    x0, y0, scale, bw = 140, 330, 0.26, 150
+    x0, y0, scale, bw, step = 165, 330, 0.26, 150, 360
     for i, (lab, v, stroke, fill) in enumerate(bars):
-        x = x0 + i * 330; h = v * scale
+        x = x0 + i * step; h = v * scale
         b += f'<rect x="{x}" y="{y0-h}" width="{bw}" height="{h}" fill="{fill}" stroke="{stroke}" stroke-width="2.5" {"stroke-dasharray=\"6,4\"" if i == 0 else ""}/>'
         b += t(x + bw / 2, y0 - h - 10, f'{v}', 16, INK, weight=700)
-        words, lines, cur = lab.split(), [], ''
-        for w_ in words:
-            if len(cur + ' ' + w_) > 26: lines.append(cur); cur = w_
-            else: cur = (cur + ' ' + w_).strip()
-        lines.append(cur)
-        for k, ln in enumerate(lines[:3]): b += t(x + bw / 2, y0 + 24 + k * 17, ln, 13, INK)
-    # gap braces between bars
+        for k, ln in enumerate(wrap(lab, 26)[:3]): b += t(x + bw / 2, y0 + 26 + k * 19, ln, 14, INK)
+    # gap markers between bars: dashed levels, a vertical measure, plain label under it
     def brace(xa, xb, ya, yb, col, head, sub):
         xm = (xa + xb) / 2
         b_ = f'<line x1="{xa+8}" y1="{ya}" x2="{xb-8}" y2="{ya}" stroke="{col}" stroke-width="2" stroke-dasharray="4,4"/>'
         b_ += f'<line x1="{xa+8}" y1="{yb}" x2="{xb-8}" y2="{yb}" stroke="{col}" stroke-width="2" stroke-dasharray="4,4"/>'
         b_ += f'<line x1="{xm}" y1="{ya}" x2="{xm}" y2="{yb}" stroke="{col}" stroke-width="3"/>'
-        b_ += f'<rect x="{xm-78}" y="{(ya+yb)/2-24}" width="156" height="46" fill="#FFFFFF" stroke="{col}" stroke-width="2"/>'
-        b_ += t(xm, (ya + yb) / 2 - 5, head, 14, col, weight=700) + t(xm, (ya + yb) / 2 + 13, sub, 11, MUTED)
+        b_ += t(xm, yb + 26, head, 16, col, weight=700) + t(xm, yb + 46, sub, 13, MUTED)
         return b_
-    b += brace(x0 + bw, x0 + 330, y0 - 1000 * scale, y0 - 860 * scale, NAVY, L['g1'], L['g1b'])
-    b += brace(x0 + 330 + bw, x0 + 660, y0 - 860 * scale, y0 - 700 * scale, RED, L['g2'], L['g2b'])
-    b += f'<line x1="{x0-20}" y1="{y0}" x2="{x0+660+bw+20}" y2="{y0}" stroke="{INK}" stroke-width="1.5"/>'
-    b += f'<rect x="100" y="400" width="1000" height="44" fill="{TINT}"/>'
-    b += t(600, 427, L['note'], 14, DG, weight=600)
+    b += brace(x0 + bw, x0 + step, y0 - 1000 * scale, y0 - 860 * scale, NAVY, L['g1'], L['g1b'])
+    b += brace(x0 + step + bw, x0 + 2 * step, y0 - 860 * scale, y0 - 700 * scale, RED, L['g2'], L['g2b'])
+    b += f'<line x1="{x0-20}" y1="{y0}" x2="{x0+2*step+bw+20}" y2="{y0}" stroke="{INK}" stroke-width="1.5"/>'
+    b += t(600, 432, L['note'], 16, DG, weight=600)
     return b, 460
 
 

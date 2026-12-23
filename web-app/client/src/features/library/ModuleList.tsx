@@ -106,7 +106,7 @@ export function ModuleList({ modules, query, onAdd, onAddPicked, disabled, label
               </button>
             </div>
             {open && (
-              <div className="mt-3 pl-3 border-l-2 border-fastr-secondary">
+              <div className="mt-3">
                 <TopicChecklist module={m} selected={picked} idPrefix={`pick-${m.id}`} labels={labels}
                   onToggle={id => setPicked(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n })} />
                 <div className="mt-3 flex gap-2">

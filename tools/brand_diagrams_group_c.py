@@ -36,47 +36,36 @@ def _vcenter(s, top, bottom):
 # shared: a list of (title, detail) rows
 # ---------------------------------------------------------------------------
 def _list(rows, W, H, numbered, title=""):
-    """Rows on a tint band: marker, bold title column, detail column.
-    numbered=True draws numbered circles joined by a line (a real sequence);
-    otherwise each row gets a small square marker."""
-    m, gap, ts, ds = 20, 10, 18, 16
-    mk = 64                                     # marker column width
+    """Rows separated by hairlines: bold title column, detail column.
+    No bands, bars or markers; numbered=True puts a plain bold number in front
+    (only for a real sequence)."""
+    m, ts, ds = 20, 18, 16
+    mk = 44 if numbered else 0                  # number column width
     longest = max(text_width(r[0], ts, "600") for r in rows)
     tw = min(max(longest + 4, 150), 250)        # title column, wraps beyond 250
-    dx = m + mk + tw + 28
-    dw = W - m - dx - 40            # wrap width; the estimate runs a little short
+    dx = m + mk + tw + 36
+    dw = W - m - dx - 36                      # width estimate runs ~4% short
     need = []
     for t, d in rows:
         tl = len(wrap(t, tw, ts, "600"))
         dl = len(wrap(d, dw, ds))
-        need.append(max(tl * ts * 1.3, dl * ds * 1.35, 36) + 26)
+        need.append(max(tl * ts * 1.3, dl * ds * 1.35, 30) + 30)
     n = len(rows)
-    free = H - 2 * m - gap * (n - 1) - sum(need)
+    free = H - 2 * m - sum(need)
     if free > 0:
         need = [h + free / n for h in need]
-    H = max(H, round(2 * m + gap * (n - 1) + sum(need)))
+    H = max(H, round(2 * m + sum(need)))
     s = Svg(W, H, title or rows[0][0])
     y = m
-    centers = []
     for i, ((t, d), h) in enumerate(zip(rows, need)):
-        s.rect(m, y, W - 2 * m, h, TINT)
         cy = y + h / 2
-        centers.append(cy)
+        if numbered:
+            s.text(m, cy, str(i + 1), ts, "600", TEAL)
         s.block(m + mk, cy, t, tw, size=ts, weight="600", fill=DEEP, valign="middle")
-        s.line(dx - 14, y + 14, dx - 14, y + h - 14, TINT2, 1.5)
         s.block(dx, cy, d, dw, size=ds, fill=INK, valign="middle")
-        y += h + gap
-    cx = m + mk / 2
-    if numbered:
-        r = 16
-        for a, b in zip(centers, centers[1:]):
-            s.line(cx, a + r, cx, b - r, TEAL, 2.5)
-        for i, cy in enumerate(centers):
-            s.circle(cx, cy, r, GREEN)
-            s.text(cx, cy + 1, str(i + 1), 16, "600", WHITE, "middle")
-    else:
-        for cy in centers:
-            s.rect(cx - 7, cy - 7, 14, 14, TEAL)
+        if i < n - 1:
+            s.line(m, y + h, W - m, y + h, RULE, 1)
+        y += h
     return s.render()
 
 
@@ -236,25 +225,24 @@ MEETING_NORMS = {
 
 @diagram
 def meeting_norms(t):
-    W, m, gap, cols = 1200, 40, 24, 4
-    tw = (W - 2 * m - gap * (cols - 1)) / cols
-    pad, fs = 26, 24
-    th = max(len(wrap(x, tw - 2 * pad, fs, "500")) for x in t) * fs * 1.35 + 2 * pad + 34
-    th = max(th, 200)
-    H = round(max(520, 2 * m + 2 * th + gap))
-    oy = (H - 2 * th - gap) / 2
+    """Two columns of rows separated by hairlines; no cards, no markers."""
+    W, m, gut, fs = 1200, 40, 80, 24
+    cw = (W - 2 * m - gut) / 2
+    cols = [t[:4], t[4:]]
+    need = max(len(wrap(x, cw, fs, "500")) for x in t) * fs * 1.35 + 44
+    H = 520
+    rh = max(need, (H - 2 * m) / 4)
+    H = round(max(H, 2 * m + 4 * rh))
     s = Svg(W, H, t[0])
-    rows = [t[:4], t[4:]]
-    for r, items in enumerate(rows):
-        x0 = m + (W - 2 * m - (len(items) * tw + (len(items) - 1) * gap)) / 2
-        y = oy + r * (th + gap)
-        for j, txt in enumerate(items):
-            x = x0 + j * (tw + gap)
-            s.rect(x, y, tw, th, TINT)
-            s.rect(x, y, tw, 6, GREEN)
-            s.rect(x + pad, y + pad + 6, 14, 14, TEAL)
-            s.block(x + pad, y + pad + 40, txt, tw - 2 * pad, size=fs, weight="500",
-                    fill=DEEP)
+    y0 = (H - 4 * rh) / 2
+    for c, items in enumerate(cols):
+        x = m + c * (cw + gut)
+        for r, txt in enumerate(items):
+            y = y0 + r * rh
+            s.block(x, y + rh / 2, txt, cw, size=fs, weight="500", fill=DEEP,
+                    valign="middle")
+            if r < len(items) - 1:
+                s.line(x, y + rh, x + cw, y + rh, RULE, 1)
     return s.render()
 
 
@@ -279,30 +267,35 @@ GOV_DIMENSIONS = {
 
 @diagram
 def gov_security_dimensions(t):
-    W, m, gap = 960, 30, 18
-    cw = (W - 2 * m - 2 * gap) / 3
-    pad = 18
-    iw = cw - 2 * pad
-    ch = max(len(wrap(a, iw, 19, "600")) * 25 + len(wrap(b, iw, 15)) * 20.5
-             + len(wrap(c, iw, 15)) * 20.5 for a, b, c in t["items"]) + 2 * pad + 6 + 22
+    """A table without boxes: name, what it means, the question it answers."""
+    W, m = 960, 40
+    c1, c2 = m, m + 210
+    c3 = m + 580
+    w1, w2, w3 = 190, 340, W - m - c3
     ty = 30
-    y1 = ty + 46
-    H = round(max(420, y1 + 2 * ch + gap + 30))
+    y1 = ty + 40
+    need = []
+    for a, b, c in t["items"]:
+        need.append(max(len(wrap(a, w1, 18, "600")) * 18 * 1.3,
+                        len(wrap(b, w2, 15)) * 15 * 1.37,
+                        len(wrap(c, w3, 15)) * 15 * 1.37) + 30)
+    n = len(need)
+    free = 425 - 30 - y1 - sum(need)
+    if free > 0:
+        need = [h + free / n for h in need]
+    H = round(max(425, y1 + sum(need) + 30))
     s = Svg(W, H, t["title"])
-    s.text(W / 2, ty, t["title"], 21, "600", DEEP, "middle")
-    for i, (a, b, c) in enumerate(t["items"]):
-        r, k = divmod(i, 3)
-        n = 3 if r == 0 else 2
-        x0 = m + (W - 2 * m - (n * cw + (n - 1) * gap)) / 2
-        x = x0 + k * (cw + gap)
-        y = y1 + r * (ch + gap)
-        s.rect(x, y, cw, ch, TINT)
-        s.rect(x, y, cw, 6, GREEN)
-        yy = y + 6 + pad
-        yy += s.block(x + pad, yy, a, iw, size=19, weight="600", fill=DEEP, lh=1.3) + 8
-        yy += s.block(x + pad, yy, b, iw, size=15, fill=INK, lh=1.37) + 14
-        s.block(x + pad, yy, c, iw, size=15, fill=GREY, italic=True, lh=1.37)
-    _vcenter(s, ty - 14, y1 + 2 * ch + gap)
+    s.text(m, ty, t["title"], 21, "600", DEEP)
+    y = y1
+    s.line(m, y, W - m, y, RULE, 1)
+    for (a, b, c), h in zip(t["items"], need):
+        cy = y + h / 2
+        s.block(c1, cy, a, w1, size=18, weight="600", fill=DEEP, lh=1.3, valign="middle")
+        s.block(c2, cy, b, w2, size=15, fill=INK, lh=1.37, valign="middle")
+        s.block(c3, cy, c, w3, size=15, fill=GREY, italic=True, lh=1.37, valign="middle")
+        y += h
+        s.line(m, y, W - m, y, RULE, 1)
+    _vcenter(s, ty - 14, y)
     return s.render()
 
 
@@ -331,38 +324,41 @@ GOV_LAYERS = {
 
 @diagram
 def gov_security_layers(t):
-    W, m = 960, 30
-    ew, gap = 104, 30
+    """User -> three checks -> data as text columns with arrows; backup note
+    below a hairline."""
+    W, m = 960, 40
+    ts, ds = 17, 15
+    ew = max(text_width(t["user"], ts, "600"), text_width(t["data"], ts, "600")) + 4
+    gap = 34
     cw = (W - 2 * m - 2 * ew - 4 * gap) / 3
-    pad = 14
-    ch = max(len(wrap(a, cw - 2 * pad, 17, "600")) * 22 + 8 + len(wrap(b, cw - 2 * pad, 14)) * 19
-             for a, b in t["checks"]) + 2 * pad + 8
-    ch = max(ch, 140)
-    ty, y = 28, 70
-    cy = y + ch / 2
-    bt = wrap(t["backup"], W - 2 * m - 40, 15)
-    bh = 22 + 28 + len(bt) * 20.5 + 18
-    by = y + ch + 36
-    H = round(max(420, by + bh + 30))
+    ty, y = 28, 84
+    xs = [m] + [m + ew + gap + i * (cw + gap) for i in range(3)] + [W - m - ew]
+    rights = [m + ew] + [xs[i + 1] + cw for i in range(3)]
+    col_h = max(len(wrap(a, cw, ts, "600")) * ts * 1.3 + 8 + len(wrap(b, cw, ds)) * ds * 1.37
+                for a, b in t["checks"])
+    by = y + col_h + 40
+    bt = wrap(t["backup"], W - 2 * m, 15)
+    bh = 24 + 26 + len(bt) * 15 * 1.37
+    H = round(max(420, by + bh + 40))
     s = Svg(W, H, t["title"])
-    s.text(W / 2, ty, t["title"], 21, "600", DEEP, "middle")
-    xs = [m]
-    xs += [m + ew + gap + i * (cw + gap) for i in range(3)]
-    xs.append(W - m - ew)
-    eh = 70
-    s.box(xs[0], cy - eh / 2, ew, eh, t["user"], fill=TINT2, fg=DEEP, size=15, pad=8)
-    s.box(xs[4], cy - eh / 2, ew, eh, t["data"], fill=TINT2, fg=DEEP, size=15, pad=8)
-    fills = [GREEN, MID, TEAL]
+    s.text(m, ty, t["title"], 21, "600", DEEP)
+    ay = y + ts * 0.65                         # the line every column hangs from
+    s.block(xs[0], y, t["user"], ew, size=ts, weight="600", fill=DEEP, lh=1.3)
+    s.block(xs[4] + ew, y, t["data"], ew, size=ts, weight="600", fill=DEEP, lh=1.3,
+            anchor="end")
     for i, (a, b) in enumerate(t["checks"]):
-        s.box(xs[i + 1], y, cw, ch, a, b, fill=fills[i], size=17, sub_size=14, pad=pad,
-              sub_fg=WHITE)
-    rights = [xs[0] + ew] + [xs[i + 1] + cw for i in range(3)]
+        x = xs[i + 1]
+        hh = s.block(x, y, a, cw, size=ts, weight="600", fill=GREEN, lh=1.3)
+        s.block(x, y + hh + 8, b, cw, size=ds, fill=INK, lh=1.37)
     for i in range(4):
-        s.arrow(rights[i] + 6, cy, xs[i + 1] - 6, cy)
-    s.rect(m, by, W - 2 * m, bh, TINT)
-    s.rect(m, by, 6, bh, GREEN)
-    s.text(m + 26, by + 22 + 2, t["backup_t"], 16, "600", DEEP)
-    s.block(m + 26, by + 22 + 24, t["backup"], W - 2 * m - 40, size=15, fill=INK, lh=1.37)
+        x1 = rights[i] + 8
+        x2 = xs[i + 1] - 8 if i < 3 else xs[4] + ew - text_width(t["data"], ts, "600") - 8
+        if i == 0:
+            x1 = m + text_width(t["user"], ts, "600") + 8
+        s.arrow(x1, ay, x2, ay)
+    s.line(m, by, W - m, by, RULE, 1)
+    s.text(m, by + 30, t["backup_t"], 16, "600", DEEP)
+    s.block(m, by + 50, t["backup"], W - 2 * m, size=15, fill=INK, lh=1.37)
     _vcenter(s, ty - 14, by + bh)
     return s.render()
 
@@ -382,31 +378,29 @@ GOV_ISOLATION = {
 
 @diagram
 def gov_country_isolation(t):
+    """Three separate text columns with a red cross between them."""
     W, m, gap = 960, 40, 80
     cw = (W - 2 * m - 2 * gap) / 3
-    hh, ph, pg, pad = 52, 50, 14, 18
-    y0 = 40
-    body = pad + 3 * ph + 2 * pg + pad
-    ch = hh + body
+    y0, nh, ph = 40, 40, 48
     H = 380
     s = Svg(W, H, t["countries"][0])
+    bottom = y0 + nh + 3 * ph
     for i, name in enumerate(t["countries"]):
         x = m + i * (cw + gap)
-        s.box(x, y0, cw, hh, name, fill=GREEN, size=18)
-        s.rect(x, y0 + hh, cw, body, TINT)
+        s.text(x, y0 + 14, name, 20, "600", DEEP)
+        s.line(x, y0 + nh, x + cw, y0 + nh, RULE, 1)
         for j, p in enumerate(t["parts"]):
-            py = y0 + hh + pad + j * (ph + pg)
-            s.box(x + pad, py, cw - 2 * pad, ph, p, fill=WHITE, fg=DEEP, stroke=TINT2,
-                  size=15, pad=10)
-    # red crosses centered in each gap, at the middle of the columns
-    cy = y0 + ch / 2
+            py = y0 + nh + j * ph
+            s.block(x, py + ph / 2, p, cw, size=16, fill=INK, valign="middle")
+            s.line(x, py + ph, x + cw, py + ph, RULE, 1)
+    cy = y0 + nh + 1.5 * ph
     for i in range(2):
         cx = m + (i + 1) * cw + i * gap + gap / 2
-        r = 13
+        r = 12
         s.line(cx - r, cy - r, cx + r, cy + r, RED, 3.5)
         s.line(cx - r, cy + r, cx + r, cy - r, RED, 3.5)
-    s.text(W / 2, y0 + ch + 34, t["note"], 16, "500", GREY, "middle", italic=True)
-    _vcenter(s, y0, y0 + ch + 44)
+    s.text(m, bottom + 44, t["note"], 16, "500", GREY, italic=True)
+    _vcenter(s, y0, bottom + 54)
     return s.render()
 
 
@@ -438,46 +432,49 @@ GOV_AI = {
 
 @diagram
 def gov_ai_boundary(t):
-    W, H, m = 960, 400, 30
-    lw, gap1, aw, gap2 = 330, 90, 170, 30
-    rw = W - 2 * m - lw - gap1 - aw - gap2
+    """What the assistant can and cannot reach, as text; the assistant itself
+    is the one solid block."""
+    W, H, m = 960, 400, 40
+    lw, gap1, aw, gap2 = 300, 80, 170, 40
+    px = m + lw + gap1 + aw + gap2
+    rw = W - m - px
     top, bot = 40, 360
-    bh = (bot - top - 24) / 2
+    mid = (top + bot) / 2
     s = Svg(W, H, t["ai"])
-    # allowed
-    ay = top
-    s.rect(m, ay, lw, bh, TINT)
-    s.rect(m, ay, 6, bh, TEAL)
-    hh = s.block(m + 26, ay + 18, t["can"], lw - 46, size=17, weight="600", fill=DEEP)
-    s.block(m + 26, ay + 18 + hh + 10, t["can_sub"], lw - 46, size=15, fill=INK)
-    # beyond
-    ry = top + bh + 24
-    s.rect(m, ry, lw, bh, RED_TINT)
-    s.rect(m, ry, 6, bh, RED)
-    s.text(m + 26, ry + 30, t["beyond"], 17, "600", RED)
+    # allowed (upper half)
+    hh = len(wrap(t["can"], lw, 17, "600")) * 17 * 1.3
+    sh = len(wrap(t["can_sub"], lw, 15)) * 15 * 1.37
+    ya = top + (mid - top - hh - 8 - sh) / 2
+    s.block(m, ya, t["can"], lw, size=17, weight="600", fill=DEEP, lh=1.3)
+    s.block(m, ya + hh + 8, t["can_sub"], lw, size=15, fill=INK, lh=1.37)
+    s.line(m, mid, m + lw, mid, RULE, 1)
+    # beyond (lower half)
+    n = len(t["beyond_items"])
+    bh = 17 * 1.3 + 10 + n * 15 * 1.6
+    yb = mid + (bot - mid - bh) / 2
+    s.text(m, yb + 11, t["beyond"], 17, "600", RED)
     for j, it in enumerate(t["beyond_items"]):
-        iy = ry + 66 + j * 28
-        s.rect(m + 26, iy - 4, 8, 8, RED)
-        s.text(m + 44, iy, it, 15, "400", INK)
-    # AI box spans both
+        s.text(m, yb + 17 * 1.3 + 10 + (j + 0.5) * 15 * 1.6, it, 15, "400", INK)
+    # AI block spans both
     ax = m + lw + gap1
     s.box(ax, top, aw, bot - top, t["ai"], fill=GREEN, size=20)
-    # arrows from each box's vertical center
-    s.arrow(m + lw + 8, ay + bh / 2, ax - 8, ay + bh / 2, GREEN, 3)
-    y2 = ry + bh / 2
-    s.line(m + lw + 8, y2, ax - 8, y2, RED, 3, dash="7 6")
+    y1 = (top + mid) / 2
+    s.arrow(m + lw + 10, y1, ax - 10, y1, GREEN, 3)
+    y2 = (mid + bot) / 2
+    s.line(m + lw + 10, y2, ax - 10, y2, RED, 3, dash="7 6")
     xc, r = m + lw + gap1 / 2, 11
     s.rect(xc - r - 4, y2 - r - 4, 2 * r + 8, 2 * r + 8, WHITE)
     s.line(xc - r, y2 - r, xc + r, y2 + r, RED, 3.5)
     s.line(xc - r, y2 + r, xc + r, y2 - r, RED, 3.5)
-    # also panel
-    px = ax + aw + gap2
-    s.rect(px, top, rw, bot - top, TINT)
-    s.text(px + 20, top + 30, t["also"], 17, "600", DEEP)
-    yy = top + 66
-    for it in t["also_items"]:
-        s.rect(px + 20, yy + 6, 8, 8, TEAL)
-        yy += s.block(px + 38, yy, it, rw - 56, size=15, fill=INK, lh=1.37) + 20
+    # also: plain list with hairlines
+    lines = [len(wrap(it, rw, 15)) * 15 * 1.37 for it in t["also_items"]]
+    yy = ya                                    # same top as the left column
+    s.text(px, yy + 11, t["also"], 17, "600", DEEP)
+    yy += 17 * 1.3 + 14
+    for it, h in zip(t["also_items"], lines):
+        s.line(px, yy, px + rw, yy, RULE, 1)
+        s.block(px, yy + 14, it, rw, size=15, fill=INK, lh=1.37)
+        yy += h + 28
     return s.render()
 
 
@@ -498,29 +495,30 @@ GOV_COST = {
 
 @diagram
 def gov_cost_structure(t):
-    W, m, gap = 960, 40, 24
+    """Three text columns; the estimate is the largest text, aligned at the
+    bottom of every column."""
+    W, m, gap = 960, 40, 40
     cw = (W - 2 * m - 2 * gap) / 3
-    hh, pad = 54, 20
-    iw = cw - 2 * pad
-    body = max(len(wrap(b, iw, 16, "600")) * 21 + 10 + len(wrap(c, iw, 15)) * 20.5
-               + 22 + len(wrap(d, iw, 18, "600")) * 24 for a, b, c, d in t["cols"]) + 2 * pad
-    y0 = 40
-    H = round(max(360, y0 + hh + body + 70))
+    y0, nh = 40, 44
+    body = max(len(wrap(b, cw, 16, "600")) * 16 * 1.3 + 8 + len(wrap(c, cw, 15)) * 15 * 1.37
+               for a, b, c, d in t["cols"]) + 28
+    ph = max(len(wrap(d, cw, 22, "600")) for a, b, c, d in t["cols"]) * 22 * 1.3
+    bottom = y0 + nh + 18 + body + ph
+    H = round(max(360, bottom + 90))
     s = Svg(W, H, t["cols"][0][0])
     for i, (a, b, c, d) in enumerate(t["cols"]):
         x = m + i * (cw + gap)
-        s.box(x, y0, cw, hh, a, fill=GREEN, size=19)
-        s.rect(x, y0 + hh, cw, body, TINT)
-        yy = y0 + hh + pad
-        yy += s.block(x + pad, yy, b, iw, size=16, weight="600", fill=DEEP, lh=1.3) + 10
-        s.block(x + pad, yy, c, iw, size=15, fill=INK, lh=1.37)
-        # price aligned to the bottom of every column
-        dl = wrap(d, iw, 18, "600")
-        py = y0 + hh + body - pad - len(dl) * 24
-        s.line(x + pad, py - 12, x + cw - pad, py - 12, TINT2, 1.5)
-        s.block(x + pad, py, d, iw, size=18, weight="600", fill=GREEN, lh=1.33)
-    s.text(W / 2, y0 + hh + body + 32, t["note"], 15, "500", GREY, "middle", italic=True)
-    _vcenter(s, y0, y0 + hh + body + 42)
+        s.text(x, y0 + 14, a, 20, "600", DEEP)
+        s.line(x, y0 + nh, x + cw, y0 + nh, RULE, 1)
+        yy = y0 + nh + 18
+        yy += s.block(x, yy, b, cw, size=16, weight="600", fill=DEEP, lh=1.3) + 8
+        s.block(x, yy, c, cw, size=15, fill=INK, lh=1.37)
+        dl = wrap(d, cw, 22, "600")
+        s.block(x, bottom - len(dl) * 22 * 1.3, d, cw, size=22, weight="600", fill=GREEN,
+                lh=1.3)
+    s.line(m, bottom + 22, W - m, bottom + 22, RULE, 1)
+    s.text(m, bottom + 48, t["note"], 15, "500", GREY, italic=True)
+    _vcenter(s, y0, bottom + 58)
     return s.render()
 
 
@@ -545,43 +543,40 @@ GOV_ROADMAP = {
 
 @diagram
 def gov_ownership_roadmap(t):
-    W, m, gap = 960, 40, 50
+    """A timeline: one line with a point per stage (today filled, next open,
+    the 2030 goal larger in green), stage text hanging from each point; what a
+    country needs below a hairline, on the same column grid."""
+    W, m, gap = 960, 40, 60
     cw = (W - 2 * m - 2 * gap) / 3
-    pad = 18
-    iw = cw - 2 * pad
-    sh = max(len(wrap(a, iw, 19, "600")) * 25 + 8 + len(wrap(b, iw, 15)) * 20.5
-             + (len(wrap(c, iw, 14)) * 19 + 6 if c else 0) for a, b, c in t["stages"]) + 2 * pad
-    sh = max(sh, 130)
-    y0 = 36
-    nw = (W - 2 * m - 40 - 2 * 24) / 3
-    nl = max(len(wrap(n, nw - 20, 15)) for n in t["needs"])
-    nh = 20 + 26 + nl * 20.5 + 22
-    ny = y0 + sh + 36
-    H = round(max(340, ny + nh + 30))
+    ly = 44                      # timeline
+    y0 = ly + 30                 # stage text starts under the points
+    sh = max(len(wrap(a, cw, 20, "600")) * 20 * 1.3 + 8 + len(wrap(b, cw, 16)) * 16 * 1.37
+             + (len(wrap(c, cw, 14)) * 14 * 1.37 + 8 if c else 0) for a, b, c in t["stages"])
+    ny = y0 + sh + 34
+    nl = max(len(wrap(n, cw, 15)) for n in t["needs"])
+    nh = 34 + 30 + nl * 15 * 1.37
+    H = round(max(340, ny + nh + 40))
     s = Svg(W, H, t["stages"][0][0])
-    fills = [GREEN, MID, TEAL]
+    xs = [m + i * (cw + gap) for i in range(3)]
+    r = [7, 7, 10]
+    cx = [x + r[i] for i, x in enumerate(xs)]
+    s.line(cx[0], ly, cx[1], ly, DEEP, 2.5)
+    s.line(cx[1], ly, cx[2], ly, DEEP, 2.5, dash="6 6")
+    s.circle(cx[0], ly, r[0], DEEP)
+    s.circle(cx[1], ly, r[1], WHITE, DEEP, 2.5)
+    s.circle(cx[2], ly, r[2], GREEN)
     for i, (a, b, c) in enumerate(t["stages"]):
-        x = m + i * (cw + gap)
-        s.rect(x, y0, cw, sh, fills[i])
-        tot = len(wrap(a, iw, 19, "600")) * 25 + 8 + len(wrap(b, iw, 15)) * 20.5 \
-            + (len(wrap(c, iw, 14)) * 19 + 6 if c else 0)
-        yy = y0 + (sh - tot) / 2
-        yy += s.block(x + cw / 2, yy, a, iw, size=19, weight="600", fill=WHITE,
-                      anchor="middle", lh=1.316) + 8
-        yy += s.block(x + cw / 2, yy, b, iw, size=15, fill=WHITE, anchor="middle", lh=1.367)
+        x = xs[i]
+        yy = y0 + s.block(x, y0, a, cw, size=20, weight="600",
+                          fill=GREEN if i == 2 else DEEP, lh=1.3) + 8
+        yy += s.block(x, yy, b, cw, size=16, fill=INK, lh=1.37)
         if c:
-            s.block(x + cw / 2, yy + 6, c, iw, size=14, fill=TINT, anchor="middle",
-                    italic=True, lh=1.357)
-        if i < 2:
-            s.arrow(x + cw + 8, y0 + sh / 2, x + cw + gap - 8, y0 + sh / 2, GREEN, 3)
-    s.rect(m, ny, W - 2 * m, nh, TINT)
-    s.rect(m, ny, 6, nh, GREEN)
-    s.text(m + 26, ny + 26, t["need_t"], 16, "600", DEEP)
+            s.block(x, yy + 8, c, cw, size=14, fill=GREY, italic=True, lh=1.37)
+    s.line(m, ny, W - m, ny, RULE, 1)
+    s.text(m, ny + 30, t["need_t"], 17, "600", DEEP)
     for j, n in enumerate(t["needs"]):
-        x = m + 26 + j * (nw + 24)
-        s.rect(x, ny + 52 + 6, 8, 8, TEAL)
-        s.block(x + 18, ny + 52, n, nw - 20, size=15, fill=INK, lh=1.37)
-    _vcenter(s, y0, ny + nh)
+        s.block(m + j * (cw + gap), ny + 60, n, cw, size=15, fill=INK, lh=1.37)
+    _vcenter(s, ly - r[2], ny + nh)
     return s.render()
 
 

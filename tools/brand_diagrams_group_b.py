@@ -77,11 +77,11 @@ def ai_accelerator(t):
     aw, ah = 340, 84
     ax = (W - aw) / 2
     ay = hy + hh + 92
-    # three role boxes, height from the longest detail
+    # three roles as plain text (bold name, detail below), no boxes
     gap = 18
     rw = (W - 2 * m - 2 * gap) / 3
-    rh = max(_lines_h(d, rw - 32, 15) for _, d in t["roles"]) + 17 * 1.3 + 6 + 36
-    ry = ay + ah + 44
+    rh = max(_lines_h(d, rw - 16, 15) for _, d in t["roles"]) + 17 * 1.3 + 6
+    ry = ay + ah + 52
     H = ry + rh + m
     s = Svg(W, round(H), t["ai"][0])
     s.text(m, hy - 22, t["decides"], 15, "600", MID)
@@ -89,7 +89,7 @@ def ai_accelerator(t):
           sub_fg=GREY, stroke=GREEN, size=s_title, sub_size=s_sub)
     # divider and second label
     dy = hy + hh + 36
-    s.line(m, dy, W - m, dy, RULE, 1.5, dash="4 4")
+    s.line(m, dy, W - m, dy, RULE, 1)
     s.text(m, dy + 22, t["supports"], 15, "600", MID)
     # arrow up from the AI box to the human box, on the shared center line
     cx = W / 2
@@ -103,10 +103,10 @@ def ai_accelerator(t):
     s.line(cx, ay + ah, cx, bar_y, GREEN, 2)
     s.line(centers[0], bar_y, centers[2], bar_y, GREEN, 2)
     for i, (title, detail) in enumerate(t["roles"]):
-        x = m + i * (rw + gap)
-        s.line(centers[i], bar_y, centers[i], ry, GREEN, 2)
-        s.box(x, ry, rw, rh, title, detail, fill=TINT, fg=DEEP, sub_fg=GREY,
-              stroke=TEAL, size=17, sub_size=15)
+        s.line(centers[i], bar_y, centers[i], ry - 12, GREEN, 2)
+        s.text(centers[i], ry + 17 * 0.65, title, 17, "600", DEEP, "middle")
+        s.block(centers[i], ry + 17 * 1.3 + 6, detail, rw - 16, size=15,
+                fill=GREY, anchor="middle")
     return s.render()
 
 
@@ -143,41 +143,40 @@ PLATFORM_CAPABILITIES = {
 
 @diagram
 def platform_capabilities(t):
-    W, m, gap = 960, 24, 16
+    W, m, gap = 960, 24, 24
     cw = (W - 2 * m - 4 * gap) / 5
-    pad = 14
-    title_h = max(_lines_h(c, cw - 2 * pad, 17, "600", 1.3) for c, _ in t["caps"])
-    det_h = max(_lines_h(d, cw - 2 * pad, 15) for _, d in t["caps"])
+    title_h = max(_lines_h(c, cw, 17, "600", 1.3) for c, _ in t["caps"])
+    det_h = max(_lines_h(d, cw, 15) for _, d in t["caps"])
     y0 = 24
-    # title band (green) and detail band (tint) share heights across columns
-    th = title_h + 28
-    dh = det_h + 28
+    # five plain text columns: bold name, hairline, detail; one shared grid
+    rule_y = y0 + title_h + 10
+    det_y = rule_y + 12
+    bottom = det_y + det_h
     xs = [m + i * (cw + gap) for i in range(5)]
-    # AI box sits under Visualization and Reporting (columns 2 and 3)
+    # AI assistant sits under Visualization and Reporting (columns 2 and 3)
     ax = xs[2]
     aw = xs[3] + cw - ax
-    ay = y0 + th + dh + 56
-    ah_inner = (_lines_h(t["ai"][0], aw - 40, 18, "600", 1.3) + 6
-                + _lines_h(t["ai"][1], aw - 40, 15))
-    ah = ah_inner + 32
+    acx = ax + aw / 2
+    ay = bottom + 64
+    at_h = _lines_h(t["ai"][0], aw, 18, "600", 1.3)
+    as_h = _lines_h(t["ai"][1], aw, 15)
     where_w = aw + 160
     where_h = _lines_h(t["where"], where_w, 14)
-    H = ay + ah + 12 + where_h + 20
+    H = ay + at_h + 6 + as_h + 12 + where_h + 20
     s = Svg(W, round(H), t["caps"][0][0])
     for (title, detail), x in zip(t["caps"], xs):
-        s.box(x, y0, cw, th, title, fill=GREEN, size=17, pad=pad)
-        s.rect(x, y0 + th, cw, dh, TINT)
-        s.block(x + cw / 2, y0 + th + 14, detail, cw - 2 * pad, size=15,
-                fill=INK, anchor="middle")
-    # connectors from the bottom center of columns 2 and 3 to the AI box
-    bottom = y0 + th + dh
+        s.block(x, y0, title, cw, size=17, weight="600", fill=DEEP, lh=1.3)
+        s.line(x, rule_y, x + cw, rule_y, RULE, 1)
+        s.block(x, det_y, detail, cw, size=15, fill=INK)
+    # arrows from the AI assistant up to columns 2 and 3
     for i in (2, 3):
         c = xs[i] + cw / 2
-        s.arrow(c, ay - 6, c, bottom + 6, stroke=TEAL)
-    s.box(ax, ay, aw, ah, t["ai"][0], t["ai"][1], fill=MID, sub_fg=TINT2,
-          size=18, sub_size=15, pad=20)
-    s.block(ax + aw / 2, ay + ah + 12, t["where"], where_w, size=14, fill=GREY,
-            anchor="middle", italic=True)
+        s.arrow(c, ay - 12, c, bottom + 12, stroke=TEAL)
+    s.block(acx, ay, t["ai"][0], aw, size=18, weight="600", fill=MID,
+            anchor="middle", lh=1.3)
+    s.block(acx, ay + at_h + 6, t["ai"][1], aw, size=15, fill=INK, anchor="middle")
+    s.block(acx, ay + at_h + 6 + as_h + 12, t["where"], where_w, size=14,
+            fill=GREY, anchor="middle", italic=True)
     return s.render()
 
 
@@ -214,12 +213,11 @@ def hfa_platform_flow(t):
     y = 30
     H = y + bh + 30
     s = Svg(W, round(H), t[0][0])
-    fills = [(TINT, DEEP, GREY), (TINT2, DEEP, GREY), (TEAL, WHITE, WHITE),
-             (MID, WHITE, TINT2), (GREEN, WHITE, TINT2)]
-    for i, ((title, sub), (f, fg, sfg)) in enumerate(zip(t, fills)):
+    # one plain box per stage; the arrows carry the sequence
+    for i, (title, sub) in enumerate(t):
         x = m + i * (bw + gap)
-        s.box(x, y, bw, bh, title, sub, fill=f, fg=fg, sub_fg=sfg, size=17,
-              sub_size=15, pad=pad)
+        s.box(x, y, bw, bh, title, sub, fill=WHITE, fg=DEEP, sub_fg=GREY,
+              stroke=GREEN, size=17, sub_size=15, pad=pad)
         if i < 4:
             s.arrow(x + bw + 8, y + bh / 2, x + bw + gap - 8, y + bh / 2, stroke=GREEN)
     return s.render()
@@ -249,10 +247,25 @@ def hfa_survey_cycle(t):
     xl, xr = m, W - m - bw
     yt, yb = m, H - m - bh
     pos = [(xl, yt), (xr, yt), (xr, yb), (xl, yb)]   # 1 TL, 2 TR, 3 BR, 4 BL
-    fills = [GREEN, MID, TEAL, BLUE]
     s = Svg(W, H, t["center"])
-    for (x, y), lab, f in zip(pos, t["steps"], fills):
-        s.box(x, y, bw, bh, lab, fill=f, size=19, pad=18)
+    fs, lh = 19, 1.3
+    for (x, y), lab in zip(pos, t["steps"]):
+        # plain stage box; the step number (part of the label) in bold teal
+        s.rect(x, y, bw, bh, WHITE, GREEN, 1.5)
+        num = lab.split(" ", 1)[0]
+        lines = wrap(lab, bw - 36, fs, "600")
+        y0 = y + (bh - len(lines) * fs * lh) / 2
+        for k, ln in enumerate(lines):
+            yy = y0 + fs * lh * (k + 0.5)
+            if k == 0:
+                runs = [(num + " ", "700", TEAL), (ln[len(num) + 1:], "600", DEEP)]
+            else:
+                runs = [(ln, "600", DEEP)]
+            sp = "".join(f'<tspan font-weight="{w}" fill="{f}">{escape(r)}</tspan>'
+                         for r, w, f in runs)
+            s.parts.append(f'<text x="{x + bw / 2:.1f}" y="{yy:.1f}" font-family="{FONT}" '
+                           f'font-size="{fs}" text-anchor="middle" dominant-baseline="central" '
+                           f'xml:space="preserve">{sp}</text>')
     g = 10
     cxl, cxr = xl + bw / 2, xr + bw / 2
     cyt, cyb = yt + bh / 2, yb + bh / 2
@@ -461,7 +474,6 @@ def m9c_disaggregate(t):
 
     # Lines
     x0, w0 = xs[0], widths[0]
-    s.rect(x0, py, w0, ph, TINT)
     ax0, ax1, ay0, ay1 = x0 + 14, x0 + w0 - 12, py + 14, py + ph - 14
     s.line(ax0, ay0, ax0, ay1, RULE, 1.5)
     s.line(ax0, ay1, ax1, ay1, RULE, 1.5)
@@ -472,13 +484,12 @@ def m9c_disaggregate(t):
 
     # Grid: 2 x 2 mini bar charts, one per district
     x0, w0 = xs[1], widths[1]
-    s.rect(x0, py, w0, ph, TINT)
     cg = 6
     cw, chh = (w0 - 3 * cg) / 2, (ph - 3 * cg) / 2
     for k in range(4):
         cx = x0 + cg + (k % 2) * (cw + cg)
         cy = py + cg + (k // 2) * (chh + cg)
-        s.rect(cx, cy, cw, chh, WHITE)
+        s.rect(cx, cy, cw, chh, WHITE, RULE, 1)
         s.text(cx + cw / 2, cy + 11, names[k], 13, "400", GREY, "middle")
         base = cy + chh - 5
         bwid, bgap = 9, 5
@@ -490,8 +501,7 @@ def m9c_disaggregate(t):
     # Rows: table, one row per district
     x0, w0 = xs[2], widths[2]
     rh = ph / 5
-    s.rect(x0, py, w0, ph, WHITE, RULE, 1.5)
-    s.rect(x0, py, w0, rh, TINT)
+    s.rect(x0, py, w0, ph, WHITE, RULE, 1)
     c2 = x0 + w0 * 0.58
     s.text(x0 + 10, py + rh / 2, t["district"], 13, "600", DEEP)
     s.text(c2 + 8, py + rh / 2, t["visits"], 13, "600", DEEP)
@@ -506,8 +516,7 @@ def m9c_disaggregate(t):
     x0, w0 = xs[3], widths[3]
     th = 2 * rh
     ty0 = py + (ph - th) / 2
-    s.rect(x0, ty0, w0, th, WHITE, RULE, 1.5)
-    s.rect(x0, ty0, w0, rh, TINT)
+    s.rect(x0, ty0, w0, th, WHITE, RULE, 1)
     s.line(x0, ty0 + rh, x0 + w0, ty0 + rh, RULE, 1)
     cwid = w0 / 4
     for i in range(4):

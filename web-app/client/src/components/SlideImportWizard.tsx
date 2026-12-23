@@ -662,7 +662,7 @@ export function SlideImportWizard({ onBack, onGoToLibrary, language }: SlideImpo
                               html, body { margin: 0; padding: 0; overflow: hidden; width: 100%; height: 100%; }
                               svg[data-marpit-svg] { display: block; width: 100%; height: 100%; }
                             </style></head>`)}
-                            className="bg-white rounded-lg shadow-md"
+                            className="bg-white rounded-sm border border-fastr-rule"
                             style={{ width: '640px', height: '360px', border: 'none' }}
                             title={`Slide ${i + 1} preview`}
                           />

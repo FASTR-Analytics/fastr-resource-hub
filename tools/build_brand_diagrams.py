@@ -55,12 +55,17 @@ def coverage_equation(t):
     s = Svg(900, 240, t["label"])
     s.block(30, 120, t["label"], 190, size=22, weight="600", fill=DEEP, valign="middle")
     s.text(245, 118, "=", 34, "400", GREEN, "middle")
-    fx, fw = 280, 320
-    s.box(fx, 28, fw, 76, t["num"], fill=TINT, fg=DEEP, stroke=TEAL)
-    s.line(fx, 120, fx + fw, 120, GREEN, 3)
-    s.box(fx, 136, fw, 76, t["den"], fill=TINT2, fg=DEEP, stroke=GREEN)
-    s.block(630, 66, t["num_note"], 250, size=14, fill=GREY, valign="middle")
-    s.block(630, 174, t["den_note"], 250, size=14, fill=GREY, valign="middle")
+    # a plain fraction: numerator over a rule over denominator, no boxes
+    fx, fw, mid, sz, lh = 280, 320, 120, 18, 1.35
+    nh = len(wrap(t["num"], fw, sz, "600")) * sz * lh
+    dh = len(wrap(t["den"], fw, sz, "600")) * sz * lh
+    s.block(fx + fw / 2, mid - 16 - nh, t["num"], fw, size=sz, weight="600", fill=DEEP,
+            anchor="middle", lh=lh)
+    s.line(fx, mid, fx + fw, mid, GREEN, 2)
+    s.block(fx + fw / 2, mid + 16, t["den"], fw, size=sz, weight="600", fill=DEEP,
+            anchor="middle", lh=lh)
+    s.block(630, mid - 16 - nh / 2, t["num_note"], 250, size=14, fill=GREY, valign="middle")
+    s.block(630, mid + 16 + dh / 2, t["den_note"], 250, size=14, fill=GREY, valign="middle")
     return s.render()
 
 
@@ -110,11 +115,10 @@ def analytical_pipeline(t):
     s.line(310 + bw + 6, by + bh / 2, trunk, by + bh / 2, TEAL, 2.5)
     s.line(trunk, ys[0] + oh / 2, trunk, ys[2] + oh / 2, TEAL, 2.5)
     for (title, sub), y in zip(t["outs"], ys):
-        s.arrow(trunk, y + oh / 2, ox - 6, y + oh / 2)
-        s.rect(ox, y, ow, oh, TINT)
-        s.rect(ox, y, 6, oh, TEAL)
-        s.box(ox + 6, y, ow - 6, oh, title, sub, fill=TINT, fg=DEEP, sub_fg=GREY,
-              align="start", pad=18)
+        s.arrow(trunk, y + oh / 2, ox - 10, y + oh / 2)
+        # outputs: plain text, no box or bar
+        s.box(ox, y, ow, oh, title, sub, fill=WHITE, fg=DEEP, sub_fg=GREY,
+              align="start", pad=6, size=17)
     return s.render()
 
 
@@ -179,40 +183,41 @@ DENOMINATOR_CASCADE = {
 
 @diagram
 def denominator_cascade(t):
-    W, m, cw = 1200, 30, 170
+    W, m, cw = 1200, 30, 160
     gap = (W - 2 * m - 6 * cw) / 5
     xs = [m + i * (cw + gap) for i in range(6)]
-    pad, fsz = 12, 14
-    # heights driven by the longest text across columns
-    stage_h = max(len(wrap(x, cw - 24, 15, "600")) for x in t["stages"]) * 20 + 30
-    step_h = max(len(wrap(x, cw - 2 * pad, 14, "600")) for x in t["steps"]) * 19 + 24
-    f_h = max(len(wrap(x, cw - 2 * pad, fsz)) for x in t["formulas"]) * fsz * 1.35 + 24
-    d_h = max(len(wrap(x, cw - 2 * pad, 14)) for x in t["defaults"] + [t["defaults_label"]]) * 19 + 24
+    tw, fsz = cw, 14
+    # one column per stage; rows of plain text separated by hairlines
+    nl = lambda items, size, wt="400": max(len(wrap(x, tw, size, wt)) for x in items)
+    stage_h = nl(t["stages"], 17, "600") * 17 * 1.3
+    step_h = nl(t["steps"] + [t["start"]], 14, "600") * 14 * 1.35
+    f_h = nl(t["formulas"], fsz) * fsz * 1.35
+    d_h = nl(t["defaults"] + [t["defaults_label"]], 14) * 14 * 1.35
     y1 = 24
-    y2 = y1 + stage_h + 14
+    r1 = y1 + stage_h + 16          # hairline under the stages
+    y2 = r1 + 16
     y3 = y2 + step_h + 8
-    y4 = y3 + f_h + 14
+    r2 = y3 + f_h + 18              # hairline above the default values
+    y4 = r2 + 16
     note_lines = wrap(t["note"], W - 2 * m, 13)
-    H = y4 + d_h + 16 + len(note_lines) * 18 + 16
+    H = y4 + d_h + 22 + len(note_lines) * 18 + 20
     s = Svg(W, round(H), t["stages"][0])
     for i, x in enumerate(xs):
-        s.box(x, y1, cw, stage_h, t["stages"][i], fill=GREEN, size=15, pad=12)
+        s.block(x, y1, t["stages"][i], tw, size=17, weight="600", fill=DEEP, lh=1.3)
         if i < 5:
-            s.arrow(x + cw + 3, y1 + stage_h / 2, xs[i + 1] - 3, y1 + stage_h / 2, head=6)
-    s.block(xs[0], y2 + 4, t["start"], cw - 8, size=13, fill=GREY, italic=True)
+            s.arrow(x + cw + 8, y1 + 11, xs[i + 1] - 10, y1 + 11, head=6)
+    s.line(m, r1, W - m, r1, RULE, 1)
+    s.block(xs[0], y2, t["start"], tw, size=13, fill=GREY, italic=True)
     for i in range(1, 6):
         x = xs[i]
-        s.box(x, y2, cw, step_h, t["steps"][i - 1], fill=TINT, fg=DEEP, size=14, pad=pad)
-        s.rect(x, y3, cw, f_h, WHITE, RULE, 1.5)
-        s.block(x + pad, y3 + 12, t["formulas"][i - 1], cw - 2 * pad, size=fsz, fill=INK)
+        s.block(x, y2, t["steps"][i - 1], tw, size=14, weight="600", fill=MID)
+        s.block(x, y3, t["formulas"][i - 1], tw, size=fsz, fill=INK)
     # defaults row aligned to the step that uses each value
-    s.rect(m, y4, W - 2 * m, d_h, TINT2)
-    s.block(xs[0] + pad, y4 + d_h / 2, t["defaults_label"], cw - 2 * pad, size=14,
-            weight="600", fill=DEEP, valign="middle")
+    s.line(m, r2, W - m, r2, RULE, 1)
+    s.block(xs[0], y4, t["defaults_label"], tw, size=14, weight="600", fill=DEEP)
     for i in range(1, 6):
-        s.block(xs[i] + pad, y4 + d_h / 2, t["defaults"][i - 1], cw - 2 * pad, size=14,
-                fill=INK, valign="middle")
-    s.block(m, y4 + d_h + 14, t["note"], W - 2 * m, size=13, fill=GREY, lh=1.38)
+        s.block(xs[i], y4, t["defaults"][i - 1], tw, size=14, fill=INK)
+    s.block(m, y4 + d_h + 22, t["note"], W - 2 * m, size=13, fill=GREY, lh=1.38)
     return s.render()
 
 
@@ -237,14 +242,14 @@ LEARNING_EXCHANGE = {
 
 @diagram
 def learning_exchange_objectives(t):
-    W, m, rh, gap = 900, 30, 78, 14
-    s = Svg(W, m * 2 + 4 * rh + 3 * gap, t[0])
+    W, m, rh = 900, 30, 70
+    s = Svg(W, m * 2 + 4 * rh, t[0])
     for i, line in enumerate(t):
-        y = m + i * (rh + gap)
-        s.rect(m, y, W - 2 * m, rh, TINT)
-        s.rect(m, y, 8, rh, [GREEN, MID, TEAL, BLUE][i])
-        s.block(m + 32, y + rh / 2, line, W - 2 * m - 60, size=18, fill=DEEP,
+        y = m + i * rh
+        s.block(m, y + rh / 2, line, W - 2 * m, size=19, fill=DEEP,
                 weight="500", valign="middle")
+        if i < len(t) - 1:
+            s.line(m, y + rh, W - m, y + rh, RULE, 1)
     return s.render()
 
 
@@ -273,31 +278,24 @@ AI_ON_RAILS = {
 @diagram
 def ai_on_rails(t):
     W, m = 520, 24
-    tw = W - 2 * m - 50
+    tw = W - 2 * m
     rows = []
     for title, detail in t["items"]:
         n = len(wrap(detail, tw, 15))
-        rows.append(26 + n * 21 + 22)
-    H = m + 96 + 30 + 40 + sum(rows) + m
+        rows.append(26 + n * 21 + 24)
+    H = m + 34 + 26 + 44 + 28 + sum(rows) + m
     s = Svg(W, round(H), t["title"])
-    s.box(m, m, W - 2 * m, 96, t["title"], t["sub"], fill=GREEN, size=21, sub_size=15,
-          sub_fg=TINT2)
-    rail_x = m + 18
-    y = m + 96 + 30
-    s.text(m + 50, y, t["head"], 15, "600", MID)
-    y += 26
-    top = y
-    centers = []
-    for (title, detail), h in zip(t["items"], rows):
-        s.text(m + 50, y + 16, title, 18, "600", DEEP)
-        s.block(m + 50, y + 34, detail, tw, size=15, fill=GREY, lh=1.4)
-        centers.append(y + 16)
+    s.text(m, m + 16, t["title"], 26, "700", DEEP)
+    s.text(m, m + 50, t["sub"], 16, "400", GREY)
+    y = m + 34 + 26 + 44
+    s.text(m, y, t["head"], 16, "600", MID)
+    y += 28
+    for i, ((title, detail), h) in enumerate(zip(t["items"], rows)):
+        s.text(m, y + 16, title, 18, "600", DEEP)
+        s.block(m, y + 34, detail, tw, size=15, fill=GREY, lh=1.4)
         y += h
-        if (title, detail) != t["items"][-1]:
-            s.line(m + 50, y - 8, W - m, y - 8, RULE, 1)
-    s.line(rail_x, m + 96, rail_x, centers[-1], TEAL, 3)
-    for c in centers:
-        s.rect(rail_x - 7, c - 7, 14, 14, TEAL)
+        if i < len(rows) - 1:
+            s.line(m, y - 10, W - m, y - 10, RULE, 1)
     return s.render()
 
 
@@ -388,63 +386,52 @@ def _pfs_strings():
 
 @diagram
 def products_folders_scopes(t):
-    W, H, m = 1000, 560, 24
-    s = Svg(W, H, t["title"])
-    s.rect(m, m, W - 2 * m, H - 2 * m, WHITE, GREEN, 2)
-    tw = text_width(t["title"], 18, "600") + 48
-    s.rect(m, m, tw, 44, GREEN)
-    s.text(m + 24, m + 22, t["title"], 18, "600", WHITE)
-    # products panel
-    px, py, pw = m + 24, m + 68, 560
-    s.rect(px, py, pw, 40, TEAL)
-    s.text(px + 18, py + 20, t["products"], 16, "600", WHITE)
-    y = py + 40
+    W, m = 1000, 30
+    s = Svg(W, 10, t["title"])
+    s.text(m, m + 14, t["title"], 22, "600", DEEP)
+    # left: the Products page. Folders are plain text; each product is a
+    # document, so it keeps a hairline frame.
+    px, py, pw = m, m + 62, 580
+    s.text(px, py + 12, t["products"], 17, "600", DEEP)
+    s.line(px, py + 32, px + pw, py + 32, RULE, 1)
+    y = py + 32
 
     def folder(y, name):
-        s.rect(px + 18, y + 10, 10, 10, MID)
-        s.text(px + 38, y + 15, name, 15, "600", MID)
-        s.text(px + pw - 18, y + 15, t["folder"], 13, fill=GREY, anchor="end")
-        return y + 34
+        s.text(px, y + 16, name, 15, "600", MID)
+        s.text(px + pw, y + 16, t["folder"], 13, fill=GREY, anchor="end")
+        return y + 36
 
     def product(y, name, typ, chip_pkg, chip_scope):
-        x, w, h = px + 38, pw - 56, 74
-        s.rect(x, y, w, h, WHITE, RULE, 1.5)
-        s.text(x + 16, y + 20, name, 15, "600", DEEP)
-        s.text(x + w - 16, y + 20, typ, 13, fill=GREY, anchor="end")
-        cx = x + 16
-        for lab, fill, fg in ((chip_pkg, TINT, MID), (chip_scope, SKY_TINT, BLUE)):
-            cw = text_width(lab, 13, "500") + 20
-            s.rect(cx, y + 40, cw, 24, fill)
-            s.text(cx + 10, y + 52, lab, 13, "500", fg)
-            cx += cw + 8
-        return y + h + 10
+        x, w, h = px + 24, pw - 24, 74
+        s.rect(x, y, w, h, WHITE, RULE, 1)
+        s.text(x + 18, y + 24, name, 15, "600", DEEP)
+        s.text(x + w - 18, y + 24, typ, 13, fill=GREY, anchor="end")
+        s.text(x + 18, y + 52, chip_pkg, 14, "500", MID)
+        s.text(x + 18 + text_width(chip_pkg, 14, "500") + 24, y + 52, chip_scope, 14, "500", BLUE)
+        return y + h + 12
 
-    y = folder(y + 8, t["f1"])
+    y = folder(y + 10, t["f1"])
     y = product(y, t["p1"], t["p1t"], t["chip1"], t["chip2"])
     y = product(y, t["p2"], t["p2t"], t["chip1"], t["chip3"])
-    y = folder(y + 4, t["f2"])
+    y = folder(y + 6, t["f2"])
     y = product(y, t["p3"], t["p3t"], t["chip1"], t["chip2"])
-    s.rect(px, py, pw, y + 8 - py, "none", TEAL, 1.5)
-    bottom = y + 8
-    # packages and scopes
-    rx, rw = px + pw + 30, W - m - 24 - (px + pw + 30)
-    ph = (bottom - py - 24) / 2
+    bottom = y - 12
+    # right: packages and scopes as plain lists under a heading
+    rx = px + pw + 60
+    rw = W - m - rx
 
-    def panel(y, head, rows, col, tint):
-        s.rect(rx, y, rw, ph, WHITE, col, 1.5)
-        s.rect(rx, y, rw, 40, col)
-        s.text(rx + 18, y + 20, head, 16, "600", WHITE)
+    def listing(y, head, rows, col):
+        s.text(rx, y + 12, head, 17, "600", col)
+        s.line(rx, y + 32, rx + rw, y + 32, RULE, 1)
         for i, r in enumerate(rows):
-            yy = y + 56 + i * 46
-            if i == 0:
-                s.rect(rx + 16, yy, rw - 32, 36, tint)
-            else:
-                s.rect(rx + 16, yy, rw - 32, 36, WHITE, RULE, 1.5)
-            s.text(rx + 30, yy + 18, r, 14, "600" if i == 0 else "400", DEEP)
+            yy = y + 32 + i * 44
+            s.text(rx, yy + 22, r, 15, "600" if i == 0 else "400", DEEP if i == 0 else INK)
+            s.line(rx, yy + 44, rx + rw, yy + 44, RULE, 1)
 
-    panel(py, t["packages"], [t["pk1"], t["pk2"]], MID, TINT)
-    panel(py + ph + 24, t["scopes"], [t["sc1"], t["sc2"]], BLUE, SKY_TINT)
-    s.text(W / 2, H - m - 22, t["caption"], 15, "600", DEEP, "middle")
+    listing(py, t["packages"], [t["pk1"], t["pk2"]], MID)
+    listing(bottom - 32 - 2 * 44, t["scopes"], [t["sc1"], t["sc2"]], BLUE)
+    s.text(m, bottom + 44, t["caption"], 16, "600", DEEP)
+    s.h = round(bottom + 44 + 34)
     return s.render()
 
 
@@ -458,33 +445,32 @@ def _wf_strings():
 
 @diagram
 def workflow_manual_vs_fastr(t):
-    W, m, gap = 1000, 30, 30
+    W, m, gap = 1000, 30, 44
     s = Svg(W, 10, t["title_a"])
 
-    def row(y, title, sub, steps, foot, fill, num_fill, title_col):
+    def row(y, title, sub, steps, foot, title_col):
         s.text(m, y, title, 20, "600", title_col)
         s.text(m, y + 26, sub, 14, fill=GREY)
         n = len(steps)
         cw = (W - 2 * m - (n - 1) * gap) / n
-        tw = cw - 32
+        tw = cw - 16
         h = max(len(wrap(h_, tw, 15, "600")) * 20 + len(wrap(d, tw, 14)) * 19
-                for _, h_, d in steps) + 78
-        top = y + 48
+                for _, h_, d in steps) + 44
+        top = y + 56
         for i, (num, head, detail) in enumerate(steps):
             x = m + i * (cw + gap)
-            s.rect(x, top, cw, h, fill)
-            s.rect(x + 16, top + 16, 28, 28, num_fill)
-            s.text(x + 30, top + 30, num, 15, "600", WHITE, "middle")
-            hh = s.block(x + 16, top + 56, head, tw, size=15, weight="600", fill=DEEP, lh=1.33)
-            s.block(x + 16, top + 62 + hh, detail, tw, size=14, fill=INK, lh=1.36)
+            # plain bold step number, no badge and no card behind the text
+            s.text(x, top + 12, num, 22, "700", TEAL)
+            hh = s.block(x, top + 34, head, tw, size=15, weight="600", fill=DEEP, lh=1.33)
+            s.block(x, top + 40 + hh, detail, tw, size=14, fill=INK, lh=1.36)
             if i < n - 1:
-                s.arrow(x + cw + 5, top + h / 2, x + cw + gap - 5, top + h / 2, title_col, head=7)
+                s.arrow(x + cw + 6, top + 12, x + cw + gap - 12, top + 12, title_col, head=7)
         fh = s.block(m, top + h + 14, foot, W - 2 * m, size=14, fill=GREY, italic=True)
         return top + h + 14 + fh
 
-    y = row(m + 12, t["title_a"], t["sub_a"], t["a"], t["foot_a"], "#F1F3F3", GREY, GREY)
+    y = row(m + 12, t["title_a"], t["sub_a"], t["a"], t["foot_a"], GREY)
     s.line(m, y + 24, W - m, y + 24, RULE, 1)
-    y = row(y + 64, t["title_b"], t["sub_b"], t["b"], t["foot_b"], TINT, TEAL, GREEN)
+    y = row(y + 64, t["title_b"], t["sub_b"], t["b"], t["foot_b"], GREEN)
     s.h = round(y + m)
     return s.render()
 
@@ -516,18 +502,17 @@ SCORECARD_SHELF = {"en": dict(
     note="A scorecard left on an old package keeps showing old numbers. Move it to the new package.")}
 
 
-def _head_box(s, x, y, w, h, head, main, line, step, col):
-    s.rect(x, y, w, h, WHITE, col, 2)
-    s.rect(x, y, w, 34, col)
-    s.text(x + w / 2, y + 17, head, 14, "600", WHITE, "middle")
-    s.text(x + w / 2, y + 56, main, 16, "600", DEEP, "middle")
-    s.block(x + w / 2, y + 74, line, w - 24, size=13, fill=INK, anchor="middle")
-    s.text(x + w / 2, y + h - 16, step, 13, fill=GREY, anchor="middle")
+def _stage(s, x, y, w, h, head, main, line, step, col):
+    """One stage as plain text: coloured name, value, detail, step at the foot."""
+    s.text(x + w / 2, y + 14, head, 15, "600", col, "middle")
+    s.text(x + w / 2, y + 52, main, 18, "600", DEEP, "middle")
+    s.block(x + w / 2, y + 74, line, w - 8, size=13, fill=INK, anchor="middle")
+    s.block(x + w / 2, y + 126, step, w - 8, size=13, fill=GREY, anchor="middle")
 
 
 @diagram
 def scorecard_indicator_chain(t):
-    W, H = 1000, 232
+    W, H = 1000, 224
     s = Svg(W, H, t["card"])
     ws = [190, 270, 210, 190]
     gap = (W - 20 - sum(ws)) / 3
@@ -535,58 +520,57 @@ def scorecard_indicator_chain(t):
     for w in ws:
         xs.append(x)
         x += w + gap
-    y, h = 10, 172
+    y, h = 10, 152
     for (head, main, line, step), col, x, w in zip(t["boxes"], [BLUE, ORCHID, GREEN], xs, ws):
-        _head_box(s, x, y, w, h, head, main, line, step, col)
-        s.arrow(x + w + 5, y + h / 2, x + w + gap - 5, y + h / 2, GREEN, head=7)
+        _stage(s, x, y, w, h, head, main, line, step, col)
+        s.arrow(x + w + 5, y + 52, x + w + gap - 5, y + 52, GREEN, head=7)
     x, w = xs[3], ws[3]
-    s.rect(x, y, w, h, WHITE, MID, 2)
-    s.rect(x, y, w, 34, MID)
-    s.text(x + w / 2, y + 17, t["card"], 14, "600", WHITE, "middle")
+    s.text(x + w / 2, y + 14, t["card"], 15, "600", MID, "middle")
+    # the coloured cells stand for scorecard values, so they keep their fill
     for i, ((lab, v), col) in enumerate(zip(t["rows"], ["#2E7D4F", "#B7791F", RED])):
-        yy = y + 44 + i * 26
+        yy = y + 36 + i * 26
         s.rect(x + 14, yy, w - 28, 22, col)
         s.text(x + 24, yy + 11, lab, 13, "600", WHITE)
         s.text(x + w - 24, yy + 11, v, 13, "600", WHITE, "end")
     s.block(x + w / 2, y + 126, t["card_note"], w - 20, size=13, fill=GREY, anchor="middle")
-    s.block(W / 2, y + h + 14, t["note"], W - 40, size=13, fill=GREY, anchor="middle")
+    s.block(W / 2, y + h + 26, t["note"], W - 40, size=13, fill=GREY, anchor="middle")
     return s.render()
 
 
 @diagram
 def scorecard_warehouse_shelf(t):
-    W, H = 1000, 284
+    W, H = 1000, 266
     s = Svg(W, H, t["inst"])
     y, h = 10, 224
 
-    def framed(x, w, title, sub, col, fill):
-        s.rect(x, y, w, h, fill, col, 1.5)
-        s.text(x + w / 2, y + 22, title, 15, "600", col, "middle")
-        s.text(x + w / 2, y + 42, sub, 13, fill=GREY, anchor="middle")
+    def group(x, w, title, sub, col):
+        s.text(x + w / 2, y + 16, title, 17, "600", col, "middle")
+        s.text(x + w / 2, y + 40, sub, 13, fill=GREY, anchor="middle")
+        s.line(x, y + 58, x + w, y + 58, RULE, 1)
 
-    def inner(x, w, head, body, step, col, fill=WHITE):
-        yy, hh = y + 62, 146
-        s.rect(x, yy, w, hh, fill, col, 1.5)
-        s.text(x + w / 2, yy + 20, head, 14, "600", col, "middle")
-        s.block(x + w / 2, yy + 36, body, w - 20, size=13, fill=INK, anchor="middle")
-        s.text(x + w / 2, yy + hh - 14, step, 13, fill=GREY, anchor="middle")
+    def inner(x, w, head, body, step, col):
+        yy = y + 76
+        s.text(x + w / 2, yy + 8, head, 15, "600", col, "middle")
+        s.block(x + w / 2, yy + 26, body, w - 16, size=13, fill=INK, anchor="middle")
+        s.text(x + w / 2, y + h - 48, step, 13, fill=GREY, anchor="middle")
 
-    framed(10, 390, t["inst"], t["inst_sub"], GREEN, TINT)
-    inner(26, 175, *t["ind"], ORCHID)
-    inner(209, 175, *t["data"], BLUE)
+    group(10, 390, t["inst"], t["inst_sub"], GREEN)
+    inner(10, 190, *t["ind"], ORCHID)
+    inner(210, 190, *t["data"], BLUE)
+    # the package is a frozen document: the one framed object
     px, pw = 470, 220
-    s.rect(px, y + 30, pw, h - 60, WHITE, GREEN, 2)
-    s.text(px + pw / 2, y + 54, t["pkg"][0], 15, "600", GREEN, "middle")
-    s.block(px + pw / 2, y + 72, t["pkg"][1], pw - 24, size=13, fill=INK, anchor="middle")
-    s.text(px + pw / 2, y + h - 46, t["pkg"][2], 13, fill=GREY, anchor="middle")
+    s.rect(px, y + 30, pw, h - 60, WHITE, GREEN, 1.5)
+    s.text(px + pw / 2, y + 56, t["pkg"][0], 17, "600", GREEN, "middle")
+    s.block(px + pw / 2, y + 76, t["pkg"][1], pw - 24, size=13, fill=INK, anchor="middle")
+    s.text(px + pw / 2, y + h - 48, t["pkg"][2], 13, fill=GREY, anchor="middle")
     fx, fw = 760, 230
-    framed(fx, fw, t["prod"], t["prod_sub"], MID, WHITE)
-    inner(fx + 14, fw - 28, *t["card"], MID, TINT)
+    group(fx, fw, t["prod"], t["prod_sub"], MID)
+    inner(fx, fw, *t["card"], MID)
     mid = y + h / 2
     for x1, x2, lab in ((400, px, t["gen"]), (px + pw, fx, t["choose"])):
-        s.arrow(x1 + 6, mid, x2 - 6, mid, GREEN, head=7)
+        s.arrow(x1 + 10, mid, x2 - 10, mid, GREEN, head=7)
         s.text((x1 + x2) / 2, mid - 14, lab, 13, fill=GREY, anchor="middle")
-    s.block(W / 2, y + h + 18, t["note"], W - 40, size=13, fill=GREY, anchor="middle")
+    s.block(W / 2, y + h + 4, t["note"], W - 40, size=13, fill=GREY, anchor="middle")
     return s.render()
 
 

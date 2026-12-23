@@ -202,7 +202,7 @@ function SessionRow({ s, days, here, flash, currentSlide, menuOpen, onToggleMenu
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={`group relative transition-colors duration-700 motion-reduce:transition-none ${flash ? 'bg-[#FFF4CC]' : here ? 'bg-fastr-light' : ''} ${here ? 'border-l-[3px] border-fastr-secondary' : 'border-l-[3px] border-transparent'} ${isDragging ? 'z-10 bg-white outline outline-1 outline-fastr-rule' : ''}`}
+      className={`group relative transition-colors duration-700 motion-reduce:transition-none ${flash ? 'bg-[#FFF4CC]' : ''} ${here ? 'font-semibold text-fastr-primary-dark' : ''} ${isDragging ? 'z-10 bg-white outline outline-1 outline-fastr-rule' : ''}`}
     >
       <div className="flex items-stretch">
         <span className="w-[13px] flex-shrink-0 flex items-center justify-center">

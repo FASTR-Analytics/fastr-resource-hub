@@ -16,7 +16,7 @@ export function Field({ label, hint, error, required, htmlFor, className = '', c
       {label && (
         <label
           htmlFor={htmlFor}
-          className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide"
+          className="text-sm font-medium text-slate-700"
         >
           {label}
           {required && <span className="text-red-500 ml-0.5">*</span>}

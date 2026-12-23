@@ -97,27 +97,23 @@ CONSISTENCY = {
 
 @diagram
 def consistency_illustration(t):
+    # two bars whose lengths follow the visit counts; text sits above each bar
     W, H = 640, 400
-    cx = W / 2
+    m = 60
     s = Svg(W, H, t["title"])
-    s.text(cx, 34, t["title"], 21, "600", DEEP, "middle")
-    wa, wb, bh = 460, 340, 86
-    ya, yb = 70, 70 + bh + 50
-    s.box(cx - wa / 2, ya, wa, bh, t["a"][0], t["a"][1], fill=TINT2, fg=DEEP,
-          sub_fg=GREY, size=20, sub_size=15)
-    # funnel sides: bottom corners of ANC1 to top corners of ANC4
-    s.line(cx - wa / 2, ya + bh, cx - wb / 2, yb, RULE, 2)
-    s.line(cx + wa / 2, ya + bh, cx + wb / 2, yb, RULE, 2)
-    s.box(cx - wb / 2, yb, wb, bh, t["b"][0], t["b"][1], fill=GREEN, fg=WHITE,
-          sub_fg=TINT2, size=20, sub_size=15)
-    # pass line, centered as a group
-    yc = yb + bh + 52
-    tw = text_width(t["ok"], 16, "600")
-    sq = 30
-    x0 = cx - (sq + 14 + tw) / 2
-    s.rect(x0, yc - sq / 2, sq, sq, TEAL)
-    check_mark(s, x0 + sq / 2, yc, sq * 0.8)
-    s.text(x0 + sq + 14, yc, t["ok"], 16, "600", DEEP)
+    s.text(m, 40, t["title"], 21, "600", DEEP)
+    full = W - 2 * m
+    vals = (5200, 4100)
+    y = 86
+    for (head, sub), v, col in zip((t["a"], t["b"]), vals, (TEAL, GREEN)):
+        s.text(m, y, head, 20, "600", DEEP)
+        s.text(m, y + 28, sub, 15, fill=GREY)
+        s.rect(m, y + 50, full * v / max(vals), 34, col)
+        y += 128
+    # pass line: plain check, then the statement
+    yc = y + 22
+    check_mark(s, m + 12, yc, 26, TEAL, 3.5)
+    s.block(m + 36, yc, t["ok"], full - 36, 16, "600", DEEP, valign="middle")
     return s.render()
 
 
@@ -153,36 +149,33 @@ DISTRICT_CONSISTENCY = {
 def district_consistency(t):
     W, m, mid = 900, 30, 140
     pw = (W - 2 * m - mid) / 2
-    pad = 22
-    note_w = pw - 2 * pad - 40
+    pad = 0
+    note_w = pw - 40
     n_note = max(len(wrap(p[1], note_w, 14)) for p in (t["left"], t["right"]))
-    n_cap = max(len(wrap(p[2], pw - 2 * pad, 15, "600")) for p in (t["left"], t["right"]))
+    n_cap = max(len(wrap(p[2], pw, 15, "600")) for p in (t["left"], t["right"]))
     sub_lines = wrap(t["rule_sub"], W - 2 * m, 15)
-    top = 30 + 22 + len(sub_lines) * 20 + 20       # panels start
+    top = 30 + 22 + len(sub_lines) * 20 + 30       # halves start
     head_h = 26 + 8 + n_note * 19 + 22
     chart_h = 200
     cap_h = n_cap * 21
-    ph = head_h + chart_h + 46 + cap_h + 22
+    ph = head_h + chart_h + 46 + cap_h
     H = round(top + ph + m)
     s = Svg(W, H, t["rule"])
     s.text(W / 2, 34, t["rule"], 20, "600", DEEP, "middle")
     s.block(W / 2, 54, t["rule_sub"], W - 2 * m, size=15, fill=GREY, anchor="middle")
+    s.line(m, top - 14, W - m, top - 14, RULE, 1)
 
-    def panel(x, p, vals, fill, ok):
-        s.rect(x, top, pw, ph, fill, None if ok else RULE, 1.5)
-        s.text(x + pad, top + 30, p[0], 18, "600", DEEP)
-        s.block(x + pad, top + 30 + 18, p[1], note_w, size=14, fill=GREY, italic=True)
-        # status marker, top right
-        sq = 30
-        mx, my = x + pw - pad - sq, top + 30 - sq / 2
+    def half(x, p, vals, ok):
+        s.text(x, top + 16, p[0], 18, "600", DEEP)
+        s.block(x, top + 16 + 18, p[1], note_w, size=14, fill=GREY, italic=True)
+        # status: a plain check or question mark, top right
+        mx, my = x + pw - 12, top + 16
         if ok:
-            s.rect(mx, my, sq, sq, TEAL)
-            check_mark(s, mx + sq / 2, my + sq / 2, sq * 0.8)
+            check_mark(s, mx, my, 26, TEAL, 3.5)
         else:
-            s.rect(mx, my, sq, sq, GREY)
-            s.text(mx + sq / 2, my + sq / 2 + 1, "?", 19, "700", WHITE, "middle")
+            s.text(mx, my, "?", 24, "700", GREY, "middle")
         base = top + head_h + chart_h
-        s.line(x + pad, base, x + pw - pad, base, RULE, 1.5)
+        s.line(x, base, x + pw, base, RULE, 1.5)
         bw = 64
         cxs = [x + pw * 0.33, x + pw * 0.67]
         vmax = max(vals)
@@ -191,13 +184,13 @@ def district_consistency(t):
             s.rect(c - bw / 2, base - h, bw, h, TEAL)
             s.text(c, base - h - 14, f"{v}", 16, "600", DEEP, "middle")
             s.text(c, base + 18, lab, 15, "500", INK, "middle")
-        s.block(x + pw / 2, base + 46, p[2], pw - 2 * pad, size=15, lh=1.4,
+        s.block(x + pw / 2, base + 46, p[2], pw, size=15, lh=1.4,
                 weight="600", fill=GREEN if ok else GREY, anchor="middle")
         return base
 
     xl, xr = m, m + pw + mid
-    base = panel(xl, t["left"], [18, 55], WHITE, False)
-    panel(xr, t["right"], [520, 410], TINT, True)
+    half(xl, t["left"], [18, 55], False)
+    half(xr, t["right"], [520, 410], True)
     ay = top + head_h + chart_h / 2
     s.arrow(xl + pw + 14, ay, xr - 14, ay, TEAL, 3, 10)
     lines = wrap(t["add"], mid - 24, 14, "600")
@@ -218,6 +211,7 @@ def methodology_outlier(t):
     W, H = 570, 225
     s = Svg(W, H, t["title"])
     x0, x1, base = 33, 537, 188
+    # the tint band is the normal range: it encodes data
     s.rect(x0, base - 29 * k, x1 - x0, 29 * k, TINT)
     s.line(x0, base, x1, base, TINT2, 2)
     s.line(x0, base - 22 * k, x1, base - 22 * k, TEAL, 2, "6 4")
@@ -229,11 +223,9 @@ def methodology_outlier(t):
         spike = v == max(OUTLIER_BARS)
         s.rect(cx - bw / 2, base - v * k, bw, v * k, RED if spike else TEAL)
         if spike:
-            sq, my = 26, base - v * k - 26
-            s.rect(cx - sq / 2, my - sq / 2, sq, sq, RED_TINT, RED, 2)
-            d = 6
-            s.line(cx - d, my - d, cx + d, my + d, RED, 2.5)
-            s.line(cx + d, my - d, cx - d, my + d, RED, 2.5)
+            my, d = base - v * k - 22, 8
+            s.line(cx - d, my - d, cx + d, my + d, RED, 3)
+            s.line(cx + d, my - d, cx - d, my + d, RED, 3)
     return s.render()
 
 
@@ -321,19 +313,21 @@ def denominator_cascade_example(t):
     gap = 26
     cw = (W - 2 * m - (n - 1) * gap) / n
     xs = [m + i * (cw + gap) for i in range(n)]
-    pad, fsz = 12, 15
+    fsz = 15
+    tw = cw - 26                            # text width; keeps a gutter between columns
     labels = [t["start"]] + t["stages"]
     stage_h = max(len(wrap(x, cw - 24, 16, "600")) for x in labels) * 21 + 30
-    step_h = max(len(wrap(x, cw - 2 * pad, 15, "600")) for x in t["steps"]) * 20 + 24
+    # steps and formulas are plain text under each stage, left edge = box edge
+    step_h = max(len(wrap(x, tw, 15, "600")) for x in t["steps"]) * 20
     formulas = [_bind(f) for f in t["formulas"]]
-    f_h = max(len(wrap(x, cw - 2 * pad, fsz)) for x in formulas) * fsz * 1.35 + 24
-    d_h = max(len(wrap(x, cw - 2 * pad, 15)) for x in t["defaults"] + [t["defaults_label"]]) * 20 + 24
+    f_h = max(len(wrap(x, tw, fsz)) for x in formulas) * fsz * 1.35
+    d_h = max(len(wrap(x, tw, 15)) for x in t["defaults"] + [t["defaults_label"]]) * 20
     y1 = 26
-    y2 = y1 + stage_h + 30
-    y3 = y2 + step_h + 8
-    y4 = y3 + f_h + 16
+    y2 = y1 + stage_h + 34
+    y3 = y2 + step_h + 10
+    y4 = y3 + f_h + 40                      # hairline above the defaults row
     note_lines = wrap(t["note"], W - 2 * m, 15)
-    H = y4 + d_h + 18 + len(note_lines) * 21 + 20
+    H = y4 + 18 + d_h + 24 + len(note_lines) * 21 + 20
     s = Svg(W, round(H), t["stages"][0])
     for i, x in enumerate(xs):
         s.box(x, y1, cw, stage_h, labels[i], fill=TEAL if i == 0 else GREEN, size=16, pad=12)
@@ -341,18 +335,15 @@ def denominator_cascade_example(t):
             s.arrow(x + cw + 3, y1 + stage_h / 2, xs[i + 1] - 3, y1 + stage_h / 2, head=7)
     for i in range(1, n):
         x = xs[i]
-        # short down-tick from the stage to its step, centered on the column
-        s.arrow(x + cw / 2, y1 + stage_h + 4, x + cw / 2, y2 - 4, TEAL, 2, 6)
-        s.box(x, y2, cw, step_h, t["steps"][i - 1], fill=TINT, fg=DEEP, size=15, pad=pad)
-        s.rect(x, y3, cw, f_h, WHITE, RULE, 1.5)
-        s.block(x + pad, y3 + 12, formulas[i - 1], cw - 2 * pad, size=fsz, fill=INK)
-    s.rect(m, y4, W - 2 * m, d_h, TINT2)
-    s.block(xs[0] + pad, y4 + d_h / 2, t["defaults_label"], cw - 2 * pad, size=15,
-            weight="600", fill=DEEP, valign="middle")
+        s.arrow(x + cw / 2, y1 + stage_h + 4, x + cw / 2, y2 - 8, TEAL, 2, 6)
+        s.block(x, y2, t["steps"][i - 1], tw, size=15, weight="600", fill=DEEP, lh=1.33)
+        s.block(x, y3, formulas[i - 1], tw, size=fsz, fill=INK)
+    s.line(m, y4, W - m, y4, RULE, 1)
+    yd = y4 + 18
+    s.block(xs[0], yd, t["defaults_label"], tw, size=15, weight="600", fill=DEEP, lh=1.33)
     for i in range(2, n):
-        s.block(xs[i] + pad, y4 + d_h / 2, t["defaults"][i - 2], cw - 2 * pad, size=15,
-                fill=INK, valign="middle")
-    s.block(m, y4 + d_h + 16, t["note"], W - 2 * m, size=15, fill=GREY, lh=1.4)
+        s.block(xs[i], yd, t["defaults"][i - 2], tw, size=15, fill=INK, lh=1.33)
+    s.block(m, yd + d_h + 24, t["note"], W - 2 * m, size=15, fill=GREY, lh=1.4)
     return s.render()
 
 
@@ -376,22 +367,26 @@ COVERAGE_ANC4 = {
 def coverage_example_anc4(t):
     W, H = 900, 600
     bw = 480
-    cx = 600                       # center of the fraction, boxes and arrows
+    cx = 600                       # center of the fraction, sources and arrows
     s = Svg(W, H, t["label"])
-    th = box_height(bw, t["top"][0], t["top"][1], 17, 15)
-    bh = box_height(bw, t["bot"][0], t["bot"][1], 17, 15)
     fy = H / 2                     # fraction bar
-    ty, by = 40, H - 40 - bh
-    s.box(cx - bw / 2, ty, bw, th, t["top"][0], t["top"][1], fill=TINT, fg=DEEP,
-          sub_fg=MID, stroke=TEAL, size=17, sub_size=15)
-    s.box(cx - bw / 2, by, bw, bh, t["bot"][0], t["bot"][1], fill=TINT2, fg=DEEP,
-          sub_fg=RED, stroke=GREEN, size=17, sub_size=15)
+
+    def source(y, title, sub, sub_col, valign):
+        tl = wrap(title, bw, 17, "600")
+        h = len(tl) * 17 * 1.3 + 6 + 15 * 1.35
+        y0 = y if valign == "top" else y - h
+        s.block(cx, y0, title, bw, 17, "600", DEEP, "middle", lh=1.3)
+        s.text(cx, y0 + len(tl) * 17 * 1.3 + 6 + 15 * 0.67, sub, 15, "400", sub_col, "middle")
+        return y0, y0 + h
+
+    _, top_end = source(60, t["top"][0], t["top"][1], MID, "top")
+    bot_start, _ = source(H - 60, t["bot"][0], t["bot"][1], RED, "bottom")
     fw = 300
     s.text(cx, fy - 30, t["num"], 26, "700", DEEP, "middle")
     s.line(cx - fw / 2, fy, cx + fw / 2, fy, DEEP, 3)
     s.text(cx, fy + 32, t["den"], 26, "700", DEEP, "middle")
-    s.arrow(cx, ty + th + 6, cx, fy - 56, TEAL, 2.5, 9)
-    s.arrow(cx, by - 6, cx, fy + 58, GREEN, 2.5, 9)
+    s.arrow(cx, top_end + 14, cx, fy - 56, TEAL, 2.5, 9)
+    s.arrow(cx, bot_start - 14, cx, fy + 58, GREEN, 2.5, 9)
     ex = cx - fw / 2 - 30
     s.text(ex, fy, "=", 32, "400", GREEN, "middle")
     s.block(ex - 26, fy, t["label"], ex - 26 - 30, size=24, weight="700", fill=DEEP,
@@ -424,56 +419,50 @@ DISRUPTIONS_Q = {
 
 @diagram
 def disruptions_questions(t):
-    W, m, n, gap = 1000, 24, 4, 40
+    # four text columns on one left edge each, chevrons between; no panels
+    W, m, n, gap = 1000, 24, 4, 52
     pw = (W - 2 * m - (n - 1) * gap) / n
-    pad = 18
-    tw = pw - 2 * pad
-    icon = 48
+    tw = pw
+    icon = 34
     titles = [p[0] for p in t["p"]] + [t["act"]]
-    t_lines = max(len(wrap(x, tw, 18, "600")) for x in titles)
+    t_lines = max(len(wrap(x, tw, 19, "600")) for x in titles)
     d_lines = max(len(wrap(p[1], tw, 15)) for p in t["p"])
-    i_lines = sum(len(wrap(x, tw - 20, 15)) for x in t["items"])
-    body = max(d_lines * 20.5, i_lines * 20.5 + 2 * 6)
-    ph = 26 + icon + 20 + t_lines * 23 + 10 + body + 26
-    H = round(ph + 2 * 34)
+    i_lines = sum(len(wrap(x, tw, 15)) for x in t["items"])
+    item_gap = 10
+    body = max(d_lines * 20.5, i_lines * 20.5 + (len(t["items"]) - 1) * item_gap)
+    ph = icon + 18 + t_lines * 25 + 10 + body
+    H = round(ph + 2 * 64)
     top = (H - ph) / 2
     s = Svg(W, H, t["p"][0][0])
-    styles = [(RED_TINT, RED, RED, INK, RED),
-              (SKY_TINT, BLUE, BLUE, INK, BLUE),
-              (GREEN, WHITE, TINT2, TINT2, WHITE),
-              (TINT, DEEP, TEAL, INK, TEAL)]
+    cols = [RED, BLUE, GREEN, TEAL]
     for i in range(n):
         x = m + i * (pw + gap)
-        fill, tcol, icol, dcol, stroke = styles[i]
-        s.rect(x, top, pw, ph, fill, None if i == 2 else stroke, 1.5)
-        cx, cy = x + pw / 2, top + 26 + icon / 2
-        s.circle(cx, cy, icon / 2, icol)
-        g = DEEP if i == 2 else WHITE
+        col = cols[i]
+        cx, cy = x + icon / 2, top + icon / 2
         if i == 0:           # down arrow
-            s.arrow(cx, cy - 12, cx, cy + 12, g, 3, 9)
+            s.arrow(cx, cy - 15, cx, cy + 15, col, 3.5, 10)
         elif i == 1:
-            s.text(cx, cy + 1, "?", 26, "700", g, "middle")
+            s.text(cx, cy + 1, "?", 34, "700", col, "middle")
         elif i == 2:         # small bar chart
-            for k, hh in enumerate((10, 18, 26)):
-                s.rect(cx - 13 + k * 10, cy + 12 - hh, 7, hh, GREEN)
+            for k, hh in enumerate((14, 23, 32)):
+                s.rect(x + k * 12, cy + 16 - hh, 8, hh, col)
         else:
-            check_mark(s, cx, cy, 28, g, 3.5)
-        ty = top + 26 + icon + 20
-        tl = wrap(titles[i], tw, 18, "600")
+            check_mark(s, cx, cy, 34, col, 4)
+        ty = top + icon + 18
+        tl = wrap(titles[i], tw, 19, "600")
         for k, ln in enumerate(tl):
-            s.text(cx, ty + 11 + k * 23, ln, 18, "600", tcol, "middle")
-        by = ty + t_lines * 23 + 10
+            s.text(x, ty + 12 + k * 25, ln, 19, "600", col if i < 2 else DEEP)
+        by = ty + t_lines * 25 + 10
         if i < 3:
-            s.block(cx, by, t["p"][i][1], tw, size=15, fill=dcol, anchor="middle", lh=1.37)
+            s.block(x, by, t["p"][i][1], tw, size=15, fill=INK, lh=1.37)
         else:
             yy = by
             for it in t["items"]:
-                s.rect(x + pad, yy + 10.25 - 4, 8, 8, TEAL)
-                yy += s.block(x + pad + 18, yy, it, tw - 20, size=15, fill=dcol, lh=1.37) + 6
+                yy += s.block(x, yy, it, tw, size=15, fill=INK, lh=1.37) + item_gap
         if i < n - 1:
-            ax = x + pw
-            s.polyline([(ax + gap / 2 - 6, top + ph / 2 - 12), (ax + gap / 2 + 6, top + ph / 2),
-                        (ax + gap / 2 - 6, top + ph / 2 + 12)], TEAL, 3)
+            ax = x + pw + gap / 2
+            ay = top + icon / 2
+            s.polyline([(ax - 6, ay - 12), (ax + 6, ay), (ax - 6, ay + 12)], TEAL, 3)
     return s.render()
 
 
@@ -516,9 +505,9 @@ def from_analysis_to_action(t):
     xs = [m + i * (bw + gap) for i in range(n)]
     for i, (a, b) in enumerate(t["steps"]):
         last = i == n - 1
-        s.box(xs[i], y, bw, bh, a, b, fill=GREEN if last else TINT,
-              fg=WHITE if last else DEEP, sub_fg=TINT2 if last else GREY,
-              stroke=None if last else TEAL, size=18, sub_size=14, pad=14)
+        # steps as text, no boxes; the last step reads first through size
+        s.box(xs[i], y, bw, bh, a, b, fill=WHITE, fg=DEEP, sub_fg=GREY,
+              size=22 if last else 18, sub_size=14, pad=4)
         if not last:
             s.arrow(xs[i] + bw + 5, y + bh / 2, xs[i + 1] - 5, y + bh / 2)
     # return loop: from the bottom of Act back up into Analyze
