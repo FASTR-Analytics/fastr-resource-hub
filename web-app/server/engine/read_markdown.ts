@@ -80,6 +80,8 @@ const KIND_BY_CLASS: Record<string, SlideKind> = {
 const HINT_BY_CLASS: Record<string, LayoutHint> = {
   'columns-text-left': 'picture-left', 'output-layout': 'picture-left', 'columns-image-right': 'picture-right',
   columns: 'columns', 'columns-3': 'columns-3', 'panel-layout': 'columns', 'two-panel': 'columns',
+  // Drawn as plain columns: no tinted panel (see the slide rules).
+  'split-panel': 'columns',
 }
 const CONTAINER = new Set(Object.keys(HINT_BY_CLASS))
 

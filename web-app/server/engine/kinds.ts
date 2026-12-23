@@ -119,11 +119,16 @@ export function layoutBreak(t: Theme, s: Slide): SlideLayout {
   const para = (b: Block) => b.type === 'paragraph' ? b : null
   const kind = s.blocks.map(para).find(b => b?.role === 'kind')
   const rest = s.blocks.filter(b => b !== kind)
-  if (kind) items.push({ el: textEl(t, kind.runs, styleOf(k.kind), g.left, g.innerW, 'label', { align: 'center' }), before: k.kind.before, after: k.kind.after })
-  if (s.title.length) items.push({ el: textEl(t, s.title, styleOf(k.title), g.left, g.innerW, 'title', { align: 'center', wrap: 'balance' }), before: k.title.before, after: k.title.after })
-  for (const b of rest) for (const runs of textRuns(b)) items.push({ el: textEl(t, runs, styleOf(k.back), g.left, g.innerW, 'paragraph', { align: 'center' }), before: k.back.before, after: k.back.after })
+  // A deck theme can put a dark picture behind breaks: then the text takes
+  // the light colours of the activity slides (dark green would not show).
+  const a = t.kinds.activity
+  const dark = !!s.background
+  const on = (x: KText, color: string, extra: Partial<TextStyleOut> = {}) => styleOf(x, dark ? { color, ...extra } : extra)
+  if (kind) items.push({ el: textEl(t, kind.runs, on(k.kind, a.strongColor), g.left, g.innerW, 'label', { align: 'center' }), before: k.kind.before, after: k.kind.after })
+  if (s.title.length) items.push({ el: textEl(t, s.title, on(k.title, a.title.color), g.left, g.innerW, 'title', { align: 'center', wrap: 'balance' }), before: k.title.before, after: k.title.after })
+  for (const b of rest) for (const runs of textRuns(b)) items.push({ el: textEl(t, runs, on(k.back, a.text.color, { boldColor: a.strongColor }), g.left, g.innerW, 'paragraph', { align: 'center' }), before: k.back.before, after: k.back.after })
   stack(items, (t.page.h - stackHeight(items)) / 2)
-  return result(t, s, items.map(i => i.el), k.fill, false)
+  return result(t, s, items.map(i => i.el), k.fill, false, [], dark)
 }
 
 // ── Agenda: title, day line, the day's table; a long day goes over slides ───
