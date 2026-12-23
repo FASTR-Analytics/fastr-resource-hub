@@ -1,0 +1,31 @@
+{
+  "name": "fastr",
+  "page": { "w": 1280, "h": 720 },
+  "grid": { "margin": 62.4, "cols": 12, "colGap": 31.2, "rowH": 35.3, "rowGap": 15.6 },
+  "fonts": {
+    "family": "Poppins",
+    "dir": "resources/fonts/poppins",
+    "files": {
+      "400": "Poppins-Regular.ttf", "400i": "Poppins-Italic.ttf",
+      "500": "Poppins-Medium.ttf", "500i": "Poppins-MediumItalic.ttf",
+      "600": "Poppins-SemiBold.ttf", "600i": "Poppins-SemiBoldItalic.ttf",
+      "700": "Poppins-Bold.ttf", "700i": "Poppins-BoldItalic.ttf"
+    }
+  },
+  "type": {
+    "title": { "size": 48, "weight": 700, "lineHeight": 50.9, "color": "00413C", "maxLines": 2 },
+    "subhead": { "size": 32, "weight": 700, "lineHeight": 41.6, "color": "0C716B", "before": 16, "after": 8 },
+    "body": { "size": 24, "weight": 400, "lineHeightRatio": 1.3, "color": "1A1F1E" },
+    "steps": [24, 21.3333],
+    "floor": 16,
+    "chrome": { "size": 13.3333, "color": "5A6562", "kickerColor": "0C716B" },
+    "maxLineChars": 110
+  },
+  "spacing": { "paragraph": 16, "listItem": 10.7, "listIndent": 1.1, "orderedIndent": 1.4, "tableCellY": 4.8, "tableCellX": 14.4, "tableRowMin": 50.9, "columnBlockGap": 16 },
+  "colors": {
+    "background": "FEF7F1", "ink": "1A1F1E", "ink2": "5A6562", "accent": "0C716B", "teal": "1FA29C",
+    "tableHead": "00413C", "rule": "CAE6E9", "hairline": "E4E7E5", "link": "0C716B"
+  },
+  "chrome": { "headerH": 62.4, "footerTop": 673.2, "footerH": 46.8 },
+  "pictures": { "minFill": 0.6, "minScreenshotScale": 0.45, "outlineScreenshots": true }
+}
