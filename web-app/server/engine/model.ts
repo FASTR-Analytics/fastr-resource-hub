@@ -53,7 +53,7 @@ export const LayoutHint = z.enum(['picture-left', 'picture-right', 'columns', 'c
 export type LayoutHint = z.infer<typeof LayoutHint>
 
 // page: an imported page shown whole (a PDF page as a picture), nothing added.
-export const SlideKind = z.enum(['content', 'centered', 'cover', 'section', 'break', 'agenda', 'activity', 'page'])
+export const SlideKind = z.enum(['content', 'centered', 'cover', 'section', 'break', 'agenda', 'activity', 'page', 'placeholder'])
 export type SlideKind = z.infer<typeof SlideKind>
 
 export const Chrome = z.object({

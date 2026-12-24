@@ -67,6 +67,7 @@ function addText(slide: PptxGenJS.Slide, t: Theme, e: TextEl) {
     // Centred text gets its slack on both sides, so the centre stays put.
     x: IN(e.x - indent - (e.align === 'center' ? SLACK / 2 : 0)), y: IN(e.y), w: IN(e.w + indent + SLACK), h: IN(Math.max(1, e.lines.length) * st.lineHeight),
     fontFace: t.fonts.family, fontSize: PT(st.size), color: st.color,
+    ...(st.tracking ? { charSpacing: PT(st.tracking) } : {}),
     margin: 0, valign: 'top', align: e.align === 'center' ? 'center' : 'left', lineSpacing: PT(st.lineHeight), paraSpaceAfter: 0, paraSpaceBefore: 0,
     fit: 'none', wrap: true,
     ...(bullet ? { bullet } : {}),

@@ -34,3 +34,38 @@ describe('cover and section pictures', () => {
     expect(one('<!-- _class: title-cover -->\n![bg](../../resources/photos/abidjan.jpg)\n\n# Workshop')).toBe(path.join(repoRoot(), 'resources/photos/abidjan.jpg'))
   })
 })
+
+describe('placeholder slide (session with no content yet)', () => {
+  // As deckBuilder.buildGenericSessionSlide writes it.
+  const src = `## Data quality review
+
+<div style="display: flex; justify-content: center; align-items: center; height: 65%; opacity: 0.15;">
+<div style="text-align: center;">
+<p style="font-size: 3em; font-weight: 700; letter-spacing: 0.15em; color: #09544F;">PLACEHOLDER</p>
+</div>
+</div>
+
+*45 minutes*
+`
+  it('reads as a placeholder, with no inline-style warning', () => {
+    const [s] = readSlides(src, { baseDir: '.' })
+    expect(s.kind).toBe('placeholder')
+    expect(s.dropped).toEqual([])
+  })
+
+  it('draws the word large, spaced, faded and centred under the title', () => {
+    const [l] = layoutDeck(t, readSlides(src, { baseDir: '.' }))
+    const texts = l.els.filter((e): e is TextEl => e.type === 'text')
+    const word = texts.find(e => e.role === 'placeholder')!
+    expect(word.lines[0].frags.map(f => f.text).join('')).toBe('PLACEHOLDER')
+    expect(word.style.size).toBe(72)
+    expect(word.style.tracking).toBeCloseTo(10.8)
+    expect(word.align).toBe('center')
+    // 15% of 09544F over the cream background.
+    expect(word.style.color).toBe('D9DFD9')
+    const title = texts.find(e => e.role === 'title')!
+    const minutes = texts.find(e => e.role === 'paragraph')!
+    expect(title.y).toBeLessThan(word.y)
+    expect(minutes.y).toBeGreaterThan(word.y + word.lines.length * word.style.lineHeight)
+  })
+})

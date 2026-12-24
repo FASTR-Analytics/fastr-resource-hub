@@ -8,11 +8,11 @@ import path from 'path'
 import { type Theme, grid, repoRoot } from './theme.js'
 import { type Line, measureText, textWidth } from './measure.js'
 import { layoutWithSplit } from './split.js'
-import { layoutActivity, layoutAgenda, layoutBreak, layoutCentered, layoutPage, layoutCover, layoutSection } from './kinds.js'
+import { layoutActivity, layoutAgenda, layoutBreak, layoutCentered, layoutPage, layoutCover, layoutPlaceholder, layoutSection } from './kinds.js'
 
 // ── Positioned elements ──────────────────────────────────────────────────────
 
-export interface TextStyleOut { size: number; weight: number; italic?: boolean; color: string; lineHeight: number; boldColor?: string; italicColor?: string }
+export interface TextStyleOut { size: number; weight: number; italic?: boolean; color: string; lineHeight: number; boldColor?: string; italicColor?: string; tracking?: number }
 export interface TextEl { type: 'text'; x: number; y: number; w: number; lines: Line[]; natural?: boolean; style: TextStyleOut; role: string; align?: 'left' | 'center'; marker?: { text: string; x: number; color: string } }
 export interface ImageEl { type: 'image'; x: number; y: number; w: number; h: number; src: string; kind: string; outline: boolean; alt: string; natW: number }
 export interface RuleEl { type: 'rule'; x: number; y: number; w: number; weight: number; color: string }
@@ -337,6 +337,7 @@ export function layoutDeck(t: Theme, slides: Slide[]): SlideLayout[] {
       case 'activity': return [layoutActivity(t, s)]
       case 'centered': return [layoutCentered(t, s)]
       case 'page': return [layoutPage(t, s)]
+      case 'placeholder': return [layoutPlaceholder(t, s)]
       default: return layoutWithSplit(t, s)
     }
   })

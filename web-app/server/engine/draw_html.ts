@@ -56,7 +56,7 @@ function lineHtml(t: Theme, line: Line, st: TextStyleOut): string {
 
 function textHtml(t: Theme, e: TextEl): string {
   const st = e.style
-  const base = `position:absolute;left:${px(e.x)};width:${px(e.w + 2)};height:${px(st.lineHeight)};line-height:${px(st.lineHeight)};font-size:${px(st.size)};font-weight:${st.weight};${st.italic ? 'font-style:italic;' : ''}color:${hex(st.color)};white-space:pre`
+  const base = `position:absolute;left:${px(e.x)};width:${px(e.w + 2)};height:${px(st.lineHeight)};line-height:${px(st.lineHeight)};font-size:${px(st.size)};font-weight:${st.weight};${st.italic ? 'font-style:italic;' : ''}${st.tracking ? `letter-spacing:${px(st.tracking)};` : ''}color:${hex(st.color)};white-space:pre`
   const left = (l: Line) => (e.align === 'center' ? `left:${px(e.x + (e.w - l.w) / 2)};` : '')
   const lines = e.lines.map((l, i) => `<div class="ln" style="${base};${left(l)}top:${px(e.y + i * st.lineHeight)}">${lineHtml(t, l, st)}</div>`).join('')
   const marker = e.marker ? `<div style="${base};left:${px(e.marker.x)};top:${px(e.y)};color:${hex(e.marker.color)};width:auto">${esc(e.marker.text)}</div>` : ''

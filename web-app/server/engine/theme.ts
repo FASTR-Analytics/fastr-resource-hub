@@ -52,6 +52,9 @@ export const Theme = z.object({
     cover: z.object({ fill: z.string(), padBottom: z.number(), title: KText, lead: KText, text: KText }),
     section: z.object({ fill: z.string(), title: KText, text: KText }),
     centered: z.object({ title: KText, text: KText }),
+    // A session with no slides yet: one large faded word under the title.
+    // `tracking` is letter spacing in em; `opacity` fades the word into the background.
+    placeholder: z.object({ word: KText, tracking: z.number(), opacity: z.number(), zone: z.number(), text: KText }).optional(),
     break: z.object({ fill: z.string(), kind: KText, title: KText, back: KText }),
     agenda: z.object({ lead: KText, cell: KText, padY: z.number(), padX: z.number(), cols: z.array(z.number()), firstColColor: z.string() }),
     activity: z.object({

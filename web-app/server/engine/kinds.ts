@@ -255,3 +255,42 @@ export function layoutActivity(t: Theme, s: Slide): SlideLayout {
   if (bottom > g.bottom + 0.5) issues.push({ rule: 'cut-off', detail: `activity runs ${Math.round(bottom - g.bottom)} px past the bottom` })
   return result(t, s, els, k.fill, true, issues, true)
 }
+
+// ── Placeholder: a session with no slides yet ───────────────────────────────
+
+/** `fg` at `opacity` over `bg`, as one solid colour (PowerPoint and the
+ *  screen then draw the same thing; no transparency needed). */
+function fade(fg: string, bg: string, opacity: number): string {
+  const ch = (c: string, i: number) => parseInt(c.replace('#', '').slice(i, i + 2), 16)
+  return [0, 2, 4].map(i => Math.round(ch(fg, i) * opacity + ch(bg, i) * (1 - opacity)).toString(16).padStart(2, '0')).join('').toUpperCase()
+}
+
+export function layoutPlaceholder(t: Theme, s: Slide): SlideLayout {
+  const k = t.kinds.placeholder, g = grid(t)
+  if (!k) return layoutCentered(t, s)
+  const els: El[] = []
+  const ts = t.type.title
+  let top = g.top
+  if (s.title.length) {
+    const title = textEl(t, s.title, { size: ts.size, weight: ts.weight, color: ts.color, lineHeight: ts.lineHeight }, g.left, g.innerW, 'title', { wrap: 'balance' })
+    title.y = g.top
+    els.push(title)
+    top = g.top + height(title) + g.row
+  }
+  const paras = s.blocks.flatMap(textRuns)
+  const word = paras[0] ?? [{ text: 'PLACEHOLDER' }]
+  const tracking = k.tracking * k.word.size
+  const w = textEl(t, word, styleOf(k.word, { color: fade(k.word.color, t.colors.background, k.opacity), tracking }), g.left, g.innerW, 'placeholder', { align: 'center' })
+  // Letter spacing follows every character, the last one included (as in Chrome and PowerPoint).
+  for (const line of w.lines) { const n = [...line.frags.map(f => f.text).join('')].length; line.w += n * tracking; for (const f of line.frags) f.w += [...f.text].length * tracking }
+  const zone = (g.bottom - top) * k.zone
+  w.y = top + (zone - height(w)) / 2
+  els.push(w)
+  let y = top + zone
+  for (const runs of paras.slice(1)) {
+    const el = textEl(t, runs, styleOf(k.text, { italicColor: t.colors.em }), g.left, g.innerW, 'paragraph')
+    el.y = y; y += height(el)
+    els.push(el)
+  }
+  return result(t, s, els, t.colors.background, true)
+}

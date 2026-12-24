@@ -27,7 +27,7 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 - [x] **Slides too long for one slide** (`server/engine/split.ts`): when no layout fits even at the smaller text step, the body is cut between whole pieces (block, list item with its sub-items, table row with the header repeated), shared evenly, titled "(1/2)", "(2/2)" like the agenda; numbering continues. Tests in `split.test.ts`.
 - [x] **Slide number as PowerPoint's slide-number field**; page numbers follow the slides as drawn (a split slide adds pages). None on covers, sections and breaks.
 - [x] **Slide classes:** `compact`, `dense-table` and `spacious` were manual size settings and are ignored (the engine sizes text itself); `engagement` has no style; `two-panel`/`panel-layout` and `split-panel` are columns (split-panel without its green panel and lime); `highlight` notes stay at body size.
-- [ ] The deck builder's PLACEHOLDER slide (see decisions).
+- [x] The deck builder's PLACEHOLDER slide: own kind `placeholder` (theme `kinds.placeholder`): title, the word at 72 px bold with 0.15 em letter spacing, 15% of 09544F mixed into the background as a solid colour, centred in the top 65% of the body; duration line under it. Engine PDF and PowerPoint's own PDF match.
 - [ ] **Deck themes.** The app has three (`classic`, `fastr2026`, `minimal` in `services/themeTokens.ts`); local decks use all three. Their own CSS is mostly lime ticks and underlines (ruled out); what remains is the 2026 theme's dark cover, section and break pictures, which reach the engine through the Markdown. Done: break slides over a dark picture take light text (they were unreadable). Decided 2026-12-24 (Claire): one theme, with the 2026 pictures. Done: the engine puts the 2026 pictures behind every cover, section and break (`backgrounds` in `themes/fastr.json`), replacing the stock pictures a deck names; a deck's own picture is kept. To do: the theme picker goes; the other two themes are retired once v2 is the default.
 - [x] **Agenda table too tight** (Claire, 2026-12-24): rows now 6 px above and below, line height 1.3 (`kinds.agenda` in `themes/fastr.json`); a long day goes over two slides, shared evenly (Sierra Leone day 1: 10 + 9 rows).
 - [ ] **Smaller things:** code blocks, nested numbered lists, pictures inside list items, links in tables, the `--` that should be an en dash.
@@ -103,7 +103,7 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 - [ ] **Output slides** ("Sortie du score…", heatmap plus text): the engine sometimes puts the picture above the text because it comes out much larger; today it is always on the left. Keep the engine's choice, or always follow the author's layout so all output slides look alike?
 - [ ] **Line breaks in PowerPoint** are fixed so the file matches the screen. If someone retypes a paragraph in PowerPoint, the old line ends stay until removed. Acceptable?
 - [x] **Deck themes:** one theme, with the 2026 pictures behind covers, sections and breaks (Claire, 2026-12-24).
-- [ ] **PLACEHOLDER slides:** keep the large faded word, or something plainer?
+- [x] **PLACEHOLDER slides:** keep the large faded word (Claire, 24 December 2026).
 
 ## How the work is checked
 

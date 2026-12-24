@@ -100,7 +100,11 @@ function readSlide(src: string, id: string, opt: ReadOptions): Slide | null {
     return `\n\n![Diagram](${DIAGRAM_SRC}${encodeURIComponent(JSON.stringify(d))})\n\n`
   })
   const classes = [...src.matchAll(/<!--\s*_?class:\s*([^>]*?)\s*-->/g)].flatMap(m => m[1].split(/\s+/))
-  const kind = classes.map(c => KIND_BY_CLASS[c]).find(Boolean) ?? 'content'
+  let kind: SlideKind = classes.map(c => KIND_BY_CLASS[c]).find(Boolean) ?? 'content'
+  // The deck builder's slide for a session with no content yet: its styled
+  // block becomes the word alone, drawn by the placeholder layout.
+  const ph = /<div\b[^>]*>\s*<div\b[^>]*>\s*<p\b[^>]*>\s*(PLACEHOLDER)\s*<\/p>\s*<\/div>\s*<\/div>/.exec(src)
+  if (ph && kind === 'content') { kind = 'placeholder'; src = src.replace(ph[0], `\n\n${ph[1]}\n\n`) }
   const notes = [...src.matchAll(/<!--([\s\S]*?)-->/g)]
     .map(m => m[1].trim())
     .filter(t => !/^_?(class|paginate|header|footer|backgroundColor|color)\s*:/.test(t))
