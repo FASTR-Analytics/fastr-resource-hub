@@ -6,7 +6,7 @@ paginate: true
 
 ## What the AI assistant can do
 
-<div class="columns-3" style="align-items: start;">
+<div class="columns-3">
 <div>
 
 **Answer questions about your data**

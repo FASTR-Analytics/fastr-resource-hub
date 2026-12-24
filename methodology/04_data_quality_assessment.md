@@ -1211,7 +1211,6 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_1e -->
 ## Data quality analysis: FASTR vs DHIS2
 
-<div style="font-size: 0.8em;">
 
 **Purpose of the assessment**
 
@@ -1229,7 +1228,6 @@ PRESENTER NOTES:
 - **Timeliness:** in DHIS2 DQA, not in FASTR
 - **Completeness:** DHIS2 reporting and indicator; FASTR indicator only
 
-</div>
 
 <!--
 PRESENTER NOTES:
@@ -1244,7 +1242,6 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_1f -->
 ## Data quality analysis: FASTR vs DHIS2
 
-<div style="font-size: 0.8em;">
 
 **Selection of indicators, measures, and thresholds (continued)**
 
@@ -1252,7 +1249,6 @@ PRESENTER NOTES:
 - **Outliers:** FASTR uses MADs, DHIS2 standard deviations. FASTR looks for VERY large outliers to adjust; DHIS2 flags values for facility follow-up.
 - **Surveys and population data:** DHIS2 DQA may check these; FASTR uses them in the coverage analysis.
 
-</div>
 
 <!--
 PRESENTER NOTES:
@@ -1266,7 +1262,6 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_2 -->
 ## Indicator completeness
 
-<div style="font-size: 0.8em;">
 
 **What it measures:** The extent to which facilities report data on selected core indicators
 
@@ -1279,7 +1274,6 @@ PRESENTER NOTES:
 - A facility is expected to report if it has reported any volume for that indicator at least once in the period analyzed
 - Facilities that do not report for six or more consecutive months at the beginning or end of their reporting period are classified as **inactive**, not incomplete, so facilities that have not started reporting or have closed are not penalized
 
-</div>
 
 <!--
 PRESENTER NOTES:
@@ -1786,7 +1780,6 @@ PRESENTER NOTES:
 <!-- SLIDE:m4_s4 -->
 ## Internal consistency
 
-<div style="font-size: 0.9em;">
 
 FASTR checks that related indicators keep their expected relationship:
 
@@ -1800,7 +1793,6 @@ BCG is a birth-dose vaccine, so BCG and facility deliveries should be equal; the
 
 FASTR checks at **district level**: a woman may have ANC1 at a health post and ANC4 at the district hospital.
 
-</div>
 
 <!--
 PRESENTER NOTES:

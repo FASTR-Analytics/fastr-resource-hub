@@ -6,7 +6,6 @@ paginate: true
 
 ## Indicator completeness
 
-<div style="font-size: 0.8em;">
 
 **What it measures:** The extent to which facilities report data on selected core indicators
 
@@ -19,7 +18,6 @@ paginate: true
 - A facility is expected to report if it has reported any volume for that indicator at least once in the period analyzed
 - Facilities that do not report for six or more consecutive months at the beginning or end of their reporting period are classified as **inactive**, not incomplete, so facilities that have not started reporting or have closed are not penalized
 
-</div>
 
 <!--
 PRESENTER NOTES:

@@ -6,7 +6,6 @@ paginate: true
 
 ## Data quality analysis: FASTR vs DHIS2
 
-<div style="font-size: 0.8em;">
 
 **Selection of indicators, measures, and thresholds (continued)**
 
@@ -14,7 +13,6 @@ paginate: true
 - **Outliers:** FASTR uses MADs, DHIS2 standard deviations. FASTR looks for VERY large outliers to adjust; DHIS2 flags values for facility follow-up.
 - **Surveys and population data:** DHIS2 DQA may check these; FASTR uses them in the coverage analysis.
 
-</div>
 
 <!--
 PRESENTER NOTES:

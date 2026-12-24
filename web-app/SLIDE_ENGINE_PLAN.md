@@ -72,7 +72,8 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 
 - [ ] Diagrams with text too small at slide size, and diagram titles that repeat the slide title (fix the builders; Ashley's original figures are never restyled).
 - [ ] Screenshots too wide to read (the engine flags them as `pic-shot`): crop or replace.
-- [ ] The 28 slides with inline styles or `<style>` blocks: rewrite as plain content.
+- [x] Inline styles on library slides (24 December 2026): 17 slides EN/FR/PT had a `font-size: 0.8/0.9em` wrapper or `align-items` on a column div, and m7a_1 had `<small>` (×3). All removed in the methodology sources (m9a_4a, which has none, directly); every one still fits in the old display (`check_slides.mjs`) and in the engine.
+- [ ] `templates*/day_end.md` (×3): a flex div centres the speech-bubble icon; leave until the icons are redrawn (the engine draws the icon and ignores the div).
 - [ ] **Icons** (Claire, 23 December 2026: they look random). `resources/icons/` has 15 files from different sources: 6 PNG and 9 SVG, with different line weights, fills and colours (coffee, lunch, email, globe and hands-on are PNG). `hands_on.svg` alone is on 57 slides across EN/FR/PT; 84 slide files use an icon in all.
   - Redraw one set in one style: GFF palette, one stroke weight, same canvas and padding, SVG only.
   - Use an icon only where it carries meaning (activity, demo, break, lunch); drop the decorative ones from slides.

@@ -1214,7 +1214,6 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m4_1e -->
 ## Análise da qualidade: FASTR vs DHIS2
 
-<div style="font-size: 0.8em;">
 
 **Objetivo da avaliação**
 
@@ -1232,7 +1231,6 @@ NOTAS DO APRESENTADOR:
 - **Pontualidade:** na AQD do DHIS2, não no FASTR
 - **Completude:** DHIS2 notificação e indicador; FASTR só indicador
 
-</div>
 
 <!--
 NOTAS DO APRESENTADOR:
@@ -1247,7 +1245,6 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m4_1f -->
 ## Análise da qualidade: FASTR vs DHIS2
 
-<div style="font-size: 0.8em;">
 
 **Seleção de indicadores, medidas e limiares (continuação)**
 
@@ -1255,7 +1252,6 @@ NOTAS DO APRESENTADOR:
 - **Valores atípicos:** o FASTR usa MAD, o DHIS2 desvios-padrão. O FASTR procura valores MUITO atípicos para ajustar; o DHIS2 assinala valores a acompanhar na unidade sanitária.
 - **Inquéritos e população:** a AQD do DHIS2 pode verificá-los; o FASTR usa-os na análise de cobertura.
 
-</div>
 
 <!--
 NOTAS DO APRESENTADOR:
@@ -1269,7 +1265,6 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m4_2 -->
 ## Completude do indicador
 
-<div style="font-size: 0.8em;">
 
 **O que mede:** Em que medida as unidades sanitárias notificam os indicadores principais selecionados
 
@@ -1282,7 +1277,6 @@ NOTAS DO APRESENTADOR:
 - Uma unidade deveria notificar se tiver notificado algum volume desse indicador pelo menos uma vez no período analisado
 - As unidades sem notificação durante seis ou mais meses seguidos no início ou no fim do período são **inativas**, não incompletas, para não penalizar as que ainda não começaram ou que fecharam
 
-</div>
 
 <!--
 NOTAS DO APRESENTADOR:
@@ -1787,7 +1781,6 @@ NOTAS DO APRESENTADOR:
 <!-- SLIDE:m4_s4 -->
 ## Consistência interna
 
-<div style="font-size: 0.9em;">
 
 O FASTR verifica que os indicadores relacionados mantêm a relação esperada:
 
@@ -1801,7 +1794,6 @@ A BCG é dada à nascença: BCG e partos devem ser iguais; a relação varia mai
 
 O FASTR verifica a nível **distrital**: uma mulher pode fazer a CPN1 num posto de saúde e a CPN4 no hospital distrital.
 
-</div>
 
 <!--
 NOTAS DO APRESENTADOR:

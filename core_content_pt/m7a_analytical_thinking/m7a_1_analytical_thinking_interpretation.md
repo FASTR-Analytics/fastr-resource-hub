@@ -14,4 +14,4 @@ Cada resultado FASTR passa por três perguntas:
 2. **Porque pode ser assim?** Listar várias explicações antes de escolher uma. É um problema de qualidade dos dados, uma mudança real no programa, sazonalidade normal ou um choque externo?
 3. **O que devemos fazer?** Indicar o passo seguinte: investigar mais, levar o assunto a um decisor concreto ou agir diretamente.
 
-<small>*Os números, por si sós, não dizem o que fazer. O contexto, o conhecimento do programa e perguntas cuidadosas é que dizem.*</small>
+*Os números, por si sós, não dizem o que fazer. O contexto, o conhecimento do programa e perguntas cuidadosas é que dizem.*

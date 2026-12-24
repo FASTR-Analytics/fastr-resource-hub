@@ -6,7 +6,6 @@ paginate: true
 
 ## Internal consistency
 
-<div style="font-size: 0.9em;">
 
 FASTR checks that related indicators keep their expected relationship:
 
@@ -20,7 +19,6 @@ BCG is a birth-dose vaccine, so BCG and facility deliveries should be equal; the
 
 FASTR checks at **district level**: a woman may have ANC1 at a health post and ANC4 at the district hospital.
 
-</div>
 
 <!--
 PRESENTER NOTES:

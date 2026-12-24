@@ -6,7 +6,6 @@ paginate: true
 
 ## A scorecard in four moves
 
-<div style="font-size: 0.9em;">
 
 | Move | Where | What |
 |---|---|---|
@@ -15,7 +14,6 @@ paginate: true
 | **3. Generate** | Results → Generate new results package | Tick **Service utilization**; pin it, and move products to it (**⋮ → Results package and scope…**) |
 | **4. Build the table** | Products → **New → New visualization** | Module **Service utilization** → metric **Indicator value** → preset **Scorecard table** → **Presentation → Conditional formatting: Indicator** |
 
-</div>
 
 <!--
 PRESENTER NOTES:

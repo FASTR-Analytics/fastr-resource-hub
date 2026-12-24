@@ -6,7 +6,6 @@ paginate: true
 
 ## Análise da qualidade: FASTR vs DHIS2
 
-<div style="font-size: 0.8em;">
 
 **Seleção de indicadores, medidas e limiares (continuação)**
 
@@ -14,7 +13,6 @@ paginate: true
 - **Valores atípicos:** o FASTR usa MAD, o DHIS2 desvios-padrão. O FASTR procura valores MUITO atípicos para ajustar; o DHIS2 assinala valores a acompanhar na unidade sanitária.
 - **Inquéritos e população:** a AQD do DHIS2 pode verificá-los; o FASTR usa-os na análise de cobertura.
 
-</div>
 
 <!--
 NOTAS DO APRESENTADOR:

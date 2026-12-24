@@ -278,7 +278,6 @@ NOTES POUR LE PRÉSENTATEUR :
 
 Pour chaque zone et chaque mois, le modèle compare volume attendu et volume rapporté **des seules formations sanitaires qui ont rapporté ce mois-là**.
 
-<div style="font-size: 0.9em;">
 
 | | Approche antérieure | Approche bayésienne |
 |---|---|---|
@@ -288,7 +287,6 @@ Pour chaque zone et chaque mois, le modèle compare volume attendu et volume rap
 | **Incertitude** | Seuils fixes | Bande de crédibilité à 95 % |
 | **Arrêt du rapportage** | Ressemble à une baisse | Retirée des deux côtés |
 
-</div>
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

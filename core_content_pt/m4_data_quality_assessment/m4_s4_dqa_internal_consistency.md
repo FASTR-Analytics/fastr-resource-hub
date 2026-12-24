@@ -6,7 +6,6 @@ paginate: true
 
 ## Consistência interna
 
-<div style="font-size: 0.9em;">
 
 O FASTR verifica que os indicadores relacionados mantêm a relação esperada:
 
@@ -20,7 +19,6 @@ A BCG é dada à nascença: BCG e partos devem ser iguais; a relação varia mai
 
 O FASTR verifica a nível **distrital**: uma mulher pode fazer a CPN1 num posto de saúde e a CPN4 no hospital distrital.
 
-</div>
 
 <!--
 NOTAS DO APRESENTADOR:

@@ -237,7 +237,7 @@ For every FASTR output, work through three questions:
 2. **Why might that be?** List several explanations before choosing one. Is it a data quality problem, a real change in the program, normal seasonality or an external shock?
 3. **What should we do?** Name the next step: investigate further, raise it with a specific decision-maker, or act directly.
 
-<small>*The numbers alone don't say what to do. Context, knowledge of the program and careful questions do.*</small>
+*The numbers alone don't say what to do. Context, knowledge of the program and careful questions do.*
 <!-- /SLIDE -->
 
 <!-- SLIDE:m7a_1a -->

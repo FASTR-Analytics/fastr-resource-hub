@@ -6,7 +6,6 @@ paginate: true
 
 ## Completude do indicador
 
-<div style="font-size: 0.8em;">
 
 **O que mede:** Em que medida as unidades sanitárias notificam os indicadores principais selecionados
 
@@ -19,7 +18,6 @@ paginate: true
 - Uma unidade deveria notificar se tiver notificado algum volume desse indicador pelo menos uma vez no período analisado
 - As unidades sem notificação durante seis ou mais meses seguidos no início ou no fim do período são **inativas**, não incompletas, para não penalizar as que ainda não começaram ou que fecharam
 
-</div>
 
 <!--
 NOTAS DO APRESENTADOR:

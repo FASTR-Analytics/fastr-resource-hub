@@ -275,7 +275,6 @@ PRESENTER NOTES:
 
 For each area and month, the model compares expected and reported volume for **only the facilities that reported that month**.
 
-<div style="font-size: 0.9em;">
 
 | | Earlier approach | Bayesian approach |
 |---|---|---|
@@ -285,7 +284,6 @@ For each area and month, the model compares expected and reported volume for **o
 | **Uncertainty** | Fixed thresholds | 95% credible band |
 | **Facility stops reporting** | Looks like a drop | Removed from both sides |
 
-</div>
 
 <!--
 PRESENTER NOTES:

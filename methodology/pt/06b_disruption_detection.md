@@ -279,7 +279,6 @@ NOTAS PARA O APRESENTADOR:
 
 Para cada área e mês, o modelo compara o volume esperado e o reportado **apenas das unidades que reportaram nesse mês**.
 
-<div style="font-size: 0.9em;">
 
 | | Abordagem anterior | Abordagem bayesiana |
 |---|---|---|
@@ -289,7 +288,6 @@ Para cada área e mês, o modelo compara o volume esperado e o reportado **apena
 | **Incerteza** | Limiares fixos | Banda de credibilidade de 95% |
 | **Unidade deixa de reportar** | Parece uma quebra | Retirada dos dois lados |
 
-</div>
 
 <!--
 NOTAS DO APRESENTADOR:

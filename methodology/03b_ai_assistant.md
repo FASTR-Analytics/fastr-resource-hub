@@ -94,7 +94,7 @@ The FASTR platform includes an AI assistant that provides on-demand support for 
 <!-- SLIDE:mai_3 -->
 ## What the AI assistant can do
 
-<div class="columns-3" style="align-items: start;">
+<div class="columns-3">
 <div>
 
 **Answer questions about your data**

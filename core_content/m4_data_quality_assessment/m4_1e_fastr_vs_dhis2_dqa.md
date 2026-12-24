@@ -6,7 +6,6 @@ paginate: true
 
 ## Data quality analysis: FASTR vs DHIS2
 
-<div style="font-size: 0.8em;">
 
 **Purpose of the assessment**
 
@@ -24,7 +23,6 @@ paginate: true
 - **Timeliness:** in DHIS2 DQA, not in FASTR
 - **Completeness:** DHIS2 reporting and indicator; FASTR indicator only
 
-</div>
 
 <!--
 PRESENTER NOTES:

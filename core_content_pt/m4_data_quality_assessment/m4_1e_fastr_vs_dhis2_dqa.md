@@ -6,7 +6,6 @@ paginate: true
 
 ## Análise da qualidade: FASTR vs DHIS2
 
-<div style="font-size: 0.8em;">
 
 **Objetivo da avaliação**
 
@@ -24,7 +23,6 @@ paginate: true
 - **Pontualidade:** na AQD do DHIS2, não no FASTR
 - **Completude:** DHIS2 notificação e indicador; FASTR só indicador
 
-</div>
 
 <!--
 NOTAS DO APRESENTADOR:

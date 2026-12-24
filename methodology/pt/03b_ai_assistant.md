@@ -97,7 +97,7 @@ A plataforma FASTR inclui um assistente de IA, disponível a qualquer momento, p
 <!-- SLIDE:mai_3 -->
 ## O que o assistente de IA pode fazer
 
-<div class="columns-3" style="align-items: start;">
+<div class="columns-3">
 <div>
 
 **Responder a perguntas sobre os seus dados**

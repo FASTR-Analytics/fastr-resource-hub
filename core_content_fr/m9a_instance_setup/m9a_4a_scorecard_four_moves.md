@@ -6,7 +6,6 @@ paginate: true
 
 ## Un tableau de bord en quatre gestes
 
-<div style="font-size: 0.9em;">
 
 | Geste | Où | Quoi |
 |---|---|---|
@@ -15,7 +14,6 @@ paginate: true
 | **3. Générer** | Résultats → Générer un nouveau paquet de résultats | Cocher **Utilisation des services** ; épingler, y passer les produits (**⋮ → Paquet de résultats et portée…**) |
 | **4. Construire la table** | Produits → **Nouveau → Nouvelle visualisation** | Module **Utilisation des services** → mesure **Valeur de l'indicateur** → préréglage **Tableau de bord** → **Présentation → Mise en forme conditionnelle : Indicateur** |
 
-</div>
 
 <!--
 NOTES POUR LE PRÉSENTATEUR :

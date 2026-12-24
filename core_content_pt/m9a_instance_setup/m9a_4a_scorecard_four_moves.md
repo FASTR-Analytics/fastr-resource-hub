@@ -6,7 +6,6 @@ paginate: true
 
 ## Um scorecard em quatro passos
 
-<div style="font-size: 0.9em;">
 
 | Passo | Onde | O quê |
 |---|---|---|
@@ -15,7 +14,6 @@ paginate: true
 | **3. Gerar** | Resultados → Gerar novo pacote de resultados | Assinalar **Utilização dos serviços**; fixar, mover os produtos (**⋮ → Pacote de resultados e âmbito…**) |
 | **4. Construir a tabela** | Produtos → **Novo → Nova visualização** | Módulo **Utilização dos serviços** → métrica **Valor do indicador** → predefinição **Tabela scorecard** → **Apresentação → Formatação condicional: Indicador** |
 
-</div>
 
 <!--
 NOTAS PARA O APRESENTADOR:
