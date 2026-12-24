@@ -103,7 +103,7 @@ Subnational coverage needs both subnational HMIS volumes and subnational survey 
 
 - If the BCG chain is forced, there are no subnational results, because the BCG chain is computed at national level only.
 
-Two survey fallbacks apply at every level: when skilled birth attendance (SBA) has no survey value, the delivery value is used, and when postnatal care for the mother (`pnc1_mother`) has none, the `pnc1` value is used.
+Two survey fallbacks apply at every level. When skilled birth attendance (SBA) has no survey value, the delivery value is used. For postnatal care, `pnc1` and `pnc1_mother` share the mothers' survey value: when one of them has no survey value, the other's is used. `pnc1_newborn` has no fallback.
 
 **4. Demographic adjustments**
 
@@ -343,7 +343,7 @@ Every chain with a live-birth value also gets vitamin A and full immunization de
 | Target population | Indicators |
 |---|---|
 | pregnancy | anc1, anc4 |
-| livebirth | delivery, sba, bcg, pnc1, pnc1_mother |
+| livebirth | delivery, sba, bcg, pnc1, pnc1_mother, pnc1_newborn |
 | dpt | penta1, penta2, penta3, opv1, opv2, opv3, pcv1, pcv2, pcv3, rota1, rota2, ipv1, ipv2 |
 | measles1 | measles1 |
 | measles2 | measles2 |
@@ -798,11 +798,11 @@ The denominator is not one number: it is a different group for every service.
 | Service | Target population (denominator) |
 |---|---|
 | **ANC1, ANC4** | Pregnant women in the period |
-| **Skilled delivery, BCG (at birth), PNC1 (first postnatal visit), PNC1 mother** | Live births |
+| **Skilled delivery, BCG (at birth), PNC1 (first postnatal visit), PNC1 mother, PNC1 newborn** | Live births |
 | **PENTA1, PENTA3** | Surviving infants in the age-eligible cohort |
 | **Measles 1 (9 months)** | Surviving infants aged 9–12 months |
 
-Postnatal care follows the DHS and MICS definition: a postnatal check within two days of birth. PNC1 mother is compared with the share of mothers checked within two days. PNC1 is used in countries that do not record mothers and newborns separately, and is compared with the mothers' survey value.
+Postnatal care follows the DHS and MICS definition: a check within two days of birth. PNC1 mother and PNC1 newborn are compared with the share of mothers and of newborns checked in that time. PNC1 is used where mothers and newborns are not recorded separately, and is compared with the mothers' survey value.
 
 ---
 

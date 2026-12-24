@@ -106,7 +106,7 @@ La couverture infranationale nécessite à la fois des volumes du SNIS infranati
 
 - Si la chaîne BCG est imposée, il n'y a pas de résultats infranationaux, car la chaîne BCG n'est calculée qu'au niveau national.
 
-Deux substitutions d'enquête s'appliquent à tous les niveaux : lorsque l'accouchement assisté par du personnel qualifié (SBA) n'a pas de valeur d'enquête, la valeur de l'accouchement est utilisée, et lorsque les soins postnatals de la mère (`pnc1_mother`) n'en ont pas, la valeur `pnc1` est utilisée.
+Deux substitutions d'enquête s'appliquent à tous les niveaux. Lorsque l'accouchement assisté par du personnel qualifié (SBA) n'a pas de valeur d'enquête, la valeur de l'accouchement est utilisée. Pour les soins postnatals, `pnc1` et `pnc1_mother` partagent la valeur d'enquête des mères : lorsque l'un des deux n'a pas de valeur d'enquête, celle de l'autre est utilisée. `pnc1_newborn` n'a pas de substitution.
 
 **4. Ajustements démographiques**
 
@@ -346,7 +346,7 @@ Chaque chaîne qui a une valeur de naissances vivantes reçoit aussi des dénomi
 | Population cible | Indicateurs |
 |---|---|
 | pregnancy | anc1, anc4 |
-| livebirth | delivery, sba, bcg, pnc1, pnc1_mother |
+| livebirth | delivery, sba, bcg, pnc1, pnc1_mother, pnc1_newborn |
 | dpt | penta1, penta2, penta3, opv1, opv2, opv3, pcv1, pcv2, pcv3, rota1, rota2, ipv1, ipv2 |
 | measles1 | measles1 |
 | measles2 | measles2 |
@@ -802,11 +802,11 @@ Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour cha
 | Service | Population cible (dénominateur) |
 |---|---|
 | **CPN1, CPN4** | Femmes enceintes sur la période |
-| **Accouchement assisté, BCG (à la naissance), CPoN1 (première visite postnatale), CPoN1 mère** | Naissances vivantes |
+| **Accouchement assisté, BCG (à la naissance), CPoN1 (première visite postnatale), CPoN1 mère, CPoN1 nouveau-né** | Naissances vivantes |
 | **PENTA1, PENTA3** | Nourrissons survivants dans la cohorte d'âge éligible |
 | **Rougeole 1 (9 mois)** | Nourrissons survivants âgés de 9 à 12 mois |
 
-Les soins postnatals suivent la définition des enquêtes EDS et MICS : un contrôle postnatal dans les deux jours suivant la naissance. La CPoN1 mère est comparée à la proportion de mères vues dans les deux jours. La CPoN1 est utilisée dans les pays qui n'enregistrent pas séparément les mères et les nouveau-nés, et elle est comparée à la valeur d'enquête des mères.
+Les soins postnatals suivent la définition EDS et MICS : un contrôle dans les deux jours suivant la naissance. La CPoN1 mère et la CPoN1 nouveau-né sont comparées à la proportion de mères et de nouveau-nés vus dans ce délai. La CPoN1 est utilisée là où mères et nouveau-nés ne sont pas enregistrés séparément, et elle est comparée à la valeur d'enquête des mères.
 
 ---
 

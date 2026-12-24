@@ -27,11 +27,11 @@ Le dénominateur n'est pas un seul nombre : c'est un groupe différent pour cha
 | Service | Population cible (dénominateur) |
 |---|---|
 | **CPN1, CPN4** | Femmes enceintes sur la période |
-| **Accouchement assisté, BCG (à la naissance), CPoN1 (première visite postnatale), CPoN1 mère** | Naissances vivantes |
+| **Accouchement assisté, BCG (à la naissance), CPoN1 (première visite postnatale), CPoN1 mère, CPoN1 nouveau-né** | Naissances vivantes |
 | **PENTA1, PENTA3** | Nourrissons survivants dans la cohorte d'âge éligible |
 | **Rougeole 1 (9 mois)** | Nourrissons survivants âgés de 9 à 12 mois |
 
-Les soins postnatals suivent la définition des enquêtes EDS et MICS : un contrôle postnatal dans les deux jours suivant la naissance. La CPoN1 mère est comparée à la proportion de mères vues dans les deux jours. La CPoN1 est utilisée dans les pays qui n'enregistrent pas séparément les mères et les nouveau-nés, et elle est comparée à la valeur d'enquête des mères.
+Les soins postnatals suivent la définition EDS et MICS : un contrôle dans les deux jours suivant la naissance. La CPoN1 mère et la CPoN1 nouveau-né sont comparées à la proportion de mères et de nouveau-nés vus dans ce délai. La CPoN1 est utilisée là où mères et nouveau-nés ne sont pas enregistrés séparément, et elle est comparée à la valeur d'enquête des mères.
 
 ---
 

@@ -106,7 +106,7 @@ A cobertura subnacional requer volumes HMIS subnacionais e valores de inquérito
 
 - Se a cadeia BCG for imposta, não há resultados subnacionais, porque a cadeia BCG é calculada apenas a nível nacional.
 
-Aplicam-se duas substituições de inquérito em todos os níveis: quando o parto assistido por pessoal qualificado (SBA) não tem valor de inquérito, é usado o valor do parto, e quando os cuidados pós-natais da mãe (`pnc1_mother`) não têm valor, é usado o valor de `pnc1`.
+Aplicam-se duas substituições de inquérito em todos os níveis. Quando o parto assistido por pessoal qualificado (SBA) não tem valor de inquérito, é usado o valor do parto. Para os cuidados pós-natais, `pnc1` e `pnc1_mother` partilham o valor de inquérito das mães: quando um deles não tem valor de inquérito, é usado o do outro. `pnc1_newborn` não tem substituição.
 
 **4. Ajustes demográficos**
 
@@ -346,7 +346,7 @@ Todas as cadeias com um valor de nados-vivos obtêm também denominadores para a
 | População-alvo | Indicadores |
 |---|---|
 | pregnancy | anc1, anc4 |
-| livebirth | delivery, sba, bcg, pnc1, pnc1_mother |
+| livebirth | delivery, sba, bcg, pnc1, pnc1_mother, pnc1_newborn |
 | dpt | penta1, penta2, penta3, opv1, opv2, opv3, pcv1, pcv2, pcv3, rota1, rota2, ipv1, ipv2 |
 | measles1 | measles1 |
 | measles2 | measles2 |
@@ -802,11 +802,11 @@ O denominador não é um número único: é um grupo diferente para cada serviç
 | Serviço | População-alvo (denominador) |
 |---|---|
 | **CPN1, CPN4** | Mulheres grávidas no período |
-| **Parto assistido por pessoal qualificado, BCG (ao nascer), PNC1 (primeira consulta pós-natal), PNC1 mãe** | Nados-vivos |
+| **Parto assistido por pessoal qualificado, BCG (ao nascer), PNC1 (primeira consulta pós-natal), PNC1 mãe, PNC1 recém-nascido** | Nados-vivos |
 | **PENTA1, PENTA3** | Lactentes sobreviventes elegíveis pela idade |
 | **Sarampo 1 (9 meses)** | Lactentes sobreviventes com 9–12 meses de idade |
 
-Os cuidados pós-natais seguem a definição dos inquéritos DHS e MICS: uma consulta pós-natal nos dois dias seguintes ao nascimento. PNC1 mãe é comparado com a proporção de mães observadas nos dois dias. PNC1 é usado nos países que não registam separadamente as mães e os recém-nascidos, e é comparado com o valor de inquérito das mães.
+Os cuidados pós-natais seguem a definição DHS e MICS: uma consulta nos dois dias seguintes ao nascimento. PNC1 mãe e PNC1 recém-nascido são comparados com a proporção de mães e de recém-nascidos observados nesse prazo. PNC1 é usado onde mães e recém-nascidos não são registados separadamente, e é comparado com o valor de inquérito das mães.
 
 ---
 
