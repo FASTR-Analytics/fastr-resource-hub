@@ -441,8 +441,13 @@ export const exportAPI = {
    * unfilled variables, missing images, overflow-flagged and stale slides.
    */
   async preflight(workshopId: string, language?: Language): Promise<PreflightResult> {
-    const langParam = language ? `?language=${language}` : ''
-    return fetchJSON(`/export/${workshopId}/preflight${langParam}`, {
+    const params = new URLSearchParams()
+    if (language) params.set('language', language)
+    // The slide engine switch on the app's address (?engine=v2) applies here too.
+    const engine = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('engine')
+    if (engine === 'v1' || engine === 'v2') params.set('engine', engine)
+    const qs = params.toString()
+    return fetchJSON(`/export/${workshopId}/preflight${qs ? `?${qs}` : ''}`, {
       method: 'POST',
     })
   },

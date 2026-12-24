@@ -91,7 +91,7 @@ router.post('/:id/preflight', async (req, res) => {
     if (!config) return res.status(404).json({ error: 'Workshop not found' })
 
     const { runPreflight } = await import('../services/deckPreflight.js')
-    const result = await runPreflight(req.params.id, config, language)
+    const result = await runPreflight(req.params.id, config, language, engineOn(req.query.engine))
     res.json(result)
   } catch (error: any) {
     console.error('Error running preflight:', error)

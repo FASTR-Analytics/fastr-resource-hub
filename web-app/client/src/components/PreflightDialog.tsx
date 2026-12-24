@@ -26,6 +26,12 @@ function findingText(f: PreflightFinding, lang: 'en' | 'fr' | 'pt'): string {
     'overflow-split': 'pfOverflowSplit',
     'overflow-flag': 'pfOverflowFlag',
     'stale-fork': 'pfStaleFork',
+    'layout-cut-off': 'pfLayoutCutOff',
+    'layout-smaller-text': 'pfLayoutSmallerText',
+    'layout-pic-shot': 'pfLayoutPicShot',
+    'layout-pic-space': 'pfLayoutPicSpace',
+    'layout-long-title': 'pfLayoutLongTitle',
+    'layout-dropped': 'pfLayoutDropped',
   }
   const k = key[f.message]
   if (!k) return f.detail ? `${f.message}: ${f.detail}` : f.message

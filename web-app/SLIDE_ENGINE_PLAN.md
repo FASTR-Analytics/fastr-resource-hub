@@ -35,7 +35,7 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
   - Links in tables: already kept, as links, on screen and in PowerPoint.
   - `--`: two slides (Nigeria quarterly monitoring, EN/FR; PT had a hyphen) rewritten with a comma in the methodology source. No other library text has it.
   - Code blocks and pictures inside list items: none on any slide (code blocks only in README files). Not done: code blocks would lose runs of spaces (folder trees); do it if a slide ever needs one.
-- [ ] **Report** (`server/engine/report.ts`): one list per deck of what was chosen and every rule broken; feeds the export warnings in `deckPreflight.ts`.
+- [x] **Report** (`server/engine/report.ts`): per source slide, the layout chosen and each rule broken (cut off = error, the rest warnings; split slides report once). Tests in `report.test.ts`.
 - [ ] **Unit tests:** measurement against Chrome on sample strings, grid edges, scoring order, reader round trip (no text lost on any library slide).
 
 ## 2. Fonts
@@ -49,12 +49,12 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 
 - [x] Switch in `routes/export.ts` (`server/engine/export.ts`): env `SLIDE_ENGINE=v2`, default off; `?engine=v2|v1` on the app address overrides it for one browser tab. PowerPoint from `draw_pptx.ts`; PDF by Chrome printing the engine's HTML. Export warnings list each slide's issues. Checked through the app on Sierra Leone: 84 slides, PDF 1280×720 with Poppins embedded.
 - [x] Preview in the workspace from the engine's HTML (fonts from `/resources/fonts`, other pictures through `GET /api/export/engine-file`, pictures only, from the deck folders), behind the same switch. Slides keep their source for editing; a split slide's parts point to the same source. Page numbers restart per session, as in the Marp preview.
-- [ ] Preflight uses the engine report.
+- [x] Preflight uses the engine report when the engine is on (`?engine=v2` passed by the client): findings `layout-*` on the right day/session/slide, messages EN/FR in `translations.ts`; ignored styling and missing pictures are not repeated. Checked on a copy of the local database: Sierra Leone 2, Abidjan 12, Addis 6, Mauritania 11 findings, mostly screenshots too small to read; the old check found none of these.
 - [ ] Compare old and new on three past decks (Kenya, Niger, Mauritania): contact sheets side by side for Claire.
 
 ## 4. Every slide
 
-- [ ] Run all library slides in EN, FR and PT through the engine; fix the reader and the scoring until the report lists nothing serious.
+- [x] Run all library slides in EN, FR and PT through the engine (24 December 2026): 1,088 files, 1,112 slides, no errors, nothing cut off. Left: screenshots too small (45), ignored styling (20 slides + 3 template), smaller text (20), picture small for its space (9), `<small>` tags on m7a_1 (3). Content items, in section 6.
 - [ ] `tools/check_slides.mjs` and the CI workflow read the engine report in place of the browser check.
 
 ## 5. Make it the default and remove the old path

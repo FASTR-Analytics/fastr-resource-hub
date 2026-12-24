@@ -1,4 +1,6 @@
 import { WorkshopConfig, getCustomSlides } from '../db/database.js'
+import { DECK_BASE, layoutMarkdown } from '../engine/export.js'
+import { engineReport } from '../engine/report.js'
 import {
   buildSessionMarkdownWithSources,
   countRenderedSlides,
@@ -19,6 +21,7 @@ export type PreflightCode =
   | 'missing-image'
   | 'overflow'
   | 'stale-fork'
+  | 'layout'
 
 export interface PreflightFinding {
   severity: 'error' | 'warning'
@@ -53,6 +56,8 @@ export async function runPreflight(
   workshopId: string,
   config: WorkshopConfig,
   language?: Language,
+  /** Check layout with the slide engine (its report) in place of the old overflow list. */
+  engine = false,
 ): Promise<PreflightResult> {
   const lang: Language = language || (config.workshop as any).language || 'en'
   const findings: PreflightFinding[] = []
@@ -113,9 +118,17 @@ export async function runPreflight(
           findings.push({ severity: 'warning', code: 'missing-image', message: 'missing-image', detail: url, ...where })
         }
 
-        // Overflow signals key off the source filename (basename of the ref).
         const ref = chunk.source.ref
-        if (ref && !ref.startsWith('custom_slides/')) {
+        if (engine) {
+          // The engine lays the chunk out as it will be exported; each rule it
+          // could not keep is one finding on that slide.
+          for (const e of engineReport(layoutMarkdown(chunk.content, DECK_BASE(), 'pf'))) {
+            // Styling the engine ignores keeps the text; a missing picture is reported above.
+            if (e.rule === 'dropped' && /^(inline style|picture not found)/.test(e.detail)) continue
+            findings.push({ severity: e.severity, code: 'layout', message: `layout-${e.rule}`, detail: e.detail, ...loc, slideIndex: where.slideIndex + e.source })
+          }
+        } else if (ref && !ref.startsWith('custom_slides/')) {
+          // Overflow signals key off the source filename (basename of the ref).
           const base = ref.split('/').pop()!
           if (overflow.split.has(base)) {
             findings.push({ severity: 'warning', code: 'overflow', message: 'overflow-split', detail: base, ...where })
