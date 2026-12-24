@@ -27,9 +27,11 @@ The denominator is not one number: it is a different group for every service.
 | Service | Target population (denominator) |
 |---|---|
 | **ANC1, ANC4** | Pregnant women in the period |
-| **Skilled delivery, BCG (at birth), postnatal care (mother), PNC1 (newborn)** | Live births |
+| **Skilled delivery, BCG (at birth), PNC1 (first postnatal visit), PNC1 mother** | Live births |
 | **PENTA1, PENTA3** | Surviving infants in the age-eligible cohort |
 | **Measles 1 (9 months)** | Surviving infants aged 9–12 months |
+
+Postnatal care follows the DHS and MICS definition: a postnatal check within two days of birth. PNC1 mother is compared with the share of mothers checked within two days. PNC1 is used in countries that do not record mothers and newborns separately, and is compared with the mothers' survey value.
 
 ---
 

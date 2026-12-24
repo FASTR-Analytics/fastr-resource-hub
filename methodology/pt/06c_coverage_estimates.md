@@ -802,9 +802,11 @@ O denominador não é um número único: é um grupo diferente para cada serviç
 | Serviço | População-alvo (denominador) |
 |---|---|
 | **CPN1, CPN4** | Mulheres grávidas no período |
-| **Parto assistido por pessoal qualificado, BCG (ao nascer), cuidados pós-natais (mãe), PNC1 (recém-nascido)** | Nados-vivos |
+| **Parto assistido por pessoal qualificado, BCG (ao nascer), PNC1 (primeira consulta pós-natal), PNC1 mãe** | Nados-vivos |
 | **PENTA1, PENTA3** | Lactentes sobreviventes elegíveis pela idade |
 | **Sarampo 1 (9 meses)** | Lactentes sobreviventes com 9–12 meses de idade |
+
+Os cuidados pós-natais seguem a definição dos inquéritos DHS e MICS: uma consulta pós-natal nos dois dias seguintes ao nascimento. PNC1 mãe é comparado com a proporção de mães observadas nos dois dias. PNC1 é usado nos países que não registam separadamente as mães e os recém-nascidos, e é comparado com o valor de inquérito das mães.
 
 ---
 
