@@ -39,6 +39,7 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 - [x] **Poppins inside the PowerPoint file** (`server/engine/embed_fonts.ts`): regular, bold, italic and bold italic as uncompressed EOT parts, about 0.7 MB per file. Tested in PowerPoint for Mac with a renamed copy no computer has: PowerPoint used the embedded font and matched the screen; without it, it fell back to Calibri.
 - [ ] Check the embedded font in PowerPoint for Windows, Keynote (it opened the file but would not export by script) and Google Slides.
 - [x] Check the PDF embeds Poppins (`pdffonts`): yes, all weights used. Poppins has no → or ▾: Chrome and PowerPoint take those from another font (6 of 84 Sierra Leone pages). Measuring them with Poppins' missing-glyph width is a small error; draw them in a fallback font the engine measures.
+- [x] Symbol font: `resources/fonts/symbols/DeckSymbols-{Regular,Bold}.ttf`, a subset of DejaVu Sans (arrows, maths, box drawing, shapes, dingbats; licence alongside; rebuild with `tools/build_symbol_font.py`). Theme `fonts.symbols`. `measure.ts` measures those characters with it; HTML lists it after Poppins in `font-family`; PowerPoint writes them as separate runs in it and embeds it only when a deck uses it. Checked on 4 FR slides with →, ⋮, ✓: engine PDF and PowerPoint's own PDF give the same line breaks. ❌ and ✅ are colour emoji and stay with the system emoji font.
 
 ## 3. Connect it to the app
 

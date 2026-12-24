@@ -9,7 +9,7 @@ import puppeteer from 'puppeteer'
 import { loadTheme, repoRoot, type Theme } from './theme.js'
 import { readSlides } from './read_markdown.js'
 import { layoutDeck, type SlideLayout } from './layout.js'
-import { deckHtml, fontFaces, slideHtml } from './draw_html.js'
+import { deckHtml, familyCss, fontFaces, slideHtml } from './draw_html.js'
 import { writePptx } from './draw_pptx.js'
 
 let theme: Theme | undefined
@@ -113,12 +113,12 @@ export function previewSlides(markdown: string, fileRoute: string): { frameCss: 
 /** The frame document's CSS, shared by every slide of a preview response. */
 export function previewFrameCss(): string {
   const t = fastr()
-  return `${fontFaces(t, '/' + t.fonts.dir.split(path.sep).join('/'))}
+  return `${fontFaces(t, true)}
 html, body { margin: 0; padding: 0; overflow: hidden; background: white; }
 *{box-sizing:border-box}
 .marpit { display: flex; justify-content: center; align-items: center; }
 svg[data-marpit-svg] { display: block; width: 100%; height: 100%; }
-section.slide{font-family:'${t.fonts.family}',sans-serif;font-kerning:normal;font-variant-ligatures:common-ligatures;margin:0}
+section.slide{font-family:${familyCss(t)};font-kerning:normal;font-variant-ligatures:common-ligatures;margin:0}
 section.slide *{margin:0;padding:0}`
 }
 

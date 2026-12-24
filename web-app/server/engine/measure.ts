@@ -8,7 +8,7 @@ import * as fontkit from 'fontkit'
 import type { Run } from './model.js'
 import { type Theme, repoRoot } from './theme.js'
 
-type Font = { unitsPerEm: number; ascent: number; descent: number; layout(text: string): { advanceWidth: number } }
+type Font = { unitsPerEm: number; ascent: number; descent: number; layout(text: string): { advanceWidth: number }; hasGlyphForCodePoint(cp: number): boolean }
 
 export interface TextStyle { size: number; weight: number; italic?: boolean }
 
@@ -32,16 +32,51 @@ function fontFor(theme: Theme, weight: number, italic: boolean): Font {
   return f
 }
 
+function symbolFont(theme: Theme, weight: number): Font | undefined {
+  const s = theme.fonts.symbols
+  if (!s) return undefined
+  const want = weight >= 600 && s.files['700'] ? '700' : '400'
+  const key = `${theme.name}:sym${want}`
+  let f = fonts.get(key)
+  if (!f) {
+    f = fontkit.openSync(path.join(repoRoot(), s.dir, s.files[want])) as unknown as Font
+    fonts.set(key, f)
+  }
+  return f
+}
+
+/** Splits text into pieces for the main font and pieces for the symbol font
+ *  (characters the main font lacks and the symbol font has). Screen, PDF and
+ *  PowerPoint all draw the symbol pieces in the symbol font. */
+export function symbolPieces(theme: Theme, text: string, weight = 400): { text: string; symbol: boolean }[] {
+  const sym = symbolFont(theme, weight)
+  if (!sym || !/[^\x00-\x7F]/.test(text)) return [{ text, symbol: false }]
+  const main = fontFor(theme, weight, false)
+  const out: { text: string; symbol: boolean }[] = []
+  for (const ch of text) {
+    const cp = ch.codePointAt(0)!
+    const symbol = cp > 0x7f && !main.hasGlyphForCodePoint(cp) && sym.hasGlyphForCodePoint(cp)
+    const last = out[out.length - 1]
+    if (last && last.symbol === symbol) last.text += ch
+    else out.push({ text: ch, symbol })
+  }
+  return out
+}
+
 export function textWidth(theme: Theme, text: string, style: TextStyle): number {
   if (!text) return 0
   const key = `${theme.name}|${style.weight}|${style.italic ? 1 : 0}|${text}`
-  let units = widths.get(key)
-  if (units === undefined) {
-    units = fontFor(theme, style.weight, !!style.italic).layout(text).advanceWidth
-    widths.set(key, units)
+  let px = widths.get(key)
+  if (px === undefined) {
+    const f = fontFor(theme, style.weight, !!style.italic)
+    px = 0
+    for (const p of symbolPieces(theme, text, style.weight)) {
+      const g = p.symbol ? symbolFont(theme, style.weight)! : f
+      px += g.layout(p.text).advanceWidth / g.unitsPerEm
+    }
+    widths.set(key, px)
   }
-  const f = fontFor(theme, style.weight, !!style.italic)
-  return (units * style.size) / f.unitsPerEm
+  return px * style.size
 }
 
 function runStyle(base: TextStyle, run: Run): TextStyle {

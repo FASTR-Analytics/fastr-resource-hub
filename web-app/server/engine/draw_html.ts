@@ -13,8 +13,8 @@ import type { Line } from './measure.js'
 import { type Theme, repoRoot } from './theme.js'
 
 export interface HtmlOptions {
-  /** URL prefix for the font files; defaults to file:// paths (local preview, PDF). */
-  fontBase?: string
+  /** Font files as site paths (/resources/fonts/...) instead of file:// (PDF). */
+  webFonts?: boolean
   /** Turns a picture's file path into a URL the page can load. */
   imageUrl?: (file: string) => string
   /** Draw the candidate scores under each slide (for review). */
@@ -25,12 +25,19 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const px = (n: number) => `${Math.round(n * 100) / 100}px`
 const hex = (c: string) => (c.startsWith('#') ? c : `#${c}`)
 
-export function fontFaces(t: Theme, base?: string): string {
-  const dir = base ?? pathToFileURL(path.join(repoRoot(), t.fonts.dir)).href
-  return Object.entries(t.fonts.files).map(([k, file]) => {
+/** CSS font-family list: the main font, then the symbol font for the
+ *  characters the main font lacks (the browser falls back per character). */
+export function familyCss(t: Theme): string {
+  return `'${t.fonts.family}',${t.fonts.symbols ? `'${t.fonts.symbols.family}',` : ''}sans-serif`
+}
+
+export function fontFaces(t: Theme, web = false): string {
+  const url = (d: string) => web ? '/' + d.split(path.sep).join('/') : pathToFileURL(path.join(repoRoot(), d)).href
+  const faces = (fam: { family: string; dir: string; files: Record<string, string> }) => Object.entries(fam.files).map(([k, file]) => {
     const weight = parseInt(k, 10), italic = k.endsWith('i')
-    return `@font-face{font-family:'${t.fonts.family}';src:url('${dir}/${file}') format('truetype');font-weight:${weight};font-style:${italic ? 'italic' : 'normal'};}`
-  }).join('\n')
+    return `@font-face{font-family:'${fam.family}';src:url('${url(fam.dir)}/${file}') format('truetype');font-weight:${weight};font-style:${italic ? 'italic' : 'normal'};}`
+  })
+  return [...faces(t.fonts), ...(t.fonts.symbols ? faces(t.fonts.symbols) : [])].join('\n')
 }
 
 function lineHtml(t: Theme, line: Line, st: TextStyleOut): string {
@@ -116,10 +123,10 @@ export function slideHtml(t: Theme, l: SlideLayout, opt: HtmlOptions = {}): stri
 export function deckHtml(t: Theme, layouts: SlideLayout[], opt: HtmlOptions = {}): string {
   const debug = (l: SlideLayout) => !opt.debug ? '' : `<pre class="dbg">${esc(l.slide.id)}  chosen: ${l.chosen.name} @${l.chosen.bodySize.toFixed(1)}px  score ${l.chosen.score.toFixed(3)}\n${l.candidates.slice().sort((a, b) => a.score - b.score).slice(0, 6).map(c => `  ${c.fits ? ' ' : '✗'} ${c.name.padEnd(20)} ${c.score.toFixed(3)}  ${Object.entries(c.parts).filter(([, v]) => v).map(([k, v]) => `${k}=${v.toFixed(2)}`).join(' ')}`).join('\n')}${l.issues.length ? '\n  issues: ' + l.issues.map(i => `${i.rule} (${i.detail})`).join('; ') : ''}</pre>`
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-${fontFaces(t, opt.fontBase)}
+${fontFaces(t, opt.webFonts)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#ddd;font-family:'${t.fonts.family}',sans-serif;font-kerning:normal;font-variant-ligatures:common-ligatures}
-section.slide{font-family:'${t.fonts.family}',sans-serif;margin:0 auto 24px}
+body{background:#ddd;font-family:${familyCss(t)};font-kerning:normal;font-variant-ligatures:common-ligatures}
+section.slide{font-family:${familyCss(t)};margin:0 auto 24px}
 .dbg{width:1280px;margin:-16px auto 28px;font:12px/1.4 ui-monospace,Menlo,monospace;color:#333;white-space:pre-wrap}
 @page{size:${t.page.w}px ${t.page.h}px;margin:0}
 @media print{body{background:none}section.slide{margin:0;page-break-after:always}.dbg{display:none}}

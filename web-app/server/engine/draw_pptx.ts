@@ -11,7 +11,7 @@ import JSZip from 'jszip'
 import PptxGenJS from 'pptxgenjs'
 import type { Chrome } from './model.js'
 import type { El, SlideLayout, TableEl, TextEl } from './layout.js'
-import type { Line } from './measure.js'
+import { type Line, symbolPieces } from './measure.js'
 import { type Theme, repoRoot } from './theme.js'
 import { embedFonts } from './embed_fonts.js'
 import { fillSvgFallbacks } from '../services/pptxGenerator.js'
@@ -36,18 +36,23 @@ function runsFor(t: Theme, lines: Line[], natural: boolean, base: { bold: boolea
       let text = f.text
       if (!natural && k === line.frags.length - 1) text = text.replace(/\s+$/, '')
       if (natural && k === line.frags.length - 1 && i < lines.length - 1 && !/\s$/.test(text)) text += ' '
-      out.push({
-        text,
-        options: {
-          ...para,
-          bold: f.run.bold || base.bold,
-          italic: f.run.italic || base.italic,
-          color: f.run.link ? t.colors.link : f.run.bold && base.boldColor ? base.boldColor : f.run.italic && base.italicColor ? base.italicColor : base.color,
-          ...(f.run.link ? { hyperlink: { url: f.run.link } } : {}),
-          ...(f.run.code ? { fontFace: 'Menlo' } : {}),
-          ...(k === 0 && i > 0 && !natural ? { softBreakBefore: true } : {}),
-        },
-      })
+      const bold = f.run.bold || base.bold
+      const opts: PptxGenJS.TextPropsOptions = {
+        ...para,
+        bold,
+        italic: f.run.italic || base.italic,
+        color: f.run.link ? t.colors.link : f.run.bold && base.boldColor ? base.boldColor : f.run.italic && base.italicColor ? base.italicColor : base.color,
+        ...(f.run.link ? { hyperlink: { url: f.run.link } } : {}),
+        ...(f.run.code ? { fontFace: 'Menlo' } : {}),
+      }
+      const breakFirst = k === 0 && i > 0 && !natural
+      // PowerPoint does not fall back per character: characters the main
+      // font lacks go in their own run in the symbol font.
+      const pieces = f.run.code ? [{ text, symbol: false }] : symbolPieces(t, text, bold ? 700 : 400)
+      pieces.forEach((p, j) => out.push({
+        text: p.text,
+        options: { ...opts, ...(breakFirst && j === 0 ? { softBreakBefore: true } : {}), ...(p.symbol ? { fontFace: t.fonts.symbols!.family } : {}) },
+      }))
     })
   })
   return out
@@ -179,6 +184,16 @@ export async function writePptx(t: Theme, layouts: SlideLayout[], outFile: strin
  * - it cannot colour bullets: <a:buClr> is added in the place the schema
  *   requires (before the bullet size, font and character).
  */
+/** True when some text on the slide is drawn in the symbol font. */
+function usesSymbols(t: Theme, l: SlideLayout): boolean {
+  const texts: string[] = []
+  for (const e of l.els) {
+    if (e.type === 'text') for (const line of e.lines) for (const f of line.frags) texts.push(f.text)
+    if (e.type === 'table') for (const row of e.cells) for (const c of row) for (const line of c.lines) for (const f of line.frags) texts.push(f.text)
+  }
+  return texts.some(s => symbolPieces(t, s).some(p => p.symbol))
+}
+
 async function tidySlides(file: string, layouts: SlideLayout[], embedFrom?: Theme) {
   const zip = await JSZip.loadAsync(fs.readFileSync(file))
   for (let i = 0; i < layouts.length; i++) {
@@ -209,6 +224,11 @@ async function tidySlides(file: string, layouts: SlideLayout[], embedFrom?: Them
   if (embedFrom) {
     const f = embedFrom.fonts, at = (k: string) => f.files[k] ? path.join(repoRoot(), f.dir, f.files[k]) : undefined
     await embedFonts(zip, f.family, { regular: at('400')!, bold: at('700'), italic: at('400i'), boldItalic: at('700i') })
+    const s = f.symbols
+    if (s && layouts.some(l => usesSymbols(embedFrom, l))) {
+      const sat = (k: string) => s.files[k] ? path.join(repoRoot(), s.dir, s.files[k]) : undefined
+      await embedFonts(zip, s.family, { regular: sat('400')!, bold: sat('700') })
+    }
   }
   fs.writeFileSync(file, await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }))
 }

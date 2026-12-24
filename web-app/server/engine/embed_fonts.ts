@@ -66,7 +66,7 @@ export function eot(ttfPath: string): Buffer {
 
 const FONT_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/font'
 
-/** Adds the four styles of `typeface` to an open .pptx zip. */
+/** Adds the styles of `typeface` to an open .pptx zip; call once per typeface. */
 export async function embedFonts(zip: JSZip, typeface: string, files: FontFiles): Promise<void> {
   const relsName = 'ppt/_rels/presentation.xml.rels'
   let rels = await zip.file(relsName)!.async('string')
@@ -75,7 +75,8 @@ export async function embedFonts(zip: JSZip, typeface: string, files: FontFiles)
 
   const used = [...rels.matchAll(/Id="rId(\d+)"/g)].map(m => +m[1])
   let rid = Math.max(0, ...used) + 1
-  let n = 1
+  // A second call (another typeface) continues the numbering and the list.
+  let n = 1 + Object.keys(zip.files).filter(k => /^ppt\/fonts\/font\d+\.fntdata$/.test(k)).length
   const slots: string[] = []
   for (const [slot, file] of [['regular', files.regular], ['bold', files.bold], ['italic', files.italic], ['boldItalic', files.boldItalic]] as const) {
     if (!file) continue
@@ -84,9 +85,10 @@ export async function embedFonts(zip: JSZip, typeface: string, files: FontFiles)
     rels = rels.replace('</Relationships>', `<Relationship Id="rId${rid}" Type="${FONT_REL}" Target="${part}"/></Relationships>`)
     slots.push(`<p:${slot} r:id="rId${rid++}"/>`)
   }
-  const list = `<p:embeddedFontLst><p:embeddedFont><p:font typeface="${typeface}" pitchFamily="2" charset="0"/>${slots.join('')}</p:embeddedFont></p:embeddedFontLst>`
+  const font = `<p:embeddedFont><p:font typeface="${typeface}" pitchFamily="2" charset="0"/>${slots.join('')}</p:embeddedFont>`
+  if (pres.includes('</p:embeddedFontLst>')) pres = pres.replace('</p:embeddedFontLst>', `${font}</p:embeddedFontLst>`)
   // Schema order: … sldSz, notesSz, smartTags?, embeddedFontLst, …
-  pres = pres.replace(/(<p:notesSz\b[^>]*\/>(?:<p:smartTags\b[^>]*\/>)?)/, `$1${list}`)
+  else pres = pres.replace(/(<p:notesSz\b[^>]*\/>(?:<p:smartTags\b[^>]*\/>)?)/, `$1<p:embeddedFontLst>${font}</p:embeddedFontLst>`)
   if (!pres.includes('embedTrueTypeFonts=')) pres = pres.replace(/<p:presentation\b/, '<p:presentation embedTrueTypeFonts="1"')
   if (!types.includes('Extension="fntdata"')) types = types.replace('<Types ', '<Types ').replace(/(<Types\b[^>]*>)/, '$1<Default Extension="fntdata" ContentType="application/x-fontdata"/>')
 

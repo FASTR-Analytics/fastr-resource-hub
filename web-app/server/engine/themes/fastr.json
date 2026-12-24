@@ -23,6 +23,11 @@
       "600i": "Poppins-SemiBoldItalic.ttf",
       "700": "Poppins-Bold.ttf",
       "700i": "Poppins-BoldItalic.ttf"
+    },
+    "symbols": {
+      "family": "Deck Symbols",
+      "dir": "resources/fonts/symbols",
+      "files": { "400": "DeckSymbols-Regular.ttf", "700": "DeckSymbols-Bold.ttf" }
     }
   },
   "type": {

@@ -20,7 +20,11 @@ export const Theme = z.object({
   name: z.string(),
   page: z.object({ w: z.number(), h: z.number() }),
   grid: z.object({ margin: z.number(), cols: z.number().int(), colGap: z.number(), rowH: z.number(), rowGap: z.number() }),
-  fonts: z.object({ family: z.string(), dir: z.string(), files: z.record(z.string()) }),
+  fonts: z.object({
+    family: z.string(), dir: z.string(), files: z.record(z.string()),
+    /** Drawn for characters the main font lacks (arrows, box drawing, check marks). */
+    symbols: z.object({ family: z.string(), dir: z.string(), files: z.record(z.string()) }).optional(),
+  }),
   type: z.object({
     title: TypeStyle.extend({ lineHeight: z.number(), maxLines: z.number().int() }),
     subhead: TypeStyle.extend({ lineHeight: z.number(), before: z.number(), after: z.number() }),
