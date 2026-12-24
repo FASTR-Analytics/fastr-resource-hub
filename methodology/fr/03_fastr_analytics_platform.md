@@ -228,14 +228,6 @@ Son interface simple offre des options souples pour visualiser et exporter les r
 <!-- SLIDE:m3_1b -->
 ## Capacités de la plateforme
 
-<div class="columns">
-<div>
-
-![Capacités de la plateforme](../resources/diagrams/platform_capabilities.svg)
-
-</div>
-<div>
-
 **Gestion des données** — Importez formations sanitaires et indicateurs depuis DHIS2 ou des fichiers
 
 **Analyse des données** — Qualité des données, utilisation des services, perturbations et couverture, calculées en paquets de résultats
@@ -247,9 +239,6 @@ Son interface simple offre des options souples pour visualiser et exporter les r
 **Collaboration** — Une page Produits pour l'équipe, des dossiers, un accès par produit
 
 **Assistant IA** — Une aide pour interpréter les résultats et comprendre vos données
-
-</div>
-</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m3_1c -->

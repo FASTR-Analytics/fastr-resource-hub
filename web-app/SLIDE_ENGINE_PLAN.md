@@ -70,12 +70,22 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
   - Ashley's original figures are not icons and stay as they are.
   - One icon sits inside a sentence (FR "DHIS2 Data Downloader", `demo.svg`); the engine drops it. Move it out of the sentence or remove it.
 
-## 7. Later
+- [x] "Platform capabilities" (m3_1b, EN/FR/PT): the diagram repeated the six lines of text, was out of date and was English on the FR and PT slides. Removed from the slide; the text stays at full size. The diagram is still at the top of methodology chapter 3 (`platform_capabilities.svg`, all three languages), with the old wording.
+- [ ] Slides that say the same thing twice (a diagram plus a text list of the same items): find the others the same way and keep one.
+
+## 7. Repo tidy (later, ask Claire before moving anything)
+
+- [ ] **Deprecated diagrams.** `resources/diagrams` (83 files), `diagrams_fr` (74), `diagrams_pt` (64). List each file with what uses it: slides, handouts, methodology, templates, decks, build scripts. Files used by nothing, or only by their own build script, go to `archive/diagrams*` after Claire approves the list. Known so far: `disruption_chart.png` is used by nothing; `platform_capabilities.svg` is used only by the chapter 3 intro and is out of date (update it to the v2 wording or replace it).
+- [ ] EN/FR/PT diagram sets out of step: files in one language folder and not the others; FR/PT slides that point to an English diagram when a translation exists (none left after m3_1b, check again after each content change).
+- [ ] `.html` workflow files in `resources/diagrams` (`mod1_workflow*.html`, `mod2_workflow*.html`): check whether anything still uses them.
+- [ ] Folder tidy of the repo itself: loose files in `resources/` (Report_Instructions_File*), `outputs/` leftovers, old screenshot folders (m9b/c/d). Same rule: a list first, then move to `archive/` with approval, never delete.
+
+## 8. Later
 
 - [ ] Own PowerPoint writer (jszip + XML) in place of pptxgenjs, which needed three fixes after writing. About 3 to 5 weeks, after step 5.
 - [ ] Package the engine for other clients: one theme file per brand, no FASTR inside the engine.
 
-## 8. Other items from the architecture review (not the engine)
+## 9. Other items from the architecture review (not the engine)
 
 - [ ] Login hardening: two small changes, details with Tim (not written here: this repository is public).
 - [ ] Move the AI model id to config and update it; spot-check the AI outputs.

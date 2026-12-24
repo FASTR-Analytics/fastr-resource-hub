@@ -228,14 +228,6 @@ A sua interface intuitiva oferece opções flexíveis para visualizar e exportar
 <!-- SLIDE:m3_1b -->
 ## Capacidades da plataforma
 
-<div class="columns">
-<div>
-
-![Capacidades da plataforma](../resources/diagrams/platform_capabilities.svg)
-
-</div>
-<div>
-
 **Gestão de dados** — Importe unidades e indicadores do DHIS2 ou de ficheiros
 
 **Análise de dados** — Qualidade dos dados, utilização dos serviços, perturbações e cobertura, calculadas em pacotes de resultados
@@ -247,9 +239,6 @@ A sua interface intuitiva oferece opções flexíveis para visualizar e exportar
 **Colaboração** — Uma única página Produtos para a equipa, pastas e acesso por produto
 
 **Assistente de IA** — Ajuda para interpretar resultados e compreender os dados
-
-</div>
-</div>
 <!-- /SLIDE -->
 
 <!-- SLIDE:m3_1c -->
