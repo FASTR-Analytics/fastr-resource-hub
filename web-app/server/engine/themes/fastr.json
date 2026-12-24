@@ -94,6 +94,12 @@
     "footerTop": 673.2,
     "footerH": 46.8
   },
+  "backgrounds": {
+    "dir": "resources/backgrounds",
+    "cover": "cover_slide_2026.png",
+    "section": "section_slide_2026.png",
+    "break": "section_slide_2026.png"
+  },
   "pictures": {
     "minFill": 0.6,
     "minScreenshotScale": 0.45,

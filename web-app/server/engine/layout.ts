@@ -4,7 +4,8 @@
  * of positioned elements that every renderer draws the same way.
  */
 import type { Block, Chrome, Run, Slide } from './model.js'
-import { type Theme, grid } from './theme.js'
+import path from 'path'
+import { type Theme, grid, repoRoot } from './theme.js'
 import { type Line, measureText, textWidth } from './measure.js'
 import { layoutWithSplit } from './split.js'
 import { layoutActivity, layoutAgenda, layoutBreak, layoutCentered, layoutPage, layoutCover, layoutSection } from './kinds.js'
@@ -313,8 +314,21 @@ function score(b: Built, t: Theme, hintName: string | undefined): Scored {
 // ── Slide ────────────────────────────────────────────────────────────────────
 
 /** Lays out a whole deck; a slide may become several (a long agenda). */
+/** The theme's picture behind a cover, section or break, in place of none or
+ *  of a stock picture from the theme's background folder. */
+export function themePicture(t: Theme, s: Slide): Slide {
+  const b = t.backgrounds
+  if (!b || (s.kind !== 'cover' && s.kind !== 'section' && s.kind !== 'break')) return s
+  const file = b[s.kind]
+  if (!file) return s
+  // Stock pictures are matched by folder name, not full path: decks are read
+  // from several places (templates, uploads, the built app).
+  if (s.background && !s.background.split(path.sep).join('/').includes(`/${b.dir}/`)) return s
+  return { ...s, background: path.join(repoRoot(), b.dir, file), backgroundFit: undefined }
+}
+
 export function layoutDeck(t: Theme, slides: Slide[]): SlideLayout[] {
-  const out = slides.flatMap(s => {
+  const out = slides.map(s => themePicture(t, s)).flatMap(s => {
     switch (s.kind) {
       case 'cover': return [layoutCover(t, s)]
       case 'section': return [layoutSection(t, s)]

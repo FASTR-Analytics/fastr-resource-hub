@@ -39,6 +39,11 @@ export const Theme = z.object({
   colors: z.record(z.string()),
   chrome: z.object({ headerH: z.number(), footerTop: z.number(), footerH: z.number() }),
   pictures: z.object({ minFill: z.number(), minScreenshotScale: z.number(), outlineScreenshots: z.boolean() }),
+  // Pictures behind covers, sections and breaks, from the repo root. They
+  // replace the stock pictures a deck names (resources/backgrounds/), so every
+  // deck has the same look whatever theme it was saved with; a deck's own
+  // picture elsewhere is kept.
+  backgrounds: z.object({ dir: z.string(), cover: z.string().optional(), section: z.string().optional(), break: z.string().optional() }).optional(),
   kinds: z.object({
     cover: z.object({ fill: z.string(), padBottom: z.number(), title: KText, lead: KText, text: KText }),
     section: z.object({ fill: z.string(), title: KText, text: KText }),
