@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { parsePath, pathFor, AppMode } from '../lib/urlRoutes'
+import { parsePath, pathFor, AppMode, engineQuery } from '../lib/urlRoutes'
 
 interface Args {
   enabled: boolean
@@ -67,7 +67,8 @@ export function useUrlSync(a: Args): { urlPending: React.MutableRefObject<string
     }
     if (a.appMode === 'workshop' && !a.currentWorkshopId && a.loading) return
     const path = pathFor({ mode: a.appMode, workshopId: a.appMode === 'select' || a.appMode === 'library' || a.appMode === 'settings' ? null : a.currentWorkshopId, preview: false })
-    if (path !== window.location.pathname) window.history.pushState({}, '', path)
+    // Keep ?engine= so a comparison survives moving between screens.
+    if (path !== window.location.pathname) window.history.pushState({}, '', path + engineQuery())
   }, [a.enabled, a.loading, a.appMode, a.currentWorkshopId])
 
   return { urlPending: pending }
