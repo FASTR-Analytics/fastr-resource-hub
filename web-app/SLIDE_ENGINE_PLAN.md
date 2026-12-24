@@ -69,7 +69,7 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
   - Use an icon only where it carries meaning (activity, demo, break, lunch); drop the decorative ones from slides.
   - The engine places them all the same way (one size, same position); check the result on a contact sheet.
   - Ashley's original figures are not icons and stay as they are.
-  - One icon sits inside a sentence (FR "DHIS2 Data Downloader", `demo.svg`); the engine drops it. Move it out of the sentence or remove it.
+  - [x] One icon sat inside a sentence ("DHIS2 Data Downloader", `demo.svg`, EN/FR/PT); removed, the sentence stays. No other slide or template has a picture inside text.
 
 - [x] "Platform capabilities" (m3_1b, EN/FR/PT): the diagram repeated the six lines of text, was out of date and was English on the FR and PT slides. Removed from the slide; the text stays at full size. The diagram is still at the top of methodology chapter 3 (`platform_capabilities.svg`, all three languages), with the old wording.
 - [ ] Slides that say the same thing twice (a diagram plus a text list of the same items): find the others the same way and keep one.

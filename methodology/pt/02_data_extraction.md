@@ -326,7 +326,7 @@ O Data Downloader é uma aplicação de ambiente de trabalho para extrair dados 
 
 **Descarregar do GitHub:** https://github.com/worldbank/DHIS2-Downloader/releases/
 
-![demo h:35](../resources/icons/demo.svg) *O facilitador fará uma demonstração do Data Downloader*
+*O facilitador fará uma demonstração do Data Downloader*
 <!-- /SLIDE -->
 
 <!-- SLIDE:m2_2c -->
