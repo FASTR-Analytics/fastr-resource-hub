@@ -69,3 +69,11 @@ describe('placeholder slide (session with no content yet)', () => {
     expect(minutes.y).toBeGreaterThan(word.y + word.lines.length * word.style.lineHeight)
   })
 })
+
+describe('nested lists', () => {
+  it('numbers a numbered list inside another list', () => {
+    const [l] = layoutDeck(t, readSlides('## Steps\n\n1. First\n   1. Sub a\n   2. Sub b\n2. Second\n   - a bullet\n', { baseDir: '.' }))
+    const marks = l.els.filter((e): e is TextEl => e.type === 'text' && e.role === 'list').map(e => e.marker?.text)
+    expect(marks).toEqual(['1.', '1.', '2.', '2.', '–'])
+  })
+})

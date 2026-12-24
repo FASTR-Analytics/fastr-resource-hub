@@ -6,7 +6,7 @@ paginate: true
 
 ## Nigeria : Suivi trimestriel des performances
 
-Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de l'Initiative nationale de renouvellement du secteur de la santé -- et contribue au renforcement des systèmes en parallèle.
+Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de l'Initiative nationale de renouvellement du secteur de la santé, et contribue au renforcement des systèmes en parallèle.
 
 <div class="columns-text-left">
 <div>

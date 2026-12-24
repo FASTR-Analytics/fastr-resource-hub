@@ -220,17 +220,20 @@ function closeIndex(tokens: Token[], open: number): number {
   return tokens.length - 1
 }
 
-function listItems(tokens: Token[], st: State): { runs: Run[]; depth: number }[] {
-  const items: { runs: Run[]; depth: number }[] = []
+function listItems(tokens: Token[], st: State): { runs: Run[]; depth: number; n?: number }[] {
+  const items: { runs: Run[]; depth: number; n?: number }[] = []
   let depth = -1
   let pendingItem = false
+  // Nested lists: numbered or not, and the next number (top level is numbered by the block).
+  const lists: { ordered: boolean; next: number }[] = []
   for (const t of tokens) {
-    if (t.type === 'bullet_list_open' || t.type === 'ordered_list_open') depth++
-    else if (t.type === 'bullet_list_close' || t.type === 'ordered_list_close') depth--
+    if (t.type === 'bullet_list_open' || t.type === 'ordered_list_open') { depth++; lists.push({ ordered: t.type === 'ordered_list_open', next: Number(t.attrGet('start') ?? 1) }) }
+    else if (t.type === 'bullet_list_close' || t.type === 'ordered_list_close') { depth--; lists.pop() }
     else if (t.type === 'list_item_open') pendingItem = true
     else if (t.type === 'inline') {
       const runs = inlineRuns(t, st)
-      if (pendingItem) { items.push({ runs, depth: depth + 1 }); pendingItem = false }
+      const own = lists[lists.length - 1]
+      if (pendingItem) { items.push({ runs, depth: depth + 1, ...(own?.ordered ? { n: own.next++ } : {}) }); pendingItem = false }
       else if (items.length) items[items.length - 1].runs.push({ text: '\n' }, ...runs)
     }
   }

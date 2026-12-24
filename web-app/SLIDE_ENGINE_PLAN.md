@@ -30,7 +30,11 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 - [x] The deck builder's PLACEHOLDER slide: own kind `placeholder` (theme `kinds.placeholder`): title, the word at 72 px bold with 0.15 em letter spacing, 15% of 09544F mixed into the background as a solid colour, centred in the top 65% of the body; duration line under it. Engine PDF and PowerPoint's own PDF match.
 - [ ] **Deck themes.** The app has three (`classic`, `fastr2026`, `minimal` in `services/themeTokens.ts`); local decks use all three. Their own CSS is mostly lime ticks and underlines (ruled out); what remains is the 2026 theme's dark cover, section and break pictures, which reach the engine through the Markdown. Done: break slides over a dark picture take light text (they were unreadable). Decided 2026-12-24 (Claire): one theme, with the 2026 pictures. Done: the engine puts the 2026 pictures behind every cover, section and break (`backgrounds` in `themes/fastr.json`), replacing the stock pictures a deck names; a deck's own picture is kept. To do: the theme picker goes; the other two themes are retired once v2 is the default.
 - [x] **Agenda table too tight** (Claire, 2026-12-24): rows now 6 px above and below, line height 1.3 (`kinds.agenda` in `themes/fastr.json`); a long day goes over two slides, shared evenly (Sierra Leone day 1: 10 + 9 rows).
-- [ ] **Smaller things:** code blocks, nested numbered lists, pictures inside list items, links in tables, the `--` that should be an en dash.
+- [x] **Smaller things** (checked on every library slide and template, EN/FR/PT):
+  - Nested numbered lists: sub-items now numbered (1., 2.) instead of a dash. No library slide has one (the m9c_3 list is in presenter notes); it is for slides written in the editor.
+  - Links in tables: already kept, as links, on screen and in PowerPoint.
+  - `--`: two slides (Nigeria quarterly monitoring, EN/FR; PT had a hyphen) rewritten with a comma in the methodology source. No other library text has it.
+  - Code blocks and pictures inside list items: none on any slide (code blocks only in README files). Not done: code blocks would lose runs of spaces (folder trees); do it if a slide ever needs one.
 - [ ] **Report** (`server/engine/report.ts`): one list per deck of what was chosen and every rule broken; feeds the export warnings in `deckPreflight.ts`.
 - [ ] **Unit tests:** measurement against Chrome on sample strings, grid edges, scoring order, reader round trip (no text lost on any library slide).
 

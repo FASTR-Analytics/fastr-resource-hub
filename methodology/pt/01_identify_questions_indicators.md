@@ -163,7 +163,7 @@ Um caso de utilização de dados é um cenário específico em que os dados são
 <!-- SLIDE:m1_1a -->
 ## Nigéria: Monitorização trimestral do desempenho
 
-Na Nigéria, o FASTR está a permitir a monitorização trimestral do desempenho da Iniciativa Nacional de Renovação do Setor da Saúde - e a informar os esforços de reforço dos sistemas ao longo do caminho.
+Na Nigéria, o FASTR está a permitir a monitorização trimestral do desempenho da Iniciativa Nacional de Renovação do Setor da Saúde, e a informar os esforços de reforço dos sistemas ao longo do caminho.
 
 <div class="columns-text-left">
 <div>

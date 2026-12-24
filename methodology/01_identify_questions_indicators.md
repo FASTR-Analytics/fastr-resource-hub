@@ -160,7 +160,7 @@ A data use case is a specific scenario where data is utilized to achieve a parti
 <!-- SLIDE:m1_1a -->
 ## Nigeria: Quarterly performance monitoring
 
-In Nigeria, FASTR is enabling quarterly performance monitoring for the National Health Sector Renewal Initiative -- and informing systems-strengthening efforts along the way.
+In Nigeria, FASTR is enabling quarterly performance monitoring for the National Health Sector Renewal Initiative, and informing systems-strengthening efforts along the way.
 
 <div class="columns-text-left">
 <div>

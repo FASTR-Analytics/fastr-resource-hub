@@ -6,7 +6,7 @@ paginate: true
 
 ## Nigeria: Quarterly performance monitoring
 
-In Nigeria, FASTR is enabling quarterly performance monitoring for the National Health Sector Renewal Initiative -- and informing systems-strengthening efforts along the way.
+In Nigeria, FASTR is enabling quarterly performance monitoring for the National Health Sector Renewal Initiative, and informing systems-strengthening efforts along the way.
 
 <div class="columns-text-left">
 <div>

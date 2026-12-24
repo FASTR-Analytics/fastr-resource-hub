@@ -99,7 +99,7 @@ function flowBlocks(t: Theme, blocks: Block[], x: number, y0: number, w: number,
         const st = bodyStyle(t, size)
         // Numbers get room for the widest one ("20." needs more than "9.").
         const last = (b.start ?? 1) - 1 + b.items.filter(it => !it.depth).length
-        const indent = b.ordered
+        const indent = b.ordered || b.items.some(it => it.n !== undefined)
           ? Math.max(t.spacing.orderedIndent * size, textWidth(t, `${last}.`, st) + 0.35 * size)
           : t.spacing.listIndent * size
         let num = (b.start ?? 1) - 1   // top-level items only are numbered
@@ -110,7 +110,7 @@ function flowBlocks(t: Theme, blocks: Block[], x: number, y0: number, w: number,
           const top = place(m.h, k === 0 ? 0 : gapLi, k === b.items.length - 1 ? gapP : gapLi)
           els.push({
             type: 'text', x: ix, y: top, w: w - indent * (it.depth + 1), lines: m.lines, natural: m.natural, style: st, role: 'list',
-            marker: { text: b.ordered && !it.depth ? `${num}.` : it.depth ? '–' : '•', x: ix - indent, color: t.colors.accent },
+            marker: { text: b.ordered && !it.depth ? `${num}.` : it.n !== undefined ? `${it.n}.` : it.depth ? '–' : '•', x: ix - indent, color: t.colors.accent },
           })
           chars(m.lines)
         })
