@@ -6,6 +6,10 @@ import { t, type TranslationKey } from '../../i18n/translations'
 import { useToast } from '../../components/Toast'
 import { Modal } from '../../components/ui/Modal'
 import { SlideFrame, slideDocument } from '../../lib/slideFrame'
+import { engineQuery } from '../../lib/urlRoutes'
+
+/** `&engine=v2` when the app's address asks for the slide engine. */
+const engineParam = () => engineQuery().replace('?', '&')
 import { deckHandoutGroups, type HandoutGroupLite } from '../workspace/deckHandouts'
 import { moduleSession, type LibModule } from '../workspace/newSession'
 
@@ -60,7 +64,7 @@ export function LibraryPage({ onAddedToDeck }: { onAddedToDeck: (deckId: string)
     if (!current) return
     let live = true
     setSlides(null); setSlidesFailed(false)
-    fetch(`/api/library/${encodeURIComponent(current.id)}/slides?language=${lang}&version=${v}`, { credentials: 'include' })
+    fetch(`/api/library/${encodeURIComponent(current.id)}/slides?language=${lang}&version=${v}${engineParam()}`, { credentials: 'include' })
       .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() })
       .then(d => { if (live) setSlides(d) })
       .catch(() => { if (live) setSlidesFailed(true) })
@@ -73,7 +77,7 @@ export function LibraryPage({ onAddedToDeck }: { onAddedToDeck: (deckId: string)
     if (!current) return
     setPdfBusy(true)
     try {
-      const r = await fetch(`/api/library/${encodeURIComponent(current.id)}/pdf?language=${lang}&version=${v}`, { method: 'POST', credentials: 'include' })
+      const r = await fetch(`/api/library/${encodeURIComponent(current.id)}/pdf?language=${lang}&version=${v}${engineParam()}`, { method: 'POST', credentials: 'include' })
       const d = await r.json().catch(() => ({}))
       if (!r.ok || !d.downloadUrl) throw new Error(d.error || String(r.status))
       const a = document.createElement('a'); a.href = d.downloadUrl; a.download = ''; document.body.appendChild(a); a.click(); a.remove()

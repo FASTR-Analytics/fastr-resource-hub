@@ -11,6 +11,7 @@ import { getThemeSpec } from '../services/themeTokens.js'
 import { getModuleFolder, getModuleName } from '../services/moduleRegistry.js'
 import { generatePDF } from '../services/pdfGenerator.js'
 import { OUTPUT_DIR } from '../services/storagePaths.js'
+import { engineOn, enginePdf, previewSlides, DECK_BASE } from '../engine/export.js'
 
 const router = Router()
 
@@ -43,6 +44,11 @@ router.get('/:moduleId/slides', async (req, res) => {
     const p = parse(req)
     if (!p) return res.status(404).json({ error: 'Module not found' })
     const { theme, markdown, version } = await moduleMarkdown(p.id, p.lang, p.version)
+    // The slide engine draws it when switched on (?engine=v2 or SLIDE_ENGINE=v2).
+    if (engineOn(req.query.engine)) {
+      const { frameCss, slides } = previewSlides(materializeExternalImages(markdown).markdown, '/api/export/engine-file')
+      return res.json({ version, css: frameCss, slides: slides.map(s => s.body) })
+    }
     const themeCss = getThemeCSSByName(theme.id)
     const frame = renderMarkdown(`---\nmarp: true\ntheme: ${theme.marpTheme}\npaginate: true\n---\n\n# Frame`).css
     const css = `${frame}\n${themeCss}\nhtml, body { margin: 0; padding: 0; overflow: hidden; background: white; }
@@ -69,6 +75,10 @@ router.post('/:moduleId/pdf', async (req, res) => {
       .replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || p.id
     const base = `${name}_${version === 'condensed' ? 'short' : 'full'}_${p.lang}`
     fs.mkdirSync(OUTPUT_DIR, { recursive: true })
+    if (engineOn(req.query.engine)) {
+      await enginePdf(materializeExternalImages(markdown).markdown, DECK_BASE(), path.join(OUTPUT_DIR, `${base}.pdf`), { idPrefix: p.id })
+      return res.json({ downloadUrl: `/api/content/export/download/${base}.pdf` })
+    }
     const mdPath = path.join(OUTPUT_DIR, `${base}.md`)
     fs.writeFileSync(mdPath, doc, 'utf-8')
     await generatePDF(mdPath, path.join(OUTPUT_DIR, `${base}.pdf`))
