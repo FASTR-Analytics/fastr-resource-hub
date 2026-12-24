@@ -8,9 +8,8 @@ import { diagramFromAi } from '../services/aiDiagram.js'
 import { diagramSlide } from '../shared/diagram.js'
 import { saveCustomSlide } from '../db/database.js'
 import { describeAction, roundMinutes, type AIAction } from '../services/aiActions.js'
+import { AI_MODEL } from '../services/aiModel.js'
 
-/** Canonical Claude model used across this route. */
-const AI_MODEL = 'claude-sonnet-4-6'
 
 
 const router = Router()

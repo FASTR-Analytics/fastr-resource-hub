@@ -33,6 +33,7 @@ Health check: `GET /api/health`.
 | `SESSION_SECRET` | Required |
 | `ALLOWED_ORIGINS` | Public origin(s), comma-separated (CORS) |
 | `ANTHROPIC_API_KEY` | Optional; without it the AI endpoints return 500 |
+| `AI_MODEL` | Optional; Claude model for every AI route (default `claude-sonnet-4-6`) |
 | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | Optional; unset = libsql file at `DATABASE_PATH` |
 
 Set in the image: `NODE_ENV=production`, `PORT=3001`, `STORAGE_DIR=/data`,

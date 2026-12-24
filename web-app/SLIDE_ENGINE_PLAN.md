@@ -99,7 +99,8 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 ## 9. Other items from the architecture review (not the engine)
 
 - [ ] Login hardening: two small changes, details with Tim (not written here: this repository is public).
-- [ ] Move the AI model id to config and update it; spot-check the AI outputs.
+- [x] AI model id in one place (`server/services/aiModel.ts`, env `AI_MODEL`), 24 December 2026. The import route was still on `claude-sonnet-4-20250514`, retired 15 June 2026, so AI import was failing; it now uses the app's model (`claude-sonnet-4-6`).
+- [ ] Decide whether to move to a newer model (e.g. `claude-opus-5-5`): Claire's call; then spot-check the AI outputs with the real key.
 - [ ] `npm audit fix` for the non-breaking server fixes; plan the breaking ones (zod 4, image-size 2, puppeteer 26) with tests.
 - [ ] Upgrade mammoth (DOCX import) and the Anthropic SDK.
 - [ ] Delete a deck's asset folder when the deck is deleted; delete old export files on a schedule.

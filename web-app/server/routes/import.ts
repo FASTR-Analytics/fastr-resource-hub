@@ -15,6 +15,7 @@ import {
   getExternalPages,
 } from '../db/database.js'
 import { EXTERNAL_DIR, IMPORTS_DIR, PENDING_DIR, OUTPUT_DIR } from '../services/storagePaths.js'
+import { AI_MODEL } from '../services/aiModel.js'
 
 
 const router = Router()
@@ -435,7 +436,7 @@ router.post('/convert', async (req, res) => {
       })
 
       const response = await client.messages.create({
-        model: 'claude-sonnet-4-20250514',
+        model: AI_MODEL,
         max_tokens: 4096,
         system: `You are a slide converter for the FASTR health data analysis platform.
 Convert presentation slides into clean Marp markdown slides using both the extracted text AND the visual content of images.
@@ -482,7 +483,7 @@ Rules:
     ).join('\n\n')
 
     const response = await client.messages.create({
-      model: 'claude-sonnet-4-20250514',
+      model: AI_MODEL,
       max_tokens: 4096,
       system: `You are a slide converter for the FASTR health data analysis platform.
 Convert the extracted text from presentation slides into clean Marp markdown slides.
