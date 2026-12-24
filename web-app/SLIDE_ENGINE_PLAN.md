@@ -36,7 +36,11 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
   - `--`: two slides (Nigeria quarterly monitoring, EN/FR; PT had a hyphen) rewritten with a comma in the methodology source. No other library text has it.
   - Code blocks and pictures inside list items: none on any slide (code blocks only in README files). Not done: code blocks would lose runs of spaces (folder trees); do it if a slide ever needs one.
 - [x] **Report** (`server/engine/report.ts`): per source slide, the layout chosen and each rule broken (cut off = error, the rest warnings; split slides report once). Tests in `report.test.ts`.
-- [ ] **Unit tests:** measurement against Chrome on sample strings, grid edges, scoring order, reader round trip (no text lost on any library slide).
+- [x] **Unit tests:**
+  - `measure_chrome.test.ts`: 72 strings in 6 styles (EN/FR/PT accents, kerning pairs, ligatures, symbols, italic) against Chrome with the same font files: worst difference 0.07 px (limit 0.5). Chrome must load the fonts from file:// (a page from `setContent` cannot).
+  - `roundtrip.test.ts`: every word of every library slide and template (EN/FR/PT, 1,088 files) is drawn on the slide; none lost.
+  - `grid_score.test.ts`: grid spans the margins; no element outside them; a layout that fits always beats one that does not; lowest score chosen; author's columns kept.
+  - These run locally (`npx vitest run`); no GitHub workflow runs the app tests.
 
 ## 2. Fonts
 
