@@ -21,6 +21,7 @@ import { AppShell, type SidebarNavId } from './features/app-shell/AppShell'
 // ─────────────────────────────────────────────────────────────────────────────
 import { useUrlSync } from './hooks/useUrlSync'
 import type { AppMode } from './lib/urlRoutes'
+import { engineQuery } from './lib/urlRoutes'
 
 /** Workshop id: year + country slug, with a numeric suffix when that id is already taken. */
 function makeWorkshopId(country: string, existing: { id: string }[]): string {
@@ -454,7 +455,7 @@ function App() {
     const timer = setTimeout(() => controller.abort('timeout'), EXPORT_TIMEOUT_MS)
 
     try {
-      const response = await fetch(`/api/export/${currentWorkshopId}/${format}`, {
+      const response = await fetch(`/api/export/${currentWorkshopId}/${format}${engineQuery()}`, {
         method: 'POST', credentials: 'include', signal: controller.signal,
       })
       if (!response.ok) {

@@ -37,12 +37,12 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 
 - [x] **Poppins inside the PowerPoint file** (`server/engine/embed_fonts.ts`): regular, bold, italic and bold italic as uncompressed EOT parts, about 0.7 MB per file. Tested in PowerPoint for Mac with a renamed copy no computer has: PowerPoint used the embedded font and matched the screen; without it, it fell back to Calibri.
 - [ ] Check the embedded font in PowerPoint for Windows, Keynote (it opened the file but would not export by script) and Google Slides.
-- [ ] Check the PDF embeds Poppins (`pdffonts`).
+- [x] Check the PDF embeds Poppins (`pdffonts`): yes, all weights used. Poppins has no → or ▾: Chrome and PowerPoint take those from another font (6 of 84 Sierra Leone pages). Measuring them with Poppins' missing-glyph width is a small error; draw them in a fallback font the engine measures.
 
 ## 3. Connect it to the app
 
-- [ ] Switch `SLIDE_ENGINE=v2` (default off) in `routes/export.ts`: PowerPoint from `draw_pptx.ts`; PDF by Chrome printing the engine's HTML.
-- [ ] Preview in the workspace from the engine's HTML (fonts served from `/resources/fonts`), behind the same switch.
+- [x] Switch in `routes/export.ts` (`server/engine/export.ts`): env `SLIDE_ENGINE=v2`, default off; `?engine=v2|v1` on the app address overrides it for one browser tab. PowerPoint from `draw_pptx.ts`; PDF by Chrome printing the engine's HTML. Export warnings list each slide's issues. Checked through the app on Sierra Leone: 84 slides, PDF 1280×720 with Poppins embedded.
+- [x] Preview in the workspace from the engine's HTML (fonts from `/resources/fonts`, other pictures through `GET /api/export/engine-file`, pictures only, from the deck folders), behind the same switch. Slides keep their source for editing; a split slide's parts point to the same source. Page numbers restart per session, as in the Marp preview.
 - [ ] Preflight uses the engine report.
 - [ ] Compare old and new on three past decks (Kenya, Niger, Mauritania): contact sheets side by side for Claire.
 

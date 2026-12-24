@@ -14,6 +14,7 @@ import { useWorkshopStore } from '../../stores/workshop'
 import { workshopAPI } from '../../../lib/api'
 import { t, type TranslationKey } from '../../i18n/translations'
 import { slideDocument, SlideFrame } from '../../lib/slideFrame'
+import { engineQuery } from '../../lib/urlRoutes'
 import { allowedTarget, buildOutline, slideTitle, type OutlineSession, type WorkspaceSlide } from './outlineModel'
 
 interface Props {
@@ -87,7 +88,7 @@ export function WorkspacePage({ onBack, onExport, onCheckDeck, isBuilding, jumpT
         // The server builds from the saved deck: save the latest change first.
         if (!firstBuild) await useWorkshopStore.getState().flushSave()
         if (cancelled) return
-        const res = await fetch(`/api/export/${encodeURIComponent(id)}/slides`, { method: 'POST', credentials: 'include' })
+        const res = await fetch(`/api/export/${encodeURIComponent(id)}/slides${engineQuery()}`, { method: 'POST', credentials: 'include' })
         if (!res.ok) throw new Error(String(res.status))
         const data = await res.json()
         if (cancelled) return

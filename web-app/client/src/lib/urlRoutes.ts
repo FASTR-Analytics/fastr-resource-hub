@@ -53,3 +53,10 @@ export function pathFor(state: RouteState): string {
     case 'workshop': return id ? `/workshops/${id}` : '/workshops'
   }
 }
+
+/** `?engine=v2` (or v1) on the app's address, passed on to the preview and
+ *  export requests so the two slide engines can be compared on one deck. */
+export function engineQuery(search: string = typeof window === 'undefined' ? '' : window.location.search): string {
+  const e = new URLSearchParams(search).get('engine')
+  return e === 'v1' || e === 'v2' ? `?engine=${e}` : ''
+}

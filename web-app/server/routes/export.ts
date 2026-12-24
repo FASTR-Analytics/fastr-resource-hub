@@ -9,6 +9,9 @@ import { generatePPTX } from '../services/pptxGenerator.js'
 import { renderMarkdown, getThemeCSSByName } from '../services/marpService.js'
 import { getThemeSpec } from '../services/themeTokens.js'
 import { OUTPUT_DIR } from '../services/storagePaths.js'
+import { DECK_BASE, engineOn, enginePdf, enginePptx, previewFrameCss, previewSlides, servable } from '../engine/export.js'
+import { EXTERNAL_DIR, IMPORTS_DIR, WORKSHOPS_DIR, DATA_DIR } from '../services/storagePaths.js'
+import { repoRoot } from '../engine/theme.js'
 
 const router = Router()
 
@@ -26,6 +29,8 @@ interface SessionCacheEntry {
     dayNumber: number
     sessionIndex: number
     slideIndex: number
+    /** With the slide engine: the Markdown slide it came from. */
+    source?: number
     sessionName: string
     sessionType: string
     moduleId: string | null
@@ -108,6 +113,9 @@ router.post('/:id/slides', async (req, res) => {
 
     // Determine effective language
     const effectiveLang: Language = language || (config.workshop as any).language || 'en'
+    // The slide engine draws the preview when switched on (?engine=v2 or
+    // SLIDE_ENGINE=v2); Marp otherwise.
+    const v2 = engineOn(req.query.engine)
 
     // Use shared Marp service (initialized at startup, ~100ms faster)
     // Select theme based on workshop config; the raw theme CSS is injected
@@ -144,7 +152,7 @@ router.post('/:id/slides', async (req, res) => {
     }
 
     // Frame document shared by every slide of this response.
-    const frameCss = (() => {
+    const frameCss = v2 ? previewFrameCss() : (() => {
       const { css } = renderMarkdown(`---\nmarp: true\ntheme: ${themeSpec.marpTheme}\npaginate: true\n---\n\n# Frame`)
       return `${css}
 ${fastrThemeCSS}
@@ -198,14 +206,15 @@ svg[data-marpit-svg] { display: block; width: 100%; height: 100%; }`
           !!(source.overridden && source.ref && staleByRef.get(source.ref))
 
         // Check cache for this session's rendered slides
-        const cacheKey = getSessionCacheKey(sessionMarkdown + fastrThemeCSS)
+        const cacheKey = getSessionCacheKey(sessionMarkdown + (v2 ? 'engine-v2' : fastrThemeCSS))
         const cached = sessionRenderCache.get(cacheKey)
 
         if (cached) {
           // Use cached slides, but update metadata (sessionId, dayNumber, etc. may have changed)
           cacheHits++
+          const cachedSources = v2 ? new Set(cached.slides.map(s => s.source)).size : cached.slides.length
           for (const cachedSlide of cached.slides) {
-            const source = sourceForSlide(cachedSlide.slideIndex, cached.slides.length)
+            const source = sourceForSlide(cachedSlide.source ?? cachedSlide.slideIndex, cachedSources)
             slidesData.push({
               ...cachedSlide,
               id: `${sessionId}-slide${cachedSlide.slideIndex}`,
@@ -227,6 +236,23 @@ svg[data-marpit-svg] { display: block; width: 100%; height: 100%; }`
         }
 
         cacheMisses++
+
+        if (v2) {
+          const { slides, sources } = previewSlides(materializeExternalImages(sessionMarkdown).markdown, '/api/export/engine-file')
+          const sessionSlides: SessionCacheEntry['slides'] = []
+          slides.forEach((sl, slideIdx) => {
+            const source = sourceForSlide(sl.source, sources)
+            const meta = {
+              id: `${sessionId}-slide${slideIdx}`, sessionId, dayNumber: day, sessionIndex: sessionIdx, slideIndex: slideIdx,
+              source: sl.source, sessionName: session.session, sessionType: session.type || (session.module ? 'module' : 'custom'),
+              moduleId: session.module || null, body: sl.body,
+            }
+            slidesData.push({ ...meta, sourceRef: source.ref, sourceKind: source.kind, editable: source.editable, overridden: source.overridden, stale: staleForSource(source) })
+            sessionSlides.push(meta)
+          })
+          if (sessionSlides.length) sessionRenderCache.set(cacheKey, { slides: sessionSlides, timestamp: Date.now() })
+          continue
+        }
 
         // Render to HTML using shared Marp service
         const fullMarkdown = `---
@@ -302,6 +328,15 @@ ${sessionMarkdown}`
   }
 })
 
+// GET /api/export/engine-file?p=<server path> - a picture for the engine
+// preview, only from the folders decks take pictures from.
+router.get('/engine-file', (req, res) => {
+  const p = typeof req.query.p === 'string' ? req.query.p : ''
+  const roots = [path.join(repoRoot(), 'resources'), EXTERNAL_DIR, IMPORTS_DIR, WORKSHOPS_DIR, DATA_DIR]
+  if (!p || !servable(p, roots)) return res.status(404).end()
+  res.sendFile(path.resolve(p), { maxAge: '1h' })
+})
+
 // POST /api/export/:id/pdf - Build PDF
 // Query params: ?language=fr (default: from workshop config or 'en')
 router.post('/:id/pdf', async (req, res) => {
@@ -325,8 +360,12 @@ router.post('/:id/pdf', async (req, res) => {
     const mdPath = path.join(OUTPUT_DIR, `${workshopId}_deck${langSuffix}.md`)
     fs.writeFileSync(mdPath, markdown, 'utf-8')
 
-    // Generate PDF
+    // Generate PDF: the slide engine when switched on, Marp otherwise
     const pdfPath = path.join(OUTPUT_DIR, `${workshopId}_deck${langSuffix}.pdf`)
+    if (engineOn(req.query.engine)) {
+      const { warnings } = await enginePdf(markdown, DECK_BASE(), pdfPath, { idPrefix: workshopId })
+      return res.json({ success: true, path: pdfPath, warnings, engine: 'v2' })
+    }
     await generatePDF(mdPath, pdfPath)
 
     res.json({
@@ -361,7 +400,9 @@ router.post('/:id/pptx', async (req, res) => {
     // Generate PPTX
     const langSuffix = language && language !== 'en' ? `_${language}` : ''
     const pptxPath = path.join(OUTPUT_DIR, `${workshopId}_deck${langSuffix}.pptx`)
-    const { warnings } = await generatePPTX(markdown, config, pptxPath)
+    const { warnings } = engineOn(req.query.engine)
+      ? await enginePptx(markdown, DECK_BASE(), pptxPath, { title: config.workshop?.name, idPrefix: workshopId })
+      : await generatePPTX(markdown, config, pptxPath)
 
     res.json({
       success: true,
