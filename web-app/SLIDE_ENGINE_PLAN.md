@@ -59,7 +59,8 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 ## 4. Every slide
 
 - [x] Run all library slides in EN, FR and PT through the engine (24 December 2026): 1,088 files, 1,112 slides, no errors, nothing cut off. Left: screenshots too small (45), ignored styling (20 slides + 3 template), smaller text (20), picture small for its space (9), `<small>` tags on m7a_1 (3). Content items, in section 6.
-- [ ] `tools/check_slides.mjs` and the CI workflow read the engine report in place of the browser check.
+- [x] Engine check in CI: `web-app/scripts/engine_check.ts` (all libraries EN/FR/PT; exit 1 on a cut-off slide; `--all` lists warnings, `--json=` writes them) and `roundtrip.test.ts` run in `check-slides.yml`, which now also runs on engine changes. Today: 1,112 slides, 0 cut off.
+- [ ] When v2 is the default (step 5): drop the browser check (`tools/check_slides.mjs`, Marp) from the workflow.
 
 ## 5. Make it the default and remove the old path
 
