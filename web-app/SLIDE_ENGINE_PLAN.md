@@ -28,7 +28,7 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 - [x] **Slide number as PowerPoint's slide-number field**; page numbers follow the slides as drawn (a split slide adds pages). None on covers, sections and breaks.
 - [x] **Slide classes:** `compact`, `dense-table` and `spacious` were manual size settings and are ignored (the engine sizes text itself); `engagement` has no style; `two-panel`/`panel-layout` and `split-panel` are columns (split-panel without its green panel and lime); `highlight` notes stay at body size.
 - [ ] The deck builder's PLACEHOLDER slide (see decisions).
-- [ ] **Deck themes.** The app has three (`classic`, `fastr2026`, `minimal` in `services/themeTokens.ts`); local decks use all three. Their own CSS is mostly lime ticks and underlines (ruled out); what remains is the 2026 theme's dark cover, section and break pictures, which reach the engine through the Markdown. Done: break slides over a dark picture take light text (they were unreadable). To decide: keep one theme or several (see decisions).
+- [ ] **Deck themes.** The app has three (`classic`, `fastr2026`, `minimal` in `services/themeTokens.ts`); local decks use all three. Their own CSS is mostly lime ticks and underlines (ruled out); what remains is the 2026 theme's dark cover, section and break pictures, which reach the engine through the Markdown. Done: break slides over a dark picture take light text (they were unreadable). Decided 2026-12-24 (Claire): one theme. To do: the engine draws every deck with it, whatever theme a deck was saved with; the theme picker goes; the other two are retired once v2 is the default.
 - [ ] **Smaller things:** code blocks, nested numbered lists, pictures inside list items, links in tables, the `--` that should be an en dash.
 - [ ] **Report** (`server/engine/report.ts`): one list per deck of what was chosen and every rule broken; feeds the export warnings in `deckPreflight.ts`.
 - [ ] **Unit tests:** measurement against Chrome on sample strings, grid edges, scoring order, reader round trip (no text lost on any library slide).
@@ -90,7 +90,7 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 
 - [ ] **Output slides** ("Sortie du score…", heatmap plus text): the engine sometimes puts the picture above the text because it comes out much larger; today it is always on the left. Keep the engine's choice, or always follow the author's layout so all output slides look alike?
 - [ ] **Line breaks in PowerPoint** are fixed so the file matches the screen. If someone retypes a paragraph in PowerPoint, the old line ends stay until removed. Acceptable?
-- [ ] **Deck themes:** which of `classic`, `2026`, `minimal` are still used?
+- [x] **Deck themes:** one theme (Claire, 2026-12-24). Still to say: whether it keeps the 2026 dark pictures behind covers, sections and breaks.
 - [ ] **PLACEHOLDER slides:** keep the large faded word, or something plainer?
 
 ## How the work is checked
