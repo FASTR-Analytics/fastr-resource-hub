@@ -100,9 +100,11 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 
 - [ ] Login hardening: two small changes, details with Tim (not written here: this repository is public).
 - [x] AI model id in one place (`server/services/aiModel.ts`, env `AI_MODEL`), 24 December 2026. The import route was still on `claude-sonnet-4-20250514`, retired 15 June 2026, so AI import was failing; it now uses the app's model (`claude-sonnet-4-6`).
-- [ ] Decide whether to move to a newer model (e.g. `claude-opus-5-5`): Claire's call; then spot-check the AI outputs with the real key.
+- [x] Moved to `claude-opus-5-5` (Claire agreed, 24 December 2026). All calls go through `askClaude()`: explicit effort (`low` for the clarify step, `medium` elsewhere), `max_tokens` raised for thinking (16,000; clarify 8,000), server-side fallback on a declined request (`fallbacks: "default"`), and a short message when the whole chain declines.
+- [ ] Spot-check on the live site after the deploy: one AI assistant request, one workshop generation, one PowerPoint import.
 - [ ] `npm audit fix` for the non-breaking server fixes; plan the breaking ones (zod 4, image-size 2, puppeteer 26) with tests.
-- [ ] Upgrade mammoth (DOCX import) and the Anthropic SDK.
+- [x] Anthropic SDK 0.52 → 1.25 (API version 2026-10-21; key now sent as `Authorization: Bearer`). No sampling settings, documents, citations or admin calls were in the code.
+- [ ] Upgrade mammoth (DOCX import).
 - [ ] Delete a deck's asset folder when the deck is deleted; delete old export files on a schedule.
 - [ ] Use the system Chrome in place of Puppeteer's download.
 - [ ] Uploads and exports are lost when Render restarts (no persistent disk on the free plan): decide where they live.

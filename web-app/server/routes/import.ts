@@ -15,7 +15,7 @@ import {
   getExternalPages,
 } from '../db/database.js'
 import { EXTERNAL_DIR, IMPORTS_DIR, PENDING_DIR, OUTPUT_DIR } from '../services/storagePaths.js'
-import { AI_MODEL } from '../services/aiModel.js'
+import { askClaude } from '../services/aiModel.js'
 
 
 const router = Router()
@@ -386,7 +386,7 @@ router.post('/convert', async (req, res) => {
     if (hasPersistedImages) {
       // Read images from disk for Claude vision API
       const sessionDir = path.join(PENDING_DIR, path.basename(sessionId))
-      const contentBlocks: Anthropic.MessageParam['content'] = []
+      const contentBlocks: Anthropic.Beta.BetaContentBlockParam[] = []
 
       // Build the final image URL base for Claude to reference
       const imageUrlBase = moduleId
@@ -435,9 +435,8 @@ router.post('/convert', async (req, res) => {
         text: `\nConvert these ${slides.length} slides from "${moduleName}" into Marp markdown. For slides with images, include image references using the provided URLs with Marp image syntax (e.g., \`![bg right](url)\` for diagrams on the right, \`![bg contain](url)\` for full-slide diagrams). Return ONLY the markdown, no explanation.`,
       })
 
-      const response = await client.messages.create({
-        model: AI_MODEL,
-        max_tokens: 4096,
+      const response = await askClaude(client, {
+        max_tokens: 16000,
         system: `You are a slide converter for the FASTR health data analysis platform.
 Convert presentation slides into clean Marp markdown slides using both the extracted text AND the visual content of images.
 
@@ -482,9 +481,8 @@ Rules:
       `--- SLIDE ${i + 1} ---\n${s.text}`
     ).join('\n\n')
 
-    const response = await client.messages.create({
-      model: AI_MODEL,
-      max_tokens: 4096,
+    const response = await askClaude(client, {
+      max_tokens: 16000,
       system: `You are a slide converter for the FASTR health data analysis platform.
 Convert the extracted text from presentation slides into clean Marp markdown slides.
 

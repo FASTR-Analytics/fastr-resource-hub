@@ -8,7 +8,7 @@ import { diagramFromAi } from '../services/aiDiagram.js'
 import { diagramSlide } from '../shared/diagram.js'
 import { saveCustomSlide } from '../db/database.js'
 import { describeAction, roundMinutes, type AIAction } from '../services/aiActions.js'
-import { AI_MODEL } from '../services/aiModel.js'
+import { askClaude } from '../services/aiModel.js'
 
 
 
@@ -185,7 +185,7 @@ function computeTimeBudget(params: {
 }
 
 // AI Tools for modifying the deck
-const AI_TOOLS: Anthropic.Tool[] = [
+const AI_TOOLS: Anthropic.Beta.BetaTool[] = [
   {
     name: 'add_module',
     description: 'Add a module (or part of a module) to the workshop deck. Most modules have a "full" version only; the methodology theory modules (m4, m5, m6, m8) also have a "condensed" version. You can split a module across multiple sessions by specifying different topic ranges.',
@@ -1145,7 +1145,10 @@ Before making large changes, ask when:
 - User wants to add many modules but the day is already full → warn and ask how to handle
 - Any request that would significantly change the workshop structure → confirm first`
 
-    let currentMessages = messages
+    // An empty turn (e.g. a reply that was only tool calls) is rejected by the API.
+    let currentMessages: Anthropic.Beta.BetaMessageParam[] = messages.filter(
+      (m: { content?: unknown }) => typeof m.content !== 'string' || m.content.trim() !== '',
+    )
     let finalTextContent = ''
     const toolResults: Array<{ tool: string; result: any }> = []
     const actions: AIAction[] = []
@@ -1156,9 +1159,8 @@ Before making large changes, ask when:
     while (maxIterations > 0) {
       maxIterations--
 
-      const response = await client.messages.create({
-        model: AI_MODEL,
-        max_tokens: 4096,
+      const response = await askClaude(client, {
+        max_tokens: 16000,
         system: systemPrompt,
         messages: currentMessages,
         tools: AI_TOOLS,
@@ -1166,7 +1168,7 @@ Before making large changes, ask when:
 
       // Process response
       let hasToolUse = false
-      const toolUseResults: Anthropic.ToolResultBlockParam[] = []
+      const toolUseResults: Anthropic.Beta.BetaToolResultBlockParam[] = []
 
       for (const block of response.content) {
         if (block.type === 'text') {
@@ -1506,9 +1508,8 @@ router.post('/generate-workshop', async (req, res) => {
       const roughDays = roughDaysMatch ? parseInt(roughDaysMatch[1]) : 3
       const roughBudget = computeTimeBudget({ days: roughDays })
 
-      const clarifyResponse = await client.messages.create({
-        model: AI_MODEL,
-        max_tokens: 1024,
+      const clarifyResponse = await askClaude(client, {
+        max_tokens: 8000,
         system: `You evaluate workshop descriptions to determine if there is enough information to build a good FASTR workshop.
 
 Available modules (with durations):
@@ -1538,7 +1539,7 @@ RULES:
 - Keep questions concise and practical
 - Return ONLY valid JSON, no explanation`,
         messages: [{ role: 'user', content: prompt }],
-      })
+      }, 'low')
 
       let clarifyText = ''
       for (const block of clarifyResponse.content) {
@@ -1650,9 +1651,8 @@ RULES:
       moduleVersion: isCondensed ? 'condensed' : 'full',
     })
 
-    const response = await client.messages.create({
-      model: AI_MODEL,
-      max_tokens: 4000,
+    const response = await askClaude(client, {
+      max_tokens: 16000,
       system: `You are an expert workshop planner for FASTR (Frequent Assessments and System Tools for Resilience) workshops focused on RMNCAH-N health data analysis.
 
 Given a user's description of their workshop needs, generate a COMPLETE workshop configuration including the full schedule.

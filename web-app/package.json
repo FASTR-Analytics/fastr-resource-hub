@@ -19,7 +19,7 @@
     "db:init": "tsx server/db/init.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.52.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@libsql/client": "^0.17.0",
     "@marp-team/marp-cli": "^4.2.3",
     "@marp-team/marp-core": "^4.1.0",
