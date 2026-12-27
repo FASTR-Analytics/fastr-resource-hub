@@ -11,7 +11,7 @@ In Nigeria, FASTR is enabling quarterly performance monitoring for the National 
 <div class="columns-text-left">
 <div>
 
-![Nigeria FASTR example 2](../../resources/screenshots/country_examples/nigeria_example_2.png)
+![Nigeria FASTR example 2](../../resources/figures/nigeria_example_2.png)
 
 </div>
 <div>

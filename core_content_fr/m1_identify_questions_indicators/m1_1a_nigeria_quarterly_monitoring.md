@@ -11,7 +11,7 @@ Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de 
 <div class="columns-text-left">
 <div>
 
-![Exemple FASTR Nigeria 2](../../resources/screenshots/country_examples/nigeria_example_2.png)
+![Exemple FASTR Nigeria 2](../../resources/figures/nigeria_example_2.png)
 
 </div>
 <div>

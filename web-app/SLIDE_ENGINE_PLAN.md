@@ -74,7 +74,7 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 - [ ] Screenshots too wide to read (the engine flags them as `pic-shot`): crop or replace.
   - [x] Direct import (m2_2a ×3): cropped copies `platform/direct_import_{1,2}_crop.png`; now readable (45 → 42 warnings).
   - [x] Engine: text after columns was drawn above them (m9a_1b); fixed, test `column_order.test.ts`.
-  - [ ] Charts in `screenshots/` (country examples ×6, `ai_helpful_complex` ×3) are figures, not app screens; read fine. Move to a figures folder (needs Claire's OK) so the engine stops flagging them.
+  - [x] Charts that sat in `screenshots/` (Ethiopia, Guinea, Nigeria examples, `ai_helpful_complex`) moved to `resources/figures/` (approved 27 Dec); 42 → 33 warnings. Other AI example charts (`ai_helpful_detail`, `ai_little_value_*`) still in `screenshots/`, not flagged.
   - [ ] Data Downloader (14): drawn at 35–45% but its UI text is large; readable. Accept.
   - [ ] Full-width app screens (m3_1 ×3 at 25%, m9a_1a/1b/1d/1h, m9b_2d/2f, mp_6; ~19): cropping cuts what the slide talks about. Needs fewer words beside the picture or the picture on its own slide: Claire to decide.
 - [x] Inline styles on library slides (24 December 2026): 17 slides EN/FR/PT had a `font-size: 0.8/0.9em` wrapper or `align-items` on a column div, and m7a_1 had `<small>` (×3). All removed in the methodology sources (m9a_4a, which has none, directly); every one still fits in the old display (`check_slides.mjs`) and in the engine.

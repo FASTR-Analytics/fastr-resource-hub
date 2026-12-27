@@ -169,7 +169,7 @@ Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de 
 <div class="columns-text-left">
 <div>
 
-![Exemple FASTR Nigeria 2](resources/screenshots/country_examples/nigeria_example_2.png)
+![Exemple FASTR Nigeria 2](resources/figures/nigeria_example_2.png)
 
 </div>
 <div>
@@ -187,7 +187,7 @@ Au Nigeria, FASTR permet le suivi trimestriel des performances dans le cadre de 
 
 Le suivi trimestriel de l'utilisation des services SRMNIA-N a aidé la Guinée à suivre son dossier d'investissement et à repérer vite les problèmes, comme cette forte baisse de la vaccination début 2024.
 
-![Suivi de la vaccination en Guinée](resources/screenshots/country_examples/guinea_immunization.jpeg)
+![Suivi de la vaccination en Guinée](resources/figures/guinea_immunization.jpeg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a3 -->
@@ -195,7 +195,7 @@ Le suivi trimestriel de l'utilisation des services SRMNIA-N a aidé la Guinée �
 
 L'Éthiopie utilise l'analyse FASTR des données du SNIS pour suivre les résultats prioritaires d'un programme gouvernemental soutenu par la Banque mondiale et le GFF.
 
-![Suivi FASTR Éthiopie](resources/screenshots/country_examples/ethiopia_example.png)
+![Suivi FASTR Éthiopie](resources/figures/ethiopia_example.png)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a4 -->

@@ -165,7 +165,7 @@ In Nigeria, FASTR is enabling quarterly performance monitoring for the National 
 <div class="columns-text-left">
 <div>
 
-![Nigeria FASTR example 2](resources/screenshots/country_examples/nigeria_example_2.png)
+![Nigeria FASTR example 2](resources/figures/nigeria_example_2.png)
 
 </div>
 <div>
@@ -183,7 +183,7 @@ In Nigeria, FASTR is enabling quarterly performance monitoring for the National 
 
 Quarterly monitoring of RMNCAH-N service use has helped Guinea track its investment case and spot problems quickly, such as this sharp drop in immunization at the start of 2024.
 
-![Guinea immunization monitoring](resources/screenshots/country_examples/guinea_immunization.jpeg)
+![Guinea immunization monitoring](resources/figures/guinea_immunization.jpeg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a3 -->
@@ -191,7 +191,7 @@ Quarterly monitoring of RMNCAH-N service use has helped Guinea track its investm
 
 Ethiopia uses FASTR analysis of HMIS data to monitor the results prioritized in a government program supported by the World Bank and the GFF.
 
-![Ethiopia FASTR monitoring](resources/screenshots/country_examples/ethiopia_example.png)
+![Ethiopia FASTR monitoring](resources/figures/ethiopia_example.png)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a4 -->

@@ -11,7 +11,7 @@ Na Nigéria, o FASTR está a permitir a monitorização trimestral do desempenho
 <div class="columns-text-left">
 <div>
 
-![Nigéria FASTR exemplo 2](../../resources/screenshots/country_examples/nigeria_example_2.png)
+![Nigéria FASTR exemplo 2](../../resources/figures/nigeria_example_2.png)
 
 </div>
 <div>

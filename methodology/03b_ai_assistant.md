@@ -376,7 +376,7 @@ In August 2023, volumes dropped significantly below expected levels (12% shortfa
 </div>
 <div>
 
-![When AI is helpful](resources/screenshots/ai_helpful_complex.png)
+![When AI is helpful](resources/figures/ai_helpful_complex.png)
 
 </div>
 </div>

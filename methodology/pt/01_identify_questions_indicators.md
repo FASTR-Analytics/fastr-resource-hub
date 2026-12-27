@@ -168,7 +168,7 @@ Na Nigéria, o FASTR está a permitir a monitorização trimestral do desempenho
 <div class="columns-text-left">
 <div>
 
-![Nigéria FASTR exemplo 2](resources/screenshots/country_examples/nigeria_example_2.png)
+![Nigéria FASTR exemplo 2](resources/figures/nigeria_example_2.png)
 
 </div>
 <div>
@@ -186,7 +186,7 @@ Na Nigéria, o FASTR está a permitir a monitorização trimestral do desempenho
 
 A monitorização trimestral da utilização dos serviços SRMNIA-N ajudou a Guiné a acompanhar o seu caso de investimento e a detetar cedo os problemas, como esta forte queda da vacinação no início de 2024.
 
-![Monitorização da vacinação na Guiné](resources/screenshots/country_examples/guinea_immunization.jpeg)
+![Monitorização da vacinação na Guiné](resources/figures/guinea_immunization.jpeg)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1a3 -->
@@ -194,7 +194,7 @@ A monitorização trimestral da utilização dos serviços SRMNIA-N ajudou a Gui
 
 A Etiópia utiliza a análise FASTR dos dados do HMIS para acompanhar os resultados prioritários de um programa do governo apoiado pelo Banco Mundial e pelo GFF.
 
-![Monitorização FASTR da Etiópia](resources/screenshots/country_examples/ethiopia_example.png)
+![Monitorização FASTR da Etiópia](resources/figures/ethiopia_example.png)
 <!-- /SLIDE -->
 
 <!-- SLIDE:m1_1b -->

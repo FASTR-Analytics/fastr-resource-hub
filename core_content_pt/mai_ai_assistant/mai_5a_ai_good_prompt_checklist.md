@@ -22,7 +22,7 @@ Em agosto de 2023, os volumes caíram significativamente abaixo dos níveis espe
 </div>
 <div>
 
-![Quando a IA é útil](../../resources/screenshots/ai_helpful_complex.png)
+![Quando a IA é útil](../../resources/figures/ai_helpful_complex.png)
 
 </div>
 </div>

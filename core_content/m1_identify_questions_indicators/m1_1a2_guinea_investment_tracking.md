@@ -8,4 +8,4 @@ paginate: true
 
 Quarterly monitoring of RMNCAH-N service use has helped Guinea track its investment case and spot problems quickly, such as this sharp drop in immunization at the start of 2024.
 
-![Guinea immunization monitoring](../../resources/screenshots/country_examples/guinea_immunization.jpeg)
+![Guinea immunization monitoring](../../resources/figures/guinea_immunization.jpeg)
