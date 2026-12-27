@@ -72,6 +72,11 @@ Status as of 23 December 2026. Tick items here as they are done; add new ones wh
 
 - [ ] Diagrams with text too small at slide size, and diagram titles that repeat the slide title (fix the builders; Ashley's original figures are never restyled).
 - [ ] Screenshots too wide to read (the engine flags them as `pic-shot`): crop or replace.
+  - [x] Direct import (m2_2a ×3): cropped copies `platform/direct_import_{1,2}_crop.png`; now readable (45 → 42 warnings).
+  - [x] Engine: text after columns was drawn above them (m9a_1b); fixed, test `column_order.test.ts`.
+  - [ ] Charts in `screenshots/` (country examples ×6, `ai_helpful_complex` ×3) are figures, not app screens; read fine. Move to a figures folder (needs Claire's OK) so the engine stops flagging them.
+  - [ ] Data Downloader (14): drawn at 35–45% but its UI text is large; readable. Accept.
+  - [ ] Full-width app screens (m3_1 ×3 at 25%, m9a_1a/1b/1d/1h, m9b_2d/2f, mp_6; ~19): cropping cuts what the slide talks about. Needs fewer words beside the picture or the picture on its own slide: Claire to decide.
 - [x] Inline styles on library slides (24 December 2026): 17 slides EN/FR/PT had a `font-size: 0.8/0.9em` wrapper or `align-items` on a column div, and m7a_1 had `<small>` (×3). All removed in the methodology sources (m9a_4a, which has none, directly); every one still fits in the old display (`check_slides.mjs`) and in the engine.
 - [ ] `templates*/day_end.md` (×3): a flex div centres the speech-bubble icon; leave until the icons are redrawn (the engine draws the icon and ignores the div).
 - [ ] **Icons** (Claire, 23 December 2026: they look random). `resources/icons/` has 15 files from different sources: 6 PNG and 9 SVG, with different line weights, fills and colours (coffee, lunch, email, globe and hands-on are PNG). `hands_on.svg` alone is on 57 slides across EN/FR/PT; 84 slide files use an icon in all.
