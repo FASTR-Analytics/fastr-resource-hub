@@ -266,16 +266,18 @@ function side(t: Theme, blocks: Block[], r: Region, size: number, picCols: numbe
   }
 }
 
-function columns(t: Theme, groups: Block[][], r: Region, size: number, lead: Block[]): Built | null {
+function columns(t: Theme, groups: Block[][], r: Region, size: number, lead: Block[], tail: Block[] = []): Built | null {
   if (!groups || groups.length < 2) return null
   const g = grid(t)
   const n = groups.length
   const span = Math.floor(t.grid.cols / n)
   if (span < 3) return null
   // Text before the columns (not inside any group) runs full width on top.
+  // Text after the columns runs full width underneath, in source order.
   const top = flowBlocks(t, lead, r.x, r.y, r.w, size, r.h)
+  const below = flowBlocks(t, tail, r.x, 0, r.w, size, r.h)
   const y = r.y + top.h + (lead.length ? t.spacing.paragraph : 0)
-  const h = r.y + r.h - y
+  const h = r.y + r.h - y - (tail.length ? below.h + t.spacing.paragraph : 0)
   const els: El[] = [...top.els]
   const heights: number[] = []
   const chars: number[] = [...top.lineChars]
@@ -288,6 +290,12 @@ function columns(t: Theme, groups: Block[][], r: Region, size: number, lead: Blo
     els.push(...f.els); heights.push(f.h); chars.push(...f.lineChars)
     if (f.h > h + 0.5) fits = false
   })
+  if (tail.length) {
+    const by = y + Math.max(...heights) + t.spacing.paragraph
+    const b = flowBlocks(t, tail, r.x, by, r.w, size, r.y + r.h - by)
+    els.push(...b.els); chars.push(...b.lineChars)
+    if (by + b.h > r.y + r.h + 0.5) fits = false
+  }
   const imbalance = (Math.max(...heights) - Math.min(...heights)) / r.h
   return { name: `columns-${n}`, els, fits, size, parts: { ...pictureParts(t, pics, r), lines: lineLengthPart(t, chars), imbalance: imbalance * 0.5 } }
 }
@@ -373,7 +381,9 @@ export function layoutSlide(t: Theme, slide: Slide): SlideLayout {
     for (const k of [4, 5, 6, 7, 8]) { tries.push(side(t, blocks, region, size, k, true)); tries.push(side(t, blocks, region, size, k, false)) }
     if (slide.groups) {
       const inGroups = new Set(slide.groups.flat())
-      tries.push(columns(t, slide.groups, region, size, blocks.filter(b => !inGroups.has(b))))
+      const at = blocks.findIndex(b => inGroups.has(b)), first = at < 0 ? blocks.length : at
+      const loose = (i: number) => !inGroups.has(blocks[i])
+      tries.push(columns(t, slide.groups, region, size, blocks.filter((_, i) => loose(i) && i < first), blocks.filter((_, i) => loose(i) && i > first)))
       if (!picturesIn(blocks).length) tries.push(textOnly(t, blocks, region, size))
     }
     built.push(...tries.filter((x): x is Built => x !== null))
